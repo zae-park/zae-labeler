@@ -37,7 +37,9 @@ class PlatformDataInfoPicker implements DataInfoPicker {
     debugPrint('[Picker.web] result=$res');
     if (res == null) return const [];
 
-    final uid = _auth.currentUser?.uid ?? 'guest';
+    // 비로그인 사용자는 클라우드에 올리지 않고 브라우저 세션에만 보관합니다.
+    // (예전에는 모든 비로그인 사용자가 users/guest/ 폴더를 함께 썼습니다. 보안 규칙상 본인 폴더만 허용됩니다.)
+    final uid = _auth.currentUser?.uid;
     final out = <DataInfo>[];
 
     for (final f in res.files) {
@@ -72,6 +74,10 @@ class PlatformDataInfoPicker implements DataInfoPicker {
       }
 
       // 3) 업로드 + URL with timeout → 실패 시 세션 폴백
+      if (uid == null) {
+        _addSessionFallback(out, f.name, bytes, ct, isJson, isImage);
+        continue;
+      }
       try {
         final fullPath = await _uploadWithTimeout(uid: uid, projectId: projectId, fileName: f.name, bytes: bytes, contentType: ct);
         out.add(DataInfo.create(fileName: f.name, filePath: fullPath, mimeType: ct, base64Content: null, objectUrl: null));

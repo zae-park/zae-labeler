@@ -1,0 +1,13 @@
+{
+  "name": "zae-labeler-rules-test",
+  "private": true,
+  "description": "Firestore / Storage 보안 규칙 테스트 (Firebase 에뮬레이터)",
+  "scripts": {
+    "test": "firebase emulators:exec --only firestore,storage --project demo-zae-labeler --config ../firebase.json \"node --test\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.4.0",
+    "firebase-tools": "^15.37.0"
+  }
+}
