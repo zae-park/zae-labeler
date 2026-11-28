@@ -1,5 +1,5 @@
 // lib/src/views/dialogs/onboarding_dialog.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class OnboardingDialog extends StatefulWidget {
   const OnboardingDialog({super.key});
@@ -10,11 +10,7 @@ class OnboardingDialog extends StatefulWidget {
 
 class _OnboardingDialogState extends State<OnboardingDialog> {
   final PageController _pageController = PageController();
-  final List<String> _pages = [
-    "👋 ZAE Labeler에 오신 걸 환영합니다!",
-    "📁 프로젝트를 생성하거나 불러오세요.",
-    "🧠 데이터를 업로드하고 라벨링을 시작하세요.",
-  ];
+  final List<String> _pages = ["👋 ZAE Labeler에 오신 걸 환영합니다!", "📁 프로젝트를 생성하거나 불러오세요.", "🧠 데이터를 업로드하고 라벨링을 시작하세요."];
   int _currentPage = 0;
 
   void _nextPage() {
@@ -50,7 +46,11 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                   itemBuilder: (context, index) => Padding(
                     padding: const EdgeInsets.all(24.0),
                     child: Center(
-                      child: Text(_pages[index], textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                      child: Text(
+                        _pages[index],
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ),
                 ),
@@ -60,7 +60,10 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween, // 또는 spaceEvenly
                   children: [
-                    Text("${_currentPage + 1} / ${_pages.length}", style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold)),
+                    Text(
+                      "${_currentPage + 1} / ${_pages.length}",
+                      style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold),
+                    ),
                     Row(
                       children: [
                         if (_currentPage != 0) IconButton(icon: const Icon(Icons.arrow_back), onPressed: _previousPage),
@@ -69,7 +72,7 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                     ),
                   ],
                 ),
-              )
+              ),
             ],
           ),
         ),

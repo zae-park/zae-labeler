@@ -1,20 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/views/widgets/class_list.dart';
 
 void main() {
   testWidgets('ClassListWidget displays classes and allows addition and removal', (WidgetTester tester) async {
     final List<String> classes = ['Math', 'Science'];
 
-    await tester.pumpWidget(MaterialApp(
-      home: Scaffold(
-        body: ClassListWidget(
-          classes: classes,
-          onAddClass: (newClass) => classes.add(newClass),
-          onRemoveClass: (index) => classes.removeAt(index),
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: ClassListWidget(classes: classes, onAddClass: (newClass) => classes.add(newClass), onRemoveClass: (index) => classes.removeAt(index)),
         ),
       ),
-    ));
+    );
 
     await tester.pumpAndSettle(); // ✅ UI가 완전히 렌더링될 때까지 기다림
 

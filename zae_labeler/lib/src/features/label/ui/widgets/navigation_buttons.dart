@@ -1,5 +1,5 @@
 // lib/src/features/label/ui/widgets/navigation_buttons.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 이전/다음 버튼. 이동이 진행되는 동안 중복 입력을 막습니다.
 class NavigationButtons extends StatefulWidget {

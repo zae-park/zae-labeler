@@ -1,5 +1,6 @@
 // lib/src/views/widgets/class_list.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import './core/layouts.dart';
 
 class ClassListWidget extends StatelessWidget {
@@ -7,12 +8,7 @@ class ClassListWidget extends StatelessWidget {
   final Function(String) onAddClass;
   final Function(int) onRemoveClass;
 
-  const ClassListWidget({
-    Key? key,
-    required this.classes,
-    required this.onAddClass,
-    required this.onRemoveClass,
-  }) : super(key: key);
+  const ClassListWidget({Key? key, required this.classes, required this.onAddClass, required this.onRemoveClass}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +26,10 @@ class ClassListWidget extends StatelessWidget {
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('클래스 추가'),
-                    content: TextField(controller: controller, decoration: const InputDecoration(labelText: '클래스 이름')),
+                    content: TextField(
+                      controller: controller,
+                      decoration: const InputDecoration(labelText: '클래스 이름'),
+                    ),
                     actions: [
                       TextButton(
                         onPressed: () {
@@ -53,7 +52,10 @@ class ClassListWidget extends StatelessWidget {
           final className = entry.value;
           return ListTile(
             title: Text(className),
-            trailing: IconButton(icon: const Icon(Icons.delete, color: Colors.red), onPressed: () => onRemoveClass(index)),
+            trailing: IconButton(
+              icon: const Icon(Icons.delete, color: Colors.red),
+              onPressed: () => onRemoveClass(index),
+            ),
           );
         }).toList(),
       ],

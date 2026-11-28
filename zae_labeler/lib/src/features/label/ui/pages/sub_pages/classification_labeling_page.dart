@@ -1,5 +1,5 @@
 // lib/src/features/label/ui/pages/sub_pages/classification_labeling_page.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../view_models/classification_labeling_view_model.dart';
 import '../../widgets/classification_label_selector.dart';
