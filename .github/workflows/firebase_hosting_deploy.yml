@@ -23,7 +23,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.35.1'
+          flutter-version: '3.50.1'
 
       - name: Pub get
         run: flutter pub get
@@ -79,6 +79,7 @@ jobs:
   desktop:
     needs: prepare_and_web
     strategy:
+      fail-fast: false   # 한 OS가 실패해도 나머지 OS 빌드는 끝까지 진행
       matrix:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
@@ -89,7 +90,7 @@ jobs:
 
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.35.1'
+          flutter-version: '3.50.1'
 
       - name: Enable desktop
         shell: bash
