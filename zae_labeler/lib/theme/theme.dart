@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// ✅ 전역 테마 및 스타일 설정
 class AppTheme {
@@ -14,7 +14,7 @@ class AppTheme {
       color: isSelected ? primaryColor : secondaryColor,
       borderRadius: BorderRadius.circular(8.0),
       border: isSelected ? Border.all(color: primaryColor, width: 2.0) : null,
-      boxShadow: isSelected ? [BoxShadow(color: primaryColor.withOpacity(0.3), blurRadius: 8, spreadRadius: 2, offset: const Offset(0, 3))] : [],
+      boxShadow: isSelected ? [BoxShadow(color: primaryColor.withValues(alpha: 0.3), blurRadius: 8, spreadRadius: 2, offset: const Offset(0, 3))] : [],
     );
   }
 

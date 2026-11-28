@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
 
 class LabelingCircularProgressButton extends StatelessWidget {
@@ -24,14 +24,15 @@ class LabelingCircularProgressButton extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             // 회색 베이스
-            SizedBox.expand(
-              child: CircularProgressIndicator(value: 1.0, strokeWidth: 8, valueColor: AlwaysStoppedAnimation<Color>(Colors.grey[300]!)),
-            ),
+            SizedBox.expand(child: CircularProgressIndicator(value: 1.0, strokeWidth: 8, valueColor: AlwaysStoppedAnimation<Color>(Colors.grey[300]!))),
 
             // 노란 경고 표시 (complete + warning)
             SizedBox.expand(
               child: CircularProgressIndicator(
-                  value: completeRatio + warningRatio, strokeWidth: 8, valueColor: const AlwaysStoppedAnimation<Color>(Colors.orange)),
+                value: completeRatio + warningRatio,
+                strokeWidth: 8,
+                valueColor: const AlwaysStoppedAnimation<Color>(Colors.orange),
+              ),
             ),
 
             // 파란 정상 표시 (complete)

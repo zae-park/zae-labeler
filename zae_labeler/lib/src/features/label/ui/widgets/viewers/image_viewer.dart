@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import 'dart:typed_data';
 import 'dart:convert';
 
@@ -37,7 +38,10 @@ class ImageViewer extends StatelessWidget {
     if (bytes == null) {
       return const Center(child: Text('No image data available.'));
     }
-    return Padding(padding: const EdgeInsets.all(8.0), child: Image.memory(bytes, fit: BoxFit.contain));
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Image.memory(bytes, fit: BoxFit.contain),
+    );
   }
 
   // ----- 내부 유틸 -----

@@ -1,5 +1,5 @@
 // lib/src/features/label/ui/widgets/classification_label_selector.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/views/widgets/core/buttons.dart';
 

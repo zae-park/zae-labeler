@@ -2,9 +2,9 @@
 //
 // 화면 간 흐름을 실제 provider 그래프로 검증하는 통합 위젯 테스트.
 // 목록 → 라벨링 → 복귀 시 진행률 갱신 → 편집(이름 변경) → 삭제
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

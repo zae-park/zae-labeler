@@ -1,5 +1,5 @@
 // lib/src/features/label/ui/pages/sub_pages/segmentation_labeling_page.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../view_models/segmentation_labeling_view_model.dart';
 import '../../widgets/segmentation_grid.dart';
