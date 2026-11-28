@@ -7,8 +7,9 @@
 //
 // 스토리지는 항상 로컬로 시작하며, authStorageSyncProvider가 로그인 상태에 따라 핫스왑합니다.
 
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';

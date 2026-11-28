@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [AppHeader] is a reusable, flexible AppBar widget used across the app.
 ///
@@ -36,14 +36,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return AppBar(
-      title: Text(title),
-      leading: leading,
-      actions: actions,
-      centerTitle: centerTitle,
-      backgroundColor: backgroundColor,
-      elevation: elevation,
-    );
+    return AppBar(title: Text(title), leading: leading, actions: actions, centerTitle: centerTitle, backgroundColor: backgroundColor, elevation: elevation);
   }
 
   @override

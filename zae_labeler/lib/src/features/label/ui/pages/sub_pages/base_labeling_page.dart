@@ -1,5 +1,5 @@
 // lib/src/features/label/ui/pages/sub_pages/base_labeling_page.dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';

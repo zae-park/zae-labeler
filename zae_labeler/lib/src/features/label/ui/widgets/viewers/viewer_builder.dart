@@ -1,8 +1,10 @@
 // lib/src/features/label/ui/widgets/viewers/viewer_builder.dart
 import 'dart:typed_data';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
+
 import 'image_viewer.dart';
 import 'object_viewer.dart';
 import 'time_series_viewer.dart';

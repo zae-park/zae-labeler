@@ -1,5 +1,6 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 class NotFoundPage extends StatefulWidget {
   const NotFoundPage({super.key});

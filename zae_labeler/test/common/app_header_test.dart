@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/common/widgets/app_header.dart';
 
@@ -7,9 +7,7 @@ void main() {
     testWidgets('renders title correctly', (WidgetTester tester) async {
       await tester.pumpWidget(
         const MaterialApp(
-          home: Scaffold(
-            appBar: AppHeader(title: 'Test Title'),
-          ),
+          home: Scaffold(appBar: AppHeader(title: 'Test Title')),
         ),
       );
 
@@ -18,7 +16,11 @@ void main() {
 
     testWidgets('renders leading widget', (WidgetTester tester) async {
       await tester.pumpWidget(
-        const MaterialApp(home: Scaffold(appBar: AppHeader(title: 'Leading Test', leading: Icon(Icons.menu)))),
+        const MaterialApp(
+          home: Scaffold(
+            appBar: AppHeader(title: 'Leading Test', leading: Icon(Icons.menu)),
+          ),
+        ),
       );
 
       expect(find.byIcon(Icons.menu), findsOneWidget);

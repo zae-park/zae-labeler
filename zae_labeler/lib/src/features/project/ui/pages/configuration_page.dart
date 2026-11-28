@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/common/i18n.dart';
+
 import '../../../../../common/common_widgets.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../views/widgets/labeling_mode_selector.dart';

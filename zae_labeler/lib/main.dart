@@ -5,7 +5,7 @@
 /// - Firebase 초기화
 /// - 시스템 로케일을 읽어 App 루트(ZaeLabeler)에 전달
 /// 나머지(Provider, 라우팅, 로컬라이제이션 등)는 app.dart가 담당합니다.
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import 'firebase_options.dart';
