@@ -49,3 +49,7 @@ app.*.map.json
 
 # Credentials related
 # **/firebase_options.dart
+# 보안 규칙 테스트(rules_test) 의존성
+rules_test/node_modules/
+firebase-debug.log
+firestore-debug.log
