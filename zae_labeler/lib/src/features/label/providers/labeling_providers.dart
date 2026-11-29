@@ -14,7 +14,12 @@ import '../view_models/labeling_view_model.dart';
 /// - 해제: 페이지가 사라져 구독이 없어지면 autoDispose → `vm.dispose()` (단일 소유자)
 /// - 실패 시 자동 재시도하지 않고 에러를 그대로 보여줍니다(사용자가 다시 시도).
 final labelingViewModelProvider = FutureProvider.autoDispose.family<LabelingViewModel, Project>((ref, project) async {
-  final deps = LabelingDeps(project: project, storageHelper: ref.watch(storageHelperProvider), labelUseCases: ref.watch(labelUseCasesProvider));
+  final deps = LabelingDeps(
+    project: project,
+    storageHelper: ref.watch(storageHelperProvider),
+    labelUseCases: ref.watch(labelUseCasesProvider),
+    files: ref.watch(localFileStoreProvider),
+  );
   final vm = labelingModeSpecFor(project.mode).createViewModel(deps);
   ref.onDispose(vm.dispose);
   await vm.initialize();

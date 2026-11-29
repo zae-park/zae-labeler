@@ -7,6 +7,7 @@ import 'package:zae_labeler/src/core/models/label/label_types.dart';
 
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/project/project_model.dart';
+import '../../../platform_helpers/files/local_file_store_factory.dart';
 import '../../../platform_helpers/storage/interface_storage_helper.dart';
 
 /// ✅ Repository: 프로젝트 데이터의 영속화(CRUD)와 단일 속성 변경만 담당
@@ -16,7 +17,10 @@ import '../../../platform_helpers/storage/interface_storage_helper.dart';
 class ProjectRepository {
   final StorageHelperInterface storageHelper;
 
-  ProjectRepository({required this.storageHelper});
+  /// 데이터 파일 원본(base64)을 보관할 기기 내 저장소. 클라우드에는 파일을 올리지 않습니다(로컬 우선).
+  final LocalFileStore files;
+
+  ProjectRepository({required this.storageHelper, LocalFileStore? files}) : files = files ?? defaultLocalFileStore;
 
   // =========================
   // 📌 기본 CRUD 연산
@@ -53,11 +57,11 @@ class ProjectRepository {
     await storageHelper.saveProjectList(fixed);
   }
 
-  /// 저장 전 정리: 경로 없는 데이터는 업로드해 경로를 채우고, (path|name) 기준으로 중복을 제거합니다.
+  /// 저장 전 정리: 파일 원본(base64)은 기기에 보관하고 저장 문서에서는 빼며, (path|name) 기준으로 중복을 제거합니다.
   Future<Project> _prepareForPersist(Project proj) async {
     final dedup = <String, DataInfo>{};
     for (final d in proj.dataInfos) {
-      final repaired = await _ensureUploadedAndPath(proj.id, d);
+      final repaired = await _keepContentLocally(d);
       dedup['${repaired.filePath ?? ''}|${repaired.fileName}'] = repaired;
     }
     return proj.copyWith(dataInfos: List<DataInfo>.unmodifiable(dedup.values));
@@ -196,57 +200,22 @@ class ProjectRepository {
   }
 
   // ─────────────────────────────────────────────────────────────────────────
-  // 업로드/경로 보장
+  // 파일 원본 보관 (로컬 우선)
   // ─────────────────────────────────────────────────────────────────────────
-  Future<DataInfo> _ensureUploadedAndPath(String projectId, DataInfo d) async {
-    final hasPath = (d.filePath?.isNotEmpty ?? false);
-    if (hasPath) return d.slimmedForPersist();
 
+  /// 파일 원본(base64)을 기기 저장소([files])에 보관하고, 저장 문서용으로 가볍게 만든 DataInfo를 돌려줍니다.
+  /// - 원본은 [DataInfo.id]로 찾습니다(데이터 로더가 경로·base64가 없을 때 조회).
+  /// - 기기 보관에 실패하면 데이터를 잃지 않도록 base64를 그대로 남깁니다.
+  Future<DataInfo> _keepContentLocally(DataInfo d) async {
     final b64 = d.base64Content?.trim();
-    if (b64 == null || b64.isEmpty) {
-      // 업로드 불가 → 폴백(현재 WebLoader가 빈 payload로 처리)
+    if (b64 == null || b64.isEmpty) return d.slimmedForPersist();
+    try {
+      final raw = b64.contains(',') ? b64.split(',').last : b64;
+      await files.put(d.id, base64Decode(raw), mimeType: d.mimeType);
+      return d.slimmedForPersist();
+    } catch (e) {
+      debugPrint('⚠️ [ProjectRepository] 파일을 기기에 보관하지 못해 원본을 유지합니다 (${d.fileName}): $e');
       return d;
     }
-
-    final ext = '.${d.extension}'.toLowerCase();
-    final mime = (d.mimeType ?? '').toLowerCase();
-    final isJson = mime == 'application/json' || ext == '.json';
-    final isCsv = mime == 'text/csv' || ext == '.csv';
-    final isImage = mime.startsWith('image/') || ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'].contains(ext);
-
-    final normalized = d.normalizedFileName.replaceAll(RegExp(r'[^a-zA-Z0-9._-]'), '_');
-    final objectName = 'data/${d.id}_$normalized';
-
-    String path;
-    try {
-      if (isJson) {
-        final raw = _stripDataUrl(b64);
-        final text = utf8.decode(base64Decode(raw));
-        // 빠른 파싱 검증
-        jsonDecode(text);
-        path = await storageHelper.uploadProjectText(projectId, objectName, text, contentType: 'application/json; charset=utf-8');
-      } else if (isCsv) {
-        final raw = _stripDataUrl(b64);
-        final text = utf8.decode(base64Decode(raw));
-        path = await storageHelper.uploadProjectText(projectId, objectName, text, contentType: 'text/csv; charset=utf-8');
-      } else if (isImage) {
-        final raw = _stripDataUrl(b64);
-        path = await storageHelper.uploadProjectBase64(projectId, objectName, raw, contentType: (d.mimeType ?? 'image/*'));
-      } else {
-        final rawBytes = base64Decode(_stripDataUrl(b64));
-        path = await storageHelper.uploadProjectBytes(projectId, objectName, rawBytes, contentType: (d.mimeType ?? 'application/octet-stream'));
-      }
-    } catch (e) {
-      // Cloud 미지원(delegate가 Web/Native) 등인 경우 보존 저장으로 폴백
-      debugPrint('⚠️ _ensureUploadedAndPath failed: $e');
-      return d; // base64를 그대로 둠
-    }
-
-    return d.copyWith(filePath: path).slimmedForPersist();
-  }
-
-  String _stripDataUrl(String s) {
-    final i = s.indexOf(',');
-    return s.startsWith('data:') && i != -1 ? s.substring(i + 1) : s;
   }
 }

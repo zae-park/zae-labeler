@@ -12,7 +12,6 @@
 import 'dart:ui';
 
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart' as fb;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,11 +43,6 @@ class BootstrapResult {
 
 /// 앱 실행 전에 한 번 호출해 런타임 핸들을 준비합니다.
 Future<BootstrapResult> bootstrap({required Locale systemLocale}) async {
-  final storage = fb.FirebaseStorage.instance;
-  storage.setMaxOperationRetryTime(const Duration(seconds: 12));
-  storage.setMaxUploadRetryTime(const Duration(seconds: 12));
-  storage.setMaxDownloadRetryTime(const Duration(seconds: 12));
-
   return BootstrapResult(
     prefs: await SharedPreferences.getInstance(),
     systemLocale: systemLocale,

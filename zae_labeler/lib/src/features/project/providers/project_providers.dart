@@ -48,11 +48,21 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     ref.invalidate(projectSummaryProvider(project.id));
   }
 
-  /// 프로젝트와 라벨을 모두 삭제합니다.
+  /// 프로젝트와 라벨, 기기에 보관된 데이터 파일을 모두 삭제합니다.
   Future<void> remove(String projectId) async {
+    final dataIds = [for (final p in _current.where((p) => p.id == projectId)) ...p.dataInfos.map((d) => d.id)];
     await ref.read(projectUseCasesProvider).deleteProjectFully(projectId);
+    await _deleteLocalFiles(dataIds);
     state = AsyncData(List.unmodifiable(_current.where((p) => p.id != projectId)));
     ref.invalidate(projectSummaryProvider(projectId));
+  }
+
+  Future<void> _deleteLocalFiles(List<String> dataIds) async {
+    try {
+      await ref.read(localFileStoreProvider).deleteAll(dataIds);
+    } catch (e) {
+      debugPrint('⚠️ 로컬 데이터 파일 정리 실패: $e');
+    }
   }
 
   /// 설정 파일을 내보내고 경로/URL을 돌려줍니다.
@@ -211,7 +221,15 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     final infos = state.project.dataInfos;
     if (index < 0 || index >= infos.length) return true;
     final id = infos[index].id;
-    return _apply((p) => _editor.removeDataInfoById(p, id));
+    final ok = await _apply((p) => _editor.removeDataInfoById(p, id));
+    if (ok) {
+      try {
+        await ref.read(localFileStoreProvider).delete(id);
+      } catch (e) {
+        debugPrint('⚠️ 로컬 데이터 파일 삭제 실패: $e');
+      }
+    }
+    return ok;
   }
 
   /// 파일 선택기로 데이터를 고르고 추가합니다. 진행 중에는 [ProjectEditorState.isBusy].

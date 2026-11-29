@@ -7,7 +7,7 @@ import 'labeling_view_model.dart';
 
 /// 단일/다중 분류 라벨링 VM.
 class ClassificationLabelingViewModel extends LabelingViewModel {
-  ClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager});
+  ClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   bool get isMultiLabel => mode == LabelingMode.multiClassification;
 
@@ -41,7 +41,7 @@ class ClassificationLabelingViewModel extends LabelingViewModel {
 /// 데이터 n개로 만든 nC2 쌍을 순서대로 탐색하며, 각 쌍의 relation을 [CrossDataPair.pairId]로 저장합니다.
 /// relation은 라벨 맵(단일 소스)에서 바로 읽으므로 별도 복제 상태를 두지 않습니다.
 class CrossClassificationLabelingViewModel extends LabelingViewModel {
-  CrossClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager});
+  CrossClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   List<CrossDataPair> _pairs = const [];
   int _pairIndex = 0;
