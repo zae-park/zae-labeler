@@ -20,6 +20,7 @@ import '../../features/project/logic/project_validator.dart';
 import '../../features/project/repository/project_repository.dart';
 import '../../features/project/use_cases/edit_project_use_case.dart';
 import '../../features/project/use_cases/project_use_cases.dart';
+import '../../platform_helpers/files/local_file_store_factory.dart';
 import '../../platform_helpers/pickers/data_info_picker.dart';
 import '../../platform_helpers/share/interface_share_helper.dart';
 import '../../platform_helpers/storage/interface_storage_helper.dart';
@@ -53,7 +54,12 @@ final shareHelperProvider = Provider<ShareHelperInterface>((ref) => _mustOverrid
 /// 앱 코드가 사용하는 스토리지 인터페이스. 기본값은 switchable 스토리지입니다.
 final storageHelperProvider = Provider<StorageHelperInterface>((ref) => ref.watch(switchableStorageProvider));
 
-final projectRepositoryProvider = Provider<ProjectRepository>((ref) => ProjectRepository(storageHelper: ref.watch(storageHelperProvider)));
+/// 데이터 파일 원본을 보관하는 기기 내 저장소(웹: IndexedDB, 데스크톱: 앱 데이터 폴더). 클라우드로 올리지 않습니다.
+final localFileStoreProvider = Provider<LocalFileStore>((ref) => defaultLocalFileStore);
+
+final projectRepositoryProvider = Provider<ProjectRepository>(
+  (ref) => ProjectRepository(storageHelper: ref.watch(storageHelperProvider), files: ref.watch(localFileStoreProvider)),
+);
 
 final labelRepositoryProvider = Provider<LabelRepository>((ref) => LabelRepository(storageHelper: ref.watch(storageHelperProvider)));
 
@@ -79,7 +85,7 @@ final userPreferenceServiceProvider = Provider<UserPreferenceService>((ref) => U
 final localeServiceProvider = Provider<LocaleService>((ref) => LocaleService(ref.watch(sharedPreferencesProvider)));
 
 /// 플랫폼 인지형 Picker (Web은 업로드 후 URL, Native는 절대경로)
-final dataInfoPickerProvider = Provider<DataInfoPicker>((ref) => createDataInfoPicker(auth: ref.watch(firebaseAuthProvider)));
+final dataInfoPickerProvider = Provider<DataInfoPicker>((ref) => createDataInfoPicker());
 
 /// 스토리지가 로컬↔클라우드로 바뀔 때마다 1씩 증가합니다.
 /// 저장소 내용을 캐시하는 provider(프로젝트 목록, 진행률 요약)는 이것을 watch해 자동으로 다시 읽습니다.

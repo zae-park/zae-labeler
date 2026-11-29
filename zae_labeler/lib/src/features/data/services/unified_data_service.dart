@@ -4,12 +4,15 @@ import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 
+import '../../../platform_helpers/files/local_file_store.dart';
 import 'data_loader.dart';
 import 'data_loader_interface.dart';
 
 /// IO/파싱을 캡슐화한 상위 서비스
 class UnifiedDataService {
-  final DataLoader _loader = createDataLoader();
+  UnifiedDataService({LocalFileStore? files}) : _loader = createDataLoader(files: files);
+
+  final DataLoader _loader;
 
   Future<UnifiedData> fromDataInfo(DataInfo info) {
     debugPrint('[UniDataService] id=${info.id} name=${info.fileName} path=${info.filePath} mime=${info.mimeType}');

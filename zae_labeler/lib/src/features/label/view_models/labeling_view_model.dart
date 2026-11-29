@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
 
 import '../logic/label_input_mapper.dart';
@@ -40,7 +41,8 @@ abstract class LabelingViewModel extends ChangeNotifier {
     required this.labelUseCases,
     LabelingDataManager? dataManager,
     LabelInputMapper? inputMapper,
-  }) : dataManager = dataManager ?? LabelingDataManager(project: project, storageHelper: storageHelper),
+    LocalFileStore? files,
+  }) : dataManager = dataManager ?? LabelingDataManager(project: project, storageHelper: storageHelper, files: files),
        inputMapper = inputMapper ?? LabelInputMapper.forMode(project.mode);
 
   LabelingMode get mode => project.mode;

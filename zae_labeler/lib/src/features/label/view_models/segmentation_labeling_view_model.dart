@@ -9,8 +9,14 @@ import 'labeling_view_model.dart';
 /// - 픽셀은 하나의 클래스에만 속합니다(칠하면 다른 클래스에서 제거).
 /// - 드래그 한 번(stroke)은 메모리에만 쌓이고, [endStroke]에서 **한 번** 저장합니다.
 class SegmentationLabelingViewModel extends LabelingViewModel {
-  SegmentationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, int gridSize = 32})
-    : _gridSize = gridSize;
+  SegmentationLabelingViewModel({
+    required super.project,
+    required super.storageHelper,
+    required super.labelUseCases,
+    super.dataManager,
+    super.files,
+    int gridSize = 32,
+  }) : _gridSize = gridSize;
 
   /// 빈 셀
   static const int emptyCell = 0;

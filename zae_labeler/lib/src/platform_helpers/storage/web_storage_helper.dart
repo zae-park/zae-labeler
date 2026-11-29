@@ -5,11 +5,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:html' as html;
+
 import 'package:http/http.dart' as http;
 
 import 'package:archive/archive.dart';
 
 import 'interface_storage_helper.dart';
+import '../files/local_file_store_factory.dart';
 import 'local_label_store.dart'; // ← 현재는 여기에 LabelModelConverter가 있다고 가정
 import '../../core/models/project/project_model.dart';
 import '../../core/models/data/data_info.dart';
@@ -28,6 +30,11 @@ import '../../core/models/label/label_model.dart';
 ///   로드 시 해당 맵을 읽어 `DataInfo.copyWith(filePath, mimeType)`로 합성하는 전략도 가능.
 ///   대규모 프로젝트에서 문서 크기를 더 줄이고 확장 메타를 점진적으로 늘리기 좋다.
 class StorageHelperImpl implements StorageHelperInterface {
+  StorageHelperImpl({LocalFileStore? files}) : _files = files ?? defaultLocalFileStore;
+
+  /// 데이터 파일 원본이 보관된 브라우저 IndexedDB (로컬 우선)
+  final LocalFileStore _files;
+
   // Blob URL 해제 관리를 위한 내부 캐시
   final Set<String> _blobUrls = <String>{};
 
@@ -192,6 +199,7 @@ class StorageHelperImpl implements StorageHelperInterface {
           // CORS/인증 등으로 실패하면 포함하지 않음
         }
       }
+      bytes ??= await _files.get(info.id); // 브라우저에 보관된 원본(로컬 우선)
       if (bytes != null) archive.addFile(ArchiveFile(info.fileName, bytes.length, bytes));
     }
 
@@ -207,8 +215,8 @@ class StorageHelperImpl implements StorageHelperInterface {
           },
         )
         .toList();
-    final text = jsonEncode(entries);
-    archive.addFile(ArchiveFile('labels.json', text.length, utf8.encode(text)));
+    final jsonBytes = utf8.encode(jsonEncode(entries));
+    archive.addFile(ArchiveFile('labels.json', jsonBytes.length, jsonBytes)); // 길이는 문자 수가 아니라 바이트 수
 
     // 3) ZIP → 브라우저 다운로드 트리거
     final zip = ZipEncoder().encode(archive);
@@ -268,7 +276,10 @@ class StorageHelperImpl implements StorageHelperInterface {
       throw StateError('HTTP ${resp.statusCode} while fetching $path');
     }
 
-    throw UnsupportedError('Web cannot read local OS paths. Provide base64Content or an http(s) URL in DataInfo.');
+    final local = await _files.get(info.id);
+    if (local != null) return local;
+
+    throw StateError('No content for ${info.fileName}: no base64, no http(s) URL and nothing stored in this browser.');
   }
 
   /// Web: 바이트 → Blob → Object URL. 이미 objectUrl이 있으면 그대로 사용.
@@ -303,37 +314,6 @@ class StorageHelperImpl implements StorageHelperInterface {
     }
     _blobUrls.clear();
   }
-
-  // ==============================
-  // 📌 Object Upload (Cloud 우선)
-  // ==============================
-  @override
-  Future<String> uploadText(String objectKey, String text, {String? contentType}) =>
-      Future.error(UnsupportedError('uploadText is not supported in Web local storage'));
-
-  @override
-  Future<String> uploadBase64(String objectKey, String rawBase64, {String? contentType}) =>
-      Future.error(UnsupportedError('uploadBase64 is not supported in Web local storage'));
-
-  @override
-  Future<String> uploadBytes(String objectKey, Uint8List bytes, {String? contentType}) =>
-      Future.error(UnsupportedError('uploadBytes is not supported in Web local storage'));
-
-  // ==============================
-  // 📌 Project Upload (Cloud 우선)
-  // ==============================
-  @override
-  Future<String> uploadProjectText(String projectId, String objectKey, String text, {String? contentType}) async =>
-      UnsupportedError('Project-scoped upload is not supported in Native environment.').toString();
-
-  @override
-  Future<String> uploadProjectBase64(String projectId, String objectKey, String rawBase64, {String? contentType}) async =>
-      UnsupportedError('Project-scoped upload is not supported in Native environment.').toString();
-
-  /// 프로젝트 하위로 바이트 업로드
-  @override
-  Future<String> uploadProjectBytes(String projectId, String objectKey, Uint8List bytes, {String? contentType}) async =>
-      UnsupportedError('Project-scoped upload is not supported in Native environment.').toString();
 }
 
 /// `window.localStorage` 위의 [KeyValueBackend].
