@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 
+import '../../settings/providers/labeling_prefs_provider.dart';
 import '../modes/labeling_mode_registry.dart';
 import '../view_models/labeling_view_model.dart';
 
@@ -20,8 +21,10 @@ final labelingViewModelProvider = FutureProvider.autoDispose.family<LabelingView
     labelUseCases: ref.watch(labelUseCasesProvider),
     files: ref.watch(localFileStoreProvider),
   );
-  final vm = labelingModeSpecFor(project.mode).createViewModel(deps);
+  final vm = labelingModeSpecFor(project.mode).createViewModel(deps)..autoAdvance = ref.read(autoAdvanceProvider);
   ref.onDispose(vm.dispose);
+  // 설정을 바꿔도 VM을 다시 만들지 않고 값만 반영합니다.
+  ref.listen<bool>(autoAdvanceProvider, (_, enabled) => vm.autoAdvance = enabled);
   await vm.initialize();
   return vm;
 }, retry: (_, __) => null);

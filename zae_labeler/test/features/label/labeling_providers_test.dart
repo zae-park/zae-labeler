@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
@@ -36,8 +37,13 @@ Project _project(LabelingMode mode) => Project(
 
 void main() {
   late InMemoryStorageHelper storage;
+  late SharedPreferences prefs;
 
-  setUp(() => storage = InMemoryStorageHelper());
+  setUp(() async {
+    storage = InMemoryStorageHelper();
+    SharedPreferences.setMockInitialValues({});
+    prefs = await SharedPreferences.getInstance();
+  });
 
   group('labelingModeSpecFor', () {
     LabelingDeps deps(LabelingMode m) {
@@ -87,7 +93,11 @@ void main() {
   group('labelingViewModelProvider', () {
     test('초기화된 VM을 노출하고, 구독이 끊기면 정확히 한 번 dispose한다', () async {
       final container = ProviderContainer(
-        overrides: [storageHelperProvider.overrideWithValue(storage), localFileStoreProvider.overrideWithValue(MemoryLocalFileStore())],
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
       );
       addTearDown(container.dispose);
 
@@ -107,7 +117,11 @@ void main() {
 
   testWidgets('LabelingPage: 로딩 후 모드별 페이지를 그리고, 화면을 벗어나면 VM을 해제한다', (tester) async {
     final container = ProviderContainer(
-      overrides: [storageHelperProvider.overrideWithValue(storage), localFileStoreProvider.overrideWithValue(MemoryLocalFileStore())],
+      overrides: [
+        storageHelperProvider.overrideWithValue(storage),
+        localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+        sharedPreferencesProvider.overrideWithValue(prefs),
+      ],
     );
     addTearDown(container.dispose);
     final project = _project(LabelingMode.singleClassification);

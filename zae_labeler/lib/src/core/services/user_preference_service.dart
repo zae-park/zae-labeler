@@ -5,6 +5,7 @@ class UserPreferenceService {
   static const _keyLegacyDarkMode = 'dark_mode_enabled';
   static const _keyThemeMode = 'theme_mode';
   static const _keyOnboardingSeen = 'has_seen_onboarding';
+  static const _keyAutoAdvance = 'labeling_auto_advance';
 
   final SharedPreferences _prefs;
 
@@ -23,6 +24,11 @@ class UserPreferenceService {
     await _prefs.setString(_keyThemeMode, mode);
     await _prefs.remove(_keyLegacyDarkMode);
   }
+
+  /// 라벨을 고르면 다음 항목으로 넘어가기 (기본: 켜짐)
+  bool get autoAdvance => _prefs.getBool(_keyAutoAdvance) ?? true;
+
+  Future<void> setAutoAdvance(bool enabled) => _prefs.setBool(_keyAutoAdvance, enabled);
 
   /// ✅ 온보딩 여부
   bool get hasSeenOnboarding => _prefs.getBool(_keyOnboardingSeen) ?? false;

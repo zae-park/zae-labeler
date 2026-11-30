@@ -1,24 +1,46 @@
 // lib/src/features/label/ui/pages/sub_pages/base_labeling_page.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
 
+import '../../../../settings/providers/labeling_prefs_provider.dart';
 import '../../../view_models/labeling_view_model.dart';
-import '../../widgets/labeling_progress.dart';
+import '../../widgets/labeling_status_strip.dart';
 import '../../widgets/navigation_buttons.dart';
+import '../../widgets/save_state_indicator.dart';
+import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/viewer_builder.dart';
+
+/// 넓은 화면 기준 폭: 이 이상이면 뷰어 옆에 패널을 둡니다.
+const double kLabelingWideLayout = 900;
 
 /// 라벨링 페이지 공통 골격 (템플릿 메서드).
 ///
+/// ```
+/// ┌ 앱바: 프로젝트명 · 위치/파일명 · 저장 상태 · 단축키 · 내보내기 ┐
+/// │ 뷰어 (이미지는 확대/이동)            │ 패널 (클래스·도구)       │   ← 좁은 화면에서는 패널이 아래로
+/// │ 상태 줄 (번호 칸, 눌러서 이동) + 진행률                          │
+/// └ 이전 · 다음 미완료 · 다음                                         ┘
+/// ```
+///
 /// - VM의 생명주기는 Riverpod provider가 소유하므로, 이 위젯은 **구독만** 합니다(dispose하지 않음).
-/// - 모드별 페이지는 [buildModeSpecificUI], [handleNumericKeyInput]을 구현하고 필요 시 [buildViewer]를 override합니다.
+/// - 모드별 페이지는 [buildModeSpecificUI], [handleNumericKeyInput]을 구현하고,
+///   필요하면 [buildViewer], [handleExtraKey], [extraShortcuts], [supportsAutoAdvance], [zoomable]을 override합니다.
 abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWidget {
   final T viewModel;
 
   const BaseLabelingPage({super.key, required this.viewModel});
+
+  /// 라벨을 고르면 자동으로 다음 항목으로 넘어가는 설정을 보여줄지.
+  bool get supportsAutoAdvance => false;
+
+  /// 이미지 뷰어 확대/이동을 허용할지(그리기 모드는 끕니다).
+  bool get zoomable => true;
 
   @override
   Widget build(BuildContext context) {
@@ -36,17 +58,8 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
             appBar: buildAppBar(context, vm),
             body: Focus(
               autofocus: true,
-              onKeyEvent: (_, event) => _handleKeyEvent(event, vm),
-              child: vm.totalCount == 0
-                  ? Center(child: Text(AppLocalizations.of(context)!.labeling_noData))
-                  : Column(
-                      children: [
-                        Expanded(child: buildViewer(context, vm)),
-                        buildProgressBar(context, vm),
-                        buildModeSpecificUI(context, vm),
-                        buildNavigator(vm),
-                      ],
-                    ),
+              onKeyEvent: (_, event) => _handleKeyEvent(context, event, vm),
+              child: vm.totalCount == 0 ? Center(child: Text(AppLocalizations.of(context)!.labeling_noData)) : _buildBody(context, vm),
             ),
           );
         },
@@ -54,12 +67,94 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     );
   }
 
-  /// 공통 AppBar
+  Widget _buildBody(BuildContext context, T vm) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final wide = constraints.maxWidth >= kLabelingWideLayout;
+        final viewer = ClipRect(child: buildViewer(context, vm));
+        final panel = _buildPanel(context, vm, wide: wide);
+        return Column(
+          children: [
+            Expanded(
+              child: wide
+                  ? Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: viewer),
+                        const VerticalDivider(width: 1),
+                        SizedBox(
+                          width: 300,
+                          child: SingleChildScrollView(padding: const EdgeInsets.all(16), child: panel),
+                        ),
+                      ],
+                    )
+                  : Column(
+                      children: [
+                        Expanded(child: viewer),
+                        const Divider(height: 1),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.4),
+                          child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: panel),
+                        ),
+                      ],
+                    ),
+            ),
+            const Divider(height: 1),
+            const SizedBox(height: 8),
+            LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
+            buildProgressBar(context, vm),
+            buildNavigator(context, vm),
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _buildPanel(BuildContext context, T vm, {required bool wide}) {
+    final loc = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (wide) ...[Text(loc.labeling_classes, style: theme.textTheme.titleSmall), const SizedBox(height: 12)],
+        buildModeSpecificUI(context, vm, wide: wide),
+        if (supportsAutoAdvance)
+          Consumer(
+            builder: (context, ref, _) => SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              dense: true,
+              title: Text(loc.labeling_autoAdvance),
+              value: ref.watch(autoAdvanceProvider),
+              onChanged: (v) => ref.read(autoAdvanceProvider.notifier).set(v),
+            ),
+          ),
+      ],
+    );
+  }
+
+  /// 공통 AppBar: 제목·현재 위치, 저장 상태, 단축키 안내, 내보내기.
   PreferredSizeWidget buildAppBar(BuildContext context, T vm) {
     final loc = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final position = vm.totalCount == 0 ? '0 / 0' : '${vm.currentIndex + 1} / ${vm.totalCount}';
     return AppBar(
-      title: Text('${vm.project.name} ${loc.projectTile_label}'),
+      title: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(vm.project.name, overflow: TextOverflow.ellipsis),
+          if (vm.totalCount > 0)
+            Text(
+              loc.labeling_position(position, vm.currentItemName),
+              overflow: TextOverflow.ellipsis,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+        ],
+      ),
       actions: [
+        SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
+        const SizedBox(width: 8),
+        IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         PopupMenuButton<String>(
           onSelected: (value) {
             if (value == 'zip') _downloadLabels(context, vm);
@@ -76,34 +171,62 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   }
 
   /// 라벨링 뷰어. 렌더 소스는 VM이 이동 시점에 미리 준비하므로 여기서는 동기적으로 읽기만 합니다.
+  /// 이미지는 확대/이동할 수 있고, 항목을 옮기면 배율이 초기화됩니다.
   Widget buildViewer(BuildContext context, T vm) {
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
-    return ViewerBuilder.fromSource(source: vm.currentRenderable(), data: vm.currentData);
+    final viewer = ViewerBuilder.fromSource(source: vm.currentRenderable(), data: vm.currentData);
+    if (!zoomable || vm.currentData.fileType != FileType.image) return viewer;
+    return InteractiveViewer(
+      key: ValueKey('zoom-${vm.currentIndex}'),
+      maxScale: 8,
+      child: SizedBox.expand(child: viewer),
+    );
   }
 
-  /// 하단 위치 표시 + 이전/다음
-  Widget buildNavigator(T vm) => Column(
-    children: [
-      LabelingProgress(labelingVM: vm),
-      NavigationButtons(onPrevious: vm.movePrevious, onNext: vm.moveNext, hasPrevious: vm.hasPrevious, hasNext: vm.hasNext),
-    ],
+  /// 하단 이전/다음 + 다음 미완료
+  Widget buildNavigator(BuildContext context, T vm) => NavigationButtons(
+    onPrevious: vm.movePrevious,
+    onNext: vm.moveNext,
+    onNextIncomplete: () => _moveToNextIncomplete(context, vm),
+    hasPrevious: vm.hasPrevious,
+    hasNext: vm.hasNext,
   );
 
-  /// 진행률 바
+  /// 진행률 바 + 요약
   Widget buildProgressBar(BuildContext context, T vm) {
     final loc = AppLocalizations.of(context)!;
     final colors = StatusColors.of(context);
+    final total = vm.totalCount;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          LinearProgressIndicator(
-            value: vm.progressRatio,
-            backgroundColor: colors.incomplete,
-            valueColor: AlwaysStoppedAnimation<Color>(colors.complete),
-            minHeight: 8,
+          ClipRRect(
             borderRadius: BorderRadius.circular(4),
+            child: SizedBox(
+              height: 6,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (vm.completeCount > 0)
+                    Expanded(
+                      flex: vm.completeCount,
+                      child: ColoredBox(color: colors.complete),
+                    ),
+                  if (vm.warningCount > 0)
+                    Expanded(
+                      flex: vm.warningCount,
+                      child: ColoredBox(color: colors.warning),
+                    ),
+                  if (total - vm.completeCount - vm.warningCount > 0)
+                    Expanded(
+                      flex: total - vm.completeCount - vm.warningCount,
+                      child: ColoredBox(color: colors.incomplete),
+                    ),
+                ],
+              ),
+            ),
           ),
           const SizedBox(height: 4),
           Text(loc.labeling_status_summary(vm.completeCount, vm.warningCount, vm.incompleteCount), style: Theme.of(context).textTheme.bodySmall),
@@ -112,29 +235,61 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     );
   }
 
-  /// 모드별 라벨 입력 UI
-  Widget buildModeSpecificUI(BuildContext context, T vm);
+  /// 모드별 라벨 입력 UI. [wide]이면 옆 패널(세로 배치), 아니면 아래쪽(가로 배치)입니다.
+  Widget buildModeSpecificUI(BuildContext context, T vm, {required bool wide});
 
   /// 숫자 키(1~9 → index 0~8) 입력 처리
   void handleNumericKeyInput(T vm, int index);
 
-  KeyEventResult _handleKeyEvent(KeyEvent event, T vm) {
+  /// 모드별 추가 단축키. 처리했으면 true.
+  bool handleExtraKey(BuildContext context, KeyDownEvent event, T vm) => false;
+
+  /// 단축키 안내에 덧붙일 모드별 항목.
+  List<ShortcutEntry> extraShortcuts(AppLocalizations loc) => const [];
+
+  KeyEventResult _handleKeyEvent(BuildContext context, KeyEvent event, T vm) {
     if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    if (handleExtraKey(context, event, vm)) return KeyEventResult.handled;
     final key = event.logicalKey;
 
     if (key == LogicalKeyboardKey.arrowLeft || key == LogicalKeyboardKey.backspace) {
       vm.movePrevious();
-      return KeyEventResult.handled;
-    }
-    if (key == LogicalKeyboardKey.arrowRight) {
+    } else if (key == LogicalKeyboardKey.arrowRight) {
       vm.moveNext();
-      return KeyEventResult.handled;
-    }
-    if (key.keyId >= LogicalKeyboardKey.digit1.keyId && key.keyId <= LogicalKeyboardKey.digit9.keyId) {
+    } else if (key == LogicalKeyboardKey.home) {
+      vm.moveFirst();
+    } else if (key == LogicalKeyboardKey.end) {
+      vm.moveLast();
+    } else if (key == LogicalKeyboardKey.keyN) {
+      _moveToNextIncomplete(context, vm);
+    } else if (key == LogicalKeyboardKey.slash || key == LogicalKeyboardKey.question || key == LogicalKeyboardKey.f1) {
+      _showShortcuts(context);
+    } else if (key.keyId >= LogicalKeyboardKey.digit1.keyId && key.keyId <= LogicalKeyboardKey.digit9.keyId) {
       handleNumericKeyInput(vm, key.keyId - LogicalKeyboardKey.digit1.keyId);
-      return KeyEventResult.handled;
+    } else if (key.keyId >= LogicalKeyboardKey.numpad1.keyId && key.keyId <= LogicalKeyboardKey.numpad9.keyId) {
+      handleNumericKeyInput(vm, key.keyId - LogicalKeyboardKey.numpad1.keyId);
+    } else {
+      return KeyEventResult.ignored;
     }
-    return KeyEventResult.ignored;
+    return KeyEventResult.handled;
+  }
+
+  Future<void> _moveToNextIncomplete(BuildContext context, T vm) async {
+    final moved = await vm.moveToNextIncomplete();
+    if (!moved && context.mounted) GlobalAlertManager.show(context, AppLocalizations.of(context)!.labeling_allComplete, type: AlertType.success);
+  }
+
+  void _showShortcuts(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    showShortcutHelp(context, [
+      (['←', '→'], loc.shortcut_prevNext),
+      (['Home', 'End'], loc.shortcut_firstLast),
+      (['N'], loc.shortcut_nextIncomplete),
+      (['1', '…', '9'], loc.shortcut_selectClass),
+      ...extraShortcuts(loc),
+      if (zoomable) (['⇕'], loc.shortcut_zoom),
+      (['?'], loc.shortcut_help),
+    ]);
   }
 
   Future<void> _downloadLabels(BuildContext context, T vm) async {
