@@ -6,6 +6,8 @@ class UserPreferenceService {
   static const _keyThemeMode = 'theme_mode';
   static const _keyOnboardingSeen = 'has_seen_onboarding';
   static const _keyAutoAdvance = 'labeling_auto_advance';
+  static const _keyGuestMode = 'guest_mode';
+  static const _keyLabelingTipSeen = 'labeling_tip_seen';
 
   final SharedPreferences _prefs;
 
@@ -29,6 +31,16 @@ class UserPreferenceService {
   bool get autoAdvance => _prefs.getBool(_keyAutoAdvance) ?? true;
 
   Future<void> setAutoAdvance(bool enabled) => _prefs.setBool(_keyAutoAdvance, enabled);
+
+  /// 로그인 없이 쓰기로 선택했는지 (운영 빌드의 로그인 화면을 건너뜀)
+  bool get guestMode => _prefs.getBool(_keyGuestMode) ?? false;
+
+  Future<void> setGuestMode(bool enabled) => _prefs.setBool(_keyGuestMode, enabled);
+
+  /// 라벨링 화면의 첫 사용 팁을 닫았는지
+  bool get labelingTipSeen => _prefs.getBool(_keyLabelingTipSeen) ?? false;
+
+  Future<void> setLabelingTipSeen() => _prefs.setBool(_keyLabelingTipSeen, true);
 
   /// ✅ 온보딩 여부
   bool get hasSeenOnboarding => _prefs.getBool(_keyOnboardingSeen) ?? false;

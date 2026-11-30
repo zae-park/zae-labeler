@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
 import '../../../../env.dart';
+import '../../../core/di/providers.dart';
 import '../providers/auth_provider.dart';
 
 /// 로그인 방법을 고르는 대화상자. 로그인되면 true.
@@ -64,6 +65,8 @@ Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
   );
   if (ok != true) return;
   await ref.read(authProvider.notifier).signOut();
+  // 운영 빌드: 로그인 없이 쓰기 선택도 풀고 시작 화면으로
+  await ref.read(userPreferenceServiceProvider).setGuestMode(false);
   if (isProd && context.mounted) Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
 }
 

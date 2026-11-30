@@ -16,3 +16,16 @@ class AutoAdvanceNotifier extends Notifier<bool> {
 }
 
 final autoAdvanceProvider = NotifierProvider<AutoAdvanceNotifier, bool>(AutoAdvanceNotifier.new);
+
+/// 라벨링 화면 첫 사용 팁을 닫았는지. 닫으면 다시 보이지 않습니다.
+class LabelingTipSeenNotifier extends Notifier<bool> {
+  @override
+  bool build() => ref.watch(userPreferenceServiceProvider).labelingTipSeen;
+
+  Future<void> dismiss() async {
+    state = true;
+    await ref.read(userPreferenceServiceProvider).setLabelingTipSeen();
+  }
+}
+
+final labelingTipSeenProvider = NotifierProvider<LabelingTipSeenNotifier, bool>(LabelingTipSeenNotifier.new);

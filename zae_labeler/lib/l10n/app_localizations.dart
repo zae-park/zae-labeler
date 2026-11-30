@@ -1133,6 +1133,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other'**
   String get fileType_other;
+
+  /// No description provided for @splash_tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Label images, time series and JSON right in your browser.'**
+  String get splash_tagline;
+
+  /// No description provided for @splash_continueGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without signing in'**
+  String get splash_continueGuest;
+
+  /// No description provided for @splash_guestInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Without signing in, projects and labels are saved in this browser only.'**
+  String get splash_guestInfo;
+
+  /// No description provided for @splash_conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} is already registered with another sign-in method. Sign in with that method first.'**
+  String splash_conflict(String email);
+
+  /// No description provided for @labeling_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.'**
+  String get labeling_tip;
+
+  /// No description provided for @common_gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get common_gotIt;
 }
 
 class _AppLocalizationsDelegate

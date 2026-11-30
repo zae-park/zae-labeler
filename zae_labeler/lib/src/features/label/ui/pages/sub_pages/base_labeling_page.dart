@@ -75,6 +75,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         final panel = _buildPanel(context, vm, wide: wide);
         return Column(
           children: [
+            const _FirstUseTip(),
             Expanded(
               child: wide
                   ? Row(
@@ -300,5 +301,33 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     } catch (e) {
       if (context.mounted) GlobalAlertManager.show(context, loc.labeling_exportFailed('$e'), type: AlertType.error);
     }
+  }
+}
+
+/// 처음 라벨링할 때만 보이는 단축키 팁. 닫으면 다시 보이지 않습니다.
+class _FirstUseTip extends ConsumerWidget {
+  const _FirstUseTip();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (ref.watch(labelingTipSeenProvider)) return const SizedBox.shrink();
+    final loc = AppLocalizations.of(context)!;
+    final scheme = Theme.of(context).colorScheme;
+    return Material(
+      color: scheme.secondaryContainer,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        child: Row(
+          children: [
+            Icon(Icons.lightbulb_outline, color: scheme.onSecondaryContainer),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(loc.labeling_tip, style: TextStyle(color: scheme.onSecondaryContainer)),
+            ),
+            TextButton(onPressed: () => ref.read(labelingTipSeenProvider.notifier).dismiss(), child: Text(loc.common_gotIt)),
+          ],
+        ),
+      ),
+    );
   }
 }
