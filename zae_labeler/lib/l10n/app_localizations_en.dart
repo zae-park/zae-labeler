@@ -34,8 +34,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashPage_start => 'Click to Start';
 
   @override
-  String get splashPage_error =>
-      'e-mail is already registered. Please try another authentication method.';
+  String get splashPage_error => 'e-mail is already registered. Please try another authentication method.';
 
   @override
   String get splashPage_google => 'Google Login';
@@ -63,8 +62,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectList_title => 'Project List';
 
   @override
-  String get projectList_empty =>
-      'No projects available. Please create a project.';
+  String get projectList_empty => 'No projects available. Please create a project.';
 
   @override
   String get appbar_onboarding => 'Onboarding Again';
@@ -100,8 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_delete => 'Delete';
 
   @override
-  String get projectTile_deleteEnsure =>
-      'Are you sure you want to delete the project?';
+  String get projectTile_deleteEnsure => 'Are you sure you want to delete the project?';
 
   @override
   String get projectTile_deleteMessage => 'Project deleted successfully';
@@ -137,11 +134,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressBar_warning => 'warning';
 
   @override
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  ) {
+  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
     return 'Done: $complete  |  Warning: $warning  |  Incomplete: $incomplete';
   }
 
@@ -177,4 +170,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get message_import_project_success => 'Project imported successfully.';
+
+  @override
+  String get common_retry => 'Retry';
+
+  @override
+  String get common_add => 'Add';
+
+  @override
+  String get app_startFailed => 'The app couldn\'t start.';
+
+  @override
+  String get appbar_theme => 'Theme';
+
+  @override
+  String get appbar_refreshProgress => 'Refresh progress';
+
+  @override
+  String get theme_system => 'System';
+
+  @override
+  String get theme_light => 'Light';
+
+  @override
+  String get theme_dark => 'Dark';
+
+  @override
+  String get mode_singleClassification => 'Single classification';
+
+  @override
+  String get mode_multiClassification => 'Multi classification';
+
+  @override
+  String get mode_crossClassification => 'Cross classification';
+
+  @override
+  String get mode_singleClassSegmentation => 'Segmentation (binary)';
+
+  @override
+  String get mode_multiClassSegmentation => 'Segmentation (multi-class)';
+
+  @override
+  String projectList_loadFailed(String error) {
+    return 'Couldn\'t load projects: $error';
+  }
+
+  @override
+  String projectTile_downloadFailed(String error) {
+    return 'Download failed: $error';
+  }
+
+  @override
+  String get projectTile_shareReady => 'The project is ready to share.';
+
+  @override
+  String projectTile_shareFailed(String error) {
+    return 'Sharing failed: $error';
+  }
+
+  @override
+  String get configPage_className => 'Class name';
+
+  @override
+  String get configPage_selectFiles => 'Select files';
+
+  @override
+  String get configPage_selectDirectory => 'Select data folder';
+
+  @override
+  String get configPage_saving => 'Saving…';
+
+  @override
+  String get configPage_saveFailed => 'The project couldn\'t be saved.';
+
+  @override
+  String configPage_created(String name) {
+    return 'Created project \"$name\".';
+  }
+
+  @override
+  String configPage_updated(String name) {
+    return 'Updated project \"$name\".';
+  }
+
+  @override
+  String get configPage_nameRequired => 'Please enter a project name.';
+
+  @override
+  String get labeling_initFailed => 'Couldn\'t open the labeling screen.';
+
+  @override
+  String get labeling_noData => 'There is no data to label.';
+
+  @override
+  String get labeling_crossNeedsTwo => 'Cross classification needs at least two data items.';
+
+  @override
+  String get labeling_exportZip => 'Download labels (ZIP)';
+
+  @override
+  String get labeling_exportDone => 'Labels exported.';
+
+  @override
+  String labeling_exportFailed(String error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String labeling_position(String position, String name) {
+    return 'Item $position · $name';
+  }
+
+  @override
+  String get segmentation_eraser => 'Eraser';
+
+  @override
+  String get segmentation_clear => 'Clear labels';
+
+  @override
+  String get viewer_noImage => 'No image to show.';
+
+  @override
+  String get viewer_noJson => 'No JSON loaded.';
+
+  @override
+  String get viewer_emptyJson => 'This JSON is empty.';
+
+  @override
+  String get viewer_unsupported => 'This file type isn\'t supported.';
+
+  @override
+  String get notFound_title => 'Page not found';
+
+  @override
+  String get notFound_message => 'This page doesn\'t exist.\nGoing home in 5 seconds.';
+
+  @override
+  String get notFound_goHome => 'Go home now';
+
+  @override
+  String get onboarding_welcome => 'Welcome to ZAE Labeler!';
+
+  @override
+  String get onboarding_project => 'Create a project or import one.';
+
+  @override
+  String get onboarding_label => 'Add data and start labeling.';
 }

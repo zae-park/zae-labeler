@@ -79,7 +79,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pumpAndSettle();
     expect(find.textContaining('b.png'), findsOneWidget);
-    await tester.tap(find.widgetWithText(ElevatedButton, 'dog'));
+    await tester.tap(find.widgetWithText(OutlinedButton, 'dog'));
     await tester.pumpAndSettle();
 
     expect(storage.stored('p1', 'd1')?.label, 'cat');

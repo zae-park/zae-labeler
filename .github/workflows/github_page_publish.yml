@@ -23,7 +23,7 @@ jobs:
 
       - name: Build web (dev mode)
         working-directory: ./zae_labeler
-        run: flutter build web --base-href "/${{ github.event.repository.name }}/" --dart-define=FLAVOR=development
+        run: flutter build web --base-href "/${{ github.event.repository.name }}/" --dart-define=FLAVOR=development --dart-define=GIT_SHA=${{ github.sha }}
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3

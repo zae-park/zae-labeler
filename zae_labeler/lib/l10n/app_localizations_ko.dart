@@ -49,8 +49,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splashPage_guest_guide => '비회원 모드';
 
   @override
-  String get splashPage_guest_message =>
-      '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
+  String get splashPage_guest_message => '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
 
   @override
   String get splashPage_guest_cancel => '아뇨';
@@ -83,7 +82,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_mode => '모드';
 
   @override
-  String get projectTile_label => '레이블링';
+  String get projectTile_label => '라벨링';
 
   @override
   String get projectTile_edit => '수정';
@@ -113,7 +112,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_project_name => '프로젝트 이름';
 
   @override
-  String get configPage_labeling_mode => '레이블링 모드';
+  String get configPage_labeling_mode => '라벨링 모드';
 
   @override
   String get configPage_classes => '클래스';
@@ -134,11 +133,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progressBar_warning => '경고';
 
   @override
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  ) {
+  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
     return '완료: $complete  |  주의: $warning  |  미완료: $incomplete';
   }
 
@@ -174,4 +169,150 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get message_import_project_success => '프로젝트 가져오기에 성공했습니다.';
+
+  @override
+  String get common_retry => '다시 시도';
+
+  @override
+  String get common_add => '추가';
+
+  @override
+  String get app_startFailed => '앱을 시작하지 못했습니다.';
+
+  @override
+  String get appbar_theme => '테마';
+
+  @override
+  String get appbar_refreshProgress => '진행률 새로고침';
+
+  @override
+  String get theme_system => '시스템 설정';
+
+  @override
+  String get theme_light => '라이트';
+
+  @override
+  String get theme_dark => '다크';
+
+  @override
+  String get mode_singleClassification => '단일 분류';
+
+  @override
+  String get mode_multiClassification => '다중 분류';
+
+  @override
+  String get mode_crossClassification => '교차 분류';
+
+  @override
+  String get mode_singleClassSegmentation => '세그멘테이션 (이진)';
+
+  @override
+  String get mode_multiClassSegmentation => '세그멘테이션 (다중 클래스)';
+
+  @override
+  String projectList_loadFailed(String error) {
+    return '프로젝트를 불러오지 못했습니다: $error';
+  }
+
+  @override
+  String projectTile_downloadFailed(String error) {
+    return '다운로드에 실패했습니다: $error';
+  }
+
+  @override
+  String get projectTile_shareReady => '프로젝트 공유 준비가 완료되었습니다.';
+
+  @override
+  String projectTile_shareFailed(String error) {
+    return '프로젝트 공유에 실패했습니다: $error';
+  }
+
+  @override
+  String get configPage_className => '클래스 이름';
+
+  @override
+  String get configPage_selectFiles => '파일 선택';
+
+  @override
+  String get configPage_selectDirectory => '데이터 폴더 선택';
+
+  @override
+  String get configPage_saving => '저장 중…';
+
+  @override
+  String get configPage_saveFailed => '프로젝트를 저장할 수 없습니다.';
+
+  @override
+  String configPage_created(String name) {
+    return '\"$name\" 프로젝트를 만들었습니다.';
+  }
+
+  @override
+  String configPage_updated(String name) {
+    return '\"$name\" 프로젝트를 수정했습니다.';
+  }
+
+  @override
+  String get configPage_nameRequired => '프로젝트 이름을 입력해 주세요.';
+
+  @override
+  String get labeling_initFailed => '라벨링 화면을 열지 못했습니다.';
+
+  @override
+  String get labeling_noData => '라벨링할 데이터가 없습니다.';
+
+  @override
+  String get labeling_crossNeedsTwo => '교차 분류에는 데이터가 2개 이상 필요합니다.';
+
+  @override
+  String get labeling_exportZip => '라벨 ZIP으로 내려받기';
+
+  @override
+  String get labeling_exportDone => '라벨을 내보냈습니다.';
+
+  @override
+  String labeling_exportFailed(String error) {
+    return '내보내기에 실패했습니다: $error';
+  }
+
+  @override
+  String labeling_position(String position, String name) {
+    return '데이터 $position · $name';
+  }
+
+  @override
+  String get segmentation_eraser => '지우개';
+
+  @override
+  String get segmentation_clear => '라벨 초기화';
+
+  @override
+  String get viewer_noImage => '표시할 이미지가 없습니다.';
+
+  @override
+  String get viewer_noJson => '불러온 JSON이 없습니다.';
+
+  @override
+  String get viewer_emptyJson => '비어 있는 JSON입니다.';
+
+  @override
+  String get viewer_unsupported => '지원되지 않는 파일 형식입니다.';
+
+  @override
+  String get notFound_title => '페이지를 찾을 수 없습니다';
+
+  @override
+  String get notFound_message => '존재하지 않는 페이지입니다.\n5초 후 홈으로 이동합니다.';
+
+  @override
+  String get notFound_goHome => '지금 이동하기';
+
+  @override
+  String get onboarding_welcome => 'ZAE Labeler에 오신 걸 환영합니다!';
+
+  @override
+  String get onboarding_project => '프로젝트를 만들거나 불러오세요.';
+
+  @override
+  String get onboarding_label => '데이터를 추가하고 라벨링을 시작하세요.';
 }

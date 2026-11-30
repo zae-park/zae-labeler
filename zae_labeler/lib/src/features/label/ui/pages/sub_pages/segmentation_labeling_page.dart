@@ -1,5 +1,6 @@
 // lib/src/features/label/ui/pages/sub_pages/segmentation_labeling_page.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/common/i18n.dart';
 
 import '../../../view_models/segmentation_labeling_view_model.dart';
 import '../../widgets/segmentation_grid.dart';
@@ -36,12 +37,17 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
               selected: !vm.isErasing && vm.selectedClass == classes[i],
               onSelected: (_) => vm.setSelectedClass(classes[i]),
             ),
-          FilterChip(avatar: const Icon(Icons.auto_fix_normal, size: 18), label: const Text('지우개'), selected: vm.isErasing, onSelected: vm.setErasing),
-          ElevatedButton.icon(
+          FilterChip(
+            avatar: const Icon(Icons.auto_fix_normal, size: 18),
+            label: Text(context.l10n.segmentation_eraser),
+            selected: vm.isErasing,
+            onSelected: vm.setErasing,
+          ),
+          OutlinedButton.icon(
             icon: const Icon(Icons.clear),
-            label: const Text('라벨 초기화'),
+            label: Text(context.l10n.segmentation_clear),
             onPressed: vm.clearLabels,
-            style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
+            style: OutlinedButton.styleFrom(foregroundColor: Theme.of(context).colorScheme.error),
           ),
         ],
       ),

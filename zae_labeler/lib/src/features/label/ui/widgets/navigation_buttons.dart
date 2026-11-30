@@ -1,5 +1,6 @@
 // lib/src/features/label/ui/widgets/navigation_buttons.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/common/i18n.dart';
 
 /// 이전/다음 버튼. 이동이 진행되는 동안 중복 입력을 막습니다.
 class NavigationButtons extends StatefulWidget {
@@ -35,11 +36,17 @@ class _NavigationButtonsState extends State<NavigationButtons> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          ElevatedButton(
+          OutlinedButton.icon(
             onPressed: _isLoading || !widget.hasPrevious ? null : () => _handle(widget.onPrevious),
-            child: _isLoading ? _indicator : const Text('이전'),
+            icon: const Icon(Icons.chevron_left),
+            label: _isLoading ? _indicator : Text(context.l10n.navigation_prev),
           ),
-          ElevatedButton(onPressed: _isLoading || !widget.hasNext ? null : () => _handle(widget.onNext), child: _isLoading ? _indicator : const Text('다음')),
+          FilledButton.icon(
+            onPressed: _isLoading || !widget.hasNext ? null : () => _handle(widget.onNext),
+            icon: const Icon(Icons.chevron_right),
+            iconAlignment: IconAlignment.end,
+            label: _isLoading ? _indicator : Text(context.l10n.navigation_next),
+          ),
         ],
       ),
     );

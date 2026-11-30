@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/views/widgets/labeling_mode_selector.dart';
 
@@ -9,6 +12,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: LabelingModeSelector.dropdown(
             selectedMode: selectedMode,
@@ -33,7 +39,7 @@ void main() {
     await tester.tap(dropdownFinder);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Multi Classification').last);
+    await tester.tap(find.text('Multi classification').last);
     await tester.pumpAndSettle();
 
     expect(selectedMode, LabelingMode.multiClassification); // ✅ 선택된 값이 변경되었는지 확인
@@ -45,6 +51,9 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('en'),
+        localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: StatefulBuilder(
             builder: (context, setState) {
@@ -55,12 +64,32 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Single Classification'), findsOneWidget);
+    expect(find.text('Single classification'), findsOneWidget);
 
     setOuter(() => mode = LabelingMode.crossClassification);
     await tester.pumpAndSettle();
 
-    expect(find.text('Single Classification'), findsNothing);
-    expect(find.text(LabelingMode.crossClassification.displayName), findsOneWidget);
+    expect(find.text('Single classification'), findsNothing);
+    expect(find.text('Cross classification'), findsOneWidget);
+  });
+
+  testWidgets('모드 이름은 앱 언어로 표시된다', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('ko'),
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: LabelingModeSelector.dropdown(selectedMode: LabelingMode.crossClassification, onModeChanged: (_) {}),
+        ),
+      ),
+    );
+    expect(find.text('교차 분류'), findsOneWidget);
+    expect(find.text('라벨링 모드'), findsOneWidget);
   });
 }

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/common/i18n.dart';
 
 import 'dart:typed_data';
 import 'dart:convert';
@@ -36,7 +37,7 @@ class ImageViewer extends StatelessWidget {
   Widget build(BuildContext context) {
     final bytes = imageBytes ?? _safeDecode(base64String);
     if (bytes == null) {
-      return const Center(child: Text('No image data available.'));
+      return Center(child: Text(context.l10n.viewer_noImage));
     }
     return Padding(
       padding: const EdgeInsets.all(8.0),

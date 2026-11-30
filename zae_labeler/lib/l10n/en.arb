@@ -60,5 +60,101 @@
     "select_directory": "Select Directory",
     "upload_file": "Upload File",
     "message_import_project_failed": "Failed to import project.",
-    "message_import_project_success": "Project imported successfully."
+    "message_import_project_success": "Project imported successfully.",
+    "common_retry": "Retry",
+    "common_add": "Add",
+    "app_startFailed": "The app couldn't start.",
+    "appbar_theme": "Theme",
+    "appbar_refreshProgress": "Refresh progress",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "mode_singleClassification": "Single classification",
+    "mode_multiClassification": "Multi classification",
+    "mode_crossClassification": "Cross classification",
+    "mode_singleClassSegmentation": "Segmentation (binary)",
+    "mode_multiClassSegmentation": "Segmentation (multi-class)",
+    "projectList_loadFailed": "Couldn't load projects: {error}",
+    "@projectList_loadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "projectTile_downloadFailed": "Download failed: {error}",
+    "@projectTile_downloadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "projectTile_shareReady": "The project is ready to share.",
+    "projectTile_shareFailed": "Sharing failed: {error}",
+    "@projectTile_shareFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "configPage_className": "Class name",
+    "configPage_selectFiles": "Select files",
+    "configPage_selectDirectory": "Select data folder",
+    "configPage_saving": "Saving…",
+    "configPage_saveFailed": "The project couldn't be saved.",
+    "configPage_created": "Created project \"{name}\".",
+    "@configPage_created": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "configPage_updated": "Updated project \"{name}\".",
+    "@configPage_updated": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "configPage_nameRequired": "Please enter a project name.",
+    "labeling_initFailed": "Couldn't open the labeling screen.",
+    "labeling_noData": "There is no data to label.",
+    "labeling_crossNeedsTwo": "Cross classification needs at least two data items.",
+    "labeling_exportZip": "Download labels (ZIP)",
+    "labeling_exportDone": "Labels exported.",
+    "labeling_exportFailed": "Export failed: {error}",
+    "@labeling_exportFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "labeling_position": "Item {position} · {name}",
+    "@labeling_position": {
+        "placeholders": {
+            "position": {
+                "type": "String"
+            },
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "segmentation_eraser": "Eraser",
+    "segmentation_clear": "Clear labels",
+    "viewer_noImage": "No image to show.",
+    "viewer_noJson": "No JSON loaded.",
+    "viewer_emptyJson": "This JSON is empty.",
+    "viewer_unsupported": "This file type isn't supported.",
+    "notFound_title": "Page not found",
+    "notFound_message": "This page doesn't exist.\nGoing home in 5 seconds.",
+    "notFound_goHome": "Go home now",
+    "onboarding_welcome": "Welcome to ZAE Labeler!",
+    "onboarding_project": "Create a project or import one.",
+    "onboarding_label": "Add data and start labeling."
 }

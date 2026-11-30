@@ -1,5 +1,6 @@
 // lib/src/views/dialogs/onboarding_dialog.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/common/i18n.dart';
 
 class OnboardingDialog extends StatefulWidget {
   const OnboardingDialog({super.key});
@@ -10,11 +11,12 @@ class OnboardingDialog extends StatefulWidget {
 
 class _OnboardingDialogState extends State<OnboardingDialog> {
   final PageController _pageController = PageController();
-  final List<String> _pages = ["👋 ZAE Labeler에 오신 걸 환영합니다!", "📁 프로젝트를 생성하거나 불러오세요.", "🧠 데이터를 업로드하고 라벨링을 시작하세요."];
+  static const _icons = [Icons.waving_hand_outlined, Icons.folder_open_outlined, Icons.label_outline];
+  List<String> _pages(BuildContext context) => [context.l10n.onboarding_welcome, context.l10n.onboarding_project, context.l10n.onboarding_label];
   int _currentPage = 0;
 
   void _nextPage() {
-    if (_currentPage < _pages.length - 1) {
+    if (_currentPage < _icons.length - 1) {
       _pageController.nextPage(duration: const Duration(milliseconds: 300), curve: Curves.ease);
     } else {
       Navigator.of(context).pop(); // 종료
@@ -41,16 +43,17 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
               Expanded(
                 child: PageView.builder(
                   controller: _pageController,
-                  itemCount: _pages.length,
+                  itemCount: _icons.length,
                   onPageChanged: (index) => setState(() => _currentPage = index),
                   itemBuilder: (context, index) => Padding(
                     padding: const EdgeInsets.all(24.0),
-                    child: Center(
-                      child: Text(
-                        _pages[index],
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                      ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(_icons[index], size: 40, color: Theme.of(context).colorScheme.primary),
+                        const SizedBox(height: 16),
+                        Text(_pages(context)[index], textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleLarge),
+                      ],
                     ),
                   ),
                 ),
@@ -61,13 +64,13 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween, // 또는 spaceEvenly
                   children: [
                     Text(
-                      "${_currentPage + 1} / ${_pages.length}",
-                      style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.bold),
+                      "${_currentPage + 1} / ${_icons.length}",
+                      style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontWeight: FontWeight.bold),
                     ),
                     Row(
                       children: [
                         if (_currentPage != 0) IconButton(icon: const Icon(Icons.arrow_back), onPressed: _previousPage),
-                        IconButton(icon: Icon((_currentPage != _pages.length - 1) ? Icons.arrow_forward : Icons.check), onPressed: _nextPage),
+                        IconButton(icon: Icon((_currentPage != _icons.length - 1) ? Icons.arrow_forward : Icons.check), onPressed: _nextPage),
                       ],
                     ),
                   ],

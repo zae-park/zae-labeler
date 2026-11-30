@@ -19,6 +19,9 @@ import 'bootstrap.dart';
 import 'src/core/di/providers.dart';
 import 'src/features/auth/providers/auth_provider.dart';
 import 'src/features/locale/providers/locale_provider.dart';
+import 'src/features/settings/providers/theme_mode_provider.dart';
+import 'common/widgets/dev_build_badge.dart';
+import 'theme/app_theme.dart';
 
 class ZaeLabeler extends StatefulWidget {
   final Locale systemLocale;
@@ -29,7 +32,7 @@ class ZaeLabeler extends StatefulWidget {
 }
 
 class _ZaeLabelerState extends State<ZaeLabeler> {
-  late final Future<BootstrapResult> _boot;
+  late Future<BootstrapResult> _boot;
 
   @override
   void initState() {
@@ -43,13 +46,23 @@ class _ZaeLabelerState extends State<ZaeLabeler> {
       future: _boot,
       builder: (context, snap) {
         if (snap.connectionState != ConnectionState.done) {
-          return const MaterialApp(
-            home: Scaffold(body: Center(child: CircularProgressIndicator())),
+          return MaterialApp(
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
+            home: const Scaffold(body: Center(child: CircularProgressIndicator())),
           );
         }
         if (snap.hasError) {
           return MaterialApp(
-            home: Scaffold(body: Center(child: Text('Failed to start: ${snap.error}'))),
+            theme: AppTheme.light(),
+            darkTheme: AppTheme.dark(),
+            locale: widget.systemLocale,
+            supportedLocales: [for (final code in supportedLanguageCodes) Locale(code)],
+            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+            home: _StartFailed(
+              error: snap.error!,
+              onRetry: () => setState(() => _boot = bootstrap(systemLocale: widget.systemLocale)),
+            ),
           );
         }
         return ProviderScope(overrides: snap.data!.overrides, child: const _App());
@@ -66,10 +79,14 @@ class _App extends ConsumerWidget {
     // ✅ Auth ↔ Storage 핫스왑 구독 유지
     ref.watch(authStorageSyncProvider);
     final locale = ref.watch(localeProvider);
+    final themeMode = ref.watch(themeModeProvider);
 
     return MaterialApp(
       title: 'ZAE Labeler',
-      theme: ThemeData(primarySwatch: Colors.blue),
+      theme: AppTheme.light(),
+      darkTheme: AppTheme.dark(),
+      themeMode: themeMode,
+      builder: (context, child) => DevBuildBadge(child: child ?? const SizedBox.shrink()),
 
       // 🌐 로케일
       locale: locale,
@@ -84,6 +101,42 @@ class _App extends ConsumerWidget {
       // 🧭 라우팅 (가드 판단 시점의 로그인 상태를 읽음)
       onGenerateRoute: (settings) => AppRouter.onGenerateRoute(settings, isSignedIn: ref.read(authProvider).isSignedIn),
       onUnknownRoute: (settings) => AppRouter.onGenerateRoute(settings, isSignedIn: ref.read(authProvider).isSignedIn),
+    );
+  }
+}
+
+/// 부팅 실패 화면: 원인과 다시 시도 버튼.
+class _StartFailed extends StatelessWidget {
+  final Object error;
+  final VoidCallback onRetry;
+
+  const _StartFailed({required this.error, required this.onRetry});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    return Scaffold(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
+                const SizedBox(height: 16),
+                Text(l.app_startFailed, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
+                const SizedBox(height: 8),
+                SelectableText('$error', style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
+                const SizedBox(height: 24),
+                FilledButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh), label: Text(l.common_retry)),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

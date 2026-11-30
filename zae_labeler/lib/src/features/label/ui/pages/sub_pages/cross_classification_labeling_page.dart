@@ -1,5 +1,6 @@
 // lib/src/features/label/ui/pages/sub_pages/cross_classification_labeling_page.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/common/i18n.dart';
 
 import '../../../view_models/classification_labeling_view_model.dart';
 import '../../widgets/classification_label_selector.dart';
@@ -12,7 +13,7 @@ class CrossClassificationLabelingPage extends BaseLabelingPage<CrossClassificati
   @override
   Widget buildViewer(BuildContext context, CrossClassificationLabelingViewModel vm) {
     if (vm.currentPair == null) {
-      return const Center(child: Text('교차 분류에는 데이터가 2개 이상 필요합니다.'));
+      return Center(child: Text(context.l10n.labeling_crossNeedsTwo));
     }
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     return Row(

@@ -13,6 +13,7 @@ import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../views/dialogs/onboarding_dialog.dart';
 import '../../../locale/providers/locale_provider.dart';
+import '../../../settings/providers/theme_mode_provider.dart';
 import '../../providers/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
@@ -64,13 +65,24 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         title: loc.projectList_title,
         actions: [
           IconButton(icon: const Icon(Icons.help), tooltip: context.l10n.appbar_onboarding, onPressed: _showOnboarding),
-          IconButton(tooltip: '진행률 새로고침', icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(projectSummaryProvider)),
+          IconButton(tooltip: loc.appbar_refreshProgress, icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(projectSummaryProvider)),
           IconButton(icon: const Icon(Icons.sync), tooltip: context.l10n.appbar_refresh, onPressed: () => ref.read(projectListProvider.notifier).reload()),
           PopupMenuButton<String>(
             onSelected: (value) => ref.read(localeProvider.notifier).changeLocale(value),
             itemBuilder: (context) => const [PopupMenuItem(value: 'en', child: Text('English')), PopupMenuItem(value: 'ko', child: Text('한국어'))],
             icon: const Icon(Icons.language),
             tooltip: context.l10n.appbar_language,
+          ),
+          PopupMenuButton<ThemeMode>(
+            onSelected: (mode) => ref.read(themeModeProvider.notifier).set(mode),
+            initialValue: ref.watch(themeModeProvider),
+            itemBuilder: (context) => [
+              PopupMenuItem(value: ThemeMode.system, child: Text(loc.theme_system)),
+              PopupMenuItem(value: ThemeMode.light, child: Text(loc.theme_light)),
+              PopupMenuItem(value: ThemeMode.dark, child: Text(loc.theme_dark)),
+            ],
+            icon: const Icon(Icons.brightness_6_outlined),
+            tooltip: loc.appbar_theme,
           ),
           IconButton(
             icon: const Icon(Icons.add),
@@ -92,9 +104,13 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('프로젝트를 불러오지 못했습니다: $e', textAlign: TextAlign.center),
+              Text(loc.projectList_loadFailed('$e'), textAlign: TextAlign.center),
               const SizedBox(height: 12),
-              ElevatedButton(onPressed: () => ref.read(projectListProvider.notifier).reload(), child: const Text('다시 시도')),
+              FilledButton.icon(
+                onPressed: () => ref.read(projectListProvider.notifier).reload(),
+                icon: const Icon(Icons.refresh),
+                label: Text(loc.common_retry),
+              ),
             ],
           ),
         ),

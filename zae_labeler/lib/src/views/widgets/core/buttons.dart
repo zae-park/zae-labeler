@@ -1,22 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-class AppButton extends StatelessWidget {
-  final IconData? icon;
-  final String? label;
-  final VoidCallback onPressed;
-
-  const AppButton({super.key, this.icon, this.label, required this.onPressed});
-
-  /// Factorys
-  factory AppButton.home({required VoidCallback onPressed}) => AppButton(icon: Icons.home, onPressed: onPressed);
-  factory AppButton.settings({required VoidCallback onPressed}) => AppButton(icon: Icons.settings, onPressed: onPressed);
-  factory AppButton.save({required VoidCallback onPressed}) => AppButton(icon: Icons.save, onPressed: onPressed);
-  factory AppButton.cancel({required VoidCallback onPressed}) => AppButton(icon: Icons.cancel, onPressed: onPressed);
-
-  @override
-  Widget build(BuildContext context) => IconButton(icon: Icon(icon), tooltip: label, onPressed: onPressed);
-}
-
+/// 분류 라벨 버튼. 선택되면 강조(Filled), 아니면 외곽선(Outlined)으로 그립니다.
 class LabelButton extends StatelessWidget {
   final bool isSelected;
   final VoidCallback onPressedFunc;
@@ -25,10 +9,8 @@ class LabelButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(backgroundColor: isSelected ? Colors.blueAccent : null),
-      onPressed: onPressedFunc,
-      child: Text(label),
-    );
+    return isSelected
+        ? FilledButton.icon(onPressed: onPressedFunc, icon: const Icon(Icons.check, size: 18), label: Text(label))
+        : OutlinedButton(onPressed: onPressedFunc, child: Text(label));
   }
 }
