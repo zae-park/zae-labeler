@@ -7,17 +7,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
-import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../views/dialogs/onboarding_dialog.dart';
-import '../../../locale/providers/locale_provider.dart';
-import '../../../settings/providers/theme_mode_provider.dart';
+import '../../../auth/ui/account_actions.dart';
+import '../../../settings/ui/settings_page.dart';
 import '../../providers/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
 
+enum ProjectSort { original, name }
+
+/// 홈: 프로젝트 목록.
+/// - 앱바: 검색, 정렬, 가져오기, 계정 메뉴(로그인·설정·도움말)
+/// - 새 프로젝트는 플로팅 버튼, 당겨서 새로고침
+/// - 넓은 화면은 여러 열로 배치
 class ProjectListPage extends ConsumerStatefulWidget {
   const ProjectListPage({super.key});
 
@@ -26,6 +31,10 @@ class ProjectListPage extends ConsumerStatefulWidget {
 }
 
 class _ProjectListPageState extends ConsumerState<ProjectListPage> {
+  final _search = TextEditingController();
+  bool _searching = false;
+  ProjectSort _sort = ProjectSort.original;
+
   @override
   void initState() {
     super.initState();
@@ -34,11 +43,32 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     }
   }
 
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
   Future<void> _showOnboarding() async {
     if (!mounted) return;
     await showDialog(context: context, barrierDismissible: true, builder: (_) => const OnboardingDialog());
     await ref.read(userPreferenceServiceProvider).setHasSeenOnboarding(true);
   }
+
+  Future<void> _refresh() async {
+    await ref.read(projectListProvider.notifier).reload();
+    ref.invalidate(projectSummaryProvider);
+  }
+
+  void _createProject() => Navigator.push(context, MaterialPageRoute(builder: (_) => const ConfigureProjectPage(project: null)));
+
+  void _openSettings() => Navigator.push(
+    context,
+    MaterialPageRoute(
+      settings: const RouteSettings(name: '/settings'),
+      builder: (_) => const SettingsPage(),
+    ),
+  );
 
   Future<void> _importProject() async {
     try {
@@ -55,64 +85,155 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     }
   }
 
+  List<Project> _visible(List<Project> all) {
+    final q = _search.text.trim().toLowerCase();
+    final list = q.isEmpty ? [...all] : all.where((p) => p.name.toLowerCase().contains(q)).toList();
+    if (_sort == ProjectSort.name) list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    return list;
+  }
+
+  PreferredSizeWidget _appBar(BuildContext context) {
+    final l = context.l10n;
+    return AppBar(
+      title: _searching
+          ? TextField(
+              controller: _search,
+              autofocus: true,
+              decoration: InputDecoration(hintText: l.projectList_search, border: InputBorder.none),
+              onChanged: (_) => setState(() {}),
+            )
+          : Text(l.projectList_title),
+      actions: [
+        IconButton(
+          tooltip: l.projectList_search,
+          icon: Icon(_searching ? Icons.close : Icons.search),
+          onPressed: () => setState(() {
+            _searching = !_searching;
+            if (!_searching) _search.clear();
+          }),
+        ),
+        PopupMenuButton<ProjectSort>(
+          tooltip: l.projectList_sort,
+          icon: const Icon(Icons.sort),
+          initialValue: _sort,
+          onSelected: (s) => setState(() => _sort = s),
+          itemBuilder: (_) => [
+            PopupMenuItem(value: ProjectSort.original, child: Text(l.sort_default)),
+            PopupMenuItem(value: ProjectSort.name, child: Text(l.sort_name)),
+          ],
+        ),
+        IconButton(tooltip: l.appbar_refresh, icon: const Icon(Icons.refresh), onPressed: _refresh),
+        IconButton(tooltip: l.appbar_project_import, icon: const Icon(Icons.file_upload_outlined), onPressed: _importProject),
+        AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding),
+        const SizedBox(width: 8),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final loc = AppLocalizations.of(context)!;
+    final l = context.l10n;
     final projects = ref.watch(projectListProvider);
 
     return Scaffold(
-      appBar: AppHeader(
-        title: loc.projectList_title,
-        actions: [
-          IconButton(icon: const Icon(Icons.help), tooltip: context.l10n.appbar_onboarding, onPressed: _showOnboarding),
-          IconButton(tooltip: loc.appbar_refreshProgress, icon: const Icon(Icons.refresh), onPressed: () => ref.invalidate(projectSummaryProvider)),
-          IconButton(icon: const Icon(Icons.sync), tooltip: context.l10n.appbar_refresh, onPressed: () => ref.read(projectListProvider.notifier).reload()),
-          PopupMenuButton<String>(
-            onSelected: (value) => ref.read(localeProvider.notifier).changeLocale(value),
-            itemBuilder: (context) => const [PopupMenuItem(value: 'en', child: Text('English')), PopupMenuItem(value: 'ko', child: Text('한국어'))],
-            icon: const Icon(Icons.language),
-            tooltip: context.l10n.appbar_language,
-          ),
-          PopupMenuButton<ThemeMode>(
-            onSelected: (mode) => ref.read(themeModeProvider.notifier).set(mode),
-            initialValue: ref.watch(themeModeProvider),
-            itemBuilder: (context) => [
-              PopupMenuItem(value: ThemeMode.system, child: Text(loc.theme_system)),
-              PopupMenuItem(value: ThemeMode.light, child: Text(loc.theme_light)),
-              PopupMenuItem(value: ThemeMode.dark, child: Text(loc.theme_dark)),
-            ],
-            icon: const Icon(Icons.brightness_6_outlined),
-            tooltip: loc.appbar_theme,
-          ),
-          IconButton(
-            icon: const Icon(Icons.add),
-            tooltip: loc.appbar_project_create,
-            onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ConfigureProjectPage(project: null))),
-          ),
-          IconButton(icon: const Icon(Icons.file_upload), tooltip: context.l10n.appbar_project_import, onPressed: _importProject),
-        ],
-      ),
+      appBar: _appBar(context),
+      floatingActionButton: FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
       body: projects.when(
-        data: (list) => list.isEmpty
-            ? Center(child: Text(context.l10n.projectList_empty))
-            : ListView.builder(
-                itemCount: list.length,
-                itemBuilder: (context, index) => ProjectTile(key: ValueKey(list[index].id), project: list[index]),
-              ),
+        data: (all) {
+          if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
+          final list = _visible(all);
+          if (list.isEmpty) return Center(child: Text(l.projectList_noMatch(_search.text.trim())));
+          return RefreshIndicator(
+            onRefresh: _refresh,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                const padding = EdgeInsets.fromLTRB(16, 8, 16, 96);
+                if (constraints.maxWidth < 760) {
+                  return ListView.separated(
+                    padding: padding,
+                    itemCount: list.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (_, i) => ProjectTile(key: ValueKey(list[i].id), project: list[i]),
+                  );
+                }
+                // 넓은 화면: 한 줄에 여러 카드. 카드 높이는 내용에 맞추고 같은 줄끼리 맞춥니다.
+                final columns = ((constraints.maxWidth - 32) / 400).floor().clamp(2, 4);
+                final rows = (list.length / columns).ceil();
+                return ListView.separated(
+                  padding: padding,
+                  itemCount: rows,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (_, r) => IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var c = 0; c < columns; c++) ...[
+                          if (c > 0) const SizedBox(width: 12),
+                          Expanded(
+                            child: r * columns + c < list.length
+                                ? ProjectTile(key: ValueKey(list[r * columns + c].id), project: list[r * columns + c])
+                                : const SizedBox.shrink(),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          );
+        },
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => Center(
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(loc.projectList_loadFailed('$e'), textAlign: TextAlign.center),
+              Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
               const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: () => ref.read(projectListProvider.notifier).reload(),
-                icon: const Icon(Icons.refresh),
-                label: Text(loc.common_retry),
-              ),
+              FilledButton.icon(onPressed: () => ref.read(projectListProvider.notifier).reload(), icon: const Icon(Icons.refresh), label: Text(l.common_retry)),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  final VoidCallback onCreate;
+  final VoidCallback onImport;
+  const _EmptyState({required this.onCreate, required this.onImport});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.folder_open_outlined, size: 64, color: theme.colorScheme.primary),
+            const SizedBox(height: 16),
+            Text(l.projectList_emptyTitle, style: theme.textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(
+              l.projectList_emptyBody,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 24),
+            Wrap(
+              spacing: 12,
+              runSpacing: 12,
+              alignment: WrapAlignment.center,
+              children: [
+                FilledButton.icon(onPressed: onCreate, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
+                OutlinedButton.icon(onPressed: onImport, icon: const Icon(Icons.file_upload_outlined), label: Text(l.appbar_project_import)),
+              ],
+            ),
+          ],
         ),
       ),
     );

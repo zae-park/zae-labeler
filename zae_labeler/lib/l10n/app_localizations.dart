@@ -833,6 +833,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear every label on this item?'**
   String get segmentation_clearConfirm;
+
+  /// No description provided for @projectList_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get projectList_new;
+
+  /// No description provided for @projectList_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search projects'**
+  String get projectList_search;
+
+  /// No description provided for @projectList_sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get projectList_sort;
+
+  /// No description provided for @sort_default.
+  ///
+  /// In en, this message translates to:
+  /// **'Default order'**
+  String get sort_default;
+
+  /// No description provided for @sort_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sort_name;
+
+  /// No description provided for @projectList_noMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects match \"{query}\".'**
+  String projectList_noMatch(String query);
+
+  /// No description provided for @projectList_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet'**
+  String get projectList_emptyTitle;
+
+  /// No description provided for @projectList_emptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project to start labeling, or import a project file.'**
+  String get projectList_emptyBody;
+
+  /// No description provided for @projectTile_dataCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String projectTile_dataCount(int count);
+
+  /// No description provided for @projectTile_classCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} classes'**
+  String projectTile_classCount(int count);
+
+  /// No description provided for @projectTile_more.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get projectTile_more;
+
+  /// No description provided for @projectTile_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{complete} / {total} done'**
+  String projectTile_progress(int complete, int total);
+
+  /// No description provided for @account_signedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get account_signedOut;
+
+  /// No description provided for @account_localOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects are saved on this device only.'**
+  String get account_localOnly;
+
+  /// No description provided for @account_syncInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync projects and labels across devices. Data files stay on each device.'**
+  String get account_syncInfo;
+
+  /// No description provided for @account_signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get account_signIn;
+
+  /// No description provided for @account_signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get account_signOut;
+
+  /// No description provided for @account_signOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out? Projects saved to your account stay there.'**
+  String get account_signOutConfirm;
+
+  /// No description provided for @account_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get account_google;
+
+  /// No description provided for @account_github.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with GitHub'**
+  String get account_github;
+
+  /// No description provided for @account_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account_menu;
+
+  /// No description provided for @settings_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings_title;
+
+  /// No description provided for @settings_appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settings_appearance;
+
+  /// No description provided for @settings_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settings_language;
+
+  /// No description provided for @settings_labeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeling'**
+  String get settings_labeling;
+
+  /// No description provided for @settings_about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settings_about;
+
+  /// No description provided for @settings_build.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get settings_build;
+
+  /// No description provided for @settings_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the welcome guide again'**
+  String get settings_help;
 }
 
 class _AppLocalizationsDelegate

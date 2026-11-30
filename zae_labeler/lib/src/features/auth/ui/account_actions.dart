@@ -1,0 +1,154 @@
+// lib/src/features/auth/ui/account_actions.dart
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:zae_labeler/common/i18n.dart';
+
+import '../../../../env.dart';
+import '../providers/auth_provider.dart';
+
+/// 로그인 방법을 고르는 대화상자. 로그인되면 true.
+Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
+  final l = context.l10n;
+  final result = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) {
+      Future<void> run(Future<void> Function() signIn) async {
+        await signIn();
+        if (dialogContext.mounted) Navigator.pop(dialogContext, ref.read(authProvider).isSignedIn);
+      }
+
+      return AlertDialog(
+        title: Text(l.account_signIn),
+        content: SizedBox(
+          width: 360,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.account_syncInfo),
+              const SizedBox(height: 20),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.g_mobiledata, size: 28),
+                label: Text(l.account_google),
+                onPressed: () => run(ref.read(authProvider.notifier).signInWithGoogle),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.code),
+                label: Text(l.account_github),
+                onPressed: () => run(ref.read(authProvider.notifier).signInWithGitHub),
+              ),
+            ],
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(l.common_cancel))],
+      );
+    },
+  );
+  return result ?? false;
+}
+
+/// 로그아웃 확인 후 로그아웃합니다. 운영 빌드는 로그인 화면으로 돌아갑니다.
+Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
+  final l = context.l10n;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      content: Text(l.account_signOutConfirm),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
+        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.account_signOut)),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  await ref.read(authProvider.notifier).signOut();
+  if (isProd && context.mounted) Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
+}
+
+/// 계정 아바타: 로그인했으면 이름 첫 글자, 아니면 사람 아이콘.
+class AccountAvatar extends StatelessWidget {
+  final AuthState auth;
+  final double radius;
+  const AccountAvatar({super.key, required this.auth, this.radius = 16});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final name = auth.userName.isNotEmpty ? auth.userName : auth.userEmail;
+    return CircleAvatar(
+      radius: radius,
+      backgroundColor: auth.isSignedIn ? scheme.primaryContainer : scheme.surfaceContainerHighest,
+      foregroundColor: auth.isSignedIn ? scheme.onPrimaryContainer : scheme.onSurfaceVariant,
+      child: auth.isSignedIn && name.isNotEmpty
+          ? Text(
+              name.characters.first.toUpperCase(),
+              style: TextStyle(fontSize: radius * 0.9, fontWeight: FontWeight.w600),
+            )
+          : Icon(Icons.person_outline, size: radius * 1.2),
+    );
+  }
+}
+
+enum _AccountAction { signIn, signOut, settings, help }
+
+/// 앱바 오른쪽 계정 메뉴: 로그인 상태, 로그인/로그아웃, 설정, 도움말.
+class AccountMenuButton extends ConsumerWidget {
+  final VoidCallback onOpenSettings;
+  final VoidCallback onShowHelp;
+
+  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final auth = ref.watch(authProvider);
+    final theme = Theme.of(context);
+    return PopupMenuButton<_AccountAction>(
+      tooltip: l.account_menu,
+      icon: AccountAvatar(auth: auth),
+      onSelected: (action) async {
+        switch (action) {
+          case _AccountAction.signIn:
+            await showSignInDialog(context, ref);
+          case _AccountAction.signOut:
+            await confirmSignOut(context, ref);
+          case _AccountAction.settings:
+            onOpenSettings();
+          case _AccountAction.help:
+            onShowHelp();
+        }
+      },
+      itemBuilder: (context) => [
+        PopupMenuItem<_AccountAction>(
+          enabled: false,
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: AccountAvatar(auth: auth, radius: 18),
+            title: Text(auth.isSignedIn ? (auth.userName.isNotEmpty ? auth.userName : auth.userEmail) : l.account_signedOut, style: theme.textTheme.titleSmall),
+            subtitle: Text(auth.isSignedIn ? auth.userEmail : l.account_localOnly, style: theme.textTheme.bodySmall),
+          ),
+        ),
+        const PopupMenuDivider(),
+        auth.isSignedIn
+            ? PopupMenuItem(
+                value: _AccountAction.signOut,
+                child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout), title: Text(l.account_signOut)),
+              )
+            : PopupMenuItem(
+                value: _AccountAction.signIn,
+                child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.login), title: Text(l.account_signIn)),
+              ),
+        PopupMenuItem(
+          value: _AccountAction.settings,
+          child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.settings_outlined), title: Text(l.settings_title)),
+        ),
+        PopupMenuItem(
+          value: _AccountAction.help,
+          child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.help_outline), title: Text(l.settings_help)),
+        ),
+      ],
+    );
+  }
+}

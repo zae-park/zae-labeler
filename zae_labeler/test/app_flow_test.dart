@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
@@ -20,6 +21,7 @@ import 'package:zae_labeler/src/features/project/providers/project_providers.dar
 import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
 import 'package:zae_labeler/src/features/project/ui/pages/project_list_page.dart';
 
+import 'support/fake_auth.dart';
 import 'support/in_memory_storage_helper.dart';
 
 /// 유효한 1×1 PNG (웹 테스트는 실제로 이미지를 디코딩합니다)
@@ -55,6 +57,7 @@ void main() {
           storageHelperProvider.overrideWithValue(storage),
           localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
           sharedPreferencesProvider.overrideWithValue(prefs),
+          authProvider.overrideWith(FakeAuth.new),
         ],
         child: const MaterialApp(
           localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
@@ -93,7 +96,9 @@ void main() {
     expect(summary.complete, 2);
     expect(summary.total, 2);
 
-    // 편집 → 이름 변경 → 확정
+    // 편집(⋮ 메뉴) → 이름 변경 → 확정
+    await tester.tap(find.byTooltip('More actions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Edit'));
     await tester.pumpAndSettle();
     expect(find.byType(ConfigureProjectPage), findsOneWidget);
@@ -106,13 +111,15 @@ void main() {
     expect(storage.projects.single.name, 'Cats & Dogs');
     expect(storage.stored('p1', 'd1')?.label, 'cat', reason: '이름 변경은 라벨을 건드리지 않음');
 
-    // 삭제
+    // 삭제(⋮ 메뉴)
+    await tester.tap(find.byTooltip('More actions'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Delete')).last);
     await tester.pumpAndSettle();
 
-    expect(find.text('No projects available. Please create a project.'), findsOneWidget);
+    expect(find.text('No projects yet'), findsOneWidget);
     expect(storage.projects, isEmpty);
     expect(storage.stored('p1', 'd1'), isNull);
 

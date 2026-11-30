@@ -400,4 +400,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_clearConfirm => 'Clear every label on this item?';
+
+  @override
+  String get projectList_new => 'New project';
+
+  @override
+  String get projectList_search => 'Search projects';
+
+  @override
+  String get projectList_sort => 'Sort';
+
+  @override
+  String get sort_default => 'Default order';
+
+  @override
+  String get sort_name => 'Name';
+
+  @override
+  String projectList_noMatch(String query) {
+    return 'No projects match \"$query\".';
+  }
+
+  @override
+  String get projectList_emptyTitle => 'No projects yet';
+
+  @override
+  String get projectList_emptyBody =>
+      'Create a project to start labeling, or import a project file.';
+
+  @override
+  String projectTile_dataCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String projectTile_classCount(int count) {
+    return '$count classes';
+  }
+
+  @override
+  String get projectTile_more => 'More actions';
+
+  @override
+  String projectTile_progress(int complete, int total) {
+    return '$complete / $total done';
+  }
+
+  @override
+  String get account_signedOut => 'Not signed in';
+
+  @override
+  String get account_localOnly => 'Projects are saved on this device only.';
+
+  @override
+  String get account_syncInfo =>
+      'Sign in to sync projects and labels across devices. Data files stay on each device.';
+
+  @override
+  String get account_signIn => 'Sign in';
+
+  @override
+  String get account_signOut => 'Sign out';
+
+  @override
+  String get account_signOutConfirm =>
+      'Sign out? Projects saved to your account stay there.';
+
+  @override
+  String get account_google => 'Continue with Google';
+
+  @override
+  String get account_github => 'Continue with GitHub';
+
+  @override
+  String get account_menu => 'Account';
+
+  @override
+  String get settings_title => 'Settings';
+
+  @override
+  String get settings_appearance => 'Appearance';
+
+  @override
+  String get settings_language => 'Language';
+
+  @override
+  String get settings_labeling => 'Labeling';
+
+  @override
+  String get settings_about => 'About';
+
+  @override
+  String get settings_build => 'Build';
+
+  @override
+  String get settings_help => 'Show the welcome guide again';
 }

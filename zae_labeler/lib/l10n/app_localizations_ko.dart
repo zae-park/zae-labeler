@@ -395,4 +395,97 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get segmentation_clearConfirm => '이 항목의 라벨을 모두 지울까요?';
+
+  @override
+  String get projectList_new => '새 프로젝트';
+
+  @override
+  String get projectList_search => '프로젝트 검색';
+
+  @override
+  String get projectList_sort => '정렬';
+
+  @override
+  String get sort_default => '기본 순서';
+
+  @override
+  String get sort_name => '이름순';
+
+  @override
+  String projectList_noMatch(String query) {
+    return '\"$query\"와 일치하는 프로젝트가 없습니다.';
+  }
+
+  @override
+  String get projectList_emptyTitle => '아직 프로젝트가 없습니다';
+
+  @override
+  String get projectList_emptyBody => '프로젝트를 만들어 라벨링을 시작하거나, 프로젝트 파일을 가져오세요.';
+
+  @override
+  String projectTile_dataCount(int count) {
+    return '데이터 $count개';
+  }
+
+  @override
+  String projectTile_classCount(int count) {
+    return '클래스 $count개';
+  }
+
+  @override
+  String get projectTile_more => '더 보기';
+
+  @override
+  String projectTile_progress(int complete, int total) {
+    return '$complete / $total 완료';
+  }
+
+  @override
+  String get account_signedOut => '로그인하지 않음';
+
+  @override
+  String get account_localOnly => '프로젝트가 이 기기에만 저장됩니다.';
+
+  @override
+  String get account_syncInfo =>
+      '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
+
+  @override
+  String get account_signIn => '로그인';
+
+  @override
+  String get account_signOut => '로그아웃';
+
+  @override
+  String get account_signOutConfirm => '로그아웃할까요? 계정에 저장된 프로젝트는 그대로 남습니다.';
+
+  @override
+  String get account_google => 'Google로 계속';
+
+  @override
+  String get account_github => 'GitHub로 계속';
+
+  @override
+  String get account_menu => '계정';
+
+  @override
+  String get settings_title => '설정';
+
+  @override
+  String get settings_appearance => '화면';
+
+  @override
+  String get settings_language => '언어';
+
+  @override
+  String get settings_labeling => '라벨링';
+
+  @override
+  String get settings_about => '정보';
+
+  @override
+  String get settings_build => '빌드';
+
+  @override
+  String get settings_help => '시작 안내 다시 보기';
 }
