@@ -50,7 +50,7 @@ class ObjectViewer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (jsonData.isEmpty) {
-      return const Center(child: Text('No data available.'));
+      return const Center(child: Icon(Icons.data_object));
     }
 
     return ListView.builder(

@@ -18,28 +18,27 @@ class ConfigureProjectPage extends ConsumerWidget {
 
   void _addClass(BuildContext context, ProjectEditorNotifier editor) {
     final classController = TextEditingController();
+    void submit() {
+      final className = classController.text.trim();
+      if (className.isEmpty) return;
+      editor.addClass(className);
+      Navigator.pop(context);
+    }
 
     showDialog(
       context: context,
       builder: (dialogContext) {
         return AlertDialog(
-          title: const Text('Add Class'),
+          title: Text(context.l10n.add_class),
           content: TextField(
             controller: classController,
-            decoration: const InputDecoration(labelText: 'Class Name'),
+            autofocus: true,
+            decoration: InputDecoration(labelText: context.l10n.configPage_className),
+            onSubmitted: (_) => submit(),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Cancel')),
-            TextButton(
-              onPressed: () {
-                final className = classController.text.trim();
-                if (className.isNotEmpty) {
-                  editor.addClass(className);
-                  Navigator.pop(dialogContext);
-                }
-              },
-              child: const Text('Add'),
-            ),
+            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(context.l10n.common_cancel)),
+            FilledButton(onPressed: submit, child: Text(context.l10n.common_add)),
           ],
         );
       },
@@ -48,15 +47,14 @@ class ConfigureProjectPage extends ConsumerWidget {
 
   Future<void> _confirmProject(BuildContext context, WidgetRef ref, ProjectEditorState state, ProjectEditorNotifier editor) async {
     final isNewProject = !state.isEditing;
-    debugPrint("[confirmProject] mode: ${state.project.mode} is new? : $isNewProject, dataInfos: ${state.project.dataInfos.length}");
-
     final saved = await editor.confirm();
     if (!context.mounted) return;
     if (saved == null) {
-      GlobalAlertManager.show(context, '⚠️ ${ref.read(projectEditorProvider(project)).error ?? '저장할 수 없습니다.'}', type: AlertType.error);
+      GlobalAlertManager.show(context, ref.read(projectEditorProvider(project)).error ?? context.l10n.configPage_saveFailed, type: AlertType.error);
       return;
     }
-    GlobalAlertManager.show(context, '${saved.name} project has been ${isNewProject ? "created" : "updated"}.', type: AlertType.success);
+    final l = context.l10n;
+    GlobalAlertManager.show(context, isNewProject ? l.configPage_created(saved.name) : l.configPage_updated(saved.name), type: AlertType.success);
     Navigator.pop(context, saved);
   }
 
@@ -80,7 +78,7 @@ class ConfigureProjectPage extends ConsumerWidget {
                       initialValue: state.project.name,
                       decoration: InputDecoration(labelText: context.l10n.project_name, errorText: state.error, errorMaxLines: 3),
                       onChanged: (value) => editor.setName(value),
-                      validator: (value) => (value == null || value.isEmpty) ? "Please enter a project name" : null,
+                      validator: (value) => (value == null || value.isEmpty) ? context.l10n.configPage_nameRequired : null,
                     ),
                   ),
                   const SizedBox(width: 16),
@@ -104,13 +102,13 @@ class ConfigureProjectPage extends ConsumerWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text('${context.l10n.configPage_classes} :', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                            IconButton(icon: const Icon(Icons.add), onPressed: () => _addClass(context, editor), tooltip: 'Add Class'),
+                            IconButton(icon: const Icon(Icons.add), onPressed: () => _addClass(context, editor), tooltip: context.l10n.add_class),
                           ],
                         ),
                         Container(
                           height: 150,
                           decoration: BoxDecoration(
-                            border: Border.all(color: Colors.grey),
+                            border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: Scrollbar(
@@ -120,7 +118,7 @@ class ConfigureProjectPage extends ConsumerWidget {
                                 return ListTile(
                                   title: Text(state.project.classes[index]),
                                   trailing: IconButton(
-                                    icon: const Icon(Icons.delete, color: Colors.red),
+                                    icon: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
                                     onPressed: () => editor.removeClass(index),
                                   ),
                                 );
@@ -145,7 +143,7 @@ class ConfigureProjectPage extends ConsumerWidget {
                             const SizedBox(height: 8),
                             ElevatedButton.icon(
                               icon: const Icon(Icons.folder_open),
-                              label: const Text(kIsWeb ? 'Select Files' : 'Select Data Directory'),
+                              label: Text(kIsWeb ? context.l10n.configPage_selectFiles : context.l10n.configPage_selectDirectory),
                               onPressed: () async => await editor.pickAndAddDataInfos(),
                             ),
                           ],
@@ -156,7 +154,7 @@ class ConfigureProjectPage extends ConsumerWidget {
                           Container(
                             height: 150,
                             decoration: BoxDecoration(
-                              border: Border.all(color: Colors.grey),
+                              border: Border.all(color: Theme.of(context).colorScheme.outlineVariant),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Scrollbar(
@@ -166,7 +164,7 @@ class ConfigureProjectPage extends ConsumerWidget {
                                   return ListTile(
                                     title: Text(state.project.dataInfos[index].fileName),
                                     trailing: IconButton(
-                                      icon: const Icon(Icons.delete, color: Colors.red),
+                                      icon: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
                                       onPressed: () => editor.removeDataInfoAt(index),
                                     ),
                                   );
@@ -182,9 +180,9 @@ class ConfigureProjectPage extends ConsumerWidget {
               ),
 
               const SizedBox(height: 32),
-              ElevatedButton(
+              FilledButton(
                 onPressed: state.isBusy ? null : () => _confirmProject(context, ref, state, editor),
-                child: Text(state.isBusy ? 'Data 업데이트 중...' : context.l10n.configPage_confirm),
+                child: Text(state.isBusy ? context.l10n.configPage_saving : context.l10n.configPage_confirm),
               ),
             ],
           ),

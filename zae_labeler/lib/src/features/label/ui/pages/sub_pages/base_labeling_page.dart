@@ -2,7 +2,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
+import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/theme/app_theme.dart';
 
 import '../../../view_models/labeling_view_model.dart';
 import '../../widgets/labeling_progress.dart';
@@ -36,7 +38,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
               autofocus: true,
               onKeyEvent: (_, event) => _handleKeyEvent(event, vm),
               child: vm.totalCount == 0
-                  ? const Center(child: Text('라벨링할 데이터가 없습니다.'))
+                  ? Center(child: Text(AppLocalizations.of(context)!.labeling_noData))
                   : Column(
                       children: [
                         Expanded(child: buildViewer(context, vm)),
@@ -60,9 +62,14 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       actions: [
         PopupMenuButton<String>(
           onSelected: (value) {
-            if (value == 'zip') _downloadLabels(vm);
+            if (value == 'zip') _downloadLabels(context, vm);
           },
-          itemBuilder: (_) => const [PopupMenuItem<String>(value: 'zip', child: Text('zip 압축 후 다운로드'))],
+          itemBuilder: (_) => [
+            PopupMenuItem<String>(
+              value: 'zip',
+              child: ListTile(leading: const Icon(Icons.download), title: Text(loc.labeling_exportZip), contentPadding: EdgeInsets.zero),
+            ),
+          ],
         ),
       ],
     );
@@ -85,6 +92,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   /// 진행률 바
   Widget buildProgressBar(BuildContext context, T vm) {
     final loc = AppLocalizations.of(context)!;
+    final colors = StatusColors.of(context);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
       child: Column(
@@ -92,12 +100,13 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         children: [
           LinearProgressIndicator(
             value: vm.progressRatio,
-            backgroundColor: Colors.grey[300],
-            valueColor: const AlwaysStoppedAnimation<Color>(Colors.blue),
-            minHeight: 10,
+            backgroundColor: colors.incomplete,
+            valueColor: AlwaysStoppedAnimation<Color>(colors.complete),
+            minHeight: 8,
+            borderRadius: BorderRadius.circular(4),
           ),
           const SizedBox(height: 4),
-          Text(loc.labeling_status_summary(vm.completeCount, vm.warningCount, vm.incompleteCount), style: const TextStyle(fontSize: 12)),
+          Text(loc.labeling_status_summary(vm.completeCount, vm.warningCount, vm.incompleteCount), style: Theme.of(context).textTheme.bodySmall),
         ],
       ),
     );
@@ -128,12 +137,13 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     return KeyEventResult.ignored;
   }
 
-  Future<void> _downloadLabels(T vm) async {
+  Future<void> _downloadLabels(BuildContext context, T vm) async {
+    final loc = AppLocalizations.of(context)!;
     try {
-      final filePath = await vm.exportAllLabels();
-      debugPrint('다운로드 완료: $filePath');
+      await vm.exportAllLabels();
+      if (context.mounted) GlobalAlertManager.show(context, loc.labeling_exportDone, type: AlertType.success);
     } catch (e) {
-      debugPrint('다운로드 실패: $e');
+      if (context.mounted) GlobalAlertManager.show(context, loc.labeling_exportFailed('$e'), type: AlertType.error);
     }
   }
 }

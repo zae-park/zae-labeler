@@ -62,8 +62,7 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ko'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
 
   /// No description provided for @app_title.
   ///
@@ -348,11 +342,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  );
+  String labeling_status_summary(Object complete, Object warning, Object incomplete);
 
   /// No description provided for @navigation_prev.
   ///
@@ -419,10 +409,273 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Project imported successfully.'**
   String get message_import_project_success;
+
+  /// No description provided for @common_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get common_retry;
+
+  /// No description provided for @common_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get common_add;
+
+  /// No description provided for @app_startFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The app couldn\'t start.'**
+  String get app_startFailed;
+
+  /// No description provided for @appbar_theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appbar_theme;
+
+  /// No description provided for @appbar_refreshProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh progress'**
+  String get appbar_refreshProgress;
+
+  /// No description provided for @theme_system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get theme_system;
+
+  /// No description provided for @theme_light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get theme_light;
+
+  /// No description provided for @theme_dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get theme_dark;
+
+  /// No description provided for @mode_singleClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Single classification'**
+  String get mode_singleClassification;
+
+  /// No description provided for @mode_multiClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi classification'**
+  String get mode_multiClassification;
+
+  /// No description provided for @mode_crossClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross classification'**
+  String get mode_crossClassification;
+
+  /// No description provided for @mode_singleClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Segmentation (binary)'**
+  String get mode_singleClassSegmentation;
+
+  /// No description provided for @mode_multiClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Segmentation (multi-class)'**
+  String get mode_multiClassSegmentation;
+
+  /// No description provided for @projectList_loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load projects: {error}'**
+  String projectList_loadFailed(String error);
+
+  /// No description provided for @projectTile_downloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed: {error}'**
+  String projectTile_downloadFailed(String error);
+
+  /// No description provided for @projectTile_shareReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The project is ready to share.'**
+  String get projectTile_shareReady;
+
+  /// No description provided for @projectTile_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing failed: {error}'**
+  String projectTile_shareFailed(String error);
+
+  /// No description provided for @configPage_className.
+  ///
+  /// In en, this message translates to:
+  /// **'Class name'**
+  String get configPage_className;
+
+  /// No description provided for @configPage_selectFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Select files'**
+  String get configPage_selectFiles;
+
+  /// No description provided for @configPage_selectDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select data folder'**
+  String get configPage_selectDirectory;
+
+  /// No description provided for @configPage_saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get configPage_saving;
+
+  /// No description provided for @configPage_saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The project couldn\'t be saved.'**
+  String get configPage_saveFailed;
+
+  /// No description provided for @configPage_created.
+  ///
+  /// In en, this message translates to:
+  /// **'Created project \"{name}\".'**
+  String configPage_created(String name);
+
+  /// No description provided for @configPage_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated project \"{name}\".'**
+  String configPage_updated(String name);
+
+  /// No description provided for @configPage_nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a project name.'**
+  String get configPage_nameRequired;
+
+  /// No description provided for @labeling_initFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the labeling screen.'**
+  String get labeling_initFailed;
+
+  /// No description provided for @labeling_noData.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no data to label.'**
+  String get labeling_noData;
+
+  /// No description provided for @labeling_crossNeedsTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross classification needs at least two data items.'**
+  String get labeling_crossNeedsTwo;
+
+  /// No description provided for @labeling_exportZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Download labels (ZIP)'**
+  String get labeling_exportZip;
+
+  /// No description provided for @labeling_exportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels exported.'**
+  String get labeling_exportDone;
+
+  /// No description provided for @labeling_exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String labeling_exportFailed(String error);
+
+  /// No description provided for @labeling_position.
+  ///
+  /// In en, this message translates to:
+  /// **'Item {position} · {name}'**
+  String labeling_position(String position, String name);
+
+  /// No description provided for @segmentation_eraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get segmentation_eraser;
+
+  /// No description provided for @segmentation_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear labels'**
+  String get segmentation_clear;
+
+  /// No description provided for @viewer_noImage.
+  ///
+  /// In en, this message translates to:
+  /// **'No image to show.'**
+  String get viewer_noImage;
+
+  /// No description provided for @viewer_noJson.
+  ///
+  /// In en, this message translates to:
+  /// **'No JSON loaded.'**
+  String get viewer_noJson;
+
+  /// No description provided for @viewer_emptyJson.
+  ///
+  /// In en, this message translates to:
+  /// **'This JSON is empty.'**
+  String get viewer_emptyJson;
+
+  /// No description provided for @viewer_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type isn\'t supported.'**
+  String get viewer_unsupported;
+
+  /// No description provided for @notFound_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFound_title;
+
+  /// No description provided for @notFound_message.
+  ///
+  /// In en, this message translates to:
+  /// **'This page doesn\'t exist.\nGoing home in 5 seconds.'**
+  String get notFound_message;
+
+  /// No description provided for @notFound_goHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go home now'**
+  String get notFound_goHome;
+
+  /// No description provided for @onboarding_welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to ZAE Labeler!'**
+  String get onboarding_welcome;
+
+  /// No description provided for @onboarding_project.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project or import one.'**
+  String get onboarding_project;
+
+  /// No description provided for @onboarding_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data and start labeling.'**
+  String get onboarding_label;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -431,8 +684,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

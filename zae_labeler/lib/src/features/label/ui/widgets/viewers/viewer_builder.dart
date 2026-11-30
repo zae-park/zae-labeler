@@ -2,6 +2,7 @@
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 
@@ -34,10 +35,10 @@ class ViewerBuilder extends StatelessWidget {
         {
           final map = data.objectData;
           if (map == null) {
-            return const _JsonPlaceholder(message: 'No JSON loaded.');
+            return _JsonPlaceholder(message: context.l10n.viewer_noJson);
           }
           if (map.isEmpty) {
-            return const _JsonPlaceholder(message: 'This JSON is empty.');
+            return _JsonPlaceholder(message: context.l10n.viewer_emptyJson);
           }
           return ObjectViewer.fromMap(map);
         }
@@ -61,7 +62,7 @@ class ViewerBuilder extends StatelessWidget {
         return ImageViewer.fromUnifiedData(data);
 
       default:
-        return const Center(child: Text('지원되지 않는 파일 형식입니다.'));
+        return Center(child: Text(context.l10n.viewer_unsupported));
     }
   }
 }
@@ -77,7 +78,7 @@ class _JsonPlaceholder extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Text(
           message,
-          style: const TextStyle(color: Colors.grey),
+          style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant),
           textAlign: TextAlign.center,
         ),
       ),

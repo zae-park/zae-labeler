@@ -2,6 +2,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:zae_labeler/common/i18n.dart';
+
 import '../../../../core/models/project/project_model.dart';
 import '../../modes/labeling_mode_registry.dart';
 import '../../providers/labeling_providers.dart';
@@ -30,15 +32,13 @@ class LabelingPage extends ConsumerWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Text('초기화 실패'),
+                Icon(Icons.error_outline, size: 40, color: Theme.of(context).colorScheme.error),
+                const SizedBox(height: 12),
+                Text(context.l10n.labeling_initFailed, style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
-                Text(
-                  '$error',
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.red, fontSize: 12),
-                ),
+                Text('$error', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 16),
-                ElevatedButton(onPressed: () => ref.invalidate(provider), child: const Text('다시 시도')),
+                FilledButton.icon(onPressed: () => ref.invalidate(provider), icon: const Icon(Icons.refresh), label: Text(context.l10n.common_retry)),
               ],
             ),
           ),

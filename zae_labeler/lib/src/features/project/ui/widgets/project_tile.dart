@@ -42,16 +42,16 @@ class ProjectTile extends ConsumerWidget {
       await ref.read(projectListProvider.notifier).exportConfig(project);
     } catch (e) {
       debugPrint('❌ Failed to download config: $e');
-      if (context.mounted) GlobalAlertManager.show(context, '⚠️ 다운로드에 실패했습니다: $e', type: AlertType.error);
+      if (context.mounted) GlobalAlertManager.show(context, context.l10n.projectTile_downloadFailed('$e'), type: AlertType.error);
     }
   }
 
   Future<void> _share(BuildContext context, WidgetRef ref) async {
     try {
       await ref.read(projectListProvider.notifier).share(project);
-      if (context.mounted) GlobalAlertManager.show(context, '✅ 프로젝트 공유 준비가 완료되었습니다.', type: AlertType.success);
+      if (context.mounted) GlobalAlertManager.show(context, context.l10n.projectTile_shareReady, type: AlertType.success);
     } catch (e) {
-      if (context.mounted) GlobalAlertManager.show(context, '⚠️ 프로젝트 공유에 실패했습니다: $e', type: AlertType.error);
+      if (context.mounted) GlobalAlertManager.show(context, context.l10n.projectTile_shareFailed('$e'), type: AlertType.error);
     }
   }
 
@@ -65,7 +65,7 @@ class ProjectTile extends ConsumerWidget {
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.common_cancel)),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text(context.l10n.projectTile_delete, style: const TextStyle(color: Colors.red)),
+            child: Text(context.l10n.projectTile_delete, style: TextStyle(color: Theme.of(context).colorScheme.error)),
           ),
         ],
       ),
@@ -81,6 +81,8 @@ class ProjectTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final summary = ref.watch(projectSummaryProvider(project.id)).value;
+    final theme = Theme.of(context);
+    final danger = theme.colorScheme.error;
 
     return Card(
       margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -94,15 +96,15 @@ class ProjectTile extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(project.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  Text(project.name, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
-                  Text('Mode: ${project.mode.name}'),
+                  Text(project.mode.label(context.l10n), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: 12,
                     runSpacing: 8,
                     children: [
-                      ElevatedButton.icon(
+                      FilledButton.icon(
                         onPressed: () => _openLabelingPage(context, ref),
                         icon: const Icon(Icons.play_arrow),
                         label: Text(context.l10n.projectTile_label),
@@ -116,8 +118,8 @@ class ProjectTile extends ConsumerWidget {
                       OutlinedButton.icon(onPressed: () => _share(context, ref), icon: const Icon(Icons.share), label: Text(context.l10n.projectTile_share)),
                       TextButton.icon(
                         onPressed: () => _confirmDelete(context, ref),
-                        icon: const Icon(Icons.delete, color: Colors.red),
-                        label: Text(context.l10n.projectTile_delete, style: const TextStyle(color: Colors.red)),
+                        icon: Icon(Icons.delete_outline, color: danger),
+                        label: Text(context.l10n.projectTile_delete, style: TextStyle(color: danger)),
                       ),
                     ],
                   ),
