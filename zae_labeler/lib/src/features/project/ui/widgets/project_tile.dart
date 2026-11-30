@@ -3,13 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/theme/app_theme.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../../label/ui/pages/labeling_page.dart';
+import '../../../label/use_cases/label_use_cases.dart';
 import '../../providers/project_providers.dart';
 import '../pages/configuration_page.dart';
-import 'progress_indicator.dart';
 
+enum _TileAction { edit, download, share, delete }
+
+/// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작하고, 나머지 작업은 ⋮ 메뉴에 있습니다.
 class ProjectTile extends ConsumerWidget {
   final Project project;
 
@@ -41,7 +45,6 @@ class ProjectTile extends ConsumerWidget {
     try {
       await ref.read(projectListProvider.notifier).exportConfig(project);
     } catch (e) {
-      debugPrint('❌ Failed to download config: $e');
       if (context.mounted) GlobalAlertManager.show(context, context.l10n.projectTile_downloadFailed('$e'), type: AlertType.error);
     }
   }
@@ -63,9 +66,10 @@ class ProjectTile extends ConsumerWidget {
         content: Text('${context.l10n.projectTile_deleteEnsure} "${project.name}"?'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.common_cancel)),
-          TextButton(
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(context).colorScheme.error),
             onPressed: () => Navigator.pop(context, true),
-            child: Text(context.l10n.projectTile_delete, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+            child: Text(context.l10n.projectTile_delete),
           ),
         ],
       ),
@@ -80,63 +84,186 @@ class ProjectTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final summary = ref.watch(projectSummaryProvider(project.id)).value;
+    final l = context.l10n;
     final theme = Theme.of(context);
-    final danger = theme.colorScheme.error;
+    final summary = ref.watch(projectSummaryProvider(project.id)).value;
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 
     return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            // 🔹 좌측 정보
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      margin: EdgeInsets.zero,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _openLabelingPage(context, ref),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 4, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
                 children: [
-                  Text(project.name, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
-                  const SizedBox(height: 4),
-                  Text(project.mode.label(context.l10n), style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 12,
-                    runSpacing: 8,
-                    children: [
-                      FilledButton.icon(
-                        onPressed: () => _openLabelingPage(context, ref),
-                        icon: const Icon(Icons.play_arrow),
-                        label: Text(context.l10n.projectTile_label),
-                      ),
-                      OutlinedButton.icon(onPressed: () => _openEditPage(context), icon: const Icon(Icons.edit), label: Text(context.l10n.projectTile_edit)),
-                      OutlinedButton.icon(
-                        onPressed: () => _download(context, ref),
-                        icon: const Icon(Icons.download),
-                        label: Text(context.l10n.projectTile_download),
-                      ),
-                      OutlinedButton.icon(onPressed: () => _share(context, ref), icon: const Icon(Icons.share), label: Text(context.l10n.projectTile_share)),
-                      TextButton.icon(
-                        onPressed: () => _confirmDelete(context, ref),
-                        icon: Icon(Icons.delete_outline, color: danger),
-                        label: Text(context.l10n.projectTile_delete, style: TextStyle(color: danger)),
-                      ),
+                  Expanded(
+                    child: Text(
+                      project.name,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  PopupMenuButton<_TileAction>(
+                    tooltip: l.projectTile_more,
+                    onSelected: (a) => switch (a) {
+                      _TileAction.edit => _openEditPage(context),
+                      _TileAction.download => _download(context, ref),
+                      _TileAction.share => _share(context, ref),
+                      _TileAction.delete => _confirmDelete(context, ref),
+                    },
+                    itemBuilder: (_) => [
+                      _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
+                      _item(_TileAction.download, Icons.download_outlined, l.projectTile_download),
+                      _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
+                      const PopupMenuDivider(),
+                      _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),
                     ],
                   ),
                 ],
               ),
-            ),
+              Padding(
+                padding: const EdgeInsets.only(right: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        _ModeBadge(label: project.mode.label(l)),
+                        Text('${l.projectTile_dataCount(project.dataInfos.length)} · ${l.projectTile_classCount(project.classes.length)}', style: muted),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    _ClassPreview(classes: project.classes),
+                    const SizedBox(height: 14),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _ProgressBar(summary: summary),
+                              const SizedBox(height: 6),
+                              Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        FilledButton.tonalIcon(
+                          onPressed: () => _openLabelingPage(context, ref),
+                          icon: const Icon(Icons.play_arrow, size: 18),
+                          label: Text(l.projectTile_label),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 
-            const SizedBox(width: 12),
+  PopupMenuItem<_TileAction> _item(_TileAction value, IconData icon, String label, {Color? color}) => PopupMenuItem(
+    value: value,
+    child: ListTile(
+      contentPadding: EdgeInsets.zero,
+      leading: Icon(icon, color: color),
+      title: Text(label, style: color == null ? null : TextStyle(color: color)),
+    ),
+  );
+}
 
-            // 🔸 우측 인디케이터
-            summary != null
-                ? SizedBox(
-                    width: 110,
-                    height: 110,
-                    child: LabelingCircularProgressButton(summary: summary, onPressed: () => _openLabelingPage(context, ref)),
-                  )
-                : const SizedBox(width: 64, height: 64, child: Center(child: CircularProgressIndicator(strokeWidth: 3))),
+class _ModeBadge extends StatelessWidget {
+  final String label;
+  const _ModeBadge({required this.label});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(color: scheme.secondaryContainer, borderRadius: BorderRadius.circular(6)),
+      child: Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSecondaryContainer)),
+    );
+  }
+}
+
+/// 클래스 이름 미리보기(앞쪽 몇 개 + 나머지 개수).
+class _ClassPreview extends StatelessWidget {
+  final List<String> classes;
+  const _ClassPreview({required this.classes});
+
+  static const _max = 4;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    Widget chip(String text) => Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Text(text, style: style, overflow: TextOverflow.ellipsis),
+    );
+    return SizedBox(
+      height: 24,
+      child: ClipRect(
+        child: Wrap(
+          spacing: 6,
+          clipBehavior: Clip.hardEdge,
+          children: [for (final c in classes.take(_max)) chip(c), if (classes.length > _max) chip('+${classes.length - _max}')],
+        ),
+      ),
+    );
+  }
+}
+
+/// 완료(초록)·경고(주황)·미완료(회색)로 나뉜 진행률 막대.
+class _ProgressBar extends StatelessWidget {
+  final LabelingSummary? summary;
+  const _ProgressBar({required this.summary});
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = StatusColors.of(context);
+    final s = summary;
+    final rest = s == null ? 1 : s.total - s.complete - s.warning;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(4),
+      child: SizedBox(
+        height: 6,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (s != null && s.complete > 0)
+              Expanded(
+                flex: s.complete,
+                child: ColoredBox(color: colors.complete),
+              ),
+            if (s != null && s.warning > 0)
+              Expanded(
+                flex: s.warning,
+                child: ColoredBox(color: colors.warning),
+              ),
+            if (rest > 0 || s == null || s.total == 0)
+              Expanded(
+                flex: rest > 0 ? rest : 1,
+                child: ColoredBox(color: colors.incomplete),
+              ),
           ],
         ),
       ),

@@ -19,6 +19,7 @@ import 'src/views/pages/splash_page.dart';
 import 'src/features/project/ui/pages/project_list_page.dart';
 import 'src/features/project/ui/pages/configuration_page.dart';
 import 'src/features/label/ui/pages/labeling_page.dart';
+import 'src/features/settings/ui/settings_page.dart';
 
 /// 라우트 이름 상수
 class Routes {
@@ -26,6 +27,7 @@ class Routes {
   static const projectList = '/project_list';
   static const configuration = '/configuration';
   static const labeling = '/labeling';
+  static const settings = '/settings';
   static const auth = '/auth'; // (스플래시/로그인 전용 라우트 예외 허용용)
 }
 
@@ -67,6 +69,9 @@ class AppRouter {
         }
         // 인자 타입 불일치 → 404
         return MaterialPageRoute(builder: (_) => const NotFoundPage(), settings: settings);
+
+      case Routes.settings:
+        return MaterialPageRoute(builder: (_) => const SettingsPage(), settings: settings);
 
       default:
         // unknown route

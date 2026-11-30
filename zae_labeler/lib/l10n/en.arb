@@ -181,5 +181,64 @@
     "segmentation_opacity": "Mask opacity",
     "segmentation_undo": "Undo",
     "segmentation_redo": "Redo",
-    "segmentation_clearConfirm": "Clear every label on this item?"
+    "segmentation_clearConfirm": "Clear every label on this item?",
+    "projectList_new": "New project",
+    "projectList_search": "Search projects",
+    "projectList_sort": "Sort",
+    "sort_default": "Default order",
+    "sort_name": "Name",
+    "projectList_noMatch": "No projects match \"{query}\".",
+    "@projectList_noMatch": {
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "projectList_emptyTitle": "No projects yet",
+    "projectList_emptyBody": "Create a project to start labeling, or import a project file.",
+    "projectTile_dataCount": "{count} items",
+    "@projectTile_dataCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectTile_classCount": "{count} classes",
+    "@projectTile_classCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectTile_more": "More actions",
+    "projectTile_progress": "{complete} / {total} done",
+    "@projectTile_progress": {
+        "placeholders": {
+            "complete": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "account_signedOut": "Not signed in",
+    "account_localOnly": "Projects are saved on this device only.",
+    "account_syncInfo": "Sign in to sync projects and labels across devices. Data files stay on each device.",
+    "account_signIn": "Sign in",
+    "account_signOut": "Sign out",
+    "account_signOutConfirm": "Sign out? Projects saved to your account stay there.",
+    "account_google": "Continue with Google",
+    "account_github": "Continue with GitHub",
+    "account_menu": "Account",
+    "settings_title": "Settings",
+    "settings_appearance": "Appearance",
+    "settings_language": "Language",
+    "settings_labeling": "Labeling",
+    "settings_about": "About",
+    "settings_build": "Build",
+    "settings_help": "Show the welcome guide again"
 }
