@@ -495,4 +495,81 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settings_help => 'Show the welcome guide again';
+
+  @override
+  String get common_back => 'Back';
+
+  @override
+  String get configPage_stepBasics => 'Name & mode';
+
+  @override
+  String get configPage_stepData => 'Data';
+
+  @override
+  String get configPage_create => 'Create project';
+
+  @override
+  String get configPage_classHint =>
+      'Type a class and press Enter. Paste a comma-separated list to add several at once.';
+
+  @override
+  String get configPage_classOrderHint =>
+      'Drag to reorder. The first nine get the 1–9 shortcuts.';
+
+  @override
+  String get configPage_noClasses => 'No classes yet.';
+
+  @override
+  String get configPage_noData =>
+      'No data yet. Add the files you want to label.';
+
+  @override
+  String get configPage_clearData => 'Remove all';
+
+  @override
+  String configPage_clearDataConfirm(int count) {
+    return 'Remove all $count items from this project?';
+  }
+
+  @override
+  String get configPage_modeChangeTitle => 'Change the labeling mode?';
+
+  @override
+  String configPage_modeChangeBody(int count) {
+    return '$count saved labels will be deleted. This can\'t be undone.';
+  }
+
+  @override
+  String get configPage_modeChange => 'Change mode';
+
+  @override
+  String get mode_desc_singleClassification => 'Pick one class for each item.';
+
+  @override
+  String get mode_desc_multiClassification =>
+      'Pick any number of classes for each item.';
+
+  @override
+  String get mode_desc_crossClassification =>
+      'Compare two items at a time and label how they relate.';
+
+  @override
+  String get mode_desc_singleClassSegmentation =>
+      'Paint the area of one class on a grid.';
+
+  @override
+  String get mode_desc_multiClassSegmentation =>
+      'Paint the areas of several classes on a grid.';
+
+  @override
+  String get fileType_image => 'Images';
+
+  @override
+  String get fileType_series => 'Time series';
+
+  @override
+  String get fileType_object => 'JSON';
+
+  @override
+  String get fileType_other => 'Other';
 }

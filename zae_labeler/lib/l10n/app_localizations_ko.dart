@@ -488,4 +488,76 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settings_help => '시작 안내 다시 보기';
+
+  @override
+  String get common_back => '이전';
+
+  @override
+  String get configPage_stepBasics => '이름과 모드';
+
+  @override
+  String get configPage_stepData => '데이터';
+
+  @override
+  String get configPage_create => '프로젝트 만들기';
+
+  @override
+  String get configPage_classHint =>
+      '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
+
+  @override
+  String get configPage_classOrderHint =>
+      '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
+
+  @override
+  String get configPage_noClasses => '아직 클래스가 없습니다.';
+
+  @override
+  String get configPage_noData => '아직 데이터가 없습니다. 라벨링할 파일을 추가하세요.';
+
+  @override
+  String get configPage_clearData => '모두 삭제';
+
+  @override
+  String configPage_clearDataConfirm(int count) {
+    return '이 프로젝트의 데이터 $count개를 모두 삭제할까요?';
+  }
+
+  @override
+  String get configPage_modeChangeTitle => '라벨링 모드를 바꿀까요?';
+
+  @override
+  String configPage_modeChangeBody(int count) {
+    return '저장된 라벨 $count개가 삭제되며 되돌릴 수 없습니다.';
+  }
+
+  @override
+  String get configPage_modeChange => '모드 변경';
+
+  @override
+  String get mode_desc_singleClassification => '항목마다 클래스 하나를 고릅니다.';
+
+  @override
+  String get mode_desc_multiClassification => '항목마다 여러 클래스를 고를 수 있습니다.';
+
+  @override
+  String get mode_desc_crossClassification => '두 항목씩 짝지어 비교하고 관계를 라벨링합니다.';
+
+  @override
+  String get mode_desc_singleClassSegmentation => '격자 위에 한 클래스의 영역을 칠합니다.';
+
+  @override
+  String get mode_desc_multiClassSegmentation => '격자 위에 여러 클래스의 영역을 칠합니다.';
+
+  @override
+  String get fileType_image => '이미지';
+
+  @override
+  String get fileType_series => '시계열';
+
+  @override
+  String get fileType_object => 'JSON';
+
+  @override
+  String get fileType_other => '기타';
 }

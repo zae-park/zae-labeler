@@ -39,9 +39,9 @@ class EditProjectUseCase {
   /// - [labelRepository]: 라벨 정리/일괄 처리 책임.
   /// - [validator]: 필드 단위 및 전체 프로젝트 유효성 검증 책임.
   EditProjectUseCase({required ProjectRepository projectRepository, required LabelRepository labelRepository, required ProjectValidator validator})
-      : _projects = projectRepository,
-        _labels = labelRepository,
-        _validator = validator;
+    : _projects = projectRepository,
+      _labels = labelRepository,
+      _validator = validator;
 
   // ---------------------------
   // 공통 유틸
@@ -152,6 +152,17 @@ class EditProjectUseCase {
     final classes = [...p.classes]..[index] = newName.trim();
     ProjectValidator.checkClasses(classes);
     final np = _touch(p.copyWith(classes: classes));
+    return _save(np);
+  }
+
+  /// **클래스 목록 교체** (순서 변경·여러 개 추가).
+  ///
+  /// - 각 이름을 트림하고 전체 목록을 [ProjectValidator.checkClasses]로 검증한다.
+  /// - 분류 라벨은 클래스 이름으로 저장되므로 순서를 바꿔도 라벨은 유지된다.
+  Future<Project> setClasses(Project p, List<String> classes) async {
+    final list = [for (final c in classes) c.trim()];
+    ProjectValidator.checkClasses(list);
+    final np = _touch(p.copyWith(classes: list));
     return _save(np);
   }
 
