@@ -74,6 +74,9 @@ class _ZaeLabelerState extends State<ZaeLabeler> {
 class _App extends ConsumerWidget {
   const _App();
 
+  static Route<dynamic> _route(WidgetRef ref, RouteSettings settings) =>
+      AppRouter.onGenerateRoute(settings, isSignedIn: ref.read(authProvider).isSignedIn, isGuest: ref.read(userPreferenceServiceProvider).guestMode);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     // ✅ Auth ↔ Storage 핫스왑 구독 유지
@@ -99,8 +102,8 @@ class _App extends ConsumerWidget {
       ],
 
       // 🧭 라우팅 (가드 판단 시점의 로그인 상태를 읽음)
-      onGenerateRoute: (settings) => AppRouter.onGenerateRoute(settings, isSignedIn: ref.read(authProvider).isSignedIn),
-      onUnknownRoute: (settings) => AppRouter.onGenerateRoute(settings, isSignedIn: ref.read(authProvider).isSignedIn),
+      onGenerateRoute: (settings) => _route(ref, settings),
+      onUnknownRoute: (settings) => _route(ref, settings),
     );
   }
 }

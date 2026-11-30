@@ -36,17 +36,19 @@ class AppRouter {
   ///
   /// - Prod && 미로그인 상태에서 보호 라우트로 이동할 경우 스플래시로 리다이렉트
   /// - 알려지지 않은 라우트는 NotFoundPage
-  static Route<dynamic> onGenerateRoute(RouteSettings settings, {required bool isSignedIn}) {
+  /// - [isGuest]: 로그인 없이 쓰기로 선택한 사용자(로그인한 사용자와 같이 통과)
+  static Route<dynamic> onGenerateRoute(RouteSettings settings, {required bool isSignedIn, bool isGuest = false}) {
+    final canEnter = isSignedIn || isGuest;
     // ✅ Auth Guard (Prod 한정)
-    if (isProd && !isSignedIn && settings.name != Routes.root && settings.name != Routes.auth) {
+    if (isProd && !canEnter && settings.name != Routes.root && settings.name != Routes.auth) {
       return MaterialPageRoute(builder: (_) => const SplashScreen());
     }
 
     switch (settings.name) {
       case Routes.root:
-        // Prod: Splash → 이후 내부에서 로그인/리디렉션 처리
+        // Prod: 로그인했거나 로그인 없이 쓰기로 했으면 바로 목록, 아니면 시작 화면
         // Dev: 바로 프로젝트 리스트
-        return MaterialPageRoute(builder: (_) => isProd ? const SplashScreen() : const ProjectListPage(), settings: settings);
+        return MaterialPageRoute(builder: (_) => isProd && !canEnter ? const SplashScreen() : const ProjectListPage(), settings: settings);
 
       case Routes.projectList:
         return MaterialPageRoute(builder: (_) => const ProjectListPage(), settings: settings);

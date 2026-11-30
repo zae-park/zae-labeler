@@ -560,4 +560,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fileType_other => '기타';
+
+  @override
+  String get splash_tagline => '브라우저에서 바로 이미지·시계열·JSON을 라벨링하세요.';
+
+  @override
+  String get splash_continueGuest => '로그인 없이 시작';
+
+  @override
+  String get splash_guestInfo => '로그인하지 않으면 프로젝트와 라벨이 이 브라우저에만 저장됩니다.';
+
+  @override
+  String splash_conflict(String email) {
+    return '$email은(는) 다른 로그인 방법으로 가입되어 있습니다. 그 방법으로 먼저 로그인해 주세요.';
+  }
+
+  @override
+  String get labeling_tip =>
+      '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+
+  @override
+  String get common_gotIt => '확인';
 }

@@ -572,4 +572,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fileType_other => 'Other';
+
+  @override
+  String get splash_tagline =>
+      'Label images, time series and JSON right in your browser.';
+
+  @override
+  String get splash_continueGuest => 'Continue without signing in';
+
+  @override
+  String get splash_guestInfo =>
+      'Without signing in, projects and labels are saved in this browser only.';
+
+  @override
+  String splash_conflict(String email) {
+    return '$email is already registered with another sign-in method. Sign in with that method first.';
+  }
+
+  @override
+  String get labeling_tip =>
+      'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
+
+  @override
+  String get common_gotIt => 'Got it';
 }

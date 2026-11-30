@@ -36,19 +36,12 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   ProjectSort _sort = ProjectSort.original;
 
   @override
-  void initState() {
-    super.initState();
-    if (!ref.read(userPreferenceServiceProvider).hasSeenOnboarding) {
-      WidgetsBinding.instance.addPostFrameCallback((_) => _showOnboarding());
-    }
-  }
-
-  @override
   void dispose() {
     _search.dispose();
     super.dispose();
   }
 
+  /// 시작 안내(계정 메뉴의 도움말). 처음 사용자는 빈 상태 화면과 라벨링 화면의 팁으로 안내합니다.
   Future<void> _showOnboarding() async {
     if (!mounted) return;
     await showDialog(context: context, barrierDismissible: true, builder: (_) => const OnboardingDialog());

@@ -179,5 +179,11 @@
     "fileType_image": "이미지",
     "fileType_series": "시계열",
     "fileType_object": "JSON",
-    "fileType_other": "기타"
+    "fileType_other": "기타",
+    "splash_tagline": "브라우저에서 바로 이미지·시계열·JSON을 라벨링하세요.",
+    "splash_continueGuest": "로그인 없이 시작",
+    "splash_guestInfo": "로그인하지 않으면 프로젝트와 라벨이 이 브라우저에만 저장됩니다.",
+    "splash_conflict": "{email}은(는) 다른 로그인 방법으로 가입되어 있습니다. 그 방법으로 먼저 로그인해 주세요.",
+    "labeling_tip": "팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.",
+    "common_gotIt": "확인"
 }
