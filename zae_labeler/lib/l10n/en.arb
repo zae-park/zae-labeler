@@ -240,5 +240,41 @@
     "settings_labeling": "Labeling",
     "settings_about": "About",
     "settings_build": "Build",
-    "settings_help": "Show the welcome guide again"
+    "settings_help": "Show the welcome guide again",
+    "common_back": "Back",
+    "configPage_stepBasics": "Name & mode",
+    "configPage_stepData": "Data",
+    "configPage_create": "Create project",
+    "configPage_classHint": "Type a class and press Enter. Paste a comma-separated list to add several at once.",
+    "configPage_classOrderHint": "Drag to reorder. The first nine get the 1–9 shortcuts.",
+    "configPage_noClasses": "No classes yet.",
+    "configPage_noData": "No data yet. Add the files you want to label.",
+    "configPage_clearData": "Remove all",
+    "configPage_clearDataConfirm": "Remove all {count} items from this project?",
+    "@configPage_clearDataConfirm": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "configPage_modeChangeTitle": "Change the labeling mode?",
+    "configPage_modeChangeBody": "{count} saved labels will be deleted. This can't be undone.",
+    "@configPage_modeChangeBody": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "configPage_modeChange": "Change mode",
+    "mode_desc_singleClassification": "Pick one class for each item.",
+    "mode_desc_multiClassification": "Pick any number of classes for each item.",
+    "mode_desc_crossClassification": "Compare two items at a time and label how they relate.",
+    "mode_desc_singleClassSegmentation": "Paint the area of one class on a grid.",
+    "mode_desc_multiClassSegmentation": "Paint the areas of several classes on a grid.",
+    "fileType_image": "Images",
+    "fileType_series": "Time series",
+    "fileType_object": "JSON",
+    "fileType_other": "Other"
 }

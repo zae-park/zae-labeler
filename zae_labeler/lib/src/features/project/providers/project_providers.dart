@@ -175,7 +175,8 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     }
   }
 
-  static String _messageOf(Object e) => e is ArgumentError ? '${e.message}' : '$e';
+  /// 사용자에게 보여줄 오류 문장(앞의 기호 표시는 뗍니다).
+  static String _messageOf(Object e) => (e is ArgumentError ? '${e.message}' : '$e').replaceFirst(RegExp(r'^[❌⚠️\s]+'), '');
 
   EditProjectUseCase get _editor => ref.read(projectUseCasesProvider).editor;
 
@@ -212,6 +213,39 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
 
   Future<bool> removeClass(int index) => _apply((p) => _editor.removeClass(p, index));
 
+  /// 쉼표·줄바꿈으로 구분된 여러 클래스를 한 번에 추가합니다(이미 있는 이름은 건너뜀).
+  Future<bool> addClasses(String raw) async {
+    final existing = {for (final c in state.project.classes) c.trim().toLowerCase()};
+    final added = <String>[];
+    for (final part in raw.split(RegExp(r'[,\n\t]'))) {
+      final name = part.trim();
+      if (name.isEmpty || !existing.add(name.toLowerCase())) continue;
+      added.add(name);
+    }
+    if (added.isEmpty) return true;
+    return _apply((p) => _editor.setClasses(p, [...p.classes, ...added]));
+  }
+
+  /// 클래스 순서 변경. [newIndex]는 [ReorderableListView.onReorder] 규칙(제거 전 기준)을 따릅니다.
+  Future<bool> reorderClass(int oldIndex, int newIndex) async {
+    final classes = [...state.project.classes];
+    if (oldIndex < 0 || oldIndex >= classes.length) return true;
+    if (newIndex > oldIndex) newIndex -= 1;
+    if (newIndex == oldIndex) return true;
+    classes.insert(newIndex, classes.removeAt(oldIndex));
+    return _apply((p) => _editor.setClasses(p, classes));
+  }
+
+  /// 저장된 라벨 개수(모드 변경 경고용). 새 프로젝트는 0.
+  Future<int> savedLabelCount() async {
+    if (!state.isEditing) return 0;
+    try {
+      return (await ref.read(labelUseCasesProvider).loadMap(state.project.id)).length;
+    } catch (_) {
+      return 0;
+    }
+  }
+
   Future<bool> addDataInfos(List<DataInfo> infos) async {
     if (infos.isEmpty) return true;
     return _apply((p) => _editor.addDataInfos(p, infos));
@@ -225,6 +259,21 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     if (ok) {
       try {
         await ref.read(localFileStoreProvider).delete(id);
+      } catch (e) {
+        debugPrint('⚠️ 로컬 데이터 파일 삭제 실패: $e');
+      }
+    }
+    return ok;
+  }
+
+  /// 데이터를 모두 지우고, 기기에 보관한 파일도 정리합니다.
+  Future<bool> clearDataInfos() async {
+    final ids = [for (final d in state.project.dataInfos) d.id];
+    if (ids.isEmpty) return true;
+    final ok = await _apply((p) => _editor.setDataInfos(p, const []));
+    if (ok) {
+      try {
+        await ref.read(localFileStoreProvider).deleteAll(ids);
       } catch (e) {
         debugPrint('⚠️ 로컬 데이터 파일 삭제 실패: $e');
       }

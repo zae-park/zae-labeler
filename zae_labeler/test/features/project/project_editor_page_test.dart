@@ -1,0 +1,210 @@
+// test/features/project/project_editor_page_test.dart
+//
+// 프로젝트 생성·편집 화면(4단계 개편): 단계 진행, 모드 카드, 클래스 일괄 입력·순서, 데이터 정리, 모드 변경 경고.
+import 'dart:typed_data';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
+import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+
+import '../../support/in_memory_storage_helper.dart';
+
+final _p1 = _build();
+Project _existing() => _p1;
+
+Project _build() => Project(
+  id: 'p1',
+  name: 'Old',
+  mode: LabelingMode.singleClassification,
+  classes: const ['a', 'b', 'c'],
+  dataInfos: const [
+    DataInfo(id: 'd1', fileName: 'x.png', base64Content: 'data:image/png;base64,AA=='),
+    DataInfo(id: 'd2', fileName: 'y.csv', base64Content: 'data:text/csv;base64,AA=='),
+  ],
+);
+
+void main() {
+  late InMemoryStorageHelper storage;
+  late MemoryLocalFileStore files;
+
+  setUp(() {
+    storage = InMemoryStorageHelper();
+    files = MemoryLocalFileStore();
+    ProjectEditorNotifier.renameDebounce = Duration.zero;
+  });
+  tearDown(() => ProjectEditorNotifier.renameDebounce = const Duration(milliseconds: 400));
+
+  group('ProjectEditorNotifier', () {
+    late ProviderContainer c;
+    setUp(() {
+      c = ProviderContainer(overrides: [storageHelperProvider.overrideWithValue(storage), localFileStoreProvider.overrideWithValue(files)]);
+      addTearDown(c.dispose);
+    });
+
+    ProjectEditorNotifier editorFor(Project? p) {
+      c.listen(projectEditorProvider(p), (_, __) {});
+      return c.read(projectEditorProvider(p).notifier);
+    }
+
+    test('addClasses: 쉼표·줄바꿈으로 여러 개, 이미 있는 이름(대소문자 무시)은 건너뜀', () async {
+      final e = editorFor(_existing());
+      await e.addClasses('d, A ,e\nf,, d');
+      expect(c.read(projectEditorProvider(_existing())).project.classes, ['a', 'b', 'c', 'd', 'e', 'f']);
+    });
+
+    test('reorderClass: ReorderableListView 규칙대로 이동하고 저장', () async {
+      final e = editorFor(_existing());
+      await e.reorderClass(0, 3); // a를 맨 뒤로
+      expect(c.read(projectEditorProvider(_existing())).project.classes, ['b', 'c', 'a']);
+      await e.reorderClass(2, 0);
+      expect(c.read(projectEditorProvider(_existing())).project.classes, ['a', 'b', 'c']);
+      expect(storage.saveProjectCalls, greaterThan(0));
+    });
+
+    test('clearDataInfos: 데이터와 기기 파일을 모두 지움', () async {
+      await files.put('d1', Uint8List(1));
+      await files.put('d2', Uint8List(1));
+      final e = editorFor(_existing());
+      expect(await e.clearDataInfos(), isTrue);
+      expect(c.read(projectEditorProvider(_existing())).project.dataInfos, isEmpty);
+      expect(files.data, isEmpty);
+    });
+
+    test('savedLabelCount: 기존 프로젝트는 저장된 라벨 수, 새 프로젝트는 0', () async {
+      storage.seed('p1', [SingleClassificationLabelModel(dataId: 'd1', label: 'a', labeledAt: DateTime(2025))]);
+      expect(await editorFor(_existing()).savedLabelCount(), 1);
+      expect(await editorFor(null).savedLabelCount(), 0);
+    });
+
+    test('검증 오류 문구에서 앞의 기호를 뗀다', () async {
+      final e = editorFor(_existing());
+      await e.removeClass(0);
+      await e.removeClass(0);
+      expect(await e.removeClass(0), isFalse, reason: '클래스가 비면 검증 실패');
+      final error = c.read(projectEditorProvider(_existing())).error!;
+      expect(error.startsWith('❌'), isFalse);
+      expect(error, isNotEmpty);
+    });
+  });
+
+  group('화면', () {
+    Future<ProviderContainer> pump(WidgetTester tester, Project? project) async {
+      tester.view.physicalSize = const Size(1200, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final c = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(files),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+      );
+      addTearDown(c.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Builder(
+              builder: (context) => Scaffold(
+                body: Center(
+                  child: TextButton(
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => ConfigureProjectPage(project: project))),
+                    child: const Text('open'),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      return c;
+    }
+
+    testWidgets('새 프로젝트: 이름·모드 → 클래스(Enter·붙여넣기) → 데이터 → 만들기', (tester) async {
+      await pump(tester, null);
+      expect(find.text('Create New Project'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const ValueKey('project-name')), 'Birds');
+      await tester.tap(find.text('Multi classification'));
+      await tester.pumpAndSettle();
+      expect(find.text('Pick any number of classes for each item.'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('class-input')), 'crow');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('class-input')), 'owl, hawk');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+      expect(find.text('hawk'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Create project'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ConfigureProjectPage), findsNothing);
+      final saved = storage.projects.single;
+      expect(saved.name, 'Birds');
+      expect(saved.mode, LabelingMode.multiClassification);
+      expect(saved.classes, ['True', 'False', 'crow', 'owl', 'hawk']);
+      await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('기존 프로젝트: 한 화면에 세 영역, 데이터 요약, 라벨이 있으면 모드 변경 전에 경고', (tester) async {
+      storage.projects = [_existing()];
+      storage.seed('p1', [SingleClassificationLabelModel(dataId: 'd1', label: 'a', labeledAt: DateTime(2025))]);
+      await pump(tester, _existing());
+
+      expect(find.text('Edit Project'), findsOneWidget);
+      expect(find.text('Images 1'), findsOneWidget);
+      expect(find.text('Time series 1'), findsOneWidget);
+
+      await tester.tap(find.text('Cross classification'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 saved labels will be deleted. This can\'t be undone.'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(storage.stored('p1', 'd1'), isNotNull, reason: '취소하면 그대로');
+
+      await tester.tap(find.text('Cross classification'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Change mode'));
+      await tester.pumpAndSettle();
+      expect(storage.stored('p1', 'd1'), isNull);
+      expect(storage.projects.single.mode, LabelingMode.crossClassification);
+    });
+
+    testWidgets('기존 프로젝트: 데이터 모두 삭제는 확인 후', (tester) async {
+      storage.projects = [_existing()];
+      await pump(tester, _existing());
+      await tester.tap(find.widgetWithText(TextButton, 'Remove all'));
+      await tester.pumpAndSettle();
+      expect(find.text('Remove all 2 items from this project?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Remove all'));
+      await tester.pumpAndSettle();
+      expect(storage.projects.single.dataInfos, isEmpty);
+    });
+  });
+}

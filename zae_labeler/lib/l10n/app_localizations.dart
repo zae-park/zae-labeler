@@ -1001,6 +1001,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show the welcome guide again'**
   String get settings_help;
+
+  /// No description provided for @common_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get common_back;
+
+  /// No description provided for @configPage_stepBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Name & mode'**
+  String get configPage_stepBasics;
+
+  /// No description provided for @configPage_stepData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get configPage_stepData;
+
+  /// No description provided for @configPage_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project'**
+  String get configPage_create;
+
+  /// No description provided for @configPage_classHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a class and press Enter. Paste a comma-separated list to add several at once.'**
+  String get configPage_classHint;
+
+  /// No description provided for @configPage_classOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder. The first nine get the 1–9 shortcuts.'**
+  String get configPage_classOrderHint;
+
+  /// No description provided for @configPage_noClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes yet.'**
+  String get configPage_noClasses;
+
+  /// No description provided for @configPage_noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet. Add the files you want to label.'**
+  String get configPage_noData;
+
+  /// No description provided for @configPage_clearData.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all'**
+  String get configPage_clearData;
+
+  /// No description provided for @configPage_clearDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all {count} items from this project?'**
+  String configPage_clearDataConfirm(int count);
+
+  /// No description provided for @configPage_modeChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the labeling mode?'**
+  String get configPage_modeChangeTitle;
+
+  /// No description provided for @configPage_modeChangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved labels will be deleted. This can\'t be undone.'**
+  String configPage_modeChangeBody(int count);
+
+  /// No description provided for @configPage_modeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change mode'**
+  String get configPage_modeChange;
+
+  /// No description provided for @mode_desc_singleClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one class for each item.'**
+  String get mode_desc_singleClassification;
+
+  /// No description provided for @mode_desc_multiClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any number of classes for each item.'**
+  String get mode_desc_multiClassification;
+
+  /// No description provided for @mode_desc_crossClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two items at a time and label how they relate.'**
+  String get mode_desc_crossClassification;
+
+  /// No description provided for @mode_desc_singleClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint the area of one class on a grid.'**
+  String get mode_desc_singleClassSegmentation;
+
+  /// No description provided for @mode_desc_multiClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint the areas of several classes on a grid.'**
+  String get mode_desc_multiClassSegmentation;
+
+  /// No description provided for @fileType_image.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get fileType_image;
+
+  /// No description provided for @fileType_series.
+  ///
+  /// In en, this message translates to:
+  /// **'Time series'**
+  String get fileType_series;
+
+  /// No description provided for @fileType_object.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON'**
+  String get fileType_object;
+
+  /// No description provided for @fileType_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get fileType_other;
 }
 
 class _AppLocalizationsDelegate

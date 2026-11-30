@@ -17,4 +17,12 @@ extension LabelingModeL10n on LabelingMode {
     LabelingMode.singleClassSegmentation => l.mode_singleClassSegmentation,
     LabelingMode.multiClassSegmentation => l.mode_multiClassSegmentation,
   };
+
+  String description(AppLocalizations l) => switch (this) {
+    LabelingMode.singleClassification => l.mode_desc_singleClassification,
+    LabelingMode.multiClassification => l.mode_desc_multiClassification,
+    LabelingMode.crossClassification => l.mode_desc_crossClassification,
+    LabelingMode.singleClassSegmentation => l.mode_desc_singleClassSegmentation,
+    LabelingMode.multiClassSegmentation => l.mode_desc_multiClassSegmentation,
+  };
 }
