@@ -13,6 +13,9 @@ import '../logic/label_input_mapper.dart';
 import '../use_cases/label_use_cases.dart';
 import 'labeling_data_manager.dart';
 
+/// 라벨 저장 상태(화면 상단 표시용).
+enum SaveState { idle, saving, saved, failed }
+
 /// 라벨링 화면 공통 ViewModel. 모드별 VM(분류/교차/세그멘테이션)이 상속합니다.
 ///
 /// ### 단일 소스 원칙
@@ -34,6 +37,14 @@ abstract class LabelingViewModel extends ChangeNotifier {
   bool _disposed = false;
   int _renderRequest = 0;
   bool _renderPending = false;
+
+  int _savesInFlight = 0;
+  SaveState _saveState = SaveState.idle;
+  Object? _saveError;
+  ({String dataId, LabelModel model, String dataPath})? _failedSave;
+
+  /// 라벨을 고르면 다음 항목으로 넘어갈지. 모드별 VM이 [advanceIfEnabled]로 사용합니다.
+  bool autoAdvance = false;
 
   LabelingViewModel({
     required this.project,
@@ -166,14 +177,49 @@ abstract class LabelingViewModel extends ChangeNotifier {
   }
 
   /// 라벨 변경의 **유일한 진입점**: 메모리 반영 → 상태 증분 갱신 → 알림 → 저장 1회.
+  ///
+  /// 저장 실패는 예외로 던지지 않고 [saveState]에 남깁니다(화면에서 다시 시도).
   @protected
   Future<void> commitLabel(String dataId, LabelModel model, {String dataPath = ''}) async {
     _labels[dataId] = model;
     if (_statuses.containsKey(dataId)) {
       _statuses[dataId] = labelUseCases.statusOf(project, model);
     }
+    await _save(dataId, model, dataPath);
+  }
+
+  Future<void> _save(String dataId, LabelModel model, String dataPath) async {
+    _savesInFlight++;
+    _saveState = SaveState.saving;
     notify();
-    await labelUseCases.save(projectId: project.id, dataId: dataId, dataPath: dataPath, model: model);
+    try {
+      await labelUseCases.save(projectId: project.id, dataId: dataId, dataPath: dataPath, model: model);
+      if (_failedSave?.dataId == dataId) _failedSave = null;
+    } catch (e) {
+      debugPrint('[LabelingViewModel] save failed ($dataId): $e');
+      _saveError = e;
+      _failedSave = (dataId: dataId, model: model, dataPath: dataPath);
+    } finally {
+      _savesInFlight--;
+      if (_savesInFlight == 0) _saveState = _failedSave == null ? SaveState.saved : SaveState.failed;
+      notify();
+    }
+  }
+
+  SaveState get saveState => _saveState;
+  Object? get saveError => _saveError;
+
+  /// 마지막으로 실패한 저장을 다시 시도합니다.
+  Future<void> retrySave() async {
+    final f = _failedSave;
+    if (f == null) return;
+    await _save(f.dataId, f.model, f.dataPath);
+  }
+
+  /// [autoAdvance]가 켜져 있으면 다음 항목으로 이동합니다.
+  @protected
+  Future<void> advanceIfEnabled() async {
+    if (autoAdvance && hasNext) await moveNext();
   }
 
   // ──────────────────────────────────────────────────────────────────────────
@@ -181,6 +227,30 @@ abstract class LabelingViewModel extends ChangeNotifier {
   // ──────────────────────────────────────────────────────────────────────────
 
   LabelStatus statusOf(String dataId) => _statuses[dataId] ?? LabelStatus.incomplete;
+
+  /// 탐색 단위(데이터, 교차 분류는 쌍) [index]번째 항목의 상태.
+  LabelStatus statusAt(int index) => statusOf(dataManager.dataInfos[index].id);
+
+  /// 현재 다음부터 한 바퀴 돌며 완료되지 않은 첫 항목의 위치. 모두 완료면 null.
+  int? nextIncompleteIndex() {
+    final n = totalCount;
+    for (var step = 1; step <= n; step++) {
+      final i = (currentIndex + step) % n;
+      if (statusAt(i) != LabelStatus.complete) return i;
+    }
+    return null;
+  }
+
+  /// 다음 미완료 항목으로 이동합니다. 이동했으면 true.
+  Future<bool> moveToNextIncomplete() async {
+    final i = nextIncompleteIndex();
+    if (i == null) return false;
+    if (i != currentIndex) await jumpTo(i);
+    return true;
+  }
+
+  Future<void> moveFirst() => jumpTo(0);
+  Future<void> moveLast() => jumpTo(totalCount - 1);
 
   int get totalCount => dataManager.totalCount;
   int get currentIndex => dataManager.currentIndex;

@@ -49,7 +49,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splashPage_guest_guide => '비회원 모드';
 
   @override
-  String get splashPage_guest_message => '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
+  String get splashPage_guest_message =>
+      '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
 
   @override
   String get splashPage_guest_cancel => '아뇨';
@@ -133,7 +134,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progressBar_warning => '경고';
 
   @override
-  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  ) {
     return '완료: $complete  |  주의: $warning  |  미완료: $incomplete';
   }
 
@@ -315,4 +320,79 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboarding_label => '데이터를 추가하고 라벨링을 시작하세요.';
+
+  @override
+  String get common_close => '닫기';
+
+  @override
+  String get labeling_classes => '클래스';
+
+  @override
+  String get labeling_autoAdvance => '라벨 선택 후 다음으로';
+
+  @override
+  String get labeling_nextIncomplete => '다음 미완료';
+
+  @override
+  String get labeling_allComplete => '모든 항목을 라벨링했습니다.';
+
+  @override
+  String get labeling_saving => '저장 중…';
+
+  @override
+  String get labeling_saved => '저장됨';
+
+  @override
+  String get labeling_saveFailed => '저장 실패';
+
+  @override
+  String get labeling_shortcuts => '단축키';
+
+  @override
+  String get labeling_source => '기준';
+
+  @override
+  String get labeling_target => '대상';
+
+  @override
+  String get shortcut_prevNext => '이전 / 다음 항목';
+
+  @override
+  String get shortcut_firstLast => '처음 / 마지막 항목';
+
+  @override
+  String get shortcut_nextIncomplete => '다음 미완료 항목';
+
+  @override
+  String get shortcut_selectClass => '클래스 1~9 선택';
+
+  @override
+  String get shortcut_help => '단축키 보기';
+
+  @override
+  String get shortcut_zoom => '마우스 휠·핀치로 확대, 드래그로 이동';
+
+  @override
+  String get shortcut_eraser => '지우개 켜기/끄기';
+
+  @override
+  String get shortcut_brush => '브러시 작게 / 크게';
+
+  @override
+  String get shortcut_undoRedo => '실행 취소 / 다시 실행';
+
+  @override
+  String get segmentation_brushSize => '브러시 크기';
+
+  @override
+  String get segmentation_opacity => '마스크 불투명도';
+
+  @override
+  String get segmentation_undo => '실행 취소';
+
+  @override
+  String get segmentation_redo => '다시 실행';
+
+  @override
+  String get segmentation_clearConfirm => '이 항목의 라벨을 모두 지울까요?';
 }

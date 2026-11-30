@@ -34,7 +34,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashPage_start => 'Click to Start';
 
   @override
-  String get splashPage_error => 'e-mail is already registered. Please try another authentication method.';
+  String get splashPage_error =>
+      'e-mail is already registered. Please try another authentication method.';
 
   @override
   String get splashPage_google => 'Google Login';
@@ -62,7 +63,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectList_title => 'Project List';
 
   @override
-  String get projectList_empty => 'No projects available. Please create a project.';
+  String get projectList_empty =>
+      'No projects available. Please create a project.';
 
   @override
   String get appbar_onboarding => 'Onboarding Again';
@@ -98,7 +100,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_delete => 'Delete';
 
   @override
-  String get projectTile_deleteEnsure => 'Are you sure you want to delete the project?';
+  String get projectTile_deleteEnsure =>
+      'Are you sure you want to delete the project?';
 
   @override
   String get projectTile_deleteMessage => 'Project deleted successfully';
@@ -134,7 +137,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressBar_warning => 'warning';
 
   @override
-  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  ) {
     return 'Done: $complete  |  Warning: $warning  |  Incomplete: $incomplete';
   }
 
@@ -263,7 +270,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labeling_noData => 'There is no data to label.';
 
   @override
-  String get labeling_crossNeedsTwo => 'Cross classification needs at least two data items.';
+  String get labeling_crossNeedsTwo =>
+      'Cross classification needs at least two data items.';
 
   @override
   String get labeling_exportZip => 'Download labels (ZIP)';
@@ -303,7 +311,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notFound_title => 'Page not found';
 
   @override
-  String get notFound_message => 'This page doesn\'t exist.\nGoing home in 5 seconds.';
+  String get notFound_message =>
+      'This page doesn\'t exist.\nGoing home in 5 seconds.';
 
   @override
   String get notFound_goHome => 'Go home now';
@@ -316,4 +325,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get onboarding_label => 'Add data and start labeling.';
+
+  @override
+  String get common_close => 'Close';
+
+  @override
+  String get labeling_classes => 'Classes';
+
+  @override
+  String get labeling_autoAdvance => 'Go to next after labeling';
+
+  @override
+  String get labeling_nextIncomplete => 'Next incomplete';
+
+  @override
+  String get labeling_allComplete => 'Every item is labeled.';
+
+  @override
+  String get labeling_saving => 'Saving…';
+
+  @override
+  String get labeling_saved => 'Saved';
+
+  @override
+  String get labeling_saveFailed => 'Save failed';
+
+  @override
+  String get labeling_shortcuts => 'Keyboard shortcuts';
+
+  @override
+  String get labeling_source => 'Reference';
+
+  @override
+  String get labeling_target => 'Compared';
+
+  @override
+  String get shortcut_prevNext => 'Previous / next item';
+
+  @override
+  String get shortcut_firstLast => 'First / last item';
+
+  @override
+  String get shortcut_nextIncomplete => 'Next incomplete item';
+
+  @override
+  String get shortcut_selectClass => 'Select class 1–9';
+
+  @override
+  String get shortcut_help => 'Show shortcuts';
+
+  @override
+  String get shortcut_zoom => 'Zoom with the mouse wheel or pinch, drag to pan';
+
+  @override
+  String get shortcut_eraser => 'Toggle eraser';
+
+  @override
+  String get shortcut_brush => 'Smaller / larger brush';
+
+  @override
+  String get shortcut_undoRedo => 'Undo / redo';
+
+  @override
+  String get segmentation_brushSize => 'Brush size';
+
+  @override
+  String get segmentation_opacity => 'Mask opacity';
+
+  @override
+  String get segmentation_undo => 'Undo';
+
+  @override
+  String get segmentation_redo => 'Redo';
+
+  @override
+  String get segmentation_clearConfirm => 'Clear every label on this item?';
 }

@@ -62,7 +62,8 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,15 +84,19 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ko'),
+  ];
 
   /// No description provided for @app_title.
   ///
@@ -342,7 +348,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(Object complete, Object warning, Object incomplete);
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  );
 
   /// No description provided for @navigation_prev.
   ///
@@ -673,9 +683,160 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add data and start labeling.'**
   String get onboarding_label;
+
+  /// No description provided for @common_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get common_close;
+
+  /// No description provided for @labeling_classes.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get labeling_classes;
+
+  /// No description provided for @labeling_autoAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to next after labeling'**
+  String get labeling_autoAdvance;
+
+  /// No description provided for @labeling_nextIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Next incomplete'**
+  String get labeling_nextIncomplete;
+
+  /// No description provided for @labeling_allComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item is labeled.'**
+  String get labeling_allComplete;
+
+  /// No description provided for @labeling_saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get labeling_saving;
+
+  /// No description provided for @labeling_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get labeling_saved;
+
+  /// No description provided for @labeling_saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Save failed'**
+  String get labeling_saveFailed;
+
+  /// No description provided for @labeling_shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get labeling_shortcuts;
+
+  /// No description provided for @labeling_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get labeling_source;
+
+  /// No description provided for @labeling_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared'**
+  String get labeling_target;
+
+  /// No description provided for @shortcut_prevNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous / next item'**
+  String get shortcut_prevNext;
+
+  /// No description provided for @shortcut_firstLast.
+  ///
+  /// In en, this message translates to:
+  /// **'First / last item'**
+  String get shortcut_firstLast;
+
+  /// No description provided for @shortcut_nextIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Next incomplete item'**
+  String get shortcut_nextIncomplete;
+
+  /// No description provided for @shortcut_selectClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Select class 1–9'**
+  String get shortcut_selectClass;
+
+  /// No description provided for @shortcut_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Show shortcuts'**
+  String get shortcut_help;
+
+  /// No description provided for @shortcut_zoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom with the mouse wheel or pinch, drag to pan'**
+  String get shortcut_zoom;
+
+  /// No description provided for @shortcut_eraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle eraser'**
+  String get shortcut_eraser;
+
+  /// No description provided for @shortcut_brush.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller / larger brush'**
+  String get shortcut_brush;
+
+  /// No description provided for @shortcut_undoRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo / redo'**
+  String get shortcut_undoRedo;
+
+  /// No description provided for @segmentation_brushSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush size'**
+  String get segmentation_brushSize;
+
+  /// No description provided for @segmentation_opacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask opacity'**
+  String get segmentation_opacity;
+
+  /// No description provided for @segmentation_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get segmentation_undo;
+
+  /// No description provided for @segmentation_redo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get segmentation_redo;
+
+  /// No description provided for @segmentation_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear every label on this item?'**
+  String get segmentation_clearConfirm;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -684,7 +845,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

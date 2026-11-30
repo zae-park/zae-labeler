@@ -8,9 +8,13 @@ import 'base_labeling_page.dart';
 class ClassificationLabelingPage extends BaseLabelingPage<ClassificationLabelingViewModel> {
   const ClassificationLabelingPage({super.key, required super.viewModel});
 
+  /// 자동 다음은 단일 분류에서만 의미가 있습니다(다중 분류는 여러 개를 고르므로).
   @override
-  Widget buildModeSpecificUI(BuildContext context, ClassificationLabelingViewModel vm) {
-    return ClassificationLabelSelector(classes: vm.project.classes, isSelected: vm.isLabelSelected, onToggle: vm.toggleLabel);
+  bool get supportsAutoAdvance => !viewModel.isMultiLabel;
+
+  @override
+  Widget buildModeSpecificUI(BuildContext context, ClassificationLabelingViewModel vm, {required bool wide}) {
+    return ClassificationLabelSelector(classes: vm.project.classes, isSelected: vm.isLabelSelected, onToggle: vm.toggleLabel, vertical: wide);
   }
 
   @override

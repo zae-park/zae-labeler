@@ -1,0 +1,171 @@
+// test/features/label/labeling_page_test.dart
+//
+// 라벨링 화면(2단계 개편): 패널 배치, 상태 줄 이동, 단축키, 자동 다음 설정, 저장 실패 표시.
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
+import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/label/ui/widgets/classification_label_selector.dart';
+import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
+import 'package:zae_labeler/src/features/settings/providers/labeling_prefs_provider.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+
+import '../../support/in_memory_storage_helper.dart';
+
+Project _project({LabelingMode mode = LabelingMode.singleClassification}) => Project(
+  id: 'p1',
+  name: 'Proj',
+  mode: mode,
+  classes: const ['cat', 'dog'],
+  dataInfos: [for (var i = 0; i < 4; i++) DataInfo(id: 'd$i', fileName: 'f$i.json', base64Content: 'data:application/json;base64,e30=')],
+);
+
+void main() {
+  late InMemoryStorageHelper storage;
+  late ProviderContainer container;
+
+  Future<void> pumpPage(WidgetTester tester, Project project, {Size size = const Size(1400, 900), Map<String, Object> prefs = const {}}) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues(prefs);
+    final p = await SharedPreferences.getInstance();
+    container = ProviderContainer(
+      overrides: [
+        storageHelperProvider.overrideWithValue(storage),
+        localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+        sharedPreferencesProvider.overrideWithValue(p),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LabelingPage(project: project),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  LabelingViewModel vmOf(Project p) => container.read(labelingViewModelProvider(p)).requireValue;
+
+  setUp(() => storage = InMemoryStorageHelper());
+
+  testWidgets('넓은 화면: 클래스는 옆 패널에 단축키 번호와 함께, 위치는 앱바에 표시', (tester) async {
+    final project = _project();
+    await pumpPage(tester, project);
+
+    expect(find.text('Classes'), findsOneWidget);
+    expect(find.descendant(of: find.byType(LabelButton), matching: find.text('1')), findsOneWidget);
+    expect(find.descendant(of: find.byType(LabelButton), matching: find.text('2')), findsOneWidget);
+    expect(find.textContaining('1 / 4 · f0.json'), findsOneWidget);
+    expect(find.text('Go to next after labeling'), findsOneWidget);
+  });
+
+  testWidgets('좁은 화면: 패널 제목 없이 아래쪽에 배치', (tester) async {
+    await pumpPage(tester, _project(), size: const Size(600, 900));
+    expect(find.text('Classes'), findsNothing);
+    expect(find.byType(LabelButton), findsNWidgets(2));
+  });
+
+  testWidgets('상태 줄의 번호를 누르면 그 항목으로 이동', (tester) async {
+    final project = _project();
+    await pumpPage(tester, project);
+
+    await tester.tap(find.byKey(const ValueKey('strip-2')));
+    await tester.pumpAndSettle();
+    expect(vmOf(project).currentIndex, 2);
+    expect(find.textContaining('3 / 4 · f2.json'), findsOneWidget);
+  });
+
+  testWidgets('자동 다음(기본 켜짐): 숫자 키로 고르면 다음 항목으로, N은 다음 미완료로', (tester) async {
+    final project = _project();
+    await pumpPage(tester, project);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+    await tester.pumpAndSettle();
+    expect(storage.stored('p1', 'd0')?.label, 'cat');
+    expect(vmOf(project).currentIndex, 1);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.end);
+    await tester.pumpAndSettle();
+    expect(vmOf(project).currentIndex, 3);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+    await tester.pumpAndSettle();
+    expect(vmOf(project).currentIndex, 1, reason: '0번은 완료 → 다음 미완료는 1번');
+  });
+
+  testWidgets('자동 다음 스위치를 끄면 저장되고 이동하지 않는다', (tester) async {
+    final project = _project();
+    await pumpPage(tester, project);
+
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(container.read(autoAdvanceProvider), isFalse);
+    expect((await SharedPreferences.getInstance()).getBool('labeling_auto_advance'), isFalse);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+    await tester.pumpAndSettle();
+    expect(vmOf(project).currentIndex, 0);
+    expect(storage.stored('p1', 'd0')?.label, 'dog');
+  });
+
+  testWidgets('? 키로 단축키 안내를 연다', (tester) async {
+    await pumpPage(tester, _project());
+    await tester.sendKeyEvent(LogicalKeyboardKey.slash);
+    await tester.pumpAndSettle();
+    expect(find.text('Keyboard shortcuts'), findsOneWidget);
+    expect(find.text('Next incomplete item'), findsOneWidget);
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('저장에 실패하면 앱바에 다시 시도 버튼이 나오고, 누르면 저장된다', (tester) async {
+    final project = _project();
+    await pumpPage(tester, project, prefs: {'labeling_auto_advance': false});
+    storage.failSaves = true;
+
+    await tester.tap(find.widgetWithText(LabelButton, 'cat'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Save failed'), findsOneWidget);
+
+    storage.failSaves = false;
+    await tester.tap(find.textContaining('Save failed'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved'), findsOneWidget);
+    expect(storage.stored('p1', 'd0')?.label, 'cat');
+  });
+
+  testWidgets('세그멘테이션: 초기화는 확인을 받고, E 키로 지우개를 켠다', (tester) async {
+    final project = _project(mode: LabelingMode.multiClassSegmentation);
+    await pumpPage(tester, project);
+    final vm = vmOf(project);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.keyE);
+    await tester.pump();
+    expect(find.byWidgetPredicate((w) => w is FilterChip && w.selected), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(OutlinedButton, 'Clear labels'));
+    await tester.pumpAndSettle();
+    expect(find.text('Clear every label on this item?'), findsOneWidget);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    expect(vm.isDisposed, isFalse);
+  });
+}
