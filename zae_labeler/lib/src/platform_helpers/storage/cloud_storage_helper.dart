@@ -1,11 +1,9 @@
 // lib/src/platform_helpers/storage/cloud_storage_helper.dart
-import 'dart:convert';
 import 'dart:typed_data'; // ✅ for Uint8List
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
-import 'package:universal_html/html.dart' as html;
 
 import '../../core/models/project/project_model.dart';
 import '../../core/models/data/data_info.dart';
@@ -135,24 +133,10 @@ class CloudStorageHelper implements StorageHelperInterface {
   @override
   Future<List<Project>> loadProjectFromConfig(String projectConfig) async => throw UnimplementedError("Cloud: loadProjectFromConfig는 사용되지 않습니다.");
 
-  /// 단일 프로젝트의 설계도(JSON, 라벨 제외)를 브라우저 다운로드로 제공 (Web 전용)
+  /// 단일 프로젝트의 설계도(JSON, 라벨 제외) 내보내기는 기기 동작이므로 로컬 구현에 맡깁니다.
+  /// (웹: 브라우저 다운로드, 데스크톱: 파일 저장)
   @override
-  Future<String> downloadProjectConfig(Project project) async {
-    final j = project.toJson(includeLabels: false);
-    j['dataInfos'] = (j['dataInfos'] as List).map((e) => DataInfo.fromJson((e as Map).cast<String, dynamic>()).toSlimJson()).toList();
-
-    final jsonString = const JsonEncoder.withIndent('  ').convert(j);
-    if (kIsWeb) {
-      final blob = html.Blob([jsonString], 'application/json');
-      final url = html.Url.createObjectUrlFromBlob(blob);
-      html.AnchorElement(href: url)
-        ..setAttribute('download', '${project.name}_config.json')
-        ..click();
-      html.Url.revokeObjectUrl(url);
-      return "${project.name}_config.json";
-    }
-    throw UnimplementedError("downloadProjectConfig()는 Web에서만 지원됩니다.");
-  }
+  Future<String> downloadProjectConfig(Project project) => _local.downloadProjectConfig(project);
 
   // ─────────────────────────────────────────────────────────────────────────
   // 📌 Single Label Data IO (CRUD in Firestore)
