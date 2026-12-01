@@ -1,16 +1,14 @@
 // lib/src/platform_helpers/storage/web_storage_helper.dart
-// ignore_for_file: avoid_web_libraries_in_flutter
-
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
-import 'dart:html' as html;
 
 import 'package:http/http.dart' as http;
 
 import 'package:archive/archive.dart';
 
 import 'interface_storage_helper.dart';
+import '../web/browser.dart' as browser;
 import '../files/local_file_store_factory.dart';
 import 'local_label_store.dart'; // ← 현재는 여기에 LabelModelConverter가 있다고 가정
 import '../../core/models/project/project_model.dart';
@@ -59,7 +57,7 @@ class StorageHelperImpl implements StorageHelperInterface {
       j['dataInfos'] = (j['dataInfos'] as List).map((e) => DataInfo.fromJson((e as Map).cast<String, dynamic>()).toSlimJson()).toList();
       return j;
     }).toList();
-    html.window.localStorage[_kProjectConfigKey] = jsonEncode(list);
+    browser.BrowserStorage.set(_kProjectConfigKey, jsonEncode(list));
   }
 
   @override
@@ -80,14 +78,8 @@ class StorageHelperImpl implements StorageHelperInterface {
     final j = project.toJson(includeLabels: false);
     j['dataInfos'] = (j['dataInfos'] as List).map((e) => DataInfo.fromJson((e as Map).cast<String, dynamic>()).toSlimJson()).toList();
 
-    final jsonString = jsonEncode(j);
-    final blob = html.Blob([jsonString], 'application/json');
-    final url = html.Url.createObjectUrlFromBlob(blob);
-    html.AnchorElement(href: url)
-      ..setAttribute("download", "${project.name}_config.json")
-      ..click();
-    html.Url.revokeObjectUrl(url);
-    return "${project.name}_config.json";
+    browser.downloadText(jsonEncode(j), '${project.name}_config.json', mimeType: 'application/json');
+    return '${project.name}_config.json';
   }
 
   // ==============================
@@ -103,7 +95,7 @@ class StorageHelperImpl implements StorageHelperInterface {
       return j;
     }).toList();
     final projectsJson = jsonEncode(list);
-    html.window.localStorage[_kProjectListKey] = projectsJson;
+    browser.BrowserStorage.set(_kProjectListKey, projectsJson);
   }
 
   /// 로컬 레지스트리는 목록 하나로 저장되므로, 해당 항목만 교체해 다시 씁니다.
@@ -117,7 +109,7 @@ class StorageHelperImpl implements StorageHelperInterface {
 
   @override
   Future<List<Project>> loadProjectList() async {
-    final projectsJson = html.window.localStorage[_kProjectListKey];
+    final projectsJson = browser.BrowserStorage.get(_kProjectListKey);
     if (projectsJson == null) return [];
     final jsonData = jsonDecode(projectsJson);
     return (jsonData as List).map((e) => Project.fromJson(e)).toList();
@@ -220,27 +212,14 @@ class StorageHelperImpl implements StorageHelperInterface {
 
     // 3) ZIP → 브라우저 다운로드 트리거
     final zip = ZipEncoder().encode(archive);
-    final blob = html.Blob([zip], 'application/zip');
-    final url = html.Url.createObjectUrlFromBlob(blob);
-    html.AnchorElement(href: url)
-      ..setAttribute('download', '${project.name}_labels.zip')
-      ..click();
-    html.Url.revokeObjectUrl(url);
+    browser.downloadBytes(Uint8List.fromList(zip), '${project.name}_labels.zip', mimeType: 'application/zip');
     return '${project.name}_labels.zip';
   }
 
   @override
   Future<List<LabelModel>> importAllLabels() async {
-    final input = html.FileUploadInputElement()..accept = '.json,application/json';
-    input.click();
-    await input.onChange.first;
-    if (input.files == null || input.files!.isEmpty) return const [];
-
-    final file = input.files!.first;
-    final reader = html.FileReader()..readAsText(file);
-    await reader.onLoadEnd.first;
-
-    final text = reader.result as String;
+    final text = await browser.pickTextFile(accept: '.json,application/json');
+    if (text == null) return const [];
     final list = (jsonDecode(text) as List).cast<Map<String, dynamic>>();
 
     final models = <LabelModel>[];
@@ -289,8 +268,7 @@ class StorageHelperImpl implements StorageHelperInterface {
       return info.objectUrl;
     }
     final bytes = await readDataBytes(info);
-    final blob = html.Blob(<dynamic>[bytes], info.mimeType);
-    final url = html.Url.createObjectUrlFromBlob(blob);
+    final url = browser.createObjectUrl(bytes, mimeType: info.mimeType);
     _blobUrls.add(url);
     return url;
   }
@@ -299,7 +277,7 @@ class StorageHelperImpl implements StorageHelperInterface {
   @override
   Future<void> revokeLocalObjectUrl(String url) async {
     if (_blobUrls.remove(url)) {
-      html.Url.revokeObjectUrl(url);
+      browser.revokeObjectUrl(url);
     }
   }
 
@@ -310,7 +288,7 @@ class StorageHelperImpl implements StorageHelperInterface {
   @override
   Future<void> clearAllCache() async {
     for (final url in _blobUrls) {
-      html.Url.revokeObjectUrl(url);
+      browser.revokeObjectUrl(url);
     }
     _blobUrls.clear();
   }
@@ -318,17 +296,15 @@ class StorageHelperImpl implements StorageHelperInterface {
 
 /// `window.localStorage` 위의 [KeyValueBackend].
 class _LocalStorageBackend implements KeyValueBackend {
-  html.Storage get _ls => html.window.localStorage;
+  @override
+  String? get(String key) => browser.BrowserStorage.get(key);
 
   @override
-  String? get(String key) => _ls[key];
+  void set(String key, String value) => browser.BrowserStorage.set(key, value);
 
   @override
-  void set(String key, String value) => _ls[key] = value;
+  void remove(String key) => browser.BrowserStorage.remove(key);
 
   @override
-  void remove(String key) => _ls.remove(key);
-
-  @override
-  Iterable<String> get keys => _ls.keys.toList();
+  Iterable<String> get keys => browser.BrowserStorage.keys;
 }

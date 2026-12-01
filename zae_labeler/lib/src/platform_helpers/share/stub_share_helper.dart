@@ -1,5 +1,6 @@
 // lib/src/platform_helpers/share/stub_share_helper.dart
 import 'dart:typed_data';
+
 import 'interface_share_helper.dart';
 
 class ShareHelperImpl implements ShareHelperInterface {
