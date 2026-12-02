@@ -326,5 +326,38 @@
     "fmt_maskPng": "Mask PNG",
     "fmt_maskPng_desc": "Masks at the original image size; pixel value = class number (see classes.csv).",
     "fmt_coco": "COCO JSON",
-    "fmt_coco_desc": "COCO segmentation annotations (RLE)."
+    "fmt_coco_desc": "COCO segmentation annotations (RLE).",
+    "sync_title": "Cloud sync",
+    "sync_desc": "Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.",
+    "sync_needSignIn": "Sign in to use cloud sync.",
+    "sync_now": "Sync now",
+    "sync_syncing": "Syncing…",
+    "sync_lastSynced": "Last synced {time}",
+    "@sync_lastSynced": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "sync_never": "Not synced yet",
+    "sync_pending": "{count} projects have changes to upload",
+    "@sync_pending": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "sync_upToDate": "Up to date",
+    "sync_failed": "Sync failed: {error}",
+    "@sync_failed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "sync_done": "Synced",
+    "sync_off": "Cloud sync is off"
 }

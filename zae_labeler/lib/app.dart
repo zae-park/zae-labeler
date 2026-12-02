@@ -5,7 +5,7 @@
 // - MaterialApp (테마, 로케일, 로컬라이제이션, 라우팅)
 // - 라우팅은 AppRouter로 위임
 //
-// 스토리지는 항상 로컬로 시작하며, authStorageSyncProvider가 로그인 상태에 따라 핫스왑합니다.
+// 저장은 항상 로컬(기기)이고, 로그인 + 클라우드 동기화가 켜져 있으면 authStorageSyncProvider·cloudSyncLifecycleProvider가 동기화합니다.
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
@@ -20,6 +20,7 @@ import 'src/core/di/providers.dart';
 import 'src/features/auth/providers/auth_provider.dart';
 import 'src/features/locale/providers/locale_provider.dart';
 import 'src/features/settings/providers/theme_mode_provider.dart';
+import 'src/features/sync/cloud_sync_provider.dart';
 import 'common/widgets/dev_build_badge.dart';
 import 'theme/app_theme.dart';
 
@@ -79,8 +80,9 @@ class _App extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // ✅ Auth ↔ Storage 핫스왑 구독 유지
+    // 로그인 시 동기화 + 탭 숨김 시 올리기
     ref.watch(authStorageSyncProvider);
+    ref.watch(cloudSyncLifecycleProvider);
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
 

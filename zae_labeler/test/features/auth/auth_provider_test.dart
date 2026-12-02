@@ -7,9 +7,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
+import 'package:zae_labeler/src/features/sync/sync_tracker.dart';
 import 'package:zae_labeler/src/platform_helpers/storage/switchable_storage_helper.dart';
 
 import '../../support/in_memory_storage_helper.dart';
+import '../../support/memory_cloud_sync_remote.dart';
 
 class _FakeUser implements User {
   _FakeUser(this.uid);
@@ -47,27 +51,26 @@ class _FakeAuth implements FirebaseAuth {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// 실제 Cloud/Local 헬퍼를 만들지 않고 전환 호출만 기록합니다.
-class _RecordingSwitchable extends SwitchableStorageHelper {
-  _RecordingSwitchable() : super(InMemoryStorageHelper());
-  final calls = <String>[];
-
-  @override
-  Future<void> switchToCloud() async => calls.add('cloud');
-
-  @override
-  Future<void> switchToLocal() async => calls.add('local');
-}
-
 void main() {
   late _FakeAuth auth;
-  late _RecordingSwitchable storage;
+  late InMemoryStorageHelper local;
+  late MemoryCloudSyncRemote remote;
   late ProviderContainer container;
 
-  setUp(() {
+  setUp(() async {
     auth = _FakeAuth();
-    storage = _RecordingSwitchable();
-    container = ProviderContainer(overrides: [firebaseAuthProvider.overrideWithValue(auth), switchableStorageProvider.overrideWithValue(storage)]);
+    local = InMemoryStorageHelper();
+    remote = MemoryCloudSyncRemote();
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    container = ProviderContainer(
+      overrides: [
+        firebaseAuthProvider.overrideWithValue(auth),
+        switchableStorageProvider.overrideWithValue(SwitchableStorageHelper(local)),
+        sharedPreferencesProvider.overrideWithValue(prefs),
+        cloudSyncRemoteProvider.overrideWith((ref) => ref.watch(authProvider).isSignedIn ? remote : null),
+      ],
+    );
   });
 
   tearDown(() => container.dispose());
@@ -86,22 +89,44 @@ void main() {
     expect(container.read(authProvider).isSignedIn, isFalse);
   });
 
-  test('authStorageSync: 로그인 상태가 실제로 바뀔 때만 스토리지를 전환하고 revision을 올린다', () async {
+  test('authStorageSync: 저장소는 로컬 그대로, 로그인하면 클라우드에서 받아 오고 목록을 다시 읽게 한다', () async {
+    remote.projects['cloud'] = {
+      'id': 'cloud',
+      'name': 'From cloud',
+      'mode': 'singleClassification',
+      'classes': ['a'],
+      'dataInfos': [],
+    };
+    remote.bucketCounts['cloud'] = 1;
+
     container.listen(authStorageSyncProvider, (_, __) {});
     await pumpEventQueue();
-    expect(storage.calls, isEmpty, reason: '시작 시 로그아웃 상태 → 이미 로컬이므로 전환 없음');
+    expect(local.projects, isEmpty, reason: '로그아웃 상태에서는 동기화하지 않음');
     expect(container.read(storageRevisionProvider), 0);
 
     auth.emit(_FakeUser('u1'));
-    await pumpEventQueue();
-    auth.emit(_FakeUser('u1'));
-    await pumpEventQueue();
-    expect(storage.calls, ['cloud']);
+    await pumpEventQueue(times: 50);
+    expect(local.projects.map((p) => p.name), ['From cloud'], reason: '로컬에 받아 옴');
     expect(container.read(storageRevisionProvider), 1);
+    expect(container.read(storageHelperProvider), isA<SyncTrackingStorageHelper>(), reason: '앱은 계속 로컬 저장소를 씀');
 
     auth.emit(null);
     await pumpEventQueue();
-    expect(storage.calls, ['cloud', 'local']);
-    expect(container.read(storageRevisionProvider), 2);
+    expect(local.projects, hasLength(1), reason: '로그아웃해도 이 기기 데이터는 남음');
+  });
+
+  test('동기화를 끄면 로그인해도 받아 오지 않는다', () async {
+    await container.read(userPreferenceServiceProvider).setCloudSyncEnabled(false);
+    remote.projects['cloud'] = {
+      'id': 'cloud',
+      'name': 'From cloud',
+      'mode': 'singleClassification',
+      'classes': ['a'],
+      'dataInfos': [],
+    };
+    container.listen(authStorageSyncProvider, (_, __) {});
+    auth.emit(_FakeUser('u1'));
+    await pumpEventQueue(times: 50);
+    expect(local.projects, isEmpty);
   });
 }

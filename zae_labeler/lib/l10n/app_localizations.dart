@@ -1349,6 +1349,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'COCO segmentation annotations (RLE).'**
   String get fmt_coco_desc;
+
+  /// No description provided for @sync_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get sync_title;
+
+  /// No description provided for @sync_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.'**
+  String get sync_desc;
+
+  /// No description provided for @sync_needSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use cloud sync.'**
+  String get sync_needSignIn;
+
+  /// No description provided for @sync_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get sync_now;
+
+  /// No description provided for @sync_syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get sync_syncing;
+
+  /// No description provided for @sync_lastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String sync_lastSynced(String time);
+
+  /// No description provided for @sync_never.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get sync_never;
+
+  /// No description provided for @sync_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} projects have changes to upload'**
+  String sync_pending(int count);
+
+  /// No description provided for @sync_upToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get sync_upToDate;
+
+  /// No description provided for @sync_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed: {error}'**
+  String sync_failed(String error);
+
+  /// No description provided for @sync_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get sync_done;
+
+  /// No description provided for @sync_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is off'**
+  String get sync_off;
 }
 
 class _AppLocalizationsDelegate

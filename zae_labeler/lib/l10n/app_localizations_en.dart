@@ -695,4 +695,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fmt_coco_desc => 'COCO segmentation annotations (RLE).';
+
+  @override
+  String get sync_title => 'Cloud sync';
+
+  @override
+  String get sync_desc =>
+      'Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.';
+
+  @override
+  String get sync_needSignIn => 'Sign in to use cloud sync.';
+
+  @override
+  String get sync_now => 'Sync now';
+
+  @override
+  String get sync_syncing => 'Syncing…';
+
+  @override
+  String sync_lastSynced(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get sync_never => 'Not synced yet';
+
+  @override
+  String sync_pending(int count) {
+    return '$count projects have changes to upload';
+  }
+
+  @override
+  String get sync_upToDate => 'Up to date';
+
+  @override
+  String sync_failed(String error) {
+    return 'Sync failed: $error';
+  }
+
+  @override
+  String get sync_done => 'Synced';
+
+  @override
+  String get sync_off => 'Cloud sync is off';
 }

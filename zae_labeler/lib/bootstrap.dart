@@ -1,7 +1,7 @@
 // lib/bootstrap.dart
 //
 // 앱 실행 전에 필요한 **런타임 핸들**을 준비하고, 루트 ProviderScope에 넣을 override 목록을 만듭니다.
-// - 항상 로컬 Storage로 시작(SwitchableStorageHelper로 래핑) → 로그인 시 authStorageSyncProvider가 핫스왑
+// - 저장소는 항상 로컬(SwitchableStorageHelper). 로그인 시 클라우드와는 동기화만 합니다(cloud_sync_provider.dart)
 // - SharedPreferences (사용자 설정·언어는 여기서 파생)
 // - FirebaseAuth 핸들
 //

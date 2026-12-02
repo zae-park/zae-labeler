@@ -56,6 +56,11 @@ class UserPreferenceService {
     await _prefs.setBool('export_labeled_only', labeledOnly);
   }
 
+  /// 클라우드 동기화(로그인 시). 로그인 자체가 클라우드를 쓰겠다는 선택이므로 기본은 켜짐.
+  bool get cloudSyncEnabled => _prefs.getBool('cloud_sync_enabled') ?? true;
+
+  Future<void> setCloudSyncEnabled(bool enabled) => _prefs.setBool('cloud_sync_enabled', enabled);
+
   /// ✅ 온보딩 여부
   bool get hasSeenOnboarding => _prefs.getBool(_keyOnboardingSeen) ?? false;
 

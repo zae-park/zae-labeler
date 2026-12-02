@@ -673,4 +673,47 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fmt_coco_desc => 'COCO 형식 세그멘테이션 주석(RLE).';
+
+  @override
+  String get sync_title => '클라우드 동기화';
+
+  @override
+  String get sync_desc =>
+      '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
+
+  @override
+  String get sync_needSignIn => '로그인하면 사용할 수 있습니다.';
+
+  @override
+  String get sync_now => '지금 동기화';
+
+  @override
+  String get sync_syncing => '동기화 중…';
+
+  @override
+  String sync_lastSynced(String time) {
+    return '마지막 동기화 $time';
+  }
+
+  @override
+  String get sync_never => '아직 동기화하지 않음';
+
+  @override
+  String sync_pending(int count) {
+    return '올릴 변경이 있는 프로젝트 $count개';
+  }
+
+  @override
+  String get sync_upToDate => '최신 상태';
+
+  @override
+  String sync_failed(String error) {
+    return '동기화 실패: $error';
+  }
+
+  @override
+  String get sync_done => '동기화 완료';
+
+  @override
+  String get sync_off => '클라우드 동기화가 꺼져 있음';
 }

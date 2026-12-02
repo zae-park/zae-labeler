@@ -1,10 +1,13 @@
 // lib/src/features/label/providers/labeling_providers.dart
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 
 import '../../settings/providers/labeling_prefs_provider.dart';
+import '../../sync/cloud_sync_provider.dart';
 import '../modes/labeling_mode_registry.dart';
 import '../view_models/labeling_view_model.dart';
 
@@ -22,7 +25,13 @@ final labelingViewModelProvider = FutureProvider.autoDispose.family<LabelingView
     files: ref.watch(localFileStoreProvider),
   );
   final vm = labelingModeSpecFor(project.mode).createViewModel(deps)..autoAdvance = ref.read(autoAdvanceProvider);
-  ref.onDispose(vm.dispose);
+  // 화면을 나가면(provider 해제) 이 프로젝트의 바뀐 라벨을 클라우드에 올립니다(동기화가 켜져 있을 때만).
+  final sync = trySyncNotifier(ref);
+  ref.onDispose(() {
+    vm.dispose();
+    // dispose 도중에는 다른 provider를 건드릴 수 없으므로 다음 틱에 요청합니다.
+    if (sync != null) scheduleMicrotask(() => sync.syncProject(project.id));
+  });
   // 설정을 바꿔도 VM을 다시 만들지 않고 값만 반영합니다.
   ref.listen<bool>(autoAdvanceProvider, (_, enabled) => vm.autoAdvance = enabled);
   await vm.initialize();
