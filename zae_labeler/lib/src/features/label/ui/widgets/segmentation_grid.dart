@@ -54,6 +54,7 @@ class SegmentationGrid extends StatelessWidget {
                   pendingStroke: vm.pendingStroke,
                   pendingColor: vm.isErasing ? Colors.white : _selectedColor(vm),
                   cellSize: cellSize,
+                  opacity: vm.maskOpacity,
                 ),
               ),
             ),
@@ -74,8 +75,9 @@ class _GridPainter extends CustomPainter {
   final Set<(int, int)> pendingStroke;
   final Color pendingColor;
   final double cellSize;
+  final double opacity;
 
-  _GridPainter({required this.labelGrid, required this.pendingStroke, required this.pendingColor, required this.cellSize});
+  _GridPainter({required this.labelGrid, required this.pendingStroke, required this.pendingColor, required this.cellSize, required this.opacity});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -86,12 +88,12 @@ class _GridPainter extends CustomPainter {
         final v = labelGrid[y][x];
         if (v == SegmentationLabelingViewModel.emptyCell) continue;
         final base = v == SegmentationLabelingViewModel.unknownClassCell ? Colors.grey : segmentationColorFor(v - 1);
-        fill.color = base.withValues(alpha: 0.6);
+        fill.color = base.withValues(alpha: opacity);
         canvas.drawRect(Rect.fromLTWH(x * cellSize, y * cellSize, cellSize, cellSize), fill);
       }
     }
 
-    fill.color = pendingColor.withValues(alpha: 0.8);
+    fill.color = pendingColor.withValues(alpha: (opacity + 0.2).clamp(0.0, 1.0));
     for (final (x, y) in pendingStroke) {
       canvas.drawRect(Rect.fromLTWH(x * cellSize, y * cellSize, cellSize, cellSize), fill);
     }
@@ -108,5 +110,9 @@ class _GridPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _GridPainter old) =>
-      old.labelGrid != labelGrid || old.pendingStroke.length != pendingStroke.length || old.pendingColor != pendingColor || old.cellSize != cellSize;
+      old.labelGrid != labelGrid ||
+      old.pendingStroke.length != pendingStroke.length ||
+      old.pendingColor != pendingColor ||
+      old.cellSize != cellSize ||
+      old.opacity != opacity;
 }

@@ -1,0 +1,154 @@
+// test/features/project/project_list_page_test.dart
+//
+// 홈(프로젝트 목록) 개편: 빈 상태, 검색·정렬, 카드 정보, 계정 메뉴.
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
+import 'package:zae_labeler/src/features/project/ui/pages/project_list_page.dart';
+import 'package:zae_labeler/src/features/project/ui/widgets/project_tile.dart';
+import 'package:zae_labeler/src/features/settings/ui/settings_page.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+
+import '../../support/fake_auth.dart';
+import '../../support/in_memory_storage_helper.dart';
+
+Project _p(String id, String name, {int data = 2, List<String> classes = const ['a', 'b']}) => Project(
+  id: id,
+  name: name,
+  mode: LabelingMode.singleClassification,
+  classes: classes,
+  dataInfos: [for (var i = 0; i < data; i++) DataInfo(id: '$id-d$i', fileName: 'f$i.png')],
+);
+
+void main() {
+  late InMemoryStorageHelper storage;
+  late FakeAuth auth;
+
+  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900)}) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'has_seen_onboarding': true});
+    final prefs = await SharedPreferences.getInstance();
+    storage = InMemoryStorageHelper()..projects = [...projects];
+    auth = fakeAuth ?? FakeAuth();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          authProvider.overrideWith(() => auth),
+        ],
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const ProjectListPage(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('빈 상태: 새 프로젝트와 가져오기 버튼을 보여주고, 새 프로젝트는 편집 화면을 연다', (tester) async {
+    await pump(tester);
+    expect(find.text('No projects yet'), findsOneWidget);
+    expect(find.widgetWithText(OutlinedButton, 'Import Project'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'New project'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfigureProjectPage), findsOneWidget);
+  });
+
+  testWidgets('카드: 모드·데이터 수·클래스 미리보기·진행률', (tester) async {
+    storage = InMemoryStorageHelper();
+    await pump(
+      tester,
+      projects: [
+        _p('p1', 'Cats', data: 3, classes: const ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']),
+      ],
+    );
+    expect(find.text('Single classification'), findsOneWidget);
+    expect(find.text('3 items · 6 classes'), findsOneWidget);
+    expect(find.text('c4'), findsOneWidget);
+    expect(find.text('c5'), findsNothing);
+    expect(find.text('+2'), findsOneWidget);
+    expect(find.text('0 / 3 done'), findsOneWidget);
+  });
+
+  testWidgets('검색과 이름순 정렬', (tester) async {
+    await pump(tester, projects: [_p('p1', 'Zebra'), _p('p2', 'apple'), _p('p3', 'Mango')]);
+    List<String> names() => tester.widgetList<ProjectTile>(find.byType(ProjectTile)).map((t) => t.project.name).toList();
+    expect(names(), ['Zebra', 'apple', 'Mango']);
+
+    await tester.tap(find.byTooltip('Sort'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name').last);
+    await tester.pumpAndSettle();
+    expect(names(), ['apple', 'Mango', 'Zebra']);
+
+    await tester.tap(find.byTooltip('Search projects'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'an');
+    await tester.pumpAndSettle();
+    expect(names(), ['Mango']);
+
+    await tester.enterText(find.byType(TextField), 'xyz');
+    await tester.pumpAndSettle();
+    expect(find.text('No projects match "xyz".'), findsOneWidget);
+  });
+
+  testWidgets('좁은 화면은 한 줄에 하나씩', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A'), _p('p2', 'B')], size: const Size(500, 900));
+    final a = tester.getTopLeft(find.widgetWithText(ProjectTile, 'A'));
+    final b = tester.getTopLeft(find.widgetWithText(ProjectTile, 'B'));
+    expect(a.dx, b.dx);
+    expect(b.dy, greaterThan(a.dy));
+  });
+
+  testWidgets('계정 메뉴: 로그아웃 상태 → 로그인 대화상자로 로그인', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')]);
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not signed in'), findsOneWidget);
+
+    await tester.tap(find.text('Sign in'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue with Google'));
+    await tester.pumpAndSettle();
+    expect(auth.googleCalls, 1);
+
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Zae Park'), findsOneWidget);
+    expect(find.text('zae@example.com'), findsOneWidget);
+  });
+
+  testWidgets('계정 메뉴: 로그아웃은 확인 후 실행, 설정 화면 열기', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], fakeAuth: FakeAuth(FakeUser()));
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sign out'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
+    await tester.pumpAndSettle();
+    expect(auth.signOutCalls, 1);
+
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsOneWidget);
+  });
+}

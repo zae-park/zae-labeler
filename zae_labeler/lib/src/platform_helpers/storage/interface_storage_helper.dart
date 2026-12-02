@@ -147,28 +147,4 @@ abstract class StorageHelperInterface {
   /// - Web: Blob URL revoke, 인메모리 버퍼 정리
   /// - Cloud: 로컬 캐시가 없다면 보통 no-op
   Future<void> clearAllCache();
-
-  // ==============================
-  // 📌 Object Upload (Cloud 우선)
-  // ==============================
-  /// 텍스트(예: JSON/CSV)를 업로드하고 스토리지상의 경로(키)를 반환합니다.
-  Future<String> uploadText(String objectKey, String text, {String? contentType});
-
-  /// raw base64(접두사 없는 순수 base64)를 업로드하고 경로(키)를 반환합니다.
-  Future<String> uploadBase64(String objectKey, String rawBase64, {String? contentType});
-
-  /// 바이트 데이터를 업로드하고 경로(키)를 반환합니다.
-  Future<String> uploadBytes(String objectKey, Uint8List bytes, {String? contentType});
-
-  // ==============================
-  // 📌 Project Upload (Cloud 우선)
-  // ==============================
-  /// 프로젝트 하위(objectKey는 'data/..' 같은 상대 경로)로 텍스트 업로드 후 저장 키를 반환
-  Future<String> uploadProjectText(String projectId, String objectKey, String text, {String? contentType});
-
-  /// 프로젝트 하위로 raw base64 업로드
-  Future<String> uploadProjectBase64(String projectId, String objectKey, String rawBase64, {String? contentType});
-
-  /// 프로젝트 하위로 바이트 업로드
-  Future<String> uploadProjectBytes(String projectId, String objectKey, Uint8List bytes, {String? contentType});
 }

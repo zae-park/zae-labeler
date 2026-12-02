@@ -14,6 +14,9 @@ class InMemoryStorageHelper implements StorageHelperInterface {
   int loadProjectListCalls = 0;
 
   int saveLabelCalls = 0;
+
+  /// true면 라벨 저장이 실패합니다(저장 실패 처리 테스트용).
+  bool failSaves = false;
   int loadAllCalls = 0;
   int loadSingleCalls = 0;
   final List<String> revokedUrls = [];
@@ -31,6 +34,7 @@ class InMemoryStorageHelper implements StorageHelperInterface {
   @override
   Future<void> saveLabelData(String projectId, String dataId, String dataPath, LabelModel labelModel) async {
     saveLabelCalls++;
+    if (failSaves) throw StateError('save failed');
     _labels.putIfAbsent(projectId, () => {})[dataId] = labelModel;
   }
 
@@ -78,14 +82,6 @@ class InMemoryStorageHelper implements StorageHelperInterface {
 
   @override
   Future<String> downloadProjectConfig(Project project) async => 'config://${project.id}';
-
-  final uploads = <String>[];
-
-  @override
-  Future<String> uploadProjectBase64(String projectId, String objectKey, String rawBase64, {String? contentType}) async {
-    uploads.add('$projectId/$objectKey');
-    return 'memory://$projectId/$objectKey';
-  }
 
   @override
   Future<String?> ensureLocalObjectUrl(DataInfo info) async => null;

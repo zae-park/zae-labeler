@@ -7,7 +7,7 @@ import 'labeling_view_model.dart';
 
 /// 단일/다중 분류 라벨링 VM.
 class ClassificationLabelingViewModel extends LabelingViewModel {
-  ClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager});
+  ClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   bool get isMultiLabel => mode == LabelingMode.multiClassification;
 
@@ -29,11 +29,18 @@ class ClassificationLabelingViewModel extends LabelingViewModel {
       if (!next.remove(labelItem)) next.add(labelItem);
       return applyInput(next);
     }
-    return applyInput(isLabelSelected(labelItem) ? null : labelItem);
+    if (isLabelSelected(labelItem)) return applyInput(null);
+    return _selectSingle(labelItem);
   }
 
   /// 숫자 단축키: 단일 분류는 선택(해제하지 않음), 다중 분류는 토글.
-  Future<void> applyShortcut(String labelItem) => isMultiLabel ? toggleLabel(labelItem) : applyInput(labelItem);
+  Future<void> applyShortcut(String labelItem) => isMultiLabel ? toggleLabel(labelItem) : _selectSingle(labelItem);
+
+  /// 단일 분류 선택 → (켜져 있으면) 다음 항목으로.
+  Future<void> _selectSingle(String labelItem) async {
+    await applyInput(labelItem);
+    await advanceIfEnabled();
+  }
 }
 
 /// 교차(쌍) 분류 라벨링 VM.
@@ -41,7 +48,7 @@ class ClassificationLabelingViewModel extends LabelingViewModel {
 /// 데이터 n개로 만든 nC2 쌍을 순서대로 탐색하며, 각 쌍의 relation을 [CrossDataPair.pairId]로 저장합니다.
 /// relation은 라벨 맵(단일 소스)에서 바로 읽으므로 별도 복제 상태를 두지 않습니다.
 class CrossClassificationLabelingViewModel extends LabelingViewModel {
-  CrossClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager});
+  CrossClassificationLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   List<CrossDataPair> _pairs = const [];
   int _pairIndex = 0;
@@ -89,6 +96,7 @@ class CrossClassificationLabelingViewModel extends LabelingViewModel {
       dataPath: '',
     );
     await commitLabel(id, model);
+    if (relation.isNotEmpty) await advanceIfEnabled();
   }
 
   /// 같은 relation을 다시 누르면 해제.
@@ -132,6 +140,9 @@ class CrossClassificationLabelingViewModel extends LabelingViewModel {
   /// 목록 화면 요약(`LabelUseCases.computeSummaryFor`)과 같은 규칙: 프로젝트 클래스에 있는 relation이면 완료,
   /// 클래스 목록에서 빠진 relation이면 경고.
   LabelStatus _pairStatus(CrossDataPair p) => labelUseCases.statusOf(project, savedLabelOf(p.pairId));
+
+  @override
+  LabelStatus statusAt(int index) => _pairStatus(_pairs[index]);
 
   @override
   int get completeCount => _pairs.where((p) => _pairStatus(p) == LabelStatus.complete).length;

@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelingMode;
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
 
 import '../ui/pages/sub_pages/classification_labeling_page.dart';
@@ -19,7 +20,10 @@ class LabelingDeps {
   final StorageHelperInterface storageHelper;
   final LabelUseCases labelUseCases;
 
-  const LabelingDeps({required this.project, required this.storageHelper, required this.labelUseCases});
+  /// 데이터 파일 원본이 보관된 기기 내 저장소
+  final LocalFileStore? files;
+
+  const LabelingDeps({required this.project, required this.storageHelper, required this.labelUseCases, this.files});
 }
 
 /// 하나의 라벨링 모드가 "무엇으로 동작하고 어떻게 보이는지"를 정의합니다.
@@ -41,17 +45,17 @@ class LabelingModeSpec<T extends LabelingViewModel> {
 }
 
 final _classification = LabelingModeSpec<ClassificationLabelingViewModel>(
-  create: (d) => ClassificationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases),
+  create: (d) => ClassificationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files),
   page: (vm) => ClassificationLabelingPage(viewModel: vm),
 );
 
 final _crossClassification = LabelingModeSpec<CrossClassificationLabelingViewModel>(
-  create: (d) => CrossClassificationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases),
+  create: (d) => CrossClassificationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files),
   page: (vm) => CrossClassificationLabelingPage(viewModel: vm),
 );
 
 final _segmentation = LabelingModeSpec<SegmentationLabelingViewModel>(
-  create: (d) => SegmentationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases),
+  create: (d) => SegmentationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files),
   page: (vm) => SegmentationLabelingPage(viewModel: vm),
 );
 

@@ -2,19 +2,45 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 /// 언어 설정은 [LocaleService]가 담당합니다.
 class UserPreferenceService {
-  static const _keyDarkMode = 'dark_mode_enabled';
+  static const _keyLegacyDarkMode = 'dark_mode_enabled';
+  static const _keyThemeMode = 'theme_mode';
   static const _keyOnboardingSeen = 'has_seen_onboarding';
+  static const _keyAutoAdvance = 'labeling_auto_advance';
+  static const _keyGuestMode = 'guest_mode';
+  static const _keyLabelingTipSeen = 'labeling_tip_seen';
 
   final SharedPreferences _prefs;
 
   UserPreferenceService(this._prefs);
 
-  /// ✅ 다크 모드
-  bool get isDarkModeEnabled => _prefs.getBool(_keyDarkMode) ?? false;
-
-  Future<void> setDarkMode(bool enabled) async {
-    await _prefs.setBool(_keyDarkMode, enabled);
+  /// 테마 모드: 'system' | 'light' | 'dark'. 예전 다크 모드 bool 값이 있으면 이어받습니다.
+  String get themeMode {
+    final saved = _prefs.getString(_keyThemeMode);
+    if (saved != null) return saved;
+    final legacy = _prefs.getBool(_keyLegacyDarkMode);
+    if (legacy == null) return 'system';
+    return legacy ? 'dark' : 'light';
   }
+
+  Future<void> setThemeMode(String mode) async {
+    await _prefs.setString(_keyThemeMode, mode);
+    await _prefs.remove(_keyLegacyDarkMode);
+  }
+
+  /// 라벨을 고르면 다음 항목으로 넘어가기 (기본: 켜짐)
+  bool get autoAdvance => _prefs.getBool(_keyAutoAdvance) ?? true;
+
+  Future<void> setAutoAdvance(bool enabled) => _prefs.setBool(_keyAutoAdvance, enabled);
+
+  /// 로그인 없이 쓰기로 선택했는지 (운영 빌드의 로그인 화면을 건너뜀)
+  bool get guestMode => _prefs.getBool(_keyGuestMode) ?? false;
+
+  Future<void> setGuestMode(bool enabled) => _prefs.setBool(_keyGuestMode, enabled);
+
+  /// 라벨링 화면의 첫 사용 팁을 닫았는지
+  bool get labelingTipSeen => _prefs.getBool(_keyLabelingTipSeen) ?? false;
+
+  Future<void> setLabelingTipSeen() => _prefs.setBool(_keyLabelingTipSeen, true);
 
   /// ✅ 온보딩 여부
   bool get hasSeenOnboarding => _prefs.getBool(_keyOnboardingSeen) ?? false;

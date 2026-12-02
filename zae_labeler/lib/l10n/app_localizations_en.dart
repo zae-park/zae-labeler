@@ -177,4 +177,422 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get message_import_project_success => 'Project imported successfully.';
+
+  @override
+  String get common_retry => 'Retry';
+
+  @override
+  String get common_add => 'Add';
+
+  @override
+  String get app_startFailed => 'The app couldn\'t start.';
+
+  @override
+  String get appbar_theme => 'Theme';
+
+  @override
+  String get appbar_refreshProgress => 'Refresh progress';
+
+  @override
+  String get theme_system => 'System';
+
+  @override
+  String get theme_light => 'Light';
+
+  @override
+  String get theme_dark => 'Dark';
+
+  @override
+  String get mode_singleClassification => 'Single classification';
+
+  @override
+  String get mode_multiClassification => 'Multi classification';
+
+  @override
+  String get mode_crossClassification => 'Cross classification';
+
+  @override
+  String get mode_singleClassSegmentation => 'Segmentation (binary)';
+
+  @override
+  String get mode_multiClassSegmentation => 'Segmentation (multi-class)';
+
+  @override
+  String projectList_loadFailed(String error) {
+    return 'Couldn\'t load projects: $error';
+  }
+
+  @override
+  String projectTile_downloadFailed(String error) {
+    return 'Download failed: $error';
+  }
+
+  @override
+  String get projectTile_shareReady => 'The project is ready to share.';
+
+  @override
+  String projectTile_shareFailed(String error) {
+    return 'Sharing failed: $error';
+  }
+
+  @override
+  String get configPage_className => 'Class name';
+
+  @override
+  String get configPage_selectFiles => 'Select files';
+
+  @override
+  String get configPage_selectDirectory => 'Select data folder';
+
+  @override
+  String get configPage_saving => 'Saving…';
+
+  @override
+  String get configPage_saveFailed => 'The project couldn\'t be saved.';
+
+  @override
+  String configPage_created(String name) {
+    return 'Created project \"$name\".';
+  }
+
+  @override
+  String configPage_updated(String name) {
+    return 'Updated project \"$name\".';
+  }
+
+  @override
+  String get configPage_nameRequired => 'Please enter a project name.';
+
+  @override
+  String get labeling_initFailed => 'Couldn\'t open the labeling screen.';
+
+  @override
+  String get labeling_noData => 'There is no data to label.';
+
+  @override
+  String get labeling_crossNeedsTwo =>
+      'Cross classification needs at least two data items.';
+
+  @override
+  String get labeling_exportZip => 'Download labels (ZIP)';
+
+  @override
+  String get labeling_exportDone => 'Labels exported.';
+
+  @override
+  String labeling_exportFailed(String error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String labeling_position(String position, String name) {
+    return 'Item $position · $name';
+  }
+
+  @override
+  String get segmentation_eraser => 'Eraser';
+
+  @override
+  String get segmentation_clear => 'Clear labels';
+
+  @override
+  String get viewer_noImage => 'No image to show.';
+
+  @override
+  String get viewer_noJson => 'No JSON loaded.';
+
+  @override
+  String get viewer_emptyJson => 'This JSON is empty.';
+
+  @override
+  String get viewer_unsupported => 'This file type isn\'t supported.';
+
+  @override
+  String get notFound_title => 'Page not found';
+
+  @override
+  String get notFound_message =>
+      'This page doesn\'t exist.\nGoing home in 5 seconds.';
+
+  @override
+  String get notFound_goHome => 'Go home now';
+
+  @override
+  String get onboarding_welcome => 'Welcome to ZAE Labeler!';
+
+  @override
+  String get onboarding_project => 'Create a project or import one.';
+
+  @override
+  String get onboarding_label => 'Add data and start labeling.';
+
+  @override
+  String get common_close => 'Close';
+
+  @override
+  String get labeling_classes => 'Classes';
+
+  @override
+  String get labeling_autoAdvance => 'Go to next after labeling';
+
+  @override
+  String get labeling_nextIncomplete => 'Next incomplete';
+
+  @override
+  String get labeling_allComplete => 'Every item is labeled.';
+
+  @override
+  String get labeling_saving => 'Saving…';
+
+  @override
+  String get labeling_saved => 'Saved';
+
+  @override
+  String get labeling_saveFailed => 'Save failed';
+
+  @override
+  String get labeling_shortcuts => 'Keyboard shortcuts';
+
+  @override
+  String get labeling_source => 'Reference';
+
+  @override
+  String get labeling_target => 'Compared';
+
+  @override
+  String get shortcut_prevNext => 'Previous / next item';
+
+  @override
+  String get shortcut_firstLast => 'First / last item';
+
+  @override
+  String get shortcut_nextIncomplete => 'Next incomplete item';
+
+  @override
+  String get shortcut_selectClass => 'Select class 1–9';
+
+  @override
+  String get shortcut_help => 'Show shortcuts';
+
+  @override
+  String get shortcut_zoom => 'Zoom with the mouse wheel or pinch, drag to pan';
+
+  @override
+  String get shortcut_eraser => 'Toggle eraser';
+
+  @override
+  String get shortcut_brush => 'Smaller / larger brush';
+
+  @override
+  String get shortcut_undoRedo => 'Undo / redo';
+
+  @override
+  String get segmentation_brushSize => 'Brush size';
+
+  @override
+  String get segmentation_opacity => 'Mask opacity';
+
+  @override
+  String get segmentation_undo => 'Undo';
+
+  @override
+  String get segmentation_redo => 'Redo';
+
+  @override
+  String get segmentation_clearConfirm => 'Clear every label on this item?';
+
+  @override
+  String get projectList_new => 'New project';
+
+  @override
+  String get projectList_search => 'Search projects';
+
+  @override
+  String get projectList_sort => 'Sort';
+
+  @override
+  String get sort_default => 'Default order';
+
+  @override
+  String get sort_name => 'Name';
+
+  @override
+  String projectList_noMatch(String query) {
+    return 'No projects match \"$query\".';
+  }
+
+  @override
+  String get projectList_emptyTitle => 'No projects yet';
+
+  @override
+  String get projectList_emptyBody =>
+      'Create a project to start labeling, or import a project file.';
+
+  @override
+  String projectTile_dataCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String projectTile_classCount(int count) {
+    return '$count classes';
+  }
+
+  @override
+  String get projectTile_more => 'More actions';
+
+  @override
+  String projectTile_progress(int complete, int total) {
+    return '$complete / $total done';
+  }
+
+  @override
+  String get account_signedOut => 'Not signed in';
+
+  @override
+  String get account_localOnly => 'Projects are saved on this device only.';
+
+  @override
+  String get account_syncInfo =>
+      'Sign in to sync projects and labels across devices. Data files stay on each device.';
+
+  @override
+  String get account_signIn => 'Sign in';
+
+  @override
+  String get account_signOut => 'Sign out';
+
+  @override
+  String get account_signOutConfirm =>
+      'Sign out? Projects saved to your account stay there.';
+
+  @override
+  String get account_google => 'Continue with Google';
+
+  @override
+  String get account_github => 'Continue with GitHub';
+
+  @override
+  String get account_menu => 'Account';
+
+  @override
+  String get settings_title => 'Settings';
+
+  @override
+  String get settings_appearance => 'Appearance';
+
+  @override
+  String get settings_language => 'Language';
+
+  @override
+  String get settings_labeling => 'Labeling';
+
+  @override
+  String get settings_about => 'About';
+
+  @override
+  String get settings_build => 'Build';
+
+  @override
+  String get settings_help => 'Show the welcome guide again';
+
+  @override
+  String get common_back => 'Back';
+
+  @override
+  String get configPage_stepBasics => 'Name & mode';
+
+  @override
+  String get configPage_stepData => 'Data';
+
+  @override
+  String get configPage_create => 'Create project';
+
+  @override
+  String get configPage_classHint =>
+      'Type a class and press Enter. Paste a comma-separated list to add several at once.';
+
+  @override
+  String get configPage_classOrderHint =>
+      'Drag to reorder. The first nine get the 1–9 shortcuts.';
+
+  @override
+  String get configPage_noClasses => 'No classes yet.';
+
+  @override
+  String get configPage_noData =>
+      'No data yet. Add the files you want to label.';
+
+  @override
+  String get configPage_clearData => 'Remove all';
+
+  @override
+  String configPage_clearDataConfirm(int count) {
+    return 'Remove all $count items from this project?';
+  }
+
+  @override
+  String get configPage_modeChangeTitle => 'Change the labeling mode?';
+
+  @override
+  String configPage_modeChangeBody(int count) {
+    return '$count saved labels will be deleted. This can\'t be undone.';
+  }
+
+  @override
+  String get configPage_modeChange => 'Change mode';
+
+  @override
+  String get mode_desc_singleClassification => 'Pick one class for each item.';
+
+  @override
+  String get mode_desc_multiClassification =>
+      'Pick any number of classes for each item.';
+
+  @override
+  String get mode_desc_crossClassification =>
+      'Compare two items at a time and label how they relate.';
+
+  @override
+  String get mode_desc_singleClassSegmentation =>
+      'Paint the area of one class on a grid.';
+
+  @override
+  String get mode_desc_multiClassSegmentation =>
+      'Paint the areas of several classes on a grid.';
+
+  @override
+  String get fileType_image => 'Images';
+
+  @override
+  String get fileType_series => 'Time series';
+
+  @override
+  String get fileType_object => 'JSON';
+
+  @override
+  String get fileType_other => 'Other';
+
+  @override
+  String get splash_tagline =>
+      'Label images, time series and JSON right in your browser.';
+
+  @override
+  String get splash_continueGuest => 'Continue without signing in';
+
+  @override
+  String get splash_guestInfo =>
+      'Without signing in, projects and labels are saved in this browser only.';
+
+  @override
+  String splash_conflict(String email) {
+    return '$email is already registered with another sign-in method. Sign in with that method first.';
+  }
+
+  @override
+  String get labeling_tip =>
+      'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
+
+  @override
+  String get common_gotIt => 'Got it';
 }

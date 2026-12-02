@@ -1,0 +1,19 @@
+rules_version = '2';
+
+// Firestore 보안 규칙
+// - 앱 데이터는 모두 users/{uid}/ 아래에 있습니다.
+//     users/{uid}/projects/{projectId}
+//     users/{uid}/projects/{projectId}/labels/{dataId}
+// - 로그인한 본인만 자기 문서를 읽고 쓸 수 있습니다.
+// - 그 밖의 모든 경로는 기본 거부입니다.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/{document=**} {
+      allow read, write: if isOwner(uid);
+    }
+  }
+}

@@ -1,14 +1,16 @@
-import 'dart:async';
-
+// lib/src/views/pages/splash_page.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
+import '../../core/di/providers.dart';
 import '../../features/auth/providers/auth_provider.dart';
 
+/// 시작 화면(운영 빌드에서 로그인 전): 로고와 로그인 카드를 바로 보여 줍니다.
+/// - Google / GitHub 로그인 → 프로젝트 목록
+/// - 로그인 없이 시작 → 이 브라우저에만 저장하며 앱 안에서 바로 사용(선택은 기억)
+/// - 다른 경로로 로그인이 복원되면(새로고침 등) 자동으로 목록으로 이동
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
@@ -16,151 +18,123 @@ class SplashScreen extends ConsumerStatefulWidget {
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends ConsumerState<SplashScreen> with SingleTickerProviderStateMixin {
-  bool _showStartButton = false;
-  bool _showLoginButtons = false;
+class _SplashScreenState extends ConsumerState<SplashScreen> {
+  bool _busy = false;
 
-  @override
-  void initState() {
-    super.initState();
-
-    // 시작하기 버튼은 3초 후 표시
-    Timer(const Duration(seconds: 3), () {
-      if (mounted) {
-        setState(() => _showStartButton = true);
-      }
-    });
+  void _goHome() {
+    if (mounted) Navigator.pushReplacementNamed(context, '/project_list');
   }
 
-  void _handleUserInteraction() {
-    if (!_showLoginButtons) {
-      setState(() => _showLoginButtons = true);
+  Future<void> _signIn(Future<void> Function() signIn) async {
+    setState(() => _busy = true);
+    try {
+      await signIn();
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
+    if (ref.read(authProvider).isSignedIn) _goHome();
   }
 
-  void _handleGuestAccess() async {
-    final url = Uri.parse('https://zae-park.github.io/zae-labeler/');
-    showDialog(
-      context: context,
-      builder: (_) => AlertDialog(
-        title: Text(context.l10n.splashPage_guest_guide),
-        content: Text(context.l10n.splashPage_guest_message),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.splashPage_guest_cancel)),
-          TextButton(
-            onPressed: () async {
-              Navigator.pop(context);
-              if (await canLaunchUrl(url)) {
-                await launchUrl(url, mode: LaunchMode.externalApplication);
-              }
-            },
-            child: Text(context.l10n.splashPage_guest_confirm),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Future<void> _signInWithGoogle(BuildContext context) async {
-    await ref.read(authProvider.notifier).signInWithGoogle();
-    if (ref.read(authProvider).isSignedIn && mounted) {
-      Navigator.pushReplacementNamed(context, '/project_list');
-    }
-  }
-
-  Future<void> _signInWithGitHub(BuildContext context) async {
-    await ref.read(authProvider.notifier).signInWithGitHub();
-    if (ref.read(authProvider).isSignedIn && mounted) {
-      Navigator.pushReplacementNamed(context, '/project_list');
-    }
+  Future<void> _continueAsGuest() async {
+    await ref.read(userPreferenceServiceProvider).setGuestMode(true);
+    _goHome();
   }
 
   @override
   Widget build(BuildContext context) {
-    final authVM = ref.watch(authProvider);
+    ref.listen<AuthState>(authProvider, (prev, next) {
+      if (prev?.isSignedIn != true && next.isSignedIn && !_busy) _goHome();
+    });
+    final l = context.l10n;
+    final auth = ref.watch(authProvider);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
 
-    return GestureDetector(
-      onTap: _handleUserInteraction,
-      child: Scaffold(
-        backgroundColor: Colors.black,
-        body: SafeArea(
-          child: AutoSeparatedColumn(
-            separator: const SizedBox(height: 16),
-            children: [
-              Expanded(
-                child: Center(child: Image.asset('assets/zae-splash2.gif', width: 250, height: 250, fit: BoxFit.contain)),
-              ),
-              const Text(
-                "ZAE Labeler",
-                style: TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
-              ),
-              SizedBox(
-                height: 200,
-                child: Stack(
-                  alignment: Alignment.center,
-                  children: [
-                    // 시작하기 버튼
-                    AnimatedOpacity(
-                      opacity: _showLoginButtons ? 0.0 : (_showStartButton ? 1.0 : 0.0),
-                      duration: const Duration(milliseconds: 600),
-                      child: Visibility(
-                        visible: !_showLoginButtons,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.transparent,
-                            foregroundColor: Colors.grey[300],
-                            elevation: 0,
-                            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-                          ),
-                          onPressed: () {
-                            setState(() => _showStartButton = false);
-                            Future.delayed(const Duration(milliseconds: 300), () {
-                              if (mounted) setState(() => _showLoginButtons = true);
-                            });
-                          },
-                          child: Text(context.l10n.splashPage_start, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-                        ),
+    return Scaffold(
+      body: SafeArea(
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Center(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(24),
+                      child: ColoredBox(
+                        color: Colors.black,
+                        child: Image.asset('assets/zae-splash2.gif', width: 160, height: 160, fit: BoxFit.contain),
                       ),
                     ),
-
-                    // 로그인 버튼들
-                    AnimatedOpacity(
-                      opacity: _showLoginButtons ? 1.0 : 0.0,
-                      duration: const Duration(milliseconds: 600),
-                      child: Visibility(
-                        visible: _showLoginButtons,
-                        child: AutoSeparatedColumn(
-                          separator: const SizedBox(height: 16),
-                          children: [
-                            if (authVM.conflictingEmail != null)
-                              Padding(
-                                padding: const EdgeInsets.all(12.0),
-                                child: Text(
-                                  "⚠️ ${authVM.conflictingEmail} ${context.l10n.splashPage_error}",
-                                  style: const TextStyle(color: Colors.yellow, fontWeight: FontWeight.bold),
-                                  textAlign: TextAlign.center,
-                                ),
+                  ),
+                  const SizedBox(height: 20),
+                  Text(
+                    'ZAE Labeler',
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    l.splash_tagline,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 32),
+                  Card(
+                    margin: EdgeInsets.zero,
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (auth.conflictingEmail != null) ...[
+                            Container(
+                              padding: const EdgeInsets.all(12),
+                              decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: BorderRadius.circular(8)),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Icon(Icons.info_outline, color: scheme.onErrorContainer),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(l.splash_conflict(auth.conflictingEmail!), style: TextStyle(color: scheme.onErrorContainer)),
+                                  ),
+                                ],
                               ),
-                            ElevatedButton.icon(
-                              icon: const Icon(Icons.login),
-                              label: Text(context.l10n.splashPage_google),
-                              onPressed: () => _signInWithGoogle(context),
                             ),
-                            ElevatedButton.icon(
-                              icon: const Icon(Icons.code),
-                              label: Text(context.l10n.splashPage_github),
-                              onPressed: () => _signInWithGitHub(context),
-                            ),
-                            TextButton.icon(icon: const Icon(Icons.open_in_new), label: Text(context.l10n.splashPage_guest), onPressed: _handleGuestAccess),
+                            const SizedBox(height: 16),
                           ],
-                        ),
+                          Text(l.account_syncInfo, style: theme.textTheme.bodyMedium),
+                          const SizedBox(height: 16),
+                          FilledButton.icon(
+                            icon: const Icon(Icons.g_mobiledata, size: 28),
+                            label: Text(l.account_google),
+                            onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGoogle),
+                          ),
+                          const SizedBox(height: 8),
+                          OutlinedButton.icon(
+                            icon: const Icon(Icons.code),
+                            label: Text(l.account_github),
+                            onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGitHub),
+                          ),
+                          if (_busy) const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()),
+                          const Divider(height: 32),
+                          TextButton(onPressed: _busy ? null : _continueAsGuest, child: Text(l.splash_continueGuest)),
+                          Text(
+                            l.splash_guestInfo,
+                            textAlign: TextAlign.center,
+                            style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
-              const SizedBox(height: 16),
-            ],
+            ),
           ),
         ),
       ),

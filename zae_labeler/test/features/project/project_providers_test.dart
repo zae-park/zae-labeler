@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
@@ -32,7 +33,13 @@ void main() {
   setUp(() {
     storage = InMemoryStorageHelper()..projects = [_project('p1', name: 'First')];
     share = _FakeShare();
-    container = ProviderContainer(overrides: [storageHelperProvider.overrideWithValue(storage), shareHelperProvider.overrideWithValue(share)]);
+    container = ProviderContainer(
+      overrides: [
+        storageHelperProvider.overrideWithValue(storage),
+        localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+        shareHelperProvider.overrideWithValue(share),
+      ],
+    );
   });
 
   tearDown(() => container.dispose());

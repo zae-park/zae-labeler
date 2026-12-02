@@ -11,6 +11,7 @@ import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/data/services/adaptive_unified_data_loader.dart';
 import 'package:zae_labeler/src/features/data/services/unified_data_service.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
 
 /// 📦 LabelingDataManager
@@ -35,8 +36,16 @@ class LabelingDataManager {
 
   final AdaptiveUnifiedDataLoader? _injectedLoader;
 
+  /// 경로·base64가 없는 데이터의 원본을 찾을 기기 내 저장소(비우면 앱 기본 저장소)
+  final LocalFileStore? files;
+
   /// 실제로 파일을 읽을 때 처음 생성합니다(플랫폼 로더 생성 비용·의존성을 미룸).
-  late final AdaptiveUnifiedDataLoader loader = _injectedLoader ?? AdaptiveUnifiedDataLoader(uds: UnifiedDataService(), storage: storageHelper);
+  late final AdaptiveUnifiedDataLoader loader =
+      _injectedLoader ??
+      AdaptiveUnifiedDataLoader(
+        uds: UnifiedDataService(files: files),
+        storage: storageHelper,
+      );
 
   /// 메모리에 유지할 최대 항목 수(콘텐츠 + 렌더 캐시).
   final int cacheSize;
@@ -58,6 +67,7 @@ class LabelingDataManager {
     required this.storageHelper,
     this.initialDataList,
     AdaptiveUnifiedDataLoader? loader,
+    this.files,
     this.cacheSize = 16,
     this.preloadRadius = 1,
   }) : assert(cacheSize > 2 * preloadRadius),

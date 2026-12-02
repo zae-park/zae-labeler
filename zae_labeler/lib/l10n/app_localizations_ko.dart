@@ -83,7 +83,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_mode => '모드';
 
   @override
-  String get projectTile_label => '레이블링';
+  String get projectTile_label => '라벨링';
 
   @override
   String get projectTile_edit => '수정';
@@ -113,7 +113,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_project_name => '프로젝트 이름';
 
   @override
-  String get configPage_labeling_mode => '레이블링 모드';
+  String get configPage_labeling_mode => '라벨링 모드';
 
   @override
   String get configPage_classes => '클래스';
@@ -174,4 +174,411 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get message_import_project_success => '프로젝트 가져오기에 성공했습니다.';
+
+  @override
+  String get common_retry => '다시 시도';
+
+  @override
+  String get common_add => '추가';
+
+  @override
+  String get app_startFailed => '앱을 시작하지 못했습니다.';
+
+  @override
+  String get appbar_theme => '테마';
+
+  @override
+  String get appbar_refreshProgress => '진행률 새로고침';
+
+  @override
+  String get theme_system => '시스템 설정';
+
+  @override
+  String get theme_light => '라이트';
+
+  @override
+  String get theme_dark => '다크';
+
+  @override
+  String get mode_singleClassification => '단일 분류';
+
+  @override
+  String get mode_multiClassification => '다중 분류';
+
+  @override
+  String get mode_crossClassification => '교차 분류';
+
+  @override
+  String get mode_singleClassSegmentation => '세그멘테이션 (이진)';
+
+  @override
+  String get mode_multiClassSegmentation => '세그멘테이션 (다중 클래스)';
+
+  @override
+  String projectList_loadFailed(String error) {
+    return '프로젝트를 불러오지 못했습니다: $error';
+  }
+
+  @override
+  String projectTile_downloadFailed(String error) {
+    return '다운로드에 실패했습니다: $error';
+  }
+
+  @override
+  String get projectTile_shareReady => '프로젝트 공유 준비가 완료되었습니다.';
+
+  @override
+  String projectTile_shareFailed(String error) {
+    return '프로젝트 공유에 실패했습니다: $error';
+  }
+
+  @override
+  String get configPage_className => '클래스 이름';
+
+  @override
+  String get configPage_selectFiles => '파일 선택';
+
+  @override
+  String get configPage_selectDirectory => '데이터 폴더 선택';
+
+  @override
+  String get configPage_saving => '저장 중…';
+
+  @override
+  String get configPage_saveFailed => '프로젝트를 저장할 수 없습니다.';
+
+  @override
+  String configPage_created(String name) {
+    return '\"$name\" 프로젝트를 만들었습니다.';
+  }
+
+  @override
+  String configPage_updated(String name) {
+    return '\"$name\" 프로젝트를 수정했습니다.';
+  }
+
+  @override
+  String get configPage_nameRequired => '프로젝트 이름을 입력해 주세요.';
+
+  @override
+  String get labeling_initFailed => '라벨링 화면을 열지 못했습니다.';
+
+  @override
+  String get labeling_noData => '라벨링할 데이터가 없습니다.';
+
+  @override
+  String get labeling_crossNeedsTwo => '교차 분류에는 데이터가 2개 이상 필요합니다.';
+
+  @override
+  String get labeling_exportZip => '라벨 ZIP으로 내려받기';
+
+  @override
+  String get labeling_exportDone => '라벨을 내보냈습니다.';
+
+  @override
+  String labeling_exportFailed(String error) {
+    return '내보내기에 실패했습니다: $error';
+  }
+
+  @override
+  String labeling_position(String position, String name) {
+    return '데이터 $position · $name';
+  }
+
+  @override
+  String get segmentation_eraser => '지우개';
+
+  @override
+  String get segmentation_clear => '라벨 초기화';
+
+  @override
+  String get viewer_noImage => '표시할 이미지가 없습니다.';
+
+  @override
+  String get viewer_noJson => '불러온 JSON이 없습니다.';
+
+  @override
+  String get viewer_emptyJson => '비어 있는 JSON입니다.';
+
+  @override
+  String get viewer_unsupported => '지원되지 않는 파일 형식입니다.';
+
+  @override
+  String get notFound_title => '페이지를 찾을 수 없습니다';
+
+  @override
+  String get notFound_message => '존재하지 않는 페이지입니다.\n5초 후 홈으로 이동합니다.';
+
+  @override
+  String get notFound_goHome => '지금 이동하기';
+
+  @override
+  String get onboarding_welcome => 'ZAE Labeler에 오신 걸 환영합니다!';
+
+  @override
+  String get onboarding_project => '프로젝트를 만들거나 불러오세요.';
+
+  @override
+  String get onboarding_label => '데이터를 추가하고 라벨링을 시작하세요.';
+
+  @override
+  String get common_close => '닫기';
+
+  @override
+  String get labeling_classes => '클래스';
+
+  @override
+  String get labeling_autoAdvance => '라벨 선택 후 다음으로';
+
+  @override
+  String get labeling_nextIncomplete => '다음 미완료';
+
+  @override
+  String get labeling_allComplete => '모든 항목을 라벨링했습니다.';
+
+  @override
+  String get labeling_saving => '저장 중…';
+
+  @override
+  String get labeling_saved => '저장됨';
+
+  @override
+  String get labeling_saveFailed => '저장 실패';
+
+  @override
+  String get labeling_shortcuts => '단축키';
+
+  @override
+  String get labeling_source => '기준';
+
+  @override
+  String get labeling_target => '대상';
+
+  @override
+  String get shortcut_prevNext => '이전 / 다음 항목';
+
+  @override
+  String get shortcut_firstLast => '처음 / 마지막 항목';
+
+  @override
+  String get shortcut_nextIncomplete => '다음 미완료 항목';
+
+  @override
+  String get shortcut_selectClass => '클래스 1~9 선택';
+
+  @override
+  String get shortcut_help => '단축키 보기';
+
+  @override
+  String get shortcut_zoom => '마우스 휠·핀치로 확대, 드래그로 이동';
+
+  @override
+  String get shortcut_eraser => '지우개 켜기/끄기';
+
+  @override
+  String get shortcut_brush => '브러시 작게 / 크게';
+
+  @override
+  String get shortcut_undoRedo => '실행 취소 / 다시 실행';
+
+  @override
+  String get segmentation_brushSize => '브러시 크기';
+
+  @override
+  String get segmentation_opacity => '마스크 불투명도';
+
+  @override
+  String get segmentation_undo => '실행 취소';
+
+  @override
+  String get segmentation_redo => '다시 실행';
+
+  @override
+  String get segmentation_clearConfirm => '이 항목의 라벨을 모두 지울까요?';
+
+  @override
+  String get projectList_new => '새 프로젝트';
+
+  @override
+  String get projectList_search => '프로젝트 검색';
+
+  @override
+  String get projectList_sort => '정렬';
+
+  @override
+  String get sort_default => '기본 순서';
+
+  @override
+  String get sort_name => '이름순';
+
+  @override
+  String projectList_noMatch(String query) {
+    return '\"$query\"와 일치하는 프로젝트가 없습니다.';
+  }
+
+  @override
+  String get projectList_emptyTitle => '아직 프로젝트가 없습니다';
+
+  @override
+  String get projectList_emptyBody => '프로젝트를 만들어 라벨링을 시작하거나, 프로젝트 파일을 가져오세요.';
+
+  @override
+  String projectTile_dataCount(int count) {
+    return '데이터 $count개';
+  }
+
+  @override
+  String projectTile_classCount(int count) {
+    return '클래스 $count개';
+  }
+
+  @override
+  String get projectTile_more => '더 보기';
+
+  @override
+  String projectTile_progress(int complete, int total) {
+    return '$complete / $total 완료';
+  }
+
+  @override
+  String get account_signedOut => '로그인하지 않음';
+
+  @override
+  String get account_localOnly => '프로젝트가 이 기기에만 저장됩니다.';
+
+  @override
+  String get account_syncInfo =>
+      '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
+
+  @override
+  String get account_signIn => '로그인';
+
+  @override
+  String get account_signOut => '로그아웃';
+
+  @override
+  String get account_signOutConfirm => '로그아웃할까요? 계정에 저장된 프로젝트는 그대로 남습니다.';
+
+  @override
+  String get account_google => 'Google로 계속';
+
+  @override
+  String get account_github => 'GitHub로 계속';
+
+  @override
+  String get account_menu => '계정';
+
+  @override
+  String get settings_title => '설정';
+
+  @override
+  String get settings_appearance => '화면';
+
+  @override
+  String get settings_language => '언어';
+
+  @override
+  String get settings_labeling => '라벨링';
+
+  @override
+  String get settings_about => '정보';
+
+  @override
+  String get settings_build => '빌드';
+
+  @override
+  String get settings_help => '시작 안내 다시 보기';
+
+  @override
+  String get common_back => '이전';
+
+  @override
+  String get configPage_stepBasics => '이름과 모드';
+
+  @override
+  String get configPage_stepData => '데이터';
+
+  @override
+  String get configPage_create => '프로젝트 만들기';
+
+  @override
+  String get configPage_classHint =>
+      '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
+
+  @override
+  String get configPage_classOrderHint =>
+      '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
+
+  @override
+  String get configPage_noClasses => '아직 클래스가 없습니다.';
+
+  @override
+  String get configPage_noData => '아직 데이터가 없습니다. 라벨링할 파일을 추가하세요.';
+
+  @override
+  String get configPage_clearData => '모두 삭제';
+
+  @override
+  String configPage_clearDataConfirm(int count) {
+    return '이 프로젝트의 데이터 $count개를 모두 삭제할까요?';
+  }
+
+  @override
+  String get configPage_modeChangeTitle => '라벨링 모드를 바꿀까요?';
+
+  @override
+  String configPage_modeChangeBody(int count) {
+    return '저장된 라벨 $count개가 삭제되며 되돌릴 수 없습니다.';
+  }
+
+  @override
+  String get configPage_modeChange => '모드 변경';
+
+  @override
+  String get mode_desc_singleClassification => '항목마다 클래스 하나를 고릅니다.';
+
+  @override
+  String get mode_desc_multiClassification => '항목마다 여러 클래스를 고를 수 있습니다.';
+
+  @override
+  String get mode_desc_crossClassification => '두 항목씩 짝지어 비교하고 관계를 라벨링합니다.';
+
+  @override
+  String get mode_desc_singleClassSegmentation => '격자 위에 한 클래스의 영역을 칠합니다.';
+
+  @override
+  String get mode_desc_multiClassSegmentation => '격자 위에 여러 클래스의 영역을 칠합니다.';
+
+  @override
+  String get fileType_image => '이미지';
+
+  @override
+  String get fileType_series => '시계열';
+
+  @override
+  String get fileType_object => 'JSON';
+
+  @override
+  String get fileType_other => '기타';
+
+  @override
+  String get splash_tagline => '브라우저에서 바로 이미지·시계열·JSON을 라벨링하세요.';
+
+  @override
+  String get splash_continueGuest => '로그인 없이 시작';
+
+  @override
+  String get splash_guestInfo => '로그인하지 않으면 프로젝트와 라벨이 이 브라우저에만 저장됩니다.';
+
+  @override
+  String splash_conflict(String email) {
+    return '$email은(는) 다른 로그인 방법으로 가입되어 있습니다. 그 방법으로 먼저 로그인해 주세요.';
+  }
+
+  @override
+  String get labeling_tip =>
+      '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+
+  @override
+  String get common_gotIt => '확인';
 }

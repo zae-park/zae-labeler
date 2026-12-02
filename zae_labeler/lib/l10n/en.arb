@@ -60,5 +60,234 @@
     "select_directory": "Select Directory",
     "upload_file": "Upload File",
     "message_import_project_failed": "Failed to import project.",
-    "message_import_project_success": "Project imported successfully."
+    "message_import_project_success": "Project imported successfully.",
+    "common_retry": "Retry",
+    "common_add": "Add",
+    "app_startFailed": "The app couldn't start.",
+    "appbar_theme": "Theme",
+    "appbar_refreshProgress": "Refresh progress",
+    "theme_system": "System",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "mode_singleClassification": "Single classification",
+    "mode_multiClassification": "Multi classification",
+    "mode_crossClassification": "Cross classification",
+    "mode_singleClassSegmentation": "Segmentation (binary)",
+    "mode_multiClassSegmentation": "Segmentation (multi-class)",
+    "projectList_loadFailed": "Couldn't load projects: {error}",
+    "@projectList_loadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "projectTile_downloadFailed": "Download failed: {error}",
+    "@projectTile_downloadFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "projectTile_shareReady": "The project is ready to share.",
+    "projectTile_shareFailed": "Sharing failed: {error}",
+    "@projectTile_shareFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "configPage_className": "Class name",
+    "configPage_selectFiles": "Select files",
+    "configPage_selectDirectory": "Select data folder",
+    "configPage_saving": "Saving…",
+    "configPage_saveFailed": "The project couldn't be saved.",
+    "configPage_created": "Created project \"{name}\".",
+    "@configPage_created": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "configPage_updated": "Updated project \"{name}\".",
+    "@configPage_updated": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "configPage_nameRequired": "Please enter a project name.",
+    "labeling_initFailed": "Couldn't open the labeling screen.",
+    "labeling_noData": "There is no data to label.",
+    "labeling_crossNeedsTwo": "Cross classification needs at least two data items.",
+    "labeling_exportZip": "Download labels (ZIP)",
+    "labeling_exportDone": "Labels exported.",
+    "labeling_exportFailed": "Export failed: {error}",
+    "@labeling_exportFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "labeling_position": "Item {position} · {name}",
+    "@labeling_position": {
+        "placeholders": {
+            "position": {
+                "type": "String"
+            },
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "segmentation_eraser": "Eraser",
+    "segmentation_clear": "Clear labels",
+    "viewer_noImage": "No image to show.",
+    "viewer_noJson": "No JSON loaded.",
+    "viewer_emptyJson": "This JSON is empty.",
+    "viewer_unsupported": "This file type isn't supported.",
+    "notFound_title": "Page not found",
+    "notFound_message": "This page doesn't exist.\nGoing home in 5 seconds.",
+    "notFound_goHome": "Go home now",
+    "onboarding_welcome": "Welcome to ZAE Labeler!",
+    "onboarding_project": "Create a project or import one.",
+    "onboarding_label": "Add data and start labeling.",
+    "common_close": "Close",
+    "labeling_classes": "Classes",
+    "labeling_autoAdvance": "Go to next after labeling",
+    "labeling_nextIncomplete": "Next incomplete",
+    "labeling_allComplete": "Every item is labeled.",
+    "labeling_saving": "Saving…",
+    "labeling_saved": "Saved",
+    "labeling_saveFailed": "Save failed",
+    "labeling_shortcuts": "Keyboard shortcuts",
+    "labeling_source": "Reference",
+    "labeling_target": "Compared",
+    "shortcut_prevNext": "Previous / next item",
+    "shortcut_firstLast": "First / last item",
+    "shortcut_nextIncomplete": "Next incomplete item",
+    "shortcut_selectClass": "Select class 1–9",
+    "shortcut_help": "Show shortcuts",
+    "shortcut_zoom": "Zoom with the mouse wheel or pinch, drag to pan",
+    "shortcut_eraser": "Toggle eraser",
+    "shortcut_brush": "Smaller / larger brush",
+    "shortcut_undoRedo": "Undo / redo",
+    "segmentation_brushSize": "Brush size",
+    "segmentation_opacity": "Mask opacity",
+    "segmentation_undo": "Undo",
+    "segmentation_redo": "Redo",
+    "segmentation_clearConfirm": "Clear every label on this item?",
+    "projectList_new": "New project",
+    "projectList_search": "Search projects",
+    "projectList_sort": "Sort",
+    "sort_default": "Default order",
+    "sort_name": "Name",
+    "projectList_noMatch": "No projects match \"{query}\".",
+    "@projectList_noMatch": {
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    },
+    "projectList_emptyTitle": "No projects yet",
+    "projectList_emptyBody": "Create a project to start labeling, or import a project file.",
+    "projectTile_dataCount": "{count} items",
+    "@projectTile_dataCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectTile_classCount": "{count} classes",
+    "@projectTile_classCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectTile_more": "More actions",
+    "projectTile_progress": "{complete} / {total} done",
+    "@projectTile_progress": {
+        "placeholders": {
+            "complete": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "account_signedOut": "Not signed in",
+    "account_localOnly": "Projects are saved on this device only.",
+    "account_syncInfo": "Sign in to sync projects and labels across devices. Data files stay on each device.",
+    "account_signIn": "Sign in",
+    "account_signOut": "Sign out",
+    "account_signOutConfirm": "Sign out? Projects saved to your account stay there.",
+    "account_google": "Continue with Google",
+    "account_github": "Continue with GitHub",
+    "account_menu": "Account",
+    "settings_title": "Settings",
+    "settings_appearance": "Appearance",
+    "settings_language": "Language",
+    "settings_labeling": "Labeling",
+    "settings_about": "About",
+    "settings_build": "Build",
+    "settings_help": "Show the welcome guide again",
+    "common_back": "Back",
+    "configPage_stepBasics": "Name & mode",
+    "configPage_stepData": "Data",
+    "configPage_create": "Create project",
+    "configPage_classHint": "Type a class and press Enter. Paste a comma-separated list to add several at once.",
+    "configPage_classOrderHint": "Drag to reorder. The first nine get the 1–9 shortcuts.",
+    "configPage_noClasses": "No classes yet.",
+    "configPage_noData": "No data yet. Add the files you want to label.",
+    "configPage_clearData": "Remove all",
+    "configPage_clearDataConfirm": "Remove all {count} items from this project?",
+    "@configPage_clearDataConfirm": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "configPage_modeChangeTitle": "Change the labeling mode?",
+    "configPage_modeChangeBody": "{count} saved labels will be deleted. This can't be undone.",
+    "@configPage_modeChangeBody": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "configPage_modeChange": "Change mode",
+    "mode_desc_singleClassification": "Pick one class for each item.",
+    "mode_desc_multiClassification": "Pick any number of classes for each item.",
+    "mode_desc_crossClassification": "Compare two items at a time and label how they relate.",
+    "mode_desc_singleClassSegmentation": "Paint the area of one class on a grid.",
+    "mode_desc_multiClassSegmentation": "Paint the areas of several classes on a grid.",
+    "fileType_image": "Images",
+    "fileType_series": "Time series",
+    "fileType_object": "JSON",
+    "fileType_other": "Other",
+    "splash_tagline": "Label images, time series and JSON right in your browser.",
+    "splash_continueGuest": "Continue without signing in",
+    "splash_guestInfo": "Without signing in, projects and labels are saved in this browser only.",
+    "splash_conflict": "{email} is already registered with another sign-in method. Sign in with that method first.",
+    "@splash_conflict": {
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "labeling_tip": "Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.",
+    "common_gotIt": "Got it"
 }

@@ -419,6 +419,756 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Project imported successfully.'**
   String get message_import_project_success;
+
+  /// No description provided for @common_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get common_retry;
+
+  /// No description provided for @common_add.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get common_add;
+
+  /// No description provided for @app_startFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The app couldn\'t start.'**
+  String get app_startFailed;
+
+  /// No description provided for @appbar_theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get appbar_theme;
+
+  /// No description provided for @appbar_refreshProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh progress'**
+  String get appbar_refreshProgress;
+
+  /// No description provided for @theme_system.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get theme_system;
+
+  /// No description provided for @theme_light.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get theme_light;
+
+  /// No description provided for @theme_dark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get theme_dark;
+
+  /// No description provided for @mode_singleClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Single classification'**
+  String get mode_singleClassification;
+
+  /// No description provided for @mode_multiClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Multi classification'**
+  String get mode_multiClassification;
+
+  /// No description provided for @mode_crossClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross classification'**
+  String get mode_crossClassification;
+
+  /// No description provided for @mode_singleClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Segmentation (binary)'**
+  String get mode_singleClassSegmentation;
+
+  /// No description provided for @mode_multiClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Segmentation (multi-class)'**
+  String get mode_multiClassSegmentation;
+
+  /// No description provided for @projectList_loadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load projects: {error}'**
+  String projectList_loadFailed(String error);
+
+  /// No description provided for @projectTile_downloadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed: {error}'**
+  String projectTile_downloadFailed(String error);
+
+  /// No description provided for @projectTile_shareReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The project is ready to share.'**
+  String get projectTile_shareReady;
+
+  /// No description provided for @projectTile_shareFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing failed: {error}'**
+  String projectTile_shareFailed(String error);
+
+  /// No description provided for @configPage_className.
+  ///
+  /// In en, this message translates to:
+  /// **'Class name'**
+  String get configPage_className;
+
+  /// No description provided for @configPage_selectFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Select files'**
+  String get configPage_selectFiles;
+
+  /// No description provided for @configPage_selectDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Select data folder'**
+  String get configPage_selectDirectory;
+
+  /// No description provided for @configPage_saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get configPage_saving;
+
+  /// No description provided for @configPage_saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The project couldn\'t be saved.'**
+  String get configPage_saveFailed;
+
+  /// No description provided for @configPage_created.
+  ///
+  /// In en, this message translates to:
+  /// **'Created project \"{name}\".'**
+  String configPage_created(String name);
+
+  /// No description provided for @configPage_updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated project \"{name}\".'**
+  String configPage_updated(String name);
+
+  /// No description provided for @configPage_nameRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a project name.'**
+  String get configPage_nameRequired;
+
+  /// No description provided for @labeling_initFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the labeling screen.'**
+  String get labeling_initFailed;
+
+  /// No description provided for @labeling_noData.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no data to label.'**
+  String get labeling_noData;
+
+  /// No description provided for @labeling_crossNeedsTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross classification needs at least two data items.'**
+  String get labeling_crossNeedsTwo;
+
+  /// No description provided for @labeling_exportZip.
+  ///
+  /// In en, this message translates to:
+  /// **'Download labels (ZIP)'**
+  String get labeling_exportZip;
+
+  /// No description provided for @labeling_exportDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels exported.'**
+  String get labeling_exportDone;
+
+  /// No description provided for @labeling_exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed: {error}'**
+  String labeling_exportFailed(String error);
+
+  /// No description provided for @labeling_position.
+  ///
+  /// In en, this message translates to:
+  /// **'Item {position} · {name}'**
+  String labeling_position(String position, String name);
+
+  /// No description provided for @segmentation_eraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Eraser'**
+  String get segmentation_eraser;
+
+  /// No description provided for @segmentation_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear labels'**
+  String get segmentation_clear;
+
+  /// No description provided for @viewer_noImage.
+  ///
+  /// In en, this message translates to:
+  /// **'No image to show.'**
+  String get viewer_noImage;
+
+  /// No description provided for @viewer_noJson.
+  ///
+  /// In en, this message translates to:
+  /// **'No JSON loaded.'**
+  String get viewer_noJson;
+
+  /// No description provided for @viewer_emptyJson.
+  ///
+  /// In en, this message translates to:
+  /// **'This JSON is empty.'**
+  String get viewer_emptyJson;
+
+  /// No description provided for @viewer_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type isn\'t supported.'**
+  String get viewer_unsupported;
+
+  /// No description provided for @notFound_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Page not found'**
+  String get notFound_title;
+
+  /// No description provided for @notFound_message.
+  ///
+  /// In en, this message translates to:
+  /// **'This page doesn\'t exist.\nGoing home in 5 seconds.'**
+  String get notFound_message;
+
+  /// No description provided for @notFound_goHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Go home now'**
+  String get notFound_goHome;
+
+  /// No description provided for @onboarding_welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to ZAE Labeler!'**
+  String get onboarding_welcome;
+
+  /// No description provided for @onboarding_project.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project or import one.'**
+  String get onboarding_project;
+
+  /// No description provided for @onboarding_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data and start labeling.'**
+  String get onboarding_label;
+
+  /// No description provided for @common_close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get common_close;
+
+  /// No description provided for @labeling_classes.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get labeling_classes;
+
+  /// No description provided for @labeling_autoAdvance.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to next after labeling'**
+  String get labeling_autoAdvance;
+
+  /// No description provided for @labeling_nextIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Next incomplete'**
+  String get labeling_nextIncomplete;
+
+  /// No description provided for @labeling_allComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Every item is labeled.'**
+  String get labeling_allComplete;
+
+  /// No description provided for @labeling_saving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving…'**
+  String get labeling_saving;
+
+  /// No description provided for @labeling_saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get labeling_saved;
+
+  /// No description provided for @labeling_saveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Save failed'**
+  String get labeling_saveFailed;
+
+  /// No description provided for @labeling_shortcuts.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyboard shortcuts'**
+  String get labeling_shortcuts;
+
+  /// No description provided for @labeling_source.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference'**
+  String get labeling_source;
+
+  /// No description provided for @labeling_target.
+  ///
+  /// In en, this message translates to:
+  /// **'Compared'**
+  String get labeling_target;
+
+  /// No description provided for @shortcut_prevNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous / next item'**
+  String get shortcut_prevNext;
+
+  /// No description provided for @shortcut_firstLast.
+  ///
+  /// In en, this message translates to:
+  /// **'First / last item'**
+  String get shortcut_firstLast;
+
+  /// No description provided for @shortcut_nextIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Next incomplete item'**
+  String get shortcut_nextIncomplete;
+
+  /// No description provided for @shortcut_selectClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Select class 1–9'**
+  String get shortcut_selectClass;
+
+  /// No description provided for @shortcut_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Show shortcuts'**
+  String get shortcut_help;
+
+  /// No description provided for @shortcut_zoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom with the mouse wheel or pinch, drag to pan'**
+  String get shortcut_zoom;
+
+  /// No description provided for @shortcut_eraser.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle eraser'**
+  String get shortcut_eraser;
+
+  /// No description provided for @shortcut_brush.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller / larger brush'**
+  String get shortcut_brush;
+
+  /// No description provided for @shortcut_undoRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo / redo'**
+  String get shortcut_undoRedo;
+
+  /// No description provided for @segmentation_brushSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush size'**
+  String get segmentation_brushSize;
+
+  /// No description provided for @segmentation_opacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask opacity'**
+  String get segmentation_opacity;
+
+  /// No description provided for @segmentation_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get segmentation_undo;
+
+  /// No description provided for @segmentation_redo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get segmentation_redo;
+
+  /// No description provided for @segmentation_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear every label on this item?'**
+  String get segmentation_clearConfirm;
+
+  /// No description provided for @projectList_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get projectList_new;
+
+  /// No description provided for @projectList_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search projects'**
+  String get projectList_search;
+
+  /// No description provided for @projectList_sort.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort'**
+  String get projectList_sort;
+
+  /// No description provided for @sort_default.
+  ///
+  /// In en, this message translates to:
+  /// **'Default order'**
+  String get sort_default;
+
+  /// No description provided for @sort_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get sort_name;
+
+  /// No description provided for @projectList_noMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects match \"{query}\".'**
+  String projectList_noMatch(String query);
+
+  /// No description provided for @projectList_emptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet'**
+  String get projectList_emptyTitle;
+
+  /// No description provided for @projectList_emptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project to start labeling, or import a project file.'**
+  String get projectList_emptyBody;
+
+  /// No description provided for @projectTile_dataCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String projectTile_dataCount(int count);
+
+  /// No description provided for @projectTile_classCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} classes'**
+  String projectTile_classCount(int count);
+
+  /// No description provided for @projectTile_more.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions'**
+  String get projectTile_more;
+
+  /// No description provided for @projectTile_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{complete} / {total} done'**
+  String projectTile_progress(int complete, int total);
+
+  /// No description provided for @account_signedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Not signed in'**
+  String get account_signedOut;
+
+  /// No description provided for @account_localOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects are saved on this device only.'**
+  String get account_localOnly;
+
+  /// No description provided for @account_syncInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to sync projects and labels across devices. Data files stay on each device.'**
+  String get account_syncInfo;
+
+  /// No description provided for @account_signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get account_signIn;
+
+  /// No description provided for @account_signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get account_signOut;
+
+  /// No description provided for @account_signOutConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out? Projects saved to your account stay there.'**
+  String get account_signOutConfirm;
+
+  /// No description provided for @account_google.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get account_google;
+
+  /// No description provided for @account_github.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with GitHub'**
+  String get account_github;
+
+  /// No description provided for @account_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get account_menu;
+
+  /// No description provided for @settings_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings_title;
+
+  /// No description provided for @settings_appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settings_appearance;
+
+  /// No description provided for @settings_language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settings_language;
+
+  /// No description provided for @settings_labeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeling'**
+  String get settings_labeling;
+
+  /// No description provided for @settings_about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settings_about;
+
+  /// No description provided for @settings_build.
+  ///
+  /// In en, this message translates to:
+  /// **'Build'**
+  String get settings_build;
+
+  /// No description provided for @settings_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the welcome guide again'**
+  String get settings_help;
+
+  /// No description provided for @common_back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get common_back;
+
+  /// No description provided for @configPage_stepBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Name & mode'**
+  String get configPage_stepBasics;
+
+  /// No description provided for @configPage_stepData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get configPage_stepData;
+
+  /// No description provided for @configPage_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create project'**
+  String get configPage_create;
+
+  /// No description provided for @configPage_classHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a class and press Enter. Paste a comma-separated list to add several at once.'**
+  String get configPage_classHint;
+
+  /// No description provided for @configPage_classOrderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to reorder. The first nine get the 1–9 shortcuts.'**
+  String get configPage_classOrderHint;
+
+  /// No description provided for @configPage_noClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'No classes yet.'**
+  String get configPage_noClasses;
+
+  /// No description provided for @configPage_noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet. Add the files you want to label.'**
+  String get configPage_noData;
+
+  /// No description provided for @configPage_clearData.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all'**
+  String get configPage_clearData;
+
+  /// No description provided for @configPage_clearDataConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all {count} items from this project?'**
+  String configPage_clearDataConfirm(int count);
+
+  /// No description provided for @configPage_modeChangeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the labeling mode?'**
+  String get configPage_modeChangeTitle;
+
+  /// No description provided for @configPage_modeChangeBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} saved labels will be deleted. This can\'t be undone.'**
+  String configPage_modeChangeBody(int count);
+
+  /// No description provided for @configPage_modeChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change mode'**
+  String get configPage_modeChange;
+
+  /// No description provided for @mode_desc_singleClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one class for each item.'**
+  String get mode_desc_singleClassification;
+
+  /// No description provided for @mode_desc_multiClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick any number of classes for each item.'**
+  String get mode_desc_multiClassification;
+
+  /// No description provided for @mode_desc_crossClassification.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two items at a time and label how they relate.'**
+  String get mode_desc_crossClassification;
+
+  /// No description provided for @mode_desc_singleClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint the area of one class on a grid.'**
+  String get mode_desc_singleClassSegmentation;
+
+  /// No description provided for @mode_desc_multiClassSegmentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint the areas of several classes on a grid.'**
+  String get mode_desc_multiClassSegmentation;
+
+  /// No description provided for @fileType_image.
+  ///
+  /// In en, this message translates to:
+  /// **'Images'**
+  String get fileType_image;
+
+  /// No description provided for @fileType_series.
+  ///
+  /// In en, this message translates to:
+  /// **'Time series'**
+  String get fileType_series;
+
+  /// No description provided for @fileType_object.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON'**
+  String get fileType_object;
+
+  /// No description provided for @fileType_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get fileType_other;
+
+  /// No description provided for @splash_tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Label images, time series and JSON right in your browser.'**
+  String get splash_tagline;
+
+  /// No description provided for @splash_continueGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without signing in'**
+  String get splash_continueGuest;
+
+  /// No description provided for @splash_guestInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Without signing in, projects and labels are saved in this browser only.'**
+  String get splash_guestInfo;
+
+  /// No description provided for @splash_conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'{email} is already registered with another sign-in method. Sign in with that method first.'**
+  String splash_conflict(String email);
+
+  /// No description provided for @labeling_tip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.'**
+  String get labeling_tip;
+
+  /// No description provided for @common_gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get common_gotIt;
 }
 
 class _AppLocalizationsDelegate

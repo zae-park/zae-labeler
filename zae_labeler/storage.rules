@@ -1,0 +1,22 @@
+rules_version = '2';
+
+// Cloud Storage 보안 규칙
+// - 업로드 파일은 모두 users/{uid}/projects/{projectId}/... 아래에 있습니다.
+//   (데이터 파일 data/..., 라벨 스냅샷 labels/latest.json 등)
+// - 로그인한 본인만 읽기/쓰기/삭제할 수 있습니다.
+// - 업로드는 파일 하나당 100MB 미만으로 제한합니다.
+// - 그 밖의 모든 경로는 기본 거부입니다.
+//
+// 참고: getDownloadURL()로 발급된 토큰 포함 URL은 규칙과 무관하게 접근됩니다(Firebase 설계).
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/{allPaths=**} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid) && request.resource.size < 100 * 1024 * 1024;
+    }
+  }
+}

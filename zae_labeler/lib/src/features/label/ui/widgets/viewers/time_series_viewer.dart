@@ -9,6 +9,8 @@ class TimeSeriesChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final axisText = TextStyle(color: scheme.onSurfaceVariant, fontSize: 10);
     double minY = data.reduce((a, b) => a < b ? a : b);
     double maxY = data.reduce((a, b) => a > b ? a : b);
     double margin = (maxY - minY) * 0.1; // y축 마진 10%
@@ -24,9 +26,9 @@ class TimeSeriesChart extends StatelessWidget {
             // drawVerticalLine: false, // 수직 Grid Line 비활성화
             getDrawingHorizontalLine: (value) {
               if (value == 0) {
-                return FlLine(color: Colors.grey, strokeWidth: 1.5);
+                return FlLine(color: scheme.outline, strokeWidth: 1.5);
               }
-              return FlLine(color: Colors.grey, strokeWidth: 0.8, dashArray: [5, 5]);
+              return FlLine(color: scheme.outlineVariant, strokeWidth: 0.8, dashArray: [5, 5]);
             },
           ),
           titlesData: FlTitlesData(
@@ -40,7 +42,7 @@ class TimeSeriesChart extends StatelessWidget {
                 interval: (maxY + margin - (minY - margin)) / 10, // 적절한 간격 설정
                 getTitlesWidget: (value, meta) => SideTitleWidget(
                   meta: meta,
-                  child: Text(value.toStringAsFixed(1), style: const TextStyle(color: Colors.black, fontSize: 10)),
+                  child: Text(value.toStringAsFixed(1), style: axisText),
                 ),
               ),
             ),
@@ -51,17 +53,17 @@ class TimeSeriesChart extends StatelessWidget {
                 interval: (maxY + margin - (minY - margin)) / 5, // 적절한 간격 설정
                 getTitlesWidget: (value, meta) => SideTitleWidget(
                   meta: meta,
-                  child: Text(value.toStringAsFixed(1), style: const TextStyle(color: Colors.black, fontSize: 10)),
+                  child: Text(value.toStringAsFixed(1), style: axisText),
                 ),
               ),
             ),
           ),
-          borderData: FlBorderData(show: true, border: Border.all(color: Colors.grey)),
+          borderData: FlBorderData(show: true, border: Border.all(color: scheme.outlineVariant)),
           lineBarsData: [
             LineChartBarData(
               spots: generateSpots(data),
               isCurved: false, // 곡선 대신 직선으로 표시
-              color: Colors.blue,
+              color: scheme.primary,
               barWidth: 2,
               belowBarData: BarAreaData(show: false),
             ),

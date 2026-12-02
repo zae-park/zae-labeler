@@ -55,3 +55,24 @@ jobs:
         working-directory: ./zae_labeler
         run: flutter test --platform=chrome
         
+
+  rules-test:
+    runs-on: ubuntu-latest
+    name: Security Rules Tests (Firebase Emulator)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: zae_labeler/rules_test/package-lock.json
+      - name: Install dependencies
+        working-directory: ./zae_labeler/rules_test
+        run: npm ci
+      - name: Run Firestore / Storage rules tests
+        working-directory: ./zae_labeler/rules_test
+        run: npm test
