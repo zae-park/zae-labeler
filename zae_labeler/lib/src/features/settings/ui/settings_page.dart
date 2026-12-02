@@ -9,6 +9,7 @@ import '../../../../env.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/ui/account_actions.dart';
 import '../../locale/providers/locale_provider.dart';
+import '../../sync/sync_ui.dart';
 import '../providers/labeling_prefs_provider.dart';
 import '../providers/theme_mode_provider.dart';
 
@@ -42,6 +43,8 @@ class SettingsPage extends ConsumerWidget {
                     ? OutlinedButton(onPressed: () => confirmSignOut(context, ref), child: Text(l.account_signOut))
                     : FilledButton(onPressed: () => showSignInDialog(context, ref), child: Text(l.account_signIn)),
               ),
+              _Section(l.sync_title),
+              const SyncSettingsSection(),
               _Section(l.settings_appearance),
               ListTile(
                 leading: const Icon(Icons.language),

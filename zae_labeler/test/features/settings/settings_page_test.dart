@@ -58,7 +58,10 @@ void main() {
     expect(container.read(themeModeProvider), ThemeMode.dark);
     expect(prefs.getString('theme_mode'), 'dark');
 
-    await tester.tap(find.byType(Switch));
+    expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('sync-switch'))).onChanged, isNull, reason: '로그아웃 상태에서는 동기화를 켤 수 없음');
+    expect(find.text('Sign in to use cloud sync.'), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(SwitchListTile, 'Go to next after labeling'));
     await tester.pumpAndSettle();
     expect(container.read(autoAdvanceProvider), isFalse);
 
