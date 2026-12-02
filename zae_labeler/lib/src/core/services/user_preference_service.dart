@@ -42,6 +42,20 @@ class UserPreferenceService {
 
   Future<void> setLabelingTipSeen() => _prefs.setBool(_keyLabelingTipSeen, true);
 
+  /// 모드별로 마지막에 고른 내보내기 형식(이름 목록). 없으면 null.
+  List<String>? exportFormats(String mode) => _prefs.getStringList('export_formats:$mode');
+
+  Future<void> setExportFormats(String mode, List<String> formats) => _prefs.setStringList('export_formats:$mode', formats);
+
+  /// 내보내기 옵션(원본 포함, 라벨 있는 항목만)
+  bool get exportIncludeData => _prefs.getBool('export_include_data') ?? false;
+  bool get exportLabeledOnly => _prefs.getBool('export_labeled_only') ?? true;
+
+  Future<void> setExportOptions({required bool includeData, required bool labeledOnly}) async {
+    await _prefs.setBool('export_include_data', includeData);
+    await _prefs.setBool('export_labeled_only', labeledOnly);
+  }
+
   /// ✅ 온보딩 여부
   bool get hasSeenOnboarding => _prefs.getBool(_keyOnboardingSeen) ?? false;
 

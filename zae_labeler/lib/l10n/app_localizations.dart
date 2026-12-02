@@ -257,7 +257,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectTile_download.
   ///
   /// In en, this message translates to:
-  /// **'Download'**
+  /// **'Download project file'**
   String get projectTile_download;
 
   /// No description provided for @projectTile_share.
@@ -1169,6 +1169,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get common_gotIt;
+
+  /// No description provided for @export_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export labels'**
+  String get export_title;
+
+  /// No description provided for @export_formats.
+  ///
+  /// In en, this message translates to:
+  /// **'Formats'**
+  String get export_formats;
+
+  /// No description provided for @export_formatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one or more. Several formats are bundled into one ZIP.'**
+  String get export_formatsHint;
+
+  /// No description provided for @export_options.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get export_options;
+
+  /// No description provided for @export_includeData.
+  ///
+  /// In en, this message translates to:
+  /// **'Include original data files'**
+  String get export_includeData;
+
+  /// No description provided for @export_includeDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds them to a data/ folder in the ZIP.'**
+  String get export_includeDataHint;
+
+  /// No description provided for @export_labeledOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only labeled items'**
+  String get export_labeledOnly;
+
+  /// No description provided for @export_resultZip.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get one ZIP file.'**
+  String get export_resultZip;
+
+  /// No description provided for @export_resultSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a single file.'**
+  String get export_resultSingle;
+
+  /// No description provided for @export_browserNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Files are made in your browser and are not uploaded anywhere.'**
+  String get export_browserNote;
+
+  /// No description provided for @export_run.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get export_run;
+
+  /// No description provided for @export_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing…'**
+  String get export_running;
+
+  /// No description provided for @export_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {name}.'**
+  String export_done(String name);
+
+  /// No description provided for @export_noFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one format.'**
+  String get export_noFormat;
+
+  /// No description provided for @fmt_appJson.
+  ///
+  /// In en, this message translates to:
+  /// **'ZAE Labeler JSON'**
+  String get fmt_appJson;
+
+  /// No description provided for @fmt_appJson_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'App format with everything; can be imported again.'**
+  String get fmt_appJson_desc;
+
+  /// No description provided for @fmt_csv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get fmt_csv;
+
+  /// No description provided for @fmt_csv_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'File name and label per row. Opens in Excel.'**
+  String get fmt_csv_desc;
+
+  /// No description provided for @fmt_jsonl.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON Lines'**
+  String get fmt_jsonl;
+
+  /// No description provided for @fmt_jsonl_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'One item per line, handy for scripts.'**
+  String get fmt_jsonl_desc;
+
+  /// No description provided for @fmt_oneHotCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'One-hot CSV'**
+  String get fmt_oneHotCsv;
+
+  /// No description provided for @fmt_oneHotCsv_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'A 0/1 column per class, ready for training.'**
+  String get fmt_oneHotCsv_desc;
+
+  /// No description provided for @fmt_classFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder per class'**
+  String get fmt_classFolders;
+
+  /// No description provided for @fmt_classFolders_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Original files sorted into class folders, for image classification training.'**
+  String get fmt_classFolders_desc;
+
+  /// No description provided for @fmt_pairCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs CSV'**
+  String get fmt_pairCsv;
+
+  /// No description provided for @fmt_pairCsv_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference, compared file and relation per row.'**
+  String get fmt_pairCsv_desc;
+
+  /// No description provided for @fmt_maskPng.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask PNG'**
+  String get fmt_maskPng;
+
+  /// No description provided for @fmt_maskPng_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Masks at the original image size; pixel value = class number (see classes.csv).'**
+  String get fmt_maskPng_desc;
+
+  /// No description provided for @fmt_coco.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO JSON'**
+  String get fmt_coco;
+
+  /// No description provided for @fmt_coco_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO segmentation annotations (RLE).'**
+  String get fmt_coco_desc;
 }
 
 class _AppLocalizationsDelegate
