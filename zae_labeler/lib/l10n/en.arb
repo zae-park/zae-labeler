@@ -26,7 +26,7 @@
     "projectTile_mode": "MODE",
     "projectTile_label": "Labeling",
     "projectTile_edit": "Edit",
-    "projectTile_download": "Download",
+    "projectTile_download": "Download project file",
     "projectTile_share": "Share",
     "projectTile_delete": "Delete",
     "projectTile_deleteEnsure": "Are you sure you want to delete the project?",
@@ -289,5 +289,42 @@
         }
     },
     "labeling_tip": "Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.",
-    "common_gotIt": "Got it"
+    "common_gotIt": "Got it",
+    "export_title": "Export labels",
+    "export_formats": "Formats",
+    "export_formatsHint": "Pick one or more. Several formats are bundled into one ZIP.",
+    "export_options": "Options",
+    "export_includeData": "Include original data files",
+    "export_includeDataHint": "Adds them to a data/ folder in the ZIP.",
+    "export_labeledOnly": "Only labeled items",
+    "export_resultZip": "You'll get one ZIP file.",
+    "export_resultSingle": "You'll get a single file.",
+    "export_browserNote": "Files are made in your browser and are not uploaded anywhere.",
+    "export_run": "Export",
+    "export_running": "Preparing…",
+    "export_done": "Exported {name}.",
+    "@export_done": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "export_noFormat": "Pick at least one format.",
+    "fmt_appJson": "ZAE Labeler JSON",
+    "fmt_appJson_desc": "App format with everything; can be imported again.",
+    "fmt_csv": "CSV",
+    "fmt_csv_desc": "File name and label per row. Opens in Excel.",
+    "fmt_jsonl": "JSON Lines",
+    "fmt_jsonl_desc": "One item per line, handy for scripts.",
+    "fmt_oneHotCsv": "One-hot CSV",
+    "fmt_oneHotCsv_desc": "A 0/1 column per class, ready for training.",
+    "fmt_classFolders": "Folder per class",
+    "fmt_classFolders_desc": "Original files sorted into class folders, for image classification training.",
+    "fmt_pairCsv": "Pairs CSV",
+    "fmt_pairCsv_desc": "Reference, compared file and relation per row.",
+    "fmt_maskPng": "Mask PNG",
+    "fmt_maskPng_desc": "Masks at the original image size; pixel value = class number (see classes.csv).",
+    "fmt_coco": "COCO JSON",
+    "fmt_coco_desc": "COCO segmentation annotations (RLE)."
 }

@@ -1,0 +1,108 @@
+// test/features/label/export/export_dialog_test.dart
+import 'dart:typed_data';
+
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/label/ui/dialogs/export_dialog.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+
+import '../../../support/in_memory_storage_helper.dart';
+
+void main() {
+  final project = Project(
+    id: 'p1',
+    name: 'P',
+    mode: LabelingMode.singleClassification,
+    classes: const ['cat', 'dog'],
+    dataInfos: const [DataInfo(id: 'd0', fileName: 'a.png', base64Content: 'data:image/png;base64,AA==')],
+  );
+
+  late SharedPreferences prefs;
+  late List<(String, int)> saved;
+
+  Future<void> pump(WidgetTester tester, {Map<String, Object> initial = const {}}) async {
+    tester.view.physicalSize = const Size(1000, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues(initial);
+    prefs = await SharedPreferences.getInstance();
+    saved = [];
+    final storage = InMemoryStorageHelper()..projects = [project];
+    storage.seed('p1', [SingleClassificationLabelModel(dataId: 'd0', label: 'cat', labeledAt: DateTime(2025))]);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ExportDialog(
+              project: project,
+              saver: (Uint8List bytes, String name, {String? mimeType}) async {
+                saved.add((name, bytes.length));
+                return name;
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('모드에 맞는 형식만 보이고 기본은 CSV, 파일 하나로 내보낸다', (tester) async {
+    await pump(tester);
+    expect(find.text('Folder per class'), findsOneWidget);
+    expect(find.text('Mask PNG'), findsNothing);
+    expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('fmt-csv'))).value, isTrue);
+    expect(find.text("You'll get a single file."), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Export'));
+    await tester.pumpAndSettle();
+    expect(saved.single.$1, 'P_labels.csv');
+    expect(find.text('Exported P_labels.csv.'), findsOneWidget, reason: '완료 알림');
+    await tester.pump(const Duration(seconds: 3)); // 알림 타이머 정리
+  });
+
+  testWidgets('여러 형식을 고르면 ZIP으로, 고른 형식과 옵션을 기억한다', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const ValueKey('fmt-jsonl')));
+    await tester.tap(find.byKey(const ValueKey('opt-include-data')));
+    await tester.pumpAndSettle();
+    expect(find.text("You'll get one ZIP file."), findsOneWidget);
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Export'));
+    await tester.pumpAndSettle();
+    expect(saved.single.$1, 'P_export.zip');
+    expect(prefs.getStringList('export_formats:singleClassification')!.toSet(), {'csv', 'jsonl'});
+    expect(prefs.getBool('export_include_data'), isTrue);
+    await tester.pump(const Duration(seconds: 3)); // 알림 타이머 정리
+  });
+
+  testWidgets('형식을 모두 끄면 내보내기 버튼이 비활성', (tester) async {
+    await pump(
+      tester,
+      initial: {
+        'export_formats:singleClassification': ['jsonl'],
+      },
+    );
+    expect(tester.widget<CheckboxListTile>(find.byKey(const ValueKey('fmt-jsonl'))).value, isTrue, reason: '기억한 형식');
+    await tester.tap(find.byKey(const ValueKey('fmt-jsonl')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<FilledButton>(find.widgetWithText(FilledButton, 'Pick at least one format.')).onPressed, isNull);
+  });
+}

@@ -91,7 +91,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_edit => 'Edit';
 
   @override
-  String get projectTile_download => 'Download';
+  String get projectTile_download => 'Download project file';
 
   @override
   String get projectTile_share => 'Share';
@@ -595,4 +595,104 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get common_gotIt => 'Got it';
+
+  @override
+  String get export_title => 'Export labels';
+
+  @override
+  String get export_formats => 'Formats';
+
+  @override
+  String get export_formatsHint =>
+      'Pick one or more. Several formats are bundled into one ZIP.';
+
+  @override
+  String get export_options => 'Options';
+
+  @override
+  String get export_includeData => 'Include original data files';
+
+  @override
+  String get export_includeDataHint =>
+      'Adds them to a data/ folder in the ZIP.';
+
+  @override
+  String get export_labeledOnly => 'Only labeled items';
+
+  @override
+  String get export_resultZip => 'You\'ll get one ZIP file.';
+
+  @override
+  String get export_resultSingle => 'You\'ll get a single file.';
+
+  @override
+  String get export_browserNote =>
+      'Files are made in your browser and are not uploaded anywhere.';
+
+  @override
+  String get export_run => 'Export';
+
+  @override
+  String get export_running => 'Preparing…';
+
+  @override
+  String export_done(String name) {
+    return 'Exported $name.';
+  }
+
+  @override
+  String get export_noFormat => 'Pick at least one format.';
+
+  @override
+  String get fmt_appJson => 'ZAE Labeler JSON';
+
+  @override
+  String get fmt_appJson_desc =>
+      'App format with everything; can be imported again.';
+
+  @override
+  String get fmt_csv => 'CSV';
+
+  @override
+  String get fmt_csv_desc => 'File name and label per row. Opens in Excel.';
+
+  @override
+  String get fmt_jsonl => 'JSON Lines';
+
+  @override
+  String get fmt_jsonl_desc => 'One item per line, handy for scripts.';
+
+  @override
+  String get fmt_oneHotCsv => 'One-hot CSV';
+
+  @override
+  String get fmt_oneHotCsv_desc =>
+      'A 0/1 column per class, ready for training.';
+
+  @override
+  String get fmt_classFolders => 'Folder per class';
+
+  @override
+  String get fmt_classFolders_desc =>
+      'Original files sorted into class folders, for image classification training.';
+
+  @override
+  String get fmt_pairCsv => 'Pairs CSV';
+
+  @override
+  String get fmt_pairCsv_desc =>
+      'Reference, compared file and relation per row.';
+
+  @override
+  String get fmt_maskPng => 'Mask PNG';
+
+  @override
+  String get fmt_maskPng_desc =>
+      'Masks at the original image size; pixel value = class number (see classes.csv).';
+
+  @override
+  String get fmt_coco => 'COCO JSON';
+
+  @override
+  String get fmt_coco_desc => 'COCO segmentation annotations (RLE).';
 }

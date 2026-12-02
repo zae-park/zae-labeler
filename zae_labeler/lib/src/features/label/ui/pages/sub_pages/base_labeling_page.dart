@@ -10,6 +10,7 @@ import 'package:zae_labeler/theme/app_theme.dart';
 
 import '../../../../settings/providers/labeling_prefs_provider.dart';
 import '../../../view_models/labeling_view_model.dart';
+import '../../dialogs/export_dialog.dart';
 import '../../widgets/labeling_status_strip.dart';
 import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
@@ -22,7 +23,7 @@ const double kLabelingWideLayout = 900;
 /// 라벨링 페이지 공통 골격 (템플릿 메서드).
 ///
 /// ```
-/// ┌ 앱바: 프로젝트명 · 위치/파일명 · 저장 상태 · 단축키 · 내보내기 ┐
+/// ┌ 앱바: 프로젝트명 · 위치/파일명 · 저장 상태 · 단축키 · 내보내기(형식 선택) ┐
 /// │ 뷰어 (이미지는 확대/이동)            │ 패널 (클래스·도구)       │   ← 좁은 화면에서는 패널이 아래로
 /// │ 상태 줄 (번호 칸, 눌러서 이동) + 진행률                          │
 /// └ 이전 · 다음 미완료 · 다음                                         ┘
@@ -156,17 +157,8 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
         IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
-        PopupMenuButton<String>(
-          onSelected: (value) {
-            if (value == 'zip') _downloadLabels(context, vm);
-          },
-          itemBuilder: (_) => [
-            PopupMenuItem<String>(
-              value: 'zip',
-              child: ListTile(leading: const Icon(Icons.download), title: Text(loc.labeling_exportZip), contentPadding: EdgeInsets.zero),
-            ),
-          ],
-        ),
+        IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
+        const SizedBox(width: 4),
       ],
     );
   }
@@ -291,16 +283,6 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       if (zoomable) (['⇕'], loc.shortcut_zoom),
       (['?'], loc.shortcut_help),
     ]);
-  }
-
-  Future<void> _downloadLabels(BuildContext context, T vm) async {
-    final loc = AppLocalizations.of(context)!;
-    try {
-      await vm.exportAllLabels();
-      if (context.mounted) GlobalAlertManager.show(context, loc.labeling_exportDone, type: AlertType.success);
-    } catch (e) {
-      if (context.mounted) GlobalAlertManager.show(context, loc.labeling_exportFailed('$e'), type: AlertType.error);
-    }
   }
 }
 
