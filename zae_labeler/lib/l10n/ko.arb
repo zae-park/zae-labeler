@@ -286,5 +286,7 @@
     "status_incomplete": "미완료",
     "shortcut_reviewApprove": "확인 표시(다시 누르면 해제)",
     "shortcut_reviewNeedsFix": "수정 필요 표시(다시 누르면 해제)",
-    "review_class": "클래스"
+    "review_class": "클래스",
+    "export_approvedOnly": "확인한 항목만",
+    "export_approvedOnlyHint": "검수에서 확인한 {count}개 항목"
 }

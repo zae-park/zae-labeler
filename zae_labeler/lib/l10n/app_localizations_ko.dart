@@ -905,4 +905,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get review_class => '클래스';
+
+  @override
+  String get export_approvedOnly => '확인한 항목만';
+
+  @override
+  String export_approvedOnlyHint(int count) {
+    return '검수에서 확인한 $count개 항목';
+  }
 }

@@ -42,6 +42,8 @@ class ProjectReview {
     return ProjectReview(Map.unmodifiable(next));
   }
 
+  int count(ReviewStatus s) => marks.values.where((m) => m.status == s).length;
+
   Map<String, dynamic> toJson() {
     final approved = <String>[];
     final needsFix = <String, String>{};

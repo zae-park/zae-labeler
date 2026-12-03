@@ -1775,6 +1775,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Class'**
   String get review_class;
+
+  /// No description provided for @export_approvedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved items only'**
+  String get export_approvedOnly;
+
+  /// No description provided for @export_approvedOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items marked approved in review'**
+  String export_approvedOnlyHint(int count);
 }
 
 class _AppLocalizationsDelegate

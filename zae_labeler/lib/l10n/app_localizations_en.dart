@@ -956,4 +956,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get review_class => 'Class';
+
+  @override
+  String get export_approvedOnly => 'Approved items only';
+
+  @override
+  String export_approvedOnlyHint(int count) {
+    return '$count items marked approved in review';
+  }
 }

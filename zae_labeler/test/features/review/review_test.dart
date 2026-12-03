@@ -1,6 +1,8 @@
 // test/features/review/review_test.dart
 //
 // 검수·통계: 검수 표시 저장 형식, 통계 계산, 필터, 화면 동작.
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +15,7 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/label/export/label_exporter.dart';
 import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
 import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
 import 'package:zae_labeler/src/features/review/logic/project_stats.dart';
@@ -155,6 +158,17 @@ void main() {
       expect(ids(filterReviewItems(items, review: ReviewFilter.unreviewed, classFilter: 'car')), ['d0']);
       expect(ids(filterReviewItems(items, query: 'IMG_2')), ['d2']);
     });
+  });
+
+  test('내보내기: 확인한 항목만', () async {
+    final p = _bboxProject(review: ProjectReview.empty.set('d1', const ReviewMark.approved()).set('d0', const ReviewMark(ReviewStatus.needsFix)));
+    final exporter = LabelExporter(project: p, labels: {for (final m in _bboxLabels()) m.dataId: m}, readData: (_) async => null);
+    final all = utf8.decode((await exporter.build(const ExportOptions(formats: {ExportFormat.csv}))).bytes);
+    final approved = utf8.decode((await exporter.build(const ExportOptions(formats: {ExportFormat.csv}, approvedOnly: true))).bytes);
+    expect(all, allOf(contains('img_0.png'), contains('img_1.png')));
+    expect(approved, contains('img_1.png'));
+    expect(approved, isNot(contains('img_0.png')));
+    expect(approved, isNot(contains('img_2.png')));
   });
 
   group('검수 표시 저장', () {

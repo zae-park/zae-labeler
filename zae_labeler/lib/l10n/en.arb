@@ -450,5 +450,14 @@
     "status_incomplete": "Not done",
     "shortcut_reviewApprove": "Mark approved (press again to clear)",
     "shortcut_reviewNeedsFix": "Mark needs fix (press again to clear)",
-    "review_class": "Class"
+    "review_class": "Class",
+    "export_approvedOnly": "Approved items only",
+    "export_approvedOnlyHint": "{count} items marked approved in review",
+    "@export_approvedOnlyHint": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }
