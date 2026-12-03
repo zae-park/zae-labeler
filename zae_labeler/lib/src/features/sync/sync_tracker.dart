@@ -99,6 +99,16 @@ class SyncTracker {
     if (deleted.remove(projectId)) await _save();
   }
 
+  /// 기록을 모두 비웁니다(이 기기 데이터를 지울 때).
+  Future<void> clearAll() async {
+    dirty.clear();
+    infoDirty.clear();
+    resetAt.clear();
+    deleted.clear();
+    lastSyncedAt = null;
+    await _save();
+  }
+
   Future<void> setLastSynced(DateTime t) async {
     lastSyncedAt = t;
     await _save();

@@ -2,11 +2,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
 import '../../../../env.dart';
 import '../../../core/di/providers.dart';
 import '../providers/auth_provider.dart';
+import '../session/session_policy.dart';
 
 /// 로그인 방법을 고르는 대화상자. 로그인되면 true.
 Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
@@ -50,23 +52,52 @@ Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
   return result ?? false;
 }
 
-/// 로그아웃 확인 후 로그아웃합니다. 운영 빌드는 로그인 화면으로 돌아갑니다.
+/// 로그아웃 확인 후 로그아웃합니다. "이 기기의 프로젝트 지우기"를 고르면 먼저 올리고 지웁니다.
+/// 운영 빌드는 로그인 화면으로 돌아갑니다.
 Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
   final l = context.l10n;
+  final session = ref.read(sessionControllerProvider);
+  final canClear = session.canClearOnSignOut;
+  var clear = canClear && ref.read(userPreferenceServiceProvider).clearOnSignOut;
   final ok = await showDialog<bool>(
     context: context,
-    builder: (c) => AlertDialog(
-      content: Text(l.account_signOutConfirm),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
-        FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.account_signOut)),
-      ],
+    builder: (c) => StatefulBuilder(
+      builder: (c, setState) => AlertDialog(
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(l.account_signOutConfirm),
+            const SizedBox(height: 12),
+            CheckboxListTile(
+              key: const ValueKey('sign-out-clear'),
+              contentPadding: EdgeInsets.zero,
+              value: clear,
+              onChanged: canClear ? (v) => setState(() => clear = v ?? false) : null,
+              title: Text(l.session_clearOnSignOut),
+              subtitle: Text(canClear ? l.session_clearHint : l.session_clearNeedsSync),
+            ),
+          ],
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.account_signOut)),
+        ],
+      ),
     ),
   );
   if (ok != true) return;
-  await ref.read(authProvider.notifier).signOut();
-  // 운영 빌드: 로그인 없이 쓰기 선택도 풀고 시작 화면으로
-  await ref.read(userPreferenceServiceProvider).setGuestMode(false);
+  final result = await session.signOut(clearLocal: clear);
+  if (!context.mounted) return;
+  switch (result) {
+    case SignOutResult.syncFailed:
+      GlobalAlertManager.show(context, l.session_signOutSyncFailed, type: AlertType.error);
+      return;
+    case SignOutResult.signedOutAndCleared:
+      GlobalAlertManager.show(context, l.session_cleared, type: AlertType.success);
+    case SignOutResult.signedOut:
+      break;
+  }
   if (isProd && context.mounted) Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
 }
 

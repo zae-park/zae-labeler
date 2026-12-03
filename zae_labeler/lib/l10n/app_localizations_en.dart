@@ -738,4 +738,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sync_off => 'Cloud sync is off';
+
+  @override
+  String get session_title => 'Stay signed in';
+
+  @override
+  String get session_hint =>
+      'Signs you out after this long without using the app.';
+
+  @override
+  String get session_browser => 'Until the browser closes';
+
+  @override
+  String get session_days1 => '1 day';
+
+  @override
+  String get session_days7 => '7 days';
+
+  @override
+  String get session_days30 => '30 days';
+
+  @override
+  String get session_forever => 'Until I sign out';
+
+  @override
+  String get session_clearOnSignOut =>
+      'Clear this device\'s projects when signing out';
+
+  @override
+  String get session_clearHint =>
+      'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.';
+
+  @override
+  String get session_clearNeedsSync =>
+      'Turn on cloud sync to use this, so nothing is lost.';
+
+  @override
+  String get session_signOutSyncFailed =>
+      'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.';
+
+  @override
+  String get session_cleared =>
+      'Signed out and cleared this device\'s projects.';
 }

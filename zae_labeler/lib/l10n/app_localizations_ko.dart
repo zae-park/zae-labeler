@@ -716,4 +716,42 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sync_off => '클라우드 동기화가 꺼져 있음';
+
+  @override
+  String get session_title => '로그인 유지';
+
+  @override
+  String get session_hint => '이 기간 동안 앱을 쓰지 않으면 자동으로 로그아웃합니다.';
+
+  @override
+  String get session_browser => '브라우저를 닫을 때까지';
+
+  @override
+  String get session_days1 => '1일';
+
+  @override
+  String get session_days7 => '7일';
+
+  @override
+  String get session_days30 => '30일';
+
+  @override
+  String get session_forever => '직접 로그아웃할 때까지';
+
+  @override
+  String get session_clearOnSignOut => '로그아웃할 때 이 기기의 프로젝트 지우기';
+
+  @override
+  String get session_clearHint =>
+      '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
+
+  @override
+  String get session_clearNeedsSync => '데이터를 잃지 않도록 클라우드 동기화를 켜야 쓸 수 있습니다.';
+
+  @override
+  String get session_signOutSyncFailed =>
+      '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
+
+  @override
+  String get session_cleared => '로그아웃하고 이 기기의 프로젝트를 지웠습니다.';
 }

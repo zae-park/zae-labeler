@@ -359,5 +359,17 @@
         }
     },
     "sync_done": "Synced",
-    "sync_off": "Cloud sync is off"
+    "sync_off": "Cloud sync is off",
+    "session_title": "Stay signed in",
+    "session_hint": "Signs you out after this long without using the app.",
+    "session_browser": "Until the browser closes",
+    "session_days1": "1 day",
+    "session_days7": "7 days",
+    "session_days30": "30 days",
+    "session_forever": "Until I sign out",
+    "session_clearOnSignOut": "Clear this device's projects when signing out",
+    "session_clearHint": "Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.",
+    "session_clearNeedsSync": "Turn on cloud sync to use this, so nothing is lost.",
+    "session_signOutSyncFailed": "Couldn't upload your changes, so you are still signed in and nothing was cleared.",
+    "session_cleared": "Signed out and cleared this device's projects."
 }
