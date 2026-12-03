@@ -34,7 +34,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashPage_start => 'Click to Start';
 
   @override
-  String get splashPage_error => 'e-mail is already registered. Please try another authentication method.';
+  String get splashPage_error =>
+      'e-mail is already registered. Please try another authentication method.';
 
   @override
   String get splashPage_google => 'Google Login';
@@ -62,7 +63,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectList_title => 'Project List';
 
   @override
-  String get projectList_empty => 'No projects available. Please create a project.';
+  String get projectList_empty =>
+      'No projects available. Please create a project.';
 
   @override
   String get appbar_onboarding => 'Onboarding Again';
@@ -98,7 +100,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_delete => 'Delete';
 
   @override
-  String get projectTile_deleteEnsure => 'Are you sure you want to delete the project?';
+  String get projectTile_deleteEnsure =>
+      'Are you sure you want to delete the project?';
 
   @override
   String get projectTile_deleteMessage => 'Project deleted successfully';
@@ -134,7 +137,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressBar_warning => 'warning';
 
   @override
-  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  ) {
     return 'Done: $complete  |  Warning: $warning  |  Incomplete: $incomplete';
   }
 
@@ -263,7 +270,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labeling_noData => 'There is no data to label.';
 
   @override
-  String get labeling_crossNeedsTwo => 'Cross classification needs at least two data items.';
+  String get labeling_crossNeedsTwo =>
+      'Cross classification needs at least two data items.';
 
   @override
   String get labeling_exportZip => 'Download labels (ZIP)';
@@ -303,7 +311,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notFound_title => 'Page not found';
 
   @override
-  String get notFound_message => 'This page doesn\'t exist.\nGoing home in 5 seconds.';
+  String get notFound_message =>
+      'This page doesn\'t exist.\nGoing home in 5 seconds.';
 
   @override
   String get notFound_goHome => 'Go home now';
@@ -416,7 +425,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectList_emptyTitle => 'No projects yet';
 
   @override
-  String get projectList_emptyBody => 'Create a project to start labeling, or import a project file.';
+  String get projectList_emptyBody =>
+      'Create a project to start labeling, or import a project file.';
 
   @override
   String projectTile_dataCount(int count) {
@@ -443,7 +453,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account_localOnly => 'Projects are saved on this device only.';
 
   @override
-  String get account_syncInfo => 'Sign in to sync projects and labels across devices. Data files stay on each device.';
+  String get account_syncInfo =>
+      'Sign in to sync projects and labels across devices. Data files stay on each device.';
 
   @override
   String get account_signIn => 'Sign in';
@@ -452,7 +463,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account_signOut => 'Sign out';
 
   @override
-  String get account_signOutConfirm => 'Sign out? Projects saved to your account stay there.';
+  String get account_signOutConfirm =>
+      'Sign out? Projects saved to your account stay there.';
 
   @override
   String get account_google => 'Continue with Google';
@@ -497,16 +509,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configPage_create => 'Create project';
 
   @override
-  String get configPage_classHint => 'Type a class and press Enter. Paste a comma-separated list to add several at once.';
+  String get configPage_classHint =>
+      'Type a class and press Enter. Paste a comma-separated list to add several at once.';
 
   @override
-  String get configPage_classOrderHint => 'Drag to reorder. The first nine get the 1–9 shortcuts.';
+  String get configPage_classOrderHint =>
+      'Drag to reorder. The first nine get the 1–9 shortcuts.';
 
   @override
   String get configPage_noClasses => 'No classes yet.';
 
   @override
-  String get configPage_noData => 'No data yet. Add the files you want to label.';
+  String get configPage_noData =>
+      'No data yet. Add the files you want to label.';
 
   @override
   String get configPage_clearData => 'Remove all';
@@ -531,16 +546,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mode_desc_singleClassification => 'Pick one class for each item.';
 
   @override
-  String get mode_desc_multiClassification => 'Pick any number of classes for each item.';
+  String get mode_desc_multiClassification =>
+      'Pick any number of classes for each item.';
 
   @override
-  String get mode_desc_crossClassification => 'Compare two items at a time and label how they relate.';
+  String get mode_desc_crossClassification =>
+      'Compare two items at a time and label how they relate.';
 
   @override
-  String get mode_desc_singleClassSegmentation => 'Paint the area of one class on a grid.';
+  String get mode_desc_singleClassSegmentation =>
+      'Paint the area of one class on a grid.';
 
   @override
-  String get mode_desc_multiClassSegmentation => 'Paint the areas of several classes on a grid.';
+  String get mode_desc_multiClassSegmentation =>
+      'Paint the areas of several classes on a grid.';
 
   @override
   String get fileType_image => 'Images';
@@ -555,13 +574,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileType_other => 'Other';
 
   @override
-  String get splash_tagline => 'Label images, time series and JSON right in your browser.';
+  String get splash_tagline =>
+      'Label images, time series and JSON right in your browser.';
 
   @override
   String get splash_continueGuest => 'Continue without signing in';
 
   @override
-  String get splash_guestInfo => 'Without signing in, projects and labels are saved in this browser only.';
+  String get splash_guestInfo =>
+      'Without signing in, projects and labels are saved in this browser only.';
 
   @override
   String splash_conflict(String email) {
@@ -569,7 +590,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip => 'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
+  String get labeling_tip =>
+      'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
 
   @override
   String get common_gotIt => 'Got it';
@@ -581,7 +603,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_formats => 'Formats';
 
   @override
-  String get export_formatsHint => 'Pick one or more. Several formats are bundled into one ZIP.';
+  String get export_formatsHint =>
+      'Pick one or more. Several formats are bundled into one ZIP.';
 
   @override
   String get export_options => 'Options';
@@ -590,7 +613,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_includeData => 'Include original data files';
 
   @override
-  String get export_includeDataHint => 'Adds them to a data/ folder in the ZIP.';
+  String get export_includeDataHint =>
+      'Adds them to a data/ folder in the ZIP.';
 
   @override
   String get export_labeledOnly => 'Only labeled items';
@@ -602,7 +626,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_resultSingle => 'You\'ll get a single file.';
 
   @override
-  String get export_browserNote => 'Files are made in your browser and are not uploaded anywhere.';
+  String get export_browserNote =>
+      'Files are made in your browser and are not uploaded anywhere.';
 
   @override
   String get export_run => 'Export';
@@ -622,13 +647,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_appJson => 'ZAE Labeler JSON';
 
   @override
-  String get fmt_appJson_desc => 'App format with everything; can be imported again.';
+  String get fmt_appJson_desc =>
+      'App format with everything; can be imported again.';
 
   @override
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => 'One row per item (per box for bounding boxes). Opens in Excel.';
+  String get fmt_csv_desc =>
+      'One row per item (per box for bounding boxes). Opens in Excel.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -640,31 +667,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_oneHotCsv => 'One-hot CSV';
 
   @override
-  String get fmt_oneHotCsv_desc => 'A 0/1 column per class, ready for training.';
+  String get fmt_oneHotCsv_desc =>
+      'A 0/1 column per class, ready for training.';
 
   @override
   String get fmt_classFolders => 'Folder per class';
 
   @override
-  String get fmt_classFolders_desc => 'Original files sorted into class folders, for image classification training.';
+  String get fmt_classFolders_desc =>
+      'Original files sorted into class folders, for image classification training.';
 
   @override
   String get fmt_pairCsv => 'Pairs CSV';
 
   @override
-  String get fmt_pairCsv_desc => 'Reference, compared file and relation per row.';
+  String get fmt_pairCsv_desc =>
+      'Reference, compared file and relation per row.';
 
   @override
   String get fmt_maskPng => 'Mask PNG';
 
   @override
-  String get fmt_maskPng_desc => 'Masks at the original image size; pixel value = class number (see classes.csv).';
+  String get fmt_maskPng_desc =>
+      'Masks at the original image size; pixel value = class number (see classes.csv).';
 
   @override
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.';
+  String get fmt_coco_desc =>
+      'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.';
 
   @override
   String get sync_title => 'Cloud sync';
@@ -713,7 +745,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get session_title => 'Stay signed in';
 
   @override
-  String get session_hint => 'Signs you out after this long without using the app.';
+  String get session_hint =>
+      'Signs you out after this long without using the app.';
 
   @override
   String get session_browser => 'Until the browser closes';
@@ -731,37 +764,100 @@ class AppLocalizationsEn extends AppLocalizations {
   String get session_forever => 'Until I sign out';
 
   @override
-  String get session_clearOnSignOut => 'Clear this device\'s projects when signing out';
+  String get session_clearOnSignOut =>
+      'Clear this device\'s projects when signing out';
 
   @override
-  String get session_clearHint => 'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.';
+  String get session_clearHint =>
+      'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.';
 
   @override
-  String get session_clearNeedsSync => 'Turn on cloud sync to use this, so nothing is lost.';
+  String get session_clearNeedsSync =>
+      'Turn on cloud sync to use this, so nothing is lost.';
 
   @override
-  String get session_signOutSyncFailed => 'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.';
+  String get session_signOutSyncFailed =>
+      'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.';
 
   @override
-  String get session_cleared => 'Signed out and cleared this device\'s projects.';
+  String get session_cleared =>
+      'Signed out and cleared this device\'s projects.';
+
+  @override
+  String get data_linkFolder => 'Link a folder';
+
+  @override
+  String get data_linkFolderHint =>
+      'Reads files straight from a folder without copying (Chrome, Edge).';
+
+  @override
+  String get data_filesHint => 'Copies the files into this browser.';
+
+  @override
+  String get data_addUrls => 'Add URLs';
+
+  @override
+  String get data_urlsTitle => 'Add data by URL';
+
+  @override
+  String get data_urlsHint =>
+      'One http(s) address per line. The server must allow access from this site (CORS).';
+
+  @override
+  String data_added(int count) {
+    return 'Added $count items.';
+  }
+
+  @override
+  String get folder_gateTitle => 'Allow access to the linked folder';
+
+  @override
+  String get folder_gateBody =>
+      'This project reads files directly from a folder on your computer. After the browser restarts it asks for permission once more.';
+
+  @override
+  String get folder_allow => 'Allow access';
+
+  @override
+  String get folder_relink => 'Link the folder again';
+
+  @override
+  String get folder_missing =>
+      'This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.';
+
+  @override
+  String get folder_unsupported =>
+      'This browser can\'t open linked folders. Use Chrome or Edge on a computer.';
+
+  @override
+  String get folder_continue => 'Continue without them';
+
+  @override
+  String get folder_ready => 'Ready';
+
+  @override
+  String get folder_unknown => 'Linked folder';
 
   @override
   String get mode_boundingBox => 'Bounding box';
 
   @override
-  String get mode_desc_boundingBox => 'Draw boxes around objects and give each a class.';
+  String get mode_desc_boundingBox =>
+      'Draw boxes around objects and give each a class.';
 
   @override
   String get fmt_yolo => 'YOLO';
 
   @override
-  String get fmt_yolo_desc => 'One .txt per image with class index and box center/size as ratios, plus classes.txt.';
+  String get fmt_yolo_desc =>
+      'One .txt per image with class index and box center/size as ratios, plus classes.txt.';
 
   @override
   String get bbox_boxes => 'Boxes';
 
   @override
-  String get bbox_hint => 'Drag to draw · click a box to select · drag a corner to resize';
+  String get bbox_hint =>
+      'Drag to draw · click a box to select · drag a corner to resize';
 
   @override
   String get bbox_noBoxes => 'No boxes yet. Drag on the image to draw one.';
@@ -779,5 +875,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_deselect => 'Deselect';
 
   @override
-  String get shortcut_boxClass => 'Set the class (also changes the selected box)';
+  String get shortcut_boxClass =>
+      'Set the class (also changes the selected box)';
 }

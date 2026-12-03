@@ -49,7 +49,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splashPage_guest_guide => '비회원 모드';
 
   @override
-  String get splashPage_guest_message => '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
+  String get splashPage_guest_message =>
+      '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
 
   @override
   String get splashPage_guest_cancel => '아뇨';
@@ -133,7 +134,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progressBar_warning => '경고';
 
   @override
-  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  ) {
     return '완료: $complete  |  주의: $warning  |  미완료: $incomplete';
   }
 
@@ -442,7 +447,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get account_localOnly => '프로젝트가 이 기기에만 저장됩니다.';
 
   @override
-  String get account_syncInfo => '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
+  String get account_syncInfo =>
+      '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
 
   @override
   String get account_signIn => '로그인';
@@ -496,10 +502,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_create => '프로젝트 만들기';
 
   @override
-  String get configPage_classHint => '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
+  String get configPage_classHint =>
+      '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
 
   @override
-  String get configPage_classOrderHint => '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
+  String get configPage_classOrderHint =>
+      '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
 
   @override
   String get configPage_noClasses => '아직 클래스가 없습니다.';
@@ -568,7 +576,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip => '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+  String get labeling_tip =>
+      '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
 
   @override
   String get common_gotIt => '확인';
@@ -669,7 +678,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sync_title => '클라우드 동기화';
 
   @override
-  String get sync_desc => '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
+  String get sync_desc =>
+      '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
 
   @override
   String get sync_needSignIn => '로그인하면 사용할 수 있습니다.';
@@ -732,16 +742,72 @@ class AppLocalizationsKo extends AppLocalizations {
   String get session_clearOnSignOut => '로그아웃할 때 이 기기의 프로젝트 지우기';
 
   @override
-  String get session_clearHint => '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
+  String get session_clearHint =>
+      '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
 
   @override
   String get session_clearNeedsSync => '데이터를 잃지 않도록 클라우드 동기화를 켜야 쓸 수 있습니다.';
 
   @override
-  String get session_signOutSyncFailed => '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
+  String get session_signOutSyncFailed =>
+      '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
 
   @override
   String get session_cleared => '로그아웃하고 이 기기의 프로젝트를 지웠습니다.';
+
+  @override
+  String get data_linkFolder => '폴더 연결';
+
+  @override
+  String get data_linkFolderHint => '복사하지 않고 폴더에서 바로 읽습니다(크롬·엣지).';
+
+  @override
+  String get data_filesHint => '파일을 이 브라우저에 복사해 둡니다.';
+
+  @override
+  String get data_addUrls => 'URL로 추가';
+
+  @override
+  String get data_urlsTitle => 'URL로 데이터 추가';
+
+  @override
+  String get data_urlsHint =>
+      '한 줄에 http(s) 주소 하나. 서버가 이 사이트의 접근을 허용(CORS)해야 합니다.';
+
+  @override
+  String data_added(int count) {
+    return '$count개를 추가했습니다.';
+  }
+
+  @override
+  String get folder_gateTitle => '연결한 폴더 접근 허용';
+
+  @override
+  String get folder_gateBody =>
+      '이 프로젝트는 컴퓨터의 폴더에서 파일을 바로 읽습니다. 브라우저를 다시 열면 접근 허용을 한 번 더 묻습니다.';
+
+  @override
+  String get folder_allow => '접근 허용';
+
+  @override
+  String get folder_relink => '폴더 다시 연결';
+
+  @override
+  String get folder_missing =>
+      '이 브라우저에는 이 폴더의 연결 기록이 없습니다(다른 기기에서 만든 프로젝트 등). 같은 폴더를 다시 골라 주세요.';
+
+  @override
+  String get folder_unsupported =>
+      '이 브라우저는 연결한 폴더를 열 수 없습니다. 컴퓨터의 크롬이나 엣지를 사용해 주세요.';
+
+  @override
+  String get folder_continue => '그대로 계속';
+
+  @override
+  String get folder_ready => '준비됨';
+
+  @override
+  String get folder_unknown => '연결한 폴더';
 
   @override
   String get mode_boundingBox => '바운딩 박스';

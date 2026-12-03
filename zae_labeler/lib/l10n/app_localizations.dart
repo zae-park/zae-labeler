@@ -62,7 +62,8 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,15 +84,19 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ko'),
+  ];
 
   /// No description provided for @app_title.
   ///
@@ -342,7 +348,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(Object complete, Object warning, Object incomplete);
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  );
 
   /// No description provided for @navigation_prev.
   ///
@@ -1484,6 +1494,102 @@ abstract class AppLocalizations {
   /// **'Signed out and cleared this device\'s projects.'**
   String get session_cleared;
 
+  /// No description provided for @data_linkFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a folder'**
+  String get data_linkFolder;
+
+  /// No description provided for @data_linkFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads files straight from a folder without copying (Chrome, Edge).'**
+  String get data_linkFolderHint;
+
+  /// No description provided for @data_filesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies the files into this browser.'**
+  String get data_filesHint;
+
+  /// No description provided for @data_addUrls.
+  ///
+  /// In en, this message translates to:
+  /// **'Add URLs'**
+  String get data_addUrls;
+
+  /// No description provided for @data_urlsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data by URL'**
+  String get data_urlsTitle;
+
+  /// No description provided for @data_urlsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One http(s) address per line. The server must allow access from this site (CORS).'**
+  String get data_urlsHint;
+
+  /// No description provided for @data_added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} items.'**
+  String data_added(int count);
+
+  /// No description provided for @folder_gateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to the linked folder'**
+  String get folder_gateTitle;
+
+  /// No description provided for @folder_gateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This project reads files directly from a folder on your computer. After the browser restarts it asks for permission once more.'**
+  String get folder_gateBody;
+
+  /// No description provided for @folder_allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access'**
+  String get folder_allow;
+
+  /// No description provided for @folder_relink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder again'**
+  String get folder_relink;
+
+  /// No description provided for @folder_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.'**
+  String get folder_missing;
+
+  /// No description provided for @folder_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can\'t open linked folders. Use Chrome or Edge on a computer.'**
+  String get folder_unsupported;
+
+  /// No description provided for @folder_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without them'**
+  String get folder_continue;
+
+  /// No description provided for @folder_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get folder_ready;
+
+  /// No description provided for @folder_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked folder'**
+  String get folder_unknown;
+
   /// No description provided for @mode_boundingBox.
   ///
   /// In en, this message translates to:
@@ -1557,7 +1663,8 @@ abstract class AppLocalizations {
   String get shortcut_boxClass;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1566,7 +1673,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
