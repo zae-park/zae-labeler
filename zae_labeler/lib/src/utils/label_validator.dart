@@ -21,6 +21,9 @@ class LabelValidator {
     } else if (lm is MultiClassSegmentationLabelModel) {
       // 🔧 구현 예정 (현재는 기본값 true)
       return lm.isLabeled;
+    } else if (lm is BoundingBoxLabelModel) {
+      // 프로젝트에서 지운 클래스의 상자가 있으면 경고
+      return lm.isLabeled && lm.boxes.every((b) => project.classes.contains(b.classLabel));
     }
     return false;
   }

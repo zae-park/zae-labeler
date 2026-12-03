@@ -654,7 +654,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => 'File name and label per row. Opens in Excel.';
+  String get fmt_csv_desc =>
+      'One row per item (per box for bounding boxes). Opens in Excel.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -694,7 +695,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO segmentation annotations (RLE).';
+  String get fmt_coco_desc =>
+      'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.';
 
   @override
   String get sync_title => 'Cloud sync';
@@ -835,4 +837,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get folder_unknown => 'Linked folder';
+
+  @override
+  String get mode_boundingBox => 'Bounding box';
+
+  @override
+  String get mode_desc_boundingBox =>
+      'Draw boxes around objects and give each a class.';
+
+  @override
+  String get fmt_yolo => 'YOLO';
+
+  @override
+  String get fmt_yolo_desc =>
+      'One .txt per image with class index and box center/size as ratios, plus classes.txt.';
+
+  @override
+  String get bbox_boxes => 'Boxes';
+
+  @override
+  String get bbox_hint =>
+      'Drag to draw · click a box to select · drag a corner to resize';
+
+  @override
+  String get bbox_noBoxes => 'No boxes yet. Drag on the image to draw one.';
+
+  @override
+  String get bbox_clear => 'Clear boxes';
+
+  @override
+  String get bbox_clearConfirm => 'Remove every box on this item?';
+
+  @override
+  String get shortcut_deleteBox => 'Delete the selected box';
+
+  @override
+  String get shortcut_deselect => 'Deselect';
+
+  @override
+  String get shortcut_boxClass =>
+      'Set the class (also changes the selected box)';
 }

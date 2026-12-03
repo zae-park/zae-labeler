@@ -1275,7 +1275,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_csv_desc.
   ///
   /// In en, this message translates to:
-  /// **'File name and label per row. Opens in Excel.'**
+  /// **'One row per item (per box for bounding boxes). Opens in Excel.'**
   String get fmt_csv_desc;
 
   /// No description provided for @fmt_jsonl.
@@ -1347,7 +1347,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_coco_desc.
   ///
   /// In en, this message translates to:
-  /// **'COCO segmentation annotations (RLE).'**
+  /// **'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.'**
   String get fmt_coco_desc;
 
   /// No description provided for @sync_title.
@@ -1589,6 +1589,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Linked folder'**
   String get folder_unknown;
+
+  /// No description provided for @mode_boundingBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Bounding box'**
+  String get mode_boundingBox;
+
+  /// No description provided for @mode_desc_boundingBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw boxes around objects and give each a class.'**
+  String get mode_desc_boundingBox;
+
+  /// No description provided for @fmt_yolo.
+  ///
+  /// In en, this message translates to:
+  /// **'YOLO'**
+  String get fmt_yolo;
+
+  /// No description provided for @fmt_yolo_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'One .txt per image with class index and box center/size as ratios, plus classes.txt.'**
+  String get fmt_yolo_desc;
+
+  /// No description provided for @bbox_boxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes'**
+  String get bbox_boxes;
+
+  /// No description provided for @bbox_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to draw · click a box to select · drag a corner to resize'**
+  String get bbox_hint;
+
+  /// No description provided for @bbox_noBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'No boxes yet. Drag on the image to draw one.'**
+  String get bbox_noBoxes;
+
+  /// No description provided for @bbox_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear boxes'**
+  String get bbox_clear;
+
+  /// No description provided for @bbox_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every box on this item?'**
+  String get bbox_clearConfirm;
+
+  /// No description provided for @shortcut_deleteBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the selected box'**
+  String get shortcut_deleteBox;
+
+  /// No description provided for @shortcut_deselect.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect'**
+  String get shortcut_deselect;
+
+  /// No description provided for @shortcut_boxClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the class (also changes the selected box)'**
+  String get shortcut_boxClass;
 }
 
 class _AppLocalizationsDelegate

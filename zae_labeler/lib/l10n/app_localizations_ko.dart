@@ -636,7 +636,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '파일명과 라벨을 한 줄씩. 엑셀에서 열립니다.';
+  String get fmt_csv_desc => '항목마다 한 줄(바운딩 박스는 상자마다). 엑셀에서 열립니다.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -672,7 +672,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO 형식 세그멘테이션 주석(RLE).';
+  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 바운딩 박스는 상자.';
 
   @override
   String get sync_title => '클라우드 동기화';
@@ -808,4 +808,40 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get folder_unknown => '연결한 폴더';
+
+  @override
+  String get mode_boundingBox => '바운딩 박스';
+
+  @override
+  String get mode_desc_boundingBox => '객체에 사각형을 그리고 클래스를 붙입니다.';
+
+  @override
+  String get fmt_yolo => 'YOLO';
+
+  @override
+  String get fmt_yolo_desc => '이미지마다 .txt(클래스 번호와 상자 중심·크기 비율)와 classes.txt.';
+
+  @override
+  String get bbox_boxes => '상자';
+
+  @override
+  String get bbox_hint => '끌어서 그리기 · 상자를 눌러 선택 · 모서리를 끌어 크기 조절';
+
+  @override
+  String get bbox_noBoxes => '아직 상자가 없습니다. 이미지 위를 끌어서 그려 보세요.';
+
+  @override
+  String get bbox_clear => '상자 모두 지우기';
+
+  @override
+  String get bbox_clearConfirm => '이 항목의 상자를 모두 지울까요?';
+
+  @override
+  String get shortcut_deleteBox => '선택한 상자 지우기';
+
+  @override
+  String get shortcut_deselect => '선택 해제';
+
+  @override
+  String get shortcut_boxClass => '클래스 고르기(선택한 상자도 바뀜)';
 }
