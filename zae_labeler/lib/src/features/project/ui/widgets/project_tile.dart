@@ -9,10 +9,11 @@ import '../../../../core/models/project/project_model.dart';
 import '../../../label/ui/dialogs/export_dialog.dart';
 import '../../../label/ui/pages/labeling_page.dart';
 import '../../../label/use_cases/label_use_cases.dart';
+import '../../../review/ui/review_page.dart';
 import '../../providers/project_providers.dart';
 import '../pages/configuration_page.dart';
 
-enum _TileAction { edit, export, download, share, delete }
+enum _TileAction { edit, review, export, download, share, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작하고, 나머지 작업은 ⋮ 메뉴에 있습니다.
 class ProjectTile extends ConsumerWidget {
@@ -30,6 +31,17 @@ class ProjectTile extends ConsumerWidget {
     );
     // 라벨링 후 진행률 요약 갱신
     if (result == true) ref.invalidate(projectSummaryProvider(project.id));
+  }
+
+  Future<void> _openReviewPage(BuildContext context, WidgetRef ref) async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        settings: const RouteSettings(name: '/review'),
+        builder: (_) => ReviewPage(projectId: project.id),
+      ),
+    );
+    ref.invalidate(projectSummaryProvider(project.id));
   }
 
   void _openEditPage(BuildContext context) {
@@ -115,6 +127,7 @@ class ProjectTile extends ConsumerWidget {
                     tooltip: l.projectTile_more,
                     onSelected: (a) => switch (a) {
                       _TileAction.edit => _openEditPage(context),
+                      _TileAction.review => _openReviewPage(context, ref),
                       _TileAction.export => showExportDialog(context, project),
                       _TileAction.download => _download(context, ref),
                       _TileAction.share => _share(context, ref),
@@ -122,6 +135,7 @@ class ProjectTile extends ConsumerWidget {
                     },
                     itemBuilder: (_) => [
                       _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
+                      _item(_TileAction.review, Icons.insights_outlined, l.review_title),
                       _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
                       _item(_TileAction.download, Icons.settings_backup_restore, l.projectTile_download),
                       _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),

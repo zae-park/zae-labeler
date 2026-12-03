@@ -844,4 +844,127 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shortcut_boxClass => '클래스 고르기(선택한 상자도 바뀜)';
+
+  @override
+  String get review_title => '검수·통계';
+
+  @override
+  String get review_needsFix => '수정 필요';
+
+  @override
+  String get review_note => '메모';
+
+  @override
+  String get review_noteHint => '무엇을 고쳐야 하나요? (선택)';
+
+  @override
+  String get review_approved => '확인됨';
+
+  @override
+  String get review_approve => '확인';
+
+  @override
+  String get review_markNeedsFix => '수정 필요…';
+
+  @override
+  String get review_clear => '표시 지우기';
+
+  @override
+  String get review_markTooltip => '검수 표시';
+
+  @override
+  String get review_unreviewed => '미검수';
+
+  @override
+  String get review_all => '전체';
+
+  @override
+  String get review_overview => '요약';
+
+  @override
+  String get review_classes => '클래스 분포';
+
+  @override
+  String get review_items => '항목';
+
+  @override
+  String review_itemsCount(int count) {
+    return '$count개 항목';
+  }
+
+  @override
+  String review_boxesCount(int count) {
+    return '상자 $count개';
+  }
+
+  @override
+  String review_cellsCount(int count) {
+    return '$count칸';
+  }
+
+  @override
+  String get review_unknownClass => '프로젝트 클래스 목록에 없음';
+
+  @override
+  String get review_allClasses => '모든 클래스';
+
+  @override
+  String get review_search => '이름으로 찾기';
+
+  @override
+  String get review_noMatch => '조건에 맞는 항목이 없습니다.';
+
+  @override
+  String get review_approveShown => '보이는 항목 확인';
+
+  @override
+  String review_approveShownConfirm(Object count) {
+    return '이 목록에서 라벨이 있는 $count개 항목을 확인으로 표시할까요?';
+  }
+
+  @override
+  String get review_nothingToApprove => '이 목록에 확인할(라벨 있고 검수 안 한) 항목이 없습니다.';
+
+  @override
+  String get review_noLabel => '라벨 없음';
+
+  @override
+  String review_reviewedOf(Object done, Object total) {
+    return '검수 $done / $total';
+  }
+
+  @override
+  String get review_status => '상태';
+
+  @override
+  String get review_reviewFilter => '검수';
+
+  @override
+  String get review_clearFilters => '필터 해제';
+
+  @override
+  String get status_complete => '완료';
+
+  @override
+  String get status_warning => '경고';
+
+  @override
+  String get status_incomplete => '미완료';
+
+  @override
+  String get shortcut_reviewApprove => '확인 표시(다시 누르면 해제)';
+
+  @override
+  String get shortcut_reviewNeedsFix => '수정 필요 표시(다시 누르면 해제)';
+
+  @override
+  String get review_class => '클래스';
+
+  @override
+  String get export_approvedOnly => '확인한 항목만';
+
+  @override
+  String export_approvedOnlyHint(int count) {
+    return '검수에서 확인한 $count개 항목';
+  }
 }

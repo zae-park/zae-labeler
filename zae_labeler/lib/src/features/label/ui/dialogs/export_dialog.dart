@@ -12,6 +12,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../platform_helpers/files/save_file.dart';
+import '../../../project/providers/project_providers.dart';
 import '../../export/label_exporter.dart';
 
 /// 라벨 내보내기: 형식(여러 개)과 옵션을 고르면 파일을 만들어 내려받게 합니다.
@@ -62,7 +63,11 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
   late Set<ExportFormat> _selected;
   late bool _includeData;
   late bool _labeledOnly;
+  bool _approvedOnly = false;
   bool _busy = false;
+
+  /// 검수 표시는 목록의 최신 프로젝트에 있습니다(라벨링 화면이 받은 프로젝트는 예전 값일 수 있음).
+  Project get _project => ref.read(projectListProvider).value?.where((p) => p.id == widget.project.id).firstOrNull ?? widget.project;
 
   @override
   void initState() {
@@ -91,10 +96,10 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
       final labels = await ref.read(labelUseCasesProvider).loadMap(widget.project.id);
       final storage = ref.read(storageHelperProvider);
       final artifact = await LabelExporter(
-        project: widget.project,
+        project: _project,
         labels: labels,
         readData: storage.readDataBytes,
-      ).build(ExportOptions(formats: _selected, includeData: _includeData, labeledOnly: _labeledOnly));
+      ).build(ExportOptions(formats: _selected, includeData: _includeData, labeledOnly: _labeledOnly, approvedOnly: _approvedOnly));
 
       final saved = await widget.saver(artifact.bytes, artifact.fileName, mimeType: artifact.mimeType);
       if (!mounted) return;
@@ -143,9 +148,19 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
                 contentPadding: EdgeInsets.zero,
                 dense: true,
                 title: Text(l.export_labeledOnly),
-                value: _labeledOnly,
-                onChanged: _busy ? null : (v) => setState(() => _labeledOnly = v),
+                value: _labeledOnly || _approvedOnly,
+                onChanged: _busy || _approvedOnly ? null : (v) => setState(() => _labeledOnly = v),
               ),
+              if (_project.review.count(ReviewStatus.approved) > 0)
+                SwitchListTile(
+                  key: const ValueKey('opt-approved-only'),
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  title: Text(l.export_approvedOnly),
+                  subtitle: Text(l.export_approvedOnlyHint(_project.review.count(ReviewStatus.approved))),
+                  value: _approvedOnly,
+                  onChanged: _busy ? null : (v) => setState(() => _approvedOnly = v),
+                ),
               SwitchListTile(
                 key: const ValueKey('opt-include-data'),
                 contentPadding: EdgeInsets.zero,

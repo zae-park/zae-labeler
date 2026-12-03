@@ -49,6 +49,24 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     ref.invalidate(projectSummaryProvider(project.id));
   }
 
+  /// 검수 표시를 바꿉니다([mark]가 null이면 지움). 프로젝트 정보로 저장·동기화됩니다.
+  Future<void> setReviewMark(String projectId, String itemId, ReviewMark? mark) async {
+    final p = _current.where((p) => p.id == projectId).firstOrNull;
+    if (p == null || p.review[itemId] == mark) return;
+    await upsert(p.copyWith(review: p.review.set(itemId, mark)));
+  }
+
+  /// 여러 항목의 검수 표시를 한 번에 바꿉니다(저장 1번).
+  Future<void> setReviewMarks(String projectId, Map<String, ReviewMark?> marks) async {
+    final p = _current.where((p) => p.id == projectId).firstOrNull;
+    if (p == null || marks.isEmpty) return;
+    var review = p.review;
+    for (final e in marks.entries) {
+      review = review.set(e.key, e.value);
+    }
+    await upsert(p.copyWith(review: review));
+  }
+
   /// 프로젝트와 라벨, 기기에 보관된 데이터 파일을 모두 삭제합니다.
   Future<void> remove(String projectId) async {
     final dataIds = [for (final p in _current.where((p) => p.id == projectId)) ...p.dataInfos.map((d) => d.id)];

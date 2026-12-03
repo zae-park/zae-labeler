@@ -1661,6 +1661,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set the class (also changes the selected box)'**
   String get shortcut_boxClass;
+
+  /// No description provided for @review_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & stats'**
+  String get review_title;
+
+  /// No description provided for @review_needsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fix'**
+  String get review_needsFix;
+
+  /// No description provided for @review_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get review_note;
+
+  /// No description provided for @review_noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What needs fixing? (optional)'**
+  String get review_noteHint;
+
+  /// No description provided for @review_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get review_approved;
+
+  /// No description provided for @review_approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get review_approve;
+
+  /// No description provided for @review_markNeedsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fix…'**
+  String get review_markNeedsFix;
+
+  /// No description provided for @review_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear mark'**
+  String get review_clear;
+
+  /// No description provided for @review_markTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Review mark'**
+  String get review_markTooltip;
+
+  /// No description provided for @review_unreviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Unreviewed'**
+  String get review_unreviewed;
+
+  /// No description provided for @review_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get review_all;
+
+  /// No description provided for @review_overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get review_overview;
+
+  /// No description provided for @review_classes.
+  ///
+  /// In en, this message translates to:
+  /// **'Class distribution'**
+  String get review_classes;
+
+  /// No description provided for @review_items.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get review_items;
+
+  /// No description provided for @review_itemsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item} other{{count} items}}'**
+  String review_itemsCount(int count);
+
+  /// No description provided for @review_boxesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 box} other{{count} boxes}}'**
+  String review_boxesCount(int count);
+
+  /// No description provided for @review_cellsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 cell} other{{count} cells}}'**
+  String review_cellsCount(int count);
+
+  /// No description provided for @review_unknownClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Not in the project\'s classes'**
+  String get review_unknownClass;
+
+  /// No description provided for @review_allClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'All classes'**
+  String get review_allClasses;
+
+  /// No description provided for @review_search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get review_search;
+
+  /// No description provided for @review_noMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No items match the filters.'**
+  String get review_noMatch;
+
+  /// No description provided for @review_approveShown.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve shown'**
+  String get review_approveShown;
+
+  /// No description provided for @review_approveShownConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {count} labeled items in this list as approved?'**
+  String review_approveShownConfirm(Object count);
+
+  /// No description provided for @review_nothingToApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'No labeled, unreviewed items in this list.'**
+  String get review_nothingToApprove;
+
+  /// No description provided for @review_noLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'No label'**
+  String get review_noLabel;
+
+  /// No description provided for @review_reviewedOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total} reviewed'**
+  String review_reviewedOf(Object done, Object total);
+
+  /// No description provided for @review_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get review_status;
+
+  /// No description provided for @review_reviewFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get review_reviewFilter;
+
+  /// No description provided for @review_clearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get review_clearFilters;
+
+  /// No description provided for @status_complete.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get status_complete;
+
+  /// No description provided for @status_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning'**
+  String get status_warning;
+
+  /// No description provided for @status_incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done'**
+  String get status_incomplete;
+
+  /// No description provided for @shortcut_reviewApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark approved (press again to clear)'**
+  String get shortcut_reviewApprove;
+
+  /// No description provided for @shortcut_reviewNeedsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark needs fix (press again to clear)'**
+  String get shortcut_reviewNeedsFix;
+
+  /// No description provided for @review_class.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get review_class;
+
+  /// No description provided for @export_approvedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved items only'**
+  String get export_approvedOnly;
+
+  /// No description provided for @export_approvedOnlyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items marked approved in review'**
+  String export_approvedOnlyHint(int count);
 }
 
 class _AppLocalizationsDelegate

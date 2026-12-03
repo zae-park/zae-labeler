@@ -15,28 +15,47 @@ import '../widgets/folder_permission_gate.dart';
 class LabelingPage extends StatelessWidget {
   final Project project;
 
-  const LabelingPage({super.key, required this.project});
+  /// 처음 열 위치(검수 화면에서 항목을 눌러 들어올 때). 없으면 첫 항목.
+  final int? initialIndex;
+
+  const LabelingPage({super.key, required this.project, this.initialIndex});
 
   /// 연결한 폴더를 쓰면 접근을 먼저 확인한 뒤 데이터를 읽기 시작합니다.
   @override
   Widget build(BuildContext context) => FolderPermissionGate(
     project: project,
-    child: _LabelingBody(project: project),
+    child: _LabelingBody(project: project, initialIndex: initialIndex),
   );
 }
 
-class _LabelingBody extends ConsumerWidget {
+class _LabelingBody extends ConsumerStatefulWidget {
   final Project project;
+  final int? initialIndex;
 
-  const _LabelingBody({required this.project});
+  const _LabelingBody({required this.project, this.initialIndex});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_LabelingBody> createState() => _LabelingBodyState();
+}
+
+class _LabelingBodyState extends ConsumerState<_LabelingBody> {
+  bool _jumped = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final project = widget.project;
     final provider = labelingViewModelProvider(project);
     final state = ref.watch(provider);
 
     return state.when(
-      data: (vm) => labelingModeSpecFor(project.mode).buildPage(vm),
+      data: (vm) {
+        final target = widget.initialIndex;
+        if (!_jumped && target != null && target > 0 && target < vm.totalCount) {
+          _jumped = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) => vm.jumpTo(target));
+        }
+        return labelingModeSpecFor(project.mode).buildPage(vm);
+      },
       loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (error, stack) {
         debugPrint('❌ Labeling init error: $error\n$stack');

@@ -877,4 +877,146 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get shortcut_boxClass =>
       'Set the class (also changes the selected box)';
+
+  @override
+  String get review_title => 'Review & stats';
+
+  @override
+  String get review_needsFix => 'Needs fix';
+
+  @override
+  String get review_note => 'Note';
+
+  @override
+  String get review_noteHint => 'What needs fixing? (optional)';
+
+  @override
+  String get review_approved => 'Approved';
+
+  @override
+  String get review_approve => 'Approve';
+
+  @override
+  String get review_markNeedsFix => 'Needs fix…';
+
+  @override
+  String get review_clear => 'Clear mark';
+
+  @override
+  String get review_markTooltip => 'Review mark';
+
+  @override
+  String get review_unreviewed => 'Unreviewed';
+
+  @override
+  String get review_all => 'All';
+
+  @override
+  String get review_overview => 'Overview';
+
+  @override
+  String get review_classes => 'Class distribution';
+
+  @override
+  String get review_items => 'Items';
+
+  @override
+  String review_itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String review_boxesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boxes',
+      one: '1 box',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String review_cellsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cells',
+      one: '1 cell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get review_unknownClass => 'Not in the project\'s classes';
+
+  @override
+  String get review_allClasses => 'All classes';
+
+  @override
+  String get review_search => 'Search by name';
+
+  @override
+  String get review_noMatch => 'No items match the filters.';
+
+  @override
+  String get review_approveShown => 'Approve shown';
+
+  @override
+  String review_approveShownConfirm(Object count) {
+    return 'Mark $count labeled items in this list as approved?';
+  }
+
+  @override
+  String get review_nothingToApprove =>
+      'No labeled, unreviewed items in this list.';
+
+  @override
+  String get review_noLabel => 'No label';
+
+  @override
+  String review_reviewedOf(Object done, Object total) {
+    return '$done / $total reviewed';
+  }
+
+  @override
+  String get review_status => 'Status';
+
+  @override
+  String get review_reviewFilter => 'Review';
+
+  @override
+  String get review_clearFilters => 'Clear filters';
+
+  @override
+  String get status_complete => 'Done';
+
+  @override
+  String get status_warning => 'Warning';
+
+  @override
+  String get status_incomplete => 'Not done';
+
+  @override
+  String get shortcut_reviewApprove => 'Mark approved (press again to clear)';
+
+  @override
+  String get shortcut_reviewNeedsFix => 'Mark needs fix (press again to clear)';
+
+  @override
+  String get review_class => 'Class';
+
+  @override
+  String get export_approvedOnly => 'Approved items only';
+
+  @override
+  String export_approvedOnlyHint(int count) {
+    return '$count items marked approved in review';
+  }
 }
