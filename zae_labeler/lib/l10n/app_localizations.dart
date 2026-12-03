@@ -1421,6 +1421,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cloud sync is off'**
   String get sync_off;
+
+  /// No description provided for @session_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get session_title;
+
+  /// No description provided for @session_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs you out after this long without using the app.'**
+  String get session_hint;
+
+  /// No description provided for @session_browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the browser closes'**
+  String get session_browser;
+
+  /// No description provided for @session_days1.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get session_days1;
+
+  /// No description provided for @session_days7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get session_days7;
+
+  /// No description provided for @session_days30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get session_days30;
+
+  /// No description provided for @session_forever.
+  ///
+  /// In en, this message translates to:
+  /// **'Until I sign out'**
+  String get session_forever;
+
+  /// No description provided for @session_clearOnSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this device\'s projects when signing out'**
+  String get session_clearOnSignOut;
+
+  /// No description provided for @session_clearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.'**
+  String get session_clearHint;
+
+  /// No description provided for @session_clearNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on cloud sync to use this, so nothing is lost.'**
+  String get session_clearNeedsSync;
+
+  /// No description provided for @session_signOutSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.'**
+  String get session_signOutSyncFailed;
+
+  /// No description provided for @session_cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out and cleared this device\'s projects.'**
+  String get session_cleared;
 }
 
 class _AppLocalizationsDelegate
