@@ -780,4 +780,59 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get session_cleared =>
       'Signed out and cleared this device\'s projects.';
+
+  @override
+  String get data_linkFolder => 'Link a folder';
+
+  @override
+  String get data_linkFolderHint =>
+      'Reads files straight from a folder without copying (Chrome, Edge).';
+
+  @override
+  String get data_filesHint => 'Copies the files into this browser.';
+
+  @override
+  String get data_addUrls => 'Add URLs';
+
+  @override
+  String get data_urlsTitle => 'Add data by URL';
+
+  @override
+  String get data_urlsHint =>
+      'One http(s) address per line. The server must allow access from this site (CORS).';
+
+  @override
+  String data_added(int count) {
+    return 'Added $count items.';
+  }
+
+  @override
+  String get folder_gateTitle => 'Allow access to the linked folder';
+
+  @override
+  String get folder_gateBody =>
+      'This project reads files directly from a folder on your computer. After the browser restarts it asks for permission once more.';
+
+  @override
+  String get folder_allow => 'Allow access';
+
+  @override
+  String get folder_relink => 'Link the folder again';
+
+  @override
+  String get folder_missing =>
+      'This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.';
+
+  @override
+  String get folder_unsupported =>
+      'This browser can\'t open linked folders. Use Chrome or Edge on a computer.';
+
+  @override
+  String get folder_continue => 'Continue without them';
+
+  @override
+  String get folder_ready => 'Ready';
+
+  @override
+  String get folder_unknown => 'Linked folder';
 }

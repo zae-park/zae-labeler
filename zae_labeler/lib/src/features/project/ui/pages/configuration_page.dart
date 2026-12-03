@@ -9,7 +9,9 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/label_model.dart';
+import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
+import '../../../../platform_helpers/folder/folder_access.dart';
 import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
 
@@ -474,11 +476,52 @@ class _ShortcutBadge extends StatelessWidget {
 // 3. 데이터
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _DataSection extends StatelessWidget {
+class _DataSection extends ConsumerWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
 
   const _DataSection({required this.state, required this.editor});
+
+  Future<void> _linkFolder(BuildContext context) async {
+    final added = await editor.linkFolder();
+    if (added > 0 && context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: AlertType.success);
+  }
+
+  Future<void> _addUrls(BuildContext context) async {
+    final l = context.l10n;
+    final controller = TextEditingController();
+    final text = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.data_urlsTitle),
+        content: SizedBox(
+          width: 520,
+          child: TextField(
+            key: const ValueKey('urls-input'),
+            controller: controller,
+            autofocus: true,
+            minLines: 6,
+            maxLines: 12,
+            decoration: InputDecoration(hintText: 'https://example.com/images/0001.png', helperText: l.data_urlsHint, helperMaxLines: 3),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(l.common_cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, controller.text), child: Text(l.common_add)),
+        ],
+      ),
+    );
+    if (text == null || text.trim().isEmpty) return;
+    final added = await editor.addUrls(text);
+    if (context.mounted) GlobalAlertManager.show(context, l.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
+  static IconData _sourceIcon(DataInfo d) {
+    if (parseFolderPath(d.filePath) != null) return Icons.folder_outlined;
+    final p = d.filePath ?? '';
+    if (p.startsWith('http://') || p.startsWith('https://')) return Icons.link;
+    return Icons.save_outlined;
+  }
 
   static FileType typeOf(DataInfo d) => FileTypeX.fromFilename(d.fileName);
 
@@ -516,10 +559,11 @@ class _DataSection extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final infos = state.project.dataInfos;
+    final folders = ref.watch(folderAccessProvider);
     final counts = <FileType, int>{};
     for (final d in infos) {
       counts.update(typeOf(d), (n) => n + 1, ifAbsent: () => 1);
@@ -533,11 +577,31 @@ class _DataSection extends StatelessWidget {
           runSpacing: 8,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            FilledButton.tonalIcon(
-              icon: state.isBusy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.folder_open),
-              label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
-              onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
+            if (kIsWeb && folders.supported)
+              Tooltip(
+                message: l.data_linkFolderHint,
+                child: FilledButton.icon(
+                  key: const ValueKey('link-folder'),
+                  icon: const Icon(Icons.folder_shared_outlined),
+                  label: Text(l.data_linkFolder),
+                  onPressed: state.isBusy ? null : () => _linkFolder(context),
+                ),
+              ),
+            Tooltip(
+              message: kIsWeb ? l.data_filesHint : '',
+              child: FilledButton.tonalIcon(
+                icon: state.isBusy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.folder_open),
+                label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
+                onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
+              ),
             ),
+            if (kIsWeb)
+              OutlinedButton.icon(
+                key: const ValueKey('add-urls'),
+                icon: const Icon(Icons.link),
+                label: Text(l.data_addUrls),
+                onPressed: state.isBusy ? null : () => _addUrls(context),
+              ),
             if (infos.isNotEmpty)
               TextButton.icon(
                 style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
@@ -582,10 +646,16 @@ class _DataSection extends StatelessWidget {
                 dense: true,
                 leading: Icon(iconOf(typeOf(infos[i]))),
                 title: Text(infos[i].fileName, overflow: TextOverflow.ellipsis),
-                trailing: IconButton(
-                  tooltip: l.projectTile_delete,
-                  icon: Icon(Icons.close, color: theme.colorScheme.error),
-                  onPressed: () => editor.removeDataInfoAt(i),
+                trailing: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
+                    IconButton(
+                      tooltip: l.projectTile_delete,
+                      icon: Icon(Icons.close, color: theme.colorScheme.error),
+                      onPressed: () => editor.removeDataInfoAt(i),
+                    ),
+                  ],
                 ),
               ),
             ),

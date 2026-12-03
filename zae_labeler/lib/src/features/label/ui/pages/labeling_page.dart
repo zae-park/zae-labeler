@@ -7,14 +7,28 @@ import 'package:zae_labeler/common/i18n.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../modes/labeling_mode_registry.dart';
 import '../../providers/labeling_providers.dart';
+import '../widgets/folder_permission_gate.dart';
 
 /// 라벨링 진입 페이지.
 /// VM 생성·초기화·dispose는 [labelingViewModelProvider]가 담당하고,
 /// 이 페이지는 상태(로딩/에러/데이터)에 따라 모드별 페이지를 보여주기만 합니다.
-class LabelingPage extends ConsumerWidget {
+class LabelingPage extends StatelessWidget {
   final Project project;
 
   const LabelingPage({super.key, required this.project});
+
+  /// 연결한 폴더를 쓰면 접근을 먼저 확인한 뒤 데이터를 읽기 시작합니다.
+  @override
+  Widget build(BuildContext context) => FolderPermissionGate(
+    project: project,
+    child: _LabelingBody(project: project),
+  );
+}
+
+class _LabelingBody extends ConsumerWidget {
+  final Project project;
+
+  const _LabelingBody({required this.project});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
