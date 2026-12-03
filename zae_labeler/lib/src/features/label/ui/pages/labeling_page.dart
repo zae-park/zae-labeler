@@ -7,11 +7,12 @@ import 'package:zae_labeler/common/i18n.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../modes/labeling_mode_registry.dart';
 import '../../providers/labeling_providers.dart';
+import '../widgets/folder_permission_gate.dart';
 
 /// 라벨링 진입 페이지.
 /// VM 생성·초기화·dispose는 [labelingViewModelProvider]가 담당하고,
 /// 이 페이지는 상태(로딩/에러/데이터)에 따라 모드별 페이지를 보여주기만 합니다.
-class LabelingPage extends ConsumerStatefulWidget {
+class LabelingPage extends StatelessWidget {
   final Project project;
 
   /// 처음 열 위치(검수 화면에서 항목을 눌러 들어올 때). 없으면 첫 항목.
@@ -19,11 +20,25 @@ class LabelingPage extends ConsumerStatefulWidget {
 
   const LabelingPage({super.key, required this.project, this.initialIndex});
 
+  /// 연결한 폴더를 쓰면 접근을 먼저 확인한 뒤 데이터를 읽기 시작합니다.
   @override
-  ConsumerState<LabelingPage> createState() => _LabelingPageState();
+  Widget build(BuildContext context) => FolderPermissionGate(
+    project: project,
+    child: _LabelingBody(project: project, initialIndex: initialIndex),
+  );
 }
 
-class _LabelingPageState extends ConsumerState<LabelingPage> {
+class _LabelingBody extends ConsumerStatefulWidget {
+  final Project project;
+  final int? initialIndex;
+
+  const _LabelingBody({required this.project, this.initialIndex});
+
+  @override
+  ConsumerState<_LabelingBody> createState() => _LabelingBodyState();
+}
+
+class _LabelingBodyState extends ConsumerState<_LabelingBody> {
   bool _jumped = false;
 
   @override

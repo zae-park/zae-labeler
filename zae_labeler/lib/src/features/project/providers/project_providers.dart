@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/di/providers.dart';
+import '../../../platform_helpers/folder/folder_access.dart';
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
@@ -282,6 +283,55 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       }
     }
     return ok;
+  }
+
+  /// 폴더를 연결해 안의 파일을 데이터로 추가합니다(복사하지 않음, 웹: 크롬·엣지).
+  /// 추가한 개수를 돌려줍니다. 취소하면 0.
+  Future<int> linkFolder() async {
+    state = state.copyWith(isBusy: true);
+    try {
+      final folder = await ref.read(folderAccessProvider).pickFolder();
+      if (folder == null) return 0;
+      final existing = {for (final d in state.project.dataInfos) d.filePath};
+      final infos = [
+        for (final rel in folder.files)
+          if (!existing.contains(folderPath(folder.id, rel)))
+            DataInfo.create(fileName: '${folder.name}/$rel', filePath: folderPath(folder.id, rel), mimeType: _mimeOf(rel)),
+      ];
+      return await addDataInfos(infos) ? infos.length : 0;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
+  }
+
+  /// 한 줄에 하나씩(쉼표·공백 구분도 허용) 붙여넣은 http(s) 주소를 데이터로 추가합니다. 추가한 개수.
+  Future<int> addUrls(String text) async {
+    final existing = {for (final d in state.project.dataInfos) d.filePath};
+    final infos = <DataInfo>[];
+    for (final raw in text.split(RegExp(r'[\s,]+'))) {
+      final uri = Uri.tryParse(raw.trim());
+      if (uri == null || !(uri.isScheme('http') || uri.isScheme('https')) || uri.host.isEmpty) continue;
+      final url = uri.toString();
+      if (!existing.add(url)) continue;
+      final last = uri.pathSegments.where((p) => p.isNotEmpty).lastOrNull;
+      final name = last ?? uri.host; // pathSegments는 이미 디코딩된 값
+      infos.add(DataInfo.create(fileName: name, filePath: url, mimeType: _mimeOf(name)));
+    }
+    return await addDataInfos(infos) ? infos.length : 0;
+  }
+
+  static String? _mimeOf(String name) {
+    final ext = name.split('.').last.toLowerCase();
+    return switch (ext) {
+      'png' => 'image/png',
+      'jpg' || 'jpeg' => 'image/jpeg',
+      'gif' => 'image/gif',
+      'webp' => 'image/webp',
+      'bmp' => 'image/bmp',
+      'json' => 'application/json',
+      'csv' => 'text/csv',
+      _ => null,
+    };
   }
 
   /// 데이터를 모두 지우고, 기기에 보관한 파일도 정리합니다.
