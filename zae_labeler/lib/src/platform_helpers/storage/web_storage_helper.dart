@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:http/http.dart' as http;
 
 import 'package:archive/archive.dart';
@@ -10,7 +11,12 @@ import 'package:archive/archive.dart';
 import 'interface_storage_helper.dart';
 import '../web/browser.dart' as browser;
 import '../files/local_file_store_factory.dart';
-import 'local_label_store.dart'; // ← 현재는 여기에 LabelModelConverter가 있다고 가정
+import '../folder/folder_access.dart';
+
+import 'package:idb_shim/idb_browser.dart' show idbFactoryBrowser;
+
+import 'local_label_store.dart';
+import 'web_local_store.dart';
 import '../../core/models/project/project_model.dart';
 import '../../core/models/data/data_info.dart';
 import '../../core/models/label/label_model.dart';
@@ -28,7 +34,24 @@ import '../../core/models/label/label_model.dart';
 ///   로드 시 해당 맵을 읽어 `DataInfo.copyWith(filePath, mimeType)`로 합성하는 전략도 가능.
 ///   대규모 프로젝트에서 문서 크기를 더 줄이고 확장 메타를 점진적으로 늘리기 좋다.
 class StorageHelperImpl implements StorageHelperInterface {
-  StorageHelperImpl({LocalFileStore? files}) : _files = files ?? defaultLocalFileStore;
+  /// [local]을 주지 않으면 브라우저 IndexedDB를 쓰고(예전 localStorage 데이터는 첫 접근 때 옮김),
+  /// IndexedDB를 쓸 수 없으면 localStorage로 동작합니다.
+  StorageHelperImpl({LocalFileStore? files, WebLocalStore? local})
+    : _files = files ?? defaultLocalFileStore,
+      _localStore = local == null ? null : Future.value(local);
+
+  /// 프로젝트 목록·라벨이 있는 로컬 저장소. 처음 필요할 때 한 번 엽니다.
+  Future<WebLocalStore>? _localStore;
+  Future<WebLocalStore> get _store => _localStore ??= _open();
+
+  Future<WebLocalStore> _open() {
+    // 처음 저장소를 열 때 한 번, 데이터를 지우지 말아 달라고 브라우저에 요청합니다(결과와 상관없이 진행).
+    browser.requestPersistentStorage().then((ok) => debugPrint('[WebStorage] persistent storage: $ok'));
+    return openWebLocalStore(
+      idb: IdbWebLocalStore(idbFactoryBrowser),
+      fallback: KeyValueWebLocalStore(LocalStorageBackend(), prefix: _kPrefix),
+    );
+  }
 
   /// 데이터 파일 원본이 보관된 브라우저 IndexedDB (로컬 우선)
   final LocalFileStore _files;
@@ -41,8 +64,6 @@ class StorageHelperImpl implements StorageHelperInterface {
   // ==============================
 
   static const _kPrefix = 'zae_labeler:';
-  static const _kProjectConfigKey = '${_kPrefix}project_config_snapshots';
-  static const _kProjectListKey = '${_kPrefix}project_registry';
 
   // ==============================
   // 📌 Project Configuration IO
@@ -57,7 +78,7 @@ class StorageHelperImpl implements StorageHelperInterface {
       j['dataInfos'] = (j['dataInfos'] as List).map((e) => DataInfo.fromJson((e as Map).cast<String, dynamic>()).toSlimJson()).toList();
       return j;
     }).toList();
-    browser.BrowserStorage.set(_kProjectConfigKey, jsonEncode(list));
+    await (await _store).saveConfigSnapshot(list);
   }
 
   @override
@@ -94,8 +115,7 @@ class StorageHelperImpl implements StorageHelperInterface {
       j['dataInfos'] = (j['dataInfos'] as List).map((e) => DataInfo.fromJson((e as Map).cast<String, dynamic>()).toSlimJson()).toList();
       return j;
     }).toList();
-    final projectsJson = jsonEncode(list);
-    browser.BrowserStorage.set(_kProjectListKey, projectsJson);
+    await (await _store).saveRegistry(list);
   }
 
   /// 로컬 레지스트리는 목록 하나로 저장되므로, 해당 항목만 교체해 다시 씁니다.
@@ -109,18 +129,16 @@ class StorageHelperImpl implements StorageHelperInterface {
 
   @override
   Future<List<Project>> loadProjectList() async {
-    final projectsJson = browser.BrowserStorage.get(_kProjectListKey);
-    if (projectsJson == null) return [];
-    final jsonData = jsonDecode(projectsJson);
-    return (jsonData as List).map((e) => Project.fromJson(e)).toList();
+    final list = await (await _store).loadRegistry();
+    if (list == null) return [];
+    return list.map((e) => Project.fromJson((e as Map).cast<String, dynamic>())).toList();
   }
 
   // ==============================
-  // 📌 Label IO (항목별 키, LocalLabelStore)
+  // 📌 Label IO (항목별 저장)
   // ==============================
 
-  /// 라벨은 항목별 키로 저장합니다. 예전 포맷(프로젝트당 배열 1개)은 첫 접근 시 자동 마이그레이션됩니다.
-  final LocalLabelStore _labels = LocalLabelStore(_LocalStorageBackend(), prefix: _kPrefix);
+  // 라벨은 항목별로 저장합니다(IndexedDB 키 `{projectId}/{dataId}`).
 
   static Map<String, dynamic> _entryOf(String dataId, String? dataPath, LabelModel m) => <String, dynamic>{
     'data_id': dataId,
@@ -138,34 +156,34 @@ class StorageHelperImpl implements StorageHelperInterface {
 
   @override
   Future<void> saveLabelData(String projectId, String dataId, String dataPath, LabelModel labelModel) async {
-    _labels.save(projectId, _entryOf(dataId, dataPath, labelModel));
+    await (await _store).saveLabel(projectId, _entryOf(dataId, dataPath, labelModel));
   }
 
   @override
   Future<LabelModel> loadLabelData(String projectId, String dataId, String dataPath, LabelingMode modeHint) async {
-    final entry = _labels.load(projectId, dataId);
+    final entry = await (await _store).loadLabel(projectId, dataId);
     return entry == null ? LabelModelFactory.createNew(modeHint, dataId: dataId) : _modelOf(entry, modeHint);
   }
 
   @override
   Future<void> saveAllLabels(String projectId, List<LabelModel> labels) async {
-    _labels.replaceAll(projectId, [for (final m in labels) _entryOf(m.dataId, m.dataPath, m)]);
+    await (await _store).replaceAllLabels(projectId, [for (final m in labels) _entryOf(m.dataId, m.dataPath, m)]);
   }
 
   @override
   Future<List<LabelModel>> loadAllLabelModels(String projectId) async {
-    return [for (final e in _labels.loadAll(projectId)) _modelOf(e, LabelingMode.singleClassification)];
+    return [for (final e in await (await _store).loadAllLabels(projectId)) _modelOf(e, LabelingMode.singleClassification)];
   }
 
   @override
   Future<void> deleteProjectLabels(String projectId) async {
-    _labels.deleteAll(projectId);
+    await (await _store).deleteAllLabels(projectId);
   }
 
   @override
   Future<void> deleteProject(String projectId) async {
     await deleteProjectLabels(projectId);
-    // 필요 시 _kProjectListKey에서 해당 project를 제거하는 로직 추가 가능
+    // 프로젝트 목록에서의 제거는 호출 측이 목록을 다시 저장(saveProjectList)하며 처리합니다.
   }
 
   // ==============================
@@ -249,6 +267,10 @@ class StorageHelperImpl implements StorageHelperInterface {
     }
 
     final path = info.filePath?.trim();
+    if (parseFolderPath(path) case (final folderId, final rel)) {
+      final bytes = await defaultFolderAccess.readFile(folderId, rel);
+      if (bytes != null) return bytes;
+    }
     if (path != null && path.startsWith('http')) {
       final resp = await http.get(Uri.parse(path));
       if (resp.statusCode == 200) return resp.bodyBytes;
@@ -294,8 +316,8 @@ class StorageHelperImpl implements StorageHelperInterface {
   }
 }
 
-/// `window.localStorage` 위의 [KeyValueBackend].
-class _LocalStorageBackend implements KeyValueBackend {
+/// 브라우저 `window.localStorage` 위의 [KeyValueBackend] (예전 데이터 읽기·IndexedDB를 못 쓸 때의 폴백).
+class LocalStorageBackend implements KeyValueBackend {
   @override
   String? get(String key) => browser.BrowserStorage.get(key);
 

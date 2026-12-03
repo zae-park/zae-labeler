@@ -1,0 +1,486 @@
+// lib/src/features/label/export/label_exporter.dart
+//
+// 라벨 내보내기. 사용자가 고른 형식(여러 개 가능)으로 파일을 만들고, 하나면 그 파일을, 여럿이거나
+// 원본 데이터를 포함하면 ZIP 하나로 묶어 돌려줍니다.
+//
+// 모든 처리는 순수 Dart라서 브라우저에서 그대로 동작합니다(서버·업로드 없음).
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:archive/archive.dart';
+
+import '../../../core/models/data/data_info.dart';
+import '../../../core/models/label/label_model.dart';
+import '../../../core/models/project/project_model.dart';
+import 'image_codec.dart';
+
+/// 내보내기 형식.
+enum ExportFormat {
+  /// 앱 형식 JSON(다시 가져오기용, 모든 모드)
+  appJson,
+
+  /// CSV: 파일명,라벨 (다중 분류는 `;`로 구분)
+  csv,
+
+  /// JSON Lines: 한 줄에 항목 하나
+  jsonl,
+
+  /// 원-핫 CSV: 파일명,클래스1,클래스2,... (0/1)
+  oneHotCsv,
+
+  /// 클래스별 폴더: `클래스명/파일` (이미지 분류 학습용, 원본 포함)
+  classFolders,
+
+  /// 교차 분류 CSV: 기준 파일,대상 파일,관계
+  pairCsv,
+
+  /// 인덱스 마스크 PNG: 픽셀 값 = 클래스 번호(0 = 배경)
+  maskPng,
+
+  /// COCO JSON (RLE 세그멘테이션)
+  coco,
+}
+
+extension ExportFormatInfo on ExportFormat {
+  /// [mode]에서 쓸 수 있는지.
+  bool supports(LabelingMode mode) => switch (this) {
+    ExportFormat.appJson => true,
+    ExportFormat.csv || ExportFormat.jsonl => mode != LabelingMode.singleClassSegmentation && mode != LabelingMode.multiClassSegmentation,
+    ExportFormat.oneHotCsv => mode == LabelingMode.singleClassification || mode == LabelingMode.multiClassification,
+    ExportFormat.classFolders => mode == LabelingMode.singleClassification,
+    ExportFormat.pairCsv => mode == LabelingMode.crossClassification,
+    ExportFormat.maskPng || ExportFormat.coco => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation,
+  };
+
+  /// 원본 데이터 파일이 반드시 필요한 형식(폴더에 파일을 넣음).
+  bool get embedsData => this == ExportFormat.classFolders;
+
+  /// 원본 이미지 크기를 알면 더 정확해지는 형식(없으면 격자 크기로).
+  bool get usesImageSize => this == ExportFormat.maskPng || this == ExportFormat.coco;
+}
+
+/// 모드별로 쓸 수 있는 형식(표시 순서).
+List<ExportFormat> exportFormatsFor(LabelingMode mode) => [
+  for (final f in ExportFormat.values)
+    if (f.supports(mode)) f,
+];
+
+/// 모드별 기본 선택.
+ExportFormat defaultExportFormat(LabelingMode mode) => switch (mode) {
+  LabelingMode.singleClassification || LabelingMode.multiClassification => ExportFormat.csv,
+  LabelingMode.crossClassification => ExportFormat.pairCsv,
+  LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => ExportFormat.maskPng,
+};
+
+class ExportOptions {
+  final Set<ExportFormat> formats;
+
+  /// 원본 데이터 파일도 ZIP의 `data/`에 넣을지.
+  final bool includeData;
+
+  /// 라벨이 있는 항목만 내보낼지(아니면 빈 라벨도 행으로 포함).
+  final bool labeledOnly;
+
+  const ExportOptions({required this.formats, this.includeData = false, this.labeledOnly = true});
+}
+
+/// 만들어진 내보내기 파일 하나.
+class ExportArtifact {
+  final String fileName;
+  final Uint8List bytes;
+  final String mimeType;
+  const ExportArtifact(this.fileName, this.bytes, this.mimeType);
+}
+
+/// 원본 데이터 바이트를 읽는 함수(없으면 null).
+typedef DataReader = Future<Uint8List?> Function(DataInfo info);
+
+class LabelExporter {
+  LabelExporter({required this.project, required this.labels, required this.readData, this.gridSize = 32, DateTime? now}) : _now = now ?? DateTime.now();
+
+  final Project project;
+
+  /// dataId(교차 분류는 쌍 id) → 라벨
+  final Map<String, LabelModel> labels;
+  final DataReader readData;
+
+  /// 세그멘테이션 격자 한 변의 칸 수(라벨 좌표계)
+  final int gridSize;
+  final DateTime _now;
+
+  late final Map<String, DataInfo> _infoById = {for (final d in project.dataInfos) d.id: d};
+  late final Map<String, String> _uniqueNames = _buildUniqueNames();
+  final Map<String, Uint8List?> _bytesCache = {};
+
+  String get _baseName {
+    final safe = project.name.replaceAll(RegExp(r'[\\/:*?"<>|\s]+'), '_');
+    return safe.isEmpty ? 'project' : safe;
+  }
+
+  /// 같은 파일명이 여러 개면 ZIP 안에서 겹치지 않도록 `이름 (2).ext`로 바꿉니다.
+  Map<String, String> _buildUniqueNames() {
+    final used = <String>{};
+    final out = <String, String>{};
+    for (final d in project.dataInfos) {
+      var name = d.fileName.split(RegExp(r'[\\/]')).last;
+      if (name.isEmpty) name = d.id;
+      final dot = name.lastIndexOf('.');
+      final stem = dot > 0 ? name.substring(0, dot) : name;
+      final ext = dot > 0 ? name.substring(dot) : '';
+      var candidate = name;
+      for (var n = 2; !used.add(candidate.toLowerCase()); n++) {
+        candidate = '$stem ($n)$ext';
+      }
+      out[d.id] = candidate;
+    }
+    return out;
+  }
+
+  String nameOf(String dataId) => _uniqueNames[dataId] ?? dataId;
+
+  Future<Uint8List?> _bytes(DataInfo info) async {
+    if (_bytesCache.containsKey(info.id)) return _bytesCache[info.id];
+    Uint8List? b;
+    try {
+      b = await readData(info);
+    } catch (_) {
+      b = null;
+    }
+    return _bytesCache[info.id] = b;
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 라벨 해석
+  // ───────────────────────────────────────────────────────────────────────────
+
+  /// 분류 라벨 값 목록(단일은 0~1개).
+  List<String> _classesOf(LabelModel? m) {
+    final v = m?.label;
+    if (v is String) return v.isEmpty ? const [] : [v];
+    if (v is Set)
+      return [
+        for (final c in project.classes)
+          if (v.contains(c)) c,
+        for (final c in v.whereType<String>())
+          if (!project.classes.contains(c)) c,
+      ];
+    return const [];
+  }
+
+  static bool _hasLabel(LabelModel? m) {
+    final v = m?.label;
+    if (v == null) return false;
+    if (v is String) return v.isNotEmpty;
+    if (v is Set) return v.isNotEmpty;
+    if (v is CrossDataPair) return v.relation.isNotEmpty;
+    if (v is SegmentationData) return v.isNotEmpty;
+    return true;
+  }
+
+  /// 데이터 단위 항목(교차 분류 제외).
+  Iterable<(DataInfo, LabelModel?)> _items(bool labeledOnly) sync* {
+    for (final d in project.dataInfos) {
+      final m = labels[d.id];
+      if (labeledOnly && !_hasLabel(m)) continue;
+      yield (d, m);
+    }
+  }
+
+  /// 교차 분류 쌍(저장된 라벨 기준).
+  Iterable<CrossDataPair> _pairs(bool labeledOnly) sync* {
+    for (final m in labels.values) {
+      final v = m.label;
+      if (v is! CrossDataPair) continue;
+      if (labeledOnly && v.relation.isEmpty) continue;
+      yield v;
+    }
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 형식별 생성
+  // ───────────────────────────────────────────────────────────────────────────
+
+  static String _csvCell(String s) => RegExp(r'[",\n\r]').hasMatch(s) ? '"${s.replaceAll('"', '""')}"' : s;
+  static String _csvRow(List<String> cells) => cells.map(_csvCell).join(',');
+
+  /// UTF-8 BOM: 엑셀에서 한글이 깨지지 않도록.
+  static Uint8List _csvBytes(List<List<String>> rows) => Uint8List.fromList([0xEF, 0xBB, 0xBF, ...utf8.encode('${rows.map(_csvRow).join('\r\n')}\r\n')]);
+
+  static Uint8List _text(String s) => Uint8List.fromList(utf8.encode(s));
+
+  Map<String, dynamic> _appEntry(String dataId, LabelModel m) => {
+    'data_id': dataId,
+    'file_name': _infoById[dataId]?.fileName,
+    'mode': m.mode.name,
+    'labeled_at': m.labeledAt.toIso8601String(),
+    'label_data': LabelModelConverter.toJson(m),
+  };
+
+  Map<String, Uint8List> _appJson(bool labeledOnly) {
+    final entries = [
+      for (final e in labels.entries)
+        if (!labeledOnly || _hasLabel(e.value)) _appEntry(e.key, e.value),
+    ];
+    final doc = {
+      'format': 'zae-labeler',
+      'version': 1,
+      'exported_at': _now.toIso8601String(),
+      'project': {'id': project.id, 'name': project.name, 'mode': project.mode.name, 'classes': project.classes},
+      'labels': entries,
+    };
+    return {'labels.json': _text(const JsonEncoder.withIndent('  ').convert(doc))};
+  }
+
+  Map<String, Uint8List> _csv(bool labeledOnly) {
+    if (project.mode == LabelingMode.crossClassification) return _pairCsv(labeledOnly, fileName: 'labels.csv');
+    final multi = project.mode == LabelingMode.multiClassification;
+    return {
+      'labels.csv': _csvBytes([
+        ['file_name', multi ? 'labels' : 'label'],
+        for (final (d, m) in _items(labeledOnly)) [nameOf(d.id), _classesOf(m).join(';')],
+      ]),
+    };
+  }
+
+  Map<String, Uint8List> _jsonl(bool labeledOnly) {
+    final lines = <String>[];
+    if (project.mode == LabelingMode.crossClassification) {
+      for (final p in _pairs(labeledOnly)) {
+        lines.add(jsonEncode({'source': nameOf(p.sourceId), 'target': nameOf(p.targetId), 'relation': p.relation}));
+      }
+    } else {
+      final multi = project.mode == LabelingMode.multiClassification;
+      for (final (d, m) in _items(labeledOnly)) {
+        final cs = _classesOf(m);
+        lines.add(jsonEncode({'file_name': nameOf(d.id), if (multi) 'labels': cs else 'label': cs.firstOrNull}));
+      }
+    }
+    return {'labels.jsonl': _text(lines.isEmpty ? '' : '${lines.join('\n')}\n')};
+  }
+
+  Map<String, Uint8List> _oneHotCsv(bool labeledOnly) => {
+    'labels_onehot.csv': _csvBytes([
+      ['file_name', ...project.classes],
+      for (final (d, m) in _items(labeledOnly)) [nameOf(d.id), for (final c in project.classes) _classesOf(m).contains(c) ? '1' : '0'],
+    ]),
+  };
+
+  Map<String, Uint8List> _pairCsv(bool labeledOnly, {String fileName = 'pairs.csv'}) => {
+    fileName: _csvBytes([
+      ['source', 'target', 'relation'],
+      for (final p in _pairs(labeledOnly)) [nameOf(p.sourceId), nameOf(p.targetId), p.relation],
+    ]),
+  };
+
+  Future<Map<String, Uint8List>> _classFolders() async {
+    final out = <String, Uint8List>{};
+    for (final (d, m) in _items(true)) {
+      final cls = _classesOf(m).firstOrNull;
+      final bytes = cls == null ? null : await _bytes(d);
+      if (cls == null || bytes == null) continue;
+      out['${_safeFolder(cls)}/${nameOf(d.id)}'] = bytes;
+    }
+    return out;
+  }
+
+  static String _safeFolder(String s) {
+    final v = s.replaceAll(RegExp(r'[\\/:*?"<>|]'), '_').trim();
+    return v.isEmpty ? '_' : v;
+  }
+
+  /// 클래스 번호: 프로젝트 클래스 순서대로 1부터(0 = 배경). 프로젝트에 없는 클래스는 뒤에 이어 붙입니다.
+  late final List<String> _segClasses = () {
+    final list = [...project.classes];
+    for (final m in labels.values) {
+      final v = m.label;
+      if (v is SegmentationData) {
+        for (final c in v.segments.keys) {
+          if (!list.contains(c)) list.add(c);
+        }
+      }
+    }
+    return list;
+  }();
+
+  /// 격자 라벨을 (w×h) 인덱스 마스크로 늘립니다(최근접). 격자가 이미지 전체를 덮는다고 보고 비율대로 맞춥니다.
+  Uint8List _mask(SegmentationData seg, int w, int h) {
+    final grid = Uint8List(gridSize * gridSize);
+    for (final s in seg.segments.values) {
+      final idx = _segClasses.indexOf(s.classLabel) + 1;
+      for (final (x, y) in s.indices) {
+        if (x >= 0 && y >= 0 && x < gridSize && y < gridSize) grid[y * gridSize + x] = idx.clamp(0, 255);
+      }
+    }
+    if (w == gridSize && h == gridSize) return grid;
+    final out = Uint8List(w * h);
+    for (var py = 0; py < h; py++) {
+      final gy = (py * gridSize ~/ h).clamp(0, gridSize - 1);
+      for (var px = 0; px < w; px++) {
+        out[py * w + px] = grid[gy * gridSize + (px * gridSize ~/ w).clamp(0, gridSize - 1)];
+      }
+    }
+    return out;
+  }
+
+  /// 원본 이미지 크기(알 수 없으면 격자 크기).
+  Future<(int, int)> _sizeOf(DataInfo d) async {
+    final b = await _bytes(d);
+    final s = b == null ? null : imageSizeOf(b);
+    if (s == null || s.$1 <= 0 || s.$2 <= 0 || s.$1 * s.$2 > 40000000) return (gridSize, gridSize);
+    return s;
+  }
+
+  static String _stem(String name) {
+    final dot = name.lastIndexOf('.');
+    return dot > 0 ? name.substring(0, dot) : name;
+  }
+
+  Future<Map<String, Uint8List>> _maskPng(bool labeledOnly) async {
+    final out = <String, Uint8List>{};
+    for (final (d, m) in _items(labeledOnly)) {
+      final seg = m?.label is SegmentationData ? m!.label as SegmentationData : SegmentationData.empty;
+      final (w, h) = await _sizeOf(d);
+      out['masks/${_stem(nameOf(d.id))}.png'] = encodeGrayPng(w, h, _mask(seg, w, h));
+    }
+    out['masks/classes.csv'] = _csvBytes([
+      ['value', 'class'],
+      ['0', '_background_'],
+      for (var i = 0; i < _segClasses.length; i++) ['${i + 1}', _segClasses[i]],
+    ]);
+    return out;
+  }
+
+  /// COCO 비압축 RLE(column-major).
+  static List<int> _rle(Uint8List mask, int w, int h, int value) {
+    final counts = <int>[];
+    var current = 0; // 0부터 시작(배경)
+    var run = 0;
+    for (var x = 0; x < w; x++) {
+      for (var y = 0; y < h; y++) {
+        final on = mask[y * w + x] == value ? 1 : 0;
+        if (on == current) {
+          run++;
+        } else {
+          counts.add(run);
+          current = on;
+          run = 1;
+        }
+      }
+    }
+    counts.add(run);
+    return counts;
+  }
+
+  Future<Map<String, Uint8List>> _coco(bool labeledOnly) async {
+    final images = <Map<String, dynamic>>[];
+    final annotations = <Map<String, dynamic>>[];
+    var imageId = 0;
+    var annId = 0;
+    for (final (d, m) in _items(labeledOnly)) {
+      final (w, h) = await _sizeOf(d);
+      images.add({'id': ++imageId, 'file_name': nameOf(d.id), 'width': w, 'height': h});
+      final seg = m?.label;
+      if (seg is! SegmentationData) continue;
+      final mask = _mask(seg, w, h);
+      for (var c = 0; c < _segClasses.length; c++) {
+        final v = c + 1;
+        var area = 0, minX = w, minY = h, maxX = -1, maxY = -1;
+        for (var y = 0; y < h; y++) {
+          for (var x = 0; x < w; x++) {
+            if (mask[y * w + x] != v) continue;
+            area++;
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+        if (area == 0) continue;
+        annotations.add({
+          'id': ++annId,
+          'image_id': imageId,
+          'category_id': v,
+          'segmentation': {
+            'size': [h, w],
+            'counts': _rle(mask, w, h, v),
+          },
+          'area': area,
+          'bbox': [minX, minY, maxX - minX + 1, maxY - minY + 1],
+          'iscrowd': 1,
+        });
+      }
+    }
+    final doc = {
+      'info': {'description': project.name, 'date_created': _now.toIso8601String(), 'version': '1.0', 'contributor': 'ZAE Labeler'},
+      'images': images,
+      'annotations': annotations,
+      'categories': [
+        for (var i = 0; i < _segClasses.length; i++) {'id': i + 1, 'name': _segClasses[i], 'supercategory': ''},
+      ],
+    };
+    return {'annotations_coco.json': _text(jsonEncode(doc))};
+  }
+
+  Future<Map<String, Uint8List>> _filesFor(ExportFormat f, bool labeledOnly) async => switch (f) {
+    ExportFormat.appJson => _appJson(labeledOnly),
+    ExportFormat.csv => _csv(labeledOnly),
+    ExportFormat.jsonl => _jsonl(labeledOnly),
+    ExportFormat.oneHotCsv => _oneHotCsv(labeledOnly),
+    ExportFormat.classFolders => await _classFolders(),
+    ExportFormat.pairCsv => _pairCsv(labeledOnly),
+    ExportFormat.maskPng => await _maskPng(labeledOnly),
+    ExportFormat.coco => await _coco(labeledOnly),
+  };
+
+  static String _mimeOf(String name) => switch (name.split('.').last) {
+    'csv' => 'text/csv',
+    'json' => 'application/json',
+    'jsonl' => 'application/x-ndjson',
+    'png' => 'image/png',
+    _ => 'application/octet-stream',
+  };
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 묶기
+  // ───────────────────────────────────────────────────────────────────────────
+
+  /// 선택한 형식으로 내보내기 파일을 만듭니다.
+  /// 결과가 파일 하나면 그 파일 그대로(예: `프로젝트_labels.csv`), 아니면 ZIP(`프로젝트_export.zip`).
+  Future<ExportArtifact> build(ExportOptions options) async {
+    final formats = [
+      for (final f in ExportFormat.values)
+        if (options.formats.contains(f) && f.supports(project.mode)) f,
+    ];
+    if (formats.isEmpty) throw ArgumentError('No export format selected for ${project.mode.name}');
+
+    final files = <String, Uint8List>{};
+    final multiple = formats.length > 1;
+    for (final f in formats) {
+      final made = await _filesFor(f, options.labeledOnly);
+      for (final e in made.entries) {
+        // 여러 형식을 고르면 형식마다 폴더를 나눠 이름이 겹치지 않게 합니다.
+        files[multiple ? '${f.name}/${e.key}' : e.key] = e.value;
+      }
+    }
+    if (options.includeData) {
+      for (final d in project.dataInfos) {
+        if (options.labeledOnly && !_hasLabel(labels[d.id])) continue;
+        final b = await _bytes(d);
+        if (b != null) files['data/${nameOf(d.id)}'] = b;
+      }
+    }
+
+    if (files.length == 1 && !formats.first.embedsData) {
+      final e = files.entries.single;
+      final ext = e.key.split('.').last;
+      final stem = _stem(e.key.split('/').last);
+      return ExportArtifact('${_baseName}_$stem.$ext', e.value, _mimeOf(e.key));
+    }
+
+    final archive = Archive();
+    for (final e in files.entries) {
+      archive.addFile(ArchiveFile(e.key, e.value.length, e.value));
+    }
+    return ExportArtifact('${_baseName}_export.zip', Uint8List.fromList(ZipEncoder().encode(archive)), 'application/zip');
+  }
+}

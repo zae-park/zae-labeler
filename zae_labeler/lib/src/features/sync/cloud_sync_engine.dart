@@ -1,0 +1,281 @@
+// lib/src/features/sync/cloud_sync_engine.dart
+//
+// 로컬(항상 먼저 저장) ↔ 클라우드 동기화.
+//
+// - 라벨 충돌: 같은 항목이면 **나중에 라벨링한 값**(labeled_at)이 이깁니다. 같으면 원격을 둡니다(쓰기 절약).
+// - 라벨을 모두 지운 프로젝트(모드 변경 등): 지운 시각보다 오래된 원격 라벨은 지워진 것으로 봅니다.
+// - 프로젝트 정보: 이 기기에서 바꿨으면 올리고, 아니면 원격 내용을 받습니다.
+// - 쓰기: 원격 묶음과 내용이 달라진 묶음만 씁니다(묶음 하나에 라벨 수백 개).
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:flutter/foundation.dart' show debugPrint;
+
+import '../../core/models/data/data_info.dart';
+import '../../core/models/label/label_model.dart';
+import '../../core/models/project/project_model.dart';
+import '../../platform_helpers/storage/interface_storage_helper.dart';
+import 'cloud_sync_remote.dart';
+import 'sync_tracker.dart';
+
+/// 동기화 결과(화면 표시·테스트용).
+class SyncReport {
+  int projectsUp = 0;
+  int projectsDown = 0;
+  int projectsDeleted = 0;
+  int labelsUp = 0;
+  int labelsDown = 0;
+
+  /// 원격 쓰기(문서) 수 — Firestore 일일 쓰기 한도와 비교하는 값
+  int writes = 0;
+
+  void add(SyncReport o) {
+    projectsUp += o.projectsUp;
+    projectsDown += o.projectsDown;
+    projectsDeleted += o.projectsDeleted;
+    labelsUp += o.labelsUp;
+    labelsDown += o.labelsDown;
+    writes += o.writes;
+  }
+
+  @override
+  String toString() => 'SyncReport(projects ↑$projectsUp ↓$projectsDown ✕$projectsDeleted, labels ↑$labelsUp ↓$labelsDown, writes $writes)';
+}
+
+class CloudSyncEngine {
+  CloudSyncEngine({required this.local, required this.remote, required this.tracker, DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+
+  /// 동기화가 직접 쓰는 로컬 저장소(변경 기록 없이). 앱 코드는 [SyncTrackingStorageHelper]를 씁니다.
+  final StorageHelperInterface local;
+  final CloudSyncRemote remote;
+  final SyncTracker tracker;
+  final DateTime Function() _clock;
+
+  /// 묶음 하나에 들어갈 라벨 수(목표). 세그멘테이션 라벨도 문서 한도(1MB) 안에 들어가도록 넉넉히 잡습니다.
+  static const labelsPerBucket = 200;
+  static const maxBuckets = 100;
+
+  static int bucketCountFor(int labels) => math.max(1, math.min(maxBuckets, (labels / labelsPerBucket).ceil()));
+
+  /// dataId → 묶음 번호(FNV-1a, 기기와 상관없이 같은 값).
+  static int bucketOf(String dataId, int buckets) {
+    var h = 0x811c9dc5;
+    for (final c in utf8.encode(dataId)) {
+      h ^= c;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h % buckets;
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 직렬화
+  // ───────────────────────────────────────────────────────────────────────────
+
+  static Map<String, dynamic> entryOf(LabelModel m) => {
+    'data_id': m.dataId,
+    'data_path': m.dataPath,
+    'mode': m.mode.name,
+    'labeled_at': m.labeledAt.toIso8601String(),
+    'label_data': LabelModelConverter.toJson(m),
+  };
+
+  static LabelModel modelOf(Map<String, dynamic> e, LabelingMode fallback) {
+    final name = e['mode'];
+    final mode = name is String ? LabelingMode.values.firstWhere((m) => m.name == name, orElse: () => fallback) : fallback;
+    return LabelModelConverter.fromJson(mode, e);
+  }
+
+  static DateTime _at(Map<String, dynamic>? e) => DateTime.tryParse('${e?['labeled_at']}') ?? DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// 키 순서와 상관없는 비교용 문자열.
+  static String _canon(Object? v) {
+    Object? norm(Object? x) {
+      if (x is Map) {
+        final keys = x.keys.map((k) => '$k').toList()..sort();
+        return {for (final k in keys) k: norm(x[k])};
+      }
+      if (x is List) return x.map(norm).toList();
+      return x;
+    }
+
+    return jsonEncode(norm(v));
+  }
+
+  static Map<String, dynamic> projectJson(Project p) {
+    final j = p.toJson(includeLabels: false);
+    j['dataInfos'] = [for (final d in p.dataInfos) d.slimmedForPersist().toSlimJson()];
+    j.remove('labels');
+    j.remove('label');
+    return j;
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 동기화
+  // ───────────────────────────────────────────────────────────────────────────
+
+  /// 모든 프로젝트: 지운 것 반영 → 원격에만 있는 것 받기 → 각 프로젝트 맞추기.
+  Future<SyncReport> syncAll() async {
+    final report = SyncReport();
+    final remoteList = await remote.listProjects();
+    final remoteById = {for (final p in remoteList) p.id: p};
+
+    for (final id in tracker.deleted.toList()) {
+      if (remoteById.remove(id) != null) {
+        await remote.deleteProject(id);
+        report.projectsDeleted++;
+        report.writes++;
+      }
+      await tracker.clearDeleted(id);
+    }
+
+    var localList = await local.loadProjectList();
+    final localIds = {for (final p in localList) p.id};
+    final incoming = [
+      for (final rp in remoteById.values)
+        if (!localIds.contains(rp.id)) Project.fromJson(rp.json),
+    ];
+    if (incoming.isNotEmpty) {
+      localList = [...localList, ...incoming];
+      await local.saveProjectList(localList);
+      report.projectsDown += incoming.length;
+    }
+
+    for (final p in localList) {
+      report.add(await _syncProject(p, remoteById[p.id], newlyPulled: incoming.any((i) => i.id == p.id)));
+    }
+    await tracker.setLastSynced(_clock());
+    debugPrint('☁️ [CloudSync] all: $report');
+    return report;
+  }
+
+  /// 바뀐 프로젝트만(라벨링 화면을 나갈 때·탭이 가려질 때).
+  Future<SyncReport> syncPending() async {
+    final report = SyncReport();
+    for (final id in tracker.deleted.toList()) {
+      report.add(await syncProject(id));
+    }
+    for (final id in tracker.dirty.toList()) {
+      report.add(await syncProject(id));
+    }
+    if (report.writes > 0 || report.labelsDown > 0) await tracker.setLastSynced(_clock());
+    return report;
+  }
+
+  /// 프로젝트 하나.
+  Future<SyncReport> syncProject(String projectId) async {
+    if (tracker.deleted.contains(projectId)) {
+      final report = SyncReport();
+      if (await remote.getProject(projectId) != null) {
+        await remote.deleteProject(projectId);
+        report
+          ..projectsDeleted = 1
+          ..writes = 1;
+      }
+      await tracker.clearDeleted(projectId);
+      return report;
+    }
+    final project = (await local.loadProjectList()).where((p) => p.id == projectId).firstOrNull;
+    if (project == null) return SyncReport();
+    return _syncProject(project, await remote.getProject(projectId));
+  }
+
+  Future<SyncReport> _syncProject(Project localProject, RemoteProject? rp, {bool newlyPulled = false}) async {
+    final report = SyncReport();
+    final pid = localProject.id;
+    final infoDirty = tracker.infoDirty.contains(pid);
+    final resetAt = tracker.resetAt[pid];
+
+    // 1) 프로젝트 정보
+    var project = localProject;
+    var pushProject = rp == null || infoDirty;
+    if (rp != null && !infoDirty && !newlyPulled && _canon(rp.json) != _canon(projectJson(localProject))) {
+      // 원격이 바뀜 → 받기. 이 기기에만 있는 데이터 정보(데스크톱 파일 경로 등)는 유지
+      final pulled = Project.fromJson(rp.json);
+      final mine = {for (final d in localProject.dataInfos) d.id: d};
+      project = pulled.copyWith(dataInfos: [for (final d in pulled.dataInfos) mine[d.id] ?? d]);
+      await local.saveProject(project);
+      report.projectsDown++;
+    }
+
+    // 2) 라벨 합치기
+    final remoteEntries = <String, Map<String, dynamic>>{};
+    Map<int, Map<String, Map<String, dynamic>>> remoteBuckets = const {};
+    if (rp != null) {
+      if (rp.isLegacyLayout) {
+        for (final e in await remote.getLegacyLabels(pid)) {
+          final id = e['data_id'];
+          if (id is String) remoteEntries[id] = e;
+        }
+      } else {
+        remoteBuckets = await remote.getBuckets(pid);
+        for (final b in remoteBuckets.values) {
+          remoteEntries.addAll(b);
+        }
+      }
+    }
+    if (resetAt != null) remoteEntries.removeWhere((_, e) => _at(e).isBefore(resetAt));
+
+    final localEntries = {for (final m in await local.loadAllLabelModels(pid)) m.dataId: entryOf(m)};
+    final merged = <String, Map<String, dynamic>>{};
+    for (final id in {...localEntries.keys, ...remoteEntries.keys}) {
+      final l = localEntries[id];
+      final r = remoteEntries[id];
+      merged[id] = (l == null || (r != null && !_at(l).isAfter(_at(r)))) ? r! : l;
+    }
+
+    // 원격이 더 새로운 라벨 → 로컬에 저장
+    for (final e in merged.entries) {
+      final l = localEntries[e.key];
+      if (l != null && _canon(l) == _canon(e.value)) continue;
+      final m = modelOf(e.value, project.mode);
+      await local.saveLabelData(pid, e.key, m.dataPath ?? '', m);
+      report.labelsDown++;
+    }
+
+    // 3) 묶음 쓰기
+    final oldCount = (rp == null || rp.isLegacyLayout) ? null : rp.buckets;
+    final desired = bucketCountFor(merged.length);
+    final rebucket = oldCount == null || resetAt != null || desired > oldCount * 2;
+    final count = rebucket ? desired : oldCount;
+
+    final grouped = <int, Map<String, Map<String, dynamic>>>{for (var i = 0; i < count; i++) i: {}};
+    for (final e in merged.entries) {
+      grouped[bucketOf(e.key, count)]![e.key] = e.value;
+    }
+    final writes = <int, Map<String, Map<String, dynamic>>>{};
+    for (final g in grouped.entries) {
+      final before = remoteBuckets[g.key];
+      // 빈 묶음은 원격에 문서가 있을 때만(지우기) 씁니다.
+      if (g.value.isEmpty && before == null) continue;
+      if (before != null && _canon(before) == _canon(g.value)) continue;
+      writes[g.key] = g.value;
+    }
+    final stale = [
+      for (final i in remoteBuckets.keys)
+        if (i >= count) i,
+    ];
+    if (writes.isNotEmpty || stale.isNotEmpty) {
+      await remote.putBuckets(pid, writes, delete: stale);
+      report.writes += writes.length + stale.length;
+      for (final g in writes.values) {
+        for (final e in g.entries) {
+          final r = remoteEntries[e.key];
+          if (r == null || _canon(r) != _canon(e.value)) report.labelsUp++;
+        }
+      }
+    }
+
+    // 4) 프로젝트 문서(새 묶음 수·예전 방식에서 옮김 포함)
+    if (pushProject || rebucket || count != oldCount) {
+      await remote.putProject(pid, projectJson(project), buckets: count);
+      report.writes++;
+      if (pushProject) report.projectsUp++;
+    }
+
+    await tracker.clearProject(pid);
+    return report;
+  }
+}
+
+/// 테스트·디버그용: 데이터 정보 슬림화가 로컬과 원격에서 같은지 확인할 때 씁니다.
+List<Map<String, dynamic>> slimDataInfos(List<DataInfo> infos) => [for (final d in infos) d.slimmedForPersist().toSlimJson()];

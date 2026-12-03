@@ -1,0 +1,188 @@
+// lib/src/features/label/ui/dialogs/export_dialog.dart
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:zae_labeler/common/common_widgets.dart';
+import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/l10n/app_localizations.dart';
+
+import '../../../../core/di/providers.dart';
+import '../../../../core/models/project/project_model.dart';
+import '../../../../platform_helpers/files/save_file.dart';
+import '../../export/label_exporter.dart';
+
+/// 라벨 내보내기: 형식(여러 개)과 옵션을 고르면 파일을 만들어 내려받게 합니다.
+/// 고른 형식·옵션은 기억해 두었다가 다음에 그대로 보여 줍니다.
+Future<void> showExportDialog(BuildContext context, Project project) => showDialog<void>(
+  context: context,
+  builder: (_) => ExportDialog(project: project),
+);
+
+/// 만든 파일을 사용자에게 건네는 함수(테스트에서 바꿔 끼움).
+typedef ExportSaver = Future<String?> Function(Uint8List bytes, String fileName, {String? mimeType});
+
+String exportFormatName(AppLocalizations l, ExportFormat f) => switch (f) {
+  ExportFormat.appJson => l.fmt_appJson,
+  ExportFormat.csv => l.fmt_csv,
+  ExportFormat.jsonl => l.fmt_jsonl,
+  ExportFormat.oneHotCsv => l.fmt_oneHotCsv,
+  ExportFormat.classFolders => l.fmt_classFolders,
+  ExportFormat.pairCsv => l.fmt_pairCsv,
+  ExportFormat.maskPng => l.fmt_maskPng,
+  ExportFormat.coco => l.fmt_coco,
+};
+
+String exportFormatDescription(AppLocalizations l, ExportFormat f) => switch (f) {
+  ExportFormat.appJson => l.fmt_appJson_desc,
+  ExportFormat.csv => l.fmt_csv_desc,
+  ExportFormat.jsonl => l.fmt_jsonl_desc,
+  ExportFormat.oneHotCsv => l.fmt_oneHotCsv_desc,
+  ExportFormat.classFolders => l.fmt_classFolders_desc,
+  ExportFormat.pairCsv => l.fmt_pairCsv_desc,
+  ExportFormat.maskPng => l.fmt_maskPng_desc,
+  ExportFormat.coco => l.fmt_coco_desc,
+};
+
+class ExportDialog extends ConsumerStatefulWidget {
+  final Project project;
+  final ExportSaver saver;
+  const ExportDialog({super.key, required this.project, this.saver = saveFileToUser});
+
+  @override
+  ConsumerState<ExportDialog> createState() => _ExportDialogState();
+}
+
+class _ExportDialogState extends ConsumerState<ExportDialog> {
+  late final List<ExportFormat> _available = exportFormatsFor(widget.project.mode);
+  late Set<ExportFormat> _selected;
+  late bool _includeData;
+  late bool _labeledOnly;
+  bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final prefs = ref.read(userPreferenceServiceProvider);
+    final saved = prefs.exportFormats(widget.project.mode.name);
+    _selected = {
+      for (final f in _available)
+        if (saved?.contains(f.name) ?? false) f,
+    };
+    if (_selected.isEmpty) _selected = {defaultExportFormat(widget.project.mode)};
+    _includeData = prefs.exportIncludeData;
+    _labeledOnly = prefs.exportLabeledOnly;
+  }
+
+  bool get _producesZip => _selected.length > 1 || _includeData || _selected.any((f) => f.embedsData || f == ExportFormat.maskPng);
+
+  Future<void> _export() async {
+    final l = context.l10n;
+    setState(() => _busy = true);
+    try {
+      final prefs = ref.read(userPreferenceServiceProvider);
+      await prefs.setExportFormats(widget.project.mode.name, [for (final f in _selected) f.name]);
+      await prefs.setExportOptions(includeData: _includeData, labeledOnly: _labeledOnly);
+
+      final labels = await ref.read(labelUseCasesProvider).loadMap(widget.project.id);
+      final storage = ref.read(storageHelperProvider);
+      final artifact = await LabelExporter(
+        project: widget.project,
+        labels: labels,
+        readData: storage.readDataBytes,
+      ).build(ExportOptions(formats: _selected, includeData: _includeData, labeledOnly: _labeledOnly));
+
+      final saved = await widget.saver(artifact.bytes, artifact.fileName, mimeType: artifact.mimeType);
+      if (!mounted) return;
+      Navigator.pop(context);
+      if (saved != null) GlobalAlertManager.show(context, l.export_done(artifact.fileName), type: AlertType.success);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => _busy = false);
+      GlobalAlertManager.show(context, l.labeling_exportFailed('$e'), type: AlertType.error);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+
+    return AlertDialog(
+      title: Text(l.export_title),
+      content: SizedBox(
+        width: 480,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(l.export_formats, style: theme.textTheme.titleSmall),
+              const SizedBox(height: 2),
+              Text(l.export_formatsHint, style: muted),
+              const SizedBox(height: 4),
+              for (final f in _available)
+                CheckboxListTile(
+                  key: ValueKey('fmt-${f.name}'),
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  value: _selected.contains(f),
+                  onChanged: _busy ? null : (v) => setState(() => v == true ? _selected.add(f) : _selected.remove(f)),
+                  title: Text(exportFormatName(l, f)),
+                  subtitle: Text(exportFormatDescription(l, f)),
+                ),
+              const Divider(height: 24),
+              Text(l.export_options, style: theme.textTheme.titleSmall),
+              SwitchListTile(
+                key: const ValueKey('opt-labeled-only'),
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(l.export_labeledOnly),
+                value: _labeledOnly,
+                onChanged: _busy ? null : (v) => setState(() => _labeledOnly = v),
+              ),
+              SwitchListTile(
+                key: const ValueKey('opt-include-data'),
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                title: Text(l.export_includeData),
+                subtitle: Text(l.export_includeDataHint),
+                value: _includeData,
+                onChanged: _busy ? null : (v) => setState(() => _includeData = v),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Icon(_producesZip ? Icons.folder_zip_outlined : Icons.insert_drive_file_outlined, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(_producesZip ? l.export_resultZip : l.export_resultSingle, style: muted)),
+                ],
+              ),
+              if (kIsWeb) ...[
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    Icon(Icons.lock_outline, size: 18, color: theme.colorScheme.onSurfaceVariant),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l.export_browserNote, style: muted)),
+                  ],
+                ),
+              ],
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(l.common_cancel)),
+        FilledButton.icon(
+          onPressed: _busy || _selected.isEmpty ? null : _export,
+          icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.download),
+          label: Text(_busy ? l.export_running : (_selected.isEmpty ? l.export_noFormat : l.export_run)),
+        ),
+      ],
+    );
+  }
+}

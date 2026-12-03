@@ -42,6 +42,37 @@ class UserPreferenceService {
 
   Future<void> setLabelingTipSeen() => _prefs.setBool(_keyLabelingTipSeen, true);
 
+  /// 모드별로 마지막에 고른 내보내기 형식(이름 목록). 없으면 null.
+  List<String>? exportFormats(String mode) => _prefs.getStringList('export_formats:$mode');
+
+  Future<void> setExportFormats(String mode, List<String> formats) => _prefs.setStringList('export_formats:$mode', formats);
+
+  /// 내보내기 옵션(원본 포함, 라벨 있는 항목만)
+  bool get exportIncludeData => _prefs.getBool('export_include_data') ?? false;
+  bool get exportLabeledOnly => _prefs.getBool('export_labeled_only') ?? true;
+
+  Future<void> setExportOptions({required bool includeData, required bool labeledOnly}) async {
+    await _prefs.setBool('export_include_data', includeData);
+    await _prefs.setBool('export_labeled_only', labeledOnly);
+  }
+
+  /// 클라우드 동기화(로그인 시). 로그인 자체가 클라우드를 쓰겠다는 선택이므로 기본은 켜짐.
+  bool get cloudSyncEnabled => _prefs.getBool('cloud_sync_enabled') ?? true;
+
+  Future<void> setCloudSyncEnabled(bool enabled) => _prefs.setBool('cloud_sync_enabled', enabled);
+
+  /// 로그인 유지 기간(SessionLength.name). 기본: 30일 동안 사용하지 않으면 로그아웃.
+  String get sessionLength => _prefs.getString('session_length') ?? 'days30';
+  Future<void> setSessionLength(String value) => _prefs.setString('session_length', value);
+
+  /// 로그아웃할 때 이 기기의 프로젝트 데이터도 지울지(기본: 남김).
+  bool get clearOnSignOut => _prefs.getBool('clear_on_sign_out') ?? false;
+  Future<void> setClearOnSignOut(bool value) => _prefs.setBool('clear_on_sign_out', value);
+
+  /// 로그인한 상태로 마지막으로 앱을 쓴 시각(로그인 유지 기간 계산용). 로그아웃하면 지웁니다.
+  DateTime? get lastActiveAt => DateTime.tryParse(_prefs.getString('last_active_at') ?? '');
+  Future<void> setLastActiveAt(DateTime? t) => t == null ? _prefs.remove('last_active_at') : _prefs.setString('last_active_at', t.toIso8601String());
+
   /// ✅ 온보딩 여부
   bool get hasSeenOnboarding => _prefs.getBool(_keyOnboardingSeen) ?? false;
 

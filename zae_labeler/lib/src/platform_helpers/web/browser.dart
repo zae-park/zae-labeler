@@ -58,3 +58,15 @@ abstract final class BrowserStorage {
 
   static List<String> get keys => [for (var i = 0; i < _ls.length; i++) _ls.key(i)].whereType<String>().toList();
 }
+
+/// 브라우저에 이 사이트 저장소(IndexedDB 등)를 공간이 부족해도 지우지 말아 달라고 요청합니다.
+/// 브라우저가 판단해 허용하며(사파리·크롬은 사용 빈도 등으로 결정), 결과를 돌려줍니다.
+Future<bool> requestPersistentStorage() async {
+  try {
+    final storage = web.window.navigator.storage;
+    if ((await storage.persisted().toDart).toDart) return true;
+    return (await storage.persist().toDart).toDart;
+  } catch (_) {
+    return false;
+  }
+}

@@ -26,7 +26,7 @@
     "projectTile_mode": "MODE",
     "projectTile_label": "Labeling",
     "projectTile_edit": "Edit",
-    "projectTile_download": "Download",
+    "projectTile_download": "Download project file",
     "projectTile_share": "Share",
     "projectTile_delete": "Delete",
     "projectTile_deleteEnsure": "Are you sure you want to delete the project?",
@@ -289,5 +289,110 @@
         }
     },
     "labeling_tip": "Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.",
-    "common_gotIt": "Got it"
+    "common_gotIt": "Got it",
+    "export_title": "Export labels",
+    "export_formats": "Formats",
+    "export_formatsHint": "Pick one or more. Several formats are bundled into one ZIP.",
+    "export_options": "Options",
+    "export_includeData": "Include original data files",
+    "export_includeDataHint": "Adds them to a data/ folder in the ZIP.",
+    "export_labeledOnly": "Only labeled items",
+    "export_resultZip": "You'll get one ZIP file.",
+    "export_resultSingle": "You'll get a single file.",
+    "export_browserNote": "Files are made in your browser and are not uploaded anywhere.",
+    "export_run": "Export",
+    "export_running": "Preparing…",
+    "export_done": "Exported {name}.",
+    "@export_done": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "export_noFormat": "Pick at least one format.",
+    "fmt_appJson": "ZAE Labeler JSON",
+    "fmt_appJson_desc": "App format with everything; can be imported again.",
+    "fmt_csv": "CSV",
+    "fmt_csv_desc": "File name and label per row. Opens in Excel.",
+    "fmt_jsonl": "JSON Lines",
+    "fmt_jsonl_desc": "One item per line, handy for scripts.",
+    "fmt_oneHotCsv": "One-hot CSV",
+    "fmt_oneHotCsv_desc": "A 0/1 column per class, ready for training.",
+    "fmt_classFolders": "Folder per class",
+    "fmt_classFolders_desc": "Original files sorted into class folders, for image classification training.",
+    "fmt_pairCsv": "Pairs CSV",
+    "fmt_pairCsv_desc": "Reference, compared file and relation per row.",
+    "fmt_maskPng": "Mask PNG",
+    "fmt_maskPng_desc": "Masks at the original image size; pixel value = class number (see classes.csv).",
+    "fmt_coco": "COCO JSON",
+    "fmt_coco_desc": "COCO segmentation annotations (RLE).",
+    "sync_title": "Cloud sync",
+    "sync_desc": "Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.",
+    "sync_needSignIn": "Sign in to use cloud sync.",
+    "sync_now": "Sync now",
+    "sync_syncing": "Syncing…",
+    "sync_lastSynced": "Last synced {time}",
+    "@sync_lastSynced": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "sync_never": "Not synced yet",
+    "sync_pending": "{count} projects have changes to upload",
+    "@sync_pending": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "sync_upToDate": "Up to date",
+    "sync_failed": "Sync failed: {error}",
+    "@sync_failed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "sync_done": "Synced",
+    "sync_off": "Cloud sync is off",
+    "session_title": "Stay signed in",
+    "session_hint": "Signs you out after this long without using the app.",
+    "session_browser": "Until the browser closes",
+    "session_days1": "1 day",
+    "session_days7": "7 days",
+    "session_days30": "30 days",
+    "session_forever": "Until I sign out",
+    "session_clearOnSignOut": "Clear this device's projects when signing out",
+    "session_clearHint": "Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.",
+    "session_clearNeedsSync": "Turn on cloud sync to use this, so nothing is lost.",
+    "session_signOutSyncFailed": "Couldn't upload your changes, so you are still signed in and nothing was cleared.",
+    "session_cleared": "Signed out and cleared this device's projects.",
+    "data_linkFolder": "Link a folder",
+    "data_linkFolderHint": "Reads files straight from a folder without copying (Chrome, Edge).",
+    "data_filesHint": "Copies the files into this browser.",
+    "data_addUrls": "Add URLs",
+    "data_urlsTitle": "Add data by URL",
+    "data_urlsHint": "One http(s) address per line. The server must allow access from this site (CORS).",
+    "data_added": "Added {count} items.",
+    "@data_added": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "folder_gateTitle": "Allow access to the linked folder",
+    "folder_gateBody": "This project reads files directly from a folder on your computer. After the browser restarts it asks for permission once more.",
+    "folder_allow": "Allow access",
+    "folder_relink": "Link the folder again",
+    "folder_missing": "This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.",
+    "folder_unsupported": "This browser can't open linked folders. Use Chrome or Edge on a computer.",
+    "folder_continue": "Continue without them",
+    "folder_ready": "Ready",
+    "folder_unknown": "Linked folder"
 }

@@ -13,6 +13,7 @@ import '../../../../core/models/project/project_model.dart';
 import '../../../../views/dialogs/onboarding_dialog.dart';
 import '../../../auth/ui/account_actions.dart';
 import '../../../settings/ui/settings_page.dart';
+import '../../../sync/sync_ui.dart';
 import '../../providers/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
@@ -115,6 +116,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             PopupMenuItem(value: ProjectSort.name, child: Text(l.sort_name)),
           ],
         ),
+        const SyncStatusButton(),
         IconButton(tooltip: l.appbar_refresh, icon: const Icon(Icons.refresh), onPressed: _refresh),
         IconButton(tooltip: l.appbar_project_import, icon: const Icon(Icons.file_upload_outlined), onPressed: _importProject),
         AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding),

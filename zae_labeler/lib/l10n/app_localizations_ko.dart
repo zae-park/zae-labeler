@@ -89,7 +89,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_edit => '수정';
 
   @override
-  String get projectTile_download => '다운로드';
+  String get projectTile_download => '프로젝트 파일 내려받기';
 
   @override
   String get projectTile_share => '공유';
@@ -581,4 +581,231 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get common_gotIt => '확인';
+
+  @override
+  String get export_title => '라벨 내보내기';
+
+  @override
+  String get export_formats => '형식';
+
+  @override
+  String get export_formatsHint => '하나 이상 고르세요. 여러 개를 고르면 ZIP 하나로 묶습니다.';
+
+  @override
+  String get export_options => '옵션';
+
+  @override
+  String get export_includeData => '원본 데이터 파일 포함';
+
+  @override
+  String get export_includeDataHint => 'ZIP 안의 data/ 폴더에 넣습니다.';
+
+  @override
+  String get export_labeledOnly => '라벨이 있는 항목만';
+
+  @override
+  String get export_resultZip => 'ZIP 파일 하나로 받습니다.';
+
+  @override
+  String get export_resultSingle => '파일 하나로 받습니다.';
+
+  @override
+  String get export_browserNote => '파일은 브라우저 안에서 만들어지며 어디에도 업로드되지 않습니다.';
+
+  @override
+  String get export_run => '내보내기';
+
+  @override
+  String get export_running => '준비 중…';
+
+  @override
+  String export_done(String name) {
+    return '$name 파일을 내보냈습니다.';
+  }
+
+  @override
+  String get export_noFormat => '형식을 하나 이상 고르세요.';
+
+  @override
+  String get fmt_appJson => 'ZAE Labeler JSON';
+
+  @override
+  String get fmt_appJson_desc => '모든 정보를 담은 앱 형식. 다시 가져올 수 있습니다.';
+
+  @override
+  String get fmt_csv => 'CSV';
+
+  @override
+  String get fmt_csv_desc => '파일명과 라벨을 한 줄씩. 엑셀에서 열립니다.';
+
+  @override
+  String get fmt_jsonl => 'JSON Lines';
+
+  @override
+  String get fmt_jsonl_desc => '한 줄에 항목 하나. 스크립트로 처리하기 좋습니다.';
+
+  @override
+  String get fmt_oneHotCsv => '원-핫 CSV';
+
+  @override
+  String get fmt_oneHotCsv_desc => '클래스마다 0/1 열. 학습 데이터로 바로 씁니다.';
+
+  @override
+  String get fmt_classFolders => '클래스별 폴더';
+
+  @override
+  String get fmt_classFolders_desc => '원본 파일을 클래스 이름 폴더에 나눠 담습니다. 이미지 분류 학습용.';
+
+  @override
+  String get fmt_pairCsv => '쌍 CSV';
+
+  @override
+  String get fmt_pairCsv_desc => '기준 파일, 대상 파일, 관계를 한 줄씩.';
+
+  @override
+  String get fmt_maskPng => '마스크 PNG';
+
+  @override
+  String get fmt_maskPng_desc => '원본 크기의 마스크. 픽셀 값이 클래스 번호입니다(classes.csv 참고).';
+
+  @override
+  String get fmt_coco => 'COCO JSON';
+
+  @override
+  String get fmt_coco_desc => 'COCO 형식 세그멘테이션 주석(RLE).';
+
+  @override
+  String get sync_title => '클라우드 동기화';
+
+  @override
+  String get sync_desc =>
+      '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
+
+  @override
+  String get sync_needSignIn => '로그인하면 사용할 수 있습니다.';
+
+  @override
+  String get sync_now => '지금 동기화';
+
+  @override
+  String get sync_syncing => '동기화 중…';
+
+  @override
+  String sync_lastSynced(String time) {
+    return '마지막 동기화 $time';
+  }
+
+  @override
+  String get sync_never => '아직 동기화하지 않음';
+
+  @override
+  String sync_pending(int count) {
+    return '올릴 변경이 있는 프로젝트 $count개';
+  }
+
+  @override
+  String get sync_upToDate => '최신 상태';
+
+  @override
+  String sync_failed(String error) {
+    return '동기화 실패: $error';
+  }
+
+  @override
+  String get sync_done => '동기화 완료';
+
+  @override
+  String get sync_off => '클라우드 동기화가 꺼져 있음';
+
+  @override
+  String get session_title => '로그인 유지';
+
+  @override
+  String get session_hint => '이 기간 동안 앱을 쓰지 않으면 자동으로 로그아웃합니다.';
+
+  @override
+  String get session_browser => '브라우저를 닫을 때까지';
+
+  @override
+  String get session_days1 => '1일';
+
+  @override
+  String get session_days7 => '7일';
+
+  @override
+  String get session_days30 => '30일';
+
+  @override
+  String get session_forever => '직접 로그아웃할 때까지';
+
+  @override
+  String get session_clearOnSignOut => '로그아웃할 때 이 기기의 프로젝트 지우기';
+
+  @override
+  String get session_clearHint =>
+      '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
+
+  @override
+  String get session_clearNeedsSync => '데이터를 잃지 않도록 클라우드 동기화를 켜야 쓸 수 있습니다.';
+
+  @override
+  String get session_signOutSyncFailed =>
+      '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
+
+  @override
+  String get session_cleared => '로그아웃하고 이 기기의 프로젝트를 지웠습니다.';
+
+  @override
+  String get data_linkFolder => '폴더 연결';
+
+  @override
+  String get data_linkFolderHint => '복사하지 않고 폴더에서 바로 읽습니다(크롬·엣지).';
+
+  @override
+  String get data_filesHint => '파일을 이 브라우저에 복사해 둡니다.';
+
+  @override
+  String get data_addUrls => 'URL로 추가';
+
+  @override
+  String get data_urlsTitle => 'URL로 데이터 추가';
+
+  @override
+  String get data_urlsHint =>
+      '한 줄에 http(s) 주소 하나. 서버가 이 사이트의 접근을 허용(CORS)해야 합니다.';
+
+  @override
+  String data_added(int count) {
+    return '$count개를 추가했습니다.';
+  }
+
+  @override
+  String get folder_gateTitle => '연결한 폴더 접근 허용';
+
+  @override
+  String get folder_gateBody =>
+      '이 프로젝트는 컴퓨터의 폴더에서 파일을 바로 읽습니다. 브라우저를 다시 열면 접근 허용을 한 번 더 묻습니다.';
+
+  @override
+  String get folder_allow => '접근 허용';
+
+  @override
+  String get folder_relink => '폴더 다시 연결';
+
+  @override
+  String get folder_missing =>
+      '이 브라우저에는 이 폴더의 연결 기록이 없습니다(다른 기기에서 만든 프로젝트 등). 같은 폴더를 다시 골라 주세요.';
+
+  @override
+  String get folder_unsupported =>
+      '이 브라우저는 연결한 폴더를 열 수 없습니다. 컴퓨터의 크롬이나 엣지를 사용해 주세요.';
+
+  @override
+  String get folder_continue => '그대로 계속';
+
+  @override
+  String get folder_ready => '준비됨';
+
+  @override
+  String get folder_unknown => '연결한 폴더';
 }

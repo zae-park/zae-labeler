@@ -91,7 +91,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_edit => 'Edit';
 
   @override
-  String get projectTile_download => 'Download';
+  String get projectTile_download => 'Download project file';
 
   @override
   String get projectTile_share => 'Share';
@@ -595,4 +595,244 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get common_gotIt => 'Got it';
+
+  @override
+  String get export_title => 'Export labels';
+
+  @override
+  String get export_formats => 'Formats';
+
+  @override
+  String get export_formatsHint =>
+      'Pick one or more. Several formats are bundled into one ZIP.';
+
+  @override
+  String get export_options => 'Options';
+
+  @override
+  String get export_includeData => 'Include original data files';
+
+  @override
+  String get export_includeDataHint =>
+      'Adds them to a data/ folder in the ZIP.';
+
+  @override
+  String get export_labeledOnly => 'Only labeled items';
+
+  @override
+  String get export_resultZip => 'You\'ll get one ZIP file.';
+
+  @override
+  String get export_resultSingle => 'You\'ll get a single file.';
+
+  @override
+  String get export_browserNote =>
+      'Files are made in your browser and are not uploaded anywhere.';
+
+  @override
+  String get export_run => 'Export';
+
+  @override
+  String get export_running => 'Preparing…';
+
+  @override
+  String export_done(String name) {
+    return 'Exported $name.';
+  }
+
+  @override
+  String get export_noFormat => 'Pick at least one format.';
+
+  @override
+  String get fmt_appJson => 'ZAE Labeler JSON';
+
+  @override
+  String get fmt_appJson_desc =>
+      'App format with everything; can be imported again.';
+
+  @override
+  String get fmt_csv => 'CSV';
+
+  @override
+  String get fmt_csv_desc => 'File name and label per row. Opens in Excel.';
+
+  @override
+  String get fmt_jsonl => 'JSON Lines';
+
+  @override
+  String get fmt_jsonl_desc => 'One item per line, handy for scripts.';
+
+  @override
+  String get fmt_oneHotCsv => 'One-hot CSV';
+
+  @override
+  String get fmt_oneHotCsv_desc =>
+      'A 0/1 column per class, ready for training.';
+
+  @override
+  String get fmt_classFolders => 'Folder per class';
+
+  @override
+  String get fmt_classFolders_desc =>
+      'Original files sorted into class folders, for image classification training.';
+
+  @override
+  String get fmt_pairCsv => 'Pairs CSV';
+
+  @override
+  String get fmt_pairCsv_desc =>
+      'Reference, compared file and relation per row.';
+
+  @override
+  String get fmt_maskPng => 'Mask PNG';
+
+  @override
+  String get fmt_maskPng_desc =>
+      'Masks at the original image size; pixel value = class number (see classes.csv).';
+
+  @override
+  String get fmt_coco => 'COCO JSON';
+
+  @override
+  String get fmt_coco_desc => 'COCO segmentation annotations (RLE).';
+
+  @override
+  String get sync_title => 'Cloud sync';
+
+  @override
+  String get sync_desc =>
+      'Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.';
+
+  @override
+  String get sync_needSignIn => 'Sign in to use cloud sync.';
+
+  @override
+  String get sync_now => 'Sync now';
+
+  @override
+  String get sync_syncing => 'Syncing…';
+
+  @override
+  String sync_lastSynced(String time) {
+    return 'Last synced $time';
+  }
+
+  @override
+  String get sync_never => 'Not synced yet';
+
+  @override
+  String sync_pending(int count) {
+    return '$count projects have changes to upload';
+  }
+
+  @override
+  String get sync_upToDate => 'Up to date';
+
+  @override
+  String sync_failed(String error) {
+    return 'Sync failed: $error';
+  }
+
+  @override
+  String get sync_done => 'Synced';
+
+  @override
+  String get sync_off => 'Cloud sync is off';
+
+  @override
+  String get session_title => 'Stay signed in';
+
+  @override
+  String get session_hint =>
+      'Signs you out after this long without using the app.';
+
+  @override
+  String get session_browser => 'Until the browser closes';
+
+  @override
+  String get session_days1 => '1 day';
+
+  @override
+  String get session_days7 => '7 days';
+
+  @override
+  String get session_days30 => '30 days';
+
+  @override
+  String get session_forever => 'Until I sign out';
+
+  @override
+  String get session_clearOnSignOut =>
+      'Clear this device\'s projects when signing out';
+
+  @override
+  String get session_clearHint =>
+      'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.';
+
+  @override
+  String get session_clearNeedsSync =>
+      'Turn on cloud sync to use this, so nothing is lost.';
+
+  @override
+  String get session_signOutSyncFailed =>
+      'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.';
+
+  @override
+  String get session_cleared =>
+      'Signed out and cleared this device\'s projects.';
+
+  @override
+  String get data_linkFolder => 'Link a folder';
+
+  @override
+  String get data_linkFolderHint =>
+      'Reads files straight from a folder without copying (Chrome, Edge).';
+
+  @override
+  String get data_filesHint => 'Copies the files into this browser.';
+
+  @override
+  String get data_addUrls => 'Add URLs';
+
+  @override
+  String get data_urlsTitle => 'Add data by URL';
+
+  @override
+  String get data_urlsHint =>
+      'One http(s) address per line. The server must allow access from this site (CORS).';
+
+  @override
+  String data_added(int count) {
+    return 'Added $count items.';
+  }
+
+  @override
+  String get folder_gateTitle => 'Allow access to the linked folder';
+
+  @override
+  String get folder_gateBody =>
+      'This project reads files directly from a folder on your computer. After the browser restarts it asks for permission once more.';
+
+  @override
+  String get folder_allow => 'Allow access';
+
+  @override
+  String get folder_relink => 'Link the folder again';
+
+  @override
+  String get folder_missing =>
+      'This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.';
+
+  @override
+  String get folder_unsupported =>
+      'This browser can\'t open linked folders. Use Chrome or Edge on a computer.';
+
+  @override
+  String get folder_continue => 'Continue without them';
+
+  @override
+  String get folder_ready => 'Ready';
+
+  @override
+  String get folder_unknown => 'Linked folder';
 }

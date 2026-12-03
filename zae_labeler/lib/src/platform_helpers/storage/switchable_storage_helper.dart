@@ -6,7 +6,6 @@ import 'package:zae_labeler/src/core/models/project/project_model.dart';
 
 import 'interface_storage_helper.dart';
 import 'storage_helper_factory.dart'; // createLocalStorageHelper()
-import 'cloud_storage_helper.dart'; // CloudStorageHelper
 
 class SwitchableStorageHelper with ChangeNotifier implements StorageHelperInterface {
   StorageHelperInterface _delegate;
@@ -16,12 +15,6 @@ class SwitchableStorageHelper with ChangeNotifier implements StorageHelperInterf
   Future<void> switchToLocal() async {
     debugPrint('[Switchable] switchToLocal');
     _delegate = createLocalStorageHelper();
-    notifyListeners();
-  }
-
-  Future<void> switchToCloud() async {
-    debugPrint('[Switchable] switchToCloud');
-    _delegate = CloudStorageHelper();
     notifyListeners();
   }
 

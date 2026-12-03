@@ -8,6 +8,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../view_models/segmentation_labeling_view_model.dart';
 import '../../widgets/segmentation_grid.dart';
 import '../../widgets/shortcut_help_dialog.dart';
+import '../../widgets/viewers/image_aligned_overlay.dart';
 import 'base_labeling_page.dart';
 
 class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingViewModel> {
@@ -17,14 +18,30 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
   @override
   bool get zoomable => false;
 
+  /// 이미지: 격자를 이미지가 그려진 영역에 정확히 겹칩니다(라벨 좌표 = 이미지 비율 좌표).
+  /// 이미지가 아니면 정사각형 영역에 데이터와 격자를 함께 그립니다.
   @override
   Widget buildViewer(BuildContext context, SegmentationLabelingViewModel vm) {
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Positioned.fill(child: super.buildViewer(context, vm)),
-        Positioned.fill(child: SegmentationGrid(viewModel: vm)),
-      ],
+    if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
+    final image = imageProviderFor(vm.currentRenderable(), vm.currentData);
+    if (image != null) {
+      return ImageAlignedOverlay(
+        key: ValueKey('seg-${vm.currentIndex}'),
+        image: image,
+        overlay: SegmentationGrid(viewModel: vm),
+      );
+    }
+    return Center(
+      child: AspectRatio(
+        aspectRatio: 1,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            super.buildViewer(context, vm),
+            SegmentationGrid(viewModel: vm),
+          ],
+        ),
+      ),
     );
   }
 

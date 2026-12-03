@@ -21,9 +21,11 @@ import '../../features/project/repository/project_repository.dart';
 import '../../features/project/use_cases/edit_project_use_case.dart';
 import '../../features/project/use_cases/project_use_cases.dart';
 import '../../platform_helpers/files/local_file_store_factory.dart';
+import '../../platform_helpers/folder/folder_access.dart';
 import '../../platform_helpers/pickers/data_info_picker.dart';
 import '../../platform_helpers/share/interface_share_helper.dart';
 import '../../platform_helpers/storage/interface_storage_helper.dart';
+import '../../features/sync/sync_tracker.dart';
 import '../../platform_helpers/storage/switchable_storage_helper.dart';
 import '../services/locale_service.dart';
 import '../services/user_preference_service.dart';
@@ -37,7 +39,7 @@ Never _mustOverride(String name) => throw UnimplementedError('$name must be over
 
 final firebaseAuthProvider = Provider<FirebaseAuth>((ref) => _mustOverride('firebaseAuthProvider'));
 
-/// 로컬/클라우드 간 핫스왑 가능한 스토리지. 로그인 상태 동기화에서만 직접 사용합니다.
+/// 기기(로컬) 스토리지. 동기화 엔진이 변경 기록 없이 직접 읽고 쓸 때 사용합니다.
 final switchableStorageProvider = Provider<SwitchableStorageHelper>((ref) => _mustOverride('switchableStorageProvider'));
 
 final sharedPreferencesProvider = Provider<SharedPreferences>((ref) => _mustOverride('sharedPreferencesProvider'));
@@ -51,8 +53,16 @@ final shareHelperProvider = Provider<ShareHelperInterface>((ref) => _mustOverrid
 // Storage → Repository → UseCase
 // ─────────────────────────────────────────────────────────────────────────────
 
-/// 앱 코드가 사용하는 스토리지 인터페이스. 기본값은 switchable 스토리지입니다.
-final storageHelperProvider = Provider<StorageHelperInterface>((ref) => ref.watch(switchableStorageProvider));
+/// 앱 코드가 사용하는 스토리지 인터페이스: 항상 로컬(기기)에 저장하고, 바뀐 것을 동기화용으로 기록합니다.
+final storageHelperProvider = Provider<StorageHelperInterface>(
+  (ref) => SyncTrackingStorageHelper(ref.watch(switchableStorageProvider), ref.watch(syncTrackerProvider)),
+);
+
+/// 아직 클라우드에 올리지 않은 변경 목록.
+final syncTrackerProvider = Provider<SyncTracker>((ref) => SyncTracker(ref.watch(sharedPreferencesProvider)));
+
+/// 연결한 폴더에서 파일을 바로 읽기(웹: 크롬·엣지). 다른 플랫폼은 지원 안 함.
+final folderAccessProvider = Provider<FolderAccess>((ref) => defaultFolderAccess);
 
 /// 데이터 파일 원본을 보관하는 기기 내 저장소(웹: IndexedDB, 데스크톱: 앱 데이터 폴더). 클라우드로 올리지 않습니다.
 final localFileStoreProvider = Provider<LocalFileStore>((ref) => defaultLocalFileStore);
@@ -87,7 +97,7 @@ final localeServiceProvider = Provider<LocaleService>((ref) => LocaleService(ref
 /// 플랫폼 인지형 Picker (Web은 업로드 후 URL, Native는 절대경로)
 final dataInfoPickerProvider = Provider<DataInfoPicker>((ref) => createDataInfoPicker());
 
-/// 스토리지가 로컬↔클라우드로 바뀔 때마다 1씩 증가합니다.
+/// 저장소 내용이 밖에서 바뀔 때(클라우드에서 받아 옴 등) 1씩 증가합니다.
 /// 저장소 내용을 캐시하는 provider(프로젝트 목록, 진행률 요약)는 이것을 watch해 자동으로 다시 읽습니다.
 class StorageRevision extends Notifier<int> {
   @override
@@ -97,21 +107,3 @@ class StorageRevision extends Notifier<int> {
 }
 
 final storageRevisionProvider = NotifierProvider<StorageRevision, int>(StorageRevision.new);
-
-/// 로그인 상태 변화에 맞춰 스토리지를 로컬/클라우드로 전환합니다.
-/// 루트 위젯에서 watch하면 앱이 살아있는 동안 구독이 유지됩니다.
-/// - `authStateChanges()`는 구독 즉시 현재 상태를 한 번 방출하므로 초기 동기화도 함께 처리됩니다.
-/// - 실제로 모드가 바뀐 경우에만 전환하고 [storageRevisionProvider]를 올립니다(시작 시 불필요한 재로딩 방지).
-final authStorageSyncProvider = Provider<void>((ref) {
-  final auth = ref.watch(firebaseAuthProvider);
-  final storage = ref.watch(switchableStorageProvider);
-  var isCloud = false; // bootstrap은 항상 로컬로 시작
-  final sub = auth.authStateChanges().listen((user) {
-    final wantCloud = user != null;
-    if (wantCloud == isCloud) return;
-    isCloud = wantCloud;
-    wantCloud ? storage.switchToCloud() : storage.switchToLocal();
-    ref.read(storageRevisionProvider.notifier).bump();
-  });
-  ref.onDispose(sub.cancel);
-});

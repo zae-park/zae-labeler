@@ -1,0 +1,104 @@
+// lib/src/features/sync/sync_ui.dart
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import 'package:zae_labeler/common/common_widgets.dart';
+import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/l10n/app_localizations.dart';
+
+import '../../core/di/providers.dart';
+import 'cloud_sync_provider.dart';
+
+String syncStatusText(BuildContext context, CloudSyncState s, int pending) {
+  final l = context.l10n;
+  if (!s.signedIn) return l.sync_needSignIn;
+  if (!s.enabled) return l.sync_off;
+  if (s.syncing) return l.sync_syncing;
+  if (s.error != null) return l.sync_failed(s.error!);
+  if (pending > 0) return l.sync_pending(pending);
+  final t = s.lastSyncedAt;
+  if (t == null) return l.sync_never;
+  final m = MaterialLocalizations.of(context);
+  return '${l.sync_upToDate} · ${l.sync_lastSynced('${m.formatShortDate(t)} ${m.formatTimeOfDay(TimeOfDay.fromDateTime(t))}')}';
+}
+
+/// 홈 앱바의 동기화 버튼(로그인 + 동기화 켬일 때만). 상태에 따라 아이콘이 바뀌고, 누르면 전체 동기화.
+class SyncStatusButton extends ConsumerWidget {
+  const SyncStatusButton({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final s = ref.watch(cloudSyncProvider);
+    if (!s.active) return const SizedBox.shrink();
+    final pending = ref.read(syncTrackerProvider).pendingCount;
+    final icon = s.syncing
+        ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
+        : Icon(
+            s.error != null
+                ? Icons.cloud_off_outlined
+                : pending > 0
+                ? Icons.cloud_upload_outlined
+                : Icons.cloud_done_outlined,
+            color: s.error != null ? Theme.of(context).colorScheme.error : null,
+          );
+    return IconButton(
+      tooltip: '${context.l10n.sync_now} · ${syncStatusText(context, s, pending)}',
+      icon: Badge(isLabelVisible: pending > 0 && !s.syncing, label: Text('$pending'), child: icon),
+      onPressed: s.syncing ? null : () => runSyncNow(context, ref),
+    );
+  }
+}
+
+/// 전체 동기화 후 결과를 알림으로 보여 줍니다.
+Future<void> runSyncNow(BuildContext context, WidgetRef ref) async {
+  final l = AppLocalizations.of(context)!;
+  final report = await ref.read(cloudSyncProvider.notifier).syncAll();
+  if (!context.mounted) return;
+  final s = ref.read(cloudSyncProvider);
+  if (s.error != null) {
+    GlobalAlertManager.show(context, l.sync_failed(s.error!), type: AlertType.error);
+  } else if (report != null) {
+    GlobalAlertManager.show(context, l.sync_done, type: AlertType.success);
+  }
+}
+
+/// 설정 화면의 동기화 영역.
+class SyncSettingsSection extends ConsumerWidget {
+  const SyncSettingsSection({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final s = ref.watch(cloudSyncProvider);
+    final pending = ref.read(syncTrackerProvider).pendingCount;
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SwitchListTile(
+          key: const ValueKey('sync-switch'),
+          secondary: const Icon(Icons.cloud_sync_outlined),
+          title: Text(l.sync_title),
+          subtitle: Text(l.sync_desc),
+          isThreeLine: true,
+          value: s.enabled && s.signedIn,
+          onChanged: s.signedIn ? (v) => ref.read(cloudSyncProvider.notifier).setEnabled(v) : null,
+        ),
+        ListTile(
+          leading: const SizedBox(width: 24),
+          title: Text(
+            syncStatusText(context, s, pending),
+            style: theme.textTheme.bodyMedium?.copyWith(color: s.error != null ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant),
+          ),
+          trailing: s.active
+              ? FilledButton.tonalIcon(
+                  onPressed: s.syncing ? null : () => runSyncNow(context, ref),
+                  icon: s.syncing ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.sync),
+                  label: Text(l.sync_now),
+                )
+              : null,
+        ),
+      ],
+    );
+  }
+}

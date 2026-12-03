@@ -6,12 +6,13 @@ import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
 
 import '../../../../core/models/project/project_model.dart';
+import '../../../label/ui/dialogs/export_dialog.dart';
 import '../../../label/ui/pages/labeling_page.dart';
 import '../../../label/use_cases/label_use_cases.dart';
 import '../../providers/project_providers.dart';
 import '../pages/configuration_page.dart';
 
-enum _TileAction { edit, download, share, delete }
+enum _TileAction { edit, export, download, share, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작하고, 나머지 작업은 ⋮ 메뉴에 있습니다.
 class ProjectTile extends ConsumerWidget {
@@ -114,13 +115,15 @@ class ProjectTile extends ConsumerWidget {
                     tooltip: l.projectTile_more,
                     onSelected: (a) => switch (a) {
                       _TileAction.edit => _openEditPage(context),
+                      _TileAction.export => showExportDialog(context, project),
                       _TileAction.download => _download(context, ref),
                       _TileAction.share => _share(context, ref),
                       _TileAction.delete => _confirmDelete(context, ref),
                     },
                     itemBuilder: (_) => [
                       _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
-                      _item(_TileAction.download, Icons.download_outlined, l.projectTile_download),
+                      _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
+                      _item(_TileAction.download, Icons.settings_backup_restore, l.projectTile_download),
                       _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
                       const PopupMenuDivider(),
                       _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),

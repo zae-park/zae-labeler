@@ -257,7 +257,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectTile_download.
   ///
   /// In en, this message translates to:
-  /// **'Download'**
+  /// **'Download project file'**
   String get projectTile_download;
 
   /// No description provided for @projectTile_share.
@@ -1169,6 +1169,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Got it'**
   String get common_gotIt;
+
+  /// No description provided for @export_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Export labels'**
+  String get export_title;
+
+  /// No description provided for @export_formats.
+  ///
+  /// In en, this message translates to:
+  /// **'Formats'**
+  String get export_formats;
+
+  /// No description provided for @export_formatsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one or more. Several formats are bundled into one ZIP.'**
+  String get export_formatsHint;
+
+  /// No description provided for @export_options.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get export_options;
+
+  /// No description provided for @export_includeData.
+  ///
+  /// In en, this message translates to:
+  /// **'Include original data files'**
+  String get export_includeData;
+
+  /// No description provided for @export_includeDataHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Adds them to a data/ folder in the ZIP.'**
+  String get export_includeDataHint;
+
+  /// No description provided for @export_labeledOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only labeled items'**
+  String get export_labeledOnly;
+
+  /// No description provided for @export_resultZip.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get one ZIP file.'**
+  String get export_resultZip;
+
+  /// No description provided for @export_resultSingle.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll get a single file.'**
+  String get export_resultSingle;
+
+  /// No description provided for @export_browserNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Files are made in your browser and are not uploaded anywhere.'**
+  String get export_browserNote;
+
+  /// No description provided for @export_run.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get export_run;
+
+  /// No description provided for @export_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing…'**
+  String get export_running;
+
+  /// No description provided for @export_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {name}.'**
+  String export_done(String name);
+
+  /// No description provided for @export_noFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one format.'**
+  String get export_noFormat;
+
+  /// No description provided for @fmt_appJson.
+  ///
+  /// In en, this message translates to:
+  /// **'ZAE Labeler JSON'**
+  String get fmt_appJson;
+
+  /// No description provided for @fmt_appJson_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'App format with everything; can be imported again.'**
+  String get fmt_appJson_desc;
+
+  /// No description provided for @fmt_csv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get fmt_csv;
+
+  /// No description provided for @fmt_csv_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'File name and label per row. Opens in Excel.'**
+  String get fmt_csv_desc;
+
+  /// No description provided for @fmt_jsonl.
+  ///
+  /// In en, this message translates to:
+  /// **'JSON Lines'**
+  String get fmt_jsonl;
+
+  /// No description provided for @fmt_jsonl_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'One item per line, handy for scripts.'**
+  String get fmt_jsonl_desc;
+
+  /// No description provided for @fmt_oneHotCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'One-hot CSV'**
+  String get fmt_oneHotCsv;
+
+  /// No description provided for @fmt_oneHotCsv_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'A 0/1 column per class, ready for training.'**
+  String get fmt_oneHotCsv_desc;
+
+  /// No description provided for @fmt_classFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder per class'**
+  String get fmt_classFolders;
+
+  /// No description provided for @fmt_classFolders_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Original files sorted into class folders, for image classification training.'**
+  String get fmt_classFolders_desc;
+
+  /// No description provided for @fmt_pairCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'Pairs CSV'**
+  String get fmt_pairCsv;
+
+  /// No description provided for @fmt_pairCsv_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference, compared file and relation per row.'**
+  String get fmt_pairCsv_desc;
+
+  /// No description provided for @fmt_maskPng.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask PNG'**
+  String get fmt_maskPng;
+
+  /// No description provided for @fmt_maskPng_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Masks at the original image size; pixel value = class number (see classes.csv).'**
+  String get fmt_maskPng_desc;
+
+  /// No description provided for @fmt_coco.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO JSON'**
+  String get fmt_coco;
+
+  /// No description provided for @fmt_coco_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO segmentation annotations (RLE).'**
+  String get fmt_coco_desc;
+
+  /// No description provided for @sync_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync'**
+  String get sync_title;
+
+  /// No description provided for @sync_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.'**
+  String get sync_desc;
+
+  /// No description provided for @sync_needSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to use cloud sync.'**
+  String get sync_needSignIn;
+
+  /// No description provided for @sync_now.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get sync_now;
+
+  /// No description provided for @sync_syncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get sync_syncing;
+
+  /// No description provided for @sync_lastSynced.
+  ///
+  /// In en, this message translates to:
+  /// **'Last synced {time}'**
+  String sync_lastSynced(String time);
+
+  /// No description provided for @sync_never.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get sync_never;
+
+  /// No description provided for @sync_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} projects have changes to upload'**
+  String sync_pending(int count);
+
+  /// No description provided for @sync_upToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to date'**
+  String get sync_upToDate;
+
+  /// No description provided for @sync_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed: {error}'**
+  String sync_failed(String error);
+
+  /// No description provided for @sync_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced'**
+  String get sync_done;
+
+  /// No description provided for @sync_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud sync is off'**
+  String get sync_off;
+
+  /// No description provided for @session_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get session_title;
+
+  /// No description provided for @session_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs you out after this long without using the app.'**
+  String get session_hint;
+
+  /// No description provided for @session_browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Until the browser closes'**
+  String get session_browser;
+
+  /// No description provided for @session_days1.
+  ///
+  /// In en, this message translates to:
+  /// **'1 day'**
+  String get session_days1;
+
+  /// No description provided for @session_days7.
+  ///
+  /// In en, this message translates to:
+  /// **'7 days'**
+  String get session_days7;
+
+  /// No description provided for @session_days30.
+  ///
+  /// In en, this message translates to:
+  /// **'30 days'**
+  String get session_days30;
+
+  /// No description provided for @session_forever.
+  ///
+  /// In en, this message translates to:
+  /// **'Until I sign out'**
+  String get session_forever;
+
+  /// No description provided for @session_clearOnSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this device\'s projects when signing out'**
+  String get session_clearOnSignOut;
+
+  /// No description provided for @session_clearHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.'**
+  String get session_clearHint;
+
+  /// No description provided for @session_clearNeedsSync.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on cloud sync to use this, so nothing is lost.'**
+  String get session_clearNeedsSync;
+
+  /// No description provided for @session_signOutSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.'**
+  String get session_signOutSyncFailed;
+
+  /// No description provided for @session_cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out and cleared this device\'s projects.'**
+  String get session_cleared;
+
+  /// No description provided for @data_linkFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a folder'**
+  String get data_linkFolder;
+
+  /// No description provided for @data_linkFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads files straight from a folder without copying (Chrome, Edge).'**
+  String get data_linkFolderHint;
+
+  /// No description provided for @data_filesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copies the files into this browser.'**
+  String get data_filesHint;
+
+  /// No description provided for @data_addUrls.
+  ///
+  /// In en, this message translates to:
+  /// **'Add URLs'**
+  String get data_addUrls;
+
+  /// No description provided for @data_urlsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data by URL'**
+  String get data_urlsTitle;
+
+  /// No description provided for @data_urlsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One http(s) address per line. The server must allow access from this site (CORS).'**
+  String get data_urlsHint;
+
+  /// No description provided for @data_added.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} items.'**
+  String data_added(int count);
+
+  /// No description provided for @folder_gateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access to the linked folder'**
+  String get folder_gateTitle;
+
+  /// No description provided for @folder_gateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This project reads files directly from a folder on your computer. After the browser restarts it asks for permission once more.'**
+  String get folder_gateBody;
+
+  /// No description provided for @folder_allow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow access'**
+  String get folder_allow;
+
+  /// No description provided for @folder_relink.
+  ///
+  /// In en, this message translates to:
+  /// **'Link the folder again'**
+  String get folder_relink;
+
+  /// No description provided for @folder_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.'**
+  String get folder_missing;
+
+  /// No description provided for @folder_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can\'t open linked folders. Use Chrome or Edge on a computer.'**
+  String get folder_unsupported;
+
+  /// No description provided for @folder_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without them'**
+  String get folder_continue;
+
+  /// No description provided for @folder_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get folder_ready;
+
+  /// No description provided for @folder_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked folder'**
+  String get folder_unknown;
 }
 
 class _AppLocalizationsDelegate
