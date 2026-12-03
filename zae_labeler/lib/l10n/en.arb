@@ -383,5 +383,72 @@
     "bbox_clearConfirm": "Remove every box on this item?",
     "shortcut_deleteBox": "Delete the selected box",
     "shortcut_deselect": "Deselect",
-    "shortcut_boxClass": "Set the class (also changes the selected box)"
+    "shortcut_boxClass": "Set the class (also changes the selected box)",
+    "review_title": "Review & stats",
+    "review_needsFix": "Needs fix",
+    "review_note": "Note",
+    "review_noteHint": "What needs fixing? (optional)",
+    "review_approved": "Approved",
+    "review_approve": "Approve",
+    "review_markNeedsFix": "Needs fix…",
+    "review_clear": "Clear mark",
+    "review_markTooltip": "Review mark",
+    "review_unreviewed": "Unreviewed",
+    "review_all": "All",
+    "review_overview": "Overview",
+    "review_classes": "Class distribution",
+    "review_items": "Items",
+    "review_itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+    "@review_itemsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_boxesCount": "{count, plural, =1{1 box} other{{count} boxes}}",
+    "@review_boxesCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_cellsCount": "{count, plural, =1{1 cell} other{{count} cells}}",
+    "@review_cellsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_unknownClass": "Not in the project's classes",
+    "review_allClasses": "All classes",
+    "review_search": "Search by name",
+    "review_noMatch": "No items match the filters.",
+    "review_approveShown": "Approve shown",
+    "review_approveShownConfirm": "Mark {count} labeled items in this list as approved?",
+    "@review_approveShownConfirm": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "review_nothingToApprove": "No labeled, unreviewed items in this list.",
+    "review_noLabel": "No label",
+    "review_reviewedOf": "{done} / {total} reviewed",
+    "@review_reviewedOf": {
+        "placeholders": {
+            "done": {},
+            "total": {}
+        }
+    },
+    "review_status": "Status",
+    "review_reviewFilter": "Review",
+    "review_clearFilters": "Clear filters",
+    "status_complete": "Done",
+    "status_warning": "Warning",
+    "status_incomplete": "Not done",
+    "shortcut_reviewApprove": "Mark approved (press again to clear)",
+    "shortcut_reviewNeedsFix": "Mark needs fix (press again to clear)",
+    "review_class": "Class"
 }

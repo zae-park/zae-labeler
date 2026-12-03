@@ -49,7 +49,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splashPage_guest_guide => '비회원 모드';
 
   @override
-  String get splashPage_guest_message => '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
+  String get splashPage_guest_message =>
+      '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
 
   @override
   String get splashPage_guest_cancel => '아뇨';
@@ -133,7 +134,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progressBar_warning => '경고';
 
   @override
-  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  ) {
     return '완료: $complete  |  주의: $warning  |  미완료: $incomplete';
   }
 
@@ -442,7 +447,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get account_localOnly => '프로젝트가 이 기기에만 저장됩니다.';
 
   @override
-  String get account_syncInfo => '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
+  String get account_syncInfo =>
+      '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
 
   @override
   String get account_signIn => '로그인';
@@ -496,10 +502,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_create => '프로젝트 만들기';
 
   @override
-  String get configPage_classHint => '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
+  String get configPage_classHint =>
+      '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
 
   @override
-  String get configPage_classOrderHint => '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
+  String get configPage_classOrderHint =>
+      '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
 
   @override
   String get configPage_noClasses => '아직 클래스가 없습니다.';
@@ -568,7 +576,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip => '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+  String get labeling_tip =>
+      '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
 
   @override
   String get common_gotIt => '확인';
@@ -669,7 +678,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sync_title => '클라우드 동기화';
 
   @override
-  String get sync_desc => '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
+  String get sync_desc =>
+      '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
 
   @override
   String get sync_needSignIn => '로그인하면 사용할 수 있습니다.';
@@ -732,13 +742,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get session_clearOnSignOut => '로그아웃할 때 이 기기의 프로젝트 지우기';
 
   @override
-  String get session_clearHint => '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
+  String get session_clearHint =>
+      '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
 
   @override
   String get session_clearNeedsSync => '데이터를 잃지 않도록 클라우드 동기화를 켜야 쓸 수 있습니다.';
 
   @override
-  String get session_signOutSyncFailed => '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
+  String get session_signOutSyncFailed =>
+      '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
 
   @override
   String get session_cleared => '로그아웃하고 이 기기의 프로젝트를 지웠습니다.';
@@ -778,4 +790,119 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shortcut_boxClass => '클래스 고르기(선택한 상자도 바뀜)';
+
+  @override
+  String get review_title => '검수·통계';
+
+  @override
+  String get review_needsFix => '수정 필요';
+
+  @override
+  String get review_note => '메모';
+
+  @override
+  String get review_noteHint => '무엇을 고쳐야 하나요? (선택)';
+
+  @override
+  String get review_approved => '확인됨';
+
+  @override
+  String get review_approve => '확인';
+
+  @override
+  String get review_markNeedsFix => '수정 필요…';
+
+  @override
+  String get review_clear => '표시 지우기';
+
+  @override
+  String get review_markTooltip => '검수 표시';
+
+  @override
+  String get review_unreviewed => '미검수';
+
+  @override
+  String get review_all => '전체';
+
+  @override
+  String get review_overview => '요약';
+
+  @override
+  String get review_classes => '클래스 분포';
+
+  @override
+  String get review_items => '항목';
+
+  @override
+  String review_itemsCount(int count) {
+    return '$count개 항목';
+  }
+
+  @override
+  String review_boxesCount(int count) {
+    return '상자 $count개';
+  }
+
+  @override
+  String review_cellsCount(int count) {
+    return '$count칸';
+  }
+
+  @override
+  String get review_unknownClass => '프로젝트 클래스 목록에 없음';
+
+  @override
+  String get review_allClasses => '모든 클래스';
+
+  @override
+  String get review_search => '이름으로 찾기';
+
+  @override
+  String get review_noMatch => '조건에 맞는 항목이 없습니다.';
+
+  @override
+  String get review_approveShown => '보이는 항목 확인';
+
+  @override
+  String review_approveShownConfirm(Object count) {
+    return '이 목록에서 라벨이 있는 $count개 항목을 확인으로 표시할까요?';
+  }
+
+  @override
+  String get review_nothingToApprove => '이 목록에 확인할(라벨 있고 검수 안 한) 항목이 없습니다.';
+
+  @override
+  String get review_noLabel => '라벨 없음';
+
+  @override
+  String review_reviewedOf(Object done, Object total) {
+    return '검수 $done / $total';
+  }
+
+  @override
+  String get review_status => '상태';
+
+  @override
+  String get review_reviewFilter => '검수';
+
+  @override
+  String get review_clearFilters => '필터 해제';
+
+  @override
+  String get status_complete => '완료';
+
+  @override
+  String get status_warning => '경고';
+
+  @override
+  String get status_incomplete => '미완료';
+
+  @override
+  String get shortcut_reviewApprove => '확인 표시(다시 누르면 해제)';
+
+  @override
+  String get shortcut_reviewNeedsFix => '수정 필요 표시(다시 누르면 해제)';
+
+  @override
+  String get review_class => '클래스';
 }

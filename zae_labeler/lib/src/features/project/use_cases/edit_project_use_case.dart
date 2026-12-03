@@ -123,7 +123,7 @@ class EditProjectUseCase {
         break;
     }
 
-    final np = _touch(p.copyWith(mode: mode));
+    final np = _touch(p.copyWith(mode: mode, review: policy == ModeChangePolicy.deleteAll ? ProjectReview.empty : null));
     return _save(np);
   }
 

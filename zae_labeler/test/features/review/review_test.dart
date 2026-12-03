@@ -1,0 +1,286 @@
+// test/features/review/review_test.dart
+//
+// 검수·통계: 검수 표시 저장 형식, 통계 계산, 필터, 화면 동작.
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
+import 'package:zae_labeler/src/features/review/logic/project_stats.dart';
+import 'package:zae_labeler/src/features/review/ui/review_page.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+
+import '../../support/in_memory_storage_helper.dart';
+
+final _t = DateTime(2026, 1, 1);
+
+Project _bboxProject({ProjectReview review = ProjectReview.empty}) => Project(
+  id: 'p',
+  name: 'Street',
+  mode: LabelingMode.boundingBox,
+  classes: const ['car', 'person'],
+  dataInfos: [for (var i = 0; i < 4; i++) DataInfo(id: 'd$i', fileName: 'img_$i.png')],
+  review: review,
+);
+
+List<LabelModel> _bboxLabels() => [
+  BoundingBoxLabelModel(
+    dataId: 'd0',
+    labeledAt: _t,
+    label: const [
+      BoundingBox(classLabel: 'car', x: .1, y: .1, w: .2, h: .2),
+      BoundingBox(classLabel: 'car', x: .5, y: .5, w: .2, h: .2),
+    ],
+  ),
+  BoundingBoxLabelModel(
+    dataId: 'd1',
+    labeledAt: _t,
+    label: const [BoundingBox(classLabel: 'person', x: .1, y: .1, w: .2, h: .2)],
+  ),
+  // 프로젝트에서 지운 클래스 → 경고
+  BoundingBoxLabelModel(
+    dataId: 'd2',
+    labeledAt: _t,
+    label: const [BoundingBox(classLabel: 'bus', x: .1, y: .1, w: .2, h: .2)],
+  ),
+];
+
+/// 편집 검증(파일 경로 필수)을 통과하도록 경로를 채웁니다.
+Project withPaths(Project p) => p.copyWith(
+  dataInfos: [for (final d in p.dataInfos) DataInfo(id: d.id, fileName: d.fileName, filePath: '/tmp/${d.fileName}')],
+);
+
+void main() {
+  group('ProjectReview 저장 형식', () {
+    test('상태별로 묶어 저장하고 그대로 읽는다', () {
+      final r = ProjectReview.empty
+          .set('b', const ReviewMark.approved())
+          .set('a', const ReviewMark.approved())
+          .set('c', const ReviewMark(ReviewStatus.needsFix, '박스가 큼'));
+      expect(r.toJson(), {
+        'approved': ['a', 'b'],
+        'needs_fix': {'c': '박스가 큼'},
+      });
+      final back = ProjectReview.fromJson(r.toJson());
+      expect(back['a'], const ReviewMark.approved());
+      expect(back['c'], const ReviewMark(ReviewStatus.needsFix, '박스가 큼'));
+      expect(back.set('a', null)['a'], isNull);
+    });
+
+    test('Project JSON: 표시가 없으면 review 키를 쓰지 않고(기존 문서와 동일), 있으면 왕복된다', () {
+      expect(_bboxProject().toJson().containsKey('review'), isFalse);
+      final p = _bboxProject(review: ProjectReview.empty.set('d1', const ReviewMark(ReviewStatus.needsFix, 'x')));
+      final back = Project.fromJson(p.toJson());
+      expect(back.review['d1']?.status, ReviewStatus.needsFix);
+      expect(back.copyWith(name: 'n').review['d1']?.note, 'x', reason: 'copyWith가 검수 표시를 유지');
+      expect(Project.fromJson({'id': 'x', 'name': 'x', 'mode': 'boundingBox'}).review.isEmpty, isTrue);
+    });
+  });
+
+  group('통계', () {
+    test('바운딩 박스: 상태·검수 수, 클래스별 항목 수와 상자 수, 프로젝트에 없는 클래스', () {
+      final review = ProjectReview.empty.set('d0', const ReviewMark.approved()).set('d2', const ReviewMark(ReviewStatus.needsFix));
+      final s = computeProjectStats(_bboxProject(review: review), _bboxLabels());
+      expect((s.total, s.complete, s.warning, s.incomplete), (4, 2, 1, 1));
+      expect((s.approved, s.needsFix, s.unreviewed, s.labeledUnreviewed), (1, 1, 2, 1));
+      final byName = {for (final c in s.classes) c.name: c};
+      expect((byName['car']!.items, byName['car']!.instances), (1, 2));
+      expect((byName['person']!.items, byName['person']!.instances), (1, 1));
+      expect(byName['bus']!.unknown, isTrue);
+      expect(s.classes.map((c) => c.name), ['car', 'person', 'bus'], reason: '프로젝트 순서 다음에 모르는 클래스');
+      expect(s.items[0].counts, {'car': 2});
+    });
+
+    test('다중 분류: 항목마다 클래스 하나씩 센다', () {
+      final p = Project(
+        id: 'm',
+        name: 'm',
+        mode: LabelingMode.multiClassification,
+        classes: const ['a', 'b'],
+        dataInfos: const [
+          DataInfo(id: 'x', fileName: 'x'),
+          DataInfo(id: 'y', fileName: 'y'),
+        ],
+      );
+      final s = computeProjectStats(p, [
+        MultiClassificationLabelModel(dataId: 'x', labeledAt: _t, label: const {'a', 'b'}),
+        MultiClassificationLabelModel(dataId: 'y', labeledAt: _t, label: const {'a'}),
+      ]);
+      expect({for (final c in s.classes) c.name: c.items}, {'a': 2, 'b': 1});
+      expect(s.complete, 2);
+    });
+
+    test('교차 분류: 쌍 단위(이름은 a ↔ b, 키는 pairId)', () {
+      final p = Project(
+        id: 'c',
+        name: 'c',
+        mode: LabelingMode.crossClassification,
+        classes: const ['same', 'diff'],
+        dataInfos: const [
+          DataInfo(id: 'x', fileName: 'X'),
+          DataInfo(id: 'y', fileName: 'Y'),
+          DataInfo(id: 'z', fileName: 'Z'),
+        ],
+      );
+      final s = computeProjectStats(p, [
+        CrossClassificationLabelModel(
+          dataId: 'x_y',
+          labeledAt: _t,
+          label: const CrossDataPair(sourceId: 'x', targetId: 'y', relation: 'same'),
+        ),
+      ]);
+      expect(s.total, 3);
+      expect(s.items.first.name, 'X ↔ Y');
+      expect(s.items.first.id, 'x_y');
+      expect(s.items.first.classes, {'same'});
+      expect(s.complete, 1);
+    });
+
+    test('필터: 상태·검수·클래스·이름', () {
+      final review = ProjectReview.empty.set('d1', const ReviewMark(ReviewStatus.needsFix));
+      final items = computeProjectStats(_bboxProject(review: review), _bboxLabels()).items;
+      List<String> ids(List<ReviewItem> l) => [for (final i in l) i.id];
+      expect(ids(filterReviewItems(items, status: StatusFilter.incomplete)), ['d3']);
+      expect(ids(filterReviewItems(items, status: StatusFilter.warning)), ['d2']);
+      expect(ids(filterReviewItems(items, review: ReviewFilter.needsFix)), ['d1']);
+      expect(ids(filterReviewItems(items, review: ReviewFilter.unreviewed, classFilter: 'car')), ['d0']);
+      expect(ids(filterReviewItems(items, query: 'IMG_2')), ['d2']);
+    });
+  });
+
+  group('검수 표시 저장', () {
+    test('setReviewMark/setReviewMarks는 프로젝트 정보로 저장되고, 모드를 바꾸면 지워진다', () async {
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final storage = InMemoryStorageHelper()..projects = [_bboxProject()];
+      final c = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+      );
+      addTearDown(c.dispose);
+      await c.read(projectListProvider.future);
+      final n = c.read(projectListProvider.notifier);
+
+      await n.setReviewMark('p', 'd0', const ReviewMark(ReviewStatus.needsFix, 'fix'));
+      await n.setReviewMarks('p', {'d1': const ReviewMark.approved(), 'd2': const ReviewMark.approved()});
+      final saved = (await storage.loadProjectList()).single.review;
+      expect(saved['d0']?.note, 'fix');
+      expect(saved['d2']?.status, ReviewStatus.approved);
+
+      final edited = await c
+          .read(projectUseCasesProvider)
+          .editor
+          .changeMode(withPaths((await storage.loadProjectList()).single), LabelingMode.singleClassification);
+      expect(edited.review.isEmpty, isTrue);
+    });
+  });
+
+  group('화면', () {
+    late ProviderContainer c;
+    late InMemoryStorageHelper storage;
+
+    Future<void> pump(WidgetTester tester, Widget home) async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({'labeling_tip_seen': true});
+      final prefs = await SharedPreferences.getInstance();
+      storage = InMemoryStorageHelper()
+        ..projects = [_bboxProject()]
+        ..seed('p', _bboxLabels());
+      c = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+      );
+      addTearDown(c.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: home,
+          ),
+        ),
+      );
+      for (var i = 0; i < 10; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump();
+      }
+    }
+
+    testWidgets('요약·클래스 분포·목록을 보여주고, 수정 필요 표시와 필터가 동작한다', (tester) async {
+      await pump(tester, const ReviewPage(projectId: 'p'));
+      expect(find.text('Review & stats'), findsOneWidget);
+      expect(find.text('img_0.png'), findsOneWidget);
+      expect(find.text('car ×2'), findsOneWidget);
+      expect(find.text('1 item · 2 boxes'), findsOneWidget);
+      expect(find.text('No label'), findsOneWidget);
+
+      // img_1에 수정 필요(메모) 표시
+      final row = find.ancestor(of: find.text('img_1.png'), matching: find.byType(ListTile));
+      await tester.tap(find.descendant(of: row, matching: find.byIcon(Icons.outlined_flag)));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).last, 'person box too loose');
+      await tester.tap(find.widgetWithText(FilledButton, 'OK'));
+      await tester.pumpAndSettle();
+      expect(find.text('person box too loose'), findsOneWidget);
+      expect((await storage.loadProjectList()).single.review['d1']?.note, 'person box too loose');
+
+      // 수정 필요 칩 → 그 항목만
+      await tester.tap(find.widgetWithText(FilterChip, 'Needs fix  1'));
+      await tester.pumpAndSettle();
+      expect(find.text('img_0.png'), findsNothing);
+      expect(find.text('img_1.png'), findsOneWidget);
+
+      // 필터 해제 후 보이는 항목 모두 확인 → 라벨 있고 검수 안 한 d0, d2
+      await tester.tap(find.text('Clear filters'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Approve shown'));
+      await tester.pumpAndSettle();
+      expect(find.text('Mark 2 labeled items in this list as approved?'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Approve'));
+      await tester.pumpAndSettle();
+      final review = (await storage.loadProjectList()).single.review;
+      expect(review['d0']?.status, ReviewStatus.approved);
+      expect(review['d2']?.status, ReviewStatus.approved);
+      expect(review['d1']?.status, ReviewStatus.needsFix, reason: '이미 표시한 항목은 그대로');
+      expect(review['d3'], isNull, reason: '라벨 없는 항목은 확인하지 않음');
+    });
+
+    testWidgets('라벨링 화면: 지정한 위치로 열고, A/F 키로 검수 표시를 토글한다', (tester) async {
+      await pump(tester, LabelingPage(project: _bboxProject(), initialIndex: 2));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('3 / 4'), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.approved);
+      expect(find.byIcon(Icons.verified), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.needsFix);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d2'], isNull);
+    });
+  });
+}

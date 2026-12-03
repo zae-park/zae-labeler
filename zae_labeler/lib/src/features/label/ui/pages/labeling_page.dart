@@ -11,18 +11,36 @@ import '../../providers/labeling_providers.dart';
 /// 라벨링 진입 페이지.
 /// VM 생성·초기화·dispose는 [labelingViewModelProvider]가 담당하고,
 /// 이 페이지는 상태(로딩/에러/데이터)에 따라 모드별 페이지를 보여주기만 합니다.
-class LabelingPage extends ConsumerWidget {
+class LabelingPage extends ConsumerStatefulWidget {
   final Project project;
 
-  const LabelingPage({super.key, required this.project});
+  /// 처음 열 위치(검수 화면에서 항목을 눌러 들어올 때). 없으면 첫 항목.
+  final int? initialIndex;
+
+  const LabelingPage({super.key, required this.project, this.initialIndex});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<LabelingPage> createState() => _LabelingPageState();
+}
+
+class _LabelingPageState extends ConsumerState<LabelingPage> {
+  bool _jumped = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final project = widget.project;
     final provider = labelingViewModelProvider(project);
     final state = ref.watch(provider);
 
     return state.when(
-      data: (vm) => labelingModeSpecFor(project.mode).buildPage(vm),
+      data: (vm) {
+        final target = widget.initialIndex;
+        if (!_jumped && target != null && target > 0 && target < vm.totalCount) {
+          _jumped = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) => vm.jumpTo(target));
+        }
+        return labelingModeSpecFor(project.mode).buildPage(vm);
+      },
       loading: () => const Scaffold(body: Center(child: CircularProgressIndicator())),
       error: (error, stack) {
         debugPrint('❌ Labeling init error: $error\n$stack');

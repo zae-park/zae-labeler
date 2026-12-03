@@ -262,6 +262,9 @@ abstract class LabelingViewModel extends ChangeNotifier {
   /// 진행 표시줄에 보일 현재 항목 이름.
   String get currentItemName => dataManager.isEmpty ? '' : dataManager.currentInfo.fileName;
 
+  /// 현재 탐색 단위의 id(라벨·검수 표시의 키). 교차 분류는 pairId.
+  String get currentItemId => dataManager.isEmpty ? '' : dataManager.currentInfo.id;
+
   // ──────────────────────────────────────────────────────────────────────────
   // Data / Render
   // ──────────────────────────────────────────────────────────────────────────
