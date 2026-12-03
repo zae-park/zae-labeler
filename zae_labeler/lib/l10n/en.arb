@@ -371,5 +371,28 @@
     "session_clearHint": "Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.",
     "session_clearNeedsSync": "Turn on cloud sync to use this, so nothing is lost.",
     "session_signOutSyncFailed": "Couldn't upload your changes, so you are still signed in and nothing was cleared.",
-    "session_cleared": "Signed out and cleared this device's projects."
+    "session_cleared": "Signed out and cleared this device's projects.",
+    "data_linkFolder": "Link a folder",
+    "data_linkFolderHint": "Reads files straight from a folder without copying (Chrome, Edge).",
+    "data_filesHint": "Copies the files into this browser.",
+    "data_addUrls": "Add URLs",
+    "data_urlsTitle": "Add data by URL",
+    "data_urlsHint": "One http(s) address per line. The server must allow access from this site (CORS).",
+    "data_added": "Added {count} items.",
+    "@data_added": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "folder_gateTitle": "Allow access to the linked folder",
+    "folder_gateBody": "This project reads files directly from a folder on your computer. After the browser restarts it asks for permission once more.",
+    "folder_allow": "Allow access",
+    "folder_relink": "Link the folder again",
+    "folder_missing": "This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.",
+    "folder_unsupported": "This browser can't open linked folders. Use Chrome or Edge on a computer.",
+    "folder_continue": "Continue without them",
+    "folder_ready": "Ready",
+    "folder_unknown": "Linked folder"
 }

@@ -754,4 +754,58 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get session_cleared => '로그아웃하고 이 기기의 프로젝트를 지웠습니다.';
+
+  @override
+  String get data_linkFolder => '폴더 연결';
+
+  @override
+  String get data_linkFolderHint => '복사하지 않고 폴더에서 바로 읽습니다(크롬·엣지).';
+
+  @override
+  String get data_filesHint => '파일을 이 브라우저에 복사해 둡니다.';
+
+  @override
+  String get data_addUrls => 'URL로 추가';
+
+  @override
+  String get data_urlsTitle => 'URL로 데이터 추가';
+
+  @override
+  String get data_urlsHint =>
+      '한 줄에 http(s) 주소 하나. 서버가 이 사이트의 접근을 허용(CORS)해야 합니다.';
+
+  @override
+  String data_added(int count) {
+    return '$count개를 추가했습니다.';
+  }
+
+  @override
+  String get folder_gateTitle => '연결한 폴더 접근 허용';
+
+  @override
+  String get folder_gateBody =>
+      '이 프로젝트는 컴퓨터의 폴더에서 파일을 바로 읽습니다. 브라우저를 다시 열면 접근 허용을 한 번 더 묻습니다.';
+
+  @override
+  String get folder_allow => '접근 허용';
+
+  @override
+  String get folder_relink => '폴더 다시 연결';
+
+  @override
+  String get folder_missing =>
+      '이 브라우저에는 이 폴더의 연결 기록이 없습니다(다른 기기에서 만든 프로젝트 등). 같은 폴더를 다시 골라 주세요.';
+
+  @override
+  String get folder_unsupported =>
+      '이 브라우저는 연결한 폴더를 열 수 없습니다. 컴퓨터의 크롬이나 엣지를 사용해 주세요.';
+
+  @override
+  String get folder_continue => '그대로 계속';
+
+  @override
+  String get folder_ready => '준비됨';
+
+  @override
+  String get folder_unknown => '연결한 폴더';
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:http/http.dart' as http;
 
 import 'package:archive/archive.dart';
@@ -10,6 +11,7 @@ import 'package:archive/archive.dart';
 import 'interface_storage_helper.dart';
 import '../web/browser.dart' as browser;
 import '../files/local_file_store_factory.dart';
+import '../folder/folder_access.dart';
 
 import 'package:idb_shim/idb_browser.dart' show idbFactoryBrowser;
 
@@ -40,10 +42,16 @@ class StorageHelperImpl implements StorageHelperInterface {
 
   /// 프로젝트 목록·라벨이 있는 로컬 저장소. 처음 필요할 때 한 번 엽니다.
   Future<WebLocalStore>? _localStore;
-  Future<WebLocalStore> get _store => _localStore ??= openWebLocalStore(
-    idb: IdbWebLocalStore(idbFactoryBrowser),
-    fallback: KeyValueWebLocalStore(LocalStorageBackend(), prefix: _kPrefix),
-  );
+  Future<WebLocalStore> get _store => _localStore ??= _open();
+
+  Future<WebLocalStore> _open() {
+    // 처음 저장소를 열 때 한 번, 데이터를 지우지 말아 달라고 브라우저에 요청합니다(결과와 상관없이 진행).
+    browser.requestPersistentStorage().then((ok) => debugPrint('[WebStorage] persistent storage: $ok'));
+    return openWebLocalStore(
+      idb: IdbWebLocalStore(idbFactoryBrowser),
+      fallback: KeyValueWebLocalStore(LocalStorageBackend(), prefix: _kPrefix),
+    );
+  }
 
   /// 데이터 파일 원본이 보관된 브라우저 IndexedDB (로컬 우선)
   final LocalFileStore _files;
@@ -259,6 +267,10 @@ class StorageHelperImpl implements StorageHelperInterface {
     }
 
     final path = info.filePath?.trim();
+    if (parseFolderPath(path) case (final folderId, final rel)) {
+      final bytes = await defaultFolderAccess.readFile(folderId, rel);
+      if (bytes != null) return bytes;
+    }
     if (path != null && path.startsWith('http')) {
       final resp = await http.get(Uri.parse(path));
       if (resp.statusCode == 200) return resp.bodyBytes;

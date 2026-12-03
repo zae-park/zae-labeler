@@ -21,6 +21,7 @@ import '../../features/project/repository/project_repository.dart';
 import '../../features/project/use_cases/edit_project_use_case.dart';
 import '../../features/project/use_cases/project_use_cases.dart';
 import '../../platform_helpers/files/local_file_store_factory.dart';
+import '../../platform_helpers/folder/folder_access.dart';
 import '../../platform_helpers/pickers/data_info_picker.dart';
 import '../../platform_helpers/share/interface_share_helper.dart';
 import '../../platform_helpers/storage/interface_storage_helper.dart';
@@ -59,6 +60,9 @@ final storageHelperProvider = Provider<StorageHelperInterface>(
 
 /// 아직 클라우드에 올리지 않은 변경 목록.
 final syncTrackerProvider = Provider<SyncTracker>((ref) => SyncTracker(ref.watch(sharedPreferencesProvider)));
+
+/// 연결한 폴더에서 파일을 바로 읽기(웹: 크롬·엣지). 다른 플랫폼은 지원 안 함.
+final folderAccessProvider = Provider<FolderAccess>((ref) => defaultFolderAccess);
 
 /// 데이터 파일 원본을 보관하는 기기 내 저장소(웹: IndexedDB, 데스크톱: 앱 데이터 폴더). 클라우드로 올리지 않습니다.
 final localFileStoreProvider = Provider<LocalFileStore>((ref) => defaultLocalFileStore);
