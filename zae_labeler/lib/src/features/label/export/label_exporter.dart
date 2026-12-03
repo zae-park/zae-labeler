@@ -37,8 +37,11 @@ enum ExportFormat {
   /// 인덱스 마스크 PNG: 픽셀 값 = 클래스 번호(0 = 배경)
   maskPng,
 
-  /// COCO JSON (RLE 세그멘테이션)
+  /// COCO JSON (세그멘테이션: RLE, 바운딩 박스: bbox)
   coco,
+
+  /// YOLO: 이미지마다 `클래스번호 cx cy w h`(비율) .txt + classes.txt (바운딩 박스)
+  yolo,
 }
 
 extension ExportFormatInfo on ExportFormat {
@@ -46,17 +49,19 @@ extension ExportFormatInfo on ExportFormat {
   bool supports(LabelingMode mode) => switch (this) {
     ExportFormat.appJson => true,
     ExportFormat.csv || ExportFormat.jsonl => mode != LabelingMode.singleClassSegmentation && mode != LabelingMode.multiClassSegmentation,
+    ExportFormat.yolo => mode == LabelingMode.boundingBox,
     ExportFormat.oneHotCsv => mode == LabelingMode.singleClassification || mode == LabelingMode.multiClassification,
     ExportFormat.classFolders => mode == LabelingMode.singleClassification,
     ExportFormat.pairCsv => mode == LabelingMode.crossClassification,
-    ExportFormat.maskPng || ExportFormat.coco => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation,
+    ExportFormat.maskPng => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation,
+    ExportFormat.coco => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation || mode == LabelingMode.boundingBox,
   };
 
   /// 원본 데이터 파일이 반드시 필요한 형식(폴더에 파일을 넣음).
   bool get embedsData => this == ExportFormat.classFolders;
 
   /// 원본 이미지 크기를 알면 더 정확해지는 형식(없으면 격자 크기로).
-  bool get usesImageSize => this == ExportFormat.maskPng || this == ExportFormat.coco;
+  bool get usesImageSize => this == ExportFormat.maskPng || this == ExportFormat.coco || this == ExportFormat.csv;
 }
 
 /// 모드별로 쓸 수 있는 형식(표시 순서).
@@ -70,6 +75,7 @@ ExportFormat defaultExportFormat(LabelingMode mode) => switch (mode) {
   LabelingMode.singleClassification || LabelingMode.multiClassification => ExportFormat.csv,
   LabelingMode.crossClassification => ExportFormat.pairCsv,
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => ExportFormat.maskPng,
+  LabelingMode.boundingBox => ExportFormat.coco,
 };
 
 class ExportOptions {
@@ -174,6 +180,7 @@ class LabelExporter {
     if (v is Set) return v.isNotEmpty;
     if (v is CrossDataPair) return v.relation.isNotEmpty;
     if (v is SegmentationData) return v.isNotEmpty;
+    if (v is List) return v.isNotEmpty;
     return true;
   }
 
@@ -231,8 +238,9 @@ class LabelExporter {
     return {'labels.json': _text(const JsonEncoder.withIndent('  ').convert(doc))};
   }
 
-  Map<String, Uint8List> _csv(bool labeledOnly) {
+  Future<Map<String, Uint8List>> _csv(bool labeledOnly) async {
     if (project.mode == LabelingMode.crossClassification) return _pairCsv(labeledOnly, fileName: 'labels.csv');
+    if (project.mode == LabelingMode.boundingBox) return _boxCsv(labeledOnly);
     final multi = project.mode == LabelingMode.multiClassification;
     return {
       'labels.csv': _csvBytes([
@@ -244,7 +252,16 @@ class LabelExporter {
 
   Map<String, Uint8List> _jsonl(bool labeledOnly) {
     final lines = <String>[];
-    if (project.mode == LabelingMode.crossClassification) {
+    if (project.mode == LabelingMode.boundingBox) {
+      for (final (d, m) in _items(labeledOnly)) {
+        lines.add(
+          jsonEncode({
+            'file_name': nameOf(d.id),
+            'boxes': [for (final b in _boxesOf(m)) b.toJson()],
+          }),
+        );
+      }
+    } else if (project.mode == LabelingMode.crossClassification) {
       for (final p in _pairs(labeledOnly)) {
         lines.add(jsonEncode({'source': nameOf(p.sourceId), 'target': nameOf(p.targetId), 'relation': p.relation}));
       }
@@ -372,6 +389,7 @@ class LabelExporter {
   }
 
   Future<Map<String, Uint8List>> _coco(bool labeledOnly) async {
+    if (project.mode == LabelingMode.boundingBox) return _cocoBoxes(labeledOnly);
     final images = <Map<String, dynamic>>[];
     final annotations = <Map<String, dynamic>>[];
     var imageId = 0;
@@ -423,20 +441,119 @@ class LabelExporter {
 
   Future<Map<String, Uint8List>> _filesFor(ExportFormat f, bool labeledOnly) async => switch (f) {
     ExportFormat.appJson => _appJson(labeledOnly),
-    ExportFormat.csv => _csv(labeledOnly),
+    ExportFormat.csv => await _csv(labeledOnly),
     ExportFormat.jsonl => _jsonl(labeledOnly),
     ExportFormat.oneHotCsv => _oneHotCsv(labeledOnly),
     ExportFormat.classFolders => await _classFolders(),
     ExportFormat.pairCsv => _pairCsv(labeledOnly),
     ExportFormat.maskPng => await _maskPng(labeledOnly),
     ExportFormat.coco => await _coco(labeledOnly),
+    ExportFormat.yolo => _yolo(labeledOnly),
   };
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 바운딩 박스
+  // ───────────────────────────────────────────────────────────────────────────
+
+  static List<BoundingBox> _boxesOf(LabelModel? m) => m is BoundingBoxLabelModel ? m.boxes : const [];
+
+  /// 클래스 번호(0부터): 프로젝트 클래스 순서, 프로젝트에 없는 클래스는 뒤에.
+  late final List<String> _boxClasses = () {
+    final list = [...project.classes];
+    for (final m in labels.values) {
+      for (final b in _boxesOf(m)) {
+        if (!list.contains(b.classLabel)) list.add(b.classLabel);
+      }
+    }
+    return list;
+  }();
+
+  /// 원본 이미지 크기(모르면 null).
+  Future<(int, int)?> _imageSize(DataInfo d) async {
+    final b = await _bytes(d);
+    final s = b == null ? null : imageSizeOf(b);
+    return (s == null || s.$1 <= 0 || s.$2 <= 0) ? null : s;
+  }
+
+  /// 소수 2자리까지, 정수면 정수로.
+  static String _num(double v) {
+    final r = (v * 100).roundToDouble() / 100;
+    if (r == r.roundToDouble()) return r.toStringAsFixed(0);
+    return r.toStringAsFixed(2).replaceFirst(RegExp(r'0$'), '');
+  }
+
+  /// 상자마다 한 줄. 이미지 크기를 알면 픽셀 좌표, 모르면 비율(0~1) 좌표와 빈 크기 칸.
+  Future<Map<String, Uint8List>> _boxCsv(bool labeledOnly) async {
+    final rows = <List<String>>[
+      ['file_name', 'class', 'x_min', 'y_min', 'x_max', 'y_max', 'image_width', 'image_height'],
+    ];
+    for (final (d, m) in _items(labeledOnly)) {
+      final size = await _imageSize(d);
+      final boxes = _boxesOf(m);
+      if (boxes.isEmpty) rows.add([nameOf(d.id), '', '', '', '', '', '${size?.$1 ?? ''}', '${size?.$2 ?? ''}']);
+      for (final b in boxes) {
+        final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
+        rows.add([nameOf(d.id), b.classLabel, _num(b.x * w), _num(b.y * h), _num(b.right * w), _num(b.bottom * h), '${size?.$1 ?? ''}', '${size?.$2 ?? ''}']);
+      }
+    }
+    return {'labels.csv': _csvBytes(rows)};
+  }
+
+  /// YOLO: `labels/<이미지 이름>.txt`에 `클래스번호 cx cy w h`(비율, 소수 6자리) + `classes.txt`.
+  Map<String, Uint8List> _yolo(bool labeledOnly) {
+    final out = <String, Uint8List>{};
+    for (final (d, m) in _items(labeledOnly)) {
+      final lines = [
+        for (final b in _boxesOf(m))
+          '${_boxClasses.indexOf(b.classLabel)} ${(b.x + b.w / 2).toStringAsFixed(6)} ${(b.y + b.h / 2).toStringAsFixed(6)} ${b.w.toStringAsFixed(6)} ${b.h.toStringAsFixed(6)}',
+      ];
+      out['labels/${_stem(nameOf(d.id))}.txt'] = _text(lines.isEmpty ? '' : '${lines.join('\n')}\n');
+    }
+    out['classes.txt'] = _text('${_boxClasses.join('\n')}\n');
+    return out;
+  }
+
+  /// COCO: 상자마다 bbox [x, y, w, h](픽셀), area. 이미지 크기를 모르면 width/height 0, 좌표는 비율.
+  Future<Map<String, Uint8List>> _cocoBoxes(bool labeledOnly) async {
+    final images = <Map<String, dynamic>>[];
+    final annotations = <Map<String, dynamic>>[];
+    var imageId = 0;
+    var annId = 0;
+    for (final (d, m) in _items(labeledOnly)) {
+      final size = await _imageSize(d);
+      final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
+      images.add({'id': ++imageId, 'file_name': nameOf(d.id), 'width': size?.$1 ?? 0, 'height': size?.$2 ?? 0});
+      for (final b in _boxesOf(m)) {
+        final bw = b.w * w, bh = b.h * h;
+        annotations.add({
+          'id': ++annId,
+          'image_id': imageId,
+          'category_id': _boxClasses.indexOf(b.classLabel) + 1,
+          'bbox': [_round(b.x * w), _round(b.y * h), _round(bw), _round(bh)],
+          'area': _round(bw * bh),
+          'iscrowd': 0,
+        });
+      }
+    }
+    final doc = {
+      'info': {'description': project.name, 'date_created': _now.toIso8601String(), 'version': '1.0', 'contributor': 'ZAE Labeler'},
+      'images': images,
+      'annotations': annotations,
+      'categories': [
+        for (var i = 0; i < _boxClasses.length; i++) {'id': i + 1, 'name': _boxClasses[i], 'supercategory': ''},
+      ],
+    };
+    return {'annotations_coco.json': _text(jsonEncode(doc))};
+  }
+
+  static num _round(double v) => (v * 100).roundToDouble() / 100;
 
   static String _mimeOf(String name) => switch (name.split('.').last) {
     'csv' => 'text/csv',
     'json' => 'application/json',
     'jsonl' => 'application/x-ndjson',
     'png' => 'image/png',
+    'txt' => 'text/plain',
     _ => 'application/octet-stream',
   };
 

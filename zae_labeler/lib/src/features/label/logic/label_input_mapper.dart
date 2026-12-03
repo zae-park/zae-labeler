@@ -24,6 +24,8 @@ abstract class LabelInputMapper {
         return SingleSegmentationInputMapper();
       case LabelingMode.multiClassSegmentation:
         return MultiSegmentationInputMapper();
+      case LabelingMode.boundingBox:
+        return BoundingBoxInputMapper();
     }
   }
 }
@@ -78,5 +80,16 @@ class MultiSegmentationInputMapper extends LabelInputMapper {
       throw ArgumentError('Expected SegmentationData for Multi Segmentation');
     }
     return MultiClassSegmentationLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: labelData);
+  }
+}
+
+/// 바운딩 박스: List<BoundingBox>
+class BoundingBoxInputMapper extends LabelInputMapper {
+  @override
+  LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
+    if (labelData is! Iterable<BoundingBox>) {
+      throw ArgumentError('Expected Iterable<BoundingBox> for BoundingBox');
+    }
+    return BoundingBoxLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
   }
 }

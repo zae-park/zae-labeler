@@ -5,5 +5,6 @@ export 'base_label_model.dart';
 export 'classification_label_model.dart';
 export 'segmentation_data.dart';
 export 'segmentation_label_model.dart';
+export 'bounding_box_label_model.dart';
 export 'label_factory.dart';
 export 'label_model_converter.dart';

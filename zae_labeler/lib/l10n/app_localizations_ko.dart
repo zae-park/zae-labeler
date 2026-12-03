@@ -49,8 +49,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splashPage_guest_guide => '비회원 모드';
 
   @override
-  String get splashPage_guest_message =>
-      '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
+  String get splashPage_guest_message => '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
 
   @override
   String get splashPage_guest_cancel => '아뇨';
@@ -134,11 +133,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progressBar_warning => '경고';
 
   @override
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  ) {
+  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
     return '완료: $complete  |  주의: $warning  |  미완료: $incomplete';
   }
 
@@ -447,8 +442,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get account_localOnly => '프로젝트가 이 기기에만 저장됩니다.';
 
   @override
-  String get account_syncInfo =>
-      '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
+  String get account_syncInfo => '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
 
   @override
   String get account_signIn => '로그인';
@@ -502,12 +496,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_create => '프로젝트 만들기';
 
   @override
-  String get configPage_classHint =>
-      '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
+  String get configPage_classHint => '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
 
   @override
-  String get configPage_classOrderHint =>
-      '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
+  String get configPage_classOrderHint => '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
 
   @override
   String get configPage_noClasses => '아직 클래스가 없습니다.';
@@ -576,8 +568,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip =>
-      '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+  String get labeling_tip => '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
 
   @override
   String get common_gotIt => '확인';
@@ -636,7 +627,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '파일명과 라벨을 한 줄씩. 엑셀에서 열립니다.';
+  String get fmt_csv_desc => '항목마다 한 줄(바운딩 박스는 상자마다). 엑셀에서 열립니다.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -672,14 +663,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO 형식 세그멘테이션 주석(RLE).';
+  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 바운딩 박스는 상자.';
 
   @override
   String get sync_title => '클라우드 동기화';
 
   @override
-  String get sync_desc =>
-      '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
+  String get sync_desc => '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
 
   @override
   String get sync_needSignIn => '로그인하면 사용할 수 있습니다.';
@@ -742,16 +732,50 @@ class AppLocalizationsKo extends AppLocalizations {
   String get session_clearOnSignOut => '로그아웃할 때 이 기기의 프로젝트 지우기';
 
   @override
-  String get session_clearHint =>
-      '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
+  String get session_clearHint => '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
 
   @override
   String get session_clearNeedsSync => '데이터를 잃지 않도록 클라우드 동기화를 켜야 쓸 수 있습니다.';
 
   @override
-  String get session_signOutSyncFailed =>
-      '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
+  String get session_signOutSyncFailed => '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
 
   @override
   String get session_cleared => '로그아웃하고 이 기기의 프로젝트를 지웠습니다.';
+
+  @override
+  String get mode_boundingBox => '바운딩 박스';
+
+  @override
+  String get mode_desc_boundingBox => '객체에 사각형을 그리고 클래스를 붙입니다.';
+
+  @override
+  String get fmt_yolo => 'YOLO';
+
+  @override
+  String get fmt_yolo_desc => '이미지마다 .txt(클래스 번호와 상자 중심·크기 비율)와 classes.txt.';
+
+  @override
+  String get bbox_boxes => '상자';
+
+  @override
+  String get bbox_hint => '끌어서 그리기 · 상자를 눌러 선택 · 모서리를 끌어 크기 조절';
+
+  @override
+  String get bbox_noBoxes => '아직 상자가 없습니다. 이미지 위를 끌어서 그려 보세요.';
+
+  @override
+  String get bbox_clear => '상자 모두 지우기';
+
+  @override
+  String get bbox_clearConfirm => '이 항목의 상자를 모두 지울까요?';
+
+  @override
+  String get shortcut_deleteBox => '선택한 상자 지우기';
+
+  @override
+  String get shortcut_deselect => '선택 해제';
+
+  @override
+  String get shortcut_boxClass => '클래스 고르기(선택한 상자도 바뀜)';
 }

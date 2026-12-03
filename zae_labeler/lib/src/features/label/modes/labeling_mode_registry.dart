@@ -6,10 +6,12 @@ import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
 
+import '../ui/pages/sub_pages/bounding_box_labeling_page.dart';
 import '../ui/pages/sub_pages/classification_labeling_page.dart';
 import '../ui/pages/sub_pages/cross_classification_labeling_page.dart';
 import '../ui/pages/sub_pages/segmentation_labeling_page.dart';
 import '../use_cases/label_use_cases.dart';
+import '../view_models/bounding_box_labeling_view_model.dart';
 import '../view_models/classification_labeling_view_model.dart';
 import '../view_models/labeling_view_model.dart';
 import '../view_models/segmentation_labeling_view_model.dart';
@@ -59,9 +61,15 @@ final _segmentation = LabelingModeSpec<SegmentationLabelingViewModel>(
   page: (vm) => SegmentationLabelingPage(viewModel: vm),
 );
 
+final _boundingBox = LabelingModeSpec<BoundingBoxLabelingViewModel>(
+  create: (d) => BoundingBoxLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files),
+  page: (vm) => BoundingBoxLabelingPage(viewModel: vm),
+);
+
 /// 모드 → spec. 모든 모드 분기는 여기 한 곳에서만 일어납니다.
 LabelingModeSpec labelingModeSpecFor(LabelingMode mode) => switch (mode) {
   LabelingMode.singleClassification || LabelingMode.multiClassification => _classification,
   LabelingMode.crossClassification => _crossClassification,
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => _segmentation,
+  LabelingMode.boundingBox => _boundingBox,
 };

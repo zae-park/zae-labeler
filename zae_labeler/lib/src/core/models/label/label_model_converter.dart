@@ -5,6 +5,7 @@ import 'label_types.dart';
 import 'base_label_model.dart';
 import 'classification_label_model.dart';
 import 'segmentation_label_model.dart';
+import 'bounding_box_label_model.dart';
 
 /// ✅ LabelModelConverter
 /// - 모델 ↔ JSON 변환을 담당 (레거시 입력도 안전하게 수용)
@@ -54,6 +55,9 @@ class LabelModelConverter {
 
       case LabelingMode.multiClassSegmentation:
         return MultiClassSegmentationLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
+
+      case LabelingMode.boundingBox:
+        return BoundingBoxLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
     }
   }
 
@@ -75,17 +79,13 @@ class LabelModelConverter {
       normalized['label_data'] = Map<String, dynamic>.from(raw['label_data'] as Map);
     } else if (raw['labels'] is List) {
       // 다중 분류 레거시: labels가 배열
-      normalized['label_data'] = {
-        'labels': List<String>.from((raw['labels'] as List).map((e) => e.toString())),
-      };
+      normalized['label_data'] = {'labels': List<String>.from((raw['labels'] as List).map((e) => e.toString()))};
     } else if (raw['label'] is String) {
       // 단일 분류 레거시: label이 문자열
       normalized['label_data'] = {'label': raw['label']};
     } else if (raw['label'] is List) {
       // 일부 레거시 구현에서 multi를 label(List)로 저장했을 수 있음 → 표준화
-      normalized['label_data'] = {
-        'labels': List<String>.from((raw['label'] as List).map((e) => e.toString())),
-      };
+      normalized['label_data'] = {'labels': List<String>.from((raw['label'] as List).map((e) => e.toString()))};
     } else if (raw['label'] is Map) {
       // 세그멘테이션/크로스 라벨: label 키 안에 오브젝트가 있었던 경우
       normalized['label_data'] = Map<String, dynamic>.from(raw['label'] as Map);

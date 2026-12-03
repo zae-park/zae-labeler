@@ -62,8 +62,7 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ko'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
 
   /// No description provided for @app_title.
   ///
@@ -348,11 +342,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  );
+  String labeling_status_summary(Object complete, Object warning, Object incomplete);
 
   /// No description provided for @navigation_prev.
   ///
@@ -1275,7 +1265,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_csv_desc.
   ///
   /// In en, this message translates to:
-  /// **'File name and label per row. Opens in Excel.'**
+  /// **'One row per item (per box for bounding boxes). Opens in Excel.'**
   String get fmt_csv_desc;
 
   /// No description provided for @fmt_jsonl.
@@ -1347,7 +1337,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_coco_desc.
   ///
   /// In en, this message translates to:
-  /// **'COCO segmentation annotations (RLE).'**
+  /// **'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.'**
   String get fmt_coco_desc;
 
   /// No description provided for @sync_title.
@@ -1493,10 +1483,81 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Signed out and cleared this device\'s projects.'**
   String get session_cleared;
+
+  /// No description provided for @mode_boundingBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Bounding box'**
+  String get mode_boundingBox;
+
+  /// No description provided for @mode_desc_boundingBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw boxes around objects and give each a class.'**
+  String get mode_desc_boundingBox;
+
+  /// No description provided for @fmt_yolo.
+  ///
+  /// In en, this message translates to:
+  /// **'YOLO'**
+  String get fmt_yolo;
+
+  /// No description provided for @fmt_yolo_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'One .txt per image with class index and box center/size as ratios, plus classes.txt.'**
+  String get fmt_yolo_desc;
+
+  /// No description provided for @bbox_boxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes'**
+  String get bbox_boxes;
+
+  /// No description provided for @bbox_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to draw · click a box to select · drag a corner to resize'**
+  String get bbox_hint;
+
+  /// No description provided for @bbox_noBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'No boxes yet. Drag on the image to draw one.'**
+  String get bbox_noBoxes;
+
+  /// No description provided for @bbox_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear boxes'**
+  String get bbox_clear;
+
+  /// No description provided for @bbox_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every box on this item?'**
+  String get bbox_clearConfirm;
+
+  /// No description provided for @shortcut_deleteBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the selected box'**
+  String get shortcut_deleteBox;
+
+  /// No description provided for @shortcut_deselect.
+  ///
+  /// In en, this message translates to:
+  /// **'Deselect'**
+  String get shortcut_deselect;
+
+  /// No description provided for @shortcut_boxClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the class (also changes the selected box)'**
+  String get shortcut_boxClass;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1505,8 +1566,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

@@ -223,6 +223,7 @@ class _BasicsSection extends StatelessWidget {
     LabelingMode.crossClassification: Icons.compare_arrows,
     LabelingMode.singleClassSegmentation: Icons.brush_outlined,
     LabelingMode.multiClassSegmentation: Icons.palette_outlined,
+    LabelingMode.boundingBox: Icons.crop_free,
   };
 
   Future<void> _changeMode(BuildContext context, LabelingMode mode) async {
@@ -383,7 +384,12 @@ class _ClassesSectionState extends State<_ClassesSection> {
     final l = context.l10n;
     final theme = Theme.of(context);
     final classes = widget.state.project.classes;
-    final segmentation = widget.state.project.mode == LabelingMode.singleClassSegmentation || widget.state.project.mode == LabelingMode.multiClassSegmentation;
+    // 세그멘테이션·바운딩 박스는 클래스마다 색이 있으므로 함께 보여 줍니다.
+    final segmentation = const {
+      LabelingMode.singleClassSegmentation,
+      LabelingMode.multiClassSegmentation,
+      LabelingMode.boundingBox,
+    }.contains(widget.state.project.mode);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
