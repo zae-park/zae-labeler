@@ -482,5 +482,58 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "review_aiSuggested": "AI suggestion",
+    "agent_title": "Connect an AI agent",
+    "agent_intro": "Let an AI agent you already use (Claude, Cursor, VS Code and others) look at your data and suggest labels. The agent connects to this tab through a small helper on this computer — no server in between. Images the agent looks at are sent to that agent's AI service.",
+    "agent_toggle": "Connect this tab",
+    "agent_statusOff": "Off",
+    "agent_statusSearching": "Waiting for an agent app. Add zae-labeler to your agent below and keep the app open.",
+    "agent_statusConnected": "Connected to {client}",
+    "@agent_statusConnected": {
+        "placeholders": {
+            "client": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_statusConnectedUnknown": "Connected",
+    "agent_statusReplaced": "Another zae-labeler tab took over the connection.",
+    "agent_statusUnsupported": "Available in a desktop web browser (Chrome or Edge).",
+    "agent_takeBack": "Use this tab",
+    "agent_permissionHint": "The first time, the browser may ask to allow access to devices on your local network. Choose Allow — it only talks to the agent helper on this computer.",
+    "agent_installTitle": "1. Add zae-labeler to your agent",
+    "agent_installOnce": "Once per app. Pick the one you use.",
+    "agent_claudeDesktopDesc": "Download the extension and open the file — Claude Desktop installs it.",
+    "agent_download": "Download extension",
+    "agent_deepLinkDesc": "Opens the app and asks to add zae-labeler. If nothing happens, install the app first.",
+    "agent_addTo": "Add to {app}",
+    "@agent_addTo": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_getApp": "Get the app",
+    "agent_runInTerminal": "Run in a terminal:",
+    "agent_otherApps": "Other apps",
+    "agent_otherAppsDesc": "Add this to the app's MCP server settings:",
+    "agent_nodeHint": "Needs Node.js 18 or later (not needed for Claude Desktop).",
+    "agent_useTitle": "2. Ask your agent",
+    "agent_reviewHint": "Labels the agent saves are marked “AI suggestion” on the review screen for you to check.",
+    "agent_examplePrompt": "Use zae-labeler to label the unlabeled items in my project “{project}”.",
+    "@agent_examplePrompt": {
+        "placeholders": {
+            "project": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_examplePromptAny": "Use zae-labeler to label the unlabeled items in my project.",
+    "agent_copy": "Copy",
+    "agent_copied": "Copied",
+    "agent_activity": "Activity",
+    "agent_activityEmpty": "Nothing yet.",
+    "agent_clear": "Clear"
 }

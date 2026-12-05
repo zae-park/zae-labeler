@@ -1883,6 +1883,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} items marked approved in review'**
   String export_approvedOnlyHint(int count);
+
+  /// No description provided for @review_aiSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'AI suggestion'**
+  String get review_aiSuggested;
+
+  /// No description provided for @agent_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect an AI agent'**
+  String get agent_title;
+
+  /// No description provided for @agent_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Let an AI agent you already use (Claude, Cursor, VS Code and others) look at your data and suggest labels. The agent connects to this tab through a small helper on this computer — no server in between. Images the agent looks at are sent to that agent\'s AI service.'**
+  String get agent_intro;
+
+  /// No description provided for @agent_toggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect this tab'**
+  String get agent_toggle;
+
+  /// No description provided for @agent_statusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get agent_statusOff;
+
+  /// No description provided for @agent_statusSearching.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an agent app. Add zae-labeler to your agent below and keep the app open.'**
+  String get agent_statusSearching;
+
+  /// No description provided for @agent_statusConnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected to {client}'**
+  String agent_statusConnected(String client);
+
+  /// No description provided for @agent_statusConnectedUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get agent_statusConnectedUnknown;
+
+  /// No description provided for @agent_statusReplaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Another zae-labeler tab took over the connection.'**
+  String get agent_statusReplaced;
+
+  /// No description provided for @agent_statusUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in a desktop web browser (Chrome or Edge).'**
+  String get agent_statusUnsupported;
+
+  /// No description provided for @agent_takeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this tab'**
+  String get agent_takeBack;
+
+  /// No description provided for @agent_permissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The first time, the browser may ask to allow access to devices on your local network. Choose Allow — it only talks to the agent helper on this computer.'**
+  String get agent_permissionHint;
+
+  /// No description provided for @agent_installTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Add zae-labeler to your agent'**
+  String get agent_installTitle;
+
+  /// No description provided for @agent_installOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'Once per app. Pick the one you use.'**
+  String get agent_installOnce;
+
+  /// No description provided for @agent_claudeDesktopDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the extension and open the file — Claude Desktop installs it.'**
+  String get agent_claudeDesktopDesc;
+
+  /// No description provided for @agent_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download extension'**
+  String get agent_download;
+
+  /// No description provided for @agent_deepLinkDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens the app and asks to add zae-labeler. If nothing happens, install the app first.'**
+  String get agent_deepLinkDesc;
+
+  /// No description provided for @agent_addTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to {app}'**
+  String agent_addTo(String app);
+
+  /// No description provided for @agent_getApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the app'**
+  String get agent_getApp;
+
+  /// No description provided for @agent_runInTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Run in a terminal:'**
+  String get agent_runInTerminal;
+
+  /// No description provided for @agent_otherApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Other apps'**
+  String get agent_otherApps;
+
+  /// No description provided for @agent_otherAppsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add this to the app\'s MCP server settings:'**
+  String get agent_otherAppsDesc;
+
+  /// No description provided for @agent_nodeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs Node.js 18 or later (not needed for Claude Desktop).'**
+  String get agent_nodeHint;
+
+  /// No description provided for @agent_useTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'2. Ask your agent'**
+  String get agent_useTitle;
+
+  /// No description provided for @agent_reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.'**
+  String get agent_reviewHint;
+
+  /// No description provided for @agent_examplePrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Use zae-labeler to label the unlabeled items in my project “{project}”.'**
+  String agent_examplePrompt(String project);
+
+  /// No description provided for @agent_examplePromptAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Use zae-labeler to label the unlabeled items in my project.'**
+  String get agent_examplePromptAny;
+
+  /// No description provided for @agent_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get agent_copy;
+
+  /// No description provided for @agent_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get agent_copied;
+
+  /// No description provided for @agent_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get agent_activity;
+
+  /// No description provided for @agent_activityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing yet.'**
+  String get agent_activityEmpty;
+
+  /// No description provided for @agent_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get agent_clear;
 }
 
 class _AppLocalizationsDelegate

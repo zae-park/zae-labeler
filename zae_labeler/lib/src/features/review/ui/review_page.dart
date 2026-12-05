@@ -69,7 +69,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
     final l = context.l10n;
     final targets = [
       for (final i in shown)
-        if (i.status != LabelStatus.incomplete && i.mark == null) i.id,
+        if (ProjectStats.awaitsApproval(i)) i.id,
     ];
     if (targets.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.review_nothingToApprove)));
@@ -245,6 +245,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
                 ReviewFilter.unreviewed: l.review_unreviewed,
                 ReviewFilter.approved: l.review_approved,
                 ReviewFilter.needsFix: l.review_needsFix,
+                ReviewFilter.aiSuggested: l.review_aiSuggested,
               },
               onChanged: (v) => setState(() => _review = v),
             ),
@@ -351,7 +352,14 @@ class _Overview extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        _StackedBar(parts: [(stats.approved, Colors.green.shade600), (stats.needsFix, theme.colorScheme.error), (stats.unreviewed, colors.incomplete)]),
+        _StackedBar(
+          parts: [
+            (stats.approved, Colors.green.shade600),
+            (stats.needsFix, theme.colorScheme.error),
+            (stats.aiSuggested, theme.colorScheme.tertiary),
+            (stats.unreviewed, colors.incomplete),
+          ],
+        ),
         const SizedBox(height: 8),
         Wrap(
           spacing: 8,
@@ -371,6 +379,14 @@ class _Overview extends StatelessWidget {
               selected: review == ReviewFilter.needsFix,
               onTap: () => onReview(ReviewFilter.needsFix),
             ),
+            if (stats.aiSuggested > 0)
+              _StatChip(
+                label: l.review_aiSuggested,
+                value: stats.aiSuggested,
+                color: theme.colorScheme.tertiary,
+                selected: review == ReviewFilter.aiSuggested,
+                onTap: () => onReview(ReviewFilter.aiSuggested),
+              ),
             _StatChip(
               label: l.review_unreviewed,
               value: stats.unreviewed,
@@ -565,6 +581,22 @@ class _ItemTile extends ConsumerWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(color: theme.colorScheme.error),
+            ),
+          if (mark?.status == ReviewStatus.aiSuggested)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.smart_toy_outlined, size: 14, color: theme.colorScheme.tertiary),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} · ${mark.note}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: theme.colorScheme.tertiary),
+                  ),
+                ),
+              ],
             ),
         ],
       ),

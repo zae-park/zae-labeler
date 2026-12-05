@@ -56,6 +56,21 @@ jobs:
         run: flutter test --platform=chrome
         
 
+  agent-bridge-test:
+    runs-on: ubuntu-latest
+    name: Agent Bridge Tests (Node)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run bridge tests
+        working-directory: ./zae_labeler/agent_bridge
+        run: npm test
+      - name: Pack (tgz + mcpb)
+        working-directory: ./zae_labeler
+        run: ./agent_bridge/pack.sh
+
   rules-test:
     runs-on: ubuntu-latest
     name: Security Rules Tests (Firebase Emulator)

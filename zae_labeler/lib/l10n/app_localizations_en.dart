@@ -1019,4 +1019,117 @@ class AppLocalizationsEn extends AppLocalizations {
   String export_approvedOnlyHint(int count) {
     return '$count items marked approved in review';
   }
+
+  @override
+  String get review_aiSuggested => 'AI suggestion';
+
+  @override
+  String get agent_title => 'Connect an AI agent';
+
+  @override
+  String get agent_intro =>
+      'Let an AI agent you already use (Claude, Cursor, VS Code and others) look at your data and suggest labels. The agent connects to this tab through a small helper on this computer — no server in between. Images the agent looks at are sent to that agent\'s AI service.';
+
+  @override
+  String get agent_toggle => 'Connect this tab';
+
+  @override
+  String get agent_statusOff => 'Off';
+
+  @override
+  String get agent_statusSearching =>
+      'Waiting for an agent app. Add zae-labeler to your agent below and keep the app open.';
+
+  @override
+  String agent_statusConnected(String client) {
+    return 'Connected to $client';
+  }
+
+  @override
+  String get agent_statusConnectedUnknown => 'Connected';
+
+  @override
+  String get agent_statusReplaced =>
+      'Another zae-labeler tab took over the connection.';
+
+  @override
+  String get agent_statusUnsupported =>
+      'Available in a desktop web browser (Chrome or Edge).';
+
+  @override
+  String get agent_takeBack => 'Use this tab';
+
+  @override
+  String get agent_permissionHint =>
+      'The first time, the browser may ask to allow access to devices on your local network. Choose Allow — it only talks to the agent helper on this computer.';
+
+  @override
+  String get agent_installTitle => '1. Add zae-labeler to your agent';
+
+  @override
+  String get agent_installOnce => 'Once per app. Pick the one you use.';
+
+  @override
+  String get agent_claudeDesktopDesc =>
+      'Download the extension and open the file — Claude Desktop installs it.';
+
+  @override
+  String get agent_download => 'Download extension';
+
+  @override
+  String get agent_deepLinkDesc =>
+      'Opens the app and asks to add zae-labeler. If nothing happens, install the app first.';
+
+  @override
+  String agent_addTo(String app) {
+    return 'Add to $app';
+  }
+
+  @override
+  String get agent_getApp => 'Get the app';
+
+  @override
+  String get agent_runInTerminal => 'Run in a terminal:';
+
+  @override
+  String get agent_otherApps => 'Other apps';
+
+  @override
+  String get agent_otherAppsDesc =>
+      'Add this to the app\'s MCP server settings:';
+
+  @override
+  String get agent_nodeHint =>
+      'Needs Node.js 18 or later (not needed for Claude Desktop).';
+
+  @override
+  String get agent_useTitle => '2. Ask your agent';
+
+  @override
+  String get agent_reviewHint =>
+      'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.';
+
+  @override
+  String agent_examplePrompt(String project) {
+    return 'Use zae-labeler to label the unlabeled items in my project “$project”.';
+  }
+
+  @override
+  String get agent_examplePromptAny =>
+      'Use zae-labeler to label the unlabeled items in my project.';
+
+  @override
+  String get agent_copy => 'Copy';
+
+  @override
+  String get agent_copied => 'Copied';
+
+  @override
+  String get agent_activity => 'Activity';
+
+  @override
+  String get agent_activityEmpty => 'Nothing yet.';
+
+  @override
+  String get agent_clear => 'Clear';
 }

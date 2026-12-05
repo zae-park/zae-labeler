@@ -22,6 +22,7 @@ class ReviewMarkIcon extends StatelessWidget {
     return switch (mark?.status) {
       ReviewStatus.approved => Icon(Icons.verified, size: size, color: Colors.green.shade600),
       ReviewStatus.needsFix => Icon(Icons.flag, size: size, color: scheme.error),
+      ReviewStatus.aiSuggested => Icon(Icons.smart_toy_outlined, size: size, color: scheme.tertiary),
       null => Icon(Icons.rate_review_outlined, size: size, color: scheme.onSurfaceVariant),
     };
   }
@@ -76,6 +77,7 @@ class ReviewMarkButton extends ConsumerWidget {
     final tooltip = switch (mark?.status) {
       ReviewStatus.approved => l.review_approved,
       ReviewStatus.needsFix => mark!.note.isEmpty ? l.review_needsFix : '${l.review_needsFix}: ${mark.note}',
+      ReviewStatus.aiSuggested => mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} (${mark.note})',
       null => l.review_markTooltip,
     };
     return PopupMenuButton<_MarkAction>(

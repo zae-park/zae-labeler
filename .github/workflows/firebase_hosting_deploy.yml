@@ -57,6 +57,10 @@ jobs:
           GA_SCRIPT="<script async src='https://www.googletagmanager.com/gtag/js?id=$GA_TRACKING_ID'></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','$GA_TRACKING_ID');</script>"
           awk -v ga_tag="$GA_SCRIPT" '{gsub("<!-- GOOGLE_ANALYTICS -->", ga_tag)}1' web/index.template.html > web/index.html
 
+      - name: Pack agent bridge (web/agent)
+        run: ./agent_bridge/pack.sh
+        working-directory: ./zae_labeler
+
       - name: Build Web (prod)
         run: flutter build web --release --dart-define=FLAVOR=production
         working-directory: ./zae_labeler
