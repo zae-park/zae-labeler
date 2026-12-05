@@ -12,6 +12,12 @@
     "uniques": 1
   },
   {
+    "path": "/zae-park/zae-labeler/pull/150",
+    "title": "/pull/150",
+    "count": 2,
+    "uniques": 2
+  },
+  {
     "path": "/zae-park/zae-labeler/issues",
     "title": "/issues",
     "count": 2,
@@ -50,12 +56,6 @@
   {
     "path": "/zae-park/zae-labeler/issues/10",
     "title": "/issues/10",
-    "count": 1,
-    "uniques": 1
-  },
-  {
-    "path": "/zae-park/zae-labeler/pull/129",
-    "title": "/pull/129",
     "count": 1,
     "uniques": 1
   }
