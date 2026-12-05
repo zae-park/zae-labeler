@@ -21,6 +21,10 @@ jobs:
         working-directory: ./zae_labeler
         run: flutter pub get
 
+      - name: Pack agent bridge (web/agent)
+        working-directory: ./zae_labeler
+        run: ./agent_bridge/pack.sh
+
       - name: Build web (dev mode)
         working-directory: ./zae_labeler
         run: flutter build web --base-href "/${{ github.event.repository.name }}/" --dart-define=FLAVOR=development --dart-define=GIT_SHA=${{ github.sha }}

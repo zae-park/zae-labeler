@@ -58,7 +58,7 @@ class ProjectStats {
   final List<ReviewItem> items;
   final List<ClassStat> classes;
   final int complete, warning, incomplete;
-  final int approved, needsFix;
+  final int approved, needsFix, aiSuggested;
 
   const ProjectStats({
     required this.items,
@@ -68,13 +68,19 @@ class ProjectStats {
     required this.incomplete,
     required this.approved,
     required this.needsFix,
+    this.aiSuggested = 0,
   });
 
   int get total => items.length;
-  int get unreviewed => total - approved - needsFix;
+
+  /// 아무 표시가 없는 항목(AI 제안은 따로 셈)
+  int get unreviewed => total - approved - needsFix - aiSuggested;
+
+  /// 사람이 아직 확인하지 않은 라벨(표시 없음 또는 AI 제안). "보이는 항목 확인"의 대상입니다.
+  static bool awaitsApproval(ReviewItem i) => i.status != LabelStatus.incomplete && (i.mark == null || i.mark!.status == ReviewStatus.aiSuggested);
 
   /// 라벨이 있는(완료·경고) 항목 중 검수하지 않은 수
-  int get labeledUnreviewed => items.where((i) => i.status != LabelStatus.incomplete && i.mark == null).length;
+  int get labeledUnreviewed => items.where(awaitsApproval).length;
 
   double get progress => total == 0 ? 0 : complete / total;
 
@@ -126,7 +132,7 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
   final items = <ReviewItem>[];
   final classItems = <String, int>{};
   final classInstances = <String, int>{};
-  var complete = 0, warning = 0, approved = 0, needsFix = 0;
+  var complete = 0, warning = 0, approved = 0, needsFix = 0, aiSuggested = 0;
 
   for (var i = 0; i < units.length; i++) {
     final (id, name) = units[i];
@@ -138,6 +144,7 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
     if (status == LabelStatus.warning) warning++;
     if (mark?.status == ReviewStatus.approved) approved++;
     if (mark?.status == ReviewStatus.needsFix) needsFix++;
+    if (mark?.status == ReviewStatus.aiSuggested) aiSuggested++;
     for (final e in counts.entries) {
       classItems[e.key] = (classItems[e.key] ?? 0) + 1;
       classInstances[e.key] = (classInstances[e.key] ?? 0) + e.value;
@@ -160,12 +167,13 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
     incomplete: units.length - complete - warning,
     approved: approved,
     needsFix: needsFix,
+    aiSuggested: aiSuggested,
   );
 }
 
 enum StatusFilter { all, complete, warning, incomplete }
 
-enum ReviewFilter { all, unreviewed, approved, needsFix }
+enum ReviewFilter { all, unreviewed, approved, needsFix, aiSuggested }
 
 /// 검수 목록 거르기. [classFilter]가 있으면 그 클래스가 쓰인 항목만.
 List<ReviewItem> filterReviewItems(
@@ -189,6 +197,7 @@ List<ReviewItem> filterReviewItems(
             ReviewFilter.unreviewed => it.mark == null,
             ReviewFilter.approved => it.mark?.status == ReviewStatus.approved,
             ReviewFilter.needsFix => it.mark?.status == ReviewStatus.needsFix,
+            ReviewFilter.aiSuggested => it.mark?.status == ReviewStatus.aiSuggested,
           } &&
           (classFilter == null || it.classes.contains(classFilter)) &&
           (q.isEmpty || it.name.toLowerCase().contains(q)))

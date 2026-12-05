@@ -17,6 +17,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'app_router.dart';
 import 'bootstrap.dart';
 import 'src/core/di/providers.dart';
+import 'src/features/agent/providers/agent_bridge_provider.dart';
 import 'src/features/auth/providers/auth_provider.dart';
 import 'src/features/locale/providers/locale_provider.dart';
 import 'src/features/settings/providers/theme_mode_provider.dart';
@@ -85,6 +86,8 @@ class _App extends ConsumerWidget {
     ref.watch(authStorageSyncProvider);
     ref.watch(cloudSyncLifecycleProvider);
     ref.watch(sessionGuardProvider);
+    // 에이전트 연결(켜 두면 화면과 상관없이 유지)
+    ref.watch(agentBridgeProvider);
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
 
