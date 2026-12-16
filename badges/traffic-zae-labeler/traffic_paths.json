@@ -6,6 +6,12 @@
     "uniques": 2
   },
   {
+    "path": "/zae-park/zae-labeler",
+    "title": "Overview",
+    "count": 2,
+    "uniques": 1
+  },
+  {
     "path": "/zae-park/zae-labeler/issues/1",
     "title": "/issues/1",
     "count": 1,
