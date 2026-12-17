@@ -336,5 +336,20 @@
     "agent_copied": "복사했습니다",
     "agent_activity": "활동",
     "agent_activityEmpty": "아직 없습니다.",
-    "agent_clear": "지우기"
+    "agent_clear": "지우기",
+    "data_dropHere": "놓으면 데이터에 추가합니다",
+    "data_dropHint": "파일이나 폴더를 여기로 끌어다 놓아도 됩니다.",
+    "predict_import": "예측 결과 가져오기",
+    "predict_formats": "다른 모델이 만든 라벨(JSON, JSONL, CSV, COCO), 파일 이름으로 맞춤",
+    "predict_found": "데이터와 맞는 예측: {count}개",
+    "predict_existing": "이미 라벨이 있는 항목: {count}개",
+    "predict_overwrite": "기존 라벨도 바꾸기",
+    "predict_approvedKept": "가져온 라벨은 \"AI 제안\"으로 표시되어 검수할 수 있습니다. 확인한 라벨은 바꾸지 않습니다.",
+    "predict_unmatched": "이 프로젝트에서 찾지 못한 이름: {count}개",
+    "predict_invalid": "읽을 수 없는 예측: {count}개",
+    "predict_notFound": "찾지 못함",
+    "predict_nothing": "이 프로젝트 데이터와 맞는 예측이 없습니다.",
+    "predict_importCount": "{count}개 가져오기",
+    "predict_done": "{count}개를 AI 제안으로 가져왔습니다",
+    "predict_failed": "파일을 읽지 못했습니다: {error}"
 }

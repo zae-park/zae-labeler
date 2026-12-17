@@ -2075,6 +2075,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get agent_clear;
+
+  /// No description provided for @data_dropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop to add data'**
+  String get data_dropHere;
+
+  /// No description provided for @data_dropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also drag files or a folder here.'**
+  String get data_dropHint;
+
+  /// No description provided for @predict_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import predictions'**
+  String get predict_import;
+
+  /// No description provided for @predict_formats.
+  ///
+  /// In en, this message translates to:
+  /// **'labels from another model (JSON, JSONL, CSV, COCO), matched by file name'**
+  String get predict_formats;
+
+  /// No description provided for @predict_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions that match your data: {count}'**
+  String predict_found(int count);
+
+  /// No description provided for @predict_existing.
+  ///
+  /// In en, this message translates to:
+  /// **'Items that already have a label: {count}'**
+  String predict_existing(int count);
+
+  /// No description provided for @predict_overwrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace existing labels'**
+  String get predict_overwrite;
+
+  /// No description provided for @predict_approvedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.'**
+  String get predict_approvedKept;
+
+  /// No description provided for @predict_unmatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Names not found in this project: {count}'**
+  String predict_unmatched(int count);
+
+  /// No description provided for @predict_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions that could not be read: {count}'**
+  String predict_invalid(int count);
+
+  /// No description provided for @predict_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'not found'**
+  String get predict_notFound;
+
+  /// No description provided for @predict_nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No predictions match this project\'s data.'**
+  String get predict_nothing;
+
+  /// No description provided for @predict_importCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count}'**
+  String predict_importCount(int count);
+
+  /// No description provided for @predict_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {count} labels as AI suggestions'**
+  String predict_done(int count);
+
+  /// No description provided for @predict_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the file: {error}'**
+  String predict_failed(String error);
 }
 
 class _AppLocalizationsDelegate

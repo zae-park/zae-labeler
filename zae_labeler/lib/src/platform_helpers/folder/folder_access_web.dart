@@ -105,6 +105,12 @@ class WebFolderAccess implements FolderAccess {
     return handle == null ? null : linkHandle(handle, id: folderId);
   }
 
+  @override
+  Future<LinkedFolder?> linkDropped(Object handle) async {
+    if (handle is! JSObject || (handle['kind'] as JSString?)?.toDart != 'directory') return null;
+    return linkHandle(handle as web.FileSystemDirectoryHandle);
+  }
+
   Future<web.FileSystemDirectoryHandle?> _pick() async {
     if (!supported) return null;
     try {

@@ -44,6 +44,9 @@ abstract class FolderAccess {
   /// 같은 폴더를 다시 연결합니다(다른 브라우저·기기에서 만든 프로젝트를 이어서 쓸 때). 폴더 id는 그대로.
   Future<LinkedFolder?> relinkFolder(String folderId);
 
+  /// 끌어다 놓은 폴더(브라우저 폴더 핸들, [DroppedItems.folders])를 연결합니다. 폴더가 아니면 null.
+  Future<LinkedFolder?> linkDropped(Object handle);
+
   Future<FolderPermission> permission(String folderId);
 
   /// 접근 허용을 요청합니다. 버튼을 누른 직후처럼 사용자 동작 안에서 불러야 합니다.

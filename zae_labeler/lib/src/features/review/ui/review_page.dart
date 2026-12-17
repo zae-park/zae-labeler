@@ -14,6 +14,7 @@ import '../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor
 import '../../project/providers/project_providers.dart';
 import '../logic/project_stats.dart';
 import '../providers/review_providers.dart';
+import 'prediction_import_dialog.dart';
 import 'review_mark_button.dart' show showNeedsFixNoteDialog;
 
 const double _kWide = 960;
@@ -111,6 +112,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
           ],
         ),
         actions: [
+          if (project != null) PredictionImportButton(project: project),
           if (project != null)
             IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
           const SizedBox(width: 4),

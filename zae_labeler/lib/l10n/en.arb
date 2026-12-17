@@ -535,5 +535,69 @@
     "agent_copied": "Copied",
     "agent_activity": "Activity",
     "agent_activityEmpty": "Nothing yet.",
-    "agent_clear": "Clear"
+    "agent_clear": "Clear",
+    "data_dropHere": "Drop to add data",
+    "data_dropHint": "You can also drag files or a folder here.",
+    "predict_import": "Import predictions",
+    "predict_formats": "labels from another model (JSON, JSONL, CSV, COCO), matched by file name",
+    "predict_found": "Predictions that match your data: {count}",
+    "@predict_found": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_existing": "Items that already have a label: {count}",
+    "@predict_existing": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_overwrite": "Replace existing labels",
+    "predict_approvedKept": "Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.",
+    "predict_unmatched": "Names not found in this project: {count}",
+    "@predict_unmatched": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_invalid": "Predictions that could not be read: {count}",
+    "@predict_invalid": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_notFound": "not found",
+    "predict_nothing": "No predictions match this project's data.",
+    "predict_importCount": "Import {count}",
+    "@predict_importCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_done": "Imported {count} labels as AI suggestions",
+    "@predict_done": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_failed": "Could not read the file: {error}",
+    "@predict_failed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    }
 }

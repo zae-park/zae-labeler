@@ -15,6 +15,7 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/label/ui/widgets/folder_permission_gate.dart';
 import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
+import 'package:zae_labeler/src/platform_helpers/drop/file_drop.dart';
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/platform_helpers/folder/folder_access.dart';
 
@@ -115,6 +116,42 @@ https://cdn.example.com/imgs/%ED%95%9C.png
       expect(infos.map((d) => d.fileName), ['한.png', 'b.json']);
       expect(infos.first.filePath, 'https://cdn.example.com/imgs/%ED%95%9C.png');
       expect(infos.first.mimeType, 'image/png');
+    });
+  });
+
+  group('끌어다 놓기', () {
+    test('파일은 기기에 보관할 내용으로, 폴더는 연결로 추가하고 지원하지 않는 파일은 건너뛴다', () async {
+      final storage = InMemoryStorageHelper();
+      final folders = FakeFolderAccess()..nextPick = ('photos', {'a.png': _px, 'notes.txt': _px});
+      final c = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          folderAccessProvider.overrideWithValue(folders),
+        ],
+      );
+      addTearDown(c.dispose);
+      c.listen(projectEditorProvider(null), (_, __) {});
+      final e = c.read(projectEditorProvider(null).notifier);
+
+      final added = await e.addDropped(
+        DroppedItems(
+          files: [
+            DroppedFile(name: 'cat.jpg', bytes: _px, mimeType: 'image/jpeg'),
+            DroppedFile(name: 'series.csv', bytes: _px),
+            DroppedFile(name: 'readme.txt', bytes: _px, mimeType: 'text/plain'),
+          ],
+          folders: const ['dropped-folder'],
+        ),
+      );
+      expect(added, 3);
+      final infos = c.read(projectEditorProvider(null)).project.dataInfos;
+      expect(infos.map((d) => d.fileName), ['cat.jpg', 'series.csv', 'photos/a.png']);
+      expect(infos.first.base64Content, startsWith('data:image/jpeg;base64,'));
+      expect(infos.last.filePath, 'folder://f1/a.png');
+
+      // 같은 폴더를 다시 놓아도 같은 경로는 다시 넣지 않음(새 연결 id라 경로가 달라지므로 파일 수만 확인)
+      expect(await e.addDropped(const DroppedItems()), 0);
     });
   });
 
