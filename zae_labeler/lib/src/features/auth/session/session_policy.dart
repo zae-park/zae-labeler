@@ -14,6 +14,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/di/providers.dart';
 import '../../sync/cloud_sync_provider.dart';
 import '../providers/auth_provider.dart';
+import '../../autolabel/providers/auto_label_provider.dart';
 
 /// 로그인 유지 기간.
 enum SessionLength {
@@ -84,6 +85,8 @@ class SessionController {
     final prefs = ref.read(userPreferenceServiceProvider);
     await prefs.setGuestMode(false);
     await prefs.setLastActiveAt(null);
+    // 공용 기기에서 남이 쓰지 않도록 자동 라벨링 API 키도 지웁니다.
+    await ref.read(autoLabelSettingsProvider.notifier).forgetKey();
     if (!clear) return SignOutResult.signedOut;
 
     await clearLocalWorkspace();

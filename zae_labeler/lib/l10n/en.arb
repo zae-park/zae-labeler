@@ -599,5 +599,71 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "ai_autoLabel": "AI auto-label",
+    "ai_keyLabel": "Anthropic API key",
+    "ai_keyHelp": "Create a key at platform.claude.com. It is kept only in this browser and removed when you sign out. Usage is billed to the key's account.",
+    "ai_privacy": "The files are sent from this device straight to Anthropic, not through our servers.",
+    "ai_model": "Model",
+    "ai_modelHint": "Opus is the most accurate; Haiku is the cheapest.",
+    "ai_forgetKey": "Forget key",
+    "ai_scopeUnlabeled": "Unlabeled items ({count})",
+    "@ai_scopeUnlabeled": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_scopeAll": "All items not yet approved ({count}) — replaces their labels",
+    "@ai_scopeAll": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_limit": "How many",
+    "ai_limitAll": "All",
+    "ai_start": "Start",
+    "ai_stop": "Stop",
+    "ai_progress": "{done} of {total} · {saved} saved",
+    "@ai_progress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            },
+            "saved": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_failedCount": "{count} failed",
+    "@ai_failedCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_stopped": "Stopped: {error}",
+    "@ai_stopped": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "ai_finished": "Saved {count} labels as AI suggestions. Review them on this page.",
+    "@ai_finished": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_nothing": "There is nothing to label."
 }

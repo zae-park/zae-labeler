@@ -1193,4 +1193,73 @@ class AppLocalizationsEn extends AppLocalizations {
   String predict_failed(String error) {
     return 'Could not read the file: $error';
   }
+
+  @override
+  String get ai_autoLabel => 'AI auto-label';
+
+  @override
+  String get ai_keyLabel => 'Anthropic API key';
+
+  @override
+  String get ai_keyHelp =>
+      'Create a key at platform.claude.com. It is kept only in this browser and removed when you sign out. Usage is billed to the key\'s account.';
+
+  @override
+  String get ai_privacy =>
+      'The files are sent from this device straight to Anthropic, not through our servers.';
+
+  @override
+  String get ai_model => 'Model';
+
+  @override
+  String get ai_modelHint =>
+      'Opus is the most accurate; Haiku is the cheapest.';
+
+  @override
+  String get ai_forgetKey => 'Forget key';
+
+  @override
+  String ai_scopeUnlabeled(int count) {
+    return 'Unlabeled items ($count)';
+  }
+
+  @override
+  String ai_scopeAll(int count) {
+    return 'All items not yet approved ($count) — replaces their labels';
+  }
+
+  @override
+  String get ai_limit => 'How many';
+
+  @override
+  String get ai_limitAll => 'All';
+
+  @override
+  String get ai_start => 'Start';
+
+  @override
+  String get ai_stop => 'Stop';
+
+  @override
+  String ai_progress(int done, int total, int saved) {
+    return '$done of $total · $saved saved';
+  }
+
+  @override
+  String ai_failedCount(int count) {
+    return '$count failed';
+  }
+
+  @override
+  String ai_stopped(String error) {
+    return 'Stopped: $error';
+  }
+
+  @override
+  String ai_finished(int count) {
+    return 'Saved $count labels as AI suggestions. Review them on this page.';
+  }
+
+  @override
+  String get ai_nothing => 'There is nothing to label.';
 }

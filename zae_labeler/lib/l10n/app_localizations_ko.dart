@@ -1136,4 +1136,71 @@ class AppLocalizationsKo extends AppLocalizations {
   String predict_failed(String error) {
     return '파일을 읽지 못했습니다: $error';
   }
+
+  @override
+  String get ai_autoLabel => 'AI 자동 라벨링';
+
+  @override
+  String get ai_keyLabel => 'Anthropic API 키';
+
+  @override
+  String get ai_keyHelp =>
+      'platform.claude.com에서 키를 만들 수 있습니다. 키는 이 브라우저에만 보관되고 로그아웃하면 지워집니다. 사용 요금은 키의 계정에 청구됩니다.';
+
+  @override
+  String get ai_privacy => '파일은 우리 서버를 거치지 않고 이 기기에서 Anthropic으로 바로 전송됩니다.';
+
+  @override
+  String get ai_model => '모델';
+
+  @override
+  String get ai_modelHint => 'Opus가 가장 정확하고, Haiku가 가장 저렴합니다.';
+
+  @override
+  String get ai_forgetKey => '키 지우기';
+
+  @override
+  String ai_scopeUnlabeled(int count) {
+    return '라벨 없는 항목 ($count개)';
+  }
+
+  @override
+  String ai_scopeAll(int count) {
+    return '승인되지 않은 모든 항목 ($count개) — 기존 라벨을 바꿉니다';
+  }
+
+  @override
+  String get ai_limit => '개수';
+
+  @override
+  String get ai_limitAll => '전체';
+
+  @override
+  String get ai_start => '시작';
+
+  @override
+  String get ai_stop => '멈추기';
+
+  @override
+  String ai_progress(int done, int total, int saved) {
+    return '$total개 중 $done개 처리 · $saved개 저장';
+  }
+
+  @override
+  String ai_failedCount(int count) {
+    return '$count개 실패';
+  }
+
+  @override
+  String ai_stopped(String error) {
+    return '멈춤: $error';
+  }
+
+  @override
+  String ai_finished(int count) {
+    return '$count개를 AI 제안으로 저장했습니다. 이 화면에서 검수하세요.';
+  }
+
+  @override
+  String get ai_nothing => '라벨링할 항목이 없습니다.';
 }
