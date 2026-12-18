@@ -161,6 +161,8 @@ void main() {
     await tester.pump();
     expect(find.byWidgetPredicate((w) => w is FilterChip && w.selected), findsOneWidget);
 
+    await tester.ensureVisible(find.widgetWithText(OutlinedButton, 'Clear labels'));
+    await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(OutlinedButton, 'Clear labels'));
     await tester.pumpAndSettle();
     expect(find.text('Clear every label on this item?'), findsOneWidget);

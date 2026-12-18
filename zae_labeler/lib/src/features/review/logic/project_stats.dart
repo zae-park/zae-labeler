@@ -123,6 +123,14 @@ Map<String, int> classCountsOf(LabelModel? m) {
     }
     return out;
   }
+  // 텍스트 구간: 클래스마다 구간 수
+  if (m is TextSpanLabelModel) {
+    final counts = <String, int>{};
+    for (final s in m.spans) {
+      counts[s.classLabel] = (counts[s.classLabel] ?? 0) + 1;
+    }
+    return counts;
+  }
   // 키포인트: 이름마다 그 점이 찍힌 객체 수(항목당 1로 셈 — 객체 수는 행 요약에서)
   if (m is KeypointLabelModel)
     return {

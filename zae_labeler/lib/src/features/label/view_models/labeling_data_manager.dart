@@ -216,6 +216,8 @@ class LabelingDataManager {
       case FileType.series:
         final s = ud.seriesData;
         return (s == null || s.isEmpty) ? null : s;
+      case FileType.text:
+        return ud.textData;
       default:
         return null;
     }

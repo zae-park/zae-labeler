@@ -33,15 +33,26 @@ class SegmentationData {
   /// - 같은 클래스의 세그먼트가 자동으로 병합될 수 있도록 `Map<String, Segment>` 구조를 사용.
   final Map<String, Segment> segments;
 
-  const SegmentationData({required this.segments});
+  /// 마스크 해상도: 이미지 전체를 [gridSize]×[gridSize] 칸으로 나눈 좌표계입니다.
+  /// 예전 라벨에는 값이 없으므로 [legacyGridSize]로 봅니다.
+  final int gridSize;
+
+  static const int legacyGridSize = 32;
+
+  const SegmentationData({required this.segments, this.gridSize = legacyGridSize});
 
   static const SegmentationData empty = SegmentationData(segments: {});
+
+  SegmentationData _with(Map<String, Segment> segments) => SegmentationData(segments: segments, gridSize: gridSize);
 
   bool get isEmpty => segments.isEmpty || segments.values.every((s) => s.indices.isEmpty);
   bool get isNotEmpty => !isEmpty;
 
   /// ✅ JSON 변환 메서드
-  Map<String, dynamic> toJson() => {'segments': segments.map((key, segment) => MapEntry(key, segment.toJson()))};
+  Map<String, dynamic> toJson() => {
+    'segments': segments.map((key, segment) => MapEntry(key, segment.toJson())),
+    if (gridSize != legacyGridSize) 'grid_size': gridSize,
+  };
 
   /// ✅ JSON 데이터를 기반으로 `SegmentationData` 객체 생성.
   factory SegmentationData.fromJson(Map<String, dynamic> json) {
@@ -50,6 +61,8 @@ class SegmentationData {
       // 방어: 잘못된 구조면 빈 데이터로 복구
       return const SegmentationData(segments: {});
     }
+    final g = json['grid_size'];
+    final gridSize = g is num && g >= 1 && g <= 4096 ? g.toInt() : legacyGridSize;
     final map = <String, Segment>{};
     segs.forEach((key, value) {
       if (value is Map<String, dynamic>) {
@@ -59,22 +72,62 @@ class SegmentationData {
       }
       // 그 외 타입은 skip (유효성 방어)
     });
-    return SegmentationData(segments: map);
+    return SegmentationData(segments: map, gridSize: gridSize);
+  }
+
+  /// 다른 해상도로 옮깁니다(최근접). 칸이 커지면 여러 칸이 한 칸으로 합쳐지고, 작아지면 한 칸이 여러 칸으로 늘어납니다.
+  SegmentationData resample(int newSize) {
+    if (newSize == gridSize) return this;
+    final out = <String, Segment>{};
+    for (final e in segments.entries) {
+      final cells = <(int, int)>{};
+      if (newSize > gridSize) {
+        for (final (x, y) in e.value.indices) {
+          final x0 = x * newSize ~/ gridSize, x1 = (x + 1) * newSize ~/ gridSize;
+          final y0 = y * newSize ~/ gridSize, y1 = (y + 1) * newSize ~/ gridSize;
+          for (var ny = y0; ny < y1; ny++) {
+            for (var nx = x0; nx < x1; nx++) {
+              cells.add((nx, ny));
+            }
+          }
+        }
+      } else {
+        for (final (x, y) in e.value.indices) {
+          cells.add((x * newSize ~/ gridSize, y * newSize ~/ gridSize));
+        }
+      }
+      if (cells.isNotEmpty) out[e.key] = Segment(indices: cells, classLabel: e.value.classLabel);
+    }
+    // 작아질 때 한 칸에 여러 클래스가 겹치면 나중 클래스만 남깁니다(한 칸 = 한 클래스).
+    if (newSize < gridSize) {
+      final owner = <(int, int), String>{};
+      for (final e in out.entries) {
+        for (final c in e.value.indices) {
+          owner[c] = e.key;
+        }
+      }
+      for (final k in out.keys.toList()) {
+        final kept = out[k]!.indices.where((c) => owner[c] == k).toSet();
+        if (kept.isEmpty) {
+          out.remove(k);
+        } else {
+          out[k] = Segment(indices: kept, classLabel: out[k]!.classLabel);
+        }
+      }
+    }
+    return SegmentationData(segments: out, gridSize: newSize);
   }
 
   /// ✅ 특정 클래스에 대해 픽셀 추가.
   SegmentationData addPixel(int x, int y, String classLabel) {
     final updated = segments[classLabel]?.addPixel(x, y) ?? Segment(indices: {(x, y)}, classLabel: classLabel);
-    return SegmentationData(segments: {...segments, classLabel: updated});
+    return _with({...segments, classLabel: updated});
   }
 
   /// ✅ 여러 픽셀을 한 번에 추가(편의)
   SegmentationData addPixels(Iterable<(int, int)> coords, String classLabel) {
-    var seg = segments[classLabel] ?? Segment(indices: const {}, classLabel: classLabel);
-    for (final (x, y) in coords) {
-      seg = seg.addPixel(x, y);
-    }
-    return SegmentationData(segments: {...segments, classLabel: seg});
+    final cells = {...?segments[classLabel]?.indices, ...coords};
+    return _with({...segments, classLabel: Segment(indices: cells, classLabel: classLabel)});
   }
 
   /// ✅ 특정 픽셀을 삭제하는 메서드.
@@ -86,20 +139,19 @@ class SegmentationData {
         updatedSegments[entry.key] = seg;
       }
     }
-    return SegmentationData(segments: updatedSegments);
+    return _with(updatedSegments);
   }
 
   /// ✅ 여러 픽셀을 한 번에 삭제(편의)
   SegmentationData removePixels(Iterable<(int, int)> coords) {
+    final drop = coords is Set<(int, int)> ? coords : coords.toSet();
     final updated = <String, Segment>{};
     for (final entry in segments.entries) {
-      var seg = entry.value;
-      for (final (x, y) in coords) {
-        if (seg.containsPixel(x, y)) seg = seg.removePixel(x, y);
-      }
-      if (seg.indices.isNotEmpty) updated[entry.key] = seg;
+      final seg = entry.value;
+      final kept = seg.indices.any(drop.contains) ? seg.indices.difference(drop) : seg.indices;
+      if (kept.isNotEmpty) updated[entry.key] = identical(kept, seg.indices) ? seg : Segment(indices: kept, classLabel: seg.classLabel);
     }
-    return SegmentationData(segments: updated);
+    return _with(updated);
   }
 }
 

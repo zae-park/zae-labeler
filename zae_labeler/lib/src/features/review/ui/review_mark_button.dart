@@ -43,7 +43,7 @@ Future<String?> showNeedsFixNoteDialog(BuildContext context, {String initial = '
           autofocus: true,
           maxLines: 3,
           minLines: 1,
-          decoration: InputDecoration(labelText: l.review_note, hintText: l.review_noteHint, border: const OutlineInputBorder()),
+          decoration: InputDecoration(labelText: l.review_note, hintText: l.review_noteHint),
           onSubmitted: (v) => Navigator.pop(context, v.trim()),
         ),
       ),

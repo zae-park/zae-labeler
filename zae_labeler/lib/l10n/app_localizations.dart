@@ -792,6 +792,18 @@ abstract class AppLocalizations {
   /// **'Toggle eraser'**
   String get shortcut_eraser;
 
+  /// No description provided for @shortcut_segTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush / fill / edge trace'**
+  String get shortcut_segTools;
+
+  /// No description provided for @shortcut_edgeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge trace: fill / cancel'**
+  String get shortcut_edgeClose;
+
   /// No description provided for @shortcut_brush.
   ///
   /// In en, this message translates to:
@@ -809,6 +821,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Brush size'**
   String get segmentation_brushSize;
+
+  /// No description provided for @segmentation_resolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask detail (cells per side)'**
+  String get segmentation_resolution;
+
+  /// No description provided for @segmentation_toolBrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get segmentation_toolBrush;
+
+  /// No description provided for @segmentation_toolFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill'**
+  String get segmentation_toolFill;
+
+  /// No description provided for @segmentation_toolEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge trace'**
+  String get segmentation_toolEdge;
+
+  /// No description provided for @segmentation_fillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a point — the fill spreads to connected similar cells.'**
+  String get segmentation_fillHint;
+
+  /// No description provided for @segmentation_fillByColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Image color'**
+  String get segmentation_fillByColor;
+
+  /// No description provided for @segmentation_fillByMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Painted area'**
+  String get segmentation_fillByMask;
+
+  /// No description provided for @segmentation_tolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Color tolerance'**
+  String get segmentation_tolerance;
+
+  /// No description provided for @segmentation_edgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click points along an object edge; the line snaps to the edge. Click the first point or press Enter to fill the inside. Backspace removes the last point, Esc cancels.'**
+  String get segmentation_edgeHint;
+
+  /// No description provided for @segmentation_edgeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill outline'**
+  String get segmentation_edgeClose;
 
   /// No description provided for @segmentation_opacity.
   ///
@@ -2489,6 +2561,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.'**
   String get agent_promptsHint;
+
+  /// No description provided for @fileType_text.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get fileType_text;
+
+  /// No description provided for @mode_textSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Text spans (NER)'**
+  String get mode_textSpan;
+
+  /// No description provided for @mode_desc_textSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).'**
+  String get mode_desc_textSpan;
+
+  /// No description provided for @textSpan_notText.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is not a text file. Text span labeling works with .txt and .md files.'**
+  String get textSpan_notText;
+
+  /// No description provided for @textSpan_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag over words in the text, then click a class (or press 1–9 / Enter). Click a tagged span to select it; click another class to change it or press Delete to remove it.'**
+  String get textSpan_hint;
+
+  /// No description provided for @textSpan_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete span'**
+  String get textSpan_delete;
+
+  /// No description provided for @textSpan_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear spans'**
+  String get textSpan_clear;
+
+  /// No description provided for @textSpan_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every span on this item?'**
+  String get textSpan_clearConfirm;
+
+  /// No description provided for @textSpan_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No spans yet} =1{1 span} other{{count} spans}}'**
+  String textSpan_count(int count);
+
+  /// No description provided for @shortcut_tagSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag the selected words'**
+  String get shortcut_tagSpan;
 }
 
 class _AppLocalizationsDelegate

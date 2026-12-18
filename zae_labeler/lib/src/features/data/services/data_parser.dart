@@ -19,6 +19,8 @@ class DefaultDataParser implements DataParser {
       case FileType.image:
         // raw는 base64로 유지
         return UnifiedData(dataInfo: info, fileType: type, imageBase64: raw);
+      case FileType.text:
+        return UnifiedData(dataInfo: info, fileType: type, textData: raw ?? '');
       case FileType.unsupported:
         return UnifiedData(dataInfo: info, fileType: FileType.unsupported);
     }

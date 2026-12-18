@@ -175,9 +175,21 @@
     "shortcut_help": "Show shortcuts",
     "shortcut_zoom": "Zoom with the mouse wheel or pinch, drag to pan",
     "shortcut_eraser": "Toggle eraser",
+    "shortcut_segTools": "Brush / fill / edge trace",
+    "shortcut_edgeClose": "Edge trace: fill / cancel",
     "shortcut_brush": "Smaller / larger brush",
     "shortcut_undoRedo": "Undo / redo",
     "segmentation_brushSize": "Brush size",
+    "segmentation_resolution": "Mask detail (cells per side)",
+    "segmentation_toolBrush": "Brush",
+    "segmentation_toolFill": "Fill",
+    "segmentation_toolEdge": "Edge trace",
+    "segmentation_fillHint": "Click a point — the fill spreads to connected similar cells.",
+    "segmentation_fillByColor": "Image color",
+    "segmentation_fillByMask": "Painted area",
+    "segmentation_tolerance": "Color tolerance",
+    "segmentation_edgeHint": "Click points along an object edge; the line snaps to the edge. Click the first point or press Enter to fill the inside. Backspace removes the last point, Esc cancels.",
+    "segmentation_edgeClose": "Fill outline",
     "segmentation_opacity": "Mask opacity",
     "segmentation_undo": "Undo",
     "segmentation_redo": "Redo",
@@ -732,5 +744,22 @@
     "ai_keyNone": "No API key saved. Enter one when you start AI auto-label on the review page.",
     "agent_skillTitle": "Claude Code skill (optional)",
     "agent_skillDesc": "Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:",
-    "agent_promptsHint": "Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide."
+    "agent_promptsHint": "Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.",
+    "fileType_text": "Text",
+    "mode_textSpan": "Text spans (NER)",
+    "mode_desc_textSpan": "Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).",
+    "textSpan_notText": "This item is not a text file. Text span labeling works with .txt and .md files.",
+    "textSpan_hint": "Drag over words in the text, then click a class (or press 1–9 / Enter). Click a tagged span to select it; click another class to change it or press Delete to remove it.",
+    "textSpan_delete": "Delete span",
+    "textSpan_clear": "Clear spans",
+    "textSpan_clearConfirm": "Remove every span on this item?",
+    "textSpan_count": "{count, plural, =0{No spans yet} =1{1 span} other{{count} spans}}",
+    "@textSpan_count": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "shortcut_tagSpan": "Tag the selected words"
 }

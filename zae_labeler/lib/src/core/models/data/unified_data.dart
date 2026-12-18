@@ -1,4 +1,5 @@
 import 'dart:collection';
+
 import 'file_type.dart';
 import 'data_info.dart';
 
@@ -10,7 +11,10 @@ class UnifiedData {
   final UnmodifiableMapView<String, dynamic>? objectData;
   final String? imageBase64;
 
-  const UnifiedData._({required this.dataInfo, required this.fileType, this.seriesData, this.objectData, this.imageBase64});
+  /// 텍스트 파일 내용(.txt, .md)
+  final String? textData;
+
+  const UnifiedData._({required this.dataInfo, required this.fileType, this.seriesData, this.objectData, this.imageBase64, this.textData});
 
   /// 타입별 편의 팩토리
   factory UnifiedData.fromSeries({required DataInfo info, required List<double> values}) {
@@ -23,21 +27,30 @@ class UnifiedData {
     return UnifiedData._(dataInfo: info, fileType: FileType.object, objectData: UnmodifiableMapView(object));
   }
 
+  factory UnifiedData.fromText({required DataInfo info, required String text}) => UnifiedData._(dataInfo: info, fileType: FileType.text, textData: text);
+
   factory UnifiedData.fromImageBase64({required DataInfo info, required String base64}) {
     _requireOnlyImage(base64);
     return UnifiedData._(dataInfo: info, fileType: FileType.image, imageBase64: base64);
   }
 
   /// 범용 생성 (기존 시그니처 호환)
-  factory UnifiedData(
-      {required DataInfo dataInfo, required FileType fileType, List<double>? seriesData, Map<String, dynamic>? objectData, String? imageBase64}) {
-    _validatePayload(fileType, seriesData, objectData, imageBase64);
+  factory UnifiedData({
+    required DataInfo dataInfo,
+    required FileType fileType,
+    List<double>? seriesData,
+    Map<String, dynamic>? objectData,
+    String? imageBase64,
+    String? textData,
+  }) {
+    _validatePayload(fileType, seriesData, objectData, imageBase64, textData);
     return UnifiedData._(
       dataInfo: dataInfo,
       fileType: fileType,
       seriesData: seriesData == null ? null : UnmodifiableListView(seriesData),
       objectData: objectData == null ? null : UnmodifiableMapView(objectData),
       imageBase64: imageBase64,
+      textData: textData,
     );
   }
 
@@ -47,22 +60,47 @@ class UnifiedData {
   bool get hasSeries => seriesData != null;
   bool get hasObject => objectData != null;
   bool get hasImage => imageBase64 != null;
+  bool get hasText => textData != null;
 
   /// 선택: kind 헬퍼
-  String get kind => switch (fileType) { FileType.series => 'series', FileType.object => 'object', FileType.image => 'image', _ => 'unsupported' };
+  String get kind => switch (fileType) {
+    FileType.series => 'series',
+    FileType.object => 'object',
+    FileType.image => 'image',
+    FileType.text => 'text',
+    _ => 'unsupported',
+  };
 
-  UnifiedData copyWith({DataInfo? dataInfo, FileType? fileType, List<double>? seriesData, Map<String, dynamic>? objectData, String? imageBase64}) {
+  UnifiedData copyWith({
+    DataInfo? dataInfo,
+    FileType? fileType,
+    List<double>? seriesData,
+    Map<String, dynamic>? objectData,
+    String? imageBase64,
+    String? textData,
+  }) {
     final nextType = fileType ?? this.fileType;
     final nextSeries = seriesData ?? this.seriesData;
     final nextObject = objectData ?? this.objectData;
     final nextImage = imageBase64 ?? this.imageBase64;
-    _validatePayload(nextType, nextSeries is List<double> ? nextSeries : (nextSeries as UnmodifiableListView<double>?),
-        nextObject is Map<String, dynamic> ? nextObject : (nextObject as UnmodifiableMapView<String, dynamic>?), nextImage);
+    final nextText = textData ?? this.textData;
+    _validatePayload(
+      nextType,
+      nextSeries is List<double> ? nextSeries : (nextSeries as UnmodifiableListView<double>?),
+      nextObject is Map<String, dynamic> ? nextObject : (nextObject as UnmodifiableMapView<String, dynamic>?),
+      nextImage,
+      nextText,
+    );
 
     return UnifiedData._(
       dataInfo: dataInfo ?? this.dataInfo,
       fileType: nextType,
-      seriesData: switch (nextSeries) { null => null, UnmodifiableListView<double> v => v, List<double> v => UnmodifiableListView(v), _ => this.seriesData },
+      seriesData: switch (nextSeries) {
+        null => null,
+        UnmodifiableListView<double> v => v,
+        List<double> v => UnmodifiableListView(v),
+        _ => this.seriesData,
+      },
       objectData: switch (nextObject) {
         null => null,
         UnmodifiableMapView<String, dynamic> v => v,
@@ -70,16 +108,18 @@ class UnifiedData {
         _ => this.objectData,
       },
       imageBase64: nextImage,
+      textData: nextText,
     );
   }
 
   Map<String, dynamic> toJson() => {
-        'dataInfo': dataInfo.toJson(),
-        'fileType': fileType.name,
-        'seriesData': seriesData?.toList(),
-        'objectData': objectData == null ? null : Map<String, dynamic>.from(objectData!),
-        'imageBase64': imageBase64,
-      };
+    'dataInfo': dataInfo.toJson(),
+    'fileType': fileType.name,
+    'seriesData': seriesData?.toList(),
+    'objectData': objectData == null ? null : Map<String, dynamic>.from(objectData!),
+    'imageBase64': imageBase64,
+    if (textData != null) 'textData': textData,
+  };
 
   factory UnifiedData.fromJson(Map<String, dynamic> json) {
     final info = DataInfo.fromJson(json['dataInfo'] as Map<String, dynamic>);
@@ -89,8 +129,9 @@ class UnifiedData {
     final rawSeries = (json['seriesData'] as List?)?.map((e) => (e as num).toDouble()).toList();
     final rawObject = json['objectData'] as Map<String, dynamic>?;
     final rawImage = json['imageBase64'] as String?;
+    final rawText = json['textData'] as String?;
 
-    _validatePayload(type, rawSeries, rawObject, rawImage);
+    _validatePayload(type, rawSeries, rawObject, rawImage, rawText);
 
     return UnifiedData._(
       dataInfo: info,
@@ -98,6 +139,7 @@ class UnifiedData {
       seriesData: rawSeries == null ? null : UnmodifiableListView(rawSeries),
       objectData: rawObject == null ? null : UnmodifiableMapView(rawObject),
       imageBase64: rawImage,
+      textData: rawText,
     );
   }
 
@@ -110,11 +152,18 @@ class UnifiedData {
           other.fileType == fileType &&
           _listEquals(other.seriesData, seriesData) &&
           _mapEquals(other.objectData, objectData) &&
-          other.imageBase64 == imageBase64;
+          other.imageBase64 == imageBase64 &&
+          other.textData == textData;
 
   @override
-  int get hashCode => Object.hash(dataInfo, fileType, seriesData == null ? 0 : Object.hashAll(seriesData!),
-      objectData == null ? 0 : Object.hashAll(objectData!.entries.map((e) => Object.hash(e.key, e.value))), imageBase64);
+  int get hashCode => Object.hash(
+    dataInfo,
+    fileType,
+    seriesData == null ? 0 : Object.hashAll(seriesData!),
+    objectData == null ? 0 : Object.hashAll(objectData!.entries.map((e) => Object.hash(e.key, e.value))),
+    imageBase64,
+    textData,
+  );
 
   @override
   String toString() => 'UnifiedData($kind, id=${dataInfo.id}, file=${dataInfo.fileName})';
@@ -122,8 +171,8 @@ class UnifiedData {
 
 // ---------- 내부 유효성/헬퍼 ----------
 
-void _validatePayload(FileType t, List<double>? series, Map<String, dynamic>? object, String? image) {
-  final nonNull = [series, object, image].where((e) => e != null).length;
+void _validatePayload(FileType t, List<double>? series, Map<String, dynamic>? object, String? image, [String? text]) {
+  final nonNull = [series, object, image, text].where((e) => e != null).length;
   if (t == FileType.unsupported) {
     if (nonNull != 0) throw ArgumentError('Unsupported fileType must not carry payload.');
     return;
@@ -139,7 +188,10 @@ void _validatePayload(FileType t, List<double>? series, Map<String, dynamic>? ob
       if (object == null || series != null || image != null) throw ArgumentError('object type requires only objectData.');
       break;
     case FileType.image:
-      if (image == null || series != null || object != null) throw ArgumentError('image type requires only imageBase64.');
+      if (image == null || series != null || object != null || text != null) throw ArgumentError('image type requires only imageBase64.');
+      break;
+    case FileType.text:
+      if (text == null || series != null || object != null || image != null) throw ArgumentError('text type requires only textData.');
       break;
     case FileType.unsupported:
       // 위에서 처리됨

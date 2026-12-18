@@ -72,7 +72,7 @@ class AutoLabelRunner {
         try {
           final files = await loadFiles(id);
           final out = await ask(files);
-          final model = codec.build(id, out);
+          final model = codec.build(id, out, text: files.length == 1 ? files.single.text : null);
           await labels.save(projectId: project.id, dataId: id, dataPath: paths[id] ?? '', model: model);
           await markReview(project.id, {id: ReviewMark(ReviewStatus.aiSuggested, source)});
           saved++;

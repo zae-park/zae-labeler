@@ -381,6 +381,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_eraser => 'Toggle eraser';
 
   @override
+  String get shortcut_segTools => 'Brush / fill / edge trace';
+
+  @override
+  String get shortcut_edgeClose => 'Edge trace: fill / cancel';
+
+  @override
   String get shortcut_brush => 'Smaller / larger brush';
 
   @override
@@ -388,6 +394,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_brushSize => 'Brush size';
+
+  @override
+  String get segmentation_resolution => 'Mask detail (cells per side)';
+
+  @override
+  String get segmentation_toolBrush => 'Brush';
+
+  @override
+  String get segmentation_toolFill => 'Fill';
+
+  @override
+  String get segmentation_toolEdge => 'Edge trace';
+
+  @override
+  String get segmentation_fillHint =>
+      'Click a point — the fill spreads to connected similar cells.';
+
+  @override
+  String get segmentation_fillByColor => 'Image color';
+
+  @override
+  String get segmentation_fillByMask => 'Painted area';
+
+  @override
+  String get segmentation_tolerance => 'Color tolerance';
+
+  @override
+  String get segmentation_edgeHint =>
+      'Click points along an object edge; the line snaps to the edge. Click the first point or press Enter to fill the inside. Backspace removes the last point, Esc cancels.';
+
+  @override
+  String get segmentation_edgeClose => 'Fill outline';
 
   @override
   String get segmentation_opacity => 'Mask opacity';
@@ -1395,4 +1433,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get agent_promptsHint =>
       'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.';
+
+  @override
+  String get fileType_text => 'Text';
+
+  @override
+  String get mode_textSpan => 'Text spans (NER)';
+
+  @override
+  String get mode_desc_textSpan =>
+      'Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).';
+
+  @override
+  String get textSpan_notText =>
+      'This item is not a text file. Text span labeling works with .txt and .md files.';
+
+  @override
+  String get textSpan_hint =>
+      'Drag over words in the text, then click a class (or press 1–9 / Enter). Click a tagged span to select it; click another class to change it or press Delete to remove it.';
+
+  @override
+  String get textSpan_delete => 'Delete span';
+
+  @override
+  String get textSpan_clear => 'Clear spans';
+
+  @override
+  String get textSpan_clearConfirm => 'Remove every span on this item?';
+
+  @override
+  String textSpan_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spans',
+      one: '1 span',
+      zero: 'No spans yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shortcut_tagSpan => 'Tag the selected words';
 }

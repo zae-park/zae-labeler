@@ -88,13 +88,11 @@ class SettingsPage extends ConsumerWidget {
                 leading: const Icon(Icons.auto_awesome_outlined),
                 title: Text(l.ai_defaultModel),
                 subtitle: Text(l.ai_modelHint),
-                trailing: DropdownButton<String>(
+                trailing: MenuChip<String>(
+                  key: const Key('settings-ai-model-menu'),
                   value: aiSettings.model,
-                  underline: const SizedBox.shrink(),
-                  items: [for (final m in autoLabelModels) DropdownMenuItem(value: m, child: Text(autoLabelModelName(m)))],
-                  onChanged: (v) {
-                    if (v != null) ref.read(autoLabelSettingsProvider.notifier).setModel(v);
-                  },
+                  items: {for (final m in autoLabelModels) m: autoLabelModelName(m)},
+                  onChanged: (v) => ref.read(autoLabelSettingsProvider.notifier).setModel(v),
                 ),
               ),
               ListTile(

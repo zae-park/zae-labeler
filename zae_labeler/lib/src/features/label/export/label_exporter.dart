@@ -12,6 +12,7 @@ import 'package:archive/archive.dart';
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
+import '../../data/services/unified_data_decoder.dart' show decodeText;
 import 'image_codec.dart';
 
 /// 내보내기 형식.
@@ -54,7 +55,11 @@ extension ExportFormatInfo on ExportFormat {
     ExportFormat.classFolders => mode == LabelingMode.singleClassification,
     ExportFormat.pairCsv => mode == LabelingMode.crossClassification,
     ExportFormat.maskPng => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation,
-    ExportFormat.coco => mode != LabelingMode.singleClassification && mode != LabelingMode.multiClassification && mode != LabelingMode.crossClassification,
+    ExportFormat.coco =>
+      mode != LabelingMode.singleClassification &&
+          mode != LabelingMode.multiClassification &&
+          mode != LabelingMode.crossClassification &&
+          mode != LabelingMode.textSpan,
   };
 
   /// 원본 데이터 파일이 반드시 필요한 형식(폴더에 파일을 넣음).
@@ -76,6 +81,7 @@ ExportFormat defaultExportFormat(LabelingMode mode) => switch (mode) {
   LabelingMode.crossClassification => ExportFormat.pairCsv,
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => ExportFormat.maskPng,
   LabelingMode.boundingBox || LabelingMode.polygon || LabelingMode.keypoint => ExportFormat.coco,
+  LabelingMode.textSpan => ExportFormat.jsonl,
 };
 
 class ExportOptions {
@@ -246,6 +252,18 @@ class LabelExporter {
     if (project.mode == LabelingMode.boundingBox) return _boxCsv(labeledOnly);
     if (project.mode == LabelingMode.polygon) return _polygonCsv(labeledOnly);
     if (project.mode == LabelingMode.keypoint) return _keypointCsv(labeledOnly);
+    if (project.mode == LabelingMode.textSpan) {
+      return {
+        'labels.csv': _csvBytes([
+          ['file_name', 'start', 'end', 'class', 'text'],
+          for (final (d, m) in _items(labeledOnly))
+            if (_spansOf(m).isEmpty)
+              [nameOf(d.id), '', '', '', '']
+            else
+              for (final sp in _spansOf(m)) [nameOf(d.id), '${sp.start}', '${sp.end}', sp.classLabel, sp.text],
+        ]),
+      };
+    }
     final multi = project.mode == LabelingMode.multiClassification;
     return {
       'labels.csv': _csvBytes([
@@ -253,6 +271,29 @@ class LabelExporter {
         for (final (d, m) in _items(labeledOnly)) [nameOf(d.id), _classesOf(m).join(';')],
       ]),
     };
+  }
+
+  static List<EntitySpan> _spansOf(LabelModel? m) => m is TextSpanLabelModel ? m.spans : const [];
+
+  /// 텍스트 구간 JSONL: 한 줄에 문서 하나. 본문을 읽을 수 있으면 `text`도 넣고,
+  /// `label`은 doccano 형식(`[start, end, class]`)이라 바로 학습 도구에 넣을 수 있습니다.
+  Future<Map<String, Uint8List>> _spanJsonl(bool labeledOnly) async {
+    final lines = <String>[];
+    for (final (d, m) in _items(labeledOnly)) {
+      final b = await _bytes(d);
+      final spans = _spansOf(m);
+      lines.add(
+        jsonEncode({
+          'file_name': nameOf(d.id),
+          if (b != null) 'text': decodeText(b),
+          'label': [
+            for (final sp in spans) [sp.start, sp.end, sp.classLabel],
+          ],
+          'spans': [for (final sp in spans) sp.toJson()],
+        }),
+      );
+    }
+    return {'labels.jsonl': _text(lines.isEmpty ? '' : '${lines.join('\n')}\n')};
   }
 
   Map<String, Uint8List> _jsonl(bool labeledOnly) {
@@ -343,30 +384,36 @@ class LabelExporter {
   }();
 
   /// 격자 라벨을 (w×h) 인덱스 마스크로 늘립니다(최근접). 격자가 이미지 전체를 덮는다고 보고 비율대로 맞춥니다.
+  /// 해상도는 라벨마다 다를 수 있습니다([SegmentationData.gridSize]).
   Uint8List _mask(SegmentationData seg, int w, int h) {
-    final grid = Uint8List(gridSize * gridSize);
+    final n = seg.gridSize;
+    final grid = Uint8List(n * n);
     for (final s in seg.segments.values) {
       final idx = _segClasses.indexOf(s.classLabel) + 1;
       for (final (x, y) in s.indices) {
-        if (x >= 0 && y >= 0 && x < gridSize && y < gridSize) grid[y * gridSize + x] = idx.clamp(0, 255);
+        if (x >= 0 && y >= 0 && x < n && y < n) grid[y * n + x] = idx.clamp(0, 255);
       }
     }
-    if (w == gridSize && h == gridSize) return grid;
+    if (w == n && h == n) return grid;
     final out = Uint8List(w * h);
     for (var py = 0; py < h; py++) {
-      final gy = (py * gridSize ~/ h).clamp(0, gridSize - 1);
+      final gy = (py * n ~/ h).clamp(0, n - 1);
       for (var px = 0; px < w; px++) {
-        out[py * w + px] = grid[gy * gridSize + (px * gridSize ~/ w).clamp(0, gridSize - 1)];
+        out[py * w + px] = grid[gy * n + (px * n ~/ w).clamp(0, n - 1)];
       }
     }
     return out;
   }
 
-  /// 원본 이미지 크기(알 수 없으면 격자 크기).
-  Future<(int, int)> _sizeOf(DataInfo d) async {
+  /// 원본 이미지 크기(알 수 없으면 격자 크기 — 세그멘테이션 라벨이 있으면 그 해상도).
+  Future<(int, int)> _sizeOf(DataInfo d, [LabelModel? m]) async {
     final b = await _bytes(d);
     final s = b == null ? null : imageSizeOf(b);
-    if (s == null || s.$1 <= 0 || s.$2 <= 0 || s.$1 * s.$2 > 40000000) return (gridSize, gridSize);
+    if (s == null || s.$1 <= 0 || s.$2 <= 0 || s.$1 * s.$2 > 40000000) {
+      final v = m?.label;
+      final n = v is SegmentationData && v.isNotEmpty ? v.gridSize : gridSize;
+      return (n, n);
+    }
     return s;
   }
 
@@ -379,7 +426,7 @@ class LabelExporter {
     final out = <String, Uint8List>{};
     for (final (d, m) in _items(labeledOnly)) {
       final seg = m?.label is SegmentationData ? m!.label as SegmentationData : SegmentationData.empty;
-      final (w, h) = await _sizeOf(d);
+      final (w, h) = await _sizeOf(d, m);
       out['masks/${_stem(nameOf(d.id))}.png'] = encodeGrayPng(w, h, _mask(seg, w, h));
     }
     out['masks/classes.csv'] = _csvBytes([
@@ -420,7 +467,7 @@ class LabelExporter {
     var imageId = 0;
     var annId = 0;
     for (final (d, m) in _items(labeledOnly)) {
-      final (w, h) = await _sizeOf(d);
+      final (w, h) = await _sizeOf(d, m);
       images.add({'id': ++imageId, 'file_name': nameOf(d.id), 'width': w, 'height': h});
       final seg = m?.label;
       if (seg is! SegmentationData) continue;
@@ -467,7 +514,7 @@ class LabelExporter {
   Future<Map<String, Uint8List>> _filesFor(ExportFormat f, bool labeledOnly) async => switch (f) {
     ExportFormat.appJson => _appJson(labeledOnly),
     ExportFormat.csv => await _csv(labeledOnly),
-    ExportFormat.jsonl => _jsonl(labeledOnly),
+    ExportFormat.jsonl => project.mode == LabelingMode.textSpan ? await _spanJsonl(labeledOnly) : _jsonl(labeledOnly),
     ExportFormat.oneHotCsv => _oneHotCsv(labeledOnly),
     ExportFormat.classFolders => await _classFolders(),
     ExportFormat.pairCsv => _pairCsv(labeledOnly),

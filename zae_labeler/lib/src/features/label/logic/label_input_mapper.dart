@@ -30,6 +30,8 @@ abstract class LabelInputMapper {
         return PolygonInputMapper();
       case LabelingMode.keypoint:
         return KeypointInputMapper();
+      case LabelingMode.textSpan:
+        return TextSpanInputMapper();
     }
   }
 }
@@ -113,5 +115,14 @@ class KeypointInputMapper extends LabelInputMapper {
   LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
     if (labelData is! Iterable<KeypointInstance>) throw ArgumentError('Expected Iterable<KeypointInstance> for Keypoint');
     return KeypointLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
+  }
+}
+
+/// 텍스트 구간: List<EntitySpan>
+class TextSpanInputMapper extends LabelInputMapper {
+  @override
+  LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
+    if (labelData is! Iterable<EntitySpan>) throw ArgumentError('Expected Iterable<EntitySpan> for TextSpan');
+    return TextSpanLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
   }
 }

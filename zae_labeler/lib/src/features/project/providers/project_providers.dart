@@ -359,6 +359,8 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       'bmp' => 'image/bmp',
       'json' => 'application/json',
       'csv' => 'text/csv',
+      'txt' => 'text/plain',
+      'md' => 'text/markdown',
       'jsonl' || 'ndjson' => 'application/x-ndjson',
       _ => null,
     };

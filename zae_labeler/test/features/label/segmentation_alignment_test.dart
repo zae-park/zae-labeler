@@ -25,7 +25,7 @@ import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import '../../support/in_memory_storage_helper.dart';
 
 void main() {
-  testWidgets('가로로 긴 이미지(2:1): 격자가 이미지 영역과 같고, 오른쪽 위 끝을 칠하면 (31, 0) 칸', (tester) async {
+  testWidgets('가로로 긴 이미지(2:1): 격자가 이미지 영역과 같고, 오른쪽 위 끝을 칠하면 마지막 열 첫 행 칸', (tester) async {
     tester.view.physicalSize = const Size(1400, 1000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -72,11 +72,13 @@ void main() {
     expect(grid, image, reason: '격자 = 이미지가 그려진 영역');
     expect(grid.width / grid.height, closeTo(2.0, 0.01), reason: '원본 비율 유지');
 
-    // 오른쪽 위 모서리 근처를 누르면 (31, 0) 칸이 칠해짐
+    // 오른쪽 위 모서리 근처를 누르면 마지막 열 첫 행 칸이 칠해짐(새 항목 기본 해상도 128)
     await tester.tapAt(grid.topRight + const Offset(-2, 2));
     await tester.pump();
     final vm = container.read(labelingViewModelProvider(project)).requireValue as SegmentationLabelingViewModel;
-    expect(vm.labelGrid[0][31], isNot(SegmentationLabelingViewModel.emptyCell));
+    final last = vm.gridSize - 1;
+    expect(vm.gridSize, 128);
+    expect(vm.labelGrid[0][last], isNot(SegmentationLabelingViewModel.emptyCell));
     expect(vm.labelGrid[0][0], SegmentationLabelingViewModel.emptyCell);
   });
 }

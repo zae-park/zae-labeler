@@ -117,18 +117,21 @@ void main() {
     expect(b.dy, greaterThan(a.dy));
   });
 
-  testWidgets('계정 메뉴: 로그아웃 상태 → 로그인 대화상자로 로그인', (tester) async {
+  testWidgets('로그아웃 상태: 앱바의 로그인 버튼 → 로그인 대화상자로 로그인', (tester) async {
     await pump(tester, projects: [_p('p1', 'A')]);
     await tester.tap(find.byTooltip('Account'));
     await tester.pumpAndSettle();
     expect(find.text('Not signed in'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 500)); // 메뉴 닫기
+    await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Sign in'));
+    await tester.tap(find.byKey(const Key('appbar-sign-in')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Continue with Google'));
     await tester.pumpAndSettle();
     expect(auth.googleCalls, 1);
 
+    expect(find.byKey(const Key('appbar-sign-in')), findsNothing, reason: '로그인 후에는 버튼이 사라짐');
     await tester.tap(find.byTooltip('Account'));
     await tester.pumpAndSettle();
     expect(find.text('Zae Park'), findsOneWidget);

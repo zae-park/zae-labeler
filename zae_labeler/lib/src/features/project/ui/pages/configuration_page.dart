@@ -236,6 +236,7 @@ class _BasicsSection extends StatelessWidget {
     LabelingMode.boundingBox: Icons.crop_free,
     LabelingMode.polygon: Icons.pentagon_outlined,
     LabelingMode.keypoint: Icons.scatter_plot_outlined,
+    LabelingMode.textSpan: Icons.text_fields,
   };
 
   Future<void> _changeMode(BuildContext context, LabelingMode mode) async {
@@ -548,6 +549,7 @@ class _DataSection extends ConsumerWidget {
     FileType.image => Icons.image_outlined,
     FileType.series => Icons.show_chart,
     FileType.object => Icons.data_object,
+    FileType.text => Icons.notes,
     FileType.unsupported => Icons.insert_drive_file_outlined,
   };
 
@@ -555,6 +557,7 @@ class _DataSection extends ConsumerWidget {
     FileType.image => l.fileType_image,
     FileType.series => l.fileType_series,
     FileType.object => l.fileType_object,
+    FileType.text => l.fileType_text,
     FileType.unsupported => l.fileType_other,
   };
 
