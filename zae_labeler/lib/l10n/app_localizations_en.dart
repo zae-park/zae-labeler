@@ -1657,4 +1657,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activity_recent => 'Recent activity';
+
+  @override
+  String get canvas_inputHintDesktop =>
+      'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan';
+
+  @override
+  String get canvas_inputHintTouch =>
+      'Long-press: quick menu · Two fingers: zoom / pan';
+
+  @override
+  String get canvas_removeLastPoint => 'Remove last point';
+
+  @override
+  String get canvas_objects => 'List';
+
+  @override
+  String get classify_swipeHint =>
+      'Swipe left/right to move between items · Pinch to zoom';
+
+  @override
+  String get classify_wheelHint => 'Wheel: zoom · ←/→: previous / next';
+
+  @override
+  String textSpan_tagAs(String name) {
+    return 'Tag as $name';
+  }
+
+  @override
+  String get textSpan_inputHintTouch =>
+      'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.';
 }

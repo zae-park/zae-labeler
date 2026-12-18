@@ -928,5 +928,20 @@
             }
         }
     },
-    "activity_recent": "Recent activity"
+    "activity_recent": "Recent activity",
+    "canvas_inputHintDesktop": "Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan",
+    "canvas_inputHintTouch": "Long-press: quick menu · Two fingers: zoom / pan",
+    "canvas_removeLastPoint": "Remove last point",
+    "canvas_objects": "List",
+    "classify_swipeHint": "Swipe left/right to move between items · Pinch to zoom",
+    "classify_wheelHint": "Wheel: zoom · ←/→: previous / next",
+    "textSpan_tagAs": "Tag as {name}",
+    "@textSpan_tagAs": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "textSpan_inputHintTouch": "Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it."
 }

@@ -2915,6 +2915,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent activity'**
   String get activity_recent;
+
+  /// No description provided for @canvas_inputHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan'**
+  String get canvas_inputHintDesktop;
+
+  /// No description provided for @canvas_inputHintTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press: quick menu · Two fingers: zoom / pan'**
+  String get canvas_inputHintTouch;
+
+  /// No description provided for @canvas_removeLastPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove last point'**
+  String get canvas_removeLastPoint;
+
+  /// No description provided for @canvas_objects.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get canvas_objects;
+
+  /// No description provided for @classify_swipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe left/right to move between items · Pinch to zoom'**
+  String get classify_swipeHint;
+
+  /// No description provided for @classify_wheelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel: zoom · ←/→: previous / next'**
+  String get classify_wheelHint;
+
+  /// No description provided for @textSpan_tagAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag as {name}'**
+  String textSpan_tagAs(String name);
+
+  /// No description provided for @textSpan_inputHintTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.'**
+  String get textSpan_inputHintTouch;
 }
 
 class _AppLocalizationsDelegate

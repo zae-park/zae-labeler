@@ -1,10 +1,11 @@
 // lib/src/features/label/ui/widgets/keypoint_canvas.dart
-import 'package:flutter/gestures.dart' show DragStartBehavior;
+import 'package:flutter/gestures.dart' show DragStartBehavior, PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../view_models/keypoint_labeling_view_model.dart';
+import 'quick_menu.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
 import 'zoom_pan_canvas.dart';
 
@@ -13,7 +14,11 @@ import 'zoom_pan_canvas.dart';
 /// - 점을 끌면 옮김
 class KeypointCanvas extends StatefulWidget {
   final KeypointLabelingViewModel viewModel;
-  const KeypointCanvas({super.key, required this.viewModel});
+
+  /// 오른쪽 클릭·길게 누르기: 누른 곳의 점을 고른 뒤 빠른 메뉴를 엽니다(전역 좌표).
+  final ValueChanged<Offset>? onQuickMenu;
+
+  const KeypointCanvas({super.key, required this.viewModel, this.onQuickMenu});
 
   static const hitRadius = 12.0;
 
@@ -24,6 +29,7 @@ class KeypointCanvas extends StatefulWidget {
 class _KeypointCanvasState extends State<KeypointCanvas> {
   (int, String)? _dragging;
   Offset? _dragAt; // 비율 좌표
+  PointerDeviceKind? _pointer; // 마지막으로 누른 입력 종류(터치면 점을 크게)
 
   KeypointLabelingViewModel get vm => widget.viewModel;
 
@@ -32,7 +38,7 @@ class _KeypointCanvasState extends State<KeypointCanvas> {
   /// 가장 가까운 점(지금 고치는 객체 우선).
   (int, String)? _pointAt(Offset local, Size size) {
     (int, String)? best;
-    var bestD = KeypointCanvas.hitRadius;
+    var bestD = hitRadiusFor(_pointer, KeypointCanvas.hitRadius);
     final order = [vm.activeInstance, for (var i = 0; i < vm.instances.length; i++) i];
     for (final i in order) {
       if (i >= vm.instances.length) continue;
@@ -86,6 +92,14 @@ class _KeypointCanvasState extends State<KeypointCanvas> {
     if (d != null && at != null) await vm.movePoint(d.$1, d.$2, at.dx, at.dy);
   }
 
+  void _onQuickMenu(Offset local, Offset global, Size size) {
+    if (widget.onQuickMenu == null) return;
+    _abortDrag();
+    final hit = _pointAt(local, size);
+    if (hit != null) vm.selectPoint(hit.$1, hit.$2);
+    widget.onQuickMenu!(global);
+  }
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
@@ -93,28 +107,36 @@ class _KeypointCanvasState extends State<KeypointCanvas> {
         final size = constraints.biggest;
         return MouseRegion(
           cursor: SystemMouseCursors.precise,
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
-            dragStartBehavior: DragStartBehavior.down,
-            onTapUp: (d) => _onTap(d.localPosition, size),
-            onPanStart: (d) => _onStart(d.localPosition, size),
-            onPanUpdate: (d) => _onUpdate(d.localPosition, size),
-            onPanEnd: (_) => _onEnd(),
-            onPanCancel: () => _onEnd(),
-            child: CustomPaint(
-              size: size,
-              painter: _KeypointPainter(
-                instances: vm.instances,
-                active: vm.activeInstance,
-                selectedName: vm.selectedName,
-                dragging: _dragging,
-                dragAt: _dragAt,
-                colorOf: (n) {
-                  final i = vm.nameIndexOf(n);
-                  return i < 0 ? Colors.grey : segmentationColorFor(i);
-                },
-                textStyle: Theme.of(context).textTheme.labelSmall ?? const TextStyle(fontSize: 11),
+          child: Listener(
+            onPointerDown: (e) {
+              if (e.kind != _pointer) setState(() => _pointer = e.kind);
+            },
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
+              dragStartBehavior: DragStartBehavior.down,
+              onTapUp: (d) => _onTap(d.localPosition, size),
+              onSecondaryTapUp: (d) => _onQuickMenu(d.localPosition, d.globalPosition, size),
+              onLongPressStart: (d) => _onQuickMenu(d.localPosition, d.globalPosition, size),
+              onPanStart: (d) => _onStart(d.localPosition, size),
+              onPanUpdate: (d) => _onUpdate(d.localPosition, size),
+              onPanEnd: (_) => _onEnd(),
+              onPanCancel: () => _onEnd(),
+              child: CustomPaint(
+                size: size,
+                painter: _KeypointPainter(
+                  instances: vm.instances,
+                  active: vm.activeInstance,
+                  selectedName: vm.selectedName,
+                  dragging: _dragging,
+                  dragAt: _dragAt,
+                  colorOf: (n) {
+                    final i = vm.nameIndexOf(n);
+                    return i < 0 ? Colors.grey : segmentationColorFor(i);
+                  },
+                  textStyle: Theme.of(context).textTheme.labelSmall ?? const TextStyle(fontSize: 11),
+                  scale: _pointer == PointerDeviceKind.touch ? 1.5 : 1,
+                ),
               ),
             ),
           ),
@@ -132,8 +154,10 @@ class _KeypointPainter extends CustomPainter {
   final Offset? dragAt;
   final Color Function(String name) colorOf;
   final TextStyle textStyle;
+  final double scale;
 
   _KeypointPainter({
+    required this.scale,
     required this.instances,
     required this.active,
     required this.selectedName,
@@ -176,7 +200,7 @@ class _KeypointPainter extends CustomPainter {
       for (final (k, o) in pts) {
         final color = colorOf(k.name);
         final selected = isActive && k.name == selectedName;
-        final radius = selected ? 7.0 : 5.0;
+        final radius = (selected ? 7.0 : 5.0) * scale;
         final alpha = isActive ? 1.0 : 0.55;
         if (k.visible) {
           canvas.drawCircle(o, radius, Paint()..color = color.withValues(alpha: alpha));
@@ -211,5 +235,10 @@ class _KeypointPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _KeypointPainter old) =>
-      old.instances != instances || old.active != active || old.selectedName != selectedName || old.dragAt != dragAt || old.dragging != dragging;
+      old.instances != instances ||
+      old.active != active ||
+      old.selectedName != selectedName ||
+      old.dragAt != dragAt ||
+      old.dragging != dragging ||
+      old.scale != scale;
 }

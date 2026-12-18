@@ -1584,4 +1584,32 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get activity_recent => '최근 작업';
+
+  @override
+  String get canvas_inputHintDesktop =>
+      '오른쪽 클릭/휠 클릭: 빠른 메뉴 · 휠: 확대/축소 · 휠 드래그: 이동';
+
+  @override
+  String get canvas_inputHintTouch => '길게 누르기: 빠른 메뉴 · 두 손가락: 확대/이동';
+
+  @override
+  String get canvas_removeLastPoint => '마지막 점 지우기';
+
+  @override
+  String get canvas_objects => '목록';
+
+  @override
+  String get classify_swipeHint => '좌우로 밀어 항목 이동 · 두 손가락으로 확대';
+
+  @override
+  String get classify_wheelHint => '휠: 확대/축소 · ←/→: 이전 / 다음';
+
+  @override
+  String textSpan_tagAs(String name) {
+    return '$name(으)로 표시';
+  }
+
+  @override
+  String get textSpan_inputHintTouch =>
+      '단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.';
 }

@@ -1,10 +1,11 @@
 // lib/src/features/label/ui/widgets/polygon_canvas.dart
-import 'package:flutter/gestures.dart' show DragStartBehavior;
+import 'package:flutter/gestures.dart' show DragStartBehavior, PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../view_models/polygon_labeling_view_model.dart';
+import 'quick_menu.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
 import 'zoom_pan_canvas.dart';
 
@@ -15,7 +16,11 @@ enum _DragKind { vertex, move }
 /// - 선택한 도형: 꼭짓점을 끌면 그 점만, 안쪽을 끌면 도형 전체 이동
 class PolygonCanvas extends StatefulWidget {
   final PolygonLabelingViewModel viewModel;
-  const PolygonCanvas({super.key, required this.viewModel});
+
+  /// 오른쪽 클릭·길게 누르기: (그리는 중이 아니면) 누른 곳의 도형을 고른 뒤 빠른 메뉴를 엽니다(전역 좌표).
+  final ValueChanged<Offset>? onQuickMenu;
+
+  const PolygonCanvas({super.key, required this.viewModel, this.onQuickMenu});
 
   /// 점을 잡을 수 있는 거리(픽셀)
   static const handleRadius = 12.0;
@@ -30,15 +35,18 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
   int _vertex = 0;
   PolygonShape? _preview;
   Offset? _hover; // 그리는 중 마우스 위치(픽셀)
+  PointerDeviceKind? _pointer; // 마지막으로 누른 입력 종류(터치면 점을 크게)
 
   PolygonLabelingViewModel get vm => widget.viewModel;
+
+  double get _radius => hitRadiusFor(_pointer, PolygonCanvas.handleRadius);
 
   Offset _norm(Offset p, Size s) => Offset((p.dx / s.width).clamp(0.0, 1.0), (p.dy / s.height).clamp(0.0, 1.0));
   Offset _px(NormPoint p, Size s) => Offset(p.x * s.width, p.y * s.height);
 
   int? _vertexAt(PolygonShape g, Offset local, Size size) {
     for (var i = 0; i < g.points.length; i++) {
-      if ((_px(g.points[i], size) - local).distance <= PolygonCanvas.handleRadius) return i;
+      if ((_px(g.points[i], size) - local).distance <= _radius) return i;
     }
     return null;
   }
@@ -47,7 +55,7 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
     final p = _norm(local, size);
     if (vm.isDrawing) {
       final first = vm.draft.first;
-      if (vm.canFinishDraft && (_px(first, size) - local).distance <= PolygonCanvas.handleRadius) {
+      if (vm.canFinishDraft && (_px(first, size) - local).distance <= _radius) {
         await vm.finishDraft();
       } else {
         vm.addDraftPoint(p.dx, p.dy);
@@ -113,6 +121,17 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
     if (preview != null && sel != null) await vm.updatePolygon(sel, preview);
   }
 
+  void _onQuickMenu(Offset local, Offset global, Size size) {
+    if (widget.onQuickMenu == null) return;
+    _abortDrag();
+    if (!vm.isDrawing) {
+      final p = _norm(local, size);
+      final hit = vm.polygonAt(p.dx, p.dy);
+      if (hit != null) vm.selectPolygon(hit);
+    }
+    widget.onQuickMenu!(global);
+  }
+
   Color _colorOf(String c) {
     final i = vm.classIndexOf(c);
     return i < 0 ? Colors.grey : segmentationColorFor(i);
@@ -129,27 +148,35 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
             if (vm.isDrawing) setState(() => _hover = e.localPosition);
           },
           onExit: (_) => setState(() => _hover = null),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
-            dragStartBehavior: DragStartBehavior.down,
-            onTapUp: (d) => _onTap(d.localPosition, size),
-            onPanStart: (d) => _onStart(d.localPosition, size),
-            onPanUpdate: (d) => _onUpdate(d.localPosition, size),
-            onPanEnd: (_) => _onEnd(),
-            onPanCancel: () => _onEnd(),
-            child: CustomPaint(
-              size: size,
-              painter: _PolygonPainter(
-                polygons: vm.polygons,
-                selected: vm.selectedPolygon,
-                preview: _preview,
-                draft: vm.draft,
-                draftColor: _colorOf(vm.selectedClass ?? ''),
-                canClose: vm.canFinishDraft,
-                hover: vm.isDrawing ? _hover : null,
-                colorOf: _colorOf,
-                textStyle: Theme.of(context).textTheme.labelSmall ?? const TextStyle(fontSize: 11),
+          child: Listener(
+            onPointerDown: (e) {
+              if (e.kind != _pointer) setState(() => _pointer = e.kind);
+            },
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
+              dragStartBehavior: DragStartBehavior.down,
+              onTapUp: (d) => _onTap(d.localPosition, size),
+              onSecondaryTapUp: (d) => _onQuickMenu(d.localPosition, d.globalPosition, size),
+              onLongPressStart: (d) => _onQuickMenu(d.localPosition, d.globalPosition, size),
+              onPanStart: (d) => _onStart(d.localPosition, size),
+              onPanUpdate: (d) => _onUpdate(d.localPosition, size),
+              onPanEnd: (_) => _onEnd(),
+              onPanCancel: () => _onEnd(),
+              child: CustomPaint(
+                size: size,
+                painter: _PolygonPainter(
+                  polygons: vm.polygons,
+                  selected: vm.selectedPolygon,
+                  preview: _preview,
+                  draft: vm.draft,
+                  draftColor: _colorOf(vm.selectedClass ?? ''),
+                  canClose: vm.canFinishDraft,
+                  hover: vm.isDrawing ? _hover : null,
+                  colorOf: _colorOf,
+                  textStyle: Theme.of(context).textTheme.labelSmall ?? const TextStyle(fontSize: 11),
+                  touch: _pointer == PointerDeviceKind.touch,
+                ),
               ),
             ),
           ),
@@ -169,8 +196,10 @@ class _PolygonPainter extends CustomPainter {
   final Offset? hover;
   final Color Function(String) colorOf;
   final TextStyle textStyle;
+  final bool touch;
 
   _PolygonPainter({
+    required this.touch,
     required this.polygons,
     required this.selected,
     required this.preview,
@@ -220,7 +249,7 @@ class _PolygonPainter extends CustomPainter {
       ..strokeWidth = 2
       ..color = color;
     for (var i = 0; i < pts.length; i++) {
-      final r = i == big ? 7.0 : 4.5;
+      final r = (i == big ? 7.0 : 4.5) * (touch ? 1.6 : 1);
       canvas.drawCircle(_px(pts[i], size), r, fill);
       canvas.drawCircle(_px(pts[i], size), r, border);
     }
@@ -255,5 +284,6 @@ class _PolygonPainter extends CustomPainter {
       old.draft != draft ||
       old.hover != hover ||
       old.canClose != canClose ||
-      old.draftColor != draftColor;
+      old.draftColor != draftColor ||
+      old.touch != touch;
 }
