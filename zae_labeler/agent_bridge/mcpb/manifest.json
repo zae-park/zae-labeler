@@ -1,0 +1,31 @@
+{
+  "manifest_version": "0.3",
+  "name": "zae-labeler",
+  "display_name": "zae-labeler",
+  "version": "1.0.0",
+  "description": "Label data in the zae-labeler tab open in your browser: list projects, view images, save labels as AI suggestions.",
+  "author": {
+    "name": "zae-park"
+  },
+  "homepage": "https://zae-labeler.web.app",
+  "server": {
+    "type": "node",
+    "entry_point": "server/zae-labeler-agent.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/zae-labeler-agent.js"],
+      "env": {}
+    }
+  },
+  "tools": [
+    { "name": "list_projects", "description": "List labeling projects" },
+    { "name": "get_project", "description": "Get a project's mode, classes and progress" },
+    { "name": "list_items", "description": "List items and their labels" },
+    { "name": "get_item", "description": "Get an item's image and current label" },
+    { "name": "set_label", "description": "Save a label as an AI suggestion" },
+    { "name": "set_labels", "description": "Save many labels at once" }
+  ],
+  "compatibility": {
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

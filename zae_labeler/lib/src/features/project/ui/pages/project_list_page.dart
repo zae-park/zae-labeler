@@ -11,6 +11,7 @@ import 'package:zae_labeler/common/i18n.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../views/dialogs/onboarding_dialog.dart';
+import '../../../agent/ui/agent_connect_page.dart';
 import '../../../auth/ui/account_actions.dart';
 import '../../../settings/ui/settings_page.dart';
 import '../../../sync/sync_ui.dart';
@@ -117,6 +118,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           ],
         ),
         const SyncStatusButton(),
+        const AgentConnectButton(),
         IconButton(tooltip: l.appbar_refresh, icon: const Icon(Icons.refresh), onPressed: _refresh),
         IconButton(tooltip: l.appbar_project_import, icon: const Icon(Icons.file_upload_outlined), onPressed: _importProject),
         AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding),

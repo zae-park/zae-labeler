@@ -137,6 +137,9 @@ class CrossClassificationLabelingViewModel extends LabelingViewModel {
   @override
   int get currentIndex => _pairIndex;
 
+  @override
+  String get currentItemId => currentPair?.pairId ?? '';
+
   /// 목록 화면 요약(`LabelUseCases.computeSummaryFor`)과 같은 규칙: 프로젝트 클래스에 있는 relation이면 완료,
   /// 클래스 목록에서 빠진 relation이면 경고.
   LabelStatus _pairStatus(CrossDataPair p) => labelUseCases.statusOf(project, savedLabelOf(p.pairId));

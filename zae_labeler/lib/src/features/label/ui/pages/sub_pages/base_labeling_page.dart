@@ -8,7 +8,9 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
 
+import '../../../../review/ui/review_mark_button.dart';
 import '../../../../settings/providers/labeling_prefs_provider.dart';
+import '../../../../../core/models/project/project_review.dart';
 import '../../../view_models/labeling_view_model.dart';
 import '../../dialogs/export_dialog.dart';
 import '../../widgets/labeling_status_strip.dart';
@@ -156,6 +158,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       actions: [
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
+        if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
         IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
         const SizedBox(width: 4),
@@ -255,6 +258,10 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       vm.moveLast();
     } else if (key == LogicalKeyboardKey.keyN) {
       _moveToNextIncomplete(context, vm);
+    } else if (key == LogicalKeyboardKey.keyA || key == LogicalKeyboardKey.keyF) {
+      if (HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed) return KeyEventResult.ignored;
+      final status = key == LogicalKeyboardKey.keyA ? ReviewStatus.approved : ReviewStatus.needsFix;
+      toggleReviewMark(ProviderScope.containerOf(context, listen: false), vm.project.id, vm.currentItemId, status);
     } else if (key == LogicalKeyboardKey.slash || key == LogicalKeyboardKey.question || key == LogicalKeyboardKey.f1) {
       _showShortcuts(context);
     } else if (key.keyId >= LogicalKeyboardKey.digit1.keyId && key.keyId <= LogicalKeyboardKey.digit9.keyId) {
@@ -278,6 +285,8 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       (['←', '→'], loc.shortcut_prevNext),
       (['Home', 'End'], loc.shortcut_firstLast),
       (['N'], loc.shortcut_nextIncomplete),
+      (['A'], loc.shortcut_reviewApprove),
+      (['F'], loc.shortcut_reviewNeedsFix),
       (['1', '…', '9'], loc.shortcut_selectClass),
       ...extraShortcuts(loc),
       if (zoomable) (['⇕'], loc.shortcut_zoom),

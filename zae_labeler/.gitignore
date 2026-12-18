@@ -53,3 +53,4 @@ app.*.map.json
 rules_test/node_modules/
 firebase-debug.log
 firestore-debug.log
+/web/agent/

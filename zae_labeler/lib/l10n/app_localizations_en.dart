@@ -654,7 +654,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => 'File name and label per row. Opens in Excel.';
+  String get fmt_csv_desc =>
+      'One row per item (per box for bounding boxes). Opens in Excel.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -694,7 +695,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO segmentation annotations (RLE).';
+  String get fmt_coco_desc =>
+      'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.';
 
   @override
   String get sync_title => 'Cloud sync';
@@ -835,4 +837,299 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get folder_unknown => 'Linked folder';
+
+  @override
+  String get mode_boundingBox => 'Bounding box';
+
+  @override
+  String get mode_desc_boundingBox =>
+      'Draw boxes around objects and give each a class.';
+
+  @override
+  String get fmt_yolo => 'YOLO';
+
+  @override
+  String get fmt_yolo_desc =>
+      'One .txt per image with class index and box center/size as ratios, plus classes.txt.';
+
+  @override
+  String get bbox_boxes => 'Boxes';
+
+  @override
+  String get bbox_hint =>
+      'Drag to draw · click a box to select · drag a corner to resize';
+
+  @override
+  String get bbox_noBoxes => 'No boxes yet. Drag on the image to draw one.';
+
+  @override
+  String get bbox_clear => 'Clear boxes';
+
+  @override
+  String get bbox_clearConfirm => 'Remove every box on this item?';
+
+  @override
+  String get shortcut_deleteBox => 'Delete the selected box';
+
+  @override
+  String get shortcut_deselect => 'Deselect';
+
+  @override
+  String get shortcut_boxClass =>
+      'Set the class (also changes the selected box)';
+
+  @override
+  String get review_title => 'Review & stats';
+
+  @override
+  String get review_needsFix => 'Needs fix';
+
+  @override
+  String get review_note => 'Note';
+
+  @override
+  String get review_noteHint => 'What needs fixing? (optional)';
+
+  @override
+  String get review_approved => 'Approved';
+
+  @override
+  String get review_approve => 'Approve';
+
+  @override
+  String get review_markNeedsFix => 'Needs fix…';
+
+  @override
+  String get review_clear => 'Clear mark';
+
+  @override
+  String get review_markTooltip => 'Review mark';
+
+  @override
+  String get review_unreviewed => 'Unreviewed';
+
+  @override
+  String get review_all => 'All';
+
+  @override
+  String get review_overview => 'Overview';
+
+  @override
+  String get review_classes => 'Class distribution';
+
+  @override
+  String get review_items => 'Items';
+
+  @override
+  String review_itemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String review_boxesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boxes',
+      one: '1 box',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String review_cellsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cells',
+      one: '1 cell',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get review_unknownClass => 'Not in the project\'s classes';
+
+  @override
+  String get review_allClasses => 'All classes';
+
+  @override
+  String get review_search => 'Search by name';
+
+  @override
+  String get review_noMatch => 'No items match the filters.';
+
+  @override
+  String get review_approveShown => 'Approve shown';
+
+  @override
+  String review_approveShownConfirm(Object count) {
+    return 'Mark $count labeled items in this list as approved?';
+  }
+
+  @override
+  String get review_nothingToApprove =>
+      'No labeled, unreviewed items in this list.';
+
+  @override
+  String get review_noLabel => 'No label';
+
+  @override
+  String review_reviewedOf(Object done, Object total) {
+    return '$done / $total reviewed';
+  }
+
+  @override
+  String get review_status => 'Status';
+
+  @override
+  String get review_reviewFilter => 'Review';
+
+  @override
+  String get review_clearFilters => 'Clear filters';
+
+  @override
+  String get status_complete => 'Done';
+
+  @override
+  String get status_warning => 'Warning';
+
+  @override
+  String get status_incomplete => 'Not done';
+
+  @override
+  String get shortcut_reviewApprove => 'Mark approved (press again to clear)';
+
+  @override
+  String get shortcut_reviewNeedsFix => 'Mark needs fix (press again to clear)';
+
+  @override
+  String get review_class => 'Class';
+
+  @override
+  String get export_approvedOnly => 'Approved items only';
+
+  @override
+  String export_approvedOnlyHint(int count) {
+    return '$count items marked approved in review';
+  }
+
+  @override
+  String get review_aiSuggested => 'AI suggestion';
+
+  @override
+  String get agent_title => 'Connect an AI agent';
+
+  @override
+  String get agent_intro =>
+      'Let an AI agent you already use (Claude, Cursor, VS Code and others) look at your data and suggest labels. The agent connects to this tab through a small helper on this computer — no server in between. Images the agent looks at are sent to that agent\'s AI service.';
+
+  @override
+  String get agent_toggle => 'Connect this tab';
+
+  @override
+  String get agent_statusOff => 'Off';
+
+  @override
+  String get agent_statusSearching =>
+      'Waiting for an agent app. Add zae-labeler to your agent below and keep the app open.';
+
+  @override
+  String agent_statusConnected(String client) {
+    return 'Connected to $client';
+  }
+
+  @override
+  String get agent_statusConnectedUnknown => 'Connected';
+
+  @override
+  String get agent_statusReplaced =>
+      'Another zae-labeler tab took over the connection.';
+
+  @override
+  String get agent_statusUnsupported =>
+      'Available in a desktop web browser (Chrome or Edge).';
+
+  @override
+  String get agent_takeBack => 'Use this tab';
+
+  @override
+  String get agent_permissionHint =>
+      'The first time, the browser may ask to allow access to devices on your local network. Choose Allow — it only talks to the agent helper on this computer.';
+
+  @override
+  String get agent_installTitle => '1. Add zae-labeler to your agent';
+
+  @override
+  String get agent_installOnce => 'Once per app. Pick the one you use.';
+
+  @override
+  String get agent_claudeDesktopDesc =>
+      'Download the extension and open the file — Claude Desktop installs it.';
+
+  @override
+  String get agent_download => 'Download extension';
+
+  @override
+  String get agent_deepLinkDesc =>
+      'Opens the app and asks to add zae-labeler. If nothing happens, install the app first.';
+
+  @override
+  String agent_addTo(String app) {
+    return 'Add to $app';
+  }
+
+  @override
+  String get agent_getApp => 'Get the app';
+
+  @override
+  String get agent_runInTerminal => 'Run in a terminal:';
+
+  @override
+  String get agent_otherApps => 'Other apps';
+
+  @override
+  String get agent_otherAppsDesc =>
+      'Add this to the app\'s MCP server settings:';
+
+  @override
+  String get agent_nodeHint =>
+      'Needs Node.js 18 or later (not needed for Claude Desktop).';
+
+  @override
+  String get agent_useTitle => '2. Ask your agent';
+
+  @override
+  String get agent_reviewHint =>
+      'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.';
+
+  @override
+  String agent_examplePrompt(String project) {
+    return 'Use zae-labeler to label the unlabeled items in my project “$project”.';
+  }
+
+  @override
+  String get agent_examplePromptAny =>
+      'Use zae-labeler to label the unlabeled items in my project.';
+
+  @override
+  String get agent_copy => 'Copy';
+
+  @override
+  String get agent_copied => 'Copied';
+
+  @override
+  String get agent_activity => 'Activity';
+
+  @override
+  String get agent_activityEmpty => 'Nothing yet.';
+
+  @override
+  String get agent_clear => 'Clear';
 }

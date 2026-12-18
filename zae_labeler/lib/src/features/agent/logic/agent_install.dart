@@ -1,0 +1,44 @@
+// lib/src/features/agent/logic/agent_install.dart
+//
+// 에이전트 앱마다 브릿지(zae-labeler-agent)를 등록하는 방법.
+// 브릿지 패키지는 이 사이트의 `agent/` 아래에 함께 배포됩니다(npm 레지스트리에 올리지 않음).
+import 'dart:convert';
+
+const String agentServerName = 'zae-labeler';
+const String agentPackagePath = 'agent/zae-labeler-agent.tgz';
+const String agentMcpbPath = 'agent/zae-labeler.mcpb';
+
+class AgentInstall {
+  /// 브릿지 패키지 주소(npx로 실행)
+  final String packageUrl;
+
+  /// Claude Desktop 확장 파일 주소
+  final String mcpbUrl;
+
+  const AgentInstall({required this.packageUrl, required this.mcpbUrl});
+
+  factory AgentInstall.fromAssetUrl(String Function(String path) assetUrl) =>
+      AgentInstall(packageUrl: assetUrl(agentPackagePath), mcpbUrl: assetUrl(agentMcpbPath));
+
+  List<String> get args => ['-y', packageUrl];
+
+  /// 대부분의 앱이 쓰는 `mcpServers` 설정 조각
+  String get jsonConfig => const JsonEncoder.withIndent('  ').convert({
+    'mcpServers': {
+      agentServerName: {'command': 'npx', 'args': args},
+    },
+  });
+
+  String get claudeCodeCommand => 'claude mcp add --transport stdio $agentServerName -- npx -y $packageUrl';
+
+  String get codexCommand => 'codex mcp add $agentServerName -- npx -y $packageUrl';
+
+  /// Cursor 설치 딥링크
+  Uri get cursorDeepLink => Uri.parse(
+    'cursor://anysphere.cursor-deeplink/mcp/install?name=$agentServerName'
+    '&config=${Uri.encodeQueryComponent(base64Encode(utf8.encode(jsonEncode({'command': 'npx', 'args': args}))))}',
+  );
+
+  /// VS Code 설치 딥링크
+  Uri get vscodeDeepLink => Uri.parse('vscode:mcp/install?${Uri.encodeComponent(jsonEncode({'name': agentServerName, 'command': 'npx', 'args': args}))}');
+}

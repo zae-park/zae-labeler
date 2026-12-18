@@ -24,7 +24,10 @@ enum LabelingMode {
   multiClassification,
   crossClassification,
   singleClassSegmentation,
-  multiClassSegmentation;
+  multiClassSegmentation,
+
+  /// 객체 탐지: 이미지 위에 클래스가 붙은 사각형
+  boundingBox;
 
   String get displayName {
     switch (this) {
@@ -38,6 +41,8 @@ enum LabelingMode {
         return 'Segmentation (Binary)';
       case LabelingMode.multiClassSegmentation:
         return 'Segmentation (Multi-Class)';
+      case LabelingMode.boundingBox:
+        return 'Bounding Box';
     }
   }
 }

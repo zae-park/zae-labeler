@@ -314,7 +314,7 @@
     "fmt_appJson": "ZAE Labeler JSON",
     "fmt_appJson_desc": "App format with everything; can be imported again.",
     "fmt_csv": "CSV",
-    "fmt_csv_desc": "File name and label per row. Opens in Excel.",
+    "fmt_csv_desc": "One row per item (per box for bounding boxes). Opens in Excel.",
     "fmt_jsonl": "JSON Lines",
     "fmt_jsonl_desc": "One item per line, handy for scripts.",
     "fmt_oneHotCsv": "One-hot CSV",
@@ -326,7 +326,7 @@
     "fmt_maskPng": "Mask PNG",
     "fmt_maskPng_desc": "Masks at the original image size; pixel value = class number (see classes.csv).",
     "fmt_coco": "COCO JSON",
-    "fmt_coco_desc": "COCO segmentation annotations (RLE).",
+    "fmt_coco_desc": "COCO annotations: RLE masks for segmentation, boxes for bounding boxes.",
     "sync_title": "Cloud sync",
     "sync_desc": "Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.",
     "sync_needSignIn": "Sign in to use cloud sync.",
@@ -394,5 +394,146 @@
     "folder_unsupported": "This browser can't open linked folders. Use Chrome or Edge on a computer.",
     "folder_continue": "Continue without them",
     "folder_ready": "Ready",
-    "folder_unknown": "Linked folder"
+    "folder_unknown": "Linked folder",
+    "mode_boundingBox": "Bounding box",
+    "mode_desc_boundingBox": "Draw boxes around objects and give each a class.",
+    "fmt_yolo": "YOLO",
+    "fmt_yolo_desc": "One .txt per image with class index and box center/size as ratios, plus classes.txt.",
+    "bbox_boxes": "Boxes",
+    "bbox_hint": "Drag to draw · click a box to select · drag a corner to resize",
+    "bbox_noBoxes": "No boxes yet. Drag on the image to draw one.",
+    "bbox_clear": "Clear boxes",
+    "bbox_clearConfirm": "Remove every box on this item?",
+    "shortcut_deleteBox": "Delete the selected box",
+    "shortcut_deselect": "Deselect",
+    "shortcut_boxClass": "Set the class (also changes the selected box)",
+    "review_title": "Review & stats",
+    "review_needsFix": "Needs fix",
+    "review_note": "Note",
+    "review_noteHint": "What needs fixing? (optional)",
+    "review_approved": "Approved",
+    "review_approve": "Approve",
+    "review_markNeedsFix": "Needs fix…",
+    "review_clear": "Clear mark",
+    "review_markTooltip": "Review mark",
+    "review_unreviewed": "Unreviewed",
+    "review_all": "All",
+    "review_overview": "Overview",
+    "review_classes": "Class distribution",
+    "review_items": "Items",
+    "review_itemsCount": "{count, plural, =1{1 item} other{{count} items}}",
+    "@review_itemsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_boxesCount": "{count, plural, =1{1 box} other{{count} boxes}}",
+    "@review_boxesCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_cellsCount": "{count, plural, =1{1 cell} other{{count} cells}}",
+    "@review_cellsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_unknownClass": "Not in the project's classes",
+    "review_allClasses": "All classes",
+    "review_search": "Search by name",
+    "review_noMatch": "No items match the filters.",
+    "review_approveShown": "Approve shown",
+    "review_approveShownConfirm": "Mark {count} labeled items in this list as approved?",
+    "@review_approveShownConfirm": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "review_nothingToApprove": "No labeled, unreviewed items in this list.",
+    "review_noLabel": "No label",
+    "review_reviewedOf": "{done} / {total} reviewed",
+    "@review_reviewedOf": {
+        "placeholders": {
+            "done": {},
+            "total": {}
+        }
+    },
+    "review_status": "Status",
+    "review_reviewFilter": "Review",
+    "review_clearFilters": "Clear filters",
+    "status_complete": "Done",
+    "status_warning": "Warning",
+    "status_incomplete": "Not done",
+    "shortcut_reviewApprove": "Mark approved (press again to clear)",
+    "shortcut_reviewNeedsFix": "Mark needs fix (press again to clear)",
+    "review_class": "Class",
+    "export_approvedOnly": "Approved items only",
+    "export_approvedOnlyHint": "{count} items marked approved in review",
+    "@export_approvedOnlyHint": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_aiSuggested": "AI suggestion",
+    "agent_title": "Connect an AI agent",
+    "agent_intro": "Let an AI agent you already use (Claude, Cursor, VS Code and others) look at your data and suggest labels. The agent connects to this tab through a small helper on this computer — no server in between. Images the agent looks at are sent to that agent's AI service.",
+    "agent_toggle": "Connect this tab",
+    "agent_statusOff": "Off",
+    "agent_statusSearching": "Waiting for an agent app. Add zae-labeler to your agent below and keep the app open.",
+    "agent_statusConnected": "Connected to {client}",
+    "@agent_statusConnected": {
+        "placeholders": {
+            "client": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_statusConnectedUnknown": "Connected",
+    "agent_statusReplaced": "Another zae-labeler tab took over the connection.",
+    "agent_statusUnsupported": "Available in a desktop web browser (Chrome or Edge).",
+    "agent_takeBack": "Use this tab",
+    "agent_permissionHint": "The first time, the browser may ask to allow access to devices on your local network. Choose Allow — it only talks to the agent helper on this computer.",
+    "agent_installTitle": "1. Add zae-labeler to your agent",
+    "agent_installOnce": "Once per app. Pick the one you use.",
+    "agent_claudeDesktopDesc": "Download the extension and open the file — Claude Desktop installs it.",
+    "agent_download": "Download extension",
+    "agent_deepLinkDesc": "Opens the app and asks to add zae-labeler. If nothing happens, install the app first.",
+    "agent_addTo": "Add to {app}",
+    "@agent_addTo": {
+        "placeholders": {
+            "app": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_getApp": "Get the app",
+    "agent_runInTerminal": "Run in a terminal:",
+    "agent_otherApps": "Other apps",
+    "agent_otherAppsDesc": "Add this to the app's MCP server settings:",
+    "agent_nodeHint": "Needs Node.js 18 or later (not needed for Claude Desktop).",
+    "agent_useTitle": "2. Ask your agent",
+    "agent_reviewHint": "Labels the agent saves are marked “AI suggestion” on the review screen for you to check.",
+    "agent_examplePrompt": "Use zae-labeler to label the unlabeled items in my project “{project}”.",
+    "@agent_examplePrompt": {
+        "placeholders": {
+            "project": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_examplePromptAny": "Use zae-labeler to label the unlabeled items in my project.",
+    "agent_copy": "Copy",
+    "agent_copied": "Copied",
+    "agent_activity": "Activity",
+    "agent_activityEmpty": "Nothing yet.",
+    "agent_clear": "Clear"
 }

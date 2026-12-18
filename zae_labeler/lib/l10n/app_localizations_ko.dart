@@ -636,7 +636,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '파일명과 라벨을 한 줄씩. 엑셀에서 열립니다.';
+  String get fmt_csv_desc => '항목마다 한 줄(바운딩 박스는 상자마다). 엑셀에서 열립니다.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -672,7 +672,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO 형식 세그멘테이션 주석(RLE).';
+  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 바운딩 박스는 상자.';
 
   @override
   String get sync_title => '클라우드 동기화';
@@ -808,4 +808,271 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get folder_unknown => '연결한 폴더';
+
+  @override
+  String get mode_boundingBox => '바운딩 박스';
+
+  @override
+  String get mode_desc_boundingBox => '객체에 사각형을 그리고 클래스를 붙입니다.';
+
+  @override
+  String get fmt_yolo => 'YOLO';
+
+  @override
+  String get fmt_yolo_desc => '이미지마다 .txt(클래스 번호와 상자 중심·크기 비율)와 classes.txt.';
+
+  @override
+  String get bbox_boxes => '상자';
+
+  @override
+  String get bbox_hint => '끌어서 그리기 · 상자를 눌러 선택 · 모서리를 끌어 크기 조절';
+
+  @override
+  String get bbox_noBoxes => '아직 상자가 없습니다. 이미지 위를 끌어서 그려 보세요.';
+
+  @override
+  String get bbox_clear => '상자 모두 지우기';
+
+  @override
+  String get bbox_clearConfirm => '이 항목의 상자를 모두 지울까요?';
+
+  @override
+  String get shortcut_deleteBox => '선택한 상자 지우기';
+
+  @override
+  String get shortcut_deselect => '선택 해제';
+
+  @override
+  String get shortcut_boxClass => '클래스 고르기(선택한 상자도 바뀜)';
+
+  @override
+  String get review_title => '검수·통계';
+
+  @override
+  String get review_needsFix => '수정 필요';
+
+  @override
+  String get review_note => '메모';
+
+  @override
+  String get review_noteHint => '무엇을 고쳐야 하나요? (선택)';
+
+  @override
+  String get review_approved => '확인됨';
+
+  @override
+  String get review_approve => '확인';
+
+  @override
+  String get review_markNeedsFix => '수정 필요…';
+
+  @override
+  String get review_clear => '표시 지우기';
+
+  @override
+  String get review_markTooltip => '검수 표시';
+
+  @override
+  String get review_unreviewed => '미검수';
+
+  @override
+  String get review_all => '전체';
+
+  @override
+  String get review_overview => '요약';
+
+  @override
+  String get review_classes => '클래스 분포';
+
+  @override
+  String get review_items => '항목';
+
+  @override
+  String review_itemsCount(int count) {
+    return '$count개 항목';
+  }
+
+  @override
+  String review_boxesCount(int count) {
+    return '상자 $count개';
+  }
+
+  @override
+  String review_cellsCount(int count) {
+    return '$count칸';
+  }
+
+  @override
+  String get review_unknownClass => '프로젝트 클래스 목록에 없음';
+
+  @override
+  String get review_allClasses => '모든 클래스';
+
+  @override
+  String get review_search => '이름으로 찾기';
+
+  @override
+  String get review_noMatch => '조건에 맞는 항목이 없습니다.';
+
+  @override
+  String get review_approveShown => '보이는 항목 확인';
+
+  @override
+  String review_approveShownConfirm(Object count) {
+    return '이 목록에서 라벨이 있는 $count개 항목을 확인으로 표시할까요?';
+  }
+
+  @override
+  String get review_nothingToApprove => '이 목록에 확인할(라벨 있고 검수 안 한) 항목이 없습니다.';
+
+  @override
+  String get review_noLabel => '라벨 없음';
+
+  @override
+  String review_reviewedOf(Object done, Object total) {
+    return '검수 $done / $total';
+  }
+
+  @override
+  String get review_status => '상태';
+
+  @override
+  String get review_reviewFilter => '검수';
+
+  @override
+  String get review_clearFilters => '필터 해제';
+
+  @override
+  String get status_complete => '완료';
+
+  @override
+  String get status_warning => '경고';
+
+  @override
+  String get status_incomplete => '미완료';
+
+  @override
+  String get shortcut_reviewApprove => '확인 표시(다시 누르면 해제)';
+
+  @override
+  String get shortcut_reviewNeedsFix => '수정 필요 표시(다시 누르면 해제)';
+
+  @override
+  String get review_class => '클래스';
+
+  @override
+  String get export_approvedOnly => '확인한 항목만';
+
+  @override
+  String export_approvedOnlyHint(int count) {
+    return '검수에서 확인한 $count개 항목';
+  }
+
+  @override
+  String get review_aiSuggested => 'AI 제안';
+
+  @override
+  String get agent_title => 'AI 에이전트 연결';
+
+  @override
+  String get agent_intro =>
+      '이미 쓰고 있는 AI 에이전트(Claude, Cursor, VS Code 등)가 데이터를 보고 라벨을 제안하게 합니다. 에이전트는 이 컴퓨터의 작은 도우미 프로그램을 거쳐 이 탭과 바로 연결되고, 중간 서버는 없습니다. 에이전트가 보는 이미지는 그 에이전트의 AI 서비스로 전송됩니다.';
+
+  @override
+  String get agent_toggle => '이 탭 연결';
+
+  @override
+  String get agent_statusOff => '꺼짐';
+
+  @override
+  String get agent_statusSearching =>
+      '에이전트 앱을 기다리는 중입니다. 아래에서 에이전트에 zae-labeler를 추가하고 앱을 켜 두세요.';
+
+  @override
+  String agent_statusConnected(String client) {
+    return '$client 연결됨';
+  }
+
+  @override
+  String get agent_statusConnectedUnknown => '연결됨';
+
+  @override
+  String get agent_statusReplaced => '다른 zae-labeler 탭이 연결을 가져갔습니다.';
+
+  @override
+  String get agent_statusUnsupported => 'PC 웹 브라우저(크롬·엣지)에서 쓸 수 있습니다.';
+
+  @override
+  String get agent_takeBack => '이 탭으로 연결';
+
+  @override
+  String get agent_permissionHint =>
+      '처음에는 브라우저가 \"로컬 네트워크의 기기 접근\"을 허용할지 물을 수 있습니다. 허용을 누르세요. 이 컴퓨터의 에이전트 도우미와만 통신합니다.';
+
+  @override
+  String get agent_installTitle => '1. 에이전트에 zae-labeler 추가';
+
+  @override
+  String get agent_installOnce => '앱마다 한 번만 하면 됩니다. 쓰는 앱을 고르세요.';
+
+  @override
+  String get agent_claudeDesktopDesc => '확장 파일을 받아 열면 Claude Desktop이 설치합니다.';
+
+  @override
+  String get agent_download => '확장 받기';
+
+  @override
+  String get agent_deepLinkDesc =>
+      '앱이 열리고 zae-labeler를 추가할지 묻습니다. 아무 일도 없으면 앱을 먼저 설치하세요.';
+
+  @override
+  String agent_addTo(String app) {
+    return '$app에 추가';
+  }
+
+  @override
+  String get agent_getApp => '앱 받기';
+
+  @override
+  String get agent_runInTerminal => '터미널에서 실행:';
+
+  @override
+  String get agent_otherApps => '다른 앱';
+
+  @override
+  String get agent_otherAppsDesc => '앱의 MCP 서버 설정에 넣으세요:';
+
+  @override
+  String get agent_nodeHint => 'Node.js 18 이상이 필요합니다(Claude Desktop은 필요 없음).';
+
+  @override
+  String get agent_useTitle => '2. 에이전트에게 부탁하기';
+
+  @override
+  String get agent_reviewHint =>
+      '에이전트가 저장한 라벨은 검수 화면에 \"AI 제안\"으로 표시되어 직접 확인할 수 있습니다.';
+
+  @override
+  String agent_examplePrompt(String project) {
+    return 'zae-labeler로 “$project” 프로젝트에서 라벨이 없는 항목을 라벨링해 줘.';
+  }
+
+  @override
+  String get agent_examplePromptAny =>
+      'zae-labeler로 내 프로젝트에서 라벨이 없는 항목을 라벨링해 줘.';
+
+  @override
+  String get agent_copy => '복사';
+
+  @override
+  String get agent_copied => '복사했습니다';
+
+  @override
+  String get agent_activity => '활동';
+
+  @override
+  String get agent_activityEmpty => '아직 없습니다.';
+
+  @override
+  String get agent_clear => '지우기';
 }

@@ -4,6 +4,7 @@ import 'label_types.dart';
 import 'base_label_model.dart';
 import 'classification_label_model.dart';
 import 'segmentation_label_model.dart';
+import 'bounding_box_label_model.dart';
 
 /// LabelModelFactory
 /// - 새 라벨 인스턴스 생성(프로젝트 모드 기준)
@@ -21,6 +22,8 @@ abstract class LabelModelFactory {
         return SingleClassSegmentationLabelModel(dataId: dataId, labeledAt: now, label: null);
       case LabelingMode.multiClassSegmentation:
         return MultiClassSegmentationLabelModel(dataId: dataId, labeledAt: now, label: null);
+      case LabelingMode.boundingBox:
+        return BoundingBoxLabelModel(dataId: dataId, labeledAt: now, label: const []);
     }
   }
 
@@ -36,6 +39,8 @@ abstract class LabelModelFactory {
         return SingleClassSegmentationLabelModel;
       case LabelingMode.multiClassSegmentation:
         return MultiClassSegmentationLabelModel;
+      case LabelingMode.boundingBox:
+        return BoundingBoxLabelModel;
     }
   }
 }

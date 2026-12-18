@@ -1,11 +1,15 @@
 // lib/src/models/project_model.dart  (또는 이동: lib/src/core/models/project/project_model.dart)
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model_converter.dart';
 
 // ✅ label_model은 아직 core로 안 옮겼으므로 기존 경로 그대로 유지
 import '../label/label_model.dart';
+import 'project_review.dart';
+
+export 'project_review.dart';
 
 /// 프로젝트 도메인 엔티티(순수 객체).
 /// - 저장소/뷰모델/페이지에 의존하지 않음 (ChangeNotifier 제거)
@@ -18,14 +22,31 @@ class Project {
   final List<String> classes; // 프로젝트에서 사용하는 클래스 목록
   final List<DataInfo> dataInfos; // 데이터 경로/메타 정보 (웹/네이티브 공용 구조)
   final List<LabelModel> labels; // 라벨 데이터 (보관만 함. 가공/검증/변환은 UseCase/VM에서)
+  final ProjectReview review; // 검수 표시(확인/수정 필요)
 
-  const Project({required this.id, required this.name, required this.mode, required this.classes, this.dataInfos = const [], this.labels = const []});
+  const Project({
+    required this.id,
+    required this.name,
+    required this.mode,
+    required this.classes,
+    this.dataInfos = const [],
+    this.labels = const [],
+    this.review = ProjectReview.empty,
+  });
 
   /// 테스트/초기화용 빈 프로젝트
   factory Project.empty() => const Project(id: 'empty', name: '', mode: LabelingMode.singleClassification, classes: <String>[]);
 
   /// 불변 객체 갱신 (얕은 복사)
-  Project copyWith({String? id, String? name, LabelingMode? mode, List<String>? classes, List<DataInfo>? dataInfos, List<LabelModel>? labels}) {
+  Project copyWith({
+    String? id,
+    String? name,
+    LabelingMode? mode,
+    List<String>? classes,
+    List<DataInfo>? dataInfos,
+    List<LabelModel>? labels,
+    ProjectReview? review,
+  }) {
     return Project(
       id: id ?? this.id,
       name: name ?? this.name,
@@ -33,6 +54,7 @@ class Project {
       classes: classes ?? List<String>.unmodifiable(this.classes),
       dataInfos: dataInfos ?? List<DataInfo>.unmodifiable(this.dataInfos),
       labels: labels ?? List<LabelModel>.unmodifiable(this.labels),
+      review: review ?? this.review,
     );
   }
 
@@ -58,6 +80,7 @@ class Project {
       classes: List<String>.from(json['classes'] ?? const []),
       dataInfos: (json['dataInfos'] as List?)?.map((e) => DataInfo.fromJson(e as Map<String, dynamic>)).toList().cast<DataInfo>() ?? const <DataInfo>[],
       labels: (labelsRaw as List?)?.map((e) => LabelModelConverter.fromJson(resolvedMode, e)).toList().cast<LabelModel>() ?? const <LabelModel>[],
+      review: ProjectReview.fromJson(json['review']),
     );
   }
 
@@ -70,6 +93,7 @@ class Project {
       'mode': mode.name,
       'classes': classes,
       'dataInfos': dataInfos.map((e) => e.toJson()).toList(),
+      if (!review.isEmpty) 'review': review.toJson(),
     };
 
     if (includeLabels) {
