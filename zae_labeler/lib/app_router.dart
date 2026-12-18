@@ -2,15 +2,13 @@
 ///
 /// 라우팅 **정책**과 **테이블**을 한 곳에서 관리합니다.
 /// - 문자열 라우트 상수 정의
-/// - 인증 가드(프로덕션에서 미로그인 시 스플래시로 우회)
+/// - 인증 가드(로그인 전이고 게스트도 아니면 시작 화면으로)
 /// - 페이지별 arguments 타입 체크
 ///
 /// MaterialApp.onGenerateRoute 에서
 ///   `onGenerateRoute: (settings) => AppRouter.onGenerateRoute(settings, isSignedIn: ...)`
 /// 로 사용하세요. 로그인 상태는 호출 측(Riverpod ref)에서 주입합니다.
 import 'package:material_ui/material_ui.dart';
-
-import 'env.dart';
 
 import 'src/core/models/project/project_model.dart';
 
@@ -34,21 +32,20 @@ class Routes {
 class AppRouter {
   /// 라우팅 가드 + 테이블
   ///
-  /// - Prod && 미로그인 상태에서 보호 라우트로 이동할 경우 스플래시로 리다이렉트
+  /// - 로그인 전이고 게스트도 아니면 보호 라우트 대신 시작 화면
   /// - 알려지지 않은 라우트는 NotFoundPage
   /// - [isGuest]: 로그인 없이 쓰기로 선택한 사용자(로그인한 사용자와 같이 통과)
   static Route<dynamic> onGenerateRoute(RouteSettings settings, {required bool isSignedIn, bool isGuest = false}) {
     final canEnter = isSignedIn || isGuest;
-    // ✅ Auth Guard (Prod 한정)
-    if (isProd && !canEnter && settings.name != Routes.root && settings.name != Routes.auth) {
+    // 로그인했거나 로그인 없이 쓰기로 고르기 전에는 시작 화면(운영·개발 빌드 모두)
+    if (!canEnter && settings.name != Routes.root && settings.name != Routes.auth) {
       return MaterialPageRoute(builder: (_) => const SplashScreen());
     }
 
     switch (settings.name) {
       case Routes.root:
-        // Prod: 로그인했거나 로그인 없이 쓰기로 했으면 바로 목록, 아니면 시작 화면
-        // Dev: 바로 프로젝트 리스트
-        return MaterialPageRoute(builder: (_) => isProd && !canEnter ? const SplashScreen() : const ProjectListPage(), settings: settings);
+        // 로그인했거나 로그인 없이 쓰기로 했으면 바로 목록, 아니면 시작 화면
+        return MaterialPageRoute(builder: (_) => canEnter ? const ProjectListPage() : const SplashScreen(), settings: settings);
 
       case Routes.projectList:
         return MaterialPageRoute(builder: (_) => const ProjectListPage(), settings: settings);
