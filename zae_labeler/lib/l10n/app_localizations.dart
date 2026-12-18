@@ -810,6 +810,12 @@ abstract class AppLocalizations {
   /// **'Brush size'**
   String get segmentation_brushSize;
 
+  /// No description provided for @segmentation_resolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Mask detail (cells per side)'**
+  String get segmentation_resolution;
+
   /// No description provided for @segmentation_opacity.
   ///
   /// In en, this message translates to:

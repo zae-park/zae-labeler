@@ -102,6 +102,25 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         onChanged: (v) => vm.setBrushSize(v.round()),
       ),
     );
+    final resolution = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(l.segmentation_resolution, style: theme.textTheme.labelMedium),
+        const SizedBox(height: 6),
+        SegmentedButton<int>(
+          key: const Key('seg-resolution'),
+          showSelectedIcon: false,
+          style: const ButtonStyle(visualDensity: VisualDensity.compact),
+          segments: [for (final n in SegmentationLabelingViewModel.gridSizeOptions) ButtonSegment(value: n, label: Text('$n'))],
+          selected: {vm.gridSize},
+          emptySelectionAllowed: true,
+          onSelectionChanged: (s) {
+            if (s.isNotEmpty) vm.setGridSize(s.first);
+          },
+        ),
+      ],
+    );
     final opacity = slider(
       l.segmentation_opacity,
       '${(vm.maskOpacity * 100).round()}%',
@@ -115,6 +134,8 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         children: [
           classChips,
           const SizedBox(height: 16),
+          resolution,
+          const SizedBox(height: 12),
           brush,
           opacity,
           const SizedBox(height: 8),
@@ -127,6 +148,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       children: [
         classChips,
         const SizedBox(height: 8),
+        resolution,
         Row(
           children: [
             Expanded(child: brush),

@@ -343,30 +343,36 @@ class LabelExporter {
   }();
 
   /// 격자 라벨을 (w×h) 인덱스 마스크로 늘립니다(최근접). 격자가 이미지 전체를 덮는다고 보고 비율대로 맞춥니다.
+  /// 해상도는 라벨마다 다를 수 있습니다([SegmentationData.gridSize]).
   Uint8List _mask(SegmentationData seg, int w, int h) {
-    final grid = Uint8List(gridSize * gridSize);
+    final n = seg.gridSize;
+    final grid = Uint8List(n * n);
     for (final s in seg.segments.values) {
       final idx = _segClasses.indexOf(s.classLabel) + 1;
       for (final (x, y) in s.indices) {
-        if (x >= 0 && y >= 0 && x < gridSize && y < gridSize) grid[y * gridSize + x] = idx.clamp(0, 255);
+        if (x >= 0 && y >= 0 && x < n && y < n) grid[y * n + x] = idx.clamp(0, 255);
       }
     }
-    if (w == gridSize && h == gridSize) return grid;
+    if (w == n && h == n) return grid;
     final out = Uint8List(w * h);
     for (var py = 0; py < h; py++) {
-      final gy = (py * gridSize ~/ h).clamp(0, gridSize - 1);
+      final gy = (py * n ~/ h).clamp(0, n - 1);
       for (var px = 0; px < w; px++) {
-        out[py * w + px] = grid[gy * gridSize + (px * gridSize ~/ w).clamp(0, gridSize - 1)];
+        out[py * w + px] = grid[gy * n + (px * n ~/ w).clamp(0, n - 1)];
       }
     }
     return out;
   }
 
-  /// 원본 이미지 크기(알 수 없으면 격자 크기).
-  Future<(int, int)> _sizeOf(DataInfo d) async {
+  /// 원본 이미지 크기(알 수 없으면 격자 크기 — 세그멘테이션 라벨이 있으면 그 해상도).
+  Future<(int, int)> _sizeOf(DataInfo d, [LabelModel? m]) async {
     final b = await _bytes(d);
     final s = b == null ? null : imageSizeOf(b);
-    if (s == null || s.$1 <= 0 || s.$2 <= 0 || s.$1 * s.$2 > 40000000) return (gridSize, gridSize);
+    if (s == null || s.$1 <= 0 || s.$2 <= 0 || s.$1 * s.$2 > 40000000) {
+      final v = m?.label;
+      final n = v is SegmentationData && v.isNotEmpty ? v.gridSize : gridSize;
+      return (n, n);
+    }
     return s;
   }
 
@@ -379,7 +385,7 @@ class LabelExporter {
     final out = <String, Uint8List>{};
     for (final (d, m) in _items(labeledOnly)) {
       final seg = m?.label is SegmentationData ? m!.label as SegmentationData : SegmentationData.empty;
-      final (w, h) = await _sizeOf(d);
+      final (w, h) = await _sizeOf(d, m);
       out['masks/${_stem(nameOf(d.id))}.png'] = encodeGrayPng(w, h, _mask(seg, w, h));
     }
     out['masks/classes.csv'] = _csvBytes([
@@ -420,7 +426,7 @@ class LabelExporter {
     var imageId = 0;
     var annId = 0;
     for (final (d, m) in _items(labeledOnly)) {
-      final (w, h) = await _sizeOf(d);
+      final (w, h) = await _sizeOf(d, m);
       images.add({'id': ++imageId, 'file_name': nameOf(d.id), 'width': w, 'height': h});
       final seg = m?.label;
       if (seg is! SegmentationData) continue;

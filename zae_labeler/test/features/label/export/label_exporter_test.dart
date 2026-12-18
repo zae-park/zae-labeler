@@ -176,6 +176,33 @@ void main() {
       expect((w, h), (32, 32));
     });
 
+    test('고해상도 라벨(128): 라벨 해상도로 늘리고, 크기를 모르면 128×128', () async {
+      final fine = <String, LabelModel>{
+        'd0': MultiClassSegmentationLabelModel(
+          dataId: 'd0',
+          labeledAt: _t,
+          label: const SegmentationData(
+            gridSize: 128,
+            segments: {
+              'car': Segment(indices: {(126, 0), (127, 0)}, classLabel: 'car'),
+            },
+          ),
+        ),
+      };
+      var files = _unzip(
+        (await LabelExporter(project: p, labels: fine, readData: (_) async => source).build(const ExportOptions(formats: {ExportFormat.maskPng}))).bytes,
+      );
+      var (w, h, px) = _decodeGrayPng(files['masks/img.png']!);
+      expect((w, h), (64, 32));
+      expect(px[63], 2, reason: '128칸 중 마지막 열 → 64px 중 마지막 열');
+      expect(px[62], 0);
+      files = _unzip(
+        (await LabelExporter(project: p, labels: fine, readData: (_) async => null).build(const ExportOptions(formats: {ExportFormat.maskPng}))).bytes,
+      );
+      (w, h, px) = _decodeGrayPng(files['masks/img.png']!);
+      expect((w, h), (128, 128));
+    });
+
     test('COCO: 이미지·카테고리·RLE 주석', () async {
       final a = await exporter().build(const ExportOptions(formats: {ExportFormat.coco}));
       expect(a.fileName, 'My_Proj_annotations_coco.json');
