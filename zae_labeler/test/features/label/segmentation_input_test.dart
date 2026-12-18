@@ -35,6 +35,16 @@ void main() {
   late Project project;
   late ProviderContainer container;
 
+  Future<void> waitForCanvas(WidgetTester tester) async {
+    bool ready() => find.byType(SegmentationGrid).evaluate().isNotEmpty || find.byType(BoundingBoxCanvas).evaluate().isNotEmpty;
+    for (var i = 0; i < 100 && !ready(); i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+    await tester.pump();
+  }
+
   Future<Object> pumpMode(WidgetTester tester, LabelingMode mode, {Size size = const Size(1400, 1000)}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -68,12 +78,8 @@ void main() {
         ),
       ),
     );
-    for (var i = 0; i < 20 && find.byType(ImageAlignedOverlay).evaluate().isEmpty; i++) {
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-      await tester.pump();
-    }
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
-    await tester.pump();
+    // 이미지 디코딩은 실제 비동기(웹은 브라우저 디코더라 더 느림) → 편집 캔버스가 나올 때까지 기다립니다.
+    await waitForCanvas(tester);
     expect(find.byType(ImageAlignedOverlay), findsOneWidget);
     return container.read(labelingViewModelProvider(project)).requireValue!;
   }
@@ -183,10 +189,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('strip-2')));
     await tester.pump(const Duration(milliseconds: 400)); // 시트 닫힘 + 이동(로딩 표시는 계속 움직여 settle하지 않음)
     expect(vm.currentIndex, 2);
-    for (var i = 0; i < 20 && find.byType(SegmentationGrid).evaluate().isEmpty; i++) {
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-      await tester.pump();
-    }
+    await waitForCanvas(tester);
 
     await tester.tap(find.byKey(const Key('seg-settings')));
     await tester.pumpAndSettle();
