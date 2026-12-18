@@ -2735,6 +2735,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Browse items (search, filter)'**
   String get shortcut_itemBrowser;
+
+  /// No description provided for @activity_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get activity_title;
+
+  /// No description provided for @activity_open.
+  ///
+  /// In en, this message translates to:
+  /// **'View activity'**
+  String get activity_open;
+
+  /// No description provided for @activity_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress over time'**
+  String get activity_progress;
+
+  /// No description provided for @activity_noProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'No progress recorded yet. It is recorded daily as you label.'**
+  String get activity_noProgress;
+
+  /// No description provided for @activity_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get activity_today;
+
+  /// No description provided for @activity_yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get activity_yesterday;
+
+  /// No description provided for @activity_todayDelta.
+  ///
+  /// In en, this message translates to:
+  /// **'+{n} today'**
+  String activity_todayDelta(int n);
+
+  /// No description provided for @activity_people.
+  ///
+  /// In en, this message translates to:
+  /// **'Contributors'**
+  String get activity_people;
+
+  /// No description provided for @activity_everyone.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone'**
+  String get activity_everyone;
+
+  /// No description provided for @activity_me.
+  ///
+  /// In en, this message translates to:
+  /// **'Me (this device)'**
+  String get activity_me;
+
+  /// No description provided for @activity_agent.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent'**
+  String get activity_agent;
+
+  /// No description provided for @activity_unknownUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown user'**
+  String get activity_unknownUser;
+
+  /// No description provided for @activity_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet.'**
+  String get activity_empty;
+
+  /// No description provided for @activity_loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load older activity'**
+  String get activity_loadMore;
+
+  /// No description provided for @activity_labeled.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeled {name}'**
+  String activity_labeled(String name);
+
+  /// No description provided for @activity_cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared label on {name}'**
+  String activity_cleared(String name);
+
+  /// No description provided for @activity_reviewApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved {name}'**
+  String activity_reviewApproved(String name);
+
+  /// No description provided for @activity_reviewNeedsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {name} as needs fix'**
+  String activity_reviewNeedsFix(String name);
+
+  /// No description provided for @activity_reviewAiSuggested.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked {name} as AI suggestion'**
+  String activity_reviewAiSuggested(String name);
+
+  /// No description provided for @activity_reviewCleared.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared review mark on {name}'**
+  String activity_reviewCleared(String name);
+
+  /// No description provided for @activity_items.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items'**
+  String activity_items(int count);
+
+  /// No description provided for @activity_predictionsImported.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {count} predictions'**
+  String activity_predictionsImported(int count);
+
+  /// No description provided for @activity_agentLabeled.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent saved {count} labels'**
+  String activity_agentLabeled(int count);
+
+  /// No description provided for @activity_justNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get activity_justNow;
+
+  /// No description provided for @activity_minutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} min ago'**
+  String activity_minutesAgo(int n);
+
+  /// No description provided for @activity_hoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} h ago'**
+  String activity_hoursAgo(int n);
+
+  /// No description provided for @activity_daysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} days ago'**
+  String activity_daysAgo(int n);
+
+  /// No description provided for @activity_last.
+  ///
+  /// In en, this message translates to:
+  /// **'Last activity {when}'**
+  String activity_last(String when);
+
+  /// No description provided for @activity_lastBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Last activity {when} · {who}'**
+  String activity_lastBy(String when, String who);
+
+  /// No description provided for @activity_recent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get activity_recent;
 }
 
 class _AppLocalizationsDelegate

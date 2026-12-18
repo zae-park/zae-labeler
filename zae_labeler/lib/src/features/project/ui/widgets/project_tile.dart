@@ -12,8 +12,11 @@ import '../../../label/use_cases/label_use_cases.dart';
 import '../../../review/ui/review_page.dart';
 import '../../providers/project_providers.dart';
 import '../pages/configuration_page.dart';
+import '../../../activity/activity_providers.dart';
+import '../../../activity/ui/activity_page.dart';
+import '../../../activity/ui/activity_widgets.dart';
 
-enum _TileAction { edit, review, export, download, share, delete }
+enum _TileAction { edit, review, activity, export, download, share, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작하고, 나머지 작업은 ⋮ 메뉴에 있습니다.
 class ProjectTile extends ConsumerWidget {
@@ -128,6 +131,7 @@ class ProjectTile extends ConsumerWidget {
                     onSelected: (a) => switch (a) {
                       _TileAction.edit => _openEditPage(context),
                       _TileAction.review => _openReviewPage(context, ref),
+                      _TileAction.activity => openActivityPage(context, project.id),
                       _TileAction.export => showExportDialog(context, project),
                       _TileAction.download => _download(context, ref),
                       _TileAction.share => _share(context, ref),
@@ -136,6 +140,7 @@ class ProjectTile extends ConsumerWidget {
                     itemBuilder: (_) => [
                       _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
                       _item(_TileAction.review, Icons.insights_outlined, l.review_title),
+                      _item(_TileAction.activity, Icons.timeline, l.activity_title),
                       _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
                       _item(_TileAction.download, Icons.settings_backup_restore, l.projectTile_download),
                       _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
@@ -171,6 +176,7 @@ class ProjectTile extends ConsumerWidget {
                               _ProgressBar(summary: summary),
                               const SizedBox(height: 6),
                               Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
+                              _LastActivity(projectId: project.id, style: muted),
                             ],
                           ),
                         ),
@@ -284,6 +290,29 @@ class _ProgressBar extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// 프로젝트 카드: 마지막 작업 시각(과 작업자). 기록이 없으면 아무것도 보이지 않습니다.
+class _LastActivity extends ConsumerWidget {
+  final String projectId;
+  final TextStyle? style;
+
+  const _LastActivity({required this.projectId, this.style});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final last = ref.watch(projectLastActivityProvider(projectId)).value;
+    if (last == null) return const SizedBox.shrink();
+    final l = context.l10n;
+    final (at, actor) = last;
+    final when = relativeTime(l, at);
+    // 혼자 쓸 때(이 기기)는 이름을 붙이지 않습니다.
+    final text = actor == null || actor.isLocal ? l.activity_last(when) : l.activity_lastBy(when, actorLabel(l, actor));
+    return Padding(
+      padding: const EdgeInsets.only(top: 2),
+      child: Text(text, key: const Key('project-last-activity'), style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
     );
   }
 }

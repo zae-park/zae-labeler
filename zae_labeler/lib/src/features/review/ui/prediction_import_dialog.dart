@@ -11,6 +11,8 @@ import 'package:zae_labeler/common/i18n.dart';
 import '../../../core/di/providers.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
+import '../../activity/activity_event.dart';
+import '../../activity/activity_providers.dart';
 import '../../project/providers/project_providers.dart';
 import '../logic/prediction_import.dart';
 import '../providers/review_providers.dart';
@@ -56,6 +58,7 @@ Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project proj
     markReview: ref.read(projectListProvider.notifier).setReviewMarks,
     source: file.name,
   );
+  if (result.imported > 0) ref.recordActivity(project.id, ActivityType.predictionsImported, count: result.imported, detail: file.name);
   ref.invalidate(reviewLabelsProvider(project.id));
   ref.invalidate(projectSummaryProvider(project.id));
   messenger.showSnackBar(SnackBar(content: Text(l.predict_done(result.imported))));
