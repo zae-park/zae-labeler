@@ -126,6 +126,7 @@
     "shortcut_brush": "브러시 작게 / 크게",
     "shortcut_undoRedo": "실행 취소 / 다시 실행",
     "segmentation_brushSize": "브러시 크기",
+    "segmentation_resolution": "마스크 해상도 (한 변 칸 수)",
     "segmentation_opacity": "마스크 불투명도",
     "segmentation_undo": "실행 취소",
     "segmentation_redo": "다시 실행",

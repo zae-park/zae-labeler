@@ -390,6 +390,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segmentation_brushSize => 'Brush size';
 
   @override
+  String get segmentation_resolution => 'Mask detail (cells per side)';
+
+  @override
   String get segmentation_opacity => 'Mask opacity';
 
   @override

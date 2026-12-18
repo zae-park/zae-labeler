@@ -385,6 +385,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get segmentation_brushSize => '브러시 크기';
 
   @override
+  String get segmentation_resolution => '마스크 해상도 (한 변 칸 수)';
+
+  @override
   String get segmentation_opacity => '마스크 불투명도';
 
   @override

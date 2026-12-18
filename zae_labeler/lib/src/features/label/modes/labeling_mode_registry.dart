@@ -61,7 +61,8 @@ final _crossClassification = LabelingModeSpec<CrossClassificationLabelingViewMod
 );
 
 final _segmentation = LabelingModeSpec<SegmentationLabelingViewModel>(
-  create: (d) => SegmentationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files),
+  create: (d) =>
+      SegmentationLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files, gridSize: 128),
   page: (vm) => SegmentationLabelingPage(viewModel: vm),
 );
 

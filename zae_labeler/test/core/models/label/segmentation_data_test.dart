@@ -127,4 +127,51 @@ void main() {
       expect(removed.segments, equals(initial.segments));
     });
   });
+
+  group('마스크 해상도', () {
+    test('grid_size는 32가 아닐 때만 JSON에 쓰고, 없으면 32로 읽는다', () {
+      const fine = SegmentationData(
+        gridSize: 128,
+        segments: {
+          'a': Segment(indices: {(100, 5)}, classLabel: 'a'),
+        },
+      );
+      final json = fine.toJson();
+      expect(json['grid_size'], 128);
+      final back = SegmentationData.fromJson(json);
+      expect(back.gridSize, 128);
+      expect(back.segments['a']!.indices, {(100, 5)});
+      expect(SegmentationData.empty.toJson().containsKey('grid_size'), isFalse);
+      expect(SegmentationData.fromJson({'segments': {}}).gridSize, 32);
+    });
+
+    test('편집해도 해상도가 유지된다', () {
+      const fine = SegmentationData(gridSize: 64, segments: {});
+      expect(fine.addPixels({(1, 1)}, 'a').gridSize, 64);
+      expect(fine.addPixel(1, 1, 'a').removePixels({(1, 1)}).gridSize, 64);
+    });
+
+    test('resample: 늘리면 한 칸이 여러 칸, 줄이면 겹친 칸은 한 클래스만', () {
+      const coarse = SegmentationData(
+        segments: {
+          'a': Segment(indices: {(1, 0)}, classLabel: 'a'),
+        },
+      );
+      final up = coarse.resample(64);
+      expect(up.gridSize, 64);
+      expect(up.segments['a']!.indices, {(2, 0), (3, 0), (2, 1), (3, 1)});
+
+      const fine = SegmentationData(
+        gridSize: 64,
+        segments: {
+          'a': Segment(indices: {(0, 0)}, classLabel: 'a'),
+          'b': Segment(indices: {(1, 1), (4, 4)}, classLabel: 'b'),
+        },
+      );
+      final down = fine.resample(32);
+      final all = [for (final s in down.segments.values) ...s.indices];
+      expect(all.toSet().length, all.length, reason: '한 칸은 한 클래스');
+      expect(down.segments['b']!.indices, containsAll({(0, 0), (2, 2)}));
+    });
+  });
 }

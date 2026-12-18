@@ -178,6 +178,7 @@
     "shortcut_brush": "Smaller / larger brush",
     "shortcut_undoRedo": "Undo / redo",
     "segmentation_brushSize": "Brush size",
+    "segmentation_resolution": "Mask detail (cells per side)",
     "segmentation_opacity": "Mask opacity",
     "segmentation_undo": "Undo",
     "segmentation_redo": "Redo",

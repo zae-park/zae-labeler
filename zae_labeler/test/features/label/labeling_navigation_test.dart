@@ -222,6 +222,54 @@ void main() {
       expect(vm.canRedo, isFalse);
     });
 
+    test('5 이상 브러시는 원형(모서리 제외)', () async {
+      vm.setBrushSize(5);
+      vm.beginStroke();
+      vm.paintCell(3, 3);
+      await vm.endStroke();
+      final cells = painted();
+      expect(cells, contains((3, 1)));
+      expect(cells, contains((1, 3)));
+      expect(cells, isNot(contains((1, 1))), reason: '모서리는 원 밖');
+      expect(cells.length, 21);
+    });
+
+    test('paintTo는 이전 위치와 선으로 이어 칠한다(빠른 드래그에도 끊기지 않음)', () async {
+      vm.beginStroke();
+      vm.paintTo(0, 0);
+      vm.paintTo(5, 5);
+      await vm.endStroke();
+      expect(painted(), {for (var i = 0; i <= 5; i++) (i, i)});
+
+      vm.beginStroke();
+      vm.paintTo(7, 0);
+      await vm.endStroke();
+      expect(painted(), contains((7, 0)));
+      expect(painted(), isNot(contains((6, 4))), reason: '새 stroke는 이전 위치와 잇지 않는다');
+    });
+
+    test('해상도를 바꾸면 칠한 라벨을 옮기고, 실행 취소로 되돌린다', () async {
+      vm.beginStroke();
+      vm.paintCell(1, 1);
+      await vm.endStroke();
+      await vm.setGridSize(16);
+      expect(vm.gridSize, 16);
+      expect(painted(), {(2, 2), (3, 2), (2, 3), (3, 3)});
+      expect(vm.currentSegmentation.gridSize, 16);
+
+      await vm.undo();
+      expect(vm.gridSize, 8);
+      expect(painted(), {(1, 1)});
+
+      // 빈 항목은 마지막으로 고른 해상도로 시작한다
+      await vm.moveNext();
+      expect(vm.gridSize, 16);
+      vm.beginStroke();
+      vm.paintCell(15, 15);
+      await vm.endStroke();
+      expect(vm.currentSegmentation.gridSize, 16);
+    });
+
     test('마스크 불투명도는 범위 안으로 제한된다', () {
       vm.setMaskOpacity(5);
       expect(vm.maskOpacity, 1.0);
