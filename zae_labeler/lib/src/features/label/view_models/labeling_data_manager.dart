@@ -14,6 +14,8 @@ import 'package:zae_labeler/src/features/data/services/unified_data_service.dart
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
 
+import 'thumbnail_loader.dart';
+
 /// 📦 LabelingDataManager
 ///
 /// 단일 프로젝트의 **데이터 목록, 포커스 인덱스, 콘텐츠/렌더 캐시**를 관리합니다.
@@ -53,7 +55,11 @@ class LabelingDataManager {
   /// 현재 항목 앞뒤로 미리 읽을 개수.
   final int preloadRadius;
 
+  /// 항목 목록용 썸네일(이미지 항목만). 처음 쓸 때 만듭니다.
+  late final ThumbnailLoader thumbnails = ThumbnailLoader(readBytes: _thumbnailSource);
+
   List<DataInfo> _infos = const [];
+  Map<String, DataInfo> _byId = const {};
   final LinkedHashMap<String, UnifiedData> _loaded = LinkedHashMap();
   final Map<String, Future<UnifiedData>> _inflight = {};
   final Map<String, String> _urlCache = {};
@@ -81,6 +87,7 @@ class LabelingDataManager {
   Future<void> load() async {
     final initial = initialDataList;
     _infos = List.unmodifiable(initial != null ? [for (final d in initial) d.dataInfo] : project.dataInfos);
+    _byId = {for (final i in _infos) i.id: i};
     _loaded.clear();
     for (final d in initial ?? const <UnifiedData>[]) {
       _loaded[d.dataId] = d;
@@ -195,6 +202,22 @@ class LabelingDataManager {
     return b64.isEmpty ? null : base64Decode(b64);
   }
 
+  /// 썸네일 원본: 이미 읽어 둔 바이트 → 데이터에 포함된 base64 → 저장소에서 읽기.
+  Future<Uint8List?> _thumbnailSource(DataInfo info) async {
+    final cached = _bytesCache[info.id];
+    if (cached != null) return cached;
+    final b64 = (_loaded[info.id]?.imageBase64 ?? '').isNotEmpty ? _loaded[info.id]!.imageBase64! : (info.base64Content ?? '').trim();
+    if (b64.isNotEmpty) return base64Decode(b64.contains(',') ? b64.split(',').last : b64);
+    return storageHelper.readDataBytes(info);
+  }
+
+  /// 이 항목이 썸네일을 보여 줄 수 있는 이미지인지(파일명·MIME 기준).
+  static bool isImageInfo(DataInfo info) {
+    final mime = info.mimeType ?? '';
+    if (mime.isNotEmpty && FileTypeX.fromMime(mime) == FileType.image) return true;
+    return FileTypeX.fromFilename(info.fileName) == FileType.image;
+  }
+
   /// 현재 항목이 렌더 준비 완료인지 판별합니다.
   bool isCurrentReady() => currentRenderable() != null;
 
@@ -246,6 +269,7 @@ class LabelingDataManager {
   /// 보유 중인 Blob URL을 해제하고 캐시를 비웁니다.
   void dispose() {
     _disposed = true;
+    thumbnails.dispose();
     for (final u in _urlCache.values) {
       // ignore: discarded_futures
       storageHelper.revokeLocalObjectUrl(u);
@@ -265,7 +289,7 @@ class LabelingDataManager {
   /// 전체 데이터 목록(메타데이터만).
   List<DataInfo> get dataInfos => _infos;
 
-  DataInfo infoFor(String dataId) => _infos.firstWhere((e) => e.id == dataId);
+  DataInfo infoFor(String dataId) => _byId[dataId] ?? _infos.firstWhere((e) => e.id == dataId);
 
   /// 메모리에 올라와 있는 항목 수(테스트/진단용).
   int get loadedCount => _loaded.length;

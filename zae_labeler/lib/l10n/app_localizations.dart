@@ -2681,6 +2681,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quick tool menu (touch: long-press)'**
   String get shortcut_quickMenu;
+
+  /// No description provided for @itemBrowser_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Items'**
+  String get itemBrowser_title;
+
+  /// No description provided for @itemBrowser_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse items'**
+  String get itemBrowser_open;
+
+  /// No description provided for @itemBrowser_search.
+  ///
+  /// In en, this message translates to:
+  /// **'File name or number'**
+  String get itemBrowser_search;
+
+  /// No description provided for @itemBrowser_all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get itemBrowser_all;
+
+  /// No description provided for @itemBrowser_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching items.'**
+  String get itemBrowser_empty;
+
+  /// No description provided for @itemBrowser_list.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get itemBrowser_list;
+
+  /// No description provided for @itemBrowser_grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Thumbnails'**
+  String get itemBrowser_grid;
+
+  /// No description provided for @itemBrowser_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown} of {total}'**
+  String itemBrowser_count(int shown, int total);
+
+  /// No description provided for @shortcut_itemBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse items (search, filter)'**
+  String get shortcut_itemBrowser;
 }
 
 class _AppLocalizationsDelegate
