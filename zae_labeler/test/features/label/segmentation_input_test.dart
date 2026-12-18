@@ -1,0 +1,222 @@
+// test/features/label/segmentation_input_test.dart
+//
+// 세그멘테이션 화면의 데스크톱·터치 조작:
+//  휠 확대, Shift+휠 브러시 크기, 오른쪽 클릭 빠른 메뉴 / 터치 길게 누르기 빠른 메뉴, 두 손가락은 칠하지 않음,
+//  터치 채우기는 손을 뗄 때 적용, 휴대폰 폭의 한 줄 이동 막대·설정 시트.
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/label/export/image_codec.dart';
+import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
+import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/label/ui/widgets/bounding_box_canvas.dart';
+import 'package:zae_labeler/src/features/label/ui/widgets/segmentation_grid.dart';
+import 'package:zae_labeler/src/features/label/ui/widgets/viewers/image_aligned_overlay.dart';
+import 'package:zae_labeler/src/features/label/view_models/bounding_box_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/view_models/segmentation_labeling_view_model.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+
+import '../../support/in_memory_storage_helper.dart';
+
+void main() {
+  late Project project;
+  late ProviderContainer container;
+
+  Future<Object> pumpMode(WidgetTester tester, LabelingMode mode, {Size size = const Size(1400, 1000)}) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'labeling_tip_seen': true});
+    final prefs = await SharedPreferences.getInstance();
+    final png = encodeGrayPng(100, 100, Uint8List(100 * 100));
+    project = Project(
+      id: 'p',
+      name: 'Seg',
+      mode: mode,
+      classes: const ['road', 'car'],
+      dataInfos: [for (var i = 0; i < 3; i++) DataInfo(id: 'd$i', fileName: 'img$i.png', base64Content: 'data:image/png;base64,${base64Encode(png)}')],
+    );
+    container = ProviderContainer(
+      overrides: [
+        storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
+        localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+        sharedPreferencesProvider.overrideWithValue(prefs),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: LabelingPage(project: project),
+        ),
+      ),
+    );
+    for (var i = 0; i < 20 && find.byType(ImageAlignedOverlay).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await tester.pump();
+    expect(find.byType(ImageAlignedOverlay), findsOneWidget);
+    return container.read(labelingViewModelProvider(project)).requireValue!;
+  }
+
+  Future<SegmentationLabelingViewModel> pump(WidgetTester tester, {Size size = const Size(1400, 1000)}) async =>
+      (await pumpMode(tester, LabelingMode.multiClassSegmentation, size: size)) as SegmentationLabelingViewModel;
+
+  bool anyPainted(SegmentationLabelingViewModel vm) => vm.labelGrid.any((r) => r.any((c) => c != SegmentationLabelingViewModel.emptyCell));
+
+  testWidgets('데스크톱: 휠은 확대(배율 표시 → 누르면 원래대로), Shift+휠은 브러시 크기, 오른쪽 클릭은 빠른 메뉴', (tester) async {
+    final vm = await pump(tester);
+    final center = tester.getCenter(find.byType(SegmentationGrid));
+
+    await tester.sendEventToBinding(PointerScrollEvent(position: center, scrollDelta: const Offset(0, -300)));
+    await tester.pump();
+    expect(find.byKey(const Key('zoom-reset')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('zoom-reset')));
+    await tester.pump();
+    expect(find.byKey(const Key('zoom-reset')), findsNothing);
+
+    final before = vm.brushSize;
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.sendEventToBinding(PointerScrollEvent(position: center, scrollDelta: const Offset(0, -100)));
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.pump();
+    expect(vm.brushSize, before + 1);
+    expect(find.byKey(const Key('zoom-reset')), findsNothing, reason: 'Shift+휠은 확대하지 않음');
+
+    // 오른쪽 클릭 → 빠른 메뉴, 채우기 고르면 닫히고 도구가 바뀜. 칠해지지 않음.
+    final g = await tester.startGesture(center, kind: PointerDeviceKind.mouse, buttons: kSecondaryMouseButton);
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('seg-quick-menu')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('quick-tool-fill')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('seg-quick-menu')), findsNothing);
+    expect(vm.tool, SegTool.fill);
+    expect(anyPainted(vm), isFalse);
+  });
+
+  testWidgets('터치: 길게 누르면 칠하지 않고 빠른 메뉴, 한 손가락 드래그는 칠함', (tester) async {
+    final vm = await pump(tester, size: const Size(400, 860));
+    final rect = tester.getRect(find.byType(SegmentationGrid));
+
+    final g = await tester.startGesture(rect.center, kind: PointerDeviceKind.touch);
+    await tester.pump(const Duration(milliseconds: 600));
+    await g.up();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('seg-quick-menu')), findsOneWidget);
+    expect(anyPainted(vm), isFalse, reason: '길게 누른 자리는 칠하지 않음');
+    await tester.tap(find.byKey(const ValueKey('quick-class-1')));
+    await tester.pumpAndSettle();
+    expect(vm.selectedClass, 'car');
+
+    final d = await tester.startGesture(rect.center, kind: PointerDeviceKind.touch);
+    await d.moveBy(const Offset(40, 0));
+    await d.up();
+    await tester.pump();
+    expect(anyPainted(vm), isTrue);
+  });
+
+  testWidgets('터치: 두 손가락은 확대·이동만 하고 칠하지 않음', (tester) async {
+    final vm = await pump(tester, size: const Size(400, 860));
+    final c = tester.getRect(find.byType(SegmentationGrid)).center;
+
+    final a = await tester.startGesture(c - const Offset(20, 0), kind: PointerDeviceKind.touch, pointer: 1);
+    final b = await tester.startGesture(c + const Offset(20, 0), kind: PointerDeviceKind.touch, pointer: 2);
+    for (var i = 0; i < 5; i++) {
+      await a.moveBy(const Offset(-10, 0));
+      await b.moveBy(const Offset(10, 0));
+      await tester.pump();
+    }
+    await a.up();
+    await b.up();
+    await tester.pumpAndSettle();
+    expect(anyPainted(vm), isFalse);
+    expect(find.byKey(const Key('zoom-reset')), findsOneWidget, reason: '벌리면 확대');
+  });
+
+  testWidgets('터치 채우기는 손을 뗄 때 적용(움직이면 취소)', (tester) async {
+    final vm = await pump(tester, size: const Size(400, 860));
+    vm.setFillByColor(false);
+    vm.setTool(SegTool.fill);
+    await tester.pump();
+    final c = tester.getRect(find.byType(SegmentationGrid)).center;
+
+    final moved = await tester.startGesture(c, kind: PointerDeviceKind.touch);
+    await moved.moveBy(const Offset(60, 0));
+    await moved.up();
+    await tester.pump();
+    expect(anyPainted(vm), isFalse, reason: '끌면 채우지 않음');
+
+    final tap = await tester.startGesture(c, kind: PointerDeviceKind.touch);
+    expect(anyPainted(vm), isFalse, reason: '누르는 순간에는 아직');
+    await tap.up();
+    await tester.pump();
+    expect(anyPainted(vm), isTrue);
+  });
+
+  testWidgets('휴대폰 폭: 한 줄 이동 막대(가운데를 누르면 항목 시트), 설정 시트', (tester) async {
+    final vm = await pump(tester, size: const Size(400, 860));
+    expect(find.byKey(const Key('compact-progress')), findsOneWidget);
+    expect(find.byKey(const ValueKey('strip-0')), findsNothing, reason: '번호 칸은 시트 안으로');
+
+    await tester.tap(find.byKey(const Key('compact-progress')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('strip-2')));
+    await tester.pump(const Duration(milliseconds: 400)); // 시트 닫힘 + 이동(로딩 표시는 계속 움직여 settle하지 않음)
+    expect(vm.currentIndex, 2);
+    for (var i = 0; i < 20 && find.byType(SegmentationGrid).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
+
+    await tester.tap(find.byKey(const Key('seg-settings')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('seg-resolution')), findsOneWidget);
+  });
+
+  testWidgets('바운딩 박스: 두 손가락으로 벌리면 확대만 하고 상자를 만들지 않음, 한 손가락 드래그는 상자', (tester) async {
+    final vm = await pumpMode(tester, LabelingMode.boundingBox, size: const Size(400, 860)) as BoundingBoxLabelingViewModel;
+    final c = tester.getRect(find.byType(BoundingBoxCanvas)).center;
+
+    final a = await tester.startGesture(c - const Offset(10, 10), kind: PointerDeviceKind.touch, pointer: 1);
+    final b = await tester.startGesture(c + const Offset(10, 10), kind: PointerDeviceKind.touch, pointer: 2);
+    for (var i = 0; i < 6; i++) {
+      await a.moveBy(const Offset(-8, -8));
+      await b.moveBy(const Offset(8, 8));
+      await tester.pump();
+    }
+    await a.up();
+    await b.up();
+    await tester.pumpAndSettle();
+    expect(vm.boxes, isEmpty);
+    expect(find.byKey(const Key('zoom-reset')), findsOneWidget);
+
+    final d = await tester.startGesture(c - const Offset(30, 30), kind: PointerDeviceKind.touch);
+    for (var i = 0; i < 6; i++) {
+      await d.moveBy(const Offset(10, 10));
+      await tester.pump();
+    }
+    await d.up();
+    await tester.pumpAndSettle();
+    expect(vm.boxes, hasLength(1));
+  });
+}

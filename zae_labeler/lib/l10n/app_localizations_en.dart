@@ -375,7 +375,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_help => 'Show shortcuts';
 
   @override
-  String get shortcut_zoom => 'Zoom with the mouse wheel or pinch, drag to pan';
+  String get shortcut_zoom => 'Zoom in/out (drag with wheel to pan)';
 
   @override
   String get shortcut_eraser => 'Toggle eraser';
@@ -1475,4 +1475,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcut_tagSpan => 'Tag the selected words';
+
+  @override
+  String get common_more => 'More';
+
+  @override
+  String get segmentation_advanced => 'Advanced settings';
+
+  @override
+  String get segmentation_settings => 'Tool settings';
+
+  @override
+  String get segmentation_inputHintDesktop =>
+      'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu';
+
+  @override
+  String get segmentation_inputHintTouch =>
+      'Long-press: quick menu · two fingers: zoom and move';
+
+  @override
+  String get key_wheel => 'Wheel';
+
+  @override
+  String get key_rightClick => 'Right click';
+
+  @override
+  String get key_middleClick => 'Wheel click';
+
+  @override
+  String get shortcut_brushWheel => 'Brush size (fill: tolerance)';
+
+  @override
+  String get shortcut_quickMenu => 'Quick tool menu (touch: long-press)';
 }

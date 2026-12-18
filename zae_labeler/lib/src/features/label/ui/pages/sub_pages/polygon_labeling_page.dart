@@ -11,6 +11,7 @@ import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/image_aligned_overlay.dart';
 import 'base_labeling_page.dart';
+import '../../widgets/zoom_pan_canvas.dart';
 
 class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
   const PolygonLabelingPage({super.key, required super.viewModel});
@@ -24,10 +25,14 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     final image = imageProviderFor(vm.currentRenderable(), vm.currentData);
     if (image == null) return super.buildViewer(context, vm);
-    return ImageAlignedOverlay(
-      key: ValueKey('polygon-${vm.currentIndex}'),
-      image: image,
-      overlay: PolygonCanvas(viewModel: vm),
+    // 휠·두 손가락으로 확대/이동(한 손가락·왼쪽 드래그는 그리기)
+    return ZoomPanCanvas(
+      key: ValueKey('polygon-zoom-${vm.currentIndex}'),
+      child: ImageAlignedOverlay(
+        key: ValueKey('polygon-${vm.currentIndex}'),
+        image: image,
+        overlay: PolygonCanvas(viewModel: vm),
+      ),
     );
   }
 

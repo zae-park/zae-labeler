@@ -783,7 +783,7 @@ abstract class AppLocalizations {
   /// No description provided for @shortcut_zoom.
   ///
   /// In en, this message translates to:
-  /// **'Zoom with the mouse wheel or pinch, drag to pan'**
+  /// **'Zoom in/out (drag with wheel to pan)'**
   String get shortcut_zoom;
 
   /// No description provided for @shortcut_eraser.
@@ -2621,6 +2621,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tag the selected words'**
   String get shortcut_tagSpan;
+
+  /// No description provided for @common_more.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get common_more;
+
+  /// No description provided for @segmentation_advanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced settings'**
+  String get segmentation_advanced;
+
+  /// No description provided for @segmentation_settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tool settings'**
+  String get segmentation_settings;
+
+  /// No description provided for @segmentation_inputHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu'**
+  String get segmentation_inputHintDesktop;
+
+  /// No description provided for @segmentation_inputHintTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press: quick menu · two fingers: zoom and move'**
+  String get segmentation_inputHintTouch;
+
+  /// No description provided for @key_wheel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel'**
+  String get key_wheel;
+
+  /// No description provided for @key_rightClick.
+  ///
+  /// In en, this message translates to:
+  /// **'Right click'**
+  String get key_rightClick;
+
+  /// No description provided for @key_middleClick.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel click'**
+  String get key_middleClick;
+
+  /// No description provided for @shortcut_brushWheel.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush size (fill: tolerance)'**
+  String get shortcut_brushWheel;
+
+  /// No description provided for @shortcut_quickMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick tool menu (touch: long-press)'**
+  String get shortcut_quickMenu;
 }
 
 class _AppLocalizationsDelegate

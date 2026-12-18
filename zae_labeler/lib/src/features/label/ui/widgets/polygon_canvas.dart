@@ -6,6 +6,7 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../view_models/polygon_labeling_view_model.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
+import 'zoom_pan_canvas.dart';
 
 enum _DragKind { vertex, move }
 
@@ -84,6 +85,7 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
   void _onUpdate(Offset local, Size size) {
     final sel = vm.selectedPolygon, s = _start;
     if (_kind == null || sel == null || s == null) return;
+    if (ZoomPanScope.isPinching(context)) return _abortDrag();
     final p = _norm(local, size);
     final g = vm.polygons[sel];
     setState(() {
@@ -93,6 +95,13 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
       };
     });
   }
+
+  /// 두 손가락 확대가 시작되면 끌던 것을 저장하지 않고 버립니다.
+  void _abortDrag() => setState(() {
+    _kind = null;
+    _start = null;
+    _preview = null;
+  });
 
   Future<void> _onEnd() async {
     final preview = _preview, sel = vm.selectedPolygon;

@@ -225,6 +225,14 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
     _last = null;
   }
 
+  /// 그리던 획을 저장하지 않고 버립니다(두 손가락 확대·길게 누르기로 바뀐 경우).
+  void cancelStroke() {
+    if (_stroke.isEmpty && _last == null) return;
+    _stroke.clear();
+    _last = null;
+    notify();
+  }
+
   /// 드래그 중 브러시 범위의 셀을 stroke에 추가합니다(저장하지 않음).
   /// 브러시는 (x, y)를 중심으로 한 지름 [brushSize]의 원입니다.
   void paintCell(int x, int y) {

@@ -1,14 +1,17 @@
 // lib/src/features/label/ui/pages/sub_pages/segmentation_labeling_page.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/segmentation_labeling_view_model.dart';
+import '../../widgets/seg_quick_menu.dart';
 import '../../widgets/segmentation_grid.dart';
 import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/image_aligned_overlay.dart';
+import '../../widgets/zoom_pan_canvas.dart';
 import 'base_labeling_page.dart';
 
 class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingViewModel> {
@@ -20,33 +23,34 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
 
   /// 이미지: 격자를 이미지가 그려진 영역에 정확히 겹칩니다(라벨 좌표 = 이미지 비율 좌표).
   /// 이미지가 아니면 정사각형 영역에 데이터와 격자를 함께 그립니다.
+  /// 휠·두 손가락으로 확대/이동하고, 오른쪽 클릭·휠 클릭·길게 누르기로 빠른 도구 메뉴를 엽니다.
   @override
   Widget buildViewer(BuildContext context, SegmentationLabelingViewModel vm) {
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     final image = imageProviderFor(vm.currentRenderable(), vm.currentData);
-    if (image != null) {
-      return ImageAlignedOverlay(
-        key: ValueKey('seg-${vm.currentIndex}'),
-        image: image,
-        overlay: SegmentationGrid(viewModel: vm, image: image),
-      );
-    }
-    return Center(
-      child: AspectRatio(
-        aspectRatio: 1,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            super.buildViewer(context, vm),
-            SegmentationGrid(viewModel: vm),
-          ],
-        ),
-      ),
+    void menu(Offset at) => showSegQuickMenu(context, vm, at);
+    final grid = SegmentationGrid(viewModel: vm, image: image, onQuickMenu: menu);
+    final content = image != null
+        ? ImageAlignedOverlay(key: ValueKey('seg-${vm.currentIndex}'), image: image, overlay: grid)
+        : Center(
+            child: AspectRatio(
+              aspectRatio: 1,
+              child: Stack(fit: StackFit.expand, children: [super.buildViewer(context, vm), grid]),
+            ),
+          );
+    return ZoomPanCanvas(
+      key: ValueKey('seg-zoom-${vm.currentIndex}'),
+      onMiddleClick: menu,
+      onShiftScroll: (d) => vm.tool == SegTool.fill ? vm.setTolerance((vm.tolerance + d * 0.02).clamp(0.0, 0.6)) : vm.setBrushSize(vm.brushSize + d),
+      child: content,
     );
   }
 
   @override
-  Widget buildModeSpecificUI(BuildContext context, SegmentationLabelingViewModel vm, {required bool wide}) {
+  Widget buildModeSpecificUI(BuildContext context, SegmentationLabelingViewModel vm, {required bool wide}) => _panel(context, vm, wide: wide);
+
+  /// [sheet]: 휴대폰 설정 시트(도구 옵션 + 고급 설정 + 초기화만).
+  Widget _panel(BuildContext context, SegmentationLabelingViewModel vm, {required bool wide, bool sheet = false}) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final classes = vm.project.classes;
@@ -122,14 +126,15 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         ),
       ],
     );
+    Widget oneLine(String t) => Text(t, maxLines: 1, softWrap: false, overflow: TextOverflow.fade);
     final toolPicker = SegmentedButton<SegTool>(
       key: const Key('seg-tool'),
       showSelectedIcon: false,
-      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+      style: const ButtonStyle(visualDensity: VisualDensity.compact, padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 6))),
       segments: [
-        ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 18), label: Text(l.segmentation_toolBrush)),
-        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill, size: 18), label: Text(l.segmentation_toolFill)),
-        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture, size: 18), label: Text(l.segmentation_toolEdge)),
+        ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 16), label: oneLine(l.segmentation_toolBrush)),
+        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill, size: 16), label: oneLine(l.segmentation_toolFill)),
+        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture, size: 16), label: oneLine(l.segmentation_toolEdge)),
       ],
       selected: {vm.tool},
       onSelectionChanged: (s) => vm.setTool(s.first),
@@ -193,6 +198,28 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       Slider(value: vm.maskOpacity, min: 0.1, max: 1.0, onChanged: vm.setMaskOpacity),
     );
 
+    // 휴대폰·태블릿이거나 좁은 화면이면 터치 조작 안내
+    final touch = defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS || !wide;
+    final inputHint = Text(touch ? l.segmentation_inputHintTouch : l.segmentation_inputHintDesktop, style: hintStyle);
+    final advanced = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [resolution, const SizedBox(height: 12), opacity],
+    );
+
+    if (sheet) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          toolOptions,
+          const SizedBox(height: 16),
+          advanced,
+          const SizedBox(height: 8),
+          Align(alignment: Alignment.centerLeft, child: tools),
+        ],
+      );
+    }
     if (wide) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -200,37 +227,123 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         children: [
           classChips,
           const SizedBox(height: 16),
-          resolution,
-          const SizedBox(height: 16),
           toolPicker,
           const SizedBox(height: 12),
           toolOptions,
-          const SizedBox(height: 12),
-          opacity,
           const SizedBox(height: 8),
           Align(alignment: Alignment.centerLeft, child: tools),
+          const SizedBox(height: 8),
+          inputHint,
+          const SizedBox(height: 4),
+          Theme(
+            data: theme.copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              key: const Key('seg-advanced'),
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(bottom: 8),
+              title: Text(l.segmentation_advanced, style: theme.textTheme.labelLarge),
+              children: [advanced],
+            ),
+          ),
         ],
       );
     }
+
+    // 좁은 화면: 클래스 한 줄(가로 스크롤) + 도구·실행 취소·설정 한 줄. 나머지는 설정 시트로.
+    final classRow = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          for (int i = 0; i < classes.length; i++) ...[
+            ChoiceChip(
+              visualDensity: VisualDensity.compact,
+              avatar: CircleAvatar(backgroundColor: segmentationColorFor(i)),
+              label: Text(classes[i]),
+              selected: !vm.isErasing && vm.selectedClass == classes[i],
+              onSelected: (_) => vm.setSelectedClass(classes[i]),
+            ),
+            const SizedBox(width: 6),
+          ],
+          FilterChip(
+            visualDensity: VisualDensity.compact,
+            avatar: const Icon(Icons.auto_fix_normal, size: 18),
+            label: Text(l.segmentation_eraser),
+            selected: vm.isErasing,
+            onSelected: vm.setErasing,
+          ),
+        ],
+      ),
+    );
+    final compactTools = SegmentedButton<SegTool>(
+      key: const Key('seg-tool'),
+      showSelectedIcon: false,
+      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+      segments: [
+        ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 20), tooltip: l.segmentation_toolBrush),
+        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill, size: 20), tooltip: l.segmentation_toolFill),
+        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture, size: 20), tooltip: l.segmentation_toolEdge),
+      ],
+      selected: {vm.tool},
+      onSelectionChanged: (sel) => vm.setTool(sel.first),
+    );
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        classChips,
+        classRow,
         const SizedBox(height: 8),
-        resolution,
-        const SizedBox(height: 8),
-        toolPicker,
         Row(
           children: [
-            Expanded(child: toolOptions),
-            const SizedBox(width: 16),
-            Expanded(child: opacity),
+            compactTools,
+            const Spacer(),
+            IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
+            IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
+            IconButton.filledTonal(
+              key: const Key('seg-settings'),
+              tooltip: l.segmentation_settings,
+              icon: const Icon(Icons.tune),
+              onPressed: () => _showSettingsSheet(context, vm),
+            ),
           ],
         ),
-        tools,
+        if (vm.tool == SegTool.edge && vm.isTracing)
+          Wrap(
+            spacing: 8,
+            children: [
+              FilledButton.tonalIcon(
+                key: const Key('seg-edge-close'),
+                icon: const Icon(Icons.check, size: 18),
+                label: Text(l.segmentation_edgeClose),
+                onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
+              ),
+              TextButton(onPressed: vm.cancelEdge, child: Text(l.common_cancel)),
+            ],
+          ),
+        const SizedBox(height: 4),
+        inputHint,
       ],
     );
   }
+
+  /// 휴대폰 설정 시트: 도구 옵션(브러시 크기·채우기 기준) + 마스크 해상도·불투명도 + 라벨 초기화.
+  void _showSettingsSheet(BuildContext context, SegmentationLabelingViewModel vm) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (sheetContext) => ListenableBuilder(
+        listenable: vm,
+        builder: (sheetContext, _) => SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: _SettingsBody(page: this, vm: vm),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _settingsBody(BuildContext context, SegmentationLabelingViewModel vm) => _panel(context, vm, wide: true, sheet: true);
 
   Future<void> _confirmClear(BuildContext context, SegmentationLabelingViewModel vm) async {
     final l = context.l10n;
@@ -314,10 +427,23 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
 
   @override
   List<ShortcutEntry> extraShortcuts(AppLocalizations loc) => [
+    ([loc.key_wheel], loc.shortcut_zoom),
+    (['Shift+${loc.key_wheel}'], loc.shortcut_brushWheel),
+    ([loc.key_rightClick, loc.key_middleClick], loc.shortcut_quickMenu),
     (['B', 'G', 'L'], loc.shortcut_segTools),
     (['Enter', 'Esc'], loc.shortcut_edgeClose),
     (['E'], loc.shortcut_eraser),
     (['[', ']'], loc.shortcut_brush),
     (['Ctrl+Z', 'Ctrl+Y'], loc.shortcut_undoRedo),
   ];
+}
+
+class _SettingsBody extends StatelessWidget {
+  final SegmentationLabelingPage page;
+  final SegmentationLabelingViewModel vm;
+
+  const _SettingsBody({required this.page, required this.vm});
+
+  @override
+  Widget build(BuildContext context) => page._settingsBody(context, vm);
 }

@@ -173,7 +173,7 @@
     "shortcut_nextIncomplete": "Next incomplete item",
     "shortcut_selectClass": "Select class 1–9",
     "shortcut_help": "Show shortcuts",
-    "shortcut_zoom": "Zoom with the mouse wheel or pinch, drag to pan",
+    "shortcut_zoom": "Zoom in/out (drag with wheel to pan)",
     "shortcut_eraser": "Toggle eraser",
     "shortcut_segTools": "Brush / fill / edge trace",
     "shortcut_edgeClose": "Edge trace: fill / cancel",
@@ -761,5 +761,15 @@
             }
         }
     },
-    "shortcut_tagSpan": "Tag the selected words"
+    "shortcut_tagSpan": "Tag the selected words",
+    "common_more": "More",
+    "segmentation_advanced": "Advanced settings",
+    "segmentation_settings": "Tool settings",
+    "segmentation_inputHintDesktop": "Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu",
+    "segmentation_inputHintTouch": "Long-press: quick menu · two fingers: zoom and move",
+    "key_wheel": "Wheel",
+    "key_rightClick": "Right click",
+    "key_middleClick": "Wheel click",
+    "shortcut_brushWheel": "Brush size (fill: tolerance)",
+    "shortcut_quickMenu": "Quick tool menu (touch: long-press)"
 }
