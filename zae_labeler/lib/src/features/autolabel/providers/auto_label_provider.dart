@@ -47,6 +47,13 @@ class AutoLabelSettingsNotifier extends Notifier<AutoLabelSettings> {
     state = AutoLabelSettings(apiKey: key, model: model);
   }
 
+  /// 기본 모델만 바꿉니다(설정 화면·대화 상자에서 고르면 바로 저장).
+  Future<void> setModel(String model) async {
+    if (!autoLabelModels.contains(model)) return;
+    await ref.read(sharedPreferencesProvider).setString(modelPref, model);
+    state = AutoLabelSettings(apiKey: state.apiKey, model: model);
+  }
+
   Future<void> forgetKey() => save(apiKey: '', model: state.model);
 }
 

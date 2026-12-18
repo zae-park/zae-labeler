@@ -2453,6 +2453,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete the selected polygon'**
   String get shortcut_deletePolygon;
+
+  /// No description provided for @ai_defaultModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default model for AI auto-label'**
+  String get ai_defaultModel;
+
+  /// No description provided for @ai_keySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'API key saved in this browser'**
+  String get ai_keySaved;
+
+  /// No description provided for @ai_keyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No API key saved. Enter one when you start AI auto-label on the review page.'**
+  String get ai_keyNone;
 }
 
 class _AppLocalizationsDelegate
