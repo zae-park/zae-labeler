@@ -792,6 +792,18 @@ abstract class AppLocalizations {
   /// **'Toggle eraser'**
   String get shortcut_eraser;
 
+  /// No description provided for @shortcut_segTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush / fill / edge trace'**
+  String get shortcut_segTools;
+
+  /// No description provided for @shortcut_edgeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge trace: fill / cancel'**
+  String get shortcut_edgeClose;
+
   /// No description provided for @shortcut_brush.
   ///
   /// In en, this message translates to:
@@ -815,6 +827,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mask detail (cells per side)'**
   String get segmentation_resolution;
+
+  /// No description provided for @segmentation_toolBrush.
+  ///
+  /// In en, this message translates to:
+  /// **'Brush'**
+  String get segmentation_toolBrush;
+
+  /// No description provided for @segmentation_toolFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill'**
+  String get segmentation_toolFill;
+
+  /// No description provided for @segmentation_toolEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge trace'**
+  String get segmentation_toolEdge;
+
+  /// No description provided for @segmentation_fillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click a point — the fill spreads to connected similar cells.'**
+  String get segmentation_fillHint;
+
+  /// No description provided for @segmentation_fillByColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Image color'**
+  String get segmentation_fillByColor;
+
+  /// No description provided for @segmentation_fillByMask.
+  ///
+  /// In en, this message translates to:
+  /// **'Painted area'**
+  String get segmentation_fillByMask;
+
+  /// No description provided for @segmentation_tolerance.
+  ///
+  /// In en, this message translates to:
+  /// **'Color tolerance'**
+  String get segmentation_tolerance;
+
+  /// No description provided for @segmentation_edgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click points along an object edge; the line snaps to the edge. Click the first point or press Enter to fill the inside. Backspace removes the last point, Esc cancels.'**
+  String get segmentation_edgeHint;
+
+  /// No description provided for @segmentation_edgeClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill outline'**
+  String get segmentation_edgeClose;
 
   /// No description provided for @segmentation_opacity.
   ///

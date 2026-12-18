@@ -1,7 +1,11 @@
 // lib/src/features/label/view_models/segmentation_labeling_view_model.dart
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
+import '../logic/mask_tools.dart';
 import 'labeling_view_model.dart';
+
+/// 세그멘테이션 도구: 브러시, 점 기반 확산 채우기, 엣지 따기(경계를 따라가는 외곽선 → 안쪽 채우기).
+enum SegTool { brush, fill, edge }
 
 /// 세그멘테이션 라벨링 VM (그리드 픽셀 마스크).
 ///
@@ -71,10 +75,51 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
     }
   }
 
+  // ───────────────────────────────────────────────────────────────────────────
+  // 도구 · 이미지 샘플
+  // ───────────────────────────────────────────────────────────────────────────
+
+  SegTool _tool = SegTool.brush;
+  SegTool get tool => _tool;
+
+  void setTool(SegTool t) {
+    if (_tool == t) return;
+    _tool = t;
+    _clearEdge();
+    notify();
+  }
+
+  /// 색 기준 채우기의 허용 범위(0~1).
+  double _tolerance = 0.12;
+  double get tolerance => _tolerance;
+  void setTolerance(double v) {
+    _tolerance = v.clamp(0.0, 1.0);
+    notify();
+  }
+
+  /// true면 이미지 색 기준, false면 칠한 마스크 기준으로 채웁니다(이미지가 없으면 항상 마스크 기준).
+  bool _fillByColor = true;
+  bool get fillByColor => _fillByColor;
+  void setFillByColor(bool v) {
+    _fillByColor = v;
+    notify();
+  }
+
+  GridImage? _gridImage;
+
+  /// 현재 항목 이미지를 현재 해상도로 줄인 것(위젯이 계산해 넣어 줌). 해상도가 다르면 null.
+  GridImage? get gridImage => _gridImage != null && _gridImage!.size == gridSize ? _gridImage : null;
+  void setGridImage(GridImage? img) {
+    _gridImage = img;
+    notify();
+  }
+
   @override
   Future<void> postMove() async {
     _stroke.clear();
     _last = null;
+    _gridImage = null;
+    _clearEdge();
     _undo.clear();
     _redo.clear();
   }
@@ -129,6 +174,7 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
     _preferredGridSize = size;
     _stroke.clear();
     _last = null;
+    _clearEdge();
     final seg = currentSegmentation;
     if (seg.isNotEmpty && seg.gridSize != size) {
       await _applyEdit(seg.resample(size));
@@ -232,10 +278,111 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
     final cells = Set<(int, int)>.from(_stroke);
     _stroke.clear();
     _last = null;
+    await _applyCells(cells);
+  }
 
+  /// 칸들을 선택한 클래스로 칠하거나(지우개면 지움) 한 번 저장합니다.
+  Future<void> _applyCells(Set<(int, int)> cells) async {
+    if (cells.isEmpty || (!_isErasing && _selectedClass == null)) return;
     final cleared = currentSegmentation.removePixels(cells);
     final next = _isErasing ? cleared : cleared.addPixels(cells, _selectedClass!);
     await _applyEdit(next);
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 점 기반 확산 채우기
+  // ───────────────────────────────────────────────────────────────────────────
+
+  /// (x, y)에서 퍼져 채웁니다. 이미지가 있고 색 기준이면 비슷한 색으로, 아니면 같은 마스크 값 영역으로.
+  Future<void> fillAt(int x, int y) async {
+    if (!_inBounds(x, y)) return;
+    final img = gridImage;
+    final cells = img != null && _fillByColor ? floodFillByColor(img, x, y, _tolerance) : floodFillByMask(labelGrid, x, y);
+    await _applyCells(cells);
+  }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 엣지 따기
+  // ───────────────────────────────────────────────────────────────────────────
+
+  final List<(int, int)> _anchors = [];
+  final List<int> _segmentStarts = []; // 각 점을 추가하기 직전의 _edgePath 길이
+  final List<(int, int)> _edgePath = [];
+  List<(int, int)> _edgePreview = const [];
+  (int, int)? _hoverCell;
+
+  List<(int, int)> get edgeAnchors => List.unmodifiable(_anchors);
+  List<(int, int)> get edgePath => List.unmodifiable(_edgePath);
+  List<(int, int)> get edgePreview => _edgePreview;
+  bool get isTracing => _anchors.isNotEmpty;
+
+  /// 첫 점에 이만큼(칸) 가까이 누르면 닫습니다.
+  int get _closeRadius => (gridSize ~/ 48).clamp(1, 6);
+
+  /// 점을 추가합니다. 점이 3개 이상이고 첫 점 근처를 누르면 닫고 안쪽을 채웁니다.
+  Future<void> edgeClick(int x, int y) async {
+    final p = (x.clamp(0, gridSize - 1), y.clamp(0, gridSize - 1));
+    if (_anchors.length >= 3) {
+      final f = _anchors.first;
+      if ((f.$1 - p.$1).abs() <= _closeRadius && (f.$2 - p.$2).abs() <= _closeRadius) {
+        await closeEdge();
+        return;
+      }
+    }
+    _segmentStarts.add(_edgePath.length);
+    if (_anchors.isEmpty) {
+      _edgePath.add(p);
+    } else {
+      _edgePath.addAll(liveWirePath(gridImage, _anchors.last, p).skip(1));
+    }
+    _anchors.add(p);
+    _edgePreview = const [];
+    notify();
+  }
+
+  /// 마지막 점에서 마우스 위치까지 경계를 따라가는 미리보기 선.
+  void edgeHover(int x, int y) {
+    if (_anchors.isEmpty) return;
+    final p = (x.clamp(0, gridSize - 1), y.clamp(0, gridSize - 1));
+    if (p == _hoverCell) return;
+    _hoverCell = p;
+    _edgePreview = liveWirePath(gridImage, _anchors.last, p);
+    notify();
+  }
+
+  /// 마지막 점을 취소합니다. 점이 없으면 false.
+  bool removeLastAnchor() {
+    if (_anchors.isEmpty) return false;
+    _anchors.removeLast();
+    _edgePath.removeRange(_segmentStarts.removeLast(), _edgePath.length);
+    _edgePreview = const [];
+    _hoverCell = null;
+    notify();
+    return true;
+  }
+
+  /// 외곽선을 닫고(마지막 점 → 첫 점도 경계를 따라) 안쪽을 채웁니다. 점이 3개 미만이면 아무것도 하지 않습니다.
+  Future<void> closeEdge() async {
+    if (_anchors.length < 3) return;
+    final outline = [..._edgePath, ...liveWirePath(gridImage, _anchors.last, _anchors.first).skip(1)];
+    final cells = fillPolygon(outline, gridSize);
+    _clearEdge();
+    notify();
+    await _applyCells(cells);
+  }
+
+  void cancelEdge() {
+    if (_anchors.isEmpty) return;
+    _clearEdge();
+    notify();
+  }
+
+  void _clearEdge() {
+    _anchors.clear();
+    _segmentStarts.clear();
+    _edgePath.clear();
+    _edgePreview = const [];
+    _hoverCell = null;
   }
 
   /// 현재 데이터의 마스크를 모두 지웁니다(실행 취소 가능).

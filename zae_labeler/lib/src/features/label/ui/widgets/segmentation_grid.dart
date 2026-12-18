@@ -1,5 +1,10 @@
 // lib/src/features/label/ui/widgets/segmentation_grid.dart
+import 'dart:async';
+import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
+
+import '../../logic/mask_tools.dart';
 
 import '../../view_models/segmentation_labeling_view_model.dart';
 
@@ -27,7 +32,10 @@ Color segmentationColorFor(int classIndex) => segmentationPalette[classIndex % s
 class SegmentationGrid extends StatefulWidget {
   final SegmentationLabelingViewModel viewModel;
 
-  const SegmentationGrid({super.key, required this.viewModel});
+  /// 아래에 깔린 이미지. 있으면 마스크 해상도로 줄여 채우기·엣지 따기에 씁니다.
+  final ImageProvider? image;
+
+  const SegmentationGrid({super.key, required this.viewModel, this.image});
 
   @override
   State<SegmentationGrid> createState() => _SegmentationGridState();
@@ -35,36 +43,77 @@ class SegmentationGrid extends StatefulWidget {
 
 class _SegmentationGridState extends State<SegmentationGrid> {
   Offset? _hover;
+  Object? _sampling;
+
+  /// 이미지를 현재 해상도로 줄여 VM에 넣습니다(해상도·이미지가 바뀌면 다시).
+  void _ensureSample(SegmentationLabelingViewModel vm) {
+    final image = widget.image;
+    if (image == null || vm.gridImage != null) return;
+    final key = (image, vm.gridSize);
+    if (_sampling == key) return;
+    _sampling = key;
+    final n = vm.gridSize;
+    sampleGridImage(image, n).then((img) {
+      if (!mounted || img == null || _sampling != key || vm.gridSize != n) return;
+      vm.setGridImage(img);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final vm = widget.viewModel;
+    _ensureSample(vm);
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
         final n = vm.gridSize;
         final cell = Size(size.width / n, size.height / n);
 
-        void paintAt(Offset p) => vm.paintTo((p.dx / cell.width).floor(), (p.dy / cell.height).floor());
+        (int, int) cellAt(Offset p) => ((p.dx / cell.width).floor(), (p.dy / cell.height).floor());
+        void paintAt(Offset p) {
+          final (x, y) = cellAt(p);
+          vm.paintTo(x, y);
+        }
+
+        final tool = vm.tool;
+        final scheme = Theme.of(context).colorScheme;
 
         return SizedBox.fromSize(
           size: size,
           child: MouseRegion(
-            cursor: SystemMouseCursors.precise,
-            onHover: (e) => setState(() => _hover = e.localPosition),
+            cursor: tool == SegTool.brush ? SystemMouseCursors.precise : SystemMouseCursors.click,
+            onHover: (e) {
+              if (tool == SegTool.edge) {
+                final (x, y) = cellAt(e.localPosition);
+                vm.edgeHover(x, y);
+              }
+              setState(() => _hover = e.localPosition);
+            },
             onExit: (_) => setState(() => _hover = null),
             child: Listener(
               behavior: HitTestBehavior.opaque,
               onPointerDown: (e) {
-                vm.beginStroke();
-                paintAt(e.localPosition);
+                final (x, y) = cellAt(e.localPosition);
+                switch (tool) {
+                  case SegTool.brush:
+                    vm.beginStroke();
+                    paintAt(e.localPosition);
+                  case SegTool.fill:
+                    vm.fillAt(x, y);
+                  case SegTool.edge:
+                    vm.edgeClick(x, y);
+                }
               },
               onPointerMove: (e) {
                 _hover = e.localPosition;
-                paintAt(e.localPosition);
+                if (tool == SegTool.brush) paintAt(e.localPosition);
               },
-              onPointerUp: (_) => vm.endStroke(),
-              onPointerCancel: (_) => vm.endStroke(),
+              onPointerUp: (_) {
+                if (tool == SegTool.brush) vm.endStroke();
+              },
+              onPointerCancel: (_) {
+                if (tool == SegTool.brush) vm.endStroke();
+              },
               child: CustomPaint(
                 painter: _GridPainter(
                   labelGrid: vm.labelGrid,
@@ -73,7 +122,9 @@ class _SegmentationGridState extends State<SegmentationGrid> {
                   cell: cell,
                   opacity: vm.maskOpacity,
                   showLines: n <= 64,
-                  brush: _hover == null ? null : (_hover!, vm.brushSize * cell.width / 2, vm.isErasing),
+                  brush: _hover == null || tool != SegTool.brush ? null : (_hover!, vm.brushSize * cell.width / 2, vm.isErasing),
+                  edge: tool == SegTool.edge ? (vm.edgeAnchors, vm.edgePath, vm.edgePreview) : null,
+                  edgeColor: scheme.primary,
                 ),
               ),
             ),
@@ -100,6 +151,10 @@ class _GridPainter extends CustomPainter {
   /// 브러시 미리보기: (중심, 반지름, 지우개 여부)
   final (Offset, double, bool)? brush;
 
+  /// 엣지 따기: (점, 확정된 경로, 미리보기 경로)
+  final (List<(int, int)>, List<(int, int)>, List<(int, int)>)? edge;
+  final Color edgeColor;
+
   _GridPainter({
     required this.labelGrid,
     required this.pendingStroke,
@@ -108,7 +163,21 @@ class _GridPainter extends CustomPainter {
     required this.opacity,
     required this.showLines,
     this.brush,
+    this.edge,
+    this.edgeColor = Colors.indigo,
   });
+
+  Offset _center((int, int) c) => Offset((c.$1 + 0.5) * cell.width, (c.$2 + 0.5) * cell.height);
+
+  void _polyline(Canvas canvas, List<(int, int)> cells, Paint paint) {
+    if (cells.length < 2) return;
+    final path = Path()..moveTo(_center(cells.first).dx, _center(cells.first).dy);
+    for (final c in cells.skip(1)) {
+      final o = _center(c);
+      path.lineTo(o.dx, o.dy);
+    }
+    canvas.drawPath(path, paint);
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -151,6 +220,28 @@ class _GridPainter extends CustomPainter {
       }
     }
 
+    if (edge case (final anchors, final path, final preview)) {
+      final halo = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 4
+        ..strokeJoin = StrokeJoin.round
+        ..color = Colors.white.withValues(alpha: 0.85);
+      final line = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..strokeJoin = StrokeJoin.round
+        ..color = edgeColor;
+      _polyline(canvas, path, halo);
+      _polyline(canvas, path, line);
+      _polyline(canvas, preview, halo);
+      _polyline(canvas, preview, line..color = edgeColor.withValues(alpha: 0.6));
+      for (var i = 0; i < anchors.length; i++) {
+        final o = _center(anchors[i]);
+        canvas.drawCircle(o, i == 0 ? 6 : 4, Paint()..color = Colors.white);
+        canvas.drawCircle(o, i == 0 ? 4.5 : 2.5, Paint()..color = edgeColor);
+      }
+    }
+
     if (brush case (final center, final radius, final erasing)) {
       final r = radius < 2 ? 2.0 : radius;
       canvas.drawCircle(
@@ -180,5 +271,45 @@ class _GridPainter extends CustomPainter {
       old.cell != cell ||
       old.opacity != opacity ||
       old.showLines != showLines ||
-      old.brush != brush;
+      old.brush != brush ||
+      old.edge?.$1.length != edge?.$1.length ||
+      old.edge?.$2.length != edge?.$2.length ||
+      !identical(old.edge?.$3, edge?.$3);
+}
+
+/// 이미지를 [n]×[n]으로 줄여 칸별 색을 얻습니다. 실패하면 null.
+Future<GridImage?> sampleGridImage(ImageProvider provider, int n) async {
+  final completer = Completer<ui.Image?>();
+  final stream = provider.resolve(ImageConfiguration.empty);
+  late final ImageStreamListener listener;
+  listener = ImageStreamListener(
+    (info, _) {
+      if (!completer.isCompleted) completer.complete(info.image.clone());
+    },
+    onError: (_, _) {
+      if (!completer.isCompleted) completer.complete(null);
+    },
+  );
+  stream.addListener(listener);
+  try {
+    final src = await completer.future.timeout(const Duration(seconds: 15), onTimeout: () => null);
+    if (src == null) return null;
+    final rec = ui.PictureRecorder();
+    Canvas(rec).drawImageRect(
+      src,
+      Rect.fromLTWH(0, 0, src.width.toDouble(), src.height.toDouble()),
+      Rect.fromLTWH(0, 0, n.toDouble(), n.toDouble()),
+      Paint()..filterQuality = FilterQuality.medium,
+    );
+    src.dispose();
+    final small = await rec.endRecording().toImage(n, n);
+    final bytes = await small.toByteData(format: ui.ImageByteFormat.rawRgba);
+    small.dispose();
+    if (bytes == null) return null;
+    return GridImage.fromRgba(n, bytes.buffer.asUint8List());
+  } catch (_) {
+    return null;
+  } finally {
+    stream.removeListener(listener);
+  }
 }

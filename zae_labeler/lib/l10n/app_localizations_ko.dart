@@ -376,6 +376,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shortcut_eraser => '지우개 켜기/끄기';
 
   @override
+  String get shortcut_segTools => '브러시 / 채우기 / 엣지 따기';
+
+  @override
+  String get shortcut_edgeClose => '엣지 따기: 채우기 / 취소';
+
+  @override
   String get shortcut_brush => '브러시 작게 / 크게';
 
   @override
@@ -386,6 +392,34 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get segmentation_resolution => '마스크 해상도 (한 변 칸 수)';
+
+  @override
+  String get segmentation_toolBrush => '브러시';
+
+  @override
+  String get segmentation_toolFill => '채우기';
+
+  @override
+  String get segmentation_toolEdge => '엣지 따기';
+
+  @override
+  String get segmentation_fillHint => '점을 누르면 이어진 비슷한 칸으로 퍼져 채웁니다.';
+
+  @override
+  String get segmentation_fillByColor => '이미지 색';
+
+  @override
+  String get segmentation_fillByMask => '칠한 영역';
+
+  @override
+  String get segmentation_tolerance => '색 허용 범위';
+
+  @override
+  String get segmentation_edgeHint =>
+      '물체 경계를 따라 점을 찍으면 선이 경계에 붙습니다. 첫 점을 누르거나 Enter로 안쪽을 채웁니다. Backspace는 마지막 점 취소, Esc는 전체 취소.';
+
+  @override
+  String get segmentation_edgeClose => '외곽선 채우기';
 
   @override
   String get segmentation_opacity => '마스크 불투명도';
