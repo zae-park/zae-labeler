@@ -1075,4 +1075,65 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_clear => '지우기';
+
+  @override
+  String get data_dropHere => '놓으면 데이터에 추가합니다';
+
+  @override
+  String get data_dropHint => '파일이나 폴더를 여기로 끌어다 놓아도 됩니다.';
+
+  @override
+  String get predict_import => '예측 결과 가져오기';
+
+  @override
+  String get predict_formats =>
+      '다른 모델이 만든 라벨(JSON, JSONL, CSV, COCO), 파일 이름으로 맞춤';
+
+  @override
+  String predict_found(int count) {
+    return '데이터와 맞는 예측: $count개';
+  }
+
+  @override
+  String predict_existing(int count) {
+    return '이미 라벨이 있는 항목: $count개';
+  }
+
+  @override
+  String get predict_overwrite => '기존 라벨도 바꾸기';
+
+  @override
+  String get predict_approvedKept =>
+      '가져온 라벨은 \"AI 제안\"으로 표시되어 검수할 수 있습니다. 확인한 라벨은 바꾸지 않습니다.';
+
+  @override
+  String predict_unmatched(int count) {
+    return '이 프로젝트에서 찾지 못한 이름: $count개';
+  }
+
+  @override
+  String predict_invalid(int count) {
+    return '읽을 수 없는 예측: $count개';
+  }
+
+  @override
+  String get predict_notFound => '찾지 못함';
+
+  @override
+  String get predict_nothing => '이 프로젝트 데이터와 맞는 예측이 없습니다.';
+
+  @override
+  String predict_importCount(int count) {
+    return '$count개 가져오기';
+  }
+
+  @override
+  String predict_done(int count) {
+    return '$count개를 AI 제안으로 가져왔습니다';
+  }
+
+  @override
+  String predict_failed(String error) {
+    return '파일을 읽지 못했습니다: $error';
+  }
 }

@@ -11,6 +11,8 @@ class _Unsupported implements FolderAccess {
   @override
   Future<LinkedFolder?> relinkFolder(String folderId) async => null;
   @override
+  Future<LinkedFolder?> linkDropped(Object handle) async => null;
+  @override
   Future<FolderPermission> permission(String folderId) async => FolderPermission.missing;
   @override
   Future<bool> requestPermission(String folderId) async => false;

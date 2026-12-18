@@ -1132,4 +1132,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_clear => 'Clear';
+
+  @override
+  String get data_dropHere => 'Drop to add data';
+
+  @override
+  String get data_dropHint => 'You can also drag files or a folder here.';
+
+  @override
+  String get predict_import => 'Import predictions';
+
+  @override
+  String get predict_formats =>
+      'labels from another model (JSON, JSONL, CSV, COCO), matched by file name';
+
+  @override
+  String predict_found(int count) {
+    return 'Predictions that match your data: $count';
+  }
+
+  @override
+  String predict_existing(int count) {
+    return 'Items that already have a label: $count';
+  }
+
+  @override
+  String get predict_overwrite => 'Replace existing labels';
+
+  @override
+  String get predict_approvedKept =>
+      'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.';
+
+  @override
+  String predict_unmatched(int count) {
+    return 'Names not found in this project: $count';
+  }
+
+  @override
+  String predict_invalid(int count) {
+    return 'Predictions that could not be read: $count';
+  }
+
+  @override
+  String get predict_notFound => 'not found';
+
+  @override
+  String get predict_nothing => 'No predictions match this project\'s data.';
+
+  @override
+  String predict_importCount(int count) {
+    return 'Import $count';
+  }
+
+  @override
+  String predict_done(int count) {
+    return 'Imported $count labels as AI suggestions';
+  }
+
+  @override
+  String predict_failed(String error) {
+    return 'Could not read the file: $error';
+  }
 }
