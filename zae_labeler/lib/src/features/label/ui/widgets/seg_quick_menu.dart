@@ -8,48 +8,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
 import '../../view_models/segmentation_labeling_view_model.dart';
+import 'quick_menu.dart' show showNearPoint;
 import 'segmentation_grid.dart' show segmentationColorFor;
 
-Future<void> showSegQuickMenu(BuildContext context, SegmentationLabelingViewModel vm, Offset globalPosition) {
-  return showGeneralDialog<void>(
-    context: context,
-    barrierDismissible: true,
-    barrierLabel: MaterialLocalizations.of(context).modalBarrierDismissLabel,
-    barrierColor: Colors.black12,
-    transitionDuration: const Duration(milliseconds: 120),
-    pageBuilder: (dialogContext, _, _) => CustomSingleChildLayout(
-      delegate: _NearPointLayout(globalPosition, MediaQuery.paddingOf(dialogContext)),
-      child: _SegQuickMenu(vm: vm),
-    ),
-    transitionBuilder: (_, anim, _, child) => FadeTransition(
-      opacity: anim,
-      child: ScaleTransition(scale: Tween(begin: 0.92, end: 1.0).animate(anim), child: child),
-    ),
-  );
-}
-
-/// 누른 점 오른쪽 아래에 두되, 화면 밖으로 나가면 반대쪽으로 붙입니다.
-class _NearPointLayout extends SingleChildLayoutDelegate {
-  final Offset point;
-  final EdgeInsets padding;
-
-  _NearPointLayout(this.point, this.padding);
-
-  @override
-  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
-      BoxConstraints.loose(Size((constraints.maxWidth - 16).clamp(0, 320), constraints.maxHeight - padding.vertical - 16));
-
-  @override
-  Offset getPositionForChild(Size size, Size child) {
-    var x = point.dx + 8, y = point.dy + 8;
-    if (x + child.width > size.width - 8) x = point.dx - child.width - 8;
-    if (y + child.height > size.height - padding.bottom - 8) y = point.dy - child.height - 8;
-    return Offset(x.clamp(8, size.width - child.width - 8), y.clamp(padding.top + 8, size.height - child.height - 8));
-  }
-
-  @override
-  bool shouldRelayout(_NearPointLayout old) => old.point != point || old.padding != padding;
-}
+Future<void> showSegQuickMenu(BuildContext context, SegmentationLabelingViewModel vm, Offset globalPosition) =>
+    showNearPoint<void>(context, globalPosition, _SegQuickMenu(vm: vm));
 
 class _SegQuickMenu extends StatelessWidget {
   final SegmentationLabelingViewModel vm;

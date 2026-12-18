@@ -7,6 +7,8 @@
 //           가운데 버튼(휠) 드래그 = 이동, 가운데 버튼 클릭 = [onMiddleClick](예: 빠른 메뉴)
 //  터치:    두 손가락 = 확대/축소 + 이동
 //  트랙패드: 핀치 = 확대/축소
+//  [dragToPan]이면(분류처럼 그리기가 없는 화면) 확대한 상태에서 한 손가락·왼쪽 드래그 = 이동,
+//  확대하지 않은 상태에서 한 손가락으로 좌우로 밀면 [onSwipe](이전/다음 항목).
 //
 // 안쪽 위젯은 Transform 안에 있으므로 포인터 위치(localPosition)는 확대와 상관없이 원래 좌표로 받습니다.
 import 'dart:math' as math;
@@ -39,9 +41,18 @@ class ZoomPanCanvas extends StatefulWidget {
   /// 가운데 버튼을 움직이지 않고 눌렀다 뗌(전역 좌표).
   final ValueChanged<Offset>? onMiddleClick;
 
+  /// 한 손가락·왼쪽 드래그를 안쪽 위젯 대신 이동에 씁니다(그리기가 없는 화면).
+  final bool dragToPan;
+
+  /// [dragToPan]일 때 확대하지 않은 상태에서 좌우로 밀기: 왼쪽으로 밀면 +1(다음), 오른쪽이면 -1(이전).
+  final ValueChanged<int>? onSwipe;
+
   final double maxScale;
 
-  const ZoomPanCanvas({super.key, required this.child, this.onShiftScroll, this.onMiddleClick, this.maxScale = 12});
+  const ZoomPanCanvas({super.key, required this.child, this.onShiftScroll, this.onMiddleClick, this.dragToPan = false, this.onSwipe, this.maxScale = 12});
+
+  /// 좌우 밀기로 인정하는 최소 가로 이동(픽셀).
+  static const swipeDistance = 60.0;
 
   @override
   State<ZoomPanCanvas> createState() => ZoomPanCanvasState();
@@ -65,6 +76,12 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
   Offset _middleDown = Offset.zero;
   Offset _middleLast = Offset.zero;
   bool _middleMoved = false;
+
+  // 한 손가락·왼쪽 버튼(dragToPan)
+  int? _single;
+  Offset _singleDown = Offset.zero;
+  Offset _singleLast = Offset.zero;
+  PointerDeviceKind? _singleKind;
 
   @override
   void initState() {
@@ -129,7 +146,16 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
   void _onDown(PointerDownEvent e) {
     if (e.kind == PointerDeviceKind.touch) {
       _touches[e.pointer] = e.localPosition;
-      if (_touches.length == 2) _startPinch();
+      if (_touches.length == 2) {
+        _single = null;
+        _startPinch();
+      } else if (_touches.length == 1 && widget.dragToPan) {
+        _startSingle(e);
+      }
+      return;
+    }
+    if (widget.dragToPan && e.buttons & kPrimaryButton != 0) {
+      _startSingle(e);
       return;
     }
     if (e.kind == PointerDeviceKind.mouse && e.buttons & kMiddleMouseButton != 0) {
@@ -137,6 +163,12 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
       _middleDown = _middleLast = e.localPosition;
       _middleMoved = false;
     }
+  }
+
+  void _startSingle(PointerDownEvent e) {
+    _single = e.pointer;
+    _singleKind = e.kind;
+    _singleDown = _singleLast = e.localPosition;
   }
 
   void _startPinch() {
@@ -148,6 +180,10 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
   }
 
   void _onMove(PointerMoveEvent e) {
+    if (e.pointer == _single) {
+      if (scale > 1.01) _panBy(e.localPosition - _singleLast);
+      _singleLast = e.localPosition;
+    }
     if (_touches.containsKey(e.pointer)) {
       _touches[e.pointer] = e.localPosition;
       if (_touches.length >= 2 && _pinchStart != null) {
@@ -176,6 +212,12 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
   }
 
   void _onUp(PointerEvent e) {
+    if (e.pointer == _single) {
+      _single = null;
+      final d = e.localPosition - _singleDown;
+      final swipe = e is PointerUpEvent && _singleKind != PointerDeviceKind.mouse && scale <= 1.01;
+      if (swipe && d.dx.abs() >= ZoomPanCanvas.swipeDistance && d.dx.abs() > d.dy.abs() * 1.5) widget.onSwipe?.call(d.dx < 0 ? 1 : -1);
+    }
     if (_touches.remove(e.pointer) != null) {
       if (_touches.length < 2) _pinchStart = null;
       if (_touches.isEmpty) _pinching.value = false;

@@ -1,10 +1,11 @@
 // lib/src/features/label/ui/widgets/bounding_box_canvas.dart
-import 'package:flutter/gestures.dart' show DragStartBehavior;
+import 'package:flutter/gestures.dart' show DragStartBehavior, PointerDeviceKind;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../view_models/bounding_box_labeling_view_model.dart';
+import 'quick_menu.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
 import 'zoom_pan_canvas.dart';
 
@@ -15,7 +16,11 @@ enum _DragKind { draw, move, resize }
 /// - 끄는 동안은 미리보기만 그리고, 손을 떼면 VM에 한 번 반영(저장)합니다.
 class BoundingBoxCanvas extends StatefulWidget {
   final BoundingBoxLabelingViewModel viewModel;
-  const BoundingBoxCanvas({super.key, required this.viewModel});
+
+  /// 오른쪽 클릭·길게 누르기: 누른 곳의 상자를 고른 뒤 빠른 메뉴를 엽니다(전역 좌표).
+  final ValueChanged<Offset>? onQuickMenu;
+
+  const BoundingBoxCanvas({super.key, required this.viewModel, this.onQuickMenu});
 
   /// 모서리 손잡이를 잡을 수 있는 거리(픽셀)
   static const handleRadius = 12.0;
@@ -30,8 +35,11 @@ class _BoundingBoxCanvasState extends State<BoundingBoxCanvas> {
   int? _target; // 이동·크기 조절 중인 상자
   int _corner = 0; // 0: 왼위, 1: 오위, 2: 오아래, 3: 왼아래
   BoundingBox? _preview;
+  PointerDeviceKind? _pointer; // 마지막으로 누른 입력 종류(터치면 손잡이를 크게)
 
   BoundingBoxLabelingViewModel get vm => widget.viewModel;
+
+  double get _radius => hitRadiusFor(_pointer, BoundingBoxCanvas.handleRadius);
 
   Offset _norm(Offset p, Size s) => Offset((p.dx / s.width).clamp(0.0, 1.0), (p.dy / s.height).clamp(0.0, 1.0));
 
@@ -49,7 +57,7 @@ class _BoundingBoxCanvasState extends State<BoundingBoxCanvas> {
     if (sel != null) {
       final corners = _corners(vm.boxes[sel], size);
       for (var i = 0; i < 4; i++) {
-        if ((corners[i] - local).distance <= BoundingBoxCanvas.handleRadius) {
+        if ((corners[i] - local).distance <= _radius) {
           _kind = _DragKind.resize;
           _target = sel;
           _corner = i;
@@ -122,32 +130,49 @@ class _BoundingBoxCanvasState extends State<BoundingBoxCanvas> {
     vm.selectBox(vm.boxAt(p.dx, p.dy));
   }
 
+  void _onQuickMenu(Offset local, Offset global, Size size) {
+    if (widget.onQuickMenu == null) return;
+    _abortDrag();
+    final p = _norm(local, size);
+    final hit = vm.boxAt(p.dx, p.dy);
+    if (hit != null) vm.selectBox(hit);
+    widget.onQuickMenu!(global);
+  }
+
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final size = constraints.biggest;
-        return GestureDetector(
-          behavior: HitTestBehavior.opaque,
-          // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
-          dragStartBehavior: DragStartBehavior.down,
-          onTapUp: (d) => _onTap(d.localPosition, size),
-          onPanStart: (d) => _onStart(d.localPosition, size),
-          onPanUpdate: (d) => _onUpdate(d.localPosition, size),
-          onPanEnd: (_) => _onEnd(),
-          onPanCancel: () => _onEnd(),
-          child: CustomPaint(
-            size: size,
-            painter: _BoxPainter(
-              boxes: vm.boxes,
-              selected: vm.selectedBox,
-              hidden: _kind == _DragKind.draw ? null : _target,
-              preview: _preview,
-              colorOf: (c) {
-                final i = vm.classIndexOf(c);
-                return i < 0 ? Colors.grey : segmentationColorFor(i);
-              },
-              textStyle: Theme.of(context).textTheme.labelSmall ?? const TextStyle(fontSize: 11),
+        return Listener(
+          onPointerDown: (e) {
+            if (e.kind != _pointer) setState(() => _pointer = e.kind);
+          },
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
+            dragStartBehavior: DragStartBehavior.down,
+            onTapUp: (d) => _onTap(d.localPosition, size),
+            onSecondaryTapUp: (d) => _onQuickMenu(d.localPosition, d.globalPosition, size),
+            onLongPressStart: (d) => _onQuickMenu(d.localPosition, d.globalPosition, size),
+            onPanStart: (d) => _onStart(d.localPosition, size),
+            onPanUpdate: (d) => _onUpdate(d.localPosition, size),
+            onPanEnd: (_) => _onEnd(),
+            onPanCancel: () => _onEnd(),
+            child: CustomPaint(
+              size: size,
+              painter: _BoxPainter(
+                boxes: vm.boxes,
+                selected: vm.selectedBox,
+                hidden: _kind == _DragKind.draw ? null : _target,
+                preview: _preview,
+                colorOf: (c) {
+                  final i = vm.classIndexOf(c);
+                  return i < 0 ? Colors.grey : segmentationColorFor(i);
+                },
+                textStyle: Theme.of(context).textTheme.labelSmall ?? const TextStyle(fontSize: 11),
+                handleSize: _pointer == PointerDeviceKind.touch ? 9 : 5,
+              ),
             ),
           ),
         );
@@ -165,8 +190,17 @@ class _BoxPainter extends CustomPainter {
   final BoundingBox? preview;
   final Color Function(String classLabel) colorOf;
   final TextStyle textStyle;
+  final double handleSize;
 
-  _BoxPainter({required this.boxes, required this.selected, required this.hidden, required this.preview, required this.colorOf, required this.textStyle});
+  _BoxPainter({
+    required this.boxes,
+    required this.selected,
+    required this.hidden,
+    required this.preview,
+    required this.colorOf,
+    required this.textStyle,
+    required this.handleSize,
+  });
 
   Rect _rect(BoundingBox b, Size s) => Rect.fromLTWH(b.x * s.width, b.y * s.height, b.w * s.width, b.h * s.height);
 
@@ -200,8 +234,8 @@ class _BoxPainter extends CustomPainter {
         ..strokeWidth = 2
         ..color = color;
       for (final c in [r.topLeft, r.topRight, r.bottomRight, r.bottomLeft]) {
-        canvas.drawCircle(c, 5, handle);
-        canvas.drawCircle(c, 5, border);
+        canvas.drawCircle(c, handleSize, handle);
+        canvas.drawCircle(c, handleSize, border);
       }
     }
   }
@@ -217,5 +251,6 @@ class _BoxPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _BoxPainter old) => old.boxes != boxes || old.selected != selected || old.preview != preview || old.hidden != hidden;
+  bool shouldRepaint(covariant _BoxPainter old) =>
+      old.boxes != boxes || old.selected != selected || old.preview != preview || old.hidden != hidden || old.handleSize != handleSize;
 }

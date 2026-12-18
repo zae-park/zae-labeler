@@ -17,7 +17,9 @@ import '../../widgets/item_browser.dart';
 import '../../widgets/labeling_status_strip.dart';
 import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
+import '../../widgets/quick_menu.dart' show isTouchPlatform;
 import '../../widgets/shortcut_help_dialog.dart';
+import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/viewers/viewer_builder.dart';
 
 /// 넓은 화면 기준 폭: 이 이상이면 뷰어 옆에 패널을 둡니다.
@@ -146,6 +148,16 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       children: [
         if (wide) ...[Text(loc.labeling_classes, style: theme.textTheme.titleSmall), const SizedBox(height: 12)],
         buildModeSpecificUI(context, vm, wide: wide),
+        if (zoomable && vm.currentData.fileType == FileType.image)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
+              key: const Key('viewer-input-hint'),
+              textAlign: wide ? TextAlign.start : TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
         if (supportsAutoAdvance)
           Consumer(
             builder: (context, ref, _) => SwitchListTile(
@@ -196,9 +208,12 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     final viewer = ViewerBuilder.fromSource(source: vm.currentRenderable(), data: vm.currentData);
     if (!zoomable || vm.currentData.fileType != FileType.image) return viewer;
-    return InteractiveViewer(
+    // 휠·두 손가락: 확대, 확대 중 끌기: 이동, 터치로 좌우 밀기: 이전/다음 항목
+    return ZoomPanCanvas(
       key: ValueKey('zoom-${vm.currentIndex}'),
       maxScale: 8,
+      dragToPan: true,
+      onSwipe: (d) => d > 0 ? vm.moveNext() : vm.movePrevious(),
       child: SizedBox.expand(child: viewer),
     );
   }
