@@ -2165,6 +2165,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not read the file: {error}'**
   String predict_failed(String error);
+
+  /// No description provided for @ai_autoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI auto-label'**
+  String get ai_autoLabel;
+
+  /// No description provided for @ai_keyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic API key'**
+  String get ai_keyLabel;
+
+  /// No description provided for @ai_keyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a key at platform.claude.com. It is kept only in this browser and removed when you sign out. Usage is billed to the key\'s account.'**
+  String get ai_keyHelp;
+
+  /// No description provided for @ai_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The files are sent from this device straight to Anthropic, not through our servers.'**
+  String get ai_privacy;
+
+  /// No description provided for @ai_model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get ai_model;
+
+  /// No description provided for @ai_modelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opus is the most accurate; Haiku is the cheapest.'**
+  String get ai_modelHint;
+
+  /// No description provided for @ai_forgetKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget key'**
+  String get ai_forgetKey;
+
+  /// No description provided for @ai_scopeUnlabeled.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlabeled items ({count})'**
+  String ai_scopeUnlabeled(int count);
+
+  /// No description provided for @ai_scopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All items not yet approved ({count}) — replaces their labels'**
+  String ai_scopeAll(int count);
+
+  /// No description provided for @ai_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get ai_limit;
+
+  /// No description provided for @ai_limitAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ai_limitAll;
+
+  /// No description provided for @ai_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get ai_start;
+
+  /// No description provided for @ai_stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get ai_stop;
+
+  /// No description provided for @ai_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} · {saved} saved'**
+  String ai_progress(int done, int total, int saved);
+
+  /// No description provided for @ai_failedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} failed'**
+  String ai_failedCount(int count);
+
+  /// No description provided for @ai_stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: {error}'**
+  String ai_stopped(String error);
+
+  /// No description provided for @ai_finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {count} labels as AI suggestions. Review them on this page.'**
+  String ai_finished(int count);
+
+  /// No description provided for @ai_nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to label.'**
+  String get ai_nothing;
 }
 
 class _AppLocalizationsDelegate
