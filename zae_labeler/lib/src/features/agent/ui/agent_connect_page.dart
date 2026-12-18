@@ -84,6 +84,7 @@ class AgentConnectPage extends ConsumerWidget {
                   ],
                 ),
                 _InstallTile(icon: Icons.terminal, title: 'Claude Code', description: l.agent_runInTerminal, copy: install.claudeCodeCommand),
+                _InstallTile(icon: Icons.menu_book_outlined, title: l.agent_skillTitle, description: l.agent_skillDesc, copy: install.claudeCodeSkillCommand),
                 _InstallTile(icon: Icons.terminal, title: 'Codex', description: l.agent_runInTerminal, copy: install.codexCommand),
                 _InstallTile(icon: Icons.settings_ethernet, title: l.agent_otherApps, description: l.agent_otherAppsDesc, copy: install.jsonConfig),
                 Padding(
@@ -100,6 +101,8 @@ class AgentConnectPage extends ConsumerWidget {
                 const SizedBox(height: 24),
                 _SectionTitle(l.agent_useTitle, subtitle: l.agent_reviewHint),
                 _CopyBox(text: prompt),
+                const SizedBox(height: 8),
+                Text(l.agent_promptsHint, style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 24),
                 _ActivityList(state: state),
               ],

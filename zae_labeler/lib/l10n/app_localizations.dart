@@ -2471,6 +2471,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No API key saved. Enter one when you start AI auto-label on the review page.'**
   String get ai_keyNone;
+
+  /// No description provided for @agent_skillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude Code skill (optional)'**
+  String get agent_skillTitle;
+
+  /// No description provided for @agent_skillDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:'**
+  String get agent_skillDesc;
+
+  /// No description provided for @agent_promptsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.'**
+  String get agent_promptsHint;
 }
 
 class _AppLocalizationsDelegate
