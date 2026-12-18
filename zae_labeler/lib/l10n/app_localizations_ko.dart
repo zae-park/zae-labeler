@@ -1315,4 +1315,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ai_keyNone => '저장된 API 키가 없습니다. 검수 화면에서 AI 자동 라벨링을 시작할 때 입력하세요.';
+
+  @override
+  String get agent_skillTitle => 'Claude Code 스킬 (선택)';
+
+  @override
+  String get agent_skillDesc =>
+      '라벨링 작업 지침을 Claude Code 스킬(~/.claude/skills/zae-labeler)로 설치해, Claude가 매번 같은 순서와 규칙으로 작업합니다. 터미널에서 실행:';
+
+  @override
+  String get agent_promptsHint =>
+      'MCP 프롬프트를 지원하는 에이전트에서는 \"label_project\", \"fix_flagged\"도 고를 수 있습니다(예: Claude Code의 /mcp__zae-labeler__label_project). 전체 라벨링 지침이 함께 전달됩니다.';
 }

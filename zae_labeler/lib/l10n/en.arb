@@ -729,5 +729,8 @@
     "shortcut_deletePolygon": "Delete the selected polygon",
     "ai_defaultModel": "Default model for AI auto-label",
     "ai_keySaved": "API key saved in this browser",
-    "ai_keyNone": "No API key saved. Enter one when you start AI auto-label on the review page."
+    "ai_keyNone": "No API key saved. Enter one when you start AI auto-label on the review page.",
+    "agent_skillTitle": "Claude Code skill (optional)",
+    "agent_skillDesc": "Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:",
+    "agent_promptsHint": "Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide."
 }

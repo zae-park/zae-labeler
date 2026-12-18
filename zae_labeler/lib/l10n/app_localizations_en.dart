@@ -1384,4 +1384,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get ai_keyNone =>
       'No API key saved. Enter one when you start AI auto-label on the review page.';
+
+  @override
+  String get agent_skillTitle => 'Claude Code skill (optional)';
+
+  @override
+  String get agent_skillDesc =>
+      'Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:';
+
+  @override
+  String get agent_promptsHint =>
+      'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.';
 }
