@@ -13,6 +13,7 @@ import '../../../../settings/providers/labeling_prefs_provider.dart';
 import '../../../../../core/models/project/project_review.dart';
 import '../../../view_models/labeling_view_model.dart';
 import '../../dialogs/export_dialog.dart';
+import '../../widgets/item_browser.dart';
 import '../../widgets/labeling_status_strip.dart';
 import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
@@ -112,7 +113,21 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
               buildNavigator(context, vm, compact: true)
             else ...[
               const SizedBox(height: 8),
-              LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
+              Row(
+                children: [
+                  const SizedBox(width: 8),
+                  IconButton(
+                    key: const Key('item-browser-button'),
+                    visualDensity: VisualDensity.compact,
+                    tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
+                    icon: const Icon(Icons.manage_search),
+                    onPressed: () => showItemBrowserDialog(context, vm),
+                  ),
+                  Expanded(
+                    child: LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
+                  ),
+                ],
+              ),
               buildProgressBar(context, vm),
               buildNavigator(context, vm),
             ],
@@ -199,31 +214,22 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     center: compact ? _CompactProgress(vm: vm, onTap: () => _showItemSheet(context, vm)) : null,
   );
 
-  /// 휴대폰: 항목 번호 칸·진행률을 아래 시트로 보여 줍니다.
+  /// 휴대폰: 항목 찾기(검색·필터·썸네일)와 진행률을 아래 시트로 보여 줍니다.
   void _showItemSheet(BuildContext context, T vm) {
     showModalBottomSheet<void>(
       context: context,
+      isScrollControlled: true,
       showDragHandle: true,
-      builder: (sheetContext) => ListenableBuilder(
-        listenable: vm,
-        builder: (sheetContext, _) => SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                LabelingStatusStrip(
-                  count: vm.totalCount,
-                  currentIndex: vm.currentIndex,
-                  statusAt: vm.statusAt,
-                  onTap: (i) {
-                    vm.jumpTo(i);
-                    Navigator.pop(sheetContext);
-                  },
-                ),
-                buildProgressBar(sheetContext, vm),
-              ],
-            ),
+      builder: (sheetContext) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(sheetContext).height * 0.8,
+          child: ItemBrowser(
+            vm: vm,
+            onSelect: (i) {
+              Navigator.pop(sheetContext);
+              vm.jumpTo(i);
+            },
+            footer: ListenableBuilder(listenable: vm, builder: (c, _) => buildProgressBar(c, vm)),
           ),
         ),
       ),
@@ -300,6 +306,12 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       vm.moveLast();
     } else if (key == LogicalKeyboardKey.keyN) {
       _moveToNextIncomplete(context, vm);
+    } else if (key == LogicalKeyboardKey.keyJ) {
+      if (MediaQuery.sizeOf(context).width < kLabelingCompactLayout) {
+        _showItemSheet(context, vm);
+      } else {
+        showItemBrowserDialog(context, vm);
+      }
     } else if (key == LogicalKeyboardKey.keyA || key == LogicalKeyboardKey.keyF) {
       if (HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed) return KeyEventResult.ignored;
       final status = key == LogicalKeyboardKey.keyA ? ReviewStatus.approved : ReviewStatus.needsFix;
@@ -327,6 +339,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       (['←', '→'], loc.shortcut_prevNext),
       (['Home', 'End'], loc.shortcut_firstLast),
       (['N'], loc.shortcut_nextIncomplete),
+      (['J'], loc.shortcut_itemBrowser),
       (['A'], loc.shortcut_reviewApprove),
       (['F'], loc.shortcut_reviewNeedsFix),
       (['1', '…', '9'], loc.shortcut_selectClass),

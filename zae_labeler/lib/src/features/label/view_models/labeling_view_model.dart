@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
@@ -33,6 +34,9 @@ abstract class LabelingViewModel extends ChangeNotifier {
 
   final Map<String, LabelModel> _labels = {};
   final Map<String, LabelStatus> _statuses = {};
+
+  /// 상태별 개수(항목이 많아도 화면을 그릴 때마다 전체를 세지 않도록 증분 관리)
+  final Map<LabelStatus, int> _counts = {};
   bool _initialized = false;
   bool _disposed = false;
   int _renderRequest = 0;
@@ -72,8 +76,11 @@ abstract class LabelingViewModel extends ChangeNotifier {
       ..clear()
       ..addAll(await labelUseCases.loadMap(project.id));
     _statuses.clear();
+    _counts.clear();
     for (final info in dataManager.dataInfos) {
-      _statuses[info.id] = labelUseCases.statusOf(project, _labels[info.id]);
+      final st = labelUseCases.statusOf(project, _labels[info.id]);
+      _statuses[info.id] = st;
+      _counts[st] = (_counts[st] ?? 0) + 1;
     }
 
     await postInitialize();
@@ -182,8 +189,14 @@ abstract class LabelingViewModel extends ChangeNotifier {
   @protected
   Future<void> commitLabel(String dataId, LabelModel model, {String dataPath = ''}) async {
     _labels[dataId] = model;
-    if (_statuses.containsKey(dataId)) {
-      _statuses[dataId] = labelUseCases.statusOf(project, model);
+    final before = _statuses[dataId];
+    if (before != null) {
+      final after = labelUseCases.statusOf(project, model);
+      _statuses[dataId] = after;
+      if (after != before) {
+        _counts[before] = (_counts[before] ?? 1) - 1;
+        _counts[after] = (_counts[after] ?? 0) + 1;
+      }
     }
     await _save(dataId, model, dataPath);
   }
@@ -254,13 +267,22 @@ abstract class LabelingViewModel extends ChangeNotifier {
 
   int get totalCount => dataManager.totalCount;
   int get currentIndex => dataManager.currentIndex;
-  int get completeCount => _statuses.values.where((s) => s == LabelStatus.complete).length;
-  int get warningCount => _statuses.values.where((s) => s == LabelStatus.warning).length;
+  int get completeCount => _counts[LabelStatus.complete] ?? 0;
+  int get warningCount => _counts[LabelStatus.warning] ?? 0;
   int get incompleteCount => totalCount - completeCount;
   double get progressRatio => totalCount == 0 ? 0.0 : completeCount / totalCount;
 
   /// 진행 표시줄에 보일 현재 항목 이름.
   String get currentItemName => dataManager.isEmpty ? '' : dataManager.currentInfo.fileName;
+
+  /// 항목 목록에 보일 이름.
+  String itemNameAt(int index) => dataManager.dataInfos[index].fileName;
+
+  /// 항목 목록 썸네일에 쓸 데이터(이미지가 아니면 null).
+  DataInfo? thumbnailInfoAt(int index) {
+    final info = dataManager.dataInfos[index];
+    return LabelingDataManager.isImageInfo(info) ? info : null;
+  }
 
   /// 현재 탐색 단위의 id(라벨·검수 표시의 키). 교차 분류는 pairId.
   String get currentItemId => dataManager.isEmpty ? '' : dataManager.currentInfo.id;

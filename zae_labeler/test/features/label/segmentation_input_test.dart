@@ -182,11 +182,11 @@ void main() {
   testWidgets('휴대폰 폭: 한 줄 이동 막대(가운데를 누르면 항목 시트), 설정 시트', (tester) async {
     final vm = await pump(tester, size: const Size(400, 860));
     expect(find.byKey(const Key('compact-progress')), findsOneWidget);
-    expect(find.byKey(const ValueKey('strip-0')), findsNothing, reason: '번호 칸은 시트 안으로');
+    expect(find.byKey(const ValueKey('strip-0')), findsNothing, reason: '항목 목록은 시트 안으로');
 
     await tester.tap(find.byKey(const Key('compact-progress')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('strip-2')));
+    await tester.tap(find.byKey(const ValueKey('item-row-2')));
     await tester.pump(const Duration(milliseconds: 400)); // 시트 닫힘 + 이동(로딩 표시는 계속 움직여 settle하지 않음)
     expect(vm.currentIndex, 2);
     await waitForCanvas(tester);

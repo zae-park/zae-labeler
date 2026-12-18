@@ -437,5 +437,24 @@
     "key_rightClick": "오른쪽 클릭",
     "key_middleClick": "휠 클릭",
     "shortcut_brushWheel": "브러시 크기 (채우기: 허용 범위)",
-    "shortcut_quickMenu": "빠른 도구 메뉴 (터치: 길게 누르기)"
+    "shortcut_quickMenu": "빠른 도구 메뉴 (터치: 길게 누르기)",
+    "itemBrowser_title": "항목",
+    "itemBrowser_open": "항목 찾기",
+    "itemBrowser_search": "파일 이름 또는 번호",
+    "itemBrowser_all": "전체",
+    "itemBrowser_empty": "조건에 맞는 항목이 없습니다.",
+    "itemBrowser_list": "목록",
+    "itemBrowser_grid": "썸네일",
+    "itemBrowser_count": "{total}개 중 {shown}개",
+    "@itemBrowser_count": {
+        "placeholders": {
+            "shown": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "shortcut_itemBrowser": "항목 찾기 (검색·필터)"
 }

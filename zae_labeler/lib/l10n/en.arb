@@ -771,5 +771,24 @@
     "key_rightClick": "Right click",
     "key_middleClick": "Wheel click",
     "shortcut_brushWheel": "Brush size (fill: tolerance)",
-    "shortcut_quickMenu": "Quick tool menu (touch: long-press)"
+    "shortcut_quickMenu": "Quick tool menu (touch: long-press)",
+    "itemBrowser_title": "Items",
+    "itemBrowser_open": "Browse items",
+    "itemBrowser_search": "File name or number",
+    "itemBrowser_all": "All",
+    "itemBrowser_empty": "No matching items.",
+    "itemBrowser_list": "List",
+    "itemBrowser_grid": "Thumbnails",
+    "itemBrowser_count": "{shown} of {total}",
+    "@itemBrowser_count": {
+        "placeholders": {
+            "shown": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "shortcut_itemBrowser": "Browse items (search, filter)"
 }

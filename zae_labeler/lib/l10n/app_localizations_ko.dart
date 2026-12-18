@@ -1435,4 +1435,33 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shortcut_quickMenu => '빠른 도구 메뉴 (터치: 길게 누르기)';
+
+  @override
+  String get itemBrowser_title => '항목';
+
+  @override
+  String get itemBrowser_open => '항목 찾기';
+
+  @override
+  String get itemBrowser_search => '파일 이름 또는 번호';
+
+  @override
+  String get itemBrowser_all => '전체';
+
+  @override
+  String get itemBrowser_empty => '조건에 맞는 항목이 없습니다.';
+
+  @override
+  String get itemBrowser_list => '목록';
+
+  @override
+  String get itemBrowser_grid => '썸네일';
+
+  @override
+  String itemBrowser_count(int shown, int total) {
+    return '$total개 중 $shown개';
+  }
+
+  @override
+  String get shortcut_itemBrowser => '항목 찾기 (검색·필터)';
 }

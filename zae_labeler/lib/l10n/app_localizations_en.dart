@@ -1507,4 +1507,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcut_quickMenu => 'Quick tool menu (touch: long-press)';
+
+  @override
+  String get itemBrowser_title => 'Items';
+
+  @override
+  String get itemBrowser_open => 'Browse items';
+
+  @override
+  String get itemBrowser_search => 'File name or number';
+
+  @override
+  String get itemBrowser_all => 'All';
+
+  @override
+  String get itemBrowser_empty => 'No matching items.';
+
+  @override
+  String get itemBrowser_list => 'List';
+
+  @override
+  String get itemBrowser_grid => 'Thumbnails';
+
+  @override
+  String itemBrowser_count(int shown, int total) {
+    return '$shown of $total';
+  }
+
+  @override
+  String get shortcut_itemBrowser => 'Browse items (search, filter)';
 }

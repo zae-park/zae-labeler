@@ -1,8 +1,10 @@
 // lib/src/features/label/view_models/classification_labeling_view_model.dart
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/utils/cross_pairing.dart';
 
+import 'labeling_data_manager.dart';
 import 'labeling_view_model.dart';
 
 /// 단일/다중 분류 라벨링 VM.
@@ -152,6 +154,18 @@ class CrossClassificationLabelingViewModel extends LabelingViewModel {
 
   @override
   int get warningCount => _pairs.where((p) => _pairStatus(p) == LabelStatus.warning).length;
+
+  @override
+  String itemNameAt(int index) {
+    final p = _pairs[index];
+    return '${dataManager.infoFor(p.sourceId).fileName} ↔ ${dataManager.infoFor(p.targetId).fileName}';
+  }
+
+  @override
+  DataInfo? thumbnailInfoAt(int index) {
+    final info = dataManager.infoFor(_pairs[index].sourceId);
+    return LabelingDataManager.isImageInfo(info) ? info : null;
+  }
 
   @override
   String get currentItemName {

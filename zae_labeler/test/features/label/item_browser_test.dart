@@ -1,0 +1,254 @@
+// test/features/label/item_browser_test.dart
+//
+// 대용량 데이터 대응: 썸네일 로더(동시성·우선순위·취소·LRU), 항목 찾기(번호/이름 검색, 상태 필터, 휴대폰 시트),
+// 상태 개수 증분 관리.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/label/export/image_codec.dart';
+import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
+import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+
+import '../../support/in_memory_storage_helper.dart';
+
+DataInfo _info(String id) => DataInfo(id: id, fileName: '$id.png');
+
+void main() {
+  group('ThumbnailLoader', () {
+    test('동시에 정해진 개수만 읽고, 최근 요청을 먼저 처리한다', () async {
+      final started = <String>[];
+      final gates = <String, Completer<Uint8List?>>{};
+      final loader = ThumbnailLoader(
+        concurrency: 2,
+        readBytes: (info) {
+          started.add(info.id);
+          return (gates[info.id] = Completer<Uint8List?>()).future;
+        },
+        encode: (src, size) async => src,
+      );
+      addTearDown(loader.dispose);
+
+      final results = <String, Uint8List?>{};
+      for (final id in ['a', 'b', 'c', 'd']) {
+        loader.request(_info(id)).then((v) => results[id] = v);
+      }
+      expect(started, ['a', 'b'], reason: '동시 2개');
+      expect(loader.pendingCount, 2);
+
+      gates['a']!.complete(Uint8List.fromList([1]));
+      await Future<void>.delayed(Duration.zero);
+      expect(started, ['a', 'b', 'd'], reason: '대기열에서 가장 최근 요청(d)을 먼저');
+
+      loader.cancel('c');
+      expect(loader.pendingCount, 0);
+      gates['b']!.complete(Uint8List.fromList([2]));
+      gates['d']!.complete(null);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(started, ['a', 'b', 'd'], reason: '취소한 c는 읽지 않음');
+      expect(results['a'], [1]);
+      expect(results['c'], isNull);
+      expect(loader.cached('a'), [1]);
+      expect(loader.hasFailed('d'), isTrue);
+
+      // 실패한 항목은 다시 읽지 않음
+      expect(await loader.request(_info('d')), isNull);
+      expect(started.where((s) => s == 'd'), hasLength(1));
+    });
+
+    test('LRU: 용량을 넘으면 가장 오래 안 쓴 썸네일부터 버린다', () async {
+      final loader = ThumbnailLoader(capacity: 2, readBytes: (info) async => Uint8List.fromList(info.id.codeUnits), encode: (src, size) async => src);
+      addTearDown(loader.dispose);
+      await loader.request(_info('a'));
+      await loader.request(_info('b'));
+      loader.cached('a'); // a를 최근 사용으로
+      await loader.request(_info('c'));
+      expect(loader.cached('a'), isNotNull);
+      expect(loader.cached('b'), isNull);
+      expect(loader.cached('c'), isNotNull);
+    });
+
+    test('같은 항목을 여러 번 요청해도 한 번만 읽는다', () async {
+      var reads = 0;
+      final loader = ThumbnailLoader(
+        readBytes: (info) async {
+          reads++;
+          return Uint8List(1);
+        },
+        encode: (src, size) async => src,
+      );
+      addTearDown(loader.dispose);
+      await Future.wait([loader.request(_info('a')), loader.request(_info('a'))]);
+      expect(reads, 1);
+    });
+
+    testWidgets('encodeThumbnail은 긴 변을 size 이하로 줄인다', (tester) async {
+      await tester.runAsync(() async {
+        final png = encodeGrayPng(400, 200, Uint8List(400 * 200));
+        final thumb = await encodeThumbnail(png, 64);
+        expect(thumb, isNotNull);
+        final codec = await ui.instantiateImageCodec(thumb!);
+        final frame = await codec.getNextFrame();
+        expect(frame.image.width, 64);
+        expect(frame.image.height, 32);
+      });
+    });
+  });
+
+  group('항목 찾기', () {
+    late Project project;
+    late ProviderContainer container;
+
+    Future<ClassificationLabelingViewModel> pumpPage(WidgetTester tester, {Size size = const Size(1400, 1000)}) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({'labeling_tip_seen': true});
+      final prefs = await SharedPreferences.getInstance();
+      final png = base64Encode(encodeGrayPng(8, 8, Uint8List(64)));
+      project = Project(
+        id: 'p',
+        name: 'Big',
+        mode: LabelingMode.singleClassification,
+        classes: const ['cat', 'dog'],
+        dataInfos: [
+          for (var i = 0; i < 40; i++) DataInfo(id: 'd$i', fileName: i == 25 ? 'special_shot.png' : 'img_$i.png', base64Content: 'data:image/png;base64,$png'),
+        ],
+      );
+      container = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: LabelingPage(project: project),
+          ),
+        ),
+      );
+      for (var i = 0; i < 20 && container.read(labelingViewModelProvider(project)).value == null; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 100));
+      return container.read(labelingViewModelProvider(project)).requireValue as ClassificationLabelingViewModel;
+    }
+
+    Future<void> settle(WidgetTester tester) async {
+      for (var i = 0; i < 5; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    testWidgets('데스크톱: J로 열고 번호를 입력해 Enter로 이동한다', (tester) async {
+      final vm = await pumpPage(tester);
+      expect(find.byKey(const Key('item-browser-button')), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+      await settle(tester);
+      expect(find.byKey(const Key('item-search')), findsOneWidget);
+      expect(find.byKey(const ValueKey('item-row-0')), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('item-search')), '17');
+      await tester.pump();
+      await tester.testTextInput.receiveAction(TextInputAction.go);
+      await settle(tester);
+
+      expect(find.byKey(const Key('item-search')), findsNothing, reason: '이동하면 닫힘');
+      expect(vm.currentIndex, 16);
+    });
+
+    testWidgets('이름 검색과 상태 필터', (tester) async {
+      final vm = await pumpPage(tester);
+      await vm.applyShortcut('cat'); // d0 완료
+      await settle(tester);
+
+      await tester.tap(find.byKey(const Key('item-browser-button')));
+      await settle(tester);
+
+      await tester.enterText(find.byKey(const Key('item-search')), 'special');
+      await tester.pump();
+      expect(find.byKey(const ValueKey('item-row-25')), findsOneWidget);
+      expect(find.byKey(const ValueKey('item-row-0')), findsNothing);
+      expect(find.text('1 of 40'), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('item-search')), '');
+      await tester.pump();
+      expect(find.text('Done 1'), findsOneWidget);
+      expect(find.text('Not done 39'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('item-filter-complete')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('item-row-0')), findsOneWidget);
+      expect(find.byKey(const ValueKey('item-row-1')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('item-filter-incomplete')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('item-row-0')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('item-row-1')));
+      await settle(tester);
+      expect(vm.currentIndex, 1);
+
+      // 썸네일 보기 전환
+      await tester.tap(find.byKey(const Key('item-browser-button')));
+      await settle(tester);
+      await tester.tap(find.byKey(const Key('item-view-toggle')));
+      await tester.pump();
+      expect(find.byKey(const Key('item-grid')), findsOneWidget);
+      expect(find.byKey(const ValueKey('item-tile-1')), findsOneWidget);
+    });
+
+    testWidgets('휴대폰: 가운데 진행률을 누르면 항목 찾기 시트가 열린다', (tester) async {
+      final vm = await pumpPage(tester, size: const Size(390, 844));
+      await tester.tap(find.byKey(const Key('compact-progress')));
+      await settle(tester);
+      expect(find.byKey(const Key('item-search')), findsOneWidget);
+
+      await tester.enterText(find.byKey(const Key('item-search')), 'special');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('item-row-25')));
+      await settle(tester);
+      expect(vm.currentIndex, 25);
+      expect(find.byKey(const Key('item-search')), findsNothing);
+    });
+
+    testWidgets('완료 개수는 라벨을 바꿀 때마다 증분으로 맞게 유지된다', (tester) async {
+      final vm = await pumpPage(tester);
+      expect(vm.completeCount, 0);
+      await vm.applyShortcut('cat');
+      expect(vm.completeCount, 1);
+      await vm.jumpTo(0); // 자동 다음으로 넘어갔으므로 되돌아감
+      await vm.toggleLabel('dog'); // 같은 항목을 다른 클래스로 → 여전히 1
+      expect(vm.completeCount, 1);
+      await vm.jumpTo(0);
+      await vm.toggleLabel('dog'); // 해제 → 0
+      expect(vm.completeCount, 0);
+      expect(vm.incompleteCount, 40);
+    });
+  });
+}
