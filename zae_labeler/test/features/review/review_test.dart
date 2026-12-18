@@ -258,7 +258,7 @@ void main() {
       expect((await storage.loadProjectList()).single.review['d1']?.note, 'person box too loose');
 
       // 수정 필요 칩 → 그 항목만
-      await tester.tap(find.widgetWithText(FilterChip, 'Needs fix  1'));
+      await tester.tap(find.text('Needs fix').first);
       await tester.pumpAndSettle();
       expect(find.text('img_0.png'), findsNothing);
       expect(find.text('img_1.png'), findsOneWidget);

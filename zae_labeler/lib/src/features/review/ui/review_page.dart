@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
@@ -221,16 +222,13 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
               width: 240,
               child: TextField(
                 controller: _search,
-                decoration: InputDecoration(
-                  isDense: true,
-                  prefixIcon: const Icon(Icons.search, size: 20),
-                  hintText: l.review_search,
-                  border: const OutlineInputBorder(),
-                ),
+                decoration: InputDecoration(prefixIcon: const Icon(Icons.search, size: 20), hintText: l.review_search),
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),
-            _Dropdown<StatusFilter>(
+            MenuChip<StatusFilter>(
+              key: const Key('filter-status'),
+              neutralValue: StatusFilter.all,
               label: l.review_status,
               value: _status,
               items: {
@@ -241,7 +239,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
               },
               onChanged: (v) => setState(() => _status = v),
             ),
-            _Dropdown<ReviewFilter>(
+            MenuChip<ReviewFilter>(
+              key: const Key('filter-review'),
+              neutralValue: ReviewFilter.all,
               label: l.review_reviewFilter,
               value: _review,
               items: {
@@ -253,7 +253,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
               },
               onChanged: (v) => setState(() => _review = v),
             ),
-            _Dropdown<String?>(
+            MenuChip<String?>(
+              key: const Key('filter-class'),
+              highlighted: _class != null,
               label: l.review_class,
               value: _class,
               items: {null: l.review_allClasses, for (final c in stats.classes) c.name: c.name},
@@ -262,35 +264,6 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
           ],
         ),
       ],
-    );
-  }
-}
-
-class _Dropdown<T> extends StatelessWidget {
-  final String label;
-  final T value;
-  final Map<T, String> items;
-  final ValueChanged<T> onChanged;
-  const _Dropdown({required this.label, required this.value, required this.items, required this.onChanged});
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      width: 170,
-      child: DropdownButtonFormField<T>(
-        initialValue: value,
-        key: ValueKey('$label:$value'),
-        isExpanded: true,
-        decoration: InputDecoration(isDense: true, labelText: label, border: const OutlineInputBorder()),
-        items: [
-          for (final e in items.entries)
-            DropdownMenuItem(
-              value: e.key,
-              child: Text(e.value, overflow: TextOverflow.ellipsis),
-            ),
-        ],
-        onChanged: (v) => onChanged(v as T),
-      ),
     );
   }
 }
@@ -443,12 +416,40 @@ class _StatChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FilterChip(
-      selected: selected,
-      showCheckmark: false,
-      avatar: CircleAvatar(backgroundColor: color, radius: 6),
-      label: Text('$label  $value'),
-      onSelected: (_) => onTap(),
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Material(
+      color: selected ? scheme.primaryContainer : (theme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainer),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(10),
+        side: BorderSide(color: selected ? scheme.primary.withValues(alpha: 0.4) : scheme.outlineVariant),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minWidth: 96),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text('$value', style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, height: 1.1)),
+                const SizedBox(height: 2),
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    CircleAvatar(backgroundColor: color, radius: 4),
+                    const SizedBox(width: 6),
+                    Text(label, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

@@ -2,6 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
@@ -39,13 +40,11 @@ class _SessionSettingsState extends ConsumerState<SessionSettings> {
           leading: const Icon(Icons.timer_outlined),
           title: Text(l.session_title),
           subtitle: Text(l.session_hint),
-          trailing: DropdownButton<SessionLength>(
+          trailing: MenuChip<SessionLength>(
             key: const ValueKey('session-length'),
             value: length,
-            underline: const SizedBox.shrink(),
-            items: [for (final v in SessionLength.available()) DropdownMenuItem(value: v, child: Text(sessionLengthLabel(l, v)))],
+            items: {for (final v in SessionLength.available()) v: sessionLengthLabel(l, v)},
             onChanged: (v) async {
-              if (v == null) return;
               await setSessionLength(ref, v);
               if (mounted) setState(() {});
             },
