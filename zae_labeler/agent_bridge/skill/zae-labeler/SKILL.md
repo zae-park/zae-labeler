@@ -36,6 +36,7 @@ zae-labeler is a data labeling app that runs in the user's browser. The zae-labe
 - boundingBox: one tight box per visible object of a listed class, including partly hidden ones; do not box background or objects of other classes. An image with nothing to box gets `{"boxes": []}`.
 - polygon: trace the outline of each object with enough points to follow its shape (usually 6-30), in order around the edge, without crossing lines.
 - keypoint: the classes are point names. Make one instance per object; leave out points you cannot place, and set `"visible": false` for a point that is hidden but whose position you can infer.
+- textSpan: the item is a text document. Tag every mention that belongs to a class; copy each mention's words exactly from the text (same spelling, spacing and case). If the same words appear more than once, say which one with `"occurrence"` (1 = first). Do not tag overlapping spans; a document with nothing to tag gets `{"spans": []}`.
 - Segmentation projects cannot be labeled through these tools; tell the user.
 
 ## Fixing flagged items

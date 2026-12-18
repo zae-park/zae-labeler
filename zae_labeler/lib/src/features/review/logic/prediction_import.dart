@@ -246,6 +246,25 @@ class _PlanBuilder {
                 throw const AgentToolError('Each instance must be {"points": [{"name", "x", "y"}]} or {"<name>": [x, y], ...}.'),
           ],
         };
+      case LabelingMode.textSpan:
+        final list = first(['spans', 'entities', 'ents', 'label']);
+        if (list is! List) throw const AgentToolError('"spans" must be a list.');
+        return {
+          'spans': [
+            for (final e in list)
+              if (e is List && e.length >= 3)
+                {'start': e[0], 'end': e[1], 'class': e[2]} // spaCy: [start, end, label]
+              else if (e is Map)
+                {
+                  'class': e['class'] ?? e['label'] ?? e['entity_group'] ?? e['entity'] ?? e['type'],
+                  'start': e['start'] ?? e['start_offset'],
+                  'end': e['end'] ?? e['end_offset'],
+                  'text': e['text'] ?? e['word'],
+                }
+              else
+                throw const AgentToolError('Each span must be {"class", "start", "end"} or [start, end, class].'),
+          ],
+        };
       case LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation:
         throw const AgentToolError('Segmentation predictions cannot be imported yet.');
     }

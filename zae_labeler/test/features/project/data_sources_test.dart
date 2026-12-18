@@ -38,7 +38,8 @@ void main() {
       expect(isLabelableFile('a.PNG'), isTrue);
       expect(isLabelableFile('sub/b.json'), isTrue);
       expect(isLabelableFile('c.csv'), isTrue);
-      expect(isLabelableFile('notes.txt'), isFalse);
+      expect(isLabelableFile('notes.docx'), isFalse);
+      expect(isLabelableFile('notes.txt'), isTrue);
       expect(isLabelableFile('sub/.DS_Store'), isFalse);
     });
 
@@ -85,7 +86,7 @@ void main() {
     }
 
     test('폴더 연결: 지원 파일만 경로로 추가하고 내용은 복사하지 않는다, 같은 파일은 다시 넣지 않는다', () async {
-      folders.nextPick = ('photos', {'a.png': _px, 'sub/b.json': _px, 'readme.txt': _px});
+      folders.nextPick = ('photos', {'a.png': _px, 'sub/b.json': _px, 'readme.docx': _px});
       final e = editor();
 
       expect(await e.linkFolder(), 2);
@@ -122,7 +123,7 @@ https://cdn.example.com/imgs/%ED%95%9C.png
   group('끌어다 놓기', () {
     test('파일은 기기에 보관할 내용으로, 폴더는 연결로 추가하고 지원하지 않는 파일은 건너뛴다', () async {
       final storage = InMemoryStorageHelper();
-      final folders = FakeFolderAccess()..nextPick = ('photos', {'a.png': _px, 'notes.txt': _px});
+      final folders = FakeFolderAccess()..nextPick = ('photos', {'a.png': _px, 'notes.docx': _px});
       final c = ProviderContainer(
         overrides: [
           storageHelperProvider.overrideWithValue(storage),
@@ -139,7 +140,7 @@ https://cdn.example.com/imgs/%ED%95%9C.png
           files: [
             DroppedFile(name: 'cat.jpg', bytes: _px, mimeType: 'image/jpeg'),
             DroppedFile(name: 'series.csv', bytes: _px),
-            DroppedFile(name: 'readme.txt', bytes: _px, mimeType: 'text/plain'),
+            DroppedFile(name: 'readme.docx', bytes: _px, mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'),
           ],
           folders: const ['dropped-folder'],
         ),

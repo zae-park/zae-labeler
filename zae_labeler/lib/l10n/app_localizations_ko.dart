@@ -1363,4 +1363,45 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get agent_promptsHint =>
       'MCP 프롬프트를 지원하는 에이전트에서는 \"label_project\", \"fix_flagged\"도 고를 수 있습니다(예: Claude Code의 /mcp__zae-labeler__label_project). 전체 라벨링 지침이 함께 전달됩니다.';
+
+  @override
+  String get fileType_text => '텍스트';
+
+  @override
+  String get mode_textSpan => '텍스트 구간 (개체명)';
+
+  @override
+  String get mode_desc_textSpan =>
+      '.txt / .md 문서에서 단어를 골라 클래스를 붙입니다(개체명, 키워드, 개인정보 등).';
+
+  @override
+  String get textSpan_notText =>
+      '텍스트 파일이 아닙니다. 텍스트 구간 라벨링은 .txt, .md 파일에서 할 수 있습니다.';
+
+  @override
+  String get textSpan_hint =>
+      '본문에서 단어를 끌어 고른 뒤 클래스를 누르세요(숫자 1–9 / Enter). 표시된 구간을 누르면 골라지고, 다른 클래스를 누르면 바뀌며, Delete로 지웁니다.';
+
+  @override
+  String get textSpan_delete => '구간 지우기';
+
+  @override
+  String get textSpan_clear => '구간 모두 지우기';
+
+  @override
+  String get textSpan_clearConfirm => '이 항목의 구간을 모두 지울까요?';
+
+  @override
+  String textSpan_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '구간 $count개',
+      zero: '아직 구간 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shortcut_tagSpan => '고른 단어에 클래스 붙이기';
 }

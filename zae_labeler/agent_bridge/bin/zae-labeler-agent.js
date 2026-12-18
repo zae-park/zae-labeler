@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
 const PORT_COUNT = 10;
 const TOOL_TIMEOUT_MS = Number(process.env.ZAE_LABELER_TIMEOUT_MS || 120000);
@@ -58,6 +58,7 @@ const LABEL_FORMATS =
   'boundingBox {"boxes": [{"class": "<class>", "x": 0.1, "y": 0.2, "w": 0.3, "h": 0.4}]} with x, y = top-left corner and w, h = size, all as fractions (0-1) of the image width/height. ' +
   'polygon {"polygons": [{"class": "<class>", "points": [[0.1, 0.2], [0.4, 0.2], [0.3, 0.6]]}]} with at least 3 [x, y] points per polygon, as fractions of the image width/height. ' +
   'keypoint {"instances": [{"points": [{"name": "<keypoint name>", "x": 0.5, "y": 0.3, "visible": true}]}]} with one instance per object; the project classes are the keypoint names; leave out points you cannot place. ' +
+  'textSpan {"spans": [{"class": "<class>", "text": "<exact words from the document>", "occurrence": 1}]} with "text" copied exactly from the document and "occurrence" = which appearance of those words (1 = first); character offsets "start"/"end" (end exclusive) may be given instead of "text". ' +
   'Classes must be from the project class list. Segmentation projects cannot be labeled through this tool yet.';
 
 const TOOLS = [
@@ -205,6 +206,7 @@ zae-labeler is a data labeling app that runs in the user's browser. The zae-labe
 - boundingBox: one tight box per visible object of a listed class, including partly hidden ones; do not box background or objects of other classes. An image with nothing to box gets \`{"boxes": []}\`.
 - polygon: trace the outline of each object with enough points to follow its shape (usually 6-30), in order around the edge, without crossing lines.
 - keypoint: the classes are point names. Make one instance per object; leave out points you cannot place, and set \`"visible": false\` for a point that is hidden but whose position you can infer.
+- textSpan: the item is a text document. Tag every mention that belongs to a class; copy each mention's words exactly from the text (same spelling, spacing and case). If the same words appear more than once, say which one with \`"occurrence"\` (1 = first). Do not tag overlapping spans; a document with nothing to tag gets \`{"spans": []}\`.
 - Segmentation projects cannot be labeled through these tools; tell the user.
 
 ## Fixing flagged items

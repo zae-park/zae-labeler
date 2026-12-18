@@ -1,7 +1,6 @@
 // lib/src/features/autolabel/providers/auto_label_provider.dart
 //
 // API 키·모델 설정(이 기기에만 저장, 클라우드 동기화 안 함)과 실행에 필요한 것들.
-import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -15,6 +14,7 @@ import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../utils/cross_pairing.dart';
 import '../../agent/providers/agent_bridge_provider.dart';
+import '../../data/services/unified_data_decoder.dart' show decodeText;
 import '../logic/claude_labeler.dart';
 
 class AutoLabelSettings {
@@ -94,7 +94,7 @@ Future<AutoLabelFile> _load(DataInfo info, Uint8List bytes, Future<(Uint8List, S
     return AutoLabelFile.image(name: info.fileName, bytes: data, mimeType: outMime, width: w, height: h);
   }
   const maxChars = 50000;
-  final text = utf8.decode(bytes, allowMalformed: true);
+  final text = decodeText(bytes);
   return AutoLabelFile.text(name: info.fileName, text: text.length > maxChars ? '${text.substring(0, maxChars)}\n… (truncated)' : text);
 }
 

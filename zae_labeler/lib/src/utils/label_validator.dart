@@ -26,6 +26,8 @@ class LabelValidator {
       return lm.isLabeled && lm.boxes.every((b) => project.classes.contains(b.classLabel));
     } else if (lm is PolygonLabelModel) {
       return lm.isLabeled && lm.polygons.every((g) => g.isValid && project.classes.contains(g.classLabel));
+    } else if (lm is TextSpanLabelModel) {
+      return lm.isLabeled && lm.spans.every((s) => s.isValid && project.classes.contains(s.classLabel));
     } else if (lm is KeypointLabelModel) {
       // 프로젝트에서 지운 키포인트 이름이 남아 있으면 경고
       return lm.isLabeled && lm.instances.every((i) => i.points.every((k) => project.classes.contains(k.name)));
