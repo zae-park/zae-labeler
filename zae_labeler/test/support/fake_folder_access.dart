@@ -24,6 +24,10 @@ class FakeFolderAccess implements FolderAccess {
   @override
   Future<LinkedFolder?> relinkFolder(String folderId) async => _link(folderId);
 
+  /// 테스트: 끌어다 놓은 폴더 핸들 대신 문자열을 넘기면 [nextPick]으로 연결합니다.
+  @override
+  Future<LinkedFolder?> linkDropped(Object handle) async => handle is String ? _link('f${folders.length + 1}') : null;
+
   LinkedFolder? _link(String id) {
     final pick = nextPick;
     if (pick == null) return null;

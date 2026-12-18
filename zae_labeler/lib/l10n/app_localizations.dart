@@ -1275,7 +1275,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_csv_desc.
   ///
   /// In en, this message translates to:
-  /// **'One row per item (per box for bounding boxes). Opens in Excel.'**
+  /// **'One row per item (per box, polygon, or object for shape modes). Opens in Excel.'**
   String get fmt_csv_desc;
 
   /// No description provided for @fmt_jsonl.
@@ -1347,7 +1347,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_coco_desc.
   ///
   /// In en, this message translates to:
-  /// **'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.'**
+  /// **'COCO annotations: RLE masks for segmentation, boxes, polygons, or keypoints.'**
   String get fmt_coco_desc;
 
   /// No description provided for @sync_title.
@@ -1611,7 +1611,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_yolo_desc.
   ///
   /// In en, this message translates to:
-  /// **'One .txt per image with class index and box center/size as ratios, plus classes.txt.'**
+  /// **'One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.'**
   String get fmt_yolo_desc;
 
   /// No description provided for @bbox_boxes.
@@ -2075,6 +2075,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get agent_clear;
+
+  /// No description provided for @data_dropHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop to add data'**
+  String get data_dropHere;
+
+  /// No description provided for @data_dropHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also drag files or a folder here.'**
+  String get data_dropHint;
+
+  /// No description provided for @predict_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import predictions'**
+  String get predict_import;
+
+  /// No description provided for @predict_formats.
+  ///
+  /// In en, this message translates to:
+  /// **'labels from another model (JSON, JSONL, CSV, COCO), matched by file name'**
+  String get predict_formats;
+
+  /// No description provided for @predict_found.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions that match your data: {count}'**
+  String predict_found(int count);
+
+  /// No description provided for @predict_existing.
+  ///
+  /// In en, this message translates to:
+  /// **'Items that already have a label: {count}'**
+  String predict_existing(int count);
+
+  /// No description provided for @predict_overwrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace existing labels'**
+  String get predict_overwrite;
+
+  /// No description provided for @predict_approvedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.'**
+  String get predict_approvedKept;
+
+  /// No description provided for @predict_unmatched.
+  ///
+  /// In en, this message translates to:
+  /// **'Names not found in this project: {count}'**
+  String predict_unmatched(int count);
+
+  /// No description provided for @predict_invalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Predictions that could not be read: {count}'**
+  String predict_invalid(int count);
+
+  /// No description provided for @predict_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'not found'**
+  String get predict_notFound;
+
+  /// No description provided for @predict_nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No predictions match this project\'s data.'**
+  String get predict_nothing;
+
+  /// No description provided for @predict_importCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count}'**
+  String predict_importCount(int count);
+
+  /// No description provided for @predict_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {count} labels as AI suggestions'**
+  String predict_done(int count);
+
+  /// No description provided for @predict_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the file: {error}'**
+  String predict_failed(String error);
+
+  /// No description provided for @ai_autoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI auto-label'**
+  String get ai_autoLabel;
+
+  /// No description provided for @ai_keyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic API key'**
+  String get ai_keyLabel;
+
+  /// No description provided for @ai_keyHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a key at platform.claude.com. It is kept only in this browser and removed when you sign out. Usage is billed to the key\'s account.'**
+  String get ai_keyHelp;
+
+  /// No description provided for @ai_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'The files are sent from this device straight to Anthropic, not through our servers.'**
+  String get ai_privacy;
+
+  /// No description provided for @ai_model.
+  ///
+  /// In en, this message translates to:
+  /// **'Model'**
+  String get ai_model;
+
+  /// No description provided for @ai_modelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Opus is the most accurate; Haiku is the cheapest.'**
+  String get ai_modelHint;
+
+  /// No description provided for @ai_forgetKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Forget key'**
+  String get ai_forgetKey;
+
+  /// No description provided for @ai_scopeUnlabeled.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlabeled items ({count})'**
+  String ai_scopeUnlabeled(int count);
+
+  /// No description provided for @ai_scopeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All items not yet approved ({count}) — replaces their labels'**
+  String ai_scopeAll(int count);
+
+  /// No description provided for @ai_limit.
+  ///
+  /// In en, this message translates to:
+  /// **'How many'**
+  String get ai_limit;
+
+  /// No description provided for @ai_limitAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get ai_limitAll;
+
+  /// No description provided for @ai_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get ai_start;
+
+  /// No description provided for @ai_stop.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get ai_stop;
+
+  /// No description provided for @ai_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} · {saved} saved'**
+  String ai_progress(int done, int total, int saved);
+
+  /// No description provided for @ai_failedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} failed'**
+  String ai_failedCount(int count);
+
+  /// No description provided for @ai_stopped.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopped: {error}'**
+  String ai_stopped(String error);
+
+  /// No description provided for @ai_finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {count} labels as AI suggestions. Review them on this page.'**
+  String ai_finished(int count);
+
+  /// No description provided for @ai_nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing to label.'**
+  String get ai_nothing;
+
+  /// No description provided for @mode_polygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygon'**
+  String get mode_polygon;
+
+  /// No description provided for @mode_desc_polygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline objects with polygons and give each a class.'**
+  String get mode_desc_polygon;
+
+  /// No description provided for @mode_keypoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keypoints'**
+  String get mode_keypoint;
+
+  /// No description provided for @mode_desc_keypoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Place named points (e.g. joints, landmarks) on each object. The classes are the point names.'**
+  String get mode_desc_keypoint;
+
+  /// No description provided for @keypoint_nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keypoint name'**
+  String get keypoint_nameLabel;
+
+  /// No description provided for @keypoint_nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the point names in order, e.g. nose, left_eye, right_eye. Each object gets one of each.'**
+  String get keypoint_nameHint;
+
+  /// No description provided for @review_polygonsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 polygon} other{{count} polygons}}'**
+  String review_polygonsCount(int count);
+
+  /// No description provided for @polygon_polygons.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygons'**
+  String get polygon_polygons;
+
+  /// No description provided for @polygon_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it'**
+  String get polygon_hint;
+
+  /// No description provided for @polygon_noPolygons.
+  ///
+  /// In en, this message translates to:
+  /// **'No polygons yet. Click on the image to start one.'**
+  String get polygon_noPolygons;
+
+  /// No description provided for @polygon_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear polygons'**
+  String get polygon_clear;
+
+  /// No description provided for @polygon_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every polygon on this item?'**
+  String get polygon_clearConfirm;
+
+  /// No description provided for @polygon_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Close shape'**
+  String get polygon_finish;
+
+  /// No description provided for @polygon_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel shape'**
+  String get polygon_cancel;
+
+  /// No description provided for @polygon_points.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points'**
+  String polygon_points(int count);
+
+  /// No description provided for @shortcut_finishPolygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the shape being drawn'**
+  String get shortcut_finishPolygon;
+
+  /// No description provided for @shortcut_polygonEsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the shape being drawn, or deselect'**
+  String get shortcut_polygonEsc;
+
+  /// No description provided for @keypoint_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it'**
+  String get keypoint_hint;
+
+  /// No description provided for @keypoint_object.
+  ///
+  /// In en, this message translates to:
+  /// **'Object {n}'**
+  String keypoint_object(int n);
+
+  /// No description provided for @keypoint_addObject.
+  ///
+  /// In en, this message translates to:
+  /// **'New object'**
+  String get keypoint_addObject;
+
+  /// No description provided for @keypoint_deleteObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete object'**
+  String get keypoint_deleteObject;
+
+  /// No description provided for @keypoint_hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get keypoint_hidden;
+
+  /// No description provided for @keypoint_placed.
+  ///
+  /// In en, this message translates to:
+  /// **'{placed}/{total} points'**
+  String keypoint_placed(int placed, int total);
+
+  /// No description provided for @keypoint_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear objects'**
+  String get keypoint_clear;
+
+  /// No description provided for @keypoint_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every object on this item?'**
+  String get keypoint_clearConfirm;
+
+  /// No description provided for @keypoint_noNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Add keypoint names in the project settings first.'**
+  String get keypoint_noNames;
+
+  /// No description provided for @shortcut_deletePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the selected point'**
+  String get shortcut_deletePoint;
+
+  /// No description provided for @shortcut_toggleHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the selected point hidden / visible'**
+  String get shortcut_toggleHidden;
+
+  /// No description provided for @shortcut_newObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new object'**
+  String get shortcut_newObject;
+
+  /// No description provided for @shortcut_deletePolygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the selected polygon'**
+  String get shortcut_deletePolygon;
+
+  /// No description provided for @ai_defaultModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Default model for AI auto-label'**
+  String get ai_defaultModel;
+
+  /// No description provided for @ai_keySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'API key saved in this browser'**
+  String get ai_keySaved;
+
+  /// No description provided for @ai_keyNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No API key saved. Enter one when you start AI auto-label on the review page.'**
+  String get ai_keyNone;
+
+  /// No description provided for @agent_skillTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude Code skill (optional)'**
+  String get agent_skillTitle;
+
+  /// No description provided for @agent_skillDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:'**
+  String get agent_skillDesc;
+
+  /// No description provided for @agent_promptsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.'**
+  String get agent_promptsHint;
 }
 
 class _AppLocalizationsDelegate

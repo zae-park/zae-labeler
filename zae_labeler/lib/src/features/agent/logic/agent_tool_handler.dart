@@ -15,33 +15,13 @@ import '../../../core/models/project/project_model.dart';
 import '../../../utils/cross_pairing.dart';
 import '../../label/use_cases/label_use_cases.dart';
 import '../../review/logic/project_stats.dart';
+import 'label_codec.dart';
+
+export 'label_codec.dart' show AgentToolError, agentLabelFormat, agentSupportsMode, LabelCodec;
 
 typedef ReadBytes = Future<Uint8List> Function(DataInfo info);
 typedef Downscale = Future<(Uint8List, String)> Function(Uint8List bytes, String mimeType);
 typedef MarkReview = Future<void> Function(String projectId, Map<String, ReviewMark?> marks);
-
-/// 도구 호출 실패(에이전트에게 그대로 보여 줄 문장).
-class AgentToolError implements Exception {
-  final String message;
-  const AgentToolError(this.message);
-  @override
-  String toString() => message;
-}
-
-/// 에이전트가 쓰는 라벨 형식 설명(브릿지의 LABEL_FORMATS와 같은 내용).
-String agentLabelFormat(LabelingMode mode) => switch (mode) {
-  LabelingMode.singleClassification => '{"class": "<one class>"}',
-  LabelingMode.multiClassification => '{"classes": ["<class>", ...]}',
-  LabelingMode.crossClassification => '{"relation": "<class>"} (the item is a pair of files; the class describes their relation)',
-  LabelingMode.boundingBox =>
-    '{"boxes": [{"class": "<class>", "x": 0.1, "y": 0.2, "w": 0.3, "h": 0.4}, ...]} — fractions of image width/height, x,y = top-left corner',
-  LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => 'not supported through the agent yet',
-};
-
-bool agentSupportsMode(LabelingMode mode) => switch (mode) {
-  LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => false,
-  _ => true,
-};
 
 class AgentToolHandler {
   final Future<List<Project>> Function() projects;
@@ -197,9 +177,7 @@ class AgentToolHandler {
     if (entries.length > maxBatch) throw AgentToolError('At most $maxBatch labels per call.');
 
     final infos = {for (final d in p.dataInfos) d.id: d};
-    final pairs = p.mode == LabelingMode.crossClassification
-        ? {for (final c in generateCrossPairs(infos.keys.toList())) c.pairId: c}
-        : const <String, CrossDataPair>{};
+    final codec = LabelCodec(p);
 
     final saved = <String>[];
     final failed = <Map<String, String>>[];
@@ -213,7 +191,7 @@ class AgentToolHandler {
         }
         final label = entry['label'];
         if (label is! Map) throw const AgentToolError('label must be an object.');
-        final model = _buildLabel(p, itemId, Map<String, dynamic>.from(label), infos, pairs);
+        final model = codec.build(itemId, Map<String, dynamic>.from(label));
         await labels.save(projectId: p.id, dataId: itemId, dataPath: infos[itemId]?.filePath ?? '', model: model);
         saved.add(itemId);
       } on AgentToolError catch (e) {
@@ -229,75 +207,6 @@ class AgentToolHandler {
     return {'saved': saved.length, if (failed.isNotEmpty) 'failed': failed, 'note': 'Saved labels are marked "AI suggestion" for a person to review.'};
   }
 
-  // ── 라벨 변환 ──────────────────────────────────────────────────────────────
-
-  LabelModel _buildLabel(Project p, String itemId, Map<String, dynamic> j, Map<String, DataInfo> infos, Map<String, CrossDataPair> pairs) {
-    final classes = p.classes.toSet();
-    String cls(Object? v, String field) {
-      if (v is! String || v.isEmpty) throw AgentToolError('"$field" must be a class name.');
-      if (!classes.contains(v)) throw AgentToolError('"$v" is not a class of this project. Classes: ${p.classes.join(', ')}');
-      return v;
-    }
-
-    final now = DateTime.now();
-    if (p.mode != LabelingMode.crossClassification && !infos.containsKey(itemId)) throw AgentToolError('No item "$itemId" in this project.');
-    final path = infos[itemId]?.filePath;
-
-    switch (p.mode) {
-      case LabelingMode.singleClassification:
-        return SingleClassificationLabelModel(dataId: itemId, dataPath: path, label: cls(j['class'], 'class'), labeledAt: now);
-      case LabelingMode.multiClassification:
-        final list = j['classes'];
-        if (list is! List || list.isEmpty) throw const AgentToolError('"classes" must be a non-empty list.');
-        return MultiClassificationLabelModel(dataId: itemId, dataPath: path, label: {for (final c in list) cls(c, 'classes')}, labeledAt: now);
-      case LabelingMode.crossClassification:
-        final pair = pairs[itemId] ?? (throw AgentToolError('No pair "$itemId" in this project.'));
-        return CrossClassificationLabelModel(
-          dataId: itemId,
-          label: pair.copyWith(relation: cls(j['relation'], 'relation')),
-          labeledAt: now,
-        );
-      case LabelingMode.boundingBox:
-        final list = j['boxes'];
-        if (list is! List) throw const AgentToolError('"boxes" must be a list (use [] for an image with nothing to box).');
-        final boxes = <BoundingBox>[];
-        for (final b in list) {
-          if (b is! Map) throw const AgentToolError('Each box must be an object.');
-          double n(String k) {
-            final v = b[k];
-            if (v is! num || !v.isFinite) throw AgentToolError('Box "$k" must be a number between 0 and 1.');
-            return v.toDouble();
-          }
-
-          final x = n('x'), y = n('y'), w = n('w'), h = n('h');
-          if (w <= 0 || h <= 0) throw const AgentToolError('Box w and h must be greater than 0.');
-          if (x < -0.01 || y < -0.01 || x + w > 1.01 || y + h > 1.01) {
-            throw const AgentToolError('Box coordinates are fractions of the image size (0 to 1); this box is outside the image.');
-          }
-          boxes.add(BoundingBox.fromCorners(cls(b['class'], 'class'), x, y, x + w, y + h));
-        }
-        return BoundingBoxLabelModel(dataId: itemId, dataPath: path, label: boxes, labeledAt: now);
-      case LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation:
-        throw const AgentToolError('Segmentation cannot be labeled through the agent yet.');
-    }
-  }
-
-  /// 저장된 라벨 → 에이전트 형식.
-  static Object? agentLabelOf(LabelModel? m) {
-    if (m == null || !m.isLabeled) return null;
-    if (m is SingleClassificationLabelModel) return {'class': m.label};
-    if (m is MultiClassificationLabelModel) return {'classes': (m.label ?? const <String>{}).toList()..sort()};
-    if (m is CrossClassificationLabelModel) return {'relation': m.label?.relation ?? ''};
-    if (m is BoundingBoxLabelModel) {
-      return {
-        'boxes': [
-          for (final b in m.boxes) {'class': b.classLabel, 'x': b.x, 'y': b.y, 'w': b.w, 'h': b.h},
-        ],
-      };
-    }
-    return {'counts': classCountsOf(m)};
-  }
-
   // ── 도우미 ────────────────────────────────────────────────────────────────
 
   Map<String, dynamic> _itemJson(ReviewItem i, LabelModel? label) => {
@@ -308,7 +217,7 @@ class AgentToolHandler {
       LabelStatus.warning => 'labeled_with_problems',
       LabelStatus.incomplete => 'unlabeled',
     },
-    if (agentLabelOf(label) case final l?) 'label': l,
+    if (LabelCodec.toAgent(label) case final l?) 'label': l,
     if (i.mark case final m?)
       'review': switch (m.status) {
         ReviewStatus.approved => 'approved',

@@ -5,6 +5,8 @@ import 'base_label_model.dart';
 import 'classification_label_model.dart';
 import 'segmentation_label_model.dart';
 import 'bounding_box_label_model.dart';
+import 'polygon_label_model.dart';
+import 'keypoint_label_model.dart';
 
 /// LabelModelFactory
 /// - 새 라벨 인스턴스 생성(프로젝트 모드 기준)
@@ -24,6 +26,10 @@ abstract class LabelModelFactory {
         return MultiClassSegmentationLabelModel(dataId: dataId, labeledAt: now, label: null);
       case LabelingMode.boundingBox:
         return BoundingBoxLabelModel(dataId: dataId, labeledAt: now, label: const []);
+      case LabelingMode.polygon:
+        return PolygonLabelModel(dataId: dataId, labeledAt: now, label: const []);
+      case LabelingMode.keypoint:
+        return KeypointLabelModel(dataId: dataId, labeledAt: now, label: const []);
     }
   }
 
@@ -41,6 +47,10 @@ abstract class LabelModelFactory {
         return MultiClassSegmentationLabelModel;
       case LabelingMode.boundingBox:
         return BoundingBoxLabelModel;
+      case LabelingMode.polygon:
+        return PolygonLabelModel;
+      case LabelingMode.keypoint:
+        return KeypointLabelModel;
     }
   }
 }

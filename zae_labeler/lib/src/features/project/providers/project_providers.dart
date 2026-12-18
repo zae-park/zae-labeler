@@ -1,12 +1,15 @@
 // lib/src/features/project/providers/project_providers.dart
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/di/providers.dart';
+import '../../../platform_helpers/drop/file_drop.dart';
 import '../../../platform_helpers/folder/folder_access.dart';
+import '../../../core/models/data/file_type.dart';
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
@@ -292,12 +295,38 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     try {
       final folder = await ref.read(folderAccessProvider).pickFolder();
       if (folder == null) return 0;
-      final existing = {for (final d in state.project.dataInfos) d.filePath};
-      final infos = [
-        for (final rel in folder.files)
-          if (!existing.contains(folderPath(folder.id, rel)))
-            DataInfo.create(fileName: '${folder.name}/$rel', filePath: folderPath(folder.id, rel), mimeType: _mimeOf(rel)),
-      ];
+      final infos = _folderInfos(folder, {for (final d in state.project.dataInfos) d.filePath});
+      return await addDataInfos(infos) ? infos.length : 0;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
+  }
+
+  static List<DataInfo> _folderInfos(LinkedFolder folder, Set<String?> existing) => [
+    for (final rel in folder.files)
+      if (existing.add(folderPath(folder.id, rel)))
+        DataInfo.create(fileName: '${folder.name}/$rel', filePath: folderPath(folder.id, rel), mimeType: _mimeOf(rel)),
+  ];
+
+  /// 끌어다 놓은 파일·폴더를 데이터로 추가합니다. 파일은 기기에 보관하고, 폴더는 복사 없이 연결합니다(크롬·엣지).
+  /// 라벨링할 수 없는 파일은 건너뜁니다. 추가한 개수를 돌려줍니다.
+  Future<int> addDropped(DroppedItems items) async {
+    state = state.copyWith(isBusy: true);
+    try {
+      final existing = <String?>{for (final d in state.project.dataInfos) d.filePath};
+      final infos = <DataInfo>[];
+      for (final f in items.files) {
+        final mime = _mimeOf(f.name) ?? f.mimeType;
+        final usable = (mime?.startsWith('image/') ?? false) || FileTypeX.fromFilename(f.name) != FileType.unsupported;
+        if (!usable) continue;
+        final type = mime ?? 'application/octet-stream';
+        infos.add(DataInfo.create(fileName: f.name, mimeType: type, base64Content: 'data:$type;base64,${base64Encode(f.bytes)}'));
+      }
+      for (final handle in items.folders) {
+        final folder = await ref.read(folderAccessProvider).linkDropped(handle);
+        if (folder != null) infos.addAll(_folderInfos(folder, existing));
+      }
+      if (infos.isEmpty) return 0;
       return await addDataInfos(infos) ? infos.length : 0;
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
@@ -330,6 +359,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       'bmp' => 'image/bmp',
       'json' => 'application/json',
       'csv' => 'text/csv',
+      'jsonl' || 'ndjson' => 'application/x-ndjson',
       _ => null,
     };
   }

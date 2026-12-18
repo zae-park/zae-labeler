@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
 const PORT_COUNT = 10;
 const TOOL_TIMEOUT_MS = Number(process.env.ZAE_LABELER_TIMEOUT_MS || 120000);
@@ -56,6 +56,8 @@ const LABEL_FORMATS =
   'multiClassification {"classes": ["<class>", ...]}; ' +
   'crossClassification {"relation": "<one class>"} (item_id is a pair id); ' +
   'boundingBox {"boxes": [{"class": "<class>", "x": 0.1, "y": 0.2, "w": 0.3, "h": 0.4}]} with x, y = top-left corner and w, h = size, all as fractions (0-1) of the image width/height. ' +
+  'polygon {"polygons": [{"class": "<class>", "points": [[0.1, 0.2], [0.4, 0.2], [0.3, 0.6]]}]} with at least 3 [x, y] points per polygon, as fractions of the image width/height. ' +
+  'keypoint {"instances": [{"points": [{"name": "<keypoint name>", "x": 0.5, "y": 0.3, "visible": true}]}]} with one instance per object; the project classes are the keypoint names; leave out points you cannot place. ' +
   'Classes must be from the project class list. Segmentation projects cannot be labeled through this tool yet.';
 
 const TOOLS = [
@@ -155,9 +157,97 @@ const TOOLS = [
 
 const INSTRUCTIONS =
   'These tools work on the zae-labeler data labeling app open in the user\'s browser. ' +
-  'Typical flow: list_projects → get_project → list_items (filter "unlabeled") → for each item get_item, look at the image, then set_label. ' +
-  'Labels you save are suggestions a person reviews; label carefully and skip items you are unsure about. ' +
-  'If a tool says the browser tab is not connected, ask the user to open zae-labeler and turn on "Connect agent".';
+  'Typical flow: list_projects → get_project → list_items (filter "unlabeled") → for each item get_item, look at the image, then save with set_labels in small batches. ' +
+  'Use only the project\'s classes, skip items you are unsure about instead of guessing, and never change labels a person approved. ' +
+  'Labels you save are AI suggestions a person reviews. When done, report how many you saved and skipped (and why). ' +
+  'The "label_project" and "fix_flagged" prompts contain the full workflow. ' +
+  'If a tool says the browser tab is not connected, ask the user to open zae-labeler and turn on "Connect this tab" on the "Connect an AI agent" page.';
+
+// ─────────────────────────────────────────────────────────────────────────────
+// 작업 지침: MCP 프롬프트와 Claude Code 스킬(SKILL.md)이 같은 글을 씁니다.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const SKILL_NAME = 'zae-labeler';
+const SKILL_DESCRIPTION =
+  'Label data in the zae-labeler web app through its MCP tools (list_projects, get_project, list_items, get_item, set_label, set_labels). ' +
+  'Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler.';
+
+const GUIDE = `# Labeling data in zae-labeler
+
+zae-labeler is a data labeling app that runs in the user's browser. The zae-labeler MCP tools read projects and images from that browser tab and save labels into it. Every label you save is marked "AI suggestion" and a person reviews it, so aim for labels a careful person would accept, and leave out the ones you cannot decide.
+
+## Before you start
+
+1. Call \`list_projects\`. If the tab is not connected, ask the user to open zae-labeler and turn on "Connect this tab" on the "Connect an AI agent" page, then try again.
+2. Pick the project. If the user did not say which one, or how many items to label, ask once; otherwise label every unlabeled item.
+3. Call \`get_project\` and read the labeling mode, the class list and the label format. Class names are the only allowed values; read them literally and do not invent new ones.
+
+## Workflow
+
+1. \`list_items\` with \`filter: "unlabeled"\` and \`limit: 20\`.
+2. For each item, \`get_item\` and look at the image (or text). Decide the label using the rules below.
+3. Save with \`set_labels\` every 10-20 items so progress is kept if something stops. Check the "failed" list in the result and fix or skip those items.
+4. Repeat with the next page until the requested number is done or nothing is left. Items you saved are no longer "unlabeled", so start again from offset 0 unless you skipped some.
+
+## Rules
+
+- Use only the project's classes. If an item fits none of them, or you are unsure between two, skip it and note why.
+- Never change an item whose review state is "approved"; a person already confirmed it (the tool refuses anyway).
+- Do not overwrite an existing label unless the user asked you to, or the item is flagged "needs_fix".
+- Be consistent: the same kind of object gets the same class every time.
+- Coordinates are fractions (0-1) of the image width and height, measured from the top-left corner, even though the image you see may be downscaled.
+
+## By labeling mode
+
+- singleClassification: exactly one class per item.
+- multiClassification: every class that applies, at least one.
+- crossClassification: the item is a pair of files; choose the class that describes how the two relate.
+- boundingBox: one tight box per visible object of a listed class, including partly hidden ones; do not box background or objects of other classes. An image with nothing to box gets \`{"boxes": []}\`.
+- polygon: trace the outline of each object with enough points to follow its shape (usually 6-30), in order around the edge, without crossing lines.
+- keypoint: the classes are point names. Make one instance per object; leave out points you cannot place, and set \`"visible": false\` for a point that is hidden but whose position you can infer.
+- Segmentation projects cannot be labeled through these tools; tell the user.
+
+## Fixing flagged items
+
+\`list_items\` with \`filter: "needs_fix"\` returns items a reviewer sent back, with a note. Read the note, look at the item again, and save a corrected label. If the note asks for something the classes cannot express, skip the item and report it.
+
+## When you finish
+
+Tell the user how many labels you saved, how many items you skipped and why (group similar reasons), and any classes that seemed ambiguous. Suggest reviewing the AI suggestions on the project's "Review & stats" page in zae-labeler.
+`;
+
+function skillMarkdown() {
+  return `---\nname: ${SKILL_NAME}\ndescription: ${SKILL_DESCRIPTION}\n---\n\n${GUIDE}`;
+}
+
+const PROMPTS = [
+  {
+    name: 'label_project',
+    title: 'Label a project',
+    description: 'Label the unlabeled items of a zae-labeler project, following the labeling guide.',
+    arguments: [
+      { name: 'project', description: 'Project name or id (leave empty to choose from the list)', required: false },
+      { name: 'count', description: 'How many items to label (leave empty for all unlabeled items)', required: false },
+    ],
+  },
+  {
+    name: 'fix_flagged',
+    title: 'Fix flagged labels',
+    description: 'Correct the items a reviewer marked "needs fix", using their notes.',
+    arguments: [{ name: 'project', description: 'Project name or id (leave empty to choose from the list)', required: false }],
+  },
+];
+
+function promptMessages(name, args) {
+  args = args || {};
+  const project = typeof args.project === 'string' && args.project.trim() ? `the project "${args.project.trim()}"` : 'a project (ask me which one if it is not obvious)';
+  const count = Number.parseInt(args.count, 10);
+  const task =
+    name === 'fix_flagged'
+      ? `Fix the items a reviewer marked "needs_fix" in ${project}, using each reviewer note.`
+      : `Label ${Number.isFinite(count) && count > 0 ? `up to ${count}` : 'all'} unlabeled items in ${project}.`;
+  return [{ role: 'user', content: { type: 'text', text: `${task}\n\nFollow this guide:\n\n${GUIDE}` } }];
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 브라우저 탭 연결 (SSE로 요청 보내기, POST로 응답 받기)
@@ -215,7 +305,7 @@ async function callInTab(tool, args) {
           type: 'text',
           text:
             'The zae-labeler browser tab is not connected. Ask the user to open zae-labeler in Chrome or Edge, ' +
-            'click "Connect agent" and allow local network access, then try again.',
+            'turn on "Connect this tab" on the "Connect an AI agent" page and allow local network access, then try again.',
         },
       ],
     };
@@ -362,7 +452,7 @@ async function handleRpc(msg) {
       }
       return reply(id, {
         protocolVersion: SUPPORTED_PROTOCOLS.includes(requested) ? requested : SUPPORTED_PROTOCOLS[0],
-        capabilities: { tools: { listChanged: false } },
+        capabilities: { tools: { listChanged: false }, prompts: { listChanged: false } },
         serverInfo: { name: 'zae-labeler', title: 'zae-labeler', version: VERSION },
         instructions: INSTRUCTIONS,
       });
@@ -371,6 +461,14 @@ async function handleRpc(msg) {
       return isRequest ? reply(id, {}) : undefined;
     case 'tools/list':
       return reply(id, { tools: TOOLS });
+    case 'prompts/list':
+      return reply(id, { prompts: PROMPTS });
+    case 'prompts/get': {
+      const name = params?.name;
+      const prompt = PROMPTS.find((p) => p.name === name);
+      if (!prompt) return replyError(id, -32602, `Unknown prompt: ${name}`);
+      return reply(id, { description: prompt.description, messages: promptMessages(name, params?.arguments) });
+    }
     case 'tools/call': {
       const name = params?.name;
       if (!TOOLS.some((t) => t.name === name)) return replyError(id, -32602, `Unknown tool: ${name}`);
@@ -383,7 +481,28 @@ async function handleRpc(msg) {
   }
 }
 
+/** `--print-skill`: SKILL.md 내용을 출력, `--install-skill [폴더]`: Claude Code 스킬로 설치(기본 ~/.claude/skills/zae-labeler). */
+function runCli(argv) {
+  if (argv[0] === '--print-skill') {
+    process.stdout.write(skillMarkdown());
+    return true;
+  }
+  if (argv[0] === '--install-skill') {
+    const fs = require('node:fs');
+    const os = require('node:os');
+    const path = require('node:path');
+    const dir = argv[1] || path.join(os.homedir(), '.claude', 'skills', SKILL_NAME);
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, 'SKILL.md');
+    fs.writeFileSync(file, skillMarkdown());
+    process.stdout.write(`Installed the zae-labeler skill: ${file}\n`);
+    return true;
+  }
+  return false;
+}
+
 async function main() {
+  if (runCli(process.argv.slice(2))) return;
   let server;
   try {
     server = await listen(PORT_FIRST, PORT_COUNT);

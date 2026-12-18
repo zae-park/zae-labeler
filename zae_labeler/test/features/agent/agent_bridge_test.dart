@@ -354,6 +354,7 @@ void main() {
   test('설치 명령과 딥링크', () {
     final i = AgentInstall.fromAssetUrl((p) => 'https://zae-labeler.web.app/$p');
     expect(i.claudeCodeCommand, 'claude mcp add --transport stdio zae-labeler -- npx -y https://zae-labeler.web.app/agent/zae-labeler-agent.tgz');
+    expect(i.claudeCodeSkillCommand, 'npx -y https://zae-labeler.web.app/agent/zae-labeler-agent.tgz --install-skill');
     final cfg = jsonDecode(i.jsonConfig)['mcpServers']['zae-labeler'];
     expect(cfg, {
       'command': 'npx',

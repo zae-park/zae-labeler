@@ -31,6 +31,9 @@ class AgentInstall {
 
   String get claudeCodeCommand => 'claude mcp add --transport stdio $agentServerName -- npx -y $packageUrl';
 
+  /// 라벨링 지침을 Claude Code 스킬(~/.claude/skills/zae-labeler/SKILL.md)로 설치
+  String get claudeCodeSkillCommand => 'npx -y $packageUrl --install-skill';
+
   String get codexCommand => 'codex mcp add $agentServerName -- npx -y $packageUrl';
 
   /// Cursor 설치 딥링크

@@ -27,7 +27,13 @@ enum LabelingMode {
   multiClassSegmentation,
 
   /// 객체 탐지: 이미지 위에 클래스가 붙은 사각형
-  boundingBox;
+  boundingBox,
+
+  /// 인스턴스 세그멘테이션: 클래스가 붙은 다각형
+  polygon,
+
+  /// 자세·랜드마크: 객체마다 이름 붙은 점들(클래스 = 키포인트 이름)
+  keypoint;
 
   String get displayName {
     switch (this) {
@@ -43,6 +49,10 @@ enum LabelingMode {
         return 'Segmentation (Multi-Class)';
       case LabelingMode.boundingBox:
         return 'Bounding Box';
+      case LabelingMode.polygon:
+        return 'Polygon';
+      case LabelingMode.keypoint:
+        return 'Keypoint';
     }
   }
 }

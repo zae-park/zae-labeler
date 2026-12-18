@@ -655,7 +655,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fmt_csv_desc =>
-      'One row per item (per box for bounding boxes). Opens in Excel.';
+      'One row per item (per box, polygon, or object for shape modes). Opens in Excel.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -696,7 +696,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fmt_coco_desc =>
-      'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.';
+      'COCO annotations: RLE masks for segmentation, boxes, polygons, or keypoints.';
 
   @override
   String get sync_title => 'Cloud sync';
@@ -850,7 +850,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fmt_yolo_desc =>
-      'One .txt per image with class index and box center/size as ratios, plus classes.txt.';
+      'One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.';
 
   @override
   String get bbox_boxes => 'Boxes';
@@ -1132,4 +1132,267 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_clear => 'Clear';
+
+  @override
+  String get data_dropHere => 'Drop to add data';
+
+  @override
+  String get data_dropHint => 'You can also drag files or a folder here.';
+
+  @override
+  String get predict_import => 'Import predictions';
+
+  @override
+  String get predict_formats =>
+      'labels from another model (JSON, JSONL, CSV, COCO), matched by file name';
+
+  @override
+  String predict_found(int count) {
+    return 'Predictions that match your data: $count';
+  }
+
+  @override
+  String predict_existing(int count) {
+    return 'Items that already have a label: $count';
+  }
+
+  @override
+  String get predict_overwrite => 'Replace existing labels';
+
+  @override
+  String get predict_approvedKept =>
+      'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.';
+
+  @override
+  String predict_unmatched(int count) {
+    return 'Names not found in this project: $count';
+  }
+
+  @override
+  String predict_invalid(int count) {
+    return 'Predictions that could not be read: $count';
+  }
+
+  @override
+  String get predict_notFound => 'not found';
+
+  @override
+  String get predict_nothing => 'No predictions match this project\'s data.';
+
+  @override
+  String predict_importCount(int count) {
+    return 'Import $count';
+  }
+
+  @override
+  String predict_done(int count) {
+    return 'Imported $count labels as AI suggestions';
+  }
+
+  @override
+  String predict_failed(String error) {
+    return 'Could not read the file: $error';
+  }
+
+  @override
+  String get ai_autoLabel => 'AI auto-label';
+
+  @override
+  String get ai_keyLabel => 'Anthropic API key';
+
+  @override
+  String get ai_keyHelp =>
+      'Create a key at platform.claude.com. It is kept only in this browser and removed when you sign out. Usage is billed to the key\'s account.';
+
+  @override
+  String get ai_privacy =>
+      'The files are sent from this device straight to Anthropic, not through our servers.';
+
+  @override
+  String get ai_model => 'Model';
+
+  @override
+  String get ai_modelHint =>
+      'Opus is the most accurate; Haiku is the cheapest.';
+
+  @override
+  String get ai_forgetKey => 'Forget key';
+
+  @override
+  String ai_scopeUnlabeled(int count) {
+    return 'Unlabeled items ($count)';
+  }
+
+  @override
+  String ai_scopeAll(int count) {
+    return 'All items not yet approved ($count) — replaces their labels';
+  }
+
+  @override
+  String get ai_limit => 'How many';
+
+  @override
+  String get ai_limitAll => 'All';
+
+  @override
+  String get ai_start => 'Start';
+
+  @override
+  String get ai_stop => 'Stop';
+
+  @override
+  String ai_progress(int done, int total, int saved) {
+    return '$done of $total · $saved saved';
+  }
+
+  @override
+  String ai_failedCount(int count) {
+    return '$count failed';
+  }
+
+  @override
+  String ai_stopped(String error) {
+    return 'Stopped: $error';
+  }
+
+  @override
+  String ai_finished(int count) {
+    return 'Saved $count labels as AI suggestions. Review them on this page.';
+  }
+
+  @override
+  String get ai_nothing => 'There is nothing to label.';
+
+  @override
+  String get mode_polygon => 'Polygon';
+
+  @override
+  String get mode_desc_polygon =>
+      'Outline objects with polygons and give each a class.';
+
+  @override
+  String get mode_keypoint => 'Keypoints';
+
+  @override
+  String get mode_desc_keypoint =>
+      'Place named points (e.g. joints, landmarks) on each object. The classes are the point names.';
+
+  @override
+  String get keypoint_nameLabel => 'Keypoint name';
+
+  @override
+  String get keypoint_nameHint =>
+      'Add the point names in order, e.g. nose, left_eye, right_eye. Each object gets one of each.';
+
+  @override
+  String review_polygonsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count polygons',
+      one: '1 polygon',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get polygon_polygons => 'Polygons';
+
+  @override
+  String get polygon_hint =>
+      'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it';
+
+  @override
+  String get polygon_noPolygons =>
+      'No polygons yet. Click on the image to start one.';
+
+  @override
+  String get polygon_clear => 'Clear polygons';
+
+  @override
+  String get polygon_clearConfirm => 'Remove every polygon on this item?';
+
+  @override
+  String get polygon_finish => 'Close shape';
+
+  @override
+  String get polygon_cancel => 'Cancel shape';
+
+  @override
+  String polygon_points(int count) {
+    return '$count points';
+  }
+
+  @override
+  String get shortcut_finishPolygon => 'Close the shape being drawn';
+
+  @override
+  String get shortcut_polygonEsc => 'Cancel the shape being drawn, or deselect';
+
+  @override
+  String get keypoint_hint =>
+      'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it';
+
+  @override
+  String keypoint_object(int n) {
+    return 'Object $n';
+  }
+
+  @override
+  String get keypoint_addObject => 'New object';
+
+  @override
+  String get keypoint_deleteObject => 'Delete object';
+
+  @override
+  String get keypoint_hidden => 'Hidden';
+
+  @override
+  String keypoint_placed(int placed, int total) {
+    return '$placed/$total points';
+  }
+
+  @override
+  String get keypoint_clear => 'Clear objects';
+
+  @override
+  String get keypoint_clearConfirm => 'Remove every object on this item?';
+
+  @override
+  String get keypoint_noNames =>
+      'Add keypoint names in the project settings first.';
+
+  @override
+  String get shortcut_deletePoint => 'Delete the selected point';
+
+  @override
+  String get shortcut_toggleHidden =>
+      'Mark the selected point hidden / visible';
+
+  @override
+  String get shortcut_newObject => 'Start a new object';
+
+  @override
+  String get shortcut_deletePolygon => 'Delete the selected polygon';
+
+  @override
+  String get ai_defaultModel => 'Default model for AI auto-label';
+
+  @override
+  String get ai_keySaved => 'API key saved in this browser';
+
+  @override
+  String get ai_keyNone =>
+      'No API key saved. Enter one when you start AI auto-label on the review page.';
+
+  @override
+  String get agent_skillTitle => 'Claude Code skill (optional)';
+
+  @override
+  String get agent_skillDesc =>
+      'Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:';
+
+  @override
+  String get agent_promptsHint =>
+      'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.';
 }

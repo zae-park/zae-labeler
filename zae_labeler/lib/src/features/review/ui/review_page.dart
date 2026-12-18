@@ -14,7 +14,9 @@ import '../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor
 import '../../project/providers/project_providers.dart';
 import '../logic/project_stats.dart';
 import '../providers/review_providers.dart';
+import 'prediction_import_dialog.dart';
 import 'review_mark_button.dart' show showNeedsFixNoteDialog;
+import '../../autolabel/ui/auto_label_dialog.dart';
 
 const double _kWide = 960;
 
@@ -111,6 +113,8 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
           ],
         ),
         actions: [
+          if (project != null) AutoLabelButton(project: project),
+          if (project != null) PredictionImportButton(project: project),
           if (project != null)
             IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
           const SizedBox(width: 4),
@@ -518,7 +522,11 @@ class _ClassDistribution extends StatelessWidget {
   String _countText(AppLocalizations l, ClassStat c, bool instances) {
     final items = l.review_itemsCount(c.items);
     if (!instances) return items;
-    final n = project.mode == LabelingMode.boundingBox ? l.review_boxesCount(c.instances) : l.review_cellsCount(c.instances);
+    final n = switch (project.mode) {
+      LabelingMode.boundingBox => l.review_boxesCount(c.instances),
+      LabelingMode.polygon => l.review_polygonsCount(c.instances),
+      _ => l.review_cellsCount(c.instances),
+    };
     return '$items · $n';
   }
 }

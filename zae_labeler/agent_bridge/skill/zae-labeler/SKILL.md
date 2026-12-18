@@ -1,0 +1,47 @@
+---
+name: zae-labeler
+description: Label data in the zae-labeler web app through its MCP tools (list_projects, get_project, list_items, get_item, set_label, set_labels). Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler.
+---
+
+# Labeling data in zae-labeler
+
+zae-labeler is a data labeling app that runs in the user's browser. The zae-labeler MCP tools read projects and images from that browser tab and save labels into it. Every label you save is marked "AI suggestion" and a person reviews it, so aim for labels a careful person would accept, and leave out the ones you cannot decide.
+
+## Before you start
+
+1. Call `list_projects`. If the tab is not connected, ask the user to open zae-labeler and turn on "Connect this tab" on the "Connect an AI agent" page, then try again.
+2. Pick the project. If the user did not say which one, or how many items to label, ask once; otherwise label every unlabeled item.
+3. Call `get_project` and read the labeling mode, the class list and the label format. Class names are the only allowed values; read them literally and do not invent new ones.
+
+## Workflow
+
+1. `list_items` with `filter: "unlabeled"` and `limit: 20`.
+2. For each item, `get_item` and look at the image (or text). Decide the label using the rules below.
+3. Save with `set_labels` every 10-20 items so progress is kept if something stops. Check the "failed" list in the result and fix or skip those items.
+4. Repeat with the next page until the requested number is done or nothing is left. Items you saved are no longer "unlabeled", so start again from offset 0 unless you skipped some.
+
+## Rules
+
+- Use only the project's classes. If an item fits none of them, or you are unsure between two, skip it and note why.
+- Never change an item whose review state is "approved"; a person already confirmed it (the tool refuses anyway).
+- Do not overwrite an existing label unless the user asked you to, or the item is flagged "needs_fix".
+- Be consistent: the same kind of object gets the same class every time.
+- Coordinates are fractions (0-1) of the image width and height, measured from the top-left corner, even though the image you see may be downscaled.
+
+## By labeling mode
+
+- singleClassification: exactly one class per item.
+- multiClassification: every class that applies, at least one.
+- crossClassification: the item is a pair of files; choose the class that describes how the two relate.
+- boundingBox: one tight box per visible object of a listed class, including partly hidden ones; do not box background or objects of other classes. An image with nothing to box gets `{"boxes": []}`.
+- polygon: trace the outline of each object with enough points to follow its shape (usually 6-30), in order around the edge, without crossing lines.
+- keypoint: the classes are point names. Make one instance per object; leave out points you cannot place, and set `"visible": false` for a point that is hidden but whose position you can infer.
+- Segmentation projects cannot be labeled through these tools; tell the user.
+
+## Fixing flagged items
+
+`list_items` with `filter: "needs_fix"` returns items a reviewer sent back, with a note. Read the note, look at the item again, and save a corrected label. If the note asks for something the classes cannot express, skip the item and report it.
+
+## When you finish
+
+Tell the user how many labels you saved, how many items you skipped and why (group similar reasons), and any classes that seemed ambiguous. Suggest reviewing the AI suggestions on the project's "Review & stats" page in zae-labeler.

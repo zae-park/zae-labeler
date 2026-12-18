@@ -138,3 +138,52 @@ test('포트가 이미 쓰이면 다음 포트를 쓴다(여러 에이전트 앱
   await b.ready;
   assert.equal((await request(port + 1, { path: '/hello' })).status, 200);
 });
+
+test('작업 지침: MCP 프롬프트 목록·내용, 모든 도구 이름을 다룸', async (t) => {
+  const port = 48241;
+  const b = startBridge(port);
+  t.after(() => b.child.kill());
+  await b.ready;
+
+  const init = await b.rpc('initialize', { protocolVersion: '2025-06-18', clientInfo: { name: 'x' }, capabilities: {} });
+  assert.ok(init.result.capabilities.prompts, 'prompts 기능을 알림');
+  assert.match(init.result.instructions, /label_project/);
+
+  const list = await b.rpc('prompts/list', {});
+  assert.deepEqual(
+    list.result.prompts.map((p) => p.name),
+    ['label_project', 'fix_flagged'],
+  );
+
+  const got = await b.rpc('prompts/get', { name: 'label_project', arguments: { project: 'Pets', count: '30' } });
+  const text = got.result.messages[0].content.text;
+  assert.equal(got.result.messages[0].role, 'user');
+  assert.match(text, /^Label up to 30 unlabeled items in the project "Pets"\./);
+  for (const tool of ['list_projects', 'get_project', 'list_items', 'get_item', 'set_labels']) assert.ok(text.includes(tool), tool);
+  for (const mode of ['singleClassification', 'multiClassification', 'crossClassification', 'boundingBox', 'polygon', 'keypoint']) assert.ok(text.includes(mode), mode);
+
+  const all = await b.rpc('prompts/get', { name: 'label_project' });
+  assert.match(all.result.messages[0].content.text, /^Label all unlabeled items in a project/);
+  const fix = await b.rpc('prompts/get', { name: 'fix_flagged', arguments: { project: 'Pets' } });
+  assert.match(fix.result.messages[0].content.text, /needs_fix/);
+  const unknown = await b.rpc('prompts/get', { name: 'nope' });
+  assert.equal(unknown.error.code, -32602);
+});
+
+test('스킬: 저장소의 SKILL.md가 최신이고, --install-skill로 폴더에 설치', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const { execFileSync } = require('node:child_process');
+  const bin = path.join(__dirname, '..', 'bin', 'zae-labeler-agent.js');
+  const printed = execFileSync(process.execPath, [bin, '--print-skill'], { encoding: 'utf8' });
+  assert.match(printed, /^---\nname: zae-labeler\ndescription: .+\n---\n/);
+  const checkedIn = fs.readFileSync(path.join(__dirname, '..', 'skill', 'zae-labeler', 'SKILL.md'), 'utf8');
+  assert.equal(checkedIn, printed, 'skill/zae-labeler/SKILL.md를 --print-skill 출력으로 갱신하세요');
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'zl-skill-'));
+  const target = path.join(dir, 'skills', 'zae-labeler');
+  const out = execFileSync(process.execPath, [bin, '--install-skill', target], { encoding: 'utf8' });
+  assert.match(out, /Installed/);
+  assert.equal(fs.readFileSync(path.join(target, 'SKILL.md'), 'utf8'), printed);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

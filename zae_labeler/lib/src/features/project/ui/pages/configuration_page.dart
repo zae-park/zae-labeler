@@ -14,6 +14,7 @@ import '../../../../core/models/project/project_model.dart';
 import '../../../../platform_helpers/folder/folder_access.dart';
 import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
+import '../widgets/file_drop_area.dart';
 
 /// 프로젝트 생성/편집 페이지.
 /// - [project]가 null이면 새 프로젝트: 3단계(이름·모드 → 클래스 → 데이터)로 진행합니다.
@@ -52,7 +53,14 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
     final sections = [
       _BasicsSection(state: state, editor: _editor),
       _ClassesSection(state: state, editor: _editor),
-      _DataSection(state: state, editor: _editor),
+      FileDropArea(
+        enabled: !state.isBusy,
+        onDrop: (items) async {
+          final added = await _editor.addDropped(items);
+          if (mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+        },
+        child: _DataSection(state: state, editor: _editor),
+      ),
     ];
     final titles = [l.configPage_stepBasics, l.labeling_classes, l.configPage_stepData];
 
@@ -226,6 +234,8 @@ class _BasicsSection extends StatelessWidget {
     LabelingMode.singleClassSegmentation: Icons.brush_outlined,
     LabelingMode.multiClassSegmentation: Icons.palette_outlined,
     LabelingMode.boundingBox: Icons.crop_free,
+    LabelingMode.polygon: Icons.pentagon_outlined,
+    LabelingMode.keypoint: Icons.scatter_plot_outlined,
   };
 
   Future<void> _changeMode(BuildContext context, LabelingMode mode) async {
@@ -391,7 +401,10 @@ class _ClassesSectionState extends State<_ClassesSection> {
       LabelingMode.singleClassSegmentation,
       LabelingMode.multiClassSegmentation,
       LabelingMode.boundingBox,
+      LabelingMode.polygon,
+      LabelingMode.keypoint,
     }.contains(widget.state.project.mode);
+    final keypoint = widget.state.project.mode == LabelingMode.keypoint;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -401,8 +414,8 @@ class _ClassesSectionState extends State<_ClassesSection> {
           controller: _controller,
           focusNode: _focus,
           decoration: InputDecoration(
-            labelText: l.configPage_className,
-            helperText: l.configPage_classHint,
+            labelText: keypoint ? l.keypoint_nameLabel : l.configPage_className,
+            helperText: keypoint ? l.keypoint_nameHint : l.configPage_classHint,
             helperMaxLines: 2,
             suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add), onPressed: _submit),
           ),
@@ -626,6 +639,14 @@ class _DataSection extends ConsumerWidget {
                 Icon(Icons.upload_file_outlined, size: 40, color: theme.colorScheme.onSurfaceVariant),
                 const SizedBox(height: 8),
                 Text(l.configPage_noData, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+                if (kIsWeb) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l.data_dropHint,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
               ],
             ),
           )

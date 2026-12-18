@@ -9,11 +9,15 @@ import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helpe
 import '../ui/pages/sub_pages/bounding_box_labeling_page.dart';
 import '../ui/pages/sub_pages/classification_labeling_page.dart';
 import '../ui/pages/sub_pages/cross_classification_labeling_page.dart';
+import '../ui/pages/sub_pages/keypoint_labeling_page.dart';
+import '../ui/pages/sub_pages/polygon_labeling_page.dart';
 import '../ui/pages/sub_pages/segmentation_labeling_page.dart';
 import '../use_cases/label_use_cases.dart';
 import '../view_models/bounding_box_labeling_view_model.dart';
 import '../view_models/classification_labeling_view_model.dart';
+import '../view_models/keypoint_labeling_view_model.dart';
 import '../view_models/labeling_view_model.dart';
+import '../view_models/polygon_labeling_view_model.dart';
 import '../view_models/segmentation_labeling_view_model.dart';
 
 /// 라벨링 VM 생성에 필요한 의존성 묶음.
@@ -66,10 +70,22 @@ final _boundingBox = LabelingModeSpec<BoundingBoxLabelingViewModel>(
   page: (vm) => BoundingBoxLabelingPage(viewModel: vm),
 );
 
+final _polygon = LabelingModeSpec<PolygonLabelingViewModel>(
+  create: (d) => PolygonLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files),
+  page: (vm) => PolygonLabelingPage(viewModel: vm),
+);
+
+final _keypoint = LabelingModeSpec<KeypointLabelingViewModel>(
+  create: (d) => KeypointLabelingViewModel(project: d.project, storageHelper: d.storageHelper, labelUseCases: d.labelUseCases, files: d.files),
+  page: (vm) => KeypointLabelingPage(viewModel: vm),
+);
+
 /// 모드 → spec. 모든 모드 분기는 여기 한 곳에서만 일어납니다.
 LabelingModeSpec labelingModeSpecFor(LabelingMode mode) => switch (mode) {
   LabelingMode.singleClassification || LabelingMode.multiClassification => _classification,
   LabelingMode.crossClassification => _crossClassification,
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => _segmentation,
   LabelingMode.boundingBox => _boundingBox,
+  LabelingMode.polygon => _polygon,
+  LabelingMode.keypoint => _keypoint,
 };

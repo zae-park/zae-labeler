@@ -636,7 +636,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '항목마다 한 줄(바운딩 박스는 상자마다). 엑셀에서 열립니다.';
+  String get fmt_csv_desc => '항목마다 한 줄(상자·다각형·객체 모드는 도형마다). 엑셀에서 열립니다.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -672,7 +672,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 바운딩 박스는 상자.';
+  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 그 밖에는 상자·다각형·키포인트.';
 
   @override
   String get sync_title => '클라우드 동기화';
@@ -819,7 +819,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_yolo => 'YOLO';
 
   @override
-  String get fmt_yolo_desc => '이미지마다 .txt(클래스 번호와 상자 중심·크기 비율)와 classes.txt.';
+  String get fmt_yolo_desc =>
+      '이미지마다 .txt(상자, 다각형은 YOLO-seg, 키포인트는 YOLO-pose)와 classes.txt.';
 
   @override
   String get bbox_boxes => '상자';
@@ -1075,4 +1076,254 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_clear => '지우기';
+
+  @override
+  String get data_dropHere => '놓으면 데이터에 추가합니다';
+
+  @override
+  String get data_dropHint => '파일이나 폴더를 여기로 끌어다 놓아도 됩니다.';
+
+  @override
+  String get predict_import => '예측 결과 가져오기';
+
+  @override
+  String get predict_formats =>
+      '다른 모델이 만든 라벨(JSON, JSONL, CSV, COCO), 파일 이름으로 맞춤';
+
+  @override
+  String predict_found(int count) {
+    return '데이터와 맞는 예측: $count개';
+  }
+
+  @override
+  String predict_existing(int count) {
+    return '이미 라벨이 있는 항목: $count개';
+  }
+
+  @override
+  String get predict_overwrite => '기존 라벨도 바꾸기';
+
+  @override
+  String get predict_approvedKept =>
+      '가져온 라벨은 \"AI 제안\"으로 표시되어 검수할 수 있습니다. 확인한 라벨은 바꾸지 않습니다.';
+
+  @override
+  String predict_unmatched(int count) {
+    return '이 프로젝트에서 찾지 못한 이름: $count개';
+  }
+
+  @override
+  String predict_invalid(int count) {
+    return '읽을 수 없는 예측: $count개';
+  }
+
+  @override
+  String get predict_notFound => '찾지 못함';
+
+  @override
+  String get predict_nothing => '이 프로젝트 데이터와 맞는 예측이 없습니다.';
+
+  @override
+  String predict_importCount(int count) {
+    return '$count개 가져오기';
+  }
+
+  @override
+  String predict_done(int count) {
+    return '$count개를 AI 제안으로 가져왔습니다';
+  }
+
+  @override
+  String predict_failed(String error) {
+    return '파일을 읽지 못했습니다: $error';
+  }
+
+  @override
+  String get ai_autoLabel => 'AI 자동 라벨링';
+
+  @override
+  String get ai_keyLabel => 'Anthropic API 키';
+
+  @override
+  String get ai_keyHelp =>
+      'platform.claude.com에서 키를 만들 수 있습니다. 키는 이 브라우저에만 보관되고 로그아웃하면 지워집니다. 사용 요금은 키의 계정에 청구됩니다.';
+
+  @override
+  String get ai_privacy => '파일은 우리 서버를 거치지 않고 이 기기에서 Anthropic으로 바로 전송됩니다.';
+
+  @override
+  String get ai_model => '모델';
+
+  @override
+  String get ai_modelHint => 'Opus가 가장 정확하고, Haiku가 가장 저렴합니다.';
+
+  @override
+  String get ai_forgetKey => '키 지우기';
+
+  @override
+  String ai_scopeUnlabeled(int count) {
+    return '라벨 없는 항목 ($count개)';
+  }
+
+  @override
+  String ai_scopeAll(int count) {
+    return '승인되지 않은 모든 항목 ($count개) — 기존 라벨을 바꿉니다';
+  }
+
+  @override
+  String get ai_limit => '개수';
+
+  @override
+  String get ai_limitAll => '전체';
+
+  @override
+  String get ai_start => '시작';
+
+  @override
+  String get ai_stop => '멈추기';
+
+  @override
+  String ai_progress(int done, int total, int saved) {
+    return '$total개 중 $done개 처리 · $saved개 저장';
+  }
+
+  @override
+  String ai_failedCount(int count) {
+    return '$count개 실패';
+  }
+
+  @override
+  String ai_stopped(String error) {
+    return '멈춤: $error';
+  }
+
+  @override
+  String ai_finished(int count) {
+    return '$count개를 AI 제안으로 저장했습니다. 이 화면에서 검수하세요.';
+  }
+
+  @override
+  String get ai_nothing => '라벨링할 항목이 없습니다.';
+
+  @override
+  String get mode_polygon => '폴리곤';
+
+  @override
+  String get mode_desc_polygon => '객체의 윤곽을 다각형으로 따고 클래스를 붙입니다.';
+
+  @override
+  String get mode_keypoint => '키포인트';
+
+  @override
+  String get mode_desc_keypoint =>
+      '객체마다 이름 붙은 점(관절·랜드마크 등)을 찍습니다. 클래스가 점 이름입니다.';
+
+  @override
+  String get keypoint_nameLabel => '키포인트 이름';
+
+  @override
+  String get keypoint_nameHint =>
+      '점 이름을 순서대로 넣으세요(예: nose, left_eye, right_eye). 객체마다 하나씩 찍습니다.';
+
+  @override
+  String review_polygonsCount(int count) {
+    return '다각형 $count개';
+  }
+
+  @override
+  String get polygon_polygons => '다각형';
+
+  @override
+  String get polygon_hint =>
+      '클릭해 점 찍기 · 첫 점을 누르거나 Enter로 닫기 · 도형을 눌러 선택 · 점을 끌어 옮기기';
+
+  @override
+  String get polygon_noPolygons => '아직 다각형이 없습니다. 이미지를 클릭해 시작하세요.';
+
+  @override
+  String get polygon_clear => '다각형 모두 지우기';
+
+  @override
+  String get polygon_clearConfirm => '이 항목의 다각형을 모두 지울까요?';
+
+  @override
+  String get polygon_finish => '도형 닫기';
+
+  @override
+  String get polygon_cancel => '그리던 도형 취소';
+
+  @override
+  String polygon_points(int count) {
+    return '점 $count개';
+  }
+
+  @override
+  String get shortcut_finishPolygon => '그리던 도형 닫기';
+
+  @override
+  String get shortcut_polygonEsc => '그리던 도형 취소 또는 선택 해제';
+
+  @override
+  String get keypoint_hint =>
+      '점 이름을 고르고 이미지를 클릭 · 다음 빈 점이 자동으로 골라집니다 · 점을 끌어 옮기기';
+
+  @override
+  String keypoint_object(int n) {
+    return '객체 $n';
+  }
+
+  @override
+  String get keypoint_addObject => '새 객체';
+
+  @override
+  String get keypoint_deleteObject => '객체 지우기';
+
+  @override
+  String get keypoint_hidden => '가려짐';
+
+  @override
+  String keypoint_placed(int placed, int total) {
+    return '점 $placed/$total';
+  }
+
+  @override
+  String get keypoint_clear => '객체 모두 지우기';
+
+  @override
+  String get keypoint_clearConfirm => '이 항목의 객체를 모두 지울까요?';
+
+  @override
+  String get keypoint_noNames => '먼저 프로젝트 설정에서 키포인트 이름을 추가하세요.';
+
+  @override
+  String get shortcut_deletePoint => '선택한 점 지우기';
+
+  @override
+  String get shortcut_toggleHidden => '선택한 점의 가려짐 표시 바꾸기';
+
+  @override
+  String get shortcut_newObject => '새 객체 시작';
+
+  @override
+  String get shortcut_deletePolygon => '선택한 다각형 지우기';
+
+  @override
+  String get ai_defaultModel => 'AI 자동 라벨링 기본 모델';
+
+  @override
+  String get ai_keySaved => '이 브라우저에 API 키가 저장되어 있습니다';
+
+  @override
+  String get ai_keyNone => '저장된 API 키가 없습니다. 검수 화면에서 AI 자동 라벨링을 시작할 때 입력하세요.';
+
+  @override
+  String get agent_skillTitle => 'Claude Code 스킬 (선택)';
+
+  @override
+  String get agent_skillDesc =>
+      '라벨링 작업 지침을 Claude Code 스킬(~/.claude/skills/zae-labeler)로 설치해, Claude가 매번 같은 순서와 규칙으로 작업합니다. 터미널에서 실행:';
+
+  @override
+  String get agent_promptsHint =>
+      'MCP 프롬프트를 지원하는 에이전트에서는 \"label_project\", \"fix_flagged\"도 고를 수 있습니다(예: Claude Code의 /mcp__zae-labeler__label_project). 전체 라벨링 지침이 함께 전달됩니다.';
 }
