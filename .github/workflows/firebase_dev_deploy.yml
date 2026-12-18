@@ -35,6 +35,16 @@ jobs:
 
       - run: npm install -g firebase-tools
 
+      # dev 사이트가 아직 없으면 한 번 만든다 (Spark 요금제에서도 무료)
+      - name: Ensure dev hosting site
+        run: |
+          if ! firebase hosting:sites:get zae-labeler-dev --project zae-labeler >/dev/null 2>&1; then
+            firebase hosting:sites:create zae-labeler-dev --project zae-labeler --non-interactive
+          fi
+        working-directory: ./zae_labeler
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+
       - name: Firebase Deploy (dev)
         run: firebase deploy --only hosting:dev
         working-directory: ./zae_labeler
