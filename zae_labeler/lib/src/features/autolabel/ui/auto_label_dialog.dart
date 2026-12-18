@@ -173,7 +173,6 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           decoration: InputDecoration(
             labelText: l.ai_keyLabel,
             hintText: 'sk-ant-…',
-            border: const OutlineInputBorder(),
             suffixIcon: IconButton(
               icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
               onPressed: () => setState(() => _obscure = !_obscure),
@@ -195,16 +194,20 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
             ),
           ),
         const SizedBox(height: 12),
-        DropdownButtonFormField<String>(
-          initialValue: _model,
-          decoration: InputDecoration(labelText: l.ai_model, border: const OutlineInputBorder(), helperText: l.ai_modelHint),
-          items: [for (final m in autoLabelModels) DropdownMenuItem(value: m, child: Text(autoLabelModelName(m)))],
-          onChanged: (v) {
-            if (v == null) return;
-            setState(() => _model = v);
-            ref.read(autoLabelSettingsProvider.notifier).setModel(v);
+        Text(l.ai_model, style: Theme.of(context).textTheme.titleSmall),
+        const SizedBox(height: 8),
+        SegmentedButton<String>(
+          key: const Key('auto-label-model'),
+          showSelectedIcon: false,
+          segments: [for (final m in autoLabelModels) ButtonSegment(value: m, label: Text(autoLabelModelName(m).replaceFirst('Claude ', '')))],
+          selected: {_model},
+          onSelectionChanged: (v) {
+            setState(() => _model = v.first);
+            ref.read(autoLabelSettingsProvider.notifier).setModel(v.first);
           },
         ),
+        const SizedBox(height: 6),
+        Text(l.ai_modelHint, style: muted),
         const SizedBox(height: 12),
         if (_items == null)
           const LinearProgressIndicator()
@@ -221,19 +224,18 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
               ],
             ),
           ),
-          Row(
-            children: [
-              Text(l.ai_limit),
-              const SizedBox(width: 12),
-              DropdownButton<int?>(
-                value: _limit,
-                items: [
-                  for (final n in const [10, 20, 50, 100]) DropdownMenuItem(value: n, child: Text('$n')),
-                  DropdownMenuItem(value: null, child: Text(l.ai_limitAll)),
-                ],
-                onChanged: (v) => setState(() => _limit = v),
-              ),
+          const SizedBox(height: 4),
+          Text(l.ai_limit, style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 8),
+          SegmentedButton<int>(
+            key: const Key('auto-label-limit'),
+            showSelectedIcon: false,
+            segments: [
+              for (final n in const [10, 20, 50, 100]) ButtonSegment(value: n, label: Text('$n')),
+              ButtonSegment(value: 0, label: Text(l.ai_limitAll)),
             ],
+            selected: {_limit ?? 0},
+            onSelectionChanged: (v) => setState(() => _limit = v.first == 0 ? null : v.first),
           ),
         ],
         const SizedBox(height: 8),
