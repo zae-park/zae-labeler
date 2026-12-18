@@ -143,7 +143,7 @@ This structure balances separation of concerns and scalability, making each feat
 ## Web Hosting
 
 * 🔐 [https://zae-labeler.firebaseapp.com](https://zae-labeler.firebaseapp.com) → secure, login required
-* 🧪 [https://zae-park.github.io/zae-labeler/](https://zae-park.github.io/zae-labeler/) → guest access for demo
+* 🧪 [https://zae-labeler-dev.web.app](https://zae-labeler-dev.web.app) → development build (mirror: [https://zae-park.github.io/zae-labeler/](https://zae-park.github.io/zae-labeler/))
 
 ---
 

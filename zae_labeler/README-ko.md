@@ -88,8 +88,8 @@ Firebase Authentication을 통해 로그인 기능을 제공합니다. 현재 �
 - **Production (Firebase Hosting)**
   회원 로그인 필요: [https://zae-labeler.firebaseapp.com](https://zae-labeler.firebaseapp.com)
 
-- **Development (GitHub Pages)**
-  비회원/Dev 보조용: [https://zae-park.github.io/zae-labeler/](https://zae-park.github.io/zae-labeler/)
+- **Development (Firebase Hosting)**
+  개발(dev) 버전: [https://zae-labeler-dev.web.app](https://zae-labeler-dev.web.app) (GitHub Pages 사본: [https://zae-park.github.io/zae-labeler/](https://zae-park.github.io/zae-labeler/))
 
 ---
 

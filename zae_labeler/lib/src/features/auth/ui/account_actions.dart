@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
-import '../../../../env.dart';
 import '../../../core/di/providers.dart';
 import '../providers/auth_provider.dart';
 import '../session/session_policy.dart';
@@ -53,7 +52,7 @@ Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
 }
 
 /// 로그아웃 확인 후 로그아웃합니다. "이 기기의 프로젝트 지우기"를 고르면 먼저 올리고 지웁니다.
-/// 운영 빌드는 로그인 화면으로 돌아갑니다.
+/// 로그아웃하면 시작 화면으로 돌아갑니다.
 Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
   final l = context.l10n;
   final session = ref.read(sessionControllerProvider);
@@ -98,7 +97,7 @@ Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
     case SignOutResult.signedOut:
       break;
   }
-  if (isProd && context.mounted) Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
+  if (context.mounted) Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
 }
 
 /// 계정 아바타: 로그인했으면 이름 첫 글자, 아니면 사람 아이콘.
@@ -125,7 +124,7 @@ class AccountAvatar extends StatelessWidget {
   }
 }
 
-enum _AccountAction { signIn, signOut, settings, help }
+enum _AccountAction { signOut, settings, help }
 
 /// 앱바 오른쪽 계정 메뉴: 로그인 상태, 로그인/로그아웃, 설정, 도움말.
 class AccountMenuButton extends ConsumerWidget {
@@ -139,13 +138,11 @@ class AccountMenuButton extends ConsumerWidget {
     final l = context.l10n;
     final auth = ref.watch(authProvider);
     final theme = Theme.of(context);
-    return PopupMenuButton<_AccountAction>(
+    final menu = PopupMenuButton<_AccountAction>(
       tooltip: l.account_menu,
       icon: AccountAvatar(auth: auth),
       onSelected: (action) async {
         switch (action) {
-          case _AccountAction.signIn:
-            await showSignInDialog(context, ref);
           case _AccountAction.signOut:
             await confirmSignOut(context, ref);
           case _AccountAction.settings:
@@ -165,15 +162,12 @@ class AccountMenuButton extends ConsumerWidget {
           ),
         ),
         const PopupMenuDivider(),
-        auth.isSignedIn
-            ? PopupMenuItem(
-                value: _AccountAction.signOut,
-                child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout), title: Text(l.account_signOut)),
-              )
-            : PopupMenuItem(
-                value: _AccountAction.signIn,
-                child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.login), title: Text(l.account_signIn)),
-              ),
+        // 로그인 전에는 앱바의 로그인 버튼을 씁니다.
+        if (auth.isSignedIn)
+          PopupMenuItem(
+            value: _AccountAction.signOut,
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout), title: Text(l.account_signOut)),
+          ),
         PopupMenuItem(
           value: _AccountAction.settings,
           child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.settings_outlined), title: Text(l.settings_title)),
@@ -182,6 +176,21 @@ class AccountMenuButton extends ConsumerWidget {
           value: _AccountAction.help,
           child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.help_outline), title: Text(l.settings_help)),
         ),
+      ],
+    );
+    if (auth.isSignedIn) return menu;
+    // 로그인 전: 메뉴 안에 숨기지 않고 바로 누를 수 있는 로그인 버튼
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FilledButton.tonalIcon(
+          key: const Key('appbar-sign-in'),
+          icon: const Icon(Icons.login, size: 18),
+          label: Text(l.account_signIn),
+          onPressed: () => showSignInDialog(context, ref),
+        ),
+        const SizedBox(width: 4),
+        menu,
       ],
     );
   }
