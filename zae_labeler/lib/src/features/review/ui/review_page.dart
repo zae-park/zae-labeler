@@ -522,7 +522,11 @@ class _ClassDistribution extends StatelessWidget {
   String _countText(AppLocalizations l, ClassStat c, bool instances) {
     final items = l.review_itemsCount(c.items);
     if (!instances) return items;
-    final n = project.mode == LabelingMode.boundingBox ? l.review_boxesCount(c.instances) : l.review_cellsCount(c.instances);
+    final n = switch (project.mode) {
+      LabelingMode.boundingBox => l.review_boxesCount(c.instances),
+      LabelingMode.polygon => l.review_polygonsCount(c.instances),
+      _ => l.review_cellsCount(c.instances),
+    };
     return '$items · $n';
   }
 }

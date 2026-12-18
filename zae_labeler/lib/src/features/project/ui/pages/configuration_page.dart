@@ -234,6 +234,8 @@ class _BasicsSection extends StatelessWidget {
     LabelingMode.singleClassSegmentation: Icons.brush_outlined,
     LabelingMode.multiClassSegmentation: Icons.palette_outlined,
     LabelingMode.boundingBox: Icons.crop_free,
+    LabelingMode.polygon: Icons.pentagon_outlined,
+    LabelingMode.keypoint: Icons.scatter_plot_outlined,
   };
 
   Future<void> _changeMode(BuildContext context, LabelingMode mode) async {
@@ -399,7 +401,10 @@ class _ClassesSectionState extends State<_ClassesSection> {
       LabelingMode.singleClassSegmentation,
       LabelingMode.multiClassSegmentation,
       LabelingMode.boundingBox,
+      LabelingMode.polygon,
+      LabelingMode.keypoint,
     }.contains(widget.state.project.mode);
+    final keypoint = widget.state.project.mode == LabelingMode.keypoint;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -409,8 +414,8 @@ class _ClassesSectionState extends State<_ClassesSection> {
           controller: _controller,
           focusNode: _focus,
           decoration: InputDecoration(
-            labelText: l.configPage_className,
-            helperText: l.configPage_classHint,
+            labelText: keypoint ? l.keypoint_nameLabel : l.configPage_className,
+            helperText: keypoint ? l.keypoint_nameHint : l.configPage_classHint,
             helperMaxLines: 2,
             suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add), onPressed: _submit),
           ),

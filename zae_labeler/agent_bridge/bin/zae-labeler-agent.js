@@ -56,6 +56,8 @@ const LABEL_FORMATS =
   'multiClassification {"classes": ["<class>", ...]}; ' +
   'crossClassification {"relation": "<one class>"} (item_id is a pair id); ' +
   'boundingBox {"boxes": [{"class": "<class>", "x": 0.1, "y": 0.2, "w": 0.3, "h": 0.4}]} with x, y = top-left corner and w, h = size, all as fractions (0-1) of the image width/height. ' +
+  'polygon {"polygons": [{"class": "<class>", "points": [[0.1, 0.2], [0.4, 0.2], [0.3, 0.6]]}]} with at least 3 [x, y] points per polygon, as fractions of the image width/height. ' +
+  'keypoint {"instances": [{"points": [{"name": "<keypoint name>", "x": 0.5, "y": 0.3, "visible": true}]}]} with one instance per object; the project classes are the keypoint names; leave out points you cannot place. ' +
   'Classes must be from the project class list. Segmentation projects cannot be labeled through this tool yet.';
 
 const TOOLS = [

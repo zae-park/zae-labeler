@@ -49,12 +49,12 @@ extension ExportFormatInfo on ExportFormat {
   bool supports(LabelingMode mode) => switch (this) {
     ExportFormat.appJson => true,
     ExportFormat.csv || ExportFormat.jsonl => mode != LabelingMode.singleClassSegmentation && mode != LabelingMode.multiClassSegmentation,
-    ExportFormat.yolo => mode == LabelingMode.boundingBox,
+    ExportFormat.yolo => mode == LabelingMode.boundingBox || mode == LabelingMode.polygon || mode == LabelingMode.keypoint,
     ExportFormat.oneHotCsv => mode == LabelingMode.singleClassification || mode == LabelingMode.multiClassification,
     ExportFormat.classFolders => mode == LabelingMode.singleClassification,
     ExportFormat.pairCsv => mode == LabelingMode.crossClassification,
     ExportFormat.maskPng => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation,
-    ExportFormat.coco => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation || mode == LabelingMode.boundingBox,
+    ExportFormat.coco => mode != LabelingMode.singleClassification && mode != LabelingMode.multiClassification && mode != LabelingMode.crossClassification,
   };
 
   /// 원본 데이터 파일이 반드시 필요한 형식(폴더에 파일을 넣음).
@@ -75,7 +75,7 @@ ExportFormat defaultExportFormat(LabelingMode mode) => switch (mode) {
   LabelingMode.singleClassification || LabelingMode.multiClassification => ExportFormat.csv,
   LabelingMode.crossClassification => ExportFormat.pairCsv,
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => ExportFormat.maskPng,
-  LabelingMode.boundingBox => ExportFormat.coco,
+  LabelingMode.boundingBox || LabelingMode.polygon || LabelingMode.keypoint => ExportFormat.coco,
 };
 
 class ExportOptions {
@@ -244,6 +244,8 @@ class LabelExporter {
   Future<Map<String, Uint8List>> _csv(bool labeledOnly) async {
     if (project.mode == LabelingMode.crossClassification) return _pairCsv(labeledOnly, fileName: 'labels.csv');
     if (project.mode == LabelingMode.boundingBox) return _boxCsv(labeledOnly);
+    if (project.mode == LabelingMode.polygon) return _polygonCsv(labeledOnly);
+    if (project.mode == LabelingMode.keypoint) return _keypointCsv(labeledOnly);
     final multi = project.mode == LabelingMode.multiClassification;
     return {
       'labels.csv': _csvBytes([
@@ -261,6 +263,24 @@ class LabelExporter {
           jsonEncode({
             'file_name': nameOf(d.id),
             'boxes': [for (final b in _boxesOf(m)) b.toJson()],
+          }),
+        );
+      }
+    } else if (project.mode == LabelingMode.polygon) {
+      for (final (d, m) in _items(labeledOnly)) {
+        lines.add(
+          jsonEncode({
+            'file_name': nameOf(d.id),
+            'polygons': [for (final g in _polygonsOf(m)) g.toJson()],
+          }),
+        );
+      }
+    } else if (project.mode == LabelingMode.keypoint) {
+      for (final (d, m) in _items(labeledOnly)) {
+        lines.add(
+          jsonEncode({
+            'file_name': nameOf(d.id),
+            'instances': [for (final i in _instancesOf(m)) i.toJson()],
           }),
         );
       }
@@ -393,6 +413,8 @@ class LabelExporter {
 
   Future<Map<String, Uint8List>> _coco(bool labeledOnly) async {
     if (project.mode == LabelingMode.boundingBox) return _cocoBoxes(labeledOnly);
+    if (project.mode == LabelingMode.polygon) return _cocoPolygons(labeledOnly);
+    if (project.mode == LabelingMode.keypoint) return _cocoKeypoints(labeledOnly);
     final images = <Map<String, dynamic>>[];
     final annotations = <Map<String, dynamic>>[];
     var imageId = 0;
@@ -460,12 +482,15 @@ class LabelExporter {
 
   static List<BoundingBox> _boxesOf(LabelModel? m) => m is BoundingBoxLabelModel ? m.boxes : const [];
 
-  /// 클래스 번호(0부터): 프로젝트 클래스 순서, 프로젝트에 없는 클래스는 뒤에.
+  static List<PolygonShape> _polygonsOf(LabelModel? m) => m is PolygonLabelModel ? m.polygons.where((g) => g.isValid).toList() : const [];
+  static List<KeypointInstance> _instancesOf(LabelModel? m) => m is KeypointLabelModel ? m.instances.where((i) => !i.isEmpty).toList() : const [];
+
+  /// 클래스 번호(0부터): 프로젝트 클래스 순서, 프로젝트에 없는 클래스(상자·다각형)는 뒤에.
   late final List<String> _boxClasses = () {
     final list = [...project.classes];
     for (final m in labels.values) {
-      for (final b in _boxesOf(m)) {
-        if (!list.contains(b.classLabel)) list.add(b.classLabel);
+      for (final c in [for (final b in _boxesOf(m)) b.classLabel, for (final g in _polygonsOf(m)) g.classLabel]) {
+        if (!list.contains(c)) list.add(c);
       }
     }
     return list;
@@ -503,7 +528,10 @@ class LabelExporter {
   }
 
   /// YOLO: `labels/<이미지 이름>.txt`에 `클래스번호 cx cy w h`(비율, 소수 6자리) + `classes.txt`.
+  /// 폴리곤은 YOLO-seg(`클래스번호 x1 y1 x2 y2 ...`), 키포인트는 YOLO-pose(`0 cx cy w h x1 y1 v1 ...`).
   Map<String, Uint8List> _yolo(bool labeledOnly) {
+    if (project.mode == LabelingMode.polygon) return _yoloSeg(labeledOnly);
+    if (project.mode == LabelingMode.keypoint) return _yoloPose(labeledOnly);
     final out = <String, Uint8List>{};
     for (final (d, m) in _items(labeledOnly)) {
       final lines = [
@@ -550,6 +578,203 @@ class LabelExporter {
   }
 
   static num _round(double v) => (v * 100).roundToDouble() / 100;
+
+  static String _f6(double v) => v.toStringAsFixed(6);
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 폴리곤
+  // ───────────────────────────────────────────────────────────────────────────
+
+  /// 다각형마다 한 줄. points = `x1 y1;x2 y2;...` (이미지 크기를 알면 픽셀, 모르면 비율)
+  Future<Map<String, Uint8List>> _polygonCsv(bool labeledOnly) async {
+    final rows = <List<String>>[
+      ['file_name', 'class', 'points', 'image_width', 'image_height'],
+    ];
+    for (final (d, m) in _items(labeledOnly)) {
+      final size = await _imageSize(d);
+      final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
+      final sw = '${size?.$1 ?? ''}', sh = '${size?.$2 ?? ''}';
+      final polygons = _polygonsOf(m);
+      if (polygons.isEmpty) rows.add([nameOf(d.id), '', '', sw, sh]);
+      for (final g in polygons) {
+        final pts = size == null ? [for (final p in g.points) '${_f6(p.x)} ${_f6(p.y)}'] : [for (final p in g.points) '${_num(p.x * w)} ${_num(p.y * h)}'];
+        rows.add([nameOf(d.id), g.classLabel, pts.join(';'), sw, sh]);
+      }
+    }
+    return {'labels.csv': _csvBytes(rows)};
+  }
+
+  Map<String, Uint8List> _yoloSeg(bool labeledOnly) {
+    final out = <String, Uint8List>{};
+    for (final (d, m) in _items(labeledOnly)) {
+      final lines = [
+        for (final g in _polygonsOf(m)) '${_boxClasses.indexOf(g.classLabel)} ${[for (final p in g.points) '${_f6(p.x)} ${_f6(p.y)}'].join(' ')}',
+      ];
+      out['labels/${_stem(nameOf(d.id))}.txt'] = _text(lines.isEmpty ? '' : '${lines.join('\n')}\n');
+    }
+    out['classes.txt'] = _text('${_boxClasses.join('\n')}\n');
+    return out;
+  }
+
+  /// COCO: 다각형마다 segmentation [[x1, y1, x2, y2, ...]](픽셀), bbox, area(다각형 넓이).
+  Future<Map<String, Uint8List>> _cocoPolygons(bool labeledOnly) async {
+    final images = <Map<String, dynamic>>[];
+    final annotations = <Map<String, dynamic>>[];
+    var imageId = 0;
+    var annId = 0;
+    for (final (d, m) in _items(labeledOnly)) {
+      final size = await _imageSize(d);
+      final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
+      images.add({'id': ++imageId, 'file_name': nameOf(d.id), 'width': size?.$1 ?? 0, 'height': size?.$2 ?? 0});
+      for (final g in _polygonsOf(m)) {
+        final (l, t, r, b) = g.bounds;
+        annotations.add({
+          'id': ++annId,
+          'image_id': imageId,
+          'category_id': _boxClasses.indexOf(g.classLabel) + 1,
+          'segmentation': [
+            [
+              for (final p in g.points) ...[_round(p.x * w), _round(p.y * h)],
+            ],
+          ],
+          'bbox': [_round(l * w), _round(t * h), _round((r - l) * w), _round((b - t) * h)],
+          'area': _round(PolygonShape.areaOf(g.points, w, h)),
+          'iscrowd': 0,
+        });
+      }
+    }
+    return {
+      'annotations_coco.json': _text(
+        jsonEncode(
+          _cocoDoc(images, annotations, [
+            for (var i = 0; i < _boxClasses.length; i++) {'id': i + 1, 'name': _boxClasses[i], 'supercategory': ''},
+          ]),
+        ),
+      ),
+    };
+  }
+
+  Map<String, dynamic> _cocoDoc(List<Map<String, dynamic>> images, List<Map<String, dynamic>> annotations, List<Map<String, dynamic>> categories) => {
+    'info': {'description': project.name, 'date_created': _now.toIso8601String(), 'version': '1.0', 'contributor': 'ZAE Labeler'},
+    'images': images,
+    'annotations': annotations,
+    'categories': categories,
+  };
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // 키포인트 (클래스 = 키포인트 이름, 객체는 한 종류 "object")
+  // ───────────────────────────────────────────────────────────────────────────
+
+  /// COCO 가시성: 0 = 없음, 1 = 가려짐, 2 = 보임
+  static int _v(Keypoint? k) => k == null ? 0 : (k.visible ? 2 : 1);
+
+  /// 객체마다 한 줄: file_name, instance, <이름>_x, <이름>_y, <이름>_v, ..., image_width, image_height
+  Future<Map<String, Uint8List>> _keypointCsv(bool labeledOnly) async {
+    final names = project.classes;
+    final rows = <List<String>>[
+      [
+        'file_name',
+        'instance',
+        for (final n in names) ...['${n}_x', '${n}_y', '${n}_v'],
+        'image_width',
+        'image_height',
+      ],
+    ];
+    for (final (d, m) in _items(labeledOnly)) {
+      final size = await _imageSize(d);
+      final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
+      final sw = '${size?.$1 ?? ''}', sh = '${size?.$2 ?? ''}';
+      final instances = _instancesOf(m);
+      if (instances.isEmpty)
+        rows.add([
+          nameOf(d.id),
+          '',
+          for (final _ in names) ...['', '', '0'],
+          sw,
+          sh,
+        ]);
+      for (var i = 0; i < instances.length; i++) {
+        rows.add([
+          nameOf(d.id),
+          '${i + 1}',
+          for (final n in names)
+            if (instances[i][n] case final k?) ...[
+              size == null ? _f6(k.x) : _num(k.x * w),
+              size == null ? _f6(k.y) : _num(k.y * h),
+              '${_v(k)}',
+            ] else ...[
+              '',
+              '',
+              '0',
+            ],
+          sw,
+          sh,
+        ]);
+      }
+    }
+    return {'labels.csv': _csvBytes(rows)};
+  }
+
+  /// YOLO-pose: `0 cx cy w h x1 y1 v1 ...`(비율, 키포인트는 프로젝트 클래스 순서), classes.txt = object,
+  /// keypoints.txt = 키포인트 이름(데이터셋 yaml의 kpt_shape: [N, 3]).
+  Map<String, Uint8List> _yoloPose(bool labeledOnly) {
+    final names = project.classes;
+    final out = <String, Uint8List>{};
+    for (final (d, m) in _items(labeledOnly)) {
+      final lines = <String>[];
+      for (final inst in _instancesOf(m)) {
+        final (l, t, r, b) = inst.bounds!;
+        final kps = [
+          for (final n in names)
+            if (inst[n] case final k?) '${_f6(k.x)} ${_f6(k.y)} ${_v(k)}' else '0 0 0',
+        ];
+        lines.add('0 ${_f6((l + r) / 2)} ${_f6((t + b) / 2)} ${_f6(r - l)} ${_f6(b - t)} ${kps.join(' ')}');
+      }
+      out['labels/${_stem(nameOf(d.id))}.txt'] = _text(lines.isEmpty ? '' : '${lines.join('\n')}\n');
+    }
+    out['classes.txt'] = _text('object\n');
+    out['keypoints.txt'] = _text('${names.join('\n')}\n');
+    return out;
+  }
+
+  /// COCO keypoints: 카테고리 하나("object", keypoints = 이름 목록), 객체마다 keypoints [x, y, v, ...], bbox(점을 감싸는 상자).
+  Future<Map<String, Uint8List>> _cocoKeypoints(bool labeledOnly) async {
+    final names = project.classes;
+    final images = <Map<String, dynamic>>[];
+    final annotations = <Map<String, dynamic>>[];
+    var imageId = 0;
+    var annId = 0;
+    for (final (d, m) in _items(labeledOnly)) {
+      final size = await _imageSize(d);
+      final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
+      images.add({'id': ++imageId, 'file_name': nameOf(d.id), 'width': size?.$1 ?? 0, 'height': size?.$2 ?? 0});
+      for (final inst in _instancesOf(m)) {
+        final (l, t, r, b) = inst.bounds!;
+        annotations.add({
+          'id': ++annId,
+          'image_id': imageId,
+          'category_id': 1,
+          'keypoints': [
+            for (final n in names)
+              if (inst[n] case final k?) ...[_round(k.x * w), _round(k.y * h), _v(k)] else ...[0, 0, 0],
+          ],
+          'num_keypoints': inst.points.where((k) => names.contains(k.name)).length,
+          'bbox': [_round(l * w), _round(t * h), _round((r - l) * w), _round((b - t) * h)],
+          'area': _round((r - l) * w * (b - t) * h),
+          'iscrowd': 0,
+        });
+      }
+    }
+    return {
+      'annotations_coco.json': _text(
+        jsonEncode(
+          _cocoDoc(images, annotations, [
+            {'id': 1, 'name': 'object', 'supercategory': '', 'keypoints': names, 'skeleton': <List<int>>[]},
+          ]),
+        ),
+      ),
+    };
+  }
 
   static String _mimeOf(String name) => switch (name.split('.').last) {
     'csv' => 'text/csv',

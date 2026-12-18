@@ -314,7 +314,7 @@
     "fmt_appJson": "ZAE Labeler JSON",
     "fmt_appJson_desc": "App format with everything; can be imported again.",
     "fmt_csv": "CSV",
-    "fmt_csv_desc": "One row per item (per box for bounding boxes). Opens in Excel.",
+    "fmt_csv_desc": "One row per item (per box, polygon, or object for shape modes). Opens in Excel.",
     "fmt_jsonl": "JSON Lines",
     "fmt_jsonl_desc": "One item per line, handy for scripts.",
     "fmt_oneHotCsv": "One-hot CSV",
@@ -326,7 +326,7 @@
     "fmt_maskPng": "Mask PNG",
     "fmt_maskPng_desc": "Masks at the original image size; pixel value = class number (see classes.csv).",
     "fmt_coco": "COCO JSON",
-    "fmt_coco_desc": "COCO annotations: RLE masks for segmentation, boxes for bounding boxes.",
+    "fmt_coco_desc": "COCO annotations: RLE masks for segmentation, boxes, polygons, or keypoints.",
     "sync_title": "Cloud sync",
     "sync_desc": "Your work is always saved in this browser first. With sync on, changes are uploaded when you press Sync now, leave the labeling screen or switch away from the tab.",
     "sync_needSignIn": "Sign in to use cloud sync.",
@@ -398,7 +398,7 @@
     "mode_boundingBox": "Bounding box",
     "mode_desc_boundingBox": "Draw boxes around objects and give each a class.",
     "fmt_yolo": "YOLO",
-    "fmt_yolo_desc": "One .txt per image with class index and box center/size as ratios, plus classes.txt.",
+    "fmt_yolo_desc": "One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.",
     "bbox_boxes": "Boxes",
     "bbox_hint": "Drag to draw · click a box to select · drag a corner to resize",
     "bbox_noBoxes": "No boxes yet. Drag on the image to draw one.",
@@ -665,5 +665,66 @@
             }
         }
     },
-    "ai_nothing": "There is nothing to label."
+    "ai_nothing": "There is nothing to label.",
+    "mode_polygon": "Polygon",
+    "mode_desc_polygon": "Outline objects with polygons and give each a class.",
+    "mode_keypoint": "Keypoints",
+    "mode_desc_keypoint": "Place named points (e.g. joints, landmarks) on each object. The classes are the point names.",
+    "keypoint_nameLabel": "Keypoint name",
+    "keypoint_nameHint": "Add the point names in order, e.g. nose, left_eye, right_eye. Each object gets one of each.",
+    "review_polygonsCount": "{count, plural, =1{1 polygon} other{{count} polygons}}",
+    "@review_polygonsCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "polygon_polygons": "Polygons",
+    "polygon_hint": "Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it",
+    "polygon_noPolygons": "No polygons yet. Click on the image to start one.",
+    "polygon_clear": "Clear polygons",
+    "polygon_clearConfirm": "Remove every polygon on this item?",
+    "polygon_finish": "Close shape",
+    "polygon_cancel": "Cancel shape",
+    "polygon_points": "{count} points",
+    "@polygon_points": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "shortcut_finishPolygon": "Close the shape being drawn",
+    "shortcut_polygonEsc": "Cancel the shape being drawn, or deselect",
+    "keypoint_hint": "Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it",
+    "keypoint_object": "Object {n}",
+    "@keypoint_object": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "keypoint_addObject": "New object",
+    "keypoint_deleteObject": "Delete object",
+    "keypoint_hidden": "Hidden",
+    "keypoint_placed": "{placed}/{total} points",
+    "@keypoint_placed": {
+        "placeholders": {
+            "placed": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "keypoint_clear": "Clear objects",
+    "keypoint_clearConfirm": "Remove every object on this item?",
+    "keypoint_noNames": "Add keypoint names in the project settings first.",
+    "shortcut_deletePoint": "Delete the selected point",
+    "shortcut_toggleHidden": "Mark the selected point hidden / visible",
+    "shortcut_newObject": "Start a new object",
+    "shortcut_deletePolygon": "Delete the selected polygon"
 }

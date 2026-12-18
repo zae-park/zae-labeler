@@ -26,6 +26,10 @@ abstract class LabelInputMapper {
         return MultiSegmentationInputMapper();
       case LabelingMode.boundingBox:
         return BoundingBoxInputMapper();
+      case LabelingMode.polygon:
+        return PolygonInputMapper();
+      case LabelingMode.keypoint:
+        return KeypointInputMapper();
     }
   }
 }
@@ -91,5 +95,23 @@ class BoundingBoxInputMapper extends LabelInputMapper {
       throw ArgumentError('Expected Iterable<BoundingBox> for BoundingBox');
     }
     return BoundingBoxLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
+  }
+}
+
+/// 폴리곤: List<PolygonShape>
+class PolygonInputMapper extends LabelInputMapper {
+  @override
+  LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
+    if (labelData is! Iterable<PolygonShape>) throw ArgumentError('Expected Iterable<PolygonShape> for Polygon');
+    return PolygonLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
+  }
+}
+
+/// 키포인트: List<KeypointInstance>
+class KeypointInputMapper extends LabelInputMapper {
+  @override
+  LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
+    if (labelData is! Iterable<KeypointInstance>) throw ArgumentError('Expected Iterable<KeypointInstance> for Keypoint');
+    return KeypointLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
   }
 }

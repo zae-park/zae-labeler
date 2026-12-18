@@ -9,7 +9,7 @@
 //         [{"source": "a.jpg", "target": "b.jpg", "relation": "same"}]   (교차 분류)
 //   JSONL 한 줄에 위 객체 하나
 //   CSV   file,class   /  file,classes("cat;dog")  /  file,class,x,y,w,h (상자 하나에 한 줄)
-//   COCO  {"images", "annotations", "categories"} — 바운딩 박스 프로젝트(픽셀 좌표를 이미지 크기로 나눔)
+//   COCO  {"images", "annotations", "categories"} — 바운딩 박스·폴리곤(segmentation)·키포인트 프로젝트(픽셀 좌표를 이미지 크기로 나눔)
 import 'dart:convert';
 
 import '../../../core/models/label/label_model.dart';
@@ -220,6 +220,32 @@ class _PlanBuilder {
         return {
           'boxes': [for (final b in boxes) _box(b, width, height)],
         };
+      case LabelingMode.polygon:
+        final list = first(['polygons', 'objects', 'detections', 'label']);
+        if (list is! List) throw const AgentToolError('"polygons" must be a list.');
+        final scale = _Scale(_num(j['width'] ?? outer['width']), _num(j['height'] ?? outer['height']));
+        return {
+          'polygons': [
+            for (final g in list)
+              if (g is Map)
+                {'class': g['class'] ?? g['label'] ?? g['category'] ?? g['name'], 'points': scale.points(g['points'] ?? g['segmentation'] ?? g['polygon'])}
+              else
+                throw const AgentToolError('Each polygon must be an object.'),
+          ],
+        };
+      case LabelingMode.keypoint:
+        final list = first(['instances', 'objects', 'people', 'label']);
+        if (list is! List) throw const AgentToolError('"instances" must be a list.');
+        final scale = _Scale(_num(j['width'] ?? outer['width']), _num(j['height'] ?? outer['height']));
+        return {
+          'instances': [
+            for (final inst in list)
+              if (KeypointInstance.fromJson(inst) case final k?)
+                {'points': scale.keypoints(k)}
+              else
+                throw const AgentToolError('Each instance must be {"points": [{"name", "x", "y"}]} or {"<name>": [x, y], ...}.'),
+          ],
+        };
       case LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation:
         throw const AgentToolError('Segmentation predictions cannot be imported yet.');
     }
@@ -254,6 +280,51 @@ class _PlanBuilder {
   static double? _num(Object? v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v.trim()) : null);
 
   PredictionPlan build() => PredictionPlan(format: format, labels: labels, unmatched: unmatched, invalid: invalid);
+}
+
+/// 픽셀 좌표를 이미지 크기로 나눠 0~1로 맞춥니다. 항목 안의 좌표 중 하나라도 1보다 크면 모두 픽셀로 봅니다.
+class _Scale {
+  final double? width;
+  final double? height;
+  _Scale(this.width, this.height);
+
+  List<(double, double)> normalize(List<(double, double)> pts) {
+    if (!pts.any((p) => p.$1 > 1 || p.$2 > 1)) return pts;
+    final w = width, h = height;
+    if (w == null || h == null || w <= 0 || h <= 0) throw const AgentToolError('Pixel coordinates need the image "width" and "height".');
+    return [for (final (x, y) in pts) (x / w, y / h)];
+  }
+
+  /// [[x, y], ...] 또는 COCO식 [x1, y1, x2, y2, ...](한 겹 감싼 [[...]]도 받음).
+  List<List<double>> points(Object? raw) {
+    var list = raw;
+    if (list is List && list.length == 1 && list.first is List && (list.first as List).isNotEmpty && (list.first as List).first is num) list = list.first;
+    if (list is! List) throw const AgentToolError('A polygon needs "points".');
+    final pairs = <(double, double)>[];
+    if (list.isNotEmpty && list.first is num) {
+      for (var i = 0; i + 1 < list.length; i += 2) {
+        final x = list[i], y = list[i + 1];
+        if (x is! num || y is! num) throw const AgentToolError('Each point must be [x, y].');
+        pairs.add((x.toDouble(), y.toDouble()));
+      }
+    } else {
+      for (final p in list) {
+        final n = NormPoint.fromJson(p) ?? (throw const AgentToolError('Each point must be [x, y].'));
+        pairs.add((n.x, n.y));
+      }
+    }
+    return [
+      for (final (x, y) in normalize(pairs)) [x, y],
+    ];
+  }
+
+  /// 객체 하나의 키포인트(픽셀이면 이미지 크기로 나눔).
+  List<Map<String, dynamic>> keypoints(KeypointInstance inst) {
+    final pts = normalize([for (final k in inst.points) (k.x, k.y)]);
+    return [
+      for (var i = 0; i < pts.length; i++) {'name': inst.points[i].name, 'x': pts[i].$1, 'y': pts[i].$2, 'visible': inst.points[i].visible},
+    ];
+  }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -340,7 +411,11 @@ List<List<String>> parseCsv(String text, {String delimiter = ','}) {
 // ─────────────────────────────────────────────────────────────────────────────
 
 void _readCoco(_PlanBuilder b, Map<dynamic, dynamic> json) {
-  if (b.project.mode != LabelingMode.boundingBox) throw const PredictionFormatException('COCO files can be imported into bounding box projects only.');
+  if (b.project.mode == LabelingMode.polygon) return _readCocoPolygons(b, json);
+  if (b.project.mode == LabelingMode.keypoint) return _readCocoKeypoints(b, json);
+  if (b.project.mode != LabelingMode.boundingBox) {
+    throw const PredictionFormatException('COCO files can be imported into bounding box, polygon and keypoint projects only.');
+  }
   final categories = {
     for (final c in (json['categories'] as List?) ?? const [])
       if (c is Map) c['id']: '${c['name']}',
@@ -357,6 +432,54 @@ void _readCoco(_PlanBuilder b, Map<dynamic, dynamic> json) {
   for (final e in images.entries) {
     final im = e.value;
     b.addObject({'file': im['file_name'], 'width': im['width'], 'height': im['height'], 'boxes': boxes[e.key] ?? const []}, '${im['file_name']}');
+  }
+}
+
+Map<Object?, Map<dynamic, dynamic>> _cocoImages(Map<dynamic, dynamic> json) => {
+  for (final im in json['images'] as List)
+    if (im is Map) im['id']: im,
+};
+
+/// segmentation이 다각형 목록이면 다각형마다 하나(RLE 마스크는 건너뜀).
+void _readCocoPolygons(_PlanBuilder b, Map<dynamic, dynamic> json) {
+  final categories = {
+    for (final c in (json['categories'] as List?) ?? const [])
+      if (c is Map) c['id']: '${c['name']}',
+  };
+  final polygons = <Object?, List<Map<String, dynamic>>>{};
+  for (final a in json['annotations'] as List) {
+    if (a is! Map || a['segmentation'] is! List) continue;
+    for (final seg in a['segmentation'] as List) {
+      if (seg is List && seg.length >= 6) (polygons[a['image_id']] ??= []).add({'class': categories[a['category_id']] ?? '${a['category_id']}', 'points': seg});
+    }
+  }
+  for (final e in _cocoImages(json).entries) {
+    final im = e.value;
+    b.addObject({'file': im['file_name'], 'width': im['width'], 'height': im['height'], 'polygons': polygons[e.key] ?? const []}, '${im['file_name']}');
+  }
+}
+
+/// keypoints [x, y, v, ...]를 카테고리의 keypoints 이름 순서로 읽습니다(v = 0인 점은 없음).
+void _readCocoKeypoints(_PlanBuilder b, Map<dynamic, dynamic> json) {
+  final names = <Object?, List<String>>{
+    for (final c in (json['categories'] as List?) ?? const [])
+      if (c is Map && c['keypoints'] is List) c['id']: [for (final n in c['keypoints'] as List) '$n'],
+  };
+  final instances = <Object?, List<Map<String, dynamic>>>{};
+  for (final a in json['annotations'] as List) {
+    final kps = a is Map ? a['keypoints'] : null;
+    final kn = a is Map ? names[a['category_id']] : null;
+    if (kps is! List || kn == null) continue;
+    final pts = <Map<String, dynamic>>[];
+    for (var i = 0; i < kn.length && i * 3 + 2 < kps.length; i++) {
+      final v = kps[i * 3 + 2];
+      if (v is num && v > 0) pts.add({'name': kn[i], 'x': kps[i * 3], 'y': kps[i * 3 + 1], 'visible': v >= 2});
+    }
+    if (pts.isNotEmpty) (instances[a['image_id']] ??= []).add({'points': pts});
+  }
+  for (final e in _cocoImages(json).entries) {
+    final im = e.value;
+    b.addObject({'file': im['file_name'], 'width': im['width'], 'height': im['height'], 'instances': instances[e.key] ?? const []}, '${im['file_name']}');
   }
 }
 

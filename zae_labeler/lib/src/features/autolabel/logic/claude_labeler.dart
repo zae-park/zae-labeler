@@ -182,12 +182,20 @@ class ClaudeLabeler {
       'Draw a box around every object that belongs to one of the classes. '
           'Give each box in pixel coordinates of the image as you see it: x, y = top-left corner, w, h = width and height. '
           'Return an empty list if there is nothing to box.',
+    LabelingMode.polygon =>
+      'Outline every object that belongs to one of the classes with a polygon that follows its edge (at least 3 points, in order around the object). '
+          'Give each point as [x, y] in pixel coordinates of the image as you see it. Return an empty list if there is nothing to outline.',
+    LabelingMode.keypoint =>
+      'The classes are keypoint names. For every object in the image, give the keypoints you can place, each with its name and '
+          'x, y in pixel coordinates of the image as you see it. Set visible to false for a point that is hidden but whose position you can infer; '
+          'leave out points you cannot place. Return an empty list if there is no object.',
     LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => throw UnsupportedError('segmentation'),
   };
 
   /// 모드별 응답 스키마. 클래스는 enum으로 묶어 목록 밖의 값이 나오지 않게 합니다.
   static Map<String, dynamic> labelSchema(Project p) {
     final cls = {'type': 'string', 'enum': p.classes};
+    const num = {'type': 'number'};
     Map<String, dynamic> obj(Map<String, dynamic> props) => {
       'type': 'object',
       'properties': props,
@@ -203,12 +211,34 @@ class ClaudeLabeler {
       LabelingMode.boundingBox => obj({
         'boxes': {
           'type': 'array',
+          'items': obj({'class': cls, 'x': num, 'y': num, 'w': num, 'h': num}),
+        },
+      }),
+      LabelingMode.polygon => obj({
+        'polygons': {
+          'type': 'array',
           'items': obj({
             'class': cls,
-            'x': {'type': 'number'},
-            'y': {'type': 'number'},
-            'w': {'type': 'number'},
-            'h': {'type': 'number'},
+            'points': {
+              'type': 'array',
+              'items': {'type': 'array', 'items': num},
+            },
+          }),
+        },
+      }),
+      LabelingMode.keypoint => obj({
+        'instances': {
+          'type': 'array',
+          'items': obj({
+            'points': {
+              'type': 'array',
+              'items': obj({
+                'name': cls,
+                'x': num,
+                'y': num,
+                'visible': {'type': 'boolean'},
+              }),
+            },
           }),
         },
       }),
@@ -239,10 +269,37 @@ class ClaudeLabeler {
 
   /// 박스 픽셀 좌표 → 이미지 크기 대비 0~1(이미지 밖으로 나간 부분은 잘라 냄).
   static Map<String, dynamic> toCodecJson(Project p, Map<String, dynamic> out, List<AutoLabelFile> files) {
-    if (p.mode != LabelingMode.boundingBox) return out;
+    const spatial = {LabelingMode.boundingBox, LabelingMode.polygon, LabelingMode.keypoint};
+    if (!spatial.contains(p.mode)) return out;
     final img = files.where((f) => f.isImage).firstOrNull;
-    if (img == null) throw const ClaudeError(ClaudeErrorKind.other, 'Bounding boxes need an image.');
+    if (img == null) throw const ClaudeError(ClaudeErrorKind.other, 'This labeling mode needs an image.');
     final iw = img.width!.toDouble(), ih = img.height!.toDouble();
+    double fx(Object? v) => v is num && v.isFinite ? (v.toDouble() / iw).clamp(0.0, 1.0) : double.nan;
+    double fy(Object? v) => v is num && v.isFinite ? (v.toDouble() / ih).clamp(0.0, 1.0) : double.nan;
+    if (p.mode == LabelingMode.polygon) {
+      final polygons = <Map<String, dynamic>>[];
+      for (final g in (out['polygons'] as List? ?? const [])) {
+        if (g is! Map || g['points'] is! List) continue;
+        final pts = [
+          for (final pt in g['points'] as List)
+            if (pt is List && pt.length >= 2 && fx(pt[0]).isFinite && fy(pt[1]).isFinite) [fx(pt[0]), fy(pt[1])],
+        ];
+        if (pts.length >= 3) polygons.add({'class': g['class'], 'points': pts});
+      }
+      return {'polygons': polygons};
+    }
+    if (p.mode == LabelingMode.keypoint) {
+      final instances = <Map<String, dynamic>>[];
+      for (final inst in (out['instances'] as List? ?? const [])) {
+        if (inst is! Map || inst['points'] is! List) continue;
+        final pts = [
+          for (final k in inst['points'] as List)
+            if (k is Map && fx(k['x']).isFinite && fy(k['y']).isFinite) {'name': k['name'], 'x': fx(k['x']), 'y': fy(k['y']), 'visible': k['visible'] != false},
+        ];
+        if (pts.isNotEmpty) instances.add({'points': pts});
+      }
+      return {'instances': instances};
+    }
     final boxes = <Map<String, dynamic>>[];
     for (final b in (out['boxes'] as List? ?? const [])) {
       if (b is! Map) continue;
