@@ -36,7 +36,7 @@ void main() {
     dbName = 'zae_test_folders_$name';
     folder = await root.getDirectoryHandle(name, web.FileSystemGetDirectoryOptions(create: true)).toDart;
     await _write(folder, 'a.png', [1, 2, 3]);
-    await _write(folder, 'notes.txt', utf8.encode('skip'));
+    await _write(folder, 'notes.docx', utf8.encode('skip'));
     await _write(folder, '.hidden.png', [9]);
     final sub = await folder.getDirectoryHandle('sub', web.FileSystemGetDirectoryOptions(create: true)).toDart;
     await _write(sub, 'b.json', utf8.encode('{"k": 1}'));
