@@ -26,6 +26,9 @@ enum SaveState { idle, saving, saved, failed }
 ///
 /// 라벨 변경은 [commitLabel] 한 곳을 거치며, 메모리 반영 → 알림 → 저장(1회) 순서로 처리합니다.
 /// 생명주기(생성·초기화·dispose)는 Riverpod provider가 소유합니다(`labeling_providers.dart`).
+/// 라벨 변경 한 건(작업 이력용).
+typedef LabelChange = ({String itemId, String itemName, LabelStatus before, LabelStatus after});
+
 abstract class LabelingViewModel extends ChangeNotifier {
   final Project project;
   final LabelUseCases labelUseCases;
@@ -60,6 +63,12 @@ abstract class LabelingViewModel extends ChangeNotifier {
   }) : dataManager = dataManager ?? LabelingDataManager(project: project, storageHelper: storageHelper, files: files),
        inputMapper = inputMapper ?? LabelInputMapper.forMode(project.mode);
 
+  /// 라벨이 바뀔 때마다 불립니다(작업 이력용). 상태가 그대로 미완료면 부르지 않습니다.
+  void Function(LabelChange change)? onLabelChanged;
+
+  /// 진행 상황이 바뀌거나 화면을 열 때 불립니다(진행 추이 기록용).
+  void Function(int complete, int warning, int total)? onProgress;
+
   LabelingMode get mode => project.mode;
   bool get isInitialized => _initialized;
   bool get isDisposed => _disposed;
@@ -86,6 +95,7 @@ abstract class LabelingViewModel extends ChangeNotifier {
     await postInitialize();
     await _prepareCurrentRender();
     _initialized = true;
+    onProgress?.call(completeCount, warningCount, totalCount);
     notify();
   }
 
@@ -188,17 +198,31 @@ abstract class LabelingViewModel extends ChangeNotifier {
   /// 저장 실패는 예외로 던지지 않고 [saveState]에 남깁니다(화면에서 다시 시도).
   @protected
   Future<void> commitLabel(String dataId, LabelModel model, {String dataPath = ''}) async {
+    final previous = labelUseCases.statusOf(project, _labels[dataId]);
     _labels[dataId] = model;
+    final after = labelUseCases.statusOf(project, model);
     final before = _statuses[dataId];
     if (before != null) {
-      final after = labelUseCases.statusOf(project, model);
       _statuses[dataId] = after;
       if (after != before) {
         _counts[before] = (_counts[before] ?? 1) - 1;
         _counts[after] = (_counts[after] ?? 0) + 1;
       }
     }
+    if (!(previous == LabelStatus.incomplete && after == LabelStatus.incomplete)) {
+      onLabelChanged?.call((itemId: dataId, itemName: _nameFor(dataId), before: previous, after: after));
+    }
+    onProgress?.call(completeCount, warningCount, totalCount);
     await _save(dataId, model, dataPath);
+  }
+
+  String _nameFor(String dataId) {
+    if (dataId == currentItemId) return currentItemName;
+    try {
+      return dataManager.infoFor(dataId).fileName;
+    } catch (_) {
+      return dataId;
+    }
   }
 
   Future<void> _save(String dataId, LabelModel model, String dataPath) async {

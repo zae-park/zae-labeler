@@ -1536,4 +1536,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcut_itemBrowser => 'Browse items (search, filter)';
+
+  @override
+  String get activity_title => 'Activity';
+
+  @override
+  String get activity_open => 'View activity';
+
+  @override
+  String get activity_progress => 'Progress over time';
+
+  @override
+  String get activity_noProgress =>
+      'No progress recorded yet. It is recorded daily as you label.';
+
+  @override
+  String get activity_today => 'Today';
+
+  @override
+  String get activity_yesterday => 'Yesterday';
+
+  @override
+  String activity_todayDelta(int n) {
+    return '+$n today';
+  }
+
+  @override
+  String get activity_people => 'Contributors';
+
+  @override
+  String get activity_everyone => 'Everyone';
+
+  @override
+  String get activity_me => 'Me (this device)';
+
+  @override
+  String get activity_agent => 'PC agent';
+
+  @override
+  String get activity_unknownUser => 'Unknown user';
+
+  @override
+  String get activity_empty => 'No activity yet.';
+
+  @override
+  String get activity_loadMore => 'Load older activity';
+
+  @override
+  String activity_labeled(String name) {
+    return 'Labeled $name';
+  }
+
+  @override
+  String activity_cleared(String name) {
+    return 'Cleared label on $name';
+  }
+
+  @override
+  String activity_reviewApproved(String name) {
+    return 'Approved $name';
+  }
+
+  @override
+  String activity_reviewNeedsFix(String name) {
+    return 'Marked $name as needs fix';
+  }
+
+  @override
+  String activity_reviewAiSuggested(String name) {
+    return 'Marked $name as AI suggestion';
+  }
+
+  @override
+  String activity_reviewCleared(String name) {
+    return 'Cleared review mark on $name';
+  }
+
+  @override
+  String activity_items(int count) {
+    return '$count items';
+  }
+
+  @override
+  String activity_predictionsImported(int count) {
+    return 'Imported $count predictions';
+  }
+
+  @override
+  String activity_agentLabeled(int count) {
+    return 'Agent saved $count labels';
+  }
+
+  @override
+  String get activity_justNow => 'just now';
+
+  @override
+  String activity_minutesAgo(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String activity_hoursAgo(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String activity_daysAgo(int n) {
+    return '$n days ago';
+  }
+
+  @override
+  String activity_last(String when) {
+    return 'Last activity $when';
+  }
+
+  @override
+  String activity_lastBy(String when, String who) {
+    return 'Last activity $when · $who';
+  }
+
+  @override
+  String get activity_recent => 'Recent activity';
 }

@@ -790,5 +790,143 @@
             }
         }
     },
-    "shortcut_itemBrowser": "Browse items (search, filter)"
+    "shortcut_itemBrowser": "Browse items (search, filter)",
+    "activity_title": "Activity",
+    "activity_open": "View activity",
+    "activity_progress": "Progress over time",
+    "activity_noProgress": "No progress recorded yet. It is recorded daily as you label.",
+    "activity_today": "Today",
+    "activity_yesterday": "Yesterday",
+    "activity_todayDelta": "+{n} today",
+    "@activity_todayDelta": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_people": "Contributors",
+    "activity_everyone": "Everyone",
+    "activity_me": "Me (this device)",
+    "activity_agent": "PC agent",
+    "activity_unknownUser": "Unknown user",
+    "activity_empty": "No activity yet.",
+    "activity_loadMore": "Load older activity",
+    "activity_labeled": "Labeled {name}",
+    "@activity_labeled": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_cleared": "Cleared label on {name}",
+    "@activity_cleared": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewApproved": "Approved {name}",
+    "@activity_reviewApproved": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewNeedsFix": "Marked {name} as needs fix",
+    "@activity_reviewNeedsFix": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewAiSuggested": "Marked {name} as AI suggestion",
+    "@activity_reviewAiSuggested": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewCleared": "Cleared review mark on {name}",
+    "@activity_reviewCleared": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_items": "{count} items",
+    "@activity_items": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_predictionsImported": "Imported {count} predictions",
+    "@activity_predictionsImported": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_agentLabeled": "Agent saved {count} labels",
+    "@activity_agentLabeled": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_justNow": "just now",
+    "activity_minutesAgo": "{n} min ago",
+    "@activity_minutesAgo": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_hoursAgo": "{n} h ago",
+    "@activity_hoursAgo": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_daysAgo": "{n} days ago",
+    "@activity_daysAgo": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_last": "Last activity {when}",
+    "@activity_last": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_lastBy": "Last activity {when} · {who}",
+    "@activity_lastBy": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            },
+            "who": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_recent": "Recent activity"
 }

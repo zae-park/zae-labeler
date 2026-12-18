@@ -5,7 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
+import '../../activity/activity_event.dart';
+import '../../activity/activity_providers.dart';
 import '../../settings/providers/labeling_prefs_provider.dart';
 import '../../sync/cloud_sync_provider.dart';
 import '../modes/labeling_mode_registry.dart';
@@ -25,10 +28,23 @@ final labelingViewModelProvider = FutureProvider.autoDispose.family<LabelingView
     files: ref.watch(localFileStoreProvider),
   );
   final vm = labelingModeSpecFor(project.mode).createViewModel(deps)..autoAdvance = ref.read(autoAdvanceProvider);
+  // 작업 이력·진행 추이 기록
+  final activity = ref.read(activityLogProvider);
+  vm.onLabelChanged = (c) => activity.record(
+    project.id,
+    ActivityEvent.create(
+      actor: ref.read(activityActorProvider),
+      type: c.after == LabelStatus.incomplete ? ActivityType.cleared : ActivityType.labeled,
+      itemId: c.itemId,
+      itemName: c.itemName,
+    ),
+  );
+  vm.onProgress = (complete, warning, total) => activity.recordProgress(project.id, complete: complete, warning: warning, total: total);
   // 화면을 나가면(provider 해제) 이 프로젝트의 바뀐 라벨을 클라우드에 올립니다(동기화가 켜져 있을 때만).
   final sync = trySyncNotifier(ref);
   ref.onDispose(() {
     vm.dispose();
+    activity.flush();
     // dispose 도중에는 다른 provider를 건드릴 수 없으므로 다음 틱에 요청합니다.
     if (sync != null) scheduleMicrotask(() => sync.syncProject(project.id));
   });

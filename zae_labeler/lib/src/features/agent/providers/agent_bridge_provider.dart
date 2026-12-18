@@ -9,6 +9,8 @@ import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
+import '../../activity/activity_event.dart';
+import '../../activity/activity_providers.dart';
 import '../../project/providers/project_providers.dart';
 import '../../review/providers/review_providers.dart';
 import '../bridge/agent_bridge_transport.dart';
@@ -67,6 +69,8 @@ final agentToolHandlerProvider = Provider<AgentToolHandler>((ref) {
     downscale: (bytes, mime) => transport.downscaleImage(bytes, mime),
     markReview: (projectId, marks) => ref.read(projectListProvider.notifier).setReviewMarks(projectId, marks),
     onLabelsChanged: (projectId) {
+      // 작업자는 사람이 아니라 연결된 에이전트로 남깁니다.
+      ref.read(activityLogProvider).record(projectId, ActivityEvent.create(actor: ActivityActor.agent, type: ActivityType.agentLabeled));
       ref.invalidate(projectSummaryProvider(projectId));
       ref.invalidate(reviewLabelsProvider(projectId));
     },

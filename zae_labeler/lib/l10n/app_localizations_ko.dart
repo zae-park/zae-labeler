@@ -1464,4 +1464,124 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shortcut_itemBrowser => '항목 찾기 (검색·필터)';
+
+  @override
+  String get activity_title => '작업 이력';
+
+  @override
+  String get activity_open => '작업 이력 보기';
+
+  @override
+  String get activity_progress => '진행 추이';
+
+  @override
+  String get activity_noProgress => '아직 기록된 진행 상황이 없습니다. 라벨링을 하면 날마다 기록됩니다.';
+
+  @override
+  String get activity_today => '오늘';
+
+  @override
+  String get activity_yesterday => '어제';
+
+  @override
+  String activity_todayDelta(int n) {
+    return '오늘 +$n';
+  }
+
+  @override
+  String get activity_people => '작업자';
+
+  @override
+  String get activity_everyone => '모두';
+
+  @override
+  String get activity_me => '나 (이 기기)';
+
+  @override
+  String get activity_agent => 'PC 에이전트';
+
+  @override
+  String get activity_unknownUser => '알 수 없는 사용자';
+
+  @override
+  String get activity_empty => '아직 작업 이력이 없습니다.';
+
+  @override
+  String get activity_loadMore => '이전 기록 더 보기';
+
+  @override
+  String activity_labeled(String name) {
+    return '$name 라벨링';
+  }
+
+  @override
+  String activity_cleared(String name) {
+    return '$name 라벨 지움';
+  }
+
+  @override
+  String activity_reviewApproved(String name) {
+    return '$name 확인';
+  }
+
+  @override
+  String activity_reviewNeedsFix(String name) {
+    return '$name 수정 필요';
+  }
+
+  @override
+  String activity_reviewAiSuggested(String name) {
+    return '$name AI 제안 표시';
+  }
+
+  @override
+  String activity_reviewCleared(String name) {
+    return '$name 검수 표시 지움';
+  }
+
+  @override
+  String activity_items(int count) {
+    return '항목 $count개';
+  }
+
+  @override
+  String activity_predictionsImported(int count) {
+    return '예측 결과 $count개 가져옴';
+  }
+
+  @override
+  String activity_agentLabeled(int count) {
+    return '에이전트가 라벨 $count건 저장';
+  }
+
+  @override
+  String get activity_justNow => '방금';
+
+  @override
+  String activity_minutesAgo(int n) {
+    return '$n분 전';
+  }
+
+  @override
+  String activity_hoursAgo(int n) {
+    return '$n시간 전';
+  }
+
+  @override
+  String activity_daysAgo(int n) {
+    return '$n일 전';
+  }
+
+  @override
+  String activity_last(String when) {
+    return '최근 작업 $when';
+  }
+
+  @override
+  String activity_lastBy(String when, String who) {
+    return '최근 작업 $when · $who';
+  }
+
+  @override
+  String get activity_recent => '최근 작업';
 }
