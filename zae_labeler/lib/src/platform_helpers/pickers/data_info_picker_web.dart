@@ -17,7 +17,7 @@ import 'data_info_picker_interface.dart';
 class PlatformDataInfoPicker implements DataInfoPicker {
   PlatformDataInfoPicker();
 
-  static const _allowExts = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'json'];
+  static const _allowExts = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'json', 'txt', 'md'];
 
   @override
   Future<List<DataInfo>> pick() async {
@@ -38,12 +38,14 @@ class PlatformDataInfoPicker implements DataInfoPicker {
       final ct = mime.lookupMimeType(f.name, headerBytes: bytes) ?? 'application/octet-stream';
       final isJson = ct.contains('json') || f.name.toLowerCase().endsWith('.json');
       final isImage = ct.startsWith('image/');
-      if (!isJson && !isImage) {
+      final lower = f.name.toLowerCase();
+      final isText = lower.endsWith('.txt') || lower.endsWith('.md');
+      if (!isJson && !isImage && !isText) {
         debugPrint('⚠️ [Picker.web] unsupported mime=$ct for ${f.name}, skip.');
         continue;
       }
 
-      final mimeType = isJson ? 'application/json' : ct;
+      final mimeType = isJson ? 'application/json' : (isText ? (lower.endsWith('.md') ? 'text/markdown' : 'text/plain') : ct);
       out.add(DataInfo.create(fileName: f.name, filePath: null, mimeType: mimeType, base64Content: 'data:$mimeType;base64,${base64Encode(bytes)}'));
     }
 

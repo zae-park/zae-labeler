@@ -8,6 +8,7 @@ import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 
 import 'image_viewer.dart';
 import 'object_viewer.dart';
+import 'text_viewer.dart';
 import 'time_series_viewer.dart';
 
 class ViewerBuilder extends StatelessWidget {
@@ -60,6 +61,9 @@ class ViewerBuilder extends StatelessWidget {
         }
         // 2) fallback: 기존 동작 유지
         return ImageViewer.fromUnifiedData(data);
+
+      case FileType.text:
+        return TextDataViewer(text: data.textData ?? (source is String ? source as String : ''));
 
       default:
         return Center(child: Text(context.l10n.viewer_unsupported));

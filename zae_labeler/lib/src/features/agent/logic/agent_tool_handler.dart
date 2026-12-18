@@ -13,6 +13,7 @@ import '../../../core/models/data/file_type.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../utils/cross_pairing.dart';
+import '../../data/services/unified_data_decoder.dart' show decodeText;
 import '../../label/use_cases/label_use_cases.dart';
 import '../../review/logic/project_stats.dart';
 import 'label_codec.dart';
@@ -191,7 +192,16 @@ class AgentToolHandler {
         }
         final label = entry['label'];
         if (label is! Map) throw const AgentToolError('label must be an object.');
-        final model = codec.build(itemId, Map<String, dynamic>.from(label));
+        String? text;
+        final info = infos[itemId];
+        if (p.mode == LabelingMode.textSpan && info != null) {
+          try {
+            text = decodeText(await readBytes(info));
+          } catch (_) {
+            text = null; // 내용을 못 읽으면 start/end만 받음
+          }
+        }
+        final model = codec.build(itemId, Map<String, dynamic>.from(label), text: text);
         await labels.save(projectId: p.id, dataId: itemId, dataPath: infos[itemId]?.filePath ?? '', model: model);
         saved.add(itemId);
       } on AgentToolError catch (e) {
@@ -254,7 +264,7 @@ class AgentToolHandler {
       ];
     }
     const maxChars = 20000;
-    final text = utf8.decode(bytes, allowMalformed: true);
+    final text = decodeText(bytes);
     return [
       {
         'type': 'text',

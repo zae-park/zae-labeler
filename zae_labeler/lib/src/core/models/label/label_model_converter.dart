@@ -8,6 +8,7 @@ import 'segmentation_label_model.dart';
 import 'bounding_box_label_model.dart';
 import 'polygon_label_model.dart';
 import 'keypoint_label_model.dart';
+import 'text_span_label_model.dart';
 
 /// ✅ LabelModelConverter
 /// - 모델 ↔ JSON 변환을 담당 (레거시 입력도 안전하게 수용)
@@ -66,6 +67,9 @@ class LabelModelConverter {
 
       case LabelingMode.keypoint:
         return KeypointLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
+
+      case LabelingMode.textSpan:
+        return TextSpanLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
     }
   }
 

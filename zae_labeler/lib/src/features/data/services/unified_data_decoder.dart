@@ -16,6 +16,7 @@ FileType inferFileType(DataInfo info) {
   if (mime.startsWith('image/') || const ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'].contains(ext)) return FileType.image;
   if (mime == 'text/csv' || ext == '.csv') return FileType.series;
   if (mime.contains('json') || ext == '.json') return FileType.object;
+  if (mime == 'text/plain' || mime == 'text/markdown' || const ['.txt', '.md', '.text'].contains(ext)) return FileType.text;
   return FileType.unsupported;
 }
 
@@ -46,6 +47,8 @@ UnifiedData decodeUnifiedData(DataInfo info, Uint8List bytes) {
       return UnifiedData(dataInfo: info, fileType: FileType.series, seriesData: parseCsvToSeries(utf8.decode(bytes, allowMalformed: true)));
     case FileType.object:
       return UnifiedData(dataInfo: info, fileType: FileType.object, objectData: parseJsonObject(utf8.decode(bytes, allowMalformed: true)));
+    case FileType.text:
+      return UnifiedData.fromText(info: info, text: decodeText(bytes));
     case FileType.unsupported:
       return UnifiedData(dataInfo: info, fileType: FileType.unsupported);
   }
@@ -60,9 +63,18 @@ UnifiedData emptyUnifiedData(DataInfo info) {
       return UnifiedData(dataInfo: info, fileType: FileType.series, seriesData: const <double>[]);
     case FileType.object:
       return UnifiedData(dataInfo: info, fileType: FileType.object, objectData: <String, dynamic>{});
+    case FileType.text:
+      return UnifiedData.fromText(info: info, text: '');
     case FileType.unsupported:
       return UnifiedData(dataInfo: info, fileType: FileType.unsupported);
   }
+}
+
+/// UTF-8 텍스트로 읽습니다(BOM 제거, 줄바꿈은 \n으로 통일 — 글자 위치가 기기마다 같도록).
+String decodeText(Uint8List bytes) {
+  var t = utf8.decode(bytes, allowMalformed: true);
+  if (t.startsWith('\uFEFF')) t = t.substring(1);
+  return t.replaceAll('\r\n', '\n').replaceAll('\r', '\n');
 }
 
 /// 숫자만 뽑아 한 줄 시계열로 만듭니다(줄바꿈·쉼표 구분).

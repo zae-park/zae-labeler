@@ -1433,4 +1433,46 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get agent_promptsHint =>
       'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.';
+
+  @override
+  String get fileType_text => 'Text';
+
+  @override
+  String get mode_textSpan => 'Text spans (NER)';
+
+  @override
+  String get mode_desc_textSpan =>
+      'Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).';
+
+  @override
+  String get textSpan_notText =>
+      'This item is not a text file. Text span labeling works with .txt and .md files.';
+
+  @override
+  String get textSpan_hint =>
+      'Drag over words in the text, then click a class (or press 1–9 / Enter). Click a tagged span to select it; click another class to change it or press Delete to remove it.';
+
+  @override
+  String get textSpan_delete => 'Delete span';
+
+  @override
+  String get textSpan_clear => 'Clear spans';
+
+  @override
+  String get textSpan_clearConfirm => 'Remove every span on this item?';
+
+  @override
+  String textSpan_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spans',
+      one: '1 span',
+      zero: 'No spans yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get shortcut_tagSpan => 'Tag the selected words';
 }

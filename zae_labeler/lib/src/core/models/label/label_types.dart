@@ -33,7 +33,10 @@ enum LabelingMode {
   polygon,
 
   /// 자세·랜드마크: 객체마다 이름 붙은 점들(클래스 = 키포인트 이름)
-  keypoint;
+  keypoint,
+
+  /// 텍스트 구간(개체명): 텍스트에서 구간을 골라 클래스를 붙임
+  textSpan;
 
   String get displayName {
     switch (this) {
@@ -53,6 +56,8 @@ enum LabelingMode {
         return 'Polygon';
       case LabelingMode.keypoint:
         return 'Keypoint';
+      case LabelingMode.textSpan:
+        return 'Text Span';
     }
   }
 }

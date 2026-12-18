@@ -1,5 +1,5 @@
 /// 파일 종류(콘텐츠 파싱 전략 결정용)
-enum FileType { series, object, image, unsupported }
+enum FileType { series, object, image, text, unsupported }
 
 extension FileTypeX on FileType {
   /// 경로/URL/파일명에서 확장자를 추출한다.
@@ -39,7 +39,8 @@ extension FileTypeX on FileType {
     // 일반 케이스
     if (lower == 'csv') return FileType.series;
     if (lower == 'json') return FileType.object;
-    if (lower == 'png' || lower == 'jpg' || lower == 'jpeg') return FileType.image;
+    if (lower == 'png' || lower == 'jpg' || lower == 'jpeg' || lower == 'webp' || lower == 'gif' || lower == 'bmp') return FileType.image;
+    if (lower == 'txt' || lower == 'md' || lower == 'text') return FileType.text;
 
     // 선택: 변형 포맷 대응
     if (lower == 'jsonl' || lower == 'ndjson') return FileType.series; // 레코드 스트림
@@ -59,6 +60,7 @@ extension FileTypeX on FileType {
     if (m == 'application/json' || m.endsWith('+json')) return FileType.object;
     if (m == 'text/csv') return FileType.series;
     if (m.startsWith('image/')) return FileType.image;
+    if (m == 'text/plain' || m == 'text/markdown') return FileType.text;
     return FileType.unsupported;
   }
 }

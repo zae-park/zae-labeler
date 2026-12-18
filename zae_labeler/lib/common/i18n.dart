@@ -19,6 +19,7 @@ extension LabelingModeL10n on LabelingMode {
     LabelingMode.boundingBox => l.mode_boundingBox,
     LabelingMode.polygon => l.mode_polygon,
     LabelingMode.keypoint => l.mode_keypoint,
+    LabelingMode.textSpan => l.mode_textSpan,
   };
 
   String description(AppLocalizations l) => switch (this) {
@@ -30,5 +31,6 @@ extension LabelingModeL10n on LabelingMode {
     LabelingMode.boundingBox => l.mode_desc_boundingBox,
     LabelingMode.polygon => l.mode_desc_polygon,
     LabelingMode.keypoint => l.mode_desc_keypoint,
+    LabelingMode.textSpan => l.mode_desc_textSpan,
   };
 }

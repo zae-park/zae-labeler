@@ -189,6 +189,10 @@ class ClaudeLabeler {
       'The classes are keypoint names. For every object in the image, give the keypoints you can place, each with its name and '
           'x, y in pixel coordinates of the image as you see it. Set visible to false for a point that is hidden but whose position you can infer; '
           'leave out points you cannot place. Return an empty list if there is no object.',
+    LabelingMode.textSpan =>
+      'Tag every mention in the text that belongs to one of the classes. For each mention give its class and the exact words, '
+          'copied character for character from the text. If the same words appear more than once, set occurrence to which appearance '
+          'you mean (1 = first); otherwise use 1. Return an empty list if there is nothing to tag.',
     LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => throw UnsupportedError('segmentation'),
   };
 
@@ -242,6 +246,16 @@ class ClaudeLabeler {
           }),
         },
       }),
+      LabelingMode.textSpan => obj({
+        'spans': {
+          'type': 'array',
+          'items': obj({
+            'class': cls,
+            'text': {'type': 'string'},
+            'occurrence': {'type': 'integer'},
+          }),
+        },
+      }),
       LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => throw UnsupportedError('segmentation'),
     };
   }
@@ -269,6 +283,24 @@ class ClaudeLabeler {
 
   /// 박스 픽셀 좌표 → 이미지 크기 대비 0~1(이미지 밖으로 나간 부분은 잘라 냄).
   static Map<String, dynamic> toCodecJson(Project p, Map<String, dynamic> out, List<AutoLabelFile> files) {
+    if (p.mode == LabelingMode.textSpan) {
+      // 본문에 없는 글자(잘못 옮긴 구간)는 버리고 나머지만 받습니다.
+      final doc = files.where((f) => !f.isImage).firstOrNull?.text ?? '';
+      return {
+        'spans': [
+          for (final sp in (out['spans'] as List? ?? const []))
+            if (sp is Map && sp['text'] is String && (sp['text'] as String).isNotEmpty && doc.contains(sp['text'] as String))
+              {
+                'class': sp['class'],
+                'text': sp['text'],
+                'occurrence':
+                    (sp['occurrence'] is num && (sp['occurrence'] as num) >= 1 && (sp['occurrence'] as num) <= (sp['text'] as String).allMatches(doc).length)
+                    ? sp['occurrence']
+                    : 1,
+              },
+        ],
+      };
+    }
     const spatial = {LabelingMode.boundingBox, LabelingMode.polygon, LabelingMode.keypoint};
     if (!spatial.contains(p.mode)) return out;
     final img = files.where((f) => f.isImage).firstOrNull;
