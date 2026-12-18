@@ -109,6 +109,23 @@ void main() {
     expect(find.text('No projects match "xyz".'), findsOneWidget);
   });
 
+  testWidgets('휴대폰 폭: 제목이 보이고 정렬·가져오기 등은 더보기 메뉴로, 빈 화면에는 떠 있는 버튼 없음', (tester) async {
+    await pump(tester, size: const Size(390, 844));
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(find.text('Project List'), findsOneWidget);
+    expect(find.byIcon(Icons.refresh), findsNothing);
+
+    await pump(tester, projects: [_p('p1', 'B'), _p('p2', 'A')], size: const Size(390, 844));
+    expect(find.byType(FloatingActionButton), findsOneWidget);
+    await tester.tap(find.byKey(const Key('project-list-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name'));
+    await tester.pumpAndSettle();
+    final a = tester.getTopLeft(find.widgetWithText(ProjectTile, 'A'));
+    final b = tester.getTopLeft(find.widgetWithText(ProjectTile, 'B'));
+    expect(a.dy, lessThan(b.dy), reason: '더보기 메뉴의 이름순 정렬');
+  });
+
   testWidgets('좁은 화면은 한 줄에 하나씩', (tester) async {
     await pump(tester, projects: [_p('p1', 'A'), _p('p2', 'B')], size: const Size(500, 900));
     final a = tester.getTopLeft(find.widgetWithText(ProjectTile, 'A'));

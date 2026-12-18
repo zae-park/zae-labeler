@@ -2,6 +2,8 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../logic/mask_tools.dart';
@@ -35,7 +37,10 @@ class SegmentationGrid extends StatefulWidget {
   /// 아래에 깔린 이미지. 있으면 마스크 해상도로 줄여 채우기·엣지 따기에 씁니다.
   final ImageProvider? image;
 
-  const SegmentationGrid({super.key, required this.viewModel, this.image});
+  /// 빠른 도구 메뉴 열기(오른쪽 클릭, 터치 길게 누르기). 전역 좌표.
+  final ValueChanged<Offset>? onQuickMenu;
+
+  const SegmentationGrid({super.key, required this.viewModel, this.image, this.onQuickMenu});
 
   @override
   State<SegmentationGrid> createState() => _SegmentationGridState();
@@ -44,6 +49,22 @@ class SegmentationGrid extends StatefulWidget {
 class _SegmentationGridState extends State<SegmentationGrid> {
   Offset? _hover;
   Object? _sampling;
+
+  // 터치: 한 손가락은 그리기, 두 손가락이 되면(확대·이동) 그리던 획을 버리고 모두 뗄 때까지 무시.
+  // 움직이지 않고 길게 누르면 빠른 메뉴.
+  final Set<int> _touches = {};
+  bool _multiTouch = false;
+  Timer? _longPress;
+  Offset _downAt = Offset.zero;
+  (int, int)? _pendingTap; // 터치의 채우기·엣지 점은 손을 뗄 때 적용
+  static const _longPressDelay = Duration(milliseconds: 450);
+  static const _touchSlop = 10.0;
+
+  @override
+  void dispose() {
+    _longPress?.cancel();
+    super.dispose();
+  }
 
   /// 이미지를 현재 해상도로 줄여 VM에 넣습니다(해상도·이미지가 바뀌면 다시).
   void _ensureSample(SegmentationLabelingViewModel vm) {
@@ -93,11 +114,42 @@ class _SegmentationGridState extends State<SegmentationGrid> {
             child: Listener(
               behavior: HitTestBehavior.opaque,
               onPointerDown: (e) {
+                final mouse = e.kind == PointerDeviceKind.mouse;
+                if (mouse && e.buttons & kSecondaryMouseButton != 0) {
+                  widget.onQuickMenu?.call(e.position);
+                  return;
+                }
+                if (mouse && e.buttons & kPrimaryMouseButton == 0) return; // 가운데 버튼은 이동(ZoomPanCanvas)
+                if (e.kind == PointerDeviceKind.touch) {
+                  _touches.add(e.pointer);
+                  if (_touches.length > 1) {
+                    // 두 손가락: 확대·이동으로 전환
+                    _multiTouch = true;
+                    _longPress?.cancel();
+                    _pendingTap = null;
+                    vm.cancelStroke();
+                    return;
+                  }
+                  _multiTouch = false;
+                  _downAt = e.position;
+                  _longPress?.cancel();
+                  _longPress = Timer(_longPressDelay, () {
+                    if (!mounted || _multiTouch || !_touches.contains(e.pointer)) return;
+                    _pendingTap = null;
+                    vm.cancelStroke();
+                    HapticFeedback.mediumImpact();
+                    widget.onQuickMenu?.call(_downAt);
+                    _touches.clear();
+                    _multiTouch = true; // 이 손가락을 뗄 때까지 그리지 않음
+                  });
+                }
                 final (x, y) = cellAt(e.localPosition);
                 switch (tool) {
                   case SegTool.brush:
                     vm.beginStroke();
                     paintAt(e.localPosition);
+                  case SegTool.fill || SegTool.edge when e.kind == PointerDeviceKind.touch:
+                    _pendingTap = (x, y);
                   case SegTool.fill:
                     vm.fillAt(x, y);
                   case SegTool.edge:
@@ -105,15 +157,16 @@ class _SegmentationGridState extends State<SegmentationGrid> {
                 }
               },
               onPointerMove: (e) {
+                if (_multiTouch) return;
+                if (e.kind == PointerDeviceKind.touch && (e.position - _downAt).distance > _touchSlop) {
+                  _longPress?.cancel();
+                  _pendingTap = null;
+                }
                 _hover = e.localPosition;
-                if (tool == SegTool.brush) paintAt(e.localPosition);
+                if (tool == SegTool.brush && e.buttons & kPrimaryButton != 0) paintAt(e.localPosition);
               },
-              onPointerUp: (_) {
-                if (tool == SegTool.brush) vm.endStroke();
-              },
-              onPointerCancel: (_) {
-                if (tool == SegTool.brush) vm.endStroke();
-              },
+              onPointerUp: (e) => _release(e, vm),
+              onPointerCancel: (e) => _release(e, vm, cancelled: true),
               child: CustomPaint(
                 painter: _GridPainter(
                   labelGrid: vm.labelGrid,
@@ -132,6 +185,24 @@ class _SegmentationGridState extends State<SegmentationGrid> {
         );
       },
     );
+  }
+
+  void _release(PointerEvent e, SegmentationLabelingViewModel vm, {bool cancelled = false}) {
+    if (e.kind == PointerDeviceKind.touch) {
+      _touches.remove(e.pointer);
+      _longPress?.cancel();
+      if (_multiTouch) {
+        if (_touches.isEmpty) _multiTouch = false;
+        return;
+      }
+      final tap = _pendingTap;
+      _pendingTap = null;
+      if (tap != null && !cancelled) {
+        vm.tool == SegTool.fill ? vm.fillAt(tap.$1, tap.$2) : vm.edgeClick(tap.$1, tap.$2);
+        return;
+      }
+    }
+    if (vm.tool == SegTool.brush) cancelled ? vm.cancelStroke() : vm.endStroke();
   }
 
   Color _selectedColor(SegmentationLabelingViewModel vm) {

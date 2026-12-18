@@ -6,6 +6,7 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../view_models/bounding_box_labeling_view_model.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
+import 'zoom_pan_canvas.dart';
 
 enum _DragKind { draw, move, resize }
 
@@ -71,6 +72,7 @@ class _BoundingBoxCanvasState extends State<BoundingBoxCanvas> {
     final p = _norm(local, size);
     final s = _start;
     if (s == null || _kind == null) return;
+    if (ZoomPanScope.isPinching(context)) return _abortDrag();
     setState(() {
       switch (_kind!) {
         case _DragKind.draw:
@@ -90,6 +92,14 @@ class _BoundingBoxCanvasState extends State<BoundingBoxCanvas> {
       }
     });
   }
+
+  /// 두 손가락 확대가 시작되면 끌던 것을 저장하지 않고 버립니다.
+  void _abortDrag() => setState(() {
+    _kind = null;
+    _start = null;
+    _target = null;
+    _preview = null;
+  });
 
   Future<void> _onEnd() async {
     final kind = _kind, preview = _preview, target = _target;

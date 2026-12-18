@@ -11,6 +11,9 @@ class NavigationButtons extends StatefulWidget {
   final bool hasNext;
   final Widget? center;
 
+  /// 휴대폰: 이전·다음 미완료는 아이콘만 쓰고 한 줄에 담습니다.
+  final bool compact;
+
   const NavigationButtons({
     super.key,
     required this.onPrevious,
@@ -19,6 +22,7 @@ class NavigationButtons extends StatefulWidget {
     this.hasPrevious = true,
     this.hasNext = true,
     this.center,
+    this.compact = false,
   });
 
   @override
@@ -40,6 +44,37 @@ class _NavigationButtonsState extends State<NavigationButtons> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
+    if (widget.compact) {
+      return SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(8, 6, 8, 8),
+          child: Row(
+            children: [
+              IconButton.outlined(
+                tooltip: l.navigation_prev,
+                onPressed: _isLoading || !widget.hasPrevious ? null : () => _handle(widget.onPrevious),
+                icon: const Icon(Icons.chevron_left),
+              ),
+              Expanded(child: widget.center ?? const SizedBox.shrink()),
+              if (widget.onNextIncomplete != null)
+                IconButton(
+                  tooltip: l.labeling_nextIncomplete,
+                  onPressed: _isLoading ? null : () => _handle(widget.onNextIncomplete!),
+                  icon: const Icon(Icons.skip_next_outlined),
+                ),
+              const SizedBox(width: 4),
+              FilledButton.icon(
+                onPressed: _isLoading || !widget.hasNext ? null : () => _handle(widget.onNext),
+                icon: const Icon(Icons.chevron_right),
+                iconAlignment: IconAlignment.end,
+                label: Text(l.navigation_next),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
       child: Row(

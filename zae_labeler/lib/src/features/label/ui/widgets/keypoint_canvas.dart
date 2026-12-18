@@ -6,6 +6,7 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../view_models/keypoint_labeling_view_model.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
+import 'zoom_pan_canvas.dart';
 
 /// 이미지 위에 키포인트를 찍고 옮기는 캔버스. 이 위젯의 크기 = 이미지가 그려진 영역이어야 합니다.
 /// - 점을 누르면 그 점(과 객체)을 선택, 빈 곳을 누르면 선택한 이름의 점을 찍음
@@ -66,8 +67,15 @@ class _KeypointCanvasState extends State<KeypointCanvas> {
 
   void _onUpdate(Offset local, Size size) {
     if (_dragging == null) return;
+    if (ZoomPanScope.isPinching(context)) return _abortDrag();
     setState(() => _dragAt = _norm(local, size));
   }
+
+  /// 두 손가락 확대가 시작되면 끌던 것을 저장하지 않고 버립니다.
+  void _abortDrag() => setState(() {
+    _dragging = null;
+    _dragAt = null;
+  });
 
   Future<void> _onEnd() async {
     final d = _dragging, at = _dragAt;

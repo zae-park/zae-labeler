@@ -370,7 +370,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shortcut_help => '단축키 보기';
 
   @override
-  String get shortcut_zoom => '마우스 휠·핀치로 확대, 드래그로 이동';
+  String get shortcut_zoom => '확대/축소 (휠 누른 채 드래그: 이동)';
 
   @override
   String get shortcut_eraser => '지우개 켜기/끄기';
@@ -1404,4 +1404,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shortcut_tagSpan => '고른 단어에 클래스 붙이기';
+
+  @override
+  String get common_more => '더보기';
+
+  @override
+  String get segmentation_advanced => '고급 설정';
+
+  @override
+  String get segmentation_settings => '도구 설정';
+
+  @override
+  String get segmentation_inputHintDesktop =>
+      '휠: 확대/축소 · Shift+휠: 브러시 크기 · 휠 드래그: 이동 · 오른쪽 클릭/휠 클릭: 빠른 메뉴';
+
+  @override
+  String get segmentation_inputHintTouch => '길게 누르기: 빠른 메뉴 · 두 손가락: 확대/이동';
+
+  @override
+  String get key_wheel => '휠';
+
+  @override
+  String get key_rightClick => '오른쪽 클릭';
+
+  @override
+  String get key_middleClick => '휠 클릭';
+
+  @override
+  String get shortcut_brushWheel => '브러시 크기 (채우기: 허용 범위)';
+
+  @override
+  String get shortcut_quickMenu => '빠른 도구 메뉴 (터치: 길게 누르기)';
 }
