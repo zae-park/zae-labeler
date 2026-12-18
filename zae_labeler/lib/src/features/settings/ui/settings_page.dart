@@ -10,6 +10,8 @@ import '../../auth/providers/auth_provider.dart';
 import '../../auth/ui/account_actions.dart';
 import '../../locale/providers/locale_provider.dart';
 import '../../auth/session/session_settings.dart';
+import '../../autolabel/logic/claude_labeler.dart';
+import '../../autolabel/providers/auto_label_provider.dart';
 import '../../sync/sync_ui.dart';
 import '../providers/labeling_prefs_provider.dart';
 import '../providers/theme_mode_provider.dart';
@@ -26,6 +28,7 @@ class SettingsPage extends ConsumerWidget {
     final auth = ref.watch(authProvider);
     final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
+    final aiSettings = ref.watch(autoLabelSettingsProvider);
 
     return Scaffold(
       appBar: AppBar(title: Text(l.settings_title)),
@@ -78,6 +81,28 @@ class SettingsPage extends ConsumerWidget {
                 title: Text(l.labeling_autoAdvance),
                 value: ref.watch(autoAdvanceProvider),
                 onChanged: (v) => ref.read(autoAdvanceProvider.notifier).set(v),
+              ),
+              _Section(l.ai_autoLabel),
+              ListTile(
+                key: const Key('settings-ai-model'),
+                leading: const Icon(Icons.auto_awesome_outlined),
+                title: Text(l.ai_defaultModel),
+                subtitle: Text(l.ai_modelHint),
+                trailing: DropdownButton<String>(
+                  value: aiSettings.model,
+                  underline: const SizedBox.shrink(),
+                  items: [for (final m in autoLabelModels) DropdownMenuItem(value: m, child: Text(autoLabelModelName(m)))],
+                  onChanged: (v) {
+                    if (v != null) ref.read(autoLabelSettingsProvider.notifier).setModel(v);
+                  },
+                ),
+              ),
+              ListTile(
+                leading: const Icon(Icons.key_outlined),
+                title: Text(aiSettings.apiKey.isEmpty ? l.ai_keyNone : l.ai_keySaved),
+                trailing: aiSettings.apiKey.isEmpty
+                    ? null
+                    : TextButton(onPressed: () => ref.read(autoLabelSettingsProvider.notifier).forgetKey(), child: Text(l.ai_forgetKey)),
               ),
               _Section(l.settings_about),
               ListTile(leading: const Icon(Icons.info_outline), title: const Text('ZAE Labeler'), subtitle: Text(l.app_title)),

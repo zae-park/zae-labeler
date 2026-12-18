@@ -1306,4 +1306,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shortcut_deletePolygon => '선택한 다각형 지우기';
+
+  @override
+  String get ai_defaultModel => 'AI 자동 라벨링 기본 모델';
+
+  @override
+  String get ai_keySaved => '이 브라우저에 API 키가 저장되어 있습니다';
+
+  @override
+  String get ai_keyNone => '저장된 API 키가 없습니다. 검수 화면에서 AI 자동 라벨링을 시작할 때 입력하세요.';
 }

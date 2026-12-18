@@ -1374,4 +1374,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcut_deletePolygon => 'Delete the selected polygon';
+
+  @override
+  String get ai_defaultModel => 'Default model for AI auto-label';
+
+  @override
+  String get ai_keySaved => 'API key saved in this browser';
+
+  @override
+  String get ai_keyNone =>
+      'No API key saved. Enter one when you start AI auto-label on the review page.';
 }

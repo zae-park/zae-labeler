@@ -199,7 +199,11 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           initialValue: _model,
           decoration: InputDecoration(labelText: l.ai_model, border: const OutlineInputBorder(), helperText: l.ai_modelHint),
           items: [for (final m in autoLabelModels) DropdownMenuItem(value: m, child: Text(autoLabelModelName(m)))],
-          onChanged: (v) => setState(() => _model = v ?? _model),
+          onChanged: (v) {
+            if (v == null) return;
+            setState(() => _model = v);
+            ref.read(autoLabelSettingsProvider.notifier).setModel(v);
+          },
         ),
         const SizedBox(height: 12),
         if (_items == null)

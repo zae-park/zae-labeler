@@ -726,5 +726,8 @@
     "shortcut_deletePoint": "Delete the selected point",
     "shortcut_toggleHidden": "Mark the selected point hidden / visible",
     "shortcut_newObject": "Start a new object",
-    "shortcut_deletePolygon": "Delete the selected polygon"
+    "shortcut_deletePolygon": "Delete the selected polygon",
+    "ai_defaultModel": "Default model for AI auto-label",
+    "ai_keySaved": "API key saved in this browser",
+    "ai_keyNone": "No API key saved. Enter one when you start AI auto-label on the review page."
 }
