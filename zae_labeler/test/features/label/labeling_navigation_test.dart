@@ -1,6 +1,8 @@
 // test/features/label/labeling_navigation_test.dart
 //
 // 라벨링 화면 개편(2단계)에 필요한 VM 동작: 저장 상태, 항목별 상태, 다음 미완료, 자동 다음, 세그멘테이션 편집 도구.
+import 'dart:typed_data';
+
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
@@ -10,6 +12,7 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/label/repository/label_repository.dart';
 import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
+import 'package:zae_labeler/src/features/label/logic/mask_tools.dart';
 import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
@@ -268,6 +271,78 @@ void main() {
       vm.paintCell(15, 15);
       await vm.endStroke();
       expect(vm.currentSegmentation.gridSize, 16);
+    });
+
+    test('채우기: 이미지가 없으면 칠한 외곽선 안쪽을 채운다, 지우개면 지운다', () async {
+      // 8×8에 2..5 사각 고리
+      vm.beginStroke();
+      for (var i = 2; i <= 5; i++) {
+        vm.paintCell(i, 2);
+        vm.paintCell(i, 5);
+        vm.paintCell(2, i);
+        vm.paintCell(5, i);
+      }
+      await vm.endStroke();
+      vm.setTool(SegTool.fill);
+      await vm.fillAt(3, 3);
+      expect(painted().length, 16);
+      expect(vm.canUndo, isTrue);
+
+      vm.setErasing(true);
+      await vm.fillAt(3, 3);
+      expect(painted(), isEmpty, reason: '같은 클래스로 이어진 영역 전체를 지움');
+    });
+
+    test('채우기: 이미지 색 기준(허용 범위)', () async {
+      // 8×8, 왼쪽 3열만 검정
+      final rgb = Uint8List(8 * 8 * 3);
+      for (var y = 0; y < 8; y++) {
+        for (var x = 0; x < 8; x++) {
+          if (x >= 3) rgb.fillRange((y * 8 + x) * 3, (y * 8 + x) * 3 + 3, 255);
+        }
+      }
+      vm.setGridImage(GridImage(8, rgb));
+      await vm.fillAt(0, 0);
+      expect(painted().length, 24);
+      expect(painted().every((c) => c.$1 < 3), isTrue);
+
+      // 해상도가 바뀌면 이전 샘플은 쓰지 않는다
+      await vm.clearLabels();
+      await vm.setGridSize(16);
+      expect(vm.gridImage, isNull);
+    });
+
+    test('엣지 따기: 점 4개 → 첫 점 근처 클릭으로 닫고 안쪽 채움, 취소·되돌리기', () async {
+      vm.setTool(SegTool.edge);
+      await vm.edgeClick(1, 1);
+      await vm.edgeClick(6, 1);
+      expect(vm.edgePath.length, 6);
+      vm.edgeHover(6, 4);
+      expect(vm.edgePreview.last, (6, 4));
+      await vm.edgeClick(6, 6);
+      expect(vm.removeLastAnchor(), isTrue);
+      expect(vm.edgeAnchors, [(1, 1), (6, 1)]);
+      expect(vm.edgePath.length, 6);
+      await vm.edgeClick(6, 6);
+      await vm.edgeClick(1, 6);
+      await vm.edgeClick(1, 1); // 첫 점 → 닫힘
+      expect(vm.isTracing, isFalse);
+      expect(painted().length, 36);
+
+      await vm.edgeClick(0, 0);
+      vm.cancelEdge();
+      expect(vm.isTracing, isFalse);
+      expect(painted().length, 36);
+    });
+
+    test('엣지 따기: 점이 3개 미만이면 닫지 않고, 도구를 바꾸면 취소된다', () async {
+      vm.setTool(SegTool.edge);
+      await vm.edgeClick(1, 1);
+      await vm.edgeClick(5, 5);
+      await vm.closeEdge();
+      expect(painted(), isEmpty);
+      vm.setTool(SegTool.brush);
+      expect(vm.isTracing, isFalse);
     });
 
     test('마스크 불투명도는 범위 안으로 제한된다', () {

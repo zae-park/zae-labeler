@@ -381,6 +381,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_eraser => 'Toggle eraser';
 
   @override
+  String get shortcut_segTools => 'Brush / fill / edge trace';
+
+  @override
+  String get shortcut_edgeClose => 'Edge trace: fill / cancel';
+
+  @override
   String get shortcut_brush => 'Smaller / larger brush';
 
   @override
@@ -391,6 +397,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_resolution => 'Mask detail (cells per side)';
+
+  @override
+  String get segmentation_toolBrush => 'Brush';
+
+  @override
+  String get segmentation_toolFill => 'Fill';
+
+  @override
+  String get segmentation_toolEdge => 'Edge trace';
+
+  @override
+  String get segmentation_fillHint =>
+      'Click a point — the fill spreads to connected similar cells.';
+
+  @override
+  String get segmentation_fillByColor => 'Image color';
+
+  @override
+  String get segmentation_fillByMask => 'Painted area';
+
+  @override
+  String get segmentation_tolerance => 'Color tolerance';
+
+  @override
+  String get segmentation_edgeHint =>
+      'Click points along an object edge; the line snaps to the edge. Click the first point or press Enter to fill the inside. Backspace removes the last point, Esc cancels.';
+
+  @override
+  String get segmentation_edgeClose => 'Fill outline';
 
   @override
   String get segmentation_opacity => 'Mask opacity';

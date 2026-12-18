@@ -28,7 +28,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       return ImageAlignedOverlay(
         key: ValueKey('seg-${vm.currentIndex}'),
         image: image,
-        overlay: SegmentationGrid(viewModel: vm),
+        overlay: SegmentationGrid(viewModel: vm, image: image),
       );
     }
     return Center(
@@ -50,6 +50,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     final l = context.l10n;
     final theme = Theme.of(context);
     final classes = vm.project.classes;
+    final image = vm.isRenderPending ? null : imageProviderFor(vm.currentRenderable(), vm.currentData);
 
     final classChips = Wrap(
       spacing: 8,
@@ -121,6 +122,71 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         ),
       ],
     );
+    final toolPicker = SegmentedButton<SegTool>(
+      key: const Key('seg-tool'),
+      showSelectedIcon: false,
+      style: const ButtonStyle(visualDensity: VisualDensity.compact),
+      segments: [
+        ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 18), label: Text(l.segmentation_toolBrush)),
+        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill, size: 18), label: Text(l.segmentation_toolFill)),
+        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture, size: 18), label: Text(l.segmentation_toolEdge)),
+      ],
+      selected: {vm.tool},
+      onSelectionChanged: (s) => vm.setTool(s.first),
+    );
+
+    final hintStyle = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final Widget toolOptions = switch (vm.tool) {
+      SegTool.brush => brush,
+      SegTool.fill => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(l.segmentation_fillHint, style: hintStyle),
+          const SizedBox(height: 8),
+          SegmentedButton<bool>(
+            key: const Key('seg-fill-source'),
+            showSelectedIcon: false,
+            style: const ButtonStyle(visualDensity: VisualDensity.compact),
+            segments: [
+              ButtonSegment(value: true, label: Text(l.segmentation_fillByColor), enabled: image != null),
+              ButtonSegment(value: false, label: Text(l.segmentation_fillByMask)),
+            ],
+            selected: {image != null && vm.fillByColor},
+            onSelectionChanged: (s) => vm.setFillByColor(s.first),
+          ),
+          if (image != null && vm.fillByColor)
+            slider(
+              l.segmentation_tolerance,
+              '${(vm.tolerance * 100).round()}%',
+              Slider(key: const Key('seg-tolerance'), value: vm.tolerance, min: 0, max: 0.6, onChanged: vm.setTolerance),
+            ),
+        ],
+      ),
+      SegTool.edge => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(l.segmentation_edgeHint, style: hintStyle),
+          if (vm.isTracing) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              children: [
+                FilledButton.tonalIcon(
+                  key: const Key('seg-edge-close'),
+                  icon: const Icon(Icons.check, size: 18),
+                  label: Text(l.segmentation_edgeClose),
+                  onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
+                ),
+                TextButton(onPressed: vm.cancelEdge, child: Text(l.common_cancel)),
+              ],
+            ),
+          ],
+        ],
+      ),
+    };
+
     final opacity = slider(
       l.segmentation_opacity,
       '${(vm.maskOpacity * 100).round()}%',
@@ -135,8 +201,11 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           classChips,
           const SizedBox(height: 16),
           resolution,
+          const SizedBox(height: 16),
+          toolPicker,
           const SizedBox(height: 12),
-          brush,
+          toolOptions,
+          const SizedBox(height: 12),
           opacity,
           const SizedBox(height: 8),
           Align(alignment: Alignment.centerLeft, child: tools),
@@ -149,9 +218,11 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         classChips,
         const SizedBox(height: 8),
         resolution,
+        const SizedBox(height: 8),
+        toolPicker,
         Row(
           children: [
-            Expanded(child: brush),
+            Expanded(child: toolOptions),
             const SizedBox(width: 16),
             Expanded(child: opacity),
           ],
@@ -203,6 +274,29 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       return true;
     }
     if (mod) return false;
+    if (vm.tool == SegTool.edge && vm.isTracing) {
+      if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
+        vm.closeEdge();
+        return true;
+      }
+      if (key == LogicalKeyboardKey.escape) {
+        vm.cancelEdge();
+        return true;
+      }
+      if (key == LogicalKeyboardKey.backspace) return vm.removeLastAnchor();
+    }
+    if (key == LogicalKeyboardKey.keyB) {
+      vm.setTool(SegTool.brush);
+      return true;
+    }
+    if (key == LogicalKeyboardKey.keyG) {
+      vm.setTool(SegTool.fill);
+      return true;
+    }
+    if (key == LogicalKeyboardKey.keyL) {
+      vm.setTool(SegTool.edge);
+      return true;
+    }
     if (key == LogicalKeyboardKey.keyE) {
       vm.setErasing(!vm.isErasing);
       return true;
@@ -220,6 +314,8 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
 
   @override
   List<ShortcutEntry> extraShortcuts(AppLocalizations loc) => [
+    (['B', 'G', 'L'], loc.shortcut_segTools),
+    (['Enter', 'Esc'], loc.shortcut_edgeClose),
     (['E'], loc.shortcut_eraser),
     (['[', ']'], loc.shortcut_brush),
     (['Ctrl+Z', 'Ctrl+Y'], loc.shortcut_undoRedo),
