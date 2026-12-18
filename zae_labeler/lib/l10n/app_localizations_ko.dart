@@ -636,7 +636,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '항목마다 한 줄(바운딩 박스는 상자마다). 엑셀에서 열립니다.';
+  String get fmt_csv_desc => '항목마다 한 줄(상자·다각형·객체 모드는 도형마다). 엑셀에서 열립니다.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -672,7 +672,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 바운딩 박스는 상자.';
+  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 그 밖에는 상자·다각형·키포인트.';
 
   @override
   String get sync_title => '클라우드 동기화';
@@ -819,7 +819,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_yolo => 'YOLO';
 
   @override
-  String get fmt_yolo_desc => '이미지마다 .txt(클래스 번호와 상자 중심·크기 비율)와 classes.txt.';
+  String get fmt_yolo_desc =>
+      '이미지마다 .txt(상자, 다각형은 YOLO-seg, 키포인트는 YOLO-pose)와 classes.txt.';
 
   @override
   String get bbox_boxes => '상자';
@@ -1203,4 +1204,106 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get ai_nothing => '라벨링할 항목이 없습니다.';
+
+  @override
+  String get mode_polygon => '폴리곤';
+
+  @override
+  String get mode_desc_polygon => '객체의 윤곽을 다각형으로 따고 클래스를 붙입니다.';
+
+  @override
+  String get mode_keypoint => '키포인트';
+
+  @override
+  String get mode_desc_keypoint =>
+      '객체마다 이름 붙은 점(관절·랜드마크 등)을 찍습니다. 클래스가 점 이름입니다.';
+
+  @override
+  String get keypoint_nameLabel => '키포인트 이름';
+
+  @override
+  String get keypoint_nameHint =>
+      '점 이름을 순서대로 넣으세요(예: nose, left_eye, right_eye). 객체마다 하나씩 찍습니다.';
+
+  @override
+  String review_polygonsCount(int count) {
+    return '다각형 $count개';
+  }
+
+  @override
+  String get polygon_polygons => '다각형';
+
+  @override
+  String get polygon_hint =>
+      '클릭해 점 찍기 · 첫 점을 누르거나 Enter로 닫기 · 도형을 눌러 선택 · 점을 끌어 옮기기';
+
+  @override
+  String get polygon_noPolygons => '아직 다각형이 없습니다. 이미지를 클릭해 시작하세요.';
+
+  @override
+  String get polygon_clear => '다각형 모두 지우기';
+
+  @override
+  String get polygon_clearConfirm => '이 항목의 다각형을 모두 지울까요?';
+
+  @override
+  String get polygon_finish => '도형 닫기';
+
+  @override
+  String get polygon_cancel => '그리던 도형 취소';
+
+  @override
+  String polygon_points(int count) {
+    return '점 $count개';
+  }
+
+  @override
+  String get shortcut_finishPolygon => '그리던 도형 닫기';
+
+  @override
+  String get shortcut_polygonEsc => '그리던 도형 취소 또는 선택 해제';
+
+  @override
+  String get keypoint_hint =>
+      '점 이름을 고르고 이미지를 클릭 · 다음 빈 점이 자동으로 골라집니다 · 점을 끌어 옮기기';
+
+  @override
+  String keypoint_object(int n) {
+    return '객체 $n';
+  }
+
+  @override
+  String get keypoint_addObject => '새 객체';
+
+  @override
+  String get keypoint_deleteObject => '객체 지우기';
+
+  @override
+  String get keypoint_hidden => '가려짐';
+
+  @override
+  String keypoint_placed(int placed, int total) {
+    return '점 $placed/$total';
+  }
+
+  @override
+  String get keypoint_clear => '객체 모두 지우기';
+
+  @override
+  String get keypoint_clearConfirm => '이 항목의 객체를 모두 지울까요?';
+
+  @override
+  String get keypoint_noNames => '먼저 프로젝트 설정에서 키포인트 이름을 추가하세요.';
+
+  @override
+  String get shortcut_deletePoint => '선택한 점 지우기';
+
+  @override
+  String get shortcut_toggleHidden => '선택한 점의 가려짐 표시 바꾸기';
+
+  @override
+  String get shortcut_newObject => '새 객체 시작';
+
+  @override
+  String get shortcut_deletePolygon => '선택한 다각형 지우기';
 }

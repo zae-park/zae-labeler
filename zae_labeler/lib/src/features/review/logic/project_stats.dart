@@ -86,7 +86,7 @@ class ProjectStats {
 
   /// 개수 단위가 분류(항목당 1)와 다른 모드인지 — 상자 수·칠한 칸 수
   static bool countsInstances(LabelingMode mode) => switch (mode) {
-    LabelingMode.boundingBox || LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => true,
+    LabelingMode.boundingBox || LabelingMode.polygon || LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => true,
     _ => false,
   };
 }
@@ -116,6 +116,19 @@ Map<String, int> classCountsOf(LabelModel? m) {
     }
     return out;
   }
+  if (m is PolygonLabelModel) {
+    final out = <String, int>{};
+    for (final g in m.polygons.where((g) => g.isValid)) {
+      out[g.classLabel] = (out[g.classLabel] ?? 0) + 1;
+    }
+    return out;
+  }
+  // 키포인트: 이름마다 그 점이 찍힌 객체 수(항목당 1로 셈 — 객체 수는 행 요약에서)
+  if (m is KeypointLabelModel)
+    return {
+      for (final i in m.instances)
+        for (final k in i.points) k.name: 1,
+    };
   return const {};
 }
 

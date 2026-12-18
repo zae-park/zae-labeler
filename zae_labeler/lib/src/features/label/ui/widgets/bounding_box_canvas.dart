@@ -1,4 +1,5 @@
 // lib/src/features/label/ui/widgets/bounding_box_canvas.dart
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
@@ -118,6 +119,8 @@ class _BoundingBoxCanvasState extends State<BoundingBoxCanvas> {
         final size = constraints.biggest;
         return GestureDetector(
           behavior: HitTestBehavior.opaque,
+          // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
+          dragStartBehavior: DragStartBehavior.down,
           onTapUp: (d) => _onTap(d.localPosition, size),
           onPanStart: (d) => _onStart(d.localPosition, size),
           onPanUpdate: (d) => _onUpdate(d.localPosition, size),

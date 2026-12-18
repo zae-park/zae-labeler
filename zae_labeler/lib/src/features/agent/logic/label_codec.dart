@@ -6,6 +6,8 @@
 //   다중 분류   {"classes": ["cat", "dog"]}
 //   교차 분류   {"relation": "same"}            (항목 = 데이터 쌍, id는 pairId)
 //   바운딩 박스 {"boxes": [{"class", "x", "y", "w", "h"}]}  (이미지 크기 대비 0~1, x·y는 왼쪽 위)
+//   폴리곤     {"polygons": [{"class", "points": [[x, y], ...]}]}  (꼭짓점 3개 이상, 0~1)
+//   키포인트   {"instances": [{"points": [{"name", "x", "y", "visible"?}]}]}  (name = 프로젝트 클래스, 0~1)
 // 클래스는 프로젝트 클래스 목록에 있어야 합니다. 세그멘테이션은 아직 받지 않습니다.
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_model.dart';
@@ -27,6 +29,10 @@ String agentLabelFormat(LabelingMode mode) => switch (mode) {
   LabelingMode.crossClassification => '{"relation": "<class>"} (the item is a pair of files; the class describes their relation)',
   LabelingMode.boundingBox =>
     '{"boxes": [{"class": "<class>", "x": 0.1, "y": 0.2, "w": 0.3, "h": 0.4}, ...]} — fractions of image width/height, x,y = top-left corner',
+  LabelingMode.polygon => '{"polygons": [{"class": "<class>", "points": [[0.1, 0.2], [0.4, 0.2], [0.3, 0.6], ...]}, ...]} — at least 3 points per polygon, fractions of image width/height',
+  LabelingMode.keypoint =>
+    '{"instances": [{"points": [{"name": "<keypoint name>", "x": 0.5, "y": 0.3}, ...]}, ...]} — one entry per object; the classes are the keypoint names; '
+        'leave out points you cannot place, add "visible": false for a point that is hidden but whose position you can infer; fractions of image width/height',
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => 'not supported through the agent yet',
 };
 
@@ -100,9 +106,46 @@ class LabelCodec {
           boxes.add(BoundingBox.fromCorners(cls(b['class'], 'class'), x, y, x + w, y + h));
         }
         return BoundingBoxLabelModel(dataId: itemId, dataPath: path, label: boxes, labeledAt: now);
+      case LabelingMode.polygon:
+        final list = j['polygons'];
+        if (list is! List) throw const AgentToolError('"polygons" must be a list (use [] for an image with nothing to outline).');
+        final polygons = <PolygonShape>[];
+        for (final g in list) {
+          if (g is! Map) throw const AgentToolError('Each polygon must be an object.');
+          final pts = g['points'];
+          if (pts is! List || pts.length < PolygonShape.minPoints) throw const AgentToolError('Each polygon needs "points" with at least 3 [x, y] pairs.');
+          polygons.add(PolygonShape(classLabel: cls(g['class'], 'class'), points: [for (final p in pts) _point(p)]));
+        }
+        return PolygonLabelModel(dataId: itemId, dataPath: path, label: polygons, labeledAt: now);
+      case LabelingMode.keypoint:
+        final list = j['instances'];
+        if (list is! List) throw const AgentToolError('"instances" must be a list (use [] when there is no object).');
+        final instances = <KeypointInstance>[];
+        for (final raw in list) {
+          final inst = KeypointInstance.fromJson(raw);
+          if (inst == null) throw const AgentToolError('Each instance must be {"points": [{"name", "x", "y"}, ...]}.');
+          for (final k in inst.points) {
+            cls(k.name, 'name');
+            _check(k.x, k.y);
+          }
+          if (!inst.isEmpty) instances.add(KeypointInstance([for (final k in inst.points) Keypoint.clamped(k.name, k.x, k.y, visible: k.visible)]));
+        }
+        return KeypointLabelModel(dataId: itemId, dataPath: path, label: instances, labeledAt: now);
       case LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation:
         throw const AgentToolError('Segmentation labels cannot be imported this way yet.');
     }
+  }
+
+  static void _check(double x, double y) {
+    if (!x.isFinite || !y.isFinite || x < -0.01 || y < -0.01 || x > 1.01 || y > 1.01) {
+      throw const AgentToolError('Coordinates are fractions of the image size (0 to 1); this point is outside the image.');
+    }
+  }
+
+  static NormPoint _point(Object? p) {
+    final n = NormPoint.fromJson(p) ?? (throw const AgentToolError('Each point must be [x, y].'));
+    _check(n.x, n.y);
+    return NormPoint.clamped(n.x, n.y);
   }
 
   /// 저장된 라벨 → 밖으로 보이는 형식.
@@ -118,6 +161,14 @@ class LabelCodec {
         ],
       };
     }
+    if (m is PolygonLabelModel)
+      return {
+        'polygons': [for (final g in m.polygons) g.toJson()],
+      };
+    if (m is KeypointLabelModel)
+      return {
+        'instances': [for (final i in m.instances) i.toJson()],
+      };
     return null;
   }
 }

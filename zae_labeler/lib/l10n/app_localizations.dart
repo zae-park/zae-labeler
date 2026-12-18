@@ -1275,7 +1275,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_csv_desc.
   ///
   /// In en, this message translates to:
-  /// **'One row per item (per box for bounding boxes). Opens in Excel.'**
+  /// **'One row per item (per box, polygon, or object for shape modes). Opens in Excel.'**
   String get fmt_csv_desc;
 
   /// No description provided for @fmt_jsonl.
@@ -1347,7 +1347,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_coco_desc.
   ///
   /// In en, this message translates to:
-  /// **'COCO annotations: RLE masks for segmentation, boxes for bounding boxes.'**
+  /// **'COCO annotations: RLE masks for segmentation, boxes, polygons, or keypoints.'**
   String get fmt_coco_desc;
 
   /// No description provided for @sync_title.
@@ -1611,7 +1611,7 @@ abstract class AppLocalizations {
   /// No description provided for @fmt_yolo_desc.
   ///
   /// In en, this message translates to:
-  /// **'One .txt per image with class index and box center/size as ratios, plus classes.txt.'**
+  /// **'One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.'**
   String get fmt_yolo_desc;
 
   /// No description provided for @bbox_boxes.
@@ -2273,6 +2273,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There is nothing to label.'**
   String get ai_nothing;
+
+  /// No description provided for @mode_polygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygon'**
+  String get mode_polygon;
+
+  /// No description provided for @mode_desc_polygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline objects with polygons and give each a class.'**
+  String get mode_desc_polygon;
+
+  /// No description provided for @mode_keypoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keypoints'**
+  String get mode_keypoint;
+
+  /// No description provided for @mode_desc_keypoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Place named points (e.g. joints, landmarks) on each object. The classes are the point names.'**
+  String get mode_desc_keypoint;
+
+  /// No description provided for @keypoint_nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Keypoint name'**
+  String get keypoint_nameLabel;
+
+  /// No description provided for @keypoint_nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the point names in order, e.g. nose, left_eye, right_eye. Each object gets one of each.'**
+  String get keypoint_nameHint;
+
+  /// No description provided for @review_polygonsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 polygon} other{{count} polygons}}'**
+  String review_polygonsCount(int count);
+
+  /// No description provided for @polygon_polygons.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygons'**
+  String get polygon_polygons;
+
+  /// No description provided for @polygon_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it'**
+  String get polygon_hint;
+
+  /// No description provided for @polygon_noPolygons.
+  ///
+  /// In en, this message translates to:
+  /// **'No polygons yet. Click on the image to start one.'**
+  String get polygon_noPolygons;
+
+  /// No description provided for @polygon_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear polygons'**
+  String get polygon_clear;
+
+  /// No description provided for @polygon_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every polygon on this item?'**
+  String get polygon_clearConfirm;
+
+  /// No description provided for @polygon_finish.
+  ///
+  /// In en, this message translates to:
+  /// **'Close shape'**
+  String get polygon_finish;
+
+  /// No description provided for @polygon_cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel shape'**
+  String get polygon_cancel;
+
+  /// No description provided for @polygon_points.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points'**
+  String polygon_points(int count);
+
+  /// No description provided for @shortcut_finishPolygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the shape being drawn'**
+  String get shortcut_finishPolygon;
+
+  /// No description provided for @shortcut_polygonEsc.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel the shape being drawn, or deselect'**
+  String get shortcut_polygonEsc;
+
+  /// No description provided for @keypoint_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it'**
+  String get keypoint_hint;
+
+  /// No description provided for @keypoint_object.
+  ///
+  /// In en, this message translates to:
+  /// **'Object {n}'**
+  String keypoint_object(int n);
+
+  /// No description provided for @keypoint_addObject.
+  ///
+  /// In en, this message translates to:
+  /// **'New object'**
+  String get keypoint_addObject;
+
+  /// No description provided for @keypoint_deleteObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete object'**
+  String get keypoint_deleteObject;
+
+  /// No description provided for @keypoint_hidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden'**
+  String get keypoint_hidden;
+
+  /// No description provided for @keypoint_placed.
+  ///
+  /// In en, this message translates to:
+  /// **'{placed}/{total} points'**
+  String keypoint_placed(int placed, int total);
+
+  /// No description provided for @keypoint_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear objects'**
+  String get keypoint_clear;
+
+  /// No description provided for @keypoint_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every object on this item?'**
+  String get keypoint_clearConfirm;
+
+  /// No description provided for @keypoint_noNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Add keypoint names in the project settings first.'**
+  String get keypoint_noNames;
+
+  /// No description provided for @shortcut_deletePoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the selected point'**
+  String get shortcut_deletePoint;
+
+  /// No description provided for @shortcut_toggleHidden.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark the selected point hidden / visible'**
+  String get shortcut_toggleHidden;
+
+  /// No description provided for @shortcut_newObject.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a new object'**
+  String get shortcut_newObject;
+
+  /// No description provided for @shortcut_deletePolygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the selected polygon'**
+  String get shortcut_deletePolygon;
 }
 
 class _AppLocalizationsDelegate

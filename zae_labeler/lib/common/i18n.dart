@@ -17,6 +17,8 @@ extension LabelingModeL10n on LabelingMode {
     LabelingMode.singleClassSegmentation => l.mode_singleClassSegmentation,
     LabelingMode.multiClassSegmentation => l.mode_multiClassSegmentation,
     LabelingMode.boundingBox => l.mode_boundingBox,
+    LabelingMode.polygon => l.mode_polygon,
+    LabelingMode.keypoint => l.mode_keypoint,
   };
 
   String description(AppLocalizations l) => switch (this) {
@@ -26,5 +28,7 @@ extension LabelingModeL10n on LabelingMode {
     LabelingMode.singleClassSegmentation => l.mode_desc_singleClassSegmentation,
     LabelingMode.multiClassSegmentation => l.mode_desc_multiClassSegmentation,
     LabelingMode.boundingBox => l.mode_desc_boundingBox,
+    LabelingMode.polygon => l.mode_desc_polygon,
+    LabelingMode.keypoint => l.mode_desc_keypoint,
   };
 }
