@@ -948,5 +948,19 @@
     "review_swipeHint": "Swipe right to approve, left to mark needs fix",
     "configPage_changeMode": "Switch to another mode",
     "configPage_hideModes": "Hide other modes",
-    "configPage_submitShortcut": "Ctrl/⌘+Enter"
+    "configPage_submitShortcut": "Ctrl/⌘+Enter",
+    "agent_heroOff": "Connection is off",
+    "agent_heroOffDesc": "Turn it on to connect this tab to the agent app on this computer.",
+    "agent_heroWaiting": "Waiting for your agent app",
+    "agent_heroWaitingDesc": "Add zae-labeler to your app below and keep the app open. It connects automatically.",
+    "agent_heroConnectedDesc": "Ask your agent to label — results show up in Review as AI suggestions.",
+    "agent_turnOn": "Turn on",
+    "agent_turnOff": "Turn off",
+    "agent_pickApp": "1. Pick your agent app",
+    "agent_pickAppHint": "You only add zae-labeler once per app.",
+    "agent_stepsDesktop": "Download the extension, open the file, then click Install in Claude Desktop.",
+    "agent_stepsTerminal": "Paste this into a terminal and run it.",
+    "agent_withSkill": "Also install the labeling guide (skill)",
+    "agent_afterAdd": "After adding, restart the app if needed — the status above turns to \"Connected\".",
+    "agent_noNodeNeeded": "No other install needed."
 }

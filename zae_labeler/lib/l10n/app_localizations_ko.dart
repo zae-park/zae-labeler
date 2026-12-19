@@ -1628,4 +1628,48 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get configPage_submitShortcut => 'Ctrl/⌘+Enter';
+
+  @override
+  String get agent_heroOff => '연결이 꺼져 있습니다';
+
+  @override
+  String get agent_heroOffDesc => '켜면 이 탭이 이 컴퓨터의 에이전트 앱과 연결됩니다.';
+
+  @override
+  String get agent_heroWaiting => '에이전트 앱을 기다리는 중';
+
+  @override
+  String get agent_heroWaitingDesc =>
+      '아래에서 쓰는 앱에 zae-labeler를 추가하고 앱을 켜 두면 자동으로 연결됩니다.';
+
+  @override
+  String get agent_heroConnectedDesc =>
+      '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
+
+  @override
+  String get agent_turnOn => '연결 켜기';
+
+  @override
+  String get agent_turnOff => '연결 끄기';
+
+  @override
+  String get agent_pickApp => '1. 쓰는 에이전트 앱 고르기';
+
+  @override
+  String get agent_pickAppHint => '고른 앱에 zae-labeler를 한 번만 추가하면 됩니다.';
+
+  @override
+  String get agent_stepsDesktop => '확장을 받아 파일을 열고, Claude Desktop에서 설치를 누르세요.';
+
+  @override
+  String get agent_stepsTerminal => '터미널에 붙여넣고 실행하세요.';
+
+  @override
+  String get agent_withSkill => '라벨링 작업 지침(스킬)도 함께 설치';
+
+  @override
+  String get agent_afterAdd => '추가한 뒤 필요하면 앱을 다시 시작하세요. 위 상태가 \"연결됨\"으로 바뀝니다.';
+
+  @override
+  String get agent_noNodeNeeded => '다른 설치는 필요 없습니다.';
 }

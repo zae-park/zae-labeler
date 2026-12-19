@@ -2993,6 +2993,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Ctrl/⌘+Enter'**
   String get configPage_submitShortcut;
+
+  /// No description provided for @agent_heroOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection is off'**
+  String get agent_heroOff;
+
+  /// No description provided for @agent_heroOffDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on to connect this tab to the agent app on this computer.'**
+  String get agent_heroOffDesc;
+
+  /// No description provided for @agent_heroWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your agent app'**
+  String get agent_heroWaiting;
+
+  /// No description provided for @agent_heroWaitingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add zae-labeler to your app below and keep the app open. It connects automatically.'**
+  String get agent_heroWaitingDesc;
+
+  /// No description provided for @agent_heroConnectedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agent to label — results show up in Review as AI suggestions.'**
+  String get agent_heroConnectedDesc;
+
+  /// No description provided for @agent_turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get agent_turnOn;
+
+  /// No description provided for @agent_turnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get agent_turnOff;
+
+  /// No description provided for @agent_pickApp.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Pick your agent app'**
+  String get agent_pickApp;
+
+  /// No description provided for @agent_pickAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You only add zae-labeler once per app.'**
+  String get agent_pickAppHint;
+
+  /// No description provided for @agent_stepsDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the extension, open the file, then click Install in Claude Desktop.'**
+  String get agent_stepsDesktop;
+
+  /// No description provided for @agent_stepsTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste this into a terminal and run it.'**
+  String get agent_stepsTerminal;
+
+  /// No description provided for @agent_withSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Also install the labeling guide (skill)'**
+  String get agent_withSkill;
+
+  /// No description provided for @agent_afterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'After adding, restart the app if needed — the status above turns to \"Connected\".'**
+  String get agent_afterAdd;
+
+  /// No description provided for @agent_noNodeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No other install needed.'**
+  String get agent_noNodeNeeded;
 }
 
 class _AppLocalizationsDelegate

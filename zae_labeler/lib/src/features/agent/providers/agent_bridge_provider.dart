@@ -116,6 +116,13 @@ class AgentBridgeController extends Notifier<AgentBridgeState> {
     }
   }
 
+  /// 사용자가 아직 켜고 끈 적이 없으면 연결을 켭니다(연결 화면을 열었을 때).
+  Future<void> enableIfUndecided() async {
+    if (state.status == AgentBridgeStatus.unsupported || state.enabled) return;
+    if (ref.read(sharedPreferencesProvider).containsKey(prefKey)) return;
+    await setEnabled(true);
+  }
+
   /// 다른 탭에 빼앗긴 연결을 이 탭으로 다시 가져옵니다.
   void reconnect() {
     if (!state.enabled) return;
