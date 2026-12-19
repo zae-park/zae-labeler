@@ -943,5 +943,10 @@
             }
         }
     },
-    "textSpan_inputHintTouch": "Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it."
+    "textSpan_inputHintTouch": "Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.",
+    "review_keyboardHint": "↑↓ / J K: move · Enter: open · A: approve · F: needs fix",
+    "review_swipeHint": "Swipe right to approve, left to mark needs fix",
+    "configPage_changeMode": "Switch to another mode",
+    "configPage_hideModes": "Hide other modes",
+    "configPage_submitShortcut": "Ctrl/⌘+Enter"
 }

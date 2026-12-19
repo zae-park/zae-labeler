@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
@@ -12,6 +13,7 @@ import '../../../../core/models/label/label_model.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../platform_helpers/folder/folder_access.dart';
+import '../../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
 import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
 import '../widgets/file_drop_area.dart';
@@ -64,11 +66,40 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
     ];
     final titles = [l.configPage_stepBasics, l.labeling_classes, l.configPage_stepData];
 
+    final last = sections.length - 1;
+    // Ctrl/⌘+Enter: 다음 단계 / 만들기 / 저장(입력 칸에 있어도 동작)
+    void submit() {
+      if (state.isBusy) return;
+      if (state.isEditing) {
+        _confirm(false);
+      } else if (_step < last) {
+        setState(() => _step++);
+      } else {
+        _confirm(true);
+      }
+    }
+
     return Scaffold(
       appBar: AppBar(title: Text(state.isEditing ? l.configPage_title_edit : l.configPage_title_create)),
-      body: state.isEditing ? _editLayout(context, state, sections, titles) : _createLayout(context, state, sections, titles),
+      body: CallbackShortcuts(
+        bindings: {const SingleActivator(LogicalKeyboardKey.enter, control: true): submit, const SingleActivator(LogicalKeyboardKey.enter, meta: true): submit},
+        child: FocusScope(
+          autofocus: true,
+          child: state.isEditing ? _editLayout(context, state, sections, titles) : _createLayout(context, state, sections, titles),
+        ),
+      ),
     );
   }
+
+  /// 아래쪽 버튼 줄: 휴대폰 홈 표시줄에 가리지 않게 안전 영역을 둡니다.
+  static Widget _bottomBar(Widget child) => SafeArea(
+    top: false,
+    child: Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 12), child: _centered(child)),
+  );
+
+  /// 데스크톱: 주 버튼에 단축키 안내를 붙입니다.
+  Widget _withShortcutTip(BuildContext context, Widget button) =>
+      isTouchPlatform(context) ? button : Tooltip(message: context.l10n.configPage_submitShortcut, child: button);
 
   /// 새 프로젝트: 단계별 진행
   Widget _createLayout(BuildContext context, ProjectEditorState state, List<Widget> sections, List<String> titles) {
@@ -85,28 +116,29 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
           child: _centered(SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), child: sections[_step])),
         ),
         const Divider(height: 1),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: _centered(
-            Row(
-              children: [
-                if (_step > 0) OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left), label: Text(l.common_back)),
-                const Spacer(),
-                if (_step < last)
-                  FilledButton.icon(
-                    onPressed: () => setState(() => _step++),
-                    icon: const Icon(Icons.chevron_right),
-                    iconAlignment: IconAlignment.end,
-                    label: Text(l.navigation_next),
-                  )
-                else
-                  FilledButton.icon(
-                    onPressed: state.isBusy ? null : () => _confirm(true),
-                    icon: const Icon(Icons.check),
-                    label: Text(state.isBusy ? l.configPage_saving : l.configPage_create),
-                  ),
-              ],
-            ),
+        _bottomBar(
+          Row(
+            children: [
+              if (_step > 0) OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left), label: Text(l.common_back)),
+              const Spacer(),
+              _withShortcutTip(
+                context,
+                _step < last
+                    ? FilledButton.icon(
+                        key: const Key('config-next'),
+                        onPressed: () => setState(() => _step++),
+                        icon: const Icon(Icons.chevron_right),
+                        iconAlignment: IconAlignment.end,
+                        label: Text(l.navigation_next),
+                      )
+                    : FilledButton.icon(
+                        key: const Key('config-create'),
+                        onPressed: state.isBusy ? null : () => _confirm(true),
+                        icon: const Icon(Icons.check),
+                        label: Text(state.isBusy ? l.configPage_saving : l.configPage_create),
+                      ),
+              ),
+            ],
           ),
         ),
       ],
@@ -145,12 +177,13 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
           ),
         ),
         const Divider(height: 1),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: _centered(
-            Align(
-              alignment: Alignment.centerRight,
-              child: FilledButton.icon(
+        _bottomBar(
+          Align(
+            alignment: Alignment.centerRight,
+            child: _withShortcutTip(
+              context,
+              FilledButton.icon(
+                key: const Key('config-save'),
                 onPressed: state.isBusy ? null : () => _confirm(false),
                 icon: const Icon(Icons.check),
                 label: Text(state.isBusy ? l.configPage_saving : l.configPage_confirm),
@@ -221,11 +254,22 @@ class _StepHeader extends StatelessWidget {
 // 1. 이름과 모드
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _BasicsSection extends StatelessWidget {
+class _BasicsSection extends StatefulWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
 
   const _BasicsSection({required this.state, required this.editor});
+
+  @override
+  State<_BasicsSection> createState() => _BasicsSectionState();
+}
+
+class _BasicsSectionState extends State<_BasicsSection> {
+  /// 수정 화면: 모드는 자주 바꾸지 않으므로 고른 것만 보이고, 눌러야 나머지를 펼칩니다.
+  bool _showAllModes = false;
+
+  ProjectEditorState get state => widget.state;
+  ProjectEditorNotifier get editor => widget.editor;
 
   static const _icons = {
     LabelingMode.singleClassification: Icons.label_outline,
@@ -262,6 +306,7 @@ class _BasicsSection extends StatelessWidget {
       if (ok != true) return;
     }
     await editor.setLabelingMode(mode);
+    if (mounted) setState(() => _showAllModes = false);
   }
 
   @override
@@ -284,11 +329,13 @@ class _BasicsSection extends StatelessWidget {
           builder: (context, constraints) {
             final columns = constraints.maxWidth >= 600 ? 2 : 1;
             final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
+            final collapsed = state.isEditing && !_showAllModes;
+            final modes = collapsed ? [state.project.mode] : LabelingMode.values;
             return Wrap(
               spacing: 12,
               runSpacing: 12,
               children: [
-                for (final mode in LabelingMode.values)
+                for (final mode in modes)
                   SizedBox(
                     width: width,
                     child: _ModeCard(
@@ -296,13 +343,23 @@ class _BasicsSection extends StatelessWidget {
                       title: mode.label(l),
                       description: mode.description(l),
                       selected: mode == state.project.mode,
-                      onTap: () => _changeMode(context, mode),
+                      onTap: collapsed ? () => setState(() => _showAllModes = true) : () => _changeMode(context, mode),
                     ),
                   ),
               ],
             );
           },
         ),
+        if (state.isEditing)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('mode-toggle'),
+              onPressed: () => setState(() => _showAllModes = !_showAllModes),
+              icon: Icon(_showAllModes ? Icons.expand_less : Icons.swap_horiz),
+              label: Text(_showAllModes ? l.configPage_hideModes : l.configPage_changeMode),
+            ),
+          ),
       ],
     );
   }

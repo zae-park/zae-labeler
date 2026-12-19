@@ -1687,4 +1687,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get textSpan_inputHintTouch =>
       'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.';
+
+  @override
+  String get review_keyboardHint =>
+      '↑↓ / J K: move · Enter: open · A: approve · F: needs fix';
+
+  @override
+  String get review_swipeHint =>
+      'Swipe right to approve, left to mark needs fix';
+
+  @override
+  String get configPage_changeMode => 'Switch to another mode';
+
+  @override
+  String get configPage_hideModes => 'Hide other modes';
+
+  @override
+  String get configPage_submitShortcut => 'Ctrl/⌘+Enter';
 }

@@ -1,7 +1,6 @@
 // test/features/project/project_editor_page_test.dart
 //
 // 프로젝트 생성·편집 화면(4단계 개편): 단계 진행, 모드 카드, 클래스 일괄 입력·순서, 데이터 정리, 모드 변경 경고.
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
@@ -181,6 +180,10 @@ void main() {
       expect(find.text('Images 1'), findsOneWidget);
       expect(find.text('Time series 1'), findsOneWidget);
 
+      // 수정 화면: 지금 모드만 보이고, 눌러야 다른 모드가 펼쳐짐
+      expect(find.text('Cross classification'), findsNothing);
+      await tester.tap(find.byKey(const Key('mode-toggle')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Cross classification'));
       await tester.pumpAndSettle();
       expect(find.text('1 saved labels will be deleted. This can\'t be undone.'), findsOneWidget);
@@ -194,6 +197,36 @@ void main() {
       await tester.pumpAndSettle();
       expect(storage.stored('p1', 'd1'), isNull);
       expect(storage.projects.single.mode, LabelingMode.crossClassification);
+      expect(find.text('Single classification'), findsNothing, reason: '바꾼 뒤에는 다시 접힘');
+    });
+
+    testWidgets('Ctrl+Enter: 새 프로젝트는 다음 단계로, 수정은 저장', (tester) async {
+      Future<void> ctrlEnter() async {
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        await tester.pumpAndSettle();
+      }
+
+      await pump(tester, null);
+      await tester.tap(find.byKey(const ValueKey('project-name'))); // 입력 칸에 있어도 동작
+      await ctrlEnter();
+      expect(find.byKey(const ValueKey('class-input')), findsOneWidget, reason: '클래스 단계로');
+      await ctrlEnter();
+      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget, reason: '데이터 단계로');
+    });
+
+    testWidgets('수정 화면 Ctrl+Enter: 저장하고 닫힘', (tester) async {
+      storage.projects = [_existing()];
+      await pump(tester, _existing());
+      await tester.enterText(find.byKey(const ValueKey('project-name')), 'Renamed');
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      expect(find.byType(ConfigureProjectPage), findsNothing);
+      expect(storage.projects.single.name, 'Renamed');
+      await tester.pump(const Duration(seconds: 3));
     });
 
     testWidgets('기존 프로젝트: 데이터 모두 삭제는 확인 후', (tester) async {
