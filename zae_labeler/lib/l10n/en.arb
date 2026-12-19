@@ -173,7 +173,7 @@
     "shortcut_nextIncomplete": "Next incomplete item",
     "shortcut_selectClass": "Select class 1–9",
     "shortcut_help": "Show shortcuts",
-    "shortcut_zoom": "Zoom with the mouse wheel or pinch, drag to pan",
+    "shortcut_zoom": "Zoom in/out (drag with wheel to pan)",
     "shortcut_eraser": "Toggle eraser",
     "shortcut_segTools": "Brush / fill / edge trace",
     "shortcut_edgeClose": "Edge trace: fill / cancel",
@@ -761,5 +761,187 @@
             }
         }
     },
-    "shortcut_tagSpan": "Tag the selected words"
+    "shortcut_tagSpan": "Tag the selected words",
+    "common_more": "More",
+    "segmentation_advanced": "Advanced settings",
+    "segmentation_settings": "Tool settings",
+    "segmentation_inputHintDesktop": "Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu",
+    "segmentation_inputHintTouch": "Long-press: quick menu · two fingers: zoom and move",
+    "key_wheel": "Wheel",
+    "key_rightClick": "Right click",
+    "key_middleClick": "Wheel click",
+    "shortcut_brushWheel": "Brush size (fill: tolerance)",
+    "shortcut_quickMenu": "Quick tool menu (touch: long-press)",
+    "itemBrowser_title": "Items",
+    "itemBrowser_open": "Browse items",
+    "itemBrowser_search": "File name or number",
+    "itemBrowser_all": "All",
+    "itemBrowser_empty": "No matching items.",
+    "itemBrowser_list": "List",
+    "itemBrowser_grid": "Thumbnails",
+    "itemBrowser_count": "{shown} of {total}",
+    "@itemBrowser_count": {
+        "placeholders": {
+            "shown": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "shortcut_itemBrowser": "Browse items (search, filter)",
+    "activity_title": "Activity",
+    "activity_open": "View activity",
+    "activity_progress": "Progress over time",
+    "activity_noProgress": "No progress recorded yet. It is recorded daily as you label.",
+    "activity_today": "Today",
+    "activity_yesterday": "Yesterday",
+    "activity_todayDelta": "+{n} today",
+    "@activity_todayDelta": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_people": "Contributors",
+    "activity_everyone": "Everyone",
+    "activity_me": "Me (this device)",
+    "activity_agent": "PC agent",
+    "activity_unknownUser": "Unknown user",
+    "activity_empty": "No activity yet.",
+    "activity_loadMore": "Load older activity",
+    "activity_labeled": "Labeled {name}",
+    "@activity_labeled": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_cleared": "Cleared label on {name}",
+    "@activity_cleared": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewApproved": "Approved {name}",
+    "@activity_reviewApproved": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewNeedsFix": "Marked {name} as needs fix",
+    "@activity_reviewNeedsFix": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewAiSuggested": "Marked {name} as AI suggestion",
+    "@activity_reviewAiSuggested": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_reviewCleared": "Cleared review mark on {name}",
+    "@activity_reviewCleared": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_items": "{count} items",
+    "@activity_items": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_predictionsImported": "Imported {count} predictions",
+    "@activity_predictionsImported": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_agentLabeled": "Agent saved {count} labels",
+    "@activity_agentLabeled": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_justNow": "just now",
+    "activity_minutesAgo": "{n} min ago",
+    "@activity_minutesAgo": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_hoursAgo": "{n} h ago",
+    "@activity_hoursAgo": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_daysAgo": "{n} days ago",
+    "@activity_daysAgo": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "activity_last": "Last activity {when}",
+    "@activity_last": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_lastBy": "Last activity {when} · {who}",
+    "@activity_lastBy": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            },
+            "who": {
+                "type": "String"
+            }
+        }
+    },
+    "activity_recent": "Recent activity",
+    "canvas_inputHintDesktop": "Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan",
+    "canvas_inputHintTouch": "Long-press: quick menu · Two fingers: zoom / pan",
+    "canvas_removeLastPoint": "Remove last point",
+    "canvas_objects": "List",
+    "classify_swipeHint": "Swipe left/right to move between items · Pinch to zoom",
+    "classify_wheelHint": "Wheel: zoom · ←/→: previous / next",
+    "textSpan_tagAs": "Tag as {name}",
+    "@textSpan_tagAs": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "textSpan_inputHintTouch": "Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it."
 }

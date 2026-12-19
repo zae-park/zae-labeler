@@ -7,10 +7,12 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/keypoint_labeling_view_model.dart';
 import '../../widgets/keypoint_canvas.dart';
+import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/image_aligned_overlay.dart';
 import 'base_labeling_page.dart';
+import '../../widgets/zoom_pan_canvas.dart';
 
 class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
   const KeypointLabelingPage({super.key, required super.viewModel});
@@ -24,10 +26,56 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     final image = imageProviderFor(vm.currentRenderable(), vm.currentData);
     if (image == null) return super.buildViewer(context, vm);
-    return ImageAlignedOverlay(
-      key: ValueKey('keypoint-${vm.currentIndex}'),
-      image: image,
-      overlay: KeypointCanvas(viewModel: vm),
+    // 휠·두 손가락으로 확대/이동(한 손가락·왼쪽 드래그는 그리기)
+    void menu(Offset g) => _showQuickMenu(context, vm, g);
+    return ZoomPanCanvas(
+      key: ValueKey('keypoint-zoom-${vm.currentIndex}'),
+      onMiddleClick: menu,
+      child: ImageAlignedOverlay(
+        key: ValueKey('keypoint-${vm.currentIndex}'),
+        image: image,
+        overlay: KeypointCanvas(viewModel: vm, onQuickMenu: menu),
+      ),
+    );
+  }
+
+  /// 오른쪽 클릭·휠 클릭·길게 누르기: 점 이름 · 가려짐 · 점/객체 지우기 · 새 객체 · 실행 취소
+  void _showQuickMenu(BuildContext context, KeypointLabelingViewModel vm, Offset globalPosition) {
+    final l = context.l10n;
+    final names = vm.names;
+    final current = vm.current;
+    final point = vm.selectedPoint;
+    final hasObject = vm.activeInstance < vm.instances.length;
+    showLabelQuickMenu(
+      context,
+      globalPosition,
+      title: '${hasObject ? l.keypoint_object(vm.activeInstance + 1) : l.keypoint_addObject} · ${l.keypoint_placed(current.points.length, names.length)}',
+      chips: [
+        for (var i = 0; i < names.length; i++)
+          (
+            label: names[i],
+            color: segmentationColorFor(i),
+            selected: vm.selectedName == names[i],
+            done: current[names[i]] != null,
+            onTap: () => vm.selectName(names[i]),
+          ),
+      ],
+      actions: [
+        if (point != null && hasObject) ...[
+          quickAction(
+            'hidden',
+            point.visible ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+            l.keypoint_hidden,
+            () => vm.toggleHidden(vm.activeInstance, point.name),
+          ),
+          quickAction('delete', Icons.delete_outline, l.shortcut_deletePoint, vm.deleteSelectedPoint, destructive: true),
+        ],
+        if (hasObject) quickAction('new-object', Icons.add, l.keypoint_addObject, vm.startNewInstance),
+        if (hasObject)
+          quickAction('delete-object', Icons.delete_sweep_outlined, l.keypoint_deleteObject, () => vm.deleteInstance(vm.activeInstance), destructive: true),
+        quickAction('undo', Icons.undo, l.segmentation_undo, vm.canUndo ? vm.undo : null),
+        quickAction('redo', Icons.redo, l.segmentation_redo, vm.canRedo ? vm.redo : null),
+      ],
     );
   }
 
@@ -40,9 +88,9 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
     if (names.isEmpty) return Text(l.keypoint_noNames, style: muted);
 
     final current = vm.current;
-    final nameChips = Wrap(
-      spacing: 8,
-      runSpacing: 8,
+    final compact = MediaQuery.sizeOf(context).width < kLabelingCompactLayout;
+    final nameChips = ChipStrip(
+      wrap: !compact,
       children: [
         for (var i = 0; i < names.length; i++)
           ChoiceChip(
@@ -80,32 +128,17 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
           );
 
     final instances = vm.instances;
-    final list = Column(
-      children: [
-        for (var i = 0; i < instances.length; i++)
-          ListTile(
-            key: ValueKey('kp-object-$i'),
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            selected: vm.activeInstance == i,
-            leading: const Icon(Icons.scatter_plot_outlined, size: 18),
-            title: Text(l.keypoint_object(i + 1)),
-            subtitle: Text(l.keypoint_placed(instances[i].points.length, names.length)),
-            onTap: () => vm.selectInstance(i),
-            trailing: IconButton(
-              tooltip: l.keypoint_deleteObject,
-              icon: Icon(Icons.close, color: theme.colorScheme.error),
-              onPressed: () => vm.deleteInstance(i),
-            ),
-          ),
-      ],
-    );
-
     final tools = Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
       alignment: WrapAlignment.center,
       spacing: 4,
       children: [
+        if (!wide && instances.isNotEmpty)
+          ObjectListButton(
+            label: l.canvas_objects,
+            count: instances.length,
+            onPressed: () => showObjectListSheet(context, listenable: vm, title: l.canvas_objects, build: (c) => _objectList(c, vm)),
+          ),
         OutlinedButton.icon(
           key: const Key('keypoint-new-object'),
           icon: const Icon(Icons.add),
@@ -133,11 +166,38 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
         const SizedBox(height: 8),
         nameChips,
         const SizedBox(height: 8),
-        Text(l.keypoint_hint, style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
+        Text('${l.keypoint_hint}\n${canvasInputHint(context)}', style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
         if (pointTools != null) ...[const SizedBox(height: 8), pointTools],
-        if (wide && instances.isNotEmpty) ...[const SizedBox(height: 16), list],
+        if (wide && instances.isNotEmpty) ...[const SizedBox(height: 16), _objectList(context, vm)],
         const SizedBox(height: 8),
         tools,
+      ],
+    );
+  }
+
+  Widget _objectList(BuildContext context, KeypointLabelingViewModel vm) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final names = vm.names;
+    final instances = vm.instances;
+    return Column(
+      children: [
+        for (var i = 0; i < instances.length; i++)
+          ListTile(
+            key: ValueKey('kp-object-$i'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            selected: vm.activeInstance == i,
+            leading: const Icon(Icons.scatter_plot_outlined, size: 18),
+            title: Text(l.keypoint_object(i + 1)),
+            subtitle: Text(l.keypoint_placed(instances[i].points.length, names.length)),
+            onTap: () => vm.selectInstance(i),
+            trailing: IconButton(
+              tooltip: l.keypoint_deleteObject,
+              icon: Icon(Icons.close, color: theme.colorScheme.error),
+              onPressed: () => vm.deleteInstance(i),
+            ),
+          ),
       ],
     );
   }

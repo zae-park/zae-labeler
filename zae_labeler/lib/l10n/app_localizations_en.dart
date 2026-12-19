@@ -375,7 +375,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_help => 'Show shortcuts';
 
   @override
-  String get shortcut_zoom => 'Zoom with the mouse wheel or pinch, drag to pan';
+  String get shortcut_zoom => 'Zoom in/out (drag with wheel to pan)';
 
   @override
   String get shortcut_eraser => 'Toggle eraser';
@@ -1475,4 +1475,216 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcut_tagSpan => 'Tag the selected words';
+
+  @override
+  String get common_more => 'More';
+
+  @override
+  String get segmentation_advanced => 'Advanced settings';
+
+  @override
+  String get segmentation_settings => 'Tool settings';
+
+  @override
+  String get segmentation_inputHintDesktop =>
+      'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu';
+
+  @override
+  String get segmentation_inputHintTouch =>
+      'Long-press: quick menu · two fingers: zoom and move';
+
+  @override
+  String get key_wheel => 'Wheel';
+
+  @override
+  String get key_rightClick => 'Right click';
+
+  @override
+  String get key_middleClick => 'Wheel click';
+
+  @override
+  String get shortcut_brushWheel => 'Brush size (fill: tolerance)';
+
+  @override
+  String get shortcut_quickMenu => 'Quick tool menu (touch: long-press)';
+
+  @override
+  String get itemBrowser_title => 'Items';
+
+  @override
+  String get itemBrowser_open => 'Browse items';
+
+  @override
+  String get itemBrowser_search => 'File name or number';
+
+  @override
+  String get itemBrowser_all => 'All';
+
+  @override
+  String get itemBrowser_empty => 'No matching items.';
+
+  @override
+  String get itemBrowser_list => 'List';
+
+  @override
+  String get itemBrowser_grid => 'Thumbnails';
+
+  @override
+  String itemBrowser_count(int shown, int total) {
+    return '$shown of $total';
+  }
+
+  @override
+  String get shortcut_itemBrowser => 'Browse items (search, filter)';
+
+  @override
+  String get activity_title => 'Activity';
+
+  @override
+  String get activity_open => 'View activity';
+
+  @override
+  String get activity_progress => 'Progress over time';
+
+  @override
+  String get activity_noProgress =>
+      'No progress recorded yet. It is recorded daily as you label.';
+
+  @override
+  String get activity_today => 'Today';
+
+  @override
+  String get activity_yesterday => 'Yesterday';
+
+  @override
+  String activity_todayDelta(int n) {
+    return '+$n today';
+  }
+
+  @override
+  String get activity_people => 'Contributors';
+
+  @override
+  String get activity_everyone => 'Everyone';
+
+  @override
+  String get activity_me => 'Me (this device)';
+
+  @override
+  String get activity_agent => 'PC agent';
+
+  @override
+  String get activity_unknownUser => 'Unknown user';
+
+  @override
+  String get activity_empty => 'No activity yet.';
+
+  @override
+  String get activity_loadMore => 'Load older activity';
+
+  @override
+  String activity_labeled(String name) {
+    return 'Labeled $name';
+  }
+
+  @override
+  String activity_cleared(String name) {
+    return 'Cleared label on $name';
+  }
+
+  @override
+  String activity_reviewApproved(String name) {
+    return 'Approved $name';
+  }
+
+  @override
+  String activity_reviewNeedsFix(String name) {
+    return 'Marked $name as needs fix';
+  }
+
+  @override
+  String activity_reviewAiSuggested(String name) {
+    return 'Marked $name as AI suggestion';
+  }
+
+  @override
+  String activity_reviewCleared(String name) {
+    return 'Cleared review mark on $name';
+  }
+
+  @override
+  String activity_items(int count) {
+    return '$count items';
+  }
+
+  @override
+  String activity_predictionsImported(int count) {
+    return 'Imported $count predictions';
+  }
+
+  @override
+  String activity_agentLabeled(int count) {
+    return 'Agent saved $count labels';
+  }
+
+  @override
+  String get activity_justNow => 'just now';
+
+  @override
+  String activity_minutesAgo(int n) {
+    return '$n min ago';
+  }
+
+  @override
+  String activity_hoursAgo(int n) {
+    return '$n h ago';
+  }
+
+  @override
+  String activity_daysAgo(int n) {
+    return '$n days ago';
+  }
+
+  @override
+  String activity_last(String when) {
+    return 'Last activity $when';
+  }
+
+  @override
+  String activity_lastBy(String when, String who) {
+    return 'Last activity $when · $who';
+  }
+
+  @override
+  String get activity_recent => 'Recent activity';
+
+  @override
+  String get canvas_inputHintDesktop =>
+      'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan';
+
+  @override
+  String get canvas_inputHintTouch =>
+      'Long-press: quick menu · Two fingers: zoom / pan';
+
+  @override
+  String get canvas_removeLastPoint => 'Remove last point';
+
+  @override
+  String get canvas_objects => 'List';
+
+  @override
+  String get classify_swipeHint =>
+      'Swipe left/right to move between items · Pinch to zoom';
+
+  @override
+  String get classify_wheelHint => 'Wheel: zoom · ←/→: previous / next';
+
+  @override
+  String textSpan_tagAs(String name) {
+    return 'Tag as $name';
+  }
+
+  @override
+  String get textSpan_inputHintTouch =>
+      'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.';
 }

@@ -131,7 +131,10 @@ class AccountMenuButton extends ConsumerWidget {
   final VoidCallback onOpenSettings;
   final VoidCallback onShowHelp;
 
-  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp});
+  /// 좁은 화면: 로그인 버튼을 아이콘만으로 줄입니다.
+  final bool compact;
+
+  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp, this.compact = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -183,12 +186,20 @@ class AccountMenuButton extends ConsumerWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        FilledButton.tonalIcon(
-          key: const Key('appbar-sign-in'),
-          icon: const Icon(Icons.login, size: 18),
-          label: Text(l.account_signIn),
-          onPressed: () => showSignInDialog(context, ref),
-        ),
+        if (compact)
+          IconButton.filledTonal(
+            key: const Key('appbar-sign-in'),
+            tooltip: l.account_signIn,
+            icon: const Icon(Icons.login, size: 20),
+            onPressed: () => showSignInDialog(context, ref),
+          )
+        else
+          FilledButton.tonalIcon(
+            key: const Key('appbar-sign-in'),
+            icon: const Icon(Icons.login, size: 18),
+            label: Text(l.account_signIn),
+            onPressed: () => showSignInDialog(context, ref),
+          ),
         const SizedBox(width: 4),
         menu,
       ],

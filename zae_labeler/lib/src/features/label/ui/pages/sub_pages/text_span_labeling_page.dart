@@ -1,4 +1,5 @@
 // lib/src/features/label/ui/pages/sub_pages/text_span_labeling_page.dart
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
@@ -6,6 +7,7 @@ import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/text_span_labeling_view_model.dart';
+import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/text_viewer.dart';
@@ -61,23 +63,53 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
     }
     if (at < text.length) children.add(TextSpan(text: text.substring(at)));
 
-    return TextPage(
-      key: ValueKey('text-${vm.currentIndex}'),
-      child: SelectableText.rich(
-        key: const Key('text-span-body'),
-        TextSpan(style: style, children: children),
-        onSelectionChanged: (sel, cause) {
-          if (!sel.isValid) return;
-          if (sel.isCollapsed) {
-            // 누르기 = 그 자리의 구간 고르기
-            if (cause == SelectionChangedCause.tap) {
-              vm.setSelection(0, 0);
-              vm.selectSpan(vm.spanAt(sel.baseOffset));
+    final l = context.l10n;
+    return _AppContextMenu(
+      child: TextPage(
+        key: ValueKey('text-${vm.currentIndex}'),
+        child: SelectableText.rich(
+          key: const Key('text-span-body'),
+          TextSpan(style: style, children: children),
+          // 오른쪽 클릭(데스크톱)·선택 툴바(모바일)에 클래스 붙이기·구간 지우기를 함께 보여 줍니다.
+          contextMenuBuilder: (menuContext, state) {
+            final sel = state.textEditingValue.selection;
+            final hasRange = sel.isValid && !sel.isCollapsed;
+            void run(VoidCallback f) {
+              state.hideToolbar();
+              f();
             }
-            return;
-          }
-          vm.setSelection(sel.start, sel.end);
-        },
+
+            final spanIndex = vm.selectedSpan;
+            return AdaptiveTextSelectionToolbar.buttonItems(
+              anchors: state.contextMenuAnchors,
+              buttonItems: [
+                if (hasRange)
+                  for (final c in vm.project.classes)
+                    ContextMenuButtonItem(
+                      label: l.textSpan_tagAs(c),
+                      onPressed: () => run(() {
+                        vm.setSelection(sel.start, sel.end);
+                        vm.tagSelection(c);
+                      }),
+                    ),
+                if (!hasRange && spanIndex != null) ContextMenuButtonItem(label: l.textSpan_delete, onPressed: () => run(() => vm.deleteSpan(spanIndex))),
+                ...state.contextMenuButtonItems,
+              ],
+            );
+          },
+          onSelectionChanged: (sel, cause) {
+            if (!sel.isValid) return;
+            if (sel.isCollapsed) {
+              // 누르기 = 그 자리의 구간 고르기
+              if (cause == SelectionChangedCause.tap) {
+                vm.setSelection(0, 0);
+                vm.selectSpan(vm.spanAt(sel.baseOffset));
+              }
+              return;
+            }
+            vm.setSelection(sel.start, sel.end);
+          },
+        ),
       ),
     );
   }
@@ -89,9 +121,9 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
     final classes = vm.project.classes;
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 
-    final chips = Wrap(
-      spacing: 8,
-      runSpacing: 8,
+    final compact = MediaQuery.sizeOf(context).width < kLabelingCompactLayout;
+    final chips = ChipStrip(
+      wrap: !compact,
       children: [
         for (var i = 0; i < classes.length; i++)
           ChoiceChip(
@@ -105,31 +137,17 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
     );
 
     final spans = vm.spans;
-    final list = Column(
-      children: [
-        for (var i = 0; i < spans.length; i++)
-          ListTile(
-            key: ValueKey('span-row-$i'),
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            selected: vm.selectedSpan == i,
-            leading: CircleAvatar(radius: 5, backgroundColor: _colorOf(vm, spans[i].classLabel)),
-            title: Text('“${spans[i].text}”', maxLines: 1, overflow: TextOverflow.ellipsis),
-            subtitle: Text(spans[i].classLabel),
-            onTap: () => vm.selectSpan(i),
-            trailing: IconButton(
-              tooltip: l.textSpan_delete,
-              icon: Icon(Icons.close, size: 18, color: theme.colorScheme.error),
-              onPressed: () => vm.deleteSpan(i),
-            ),
-          ),
-      ],
-    );
-
     final tools = Wrap(
       crossAxisAlignment: WrapCrossAlignment.center,
+      alignment: WrapAlignment.center,
       spacing: 4,
       children: [
+        if (!wide)
+          ObjectListButton(
+            label: l.canvas_objects,
+            count: spans.length,
+            onPressed: () => showObjectListSheet(context, listenable: vm, title: l.textSpan_count(vm.spans.length), build: (c) => _spanList(c, vm)),
+          ),
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
@@ -147,10 +165,36 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
       children: [
         chips,
         const SizedBox(height: 8),
-        Text(l.textSpan_hint, style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
-        if (wide) ...[const SizedBox(height: 16), Text(l.textSpan_count(spans.length), style: theme.textTheme.titleSmall), list],
+        Text(isTouchPlatform(context) ? l.textSpan_inputHintTouch : l.textSpan_hint, style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
+        if (wide) ...[const SizedBox(height: 16), Text(l.textSpan_count(spans.length), style: theme.textTheme.titleSmall), _spanList(context, vm)],
         const SizedBox(height: 8),
         tools,
+      ],
+    );
+  }
+
+  Widget _spanList(BuildContext context, TextSpanLabelingViewModel vm) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final spans = vm.spans;
+    return Column(
+      children: [
+        for (var i = 0; i < spans.length; i++)
+          ListTile(
+            key: ValueKey('span-row-$i'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            selected: vm.selectedSpan == i,
+            leading: CircleAvatar(radius: 5, backgroundColor: _colorOf(vm, spans[i].classLabel)),
+            title: Text('“${spans[i].text}”', maxLines: 1, overflow: TextOverflow.ellipsis),
+            subtitle: Text(spans[i].classLabel),
+            onTap: () => vm.selectSpan(i),
+            trailing: IconButton(
+              tooltip: l.textSpan_delete,
+              icon: Icon(Icons.close, size: 18, color: theme.colorScheme.error),
+              onPressed: () => vm.deleteSpan(i),
+            ),
+          ),
       ],
     );
   }
@@ -216,4 +260,30 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
     (['Del'], loc.textSpan_delete),
     (['Ctrl+Z', 'Ctrl+Y'], loc.shortcut_undoRedo),
   ];
+}
+
+/// 웹: 브라우저 기본 메뉴 대신 앱의 선택 메뉴(클래스 붙이기)를 쓰도록, 이 화면에 있는 동안만 브라우저 메뉴를 끕니다.
+class _AppContextMenu extends StatefulWidget {
+  final Widget child;
+  const _AppContextMenu({required this.child});
+
+  @override
+  State<_AppContextMenu> createState() => _AppContextMenuState();
+}
+
+class _AppContextMenuState extends State<_AppContextMenu> {
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) BrowserContextMenu.disableContextMenu();
+  }
+
+  @override
+  void dispose() {
+    if (kIsWeb) BrowserContextMenu.enableContextMenu();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

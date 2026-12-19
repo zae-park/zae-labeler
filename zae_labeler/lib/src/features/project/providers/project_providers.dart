@@ -13,6 +13,9 @@ import '../../../core/models/data/file_type.dart';
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
+import '../../../core/models/project/project_review.dart';
+import '../../activity/activity_event.dart';
+import '../../activity/activity_providers.dart';
 import '../../label/use_cases/label_use_cases.dart' show LabelingSummary;
 import '../logic/project_validator.dart';
 import '../use_cases/edit_project_use_case.dart';
@@ -56,13 +59,43 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
   Future<void> setReviewMark(String projectId, String itemId, ReviewMark? mark) async {
     final p = _current.where((p) => p.id == projectId).firstOrNull;
     if (p == null || p.review[itemId] == mark) return;
+    _recordReview(p, {itemId: mark});
     await upsert(p.copyWith(review: p.review.set(itemId, mark)));
+  }
+
+  /// 검수 표시 변경을 작업 이력에 남깁니다. 한 항목이면 항목 이름과 함께, 여러 항목이면 종류별로 묶어 한 건씩.
+  void _recordReview(Project p, Map<String, ReviewMark?> marks) {
+    ActivityType typeOf(ReviewMark? m) => switch (m?.status) {
+      null => ActivityType.reviewCleared,
+      ReviewStatus.approved => ActivityType.reviewApproved,
+      ReviewStatus.needsFix => ActivityType.reviewNeedsFix,
+      ReviewStatus.aiSuggested => ActivityType.reviewAiSuggested,
+    };
+    final changed = {
+      for (final e in marks.entries)
+        if (p.review[e.key] != e.value) e.key: e.value,
+    };
+    if (changed.isEmpty) return;
+    if (changed.length == 1) {
+      final e = changed.entries.single;
+      final name = p.dataInfos.where((d) => d.id == e.key).firstOrNull?.fileName;
+      ref.recordActivity(p.id, typeOf(e.value), itemId: e.key, itemName: name, detail: e.value?.note);
+      return;
+    }
+    final byType = <ActivityType, int>{};
+    for (final m in changed.values) {
+      byType.update(typeOf(m), (n) => n + 1, ifAbsent: () => 1);
+    }
+    for (final e in byType.entries) {
+      ref.recordActivity(p.id, e.key, count: e.value);
+    }
   }
 
   /// 여러 항목의 검수 표시를 한 번에 바꿉니다(저장 1번).
   Future<void> setReviewMarks(String projectId, Map<String, ReviewMark?> marks) async {
     final p = _current.where((p) => p.id == projectId).firstOrNull;
     if (p == null || marks.isEmpty) return;
+    _recordReview(p, marks);
     var review = p.review;
     for (final e in marks.entries) {
       review = review.set(e.key, e.value);
@@ -74,6 +107,7 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
   Future<void> remove(String projectId) async {
     final dataIds = [for (final p in _current.where((p) => p.id == projectId)) ...p.dataInfos.map((d) => d.id)];
     await ref.read(projectUseCasesProvider).deleteProjectFully(projectId);
+    await ref.read(activityLogProvider).deleteProject(projectId);
     await _deleteLocalFiles(dataIds);
     state = AsyncData(List.unmodifiable(_current.where((p) => p.id != projectId)));
     ref.invalidate(projectSummaryProvider(projectId));

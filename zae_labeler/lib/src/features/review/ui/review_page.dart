@@ -18,6 +18,7 @@ import '../providers/review_providers.dart';
 import 'prediction_import_dialog.dart';
 import 'review_mark_button.dart' show showNeedsFixNoteDialog;
 import '../../autolabel/ui/auto_label_dialog.dart';
+import '../../activity/ui/activity_page.dart';
 
 const double _kWide = 960;
 
@@ -114,6 +115,13 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
           ],
         ),
         actions: [
+          if (project != null)
+            IconButton(
+              key: const Key('review-activity'),
+              icon: const Icon(Icons.timeline),
+              tooltip: l.activity_title,
+              onPressed: () => openActivityPage(context, project.id),
+            ),
           if (project != null) AutoLabelButton(project: project),
           if (project != null) PredictionImportButton(project: project),
           if (project != null)
@@ -141,6 +149,8 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
       ),
       const SizedBox(height: 16),
       _ClassDistribution(project: project, stats: stats, selected: _class, onSelect: (c) => setState(() => _class = _class == c ? null : c)),
+      const SizedBox(height: 24),
+      ActivitySummaryCard(project: project),
     ];
 
     return LayoutBuilder(

@@ -13,14 +13,20 @@ import '../../../../settings/providers/labeling_prefs_provider.dart';
 import '../../../../../core/models/project/project_review.dart';
 import '../../../view_models/labeling_view_model.dart';
 import '../../dialogs/export_dialog.dart';
+import '../../widgets/item_browser.dart';
 import '../../widgets/labeling_status_strip.dart';
 import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
+import '../../widgets/quick_menu.dart' show isTouchPlatform;
 import '../../widgets/shortcut_help_dialog.dart';
+import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/viewers/viewer_builder.dart';
 
 /// 넓은 화면 기준 폭: 이 이상이면 뷰어 옆에 패널을 둡니다.
 const double kLabelingWideLayout = 900;
+
+/// 휴대폰 폭: 이보다 좁으면 아래쪽 이동 막대를 한 줄로 줄이고 단축키 버튼을 숨깁니다.
+const double kLabelingCompactLayout = 600;
 
 /// 라벨링 페이지 공통 골격 (템플릿 메서드).
 ///
@@ -74,6 +80,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     return LayoutBuilder(
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= kLabelingWideLayout;
+        final compact = constraints.maxWidth < kLabelingCompactLayout;
         final viewer = ClipRect(child: buildViewer(context, vm));
         final panel = _buildPanel(context, vm, wide: wide);
         return Column(
@@ -104,10 +111,28 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                     ),
             ),
             const Divider(height: 1),
-            const SizedBox(height: 8),
-            LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
-            buildProgressBar(context, vm),
-            buildNavigator(context, vm),
+            if (compact)
+              buildNavigator(context, vm, compact: true)
+            else ...[
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  const SizedBox(width: 8),
+                  IconButton(
+                    key: const Key('item-browser-button'),
+                    visualDensity: VisualDensity.compact,
+                    tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
+                    icon: const Icon(Icons.manage_search),
+                    onPressed: () => showItemBrowserDialog(context, vm),
+                  ),
+                  Expanded(
+                    child: LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
+                  ),
+                ],
+              ),
+              buildProgressBar(context, vm),
+              buildNavigator(context, vm),
+            ],
           ],
         );
       },
@@ -123,6 +148,16 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       children: [
         if (wide) ...[Text(loc.labeling_classes, style: theme.textTheme.titleSmall), const SizedBox(height: 12)],
         buildModeSpecificUI(context, vm, wide: wide),
+        if (zoomable && vm.currentData.fileType == FileType.image)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
+              key: const Key('viewer-input-hint'),
+              textAlign: wide ? TextAlign.start : TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
         if (supportsAutoAdvance)
           Consumer(
             builder: (context, ref, _) => SwitchListTile(
@@ -159,7 +194,8 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
         if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
-        IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
+        if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
+          IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
         const SizedBox(width: 4),
       ],
@@ -172,21 +208,48 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     final viewer = ViewerBuilder.fromSource(source: vm.currentRenderable(), data: vm.currentData);
     if (!zoomable || vm.currentData.fileType != FileType.image) return viewer;
-    return InteractiveViewer(
+    // 휠·두 손가락: 확대, 확대 중 끌기: 이동, 터치로 좌우 밀기: 이전/다음 항목
+    return ZoomPanCanvas(
       key: ValueKey('zoom-${vm.currentIndex}'),
       maxScale: 8,
+      dragToPan: true,
+      onSwipe: (d) => d > 0 ? vm.moveNext() : vm.movePrevious(),
       child: SizedBox.expand(child: viewer),
     );
   }
 
-  /// 하단 이전/다음 + 다음 미완료
-  Widget buildNavigator(BuildContext context, T vm) => NavigationButtons(
+  /// 하단 이전/다음 + 다음 미완료. [compact]이면 한 줄(가운데: 진행률, 누르면 항목 목록).
+  Widget buildNavigator(BuildContext context, T vm, {bool compact = false}) => NavigationButtons(
     onPrevious: vm.movePrevious,
     onNext: vm.moveNext,
     onNextIncomplete: () => _moveToNextIncomplete(context, vm),
     hasPrevious: vm.hasPrevious,
     hasNext: vm.hasNext,
+    compact: compact,
+    center: compact ? _CompactProgress(vm: vm, onTap: () => _showItemSheet(context, vm)) : null,
   );
+
+  /// 휴대폰: 항목 찾기(검색·필터·썸네일)와 진행률을 아래 시트로 보여 줍니다.
+  void _showItemSheet(BuildContext context, T vm) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (sheetContext) => SafeArea(
+        child: SizedBox(
+          height: MediaQuery.sizeOf(sheetContext).height * 0.8,
+          child: ItemBrowser(
+            vm: vm,
+            onSelect: (i) {
+              Navigator.pop(sheetContext);
+              vm.jumpTo(i);
+            },
+            footer: ListenableBuilder(listenable: vm, builder: (c, _) => buildProgressBar(c, vm)),
+          ),
+        ),
+      ),
+    );
+  }
 
   /// 진행률 바 + 요약
   Widget buildProgressBar(BuildContext context, T vm) {
@@ -258,6 +321,12 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       vm.moveLast();
     } else if (key == LogicalKeyboardKey.keyN) {
       _moveToNextIncomplete(context, vm);
+    } else if (key == LogicalKeyboardKey.keyJ) {
+      if (MediaQuery.sizeOf(context).width < kLabelingCompactLayout) {
+        _showItemSheet(context, vm);
+      } else {
+        showItemBrowserDialog(context, vm);
+      }
     } else if (key == LogicalKeyboardKey.keyA || key == LogicalKeyboardKey.keyF) {
       if (HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed) return KeyEventResult.ignored;
       final status = key == LogicalKeyboardKey.keyA ? ReviewStatus.approved : ReviewStatus.needsFix;
@@ -285,6 +354,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       (['←', '→'], loc.shortcut_prevNext),
       (['Home', 'End'], loc.shortcut_firstLast),
       (['N'], loc.shortcut_nextIncomplete),
+      (['J'], loc.shortcut_itemBrowser),
       (['A'], loc.shortcut_reviewApprove),
       (['F'], loc.shortcut_reviewNeedsFix),
       (['1', '…', '9'], loc.shortcut_selectClass),
@@ -316,6 +386,40 @@ class _FirstUseTip extends ConsumerWidget {
               child: Text(loc.labeling_tip, style: TextStyle(color: scheme.onSecondaryContainer)),
             ),
             TextButton(onPressed: () => ref.read(labelingTipSeenProvider.notifier).dismiss(), child: Text(loc.common_gotIt)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 휴대폰 이동 막대 가운데: 얇은 진행률 + "3 / 120 · 완료 40". 누르면 항목 목록.
+class _CompactProgress extends StatelessWidget {
+  final LabelingViewModel vm;
+  final VoidCallback onTap;
+
+  const _CompactProgress({required this.vm, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = StatusColors.of(context);
+    final total = vm.totalCount == 0 ? 1 : vm.totalCount;
+    return InkWell(
+      key: const Key('compact-progress'),
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(8),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('${vm.currentIndex + 1} / ${vm.totalCount}', style: theme.textTheme.labelLarge),
+            const SizedBox(height: 4),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(2),
+              child: LinearProgressIndicator(value: vm.completeCount / total, minHeight: 4, color: colors.complete, backgroundColor: colors.incomplete),
+            ),
           ],
         ),
       ),

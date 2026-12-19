@@ -89,6 +89,8 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
 
   PreferredSizeWidget _appBar(BuildContext context) {
     final l = context.l10n;
+    // 좁은 화면: 자주 쓰지 않는 버튼은 더보기(⋮)로 모아 제목이 가려지지 않게 합니다.
+    final compact = MediaQuery.sizeOf(context).width < 600;
     return AppBar(
       title: _searching
           ? TextField(
@@ -107,21 +109,30 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             if (!_searching) _search.clear();
           }),
         ),
-        PopupMenuButton<ProjectSort>(
-          tooltip: l.projectList_sort,
-          icon: const Icon(Icons.sort),
-          initialValue: _sort,
-          onSelected: (s) => setState(() => _sort = s),
-          itemBuilder: (_) => [
-            PopupMenuItem(value: ProjectSort.original, child: Text(l.sort_default)),
-            PopupMenuItem(value: ProjectSort.name, child: Text(l.sort_name)),
-          ],
-        ),
         const SyncStatusButton(),
-        const AgentConnectButton(),
-        IconButton(tooltip: l.appbar_refresh, icon: const Icon(Icons.refresh), onPressed: _refresh),
-        IconButton(tooltip: l.appbar_project_import, icon: const Icon(Icons.file_upload_outlined), onPressed: _importProject),
-        AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding),
+        if (!compact) ...[
+          PopupMenuButton<ProjectSort>(
+            tooltip: l.projectList_sort,
+            icon: const Icon(Icons.sort),
+            initialValue: _sort,
+            onSelected: (s) => setState(() => _sort = s),
+            itemBuilder: (_) => [
+              PopupMenuItem(value: ProjectSort.original, child: Text(l.sort_default)),
+              PopupMenuItem(value: ProjectSort.name, child: Text(l.sort_name)),
+            ],
+          ),
+          const AgentConnectButton(),
+          IconButton(tooltip: l.appbar_refresh, icon: const Icon(Icons.refresh), onPressed: _refresh),
+          IconButton(tooltip: l.appbar_project_import, icon: const Icon(Icons.file_upload_outlined), onPressed: _importProject),
+        ] else
+          _OverflowMenu(
+            sort: _sort,
+            onSort: (s) => setState(() => _sort = s),
+            onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
+            onRefresh: _refresh,
+            onImport: _importProject,
+          ),
+        AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding, compact: compact),
         const SizedBox(width: 8),
       ],
     );
@@ -134,7 +145,10 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
 
     return Scaffold(
       appBar: _appBar(context),
-      floatingActionButton: FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
+      // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
+      floatingActionButton: (projects.value?.isEmpty ?? true)
+          ? null
+          : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
       body: projects.when(
         data: (all) {
           if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
@@ -233,6 +247,48 @@ class _EmptyState extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+enum _ListAction { sortDefault, sortName, agent, refresh, import }
+
+/// 좁은 화면의 더보기 메뉴: 정렬·에이전트 연결·새로고침·프로젝트 가져오기
+class _OverflowMenu extends StatelessWidget {
+  final ProjectSort sort;
+  final ValueChanged<ProjectSort> onSort;
+  final VoidCallback onAgent;
+  final VoidCallback onRefresh;
+  final VoidCallback onImport;
+
+  const _OverflowMenu({required this.sort, required this.onSort, required this.onAgent, required this.onRefresh, required this.onImport});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    PopupMenuItem<_ListAction> item(_ListAction v, IconData icon, String text, {bool checked = false}) => PopupMenuItem(
+      value: v,
+      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text), trailing: checked ? const Icon(Icons.check, size: 18) : null),
+    );
+    return PopupMenuButton<_ListAction>(
+      key: const Key('project-list-more'),
+      tooltip: l.common_more,
+      icon: const Icon(Icons.more_vert),
+      onSelected: (a) => switch (a) {
+        _ListAction.sortDefault => onSort(ProjectSort.original),
+        _ListAction.sortName => onSort(ProjectSort.name),
+        _ListAction.agent => onAgent(),
+        _ListAction.refresh => onRefresh(),
+        _ListAction.import => onImport(),
+      },
+      itemBuilder: (_) => [
+        item(_ListAction.sortDefault, Icons.sort, l.sort_default, checked: sort == ProjectSort.original),
+        item(_ListAction.sortName, Icons.sort_by_alpha, l.sort_name, checked: sort == ProjectSort.name),
+        const PopupMenuDivider(),
+        item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
+        item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
+        item(_ListAction.refresh, Icons.refresh, l.appbar_refresh),
+      ],
     );
   }
 }
