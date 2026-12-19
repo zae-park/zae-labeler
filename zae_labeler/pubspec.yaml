@@ -58,3 +58,18 @@ flutter:
     - assets/zae-splash_24_frame.gif
     - assets/zae-splash2.gif
     - assets/zae-splash2.webm
+    - assets/fonts/ZaeSans-OFL.txt
+
+  # ZaeSans: Pretendard(SIL OFL 1.1)에서 자주 쓰는 한글 2,350자 + 라틴·기호만 남긴 수정본.
+  # 빠진 글자는 기본 대체 글꼴로 그려집니다. 라이선스: assets/fonts/ZaeSans-OFL.txt
+  fonts:
+    - family: ZaeSans
+      fonts:
+        - asset: assets/fonts/ZaeSans-Regular.otf
+          weight: 400
+        - asset: assets/fonts/ZaeSans-Medium.otf
+          weight: 500
+        - asset: assets/fonts/ZaeSans-SemiBold.otf
+          weight: 600
+        - asset: assets/fonts/ZaeSans-Bold.otf
+          weight: 700

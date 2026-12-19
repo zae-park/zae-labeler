@@ -12,6 +12,7 @@ import '../../../label/use_cases/label_use_cases.dart';
 import '../../../review/ui/review_page.dart';
 import '../../providers/project_providers.dart';
 import '../pages/configuration_page.dart';
+import 'mode_icon.dart';
 import '../../../activity/activity_providers.dart';
 import '../../../activity/ui/activity_page.dart';
 import '../../../activity/ui/activity_widgets.dart';
@@ -105,94 +106,121 @@ class ProjectTile extends ConsumerWidget {
     final summary = ref.watch(projectSummaryProvider(project.id)).value;
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 
-    return Card(
-      margin: EdgeInsets.zero,
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => _openLabelingPage(context, ref),
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 4, 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      project.name,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-                    ),
+    final menu = PopupMenuButton<_TileAction>(
+      tooltip: l.projectTile_more,
+      icon: const Icon(Icons.more_horiz_rounded),
+      onSelected: (a) => switch (a) {
+        _TileAction.edit => _openEditPage(context),
+        _TileAction.review => _openReviewPage(context, ref),
+        _TileAction.activity => openActivityPage(context, project.id),
+        _TileAction.export => showExportDialog(context, project),
+        _TileAction.download => _download(context, ref),
+        _TileAction.share => _share(context, ref),
+        _TileAction.delete => _confirmDelete(context, ref),
+      },
+      itemBuilder: (_) => [
+        _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
+        _item(_TileAction.review, Icons.insights_outlined, l.review_title),
+        _item(_TileAction.activity, Icons.timeline, l.activity_title),
+        _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
+        _item(_TileAction.download, Icons.settings_backup_restore, l.projectTile_download),
+        _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
+        const PopupMenuDivider(),
+        _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),
+      ],
+    );
+    final percent = summary == null || summary.total == 0 ? null : (summary.complete * 100 / summary.total).floor();
+    final started = summary != null && summary.complete + summary.warning > 0;
+
+    return _HoverCard(
+      onTap: () => _openLabelingPage(context, ref),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ModeIconBox(mode: project.mode),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        project.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      const SizedBox(height: 2),
+                      Wrap(
+                        spacing: 6,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          Text(
+                            project.mode.label(l),
+                            style: muted?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w600),
+                          ),
+                          Text('·', style: muted),
+                          Text('${l.projectTile_dataCount(project.dataInfos.length)} · ${l.projectTile_classCount(project.classes.length)}', style: muted),
+                        ],
+                      ),
+                    ],
                   ),
-                  PopupMenuButton<_TileAction>(
-                    tooltip: l.projectTile_more,
-                    onSelected: (a) => switch (a) {
-                      _TileAction.edit => _openEditPage(context),
-                      _TileAction.review => _openReviewPage(context, ref),
-                      _TileAction.activity => openActivityPage(context, project.id),
-                      _TileAction.export => showExportDialog(context, project),
-                      _TileAction.download => _download(context, ref),
-                      _TileAction.share => _share(context, ref),
-                      _TileAction.delete => _confirmDelete(context, ref),
-                    },
-                    itemBuilder: (_) => [
-                      _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
-                      _item(_TileAction.review, Icons.insights_outlined, l.review_title),
-                      _item(_TileAction.activity, Icons.timeline, l.activity_title),
-                      _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
-                      _item(_TileAction.download, Icons.settings_backup_restore, l.projectTile_download),
-                      _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
-                      const PopupMenuDivider(),
-                      _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),
+                ),
+                menu,
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 14),
+                  _ClassPreview(classes: project.classes),
+                  const SizedBox(height: 18),
+                  Row(
+                    children: [
+                      Expanded(child: _ProgressBar(summary: summary)),
+                      const SizedBox(width: 10),
+                      SizedBox(
+                        width: 40,
+                        child: Text(
+                          percent == null ? '–' : '$percent%',
+                          textAlign: TextAlign.end,
+                          style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 10),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
+                            _LastActivity(projectId: project.id, style: muted),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      (started ? FilledButton.icon : FilledButton.tonalIcon)(
+                        onPressed: () => _openLabelingPage(context, ref),
+                        icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                        label: Text(l.projectTile_label),
+                      ),
                     ],
                   ),
                 ],
               ),
-              Padding(
-                padding: const EdgeInsets.only(right: 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 4,
-                      crossAxisAlignment: WrapCrossAlignment.center,
-                      children: [
-                        _ModeBadge(label: project.mode.label(l)),
-                        Text('${l.projectTile_dataCount(project.dataInfos.length)} · ${l.projectTile_classCount(project.classes.length)}', style: muted),
-                      ],
-                    ),
-                    const SizedBox(height: 10),
-                    _ClassPreview(classes: project.classes),
-                    const SizedBox(height: 14),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              _ProgressBar(summary: summary),
-                              const SizedBox(height: 6),
-                              Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
-                              _LastActivity(projectId: project.id, style: muted),
-                            ],
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        FilledButton.tonalIcon(
-                          onPressed: () => _openLabelingPage(context, ref),
-                          icon: const Icon(Icons.play_arrow, size: 18),
-                          label: Text(l.projectTile_label),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
@@ -208,17 +236,49 @@ class ProjectTile extends ConsumerWidget {
   );
 }
 
-class _ModeBadge extends StatelessWidget {
-  final String label;
-  const _ModeBadge({required this.label});
+/// 마우스를 올리면 테두리가 짙어지고 살짝 떠오르는 카드.
+class _HoverCard extends StatefulWidget {
+  final VoidCallback onTap;
+  final Widget child;
+  const _HoverCard({required this.onTap, required this.child});
+
+  @override
+  State<_HoverCard> createState() => _HoverCardState();
+}
+
+class _HoverCardState extends State<_HoverCard> {
+  bool _hover = false;
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: scheme.secondaryContainer, borderRadius: BorderRadius.circular(6)),
-      child: Text(label, style: Theme.of(context).textTheme.labelMedium?.copyWith(color: scheme.onSecondaryContainer)),
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final light = theme.brightness == Brightness.light;
+    final radius = BorderRadius.circular(AppTheme.radiusLg + 2);
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOut,
+        transform: Matrix4.translationValues(0, _hover ? -2 : 0, 0),
+        decoration: BoxDecoration(
+          color: light ? scheme.surfaceContainerLowest : scheme.surfaceContainer,
+          borderRadius: radius,
+          border: Border.all(color: _hover ? scheme.primary.withValues(alpha: 0.35) : scheme.outlineVariant),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withValues(alpha: light ? (_hover ? 0.08 : 0.03) : (_hover ? 0.35 : 0.0)),
+              blurRadius: _hover ? 20 : 6,
+              offset: Offset(0, _hover ? 8 : 2),
+            ),
+          ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(borderRadius: radius, onTap: widget.onTap, child: widget.child),
+        ),
+      ),
     );
   }
 }
@@ -237,8 +297,8 @@ class _ClassPreview extends StatelessWidget {
     Widget chip(String text) => Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
       decoration: BoxDecoration(
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(12),
+        color: theme.brightness == Brightness.light ? theme.colorScheme.surfaceContainer : theme.colorScheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(6),
       ),
       child: Text(text, style: style, overflow: TextOverflow.ellipsis),
     );
@@ -268,7 +328,7 @@ class _ProgressBar extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(4),
       child: SizedBox(
-        height: 6,
+        height: 8,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
