@@ -1704,4 +1704,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configPage_submitShortcut => 'Ctrl/⌘+Enter';
+
+  @override
+  String get agent_heroOff => 'Connection is off';
+
+  @override
+  String get agent_heroOffDesc =>
+      'Turn it on to connect this tab to the agent app on this computer.';
+
+  @override
+  String get agent_heroWaiting => 'Waiting for your agent app';
+
+  @override
+  String get agent_heroWaitingDesc =>
+      'Add zae-labeler to your app below and keep the app open. It connects automatically.';
+
+  @override
+  String get agent_heroConnectedDesc =>
+      'Ask your agent to label — results show up in Review as AI suggestions.';
+
+  @override
+  String get agent_turnOn => 'Turn on';
+
+  @override
+  String get agent_turnOff => 'Turn off';
+
+  @override
+  String get agent_pickApp => '1. Pick your agent app';
+
+  @override
+  String get agent_pickAppHint => 'You only add zae-labeler once per app.';
+
+  @override
+  String get agent_stepsDesktop =>
+      'Download the extension, open the file, then click Install in Claude Desktop.';
+
+  @override
+  String get agent_stepsTerminal => 'Paste this into a terminal and run it.';
+
+  @override
+  String get agent_withSkill => 'Also install the labeling guide (skill)';
+
+  @override
+  String get agent_afterAdd =>
+      'After adding, restart the app if needed — the status above turns to \"Connected\".';
+
+  @override
+  String get agent_noNodeNeeded => 'No other install needed.';
 }
