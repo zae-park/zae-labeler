@@ -17,6 +17,7 @@ import '../../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
 import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
 import '../widgets/file_drop_area.dart';
+import '../widgets/mode_icon.dart';
 
 /// 프로젝트 생성/편집 페이지.
 /// - [project]가 null이면 새 프로젝트: 3단계(이름·모드 → 클래스 → 데이터)로 진행합니다.
@@ -271,18 +272,6 @@ class _BasicsSectionState extends State<_BasicsSection> {
   ProjectEditorState get state => widget.state;
   ProjectEditorNotifier get editor => widget.editor;
 
-  static const _icons = {
-    LabelingMode.singleClassification: Icons.label_outline,
-    LabelingMode.multiClassification: Icons.new_label_outlined,
-    LabelingMode.crossClassification: Icons.compare_arrows,
-    LabelingMode.singleClassSegmentation: Icons.brush_outlined,
-    LabelingMode.multiClassSegmentation: Icons.palette_outlined,
-    LabelingMode.boundingBox: Icons.crop_free,
-    LabelingMode.polygon: Icons.pentagon_outlined,
-    LabelingMode.keypoint: Icons.scatter_plot_outlined,
-    LabelingMode.textSpan: Icons.text_fields,
-  };
-
   Future<void> _changeMode(BuildContext context, LabelingMode mode) async {
     if (mode == state.project.mode) return;
     final count = await editor.savedLabelCount();
@@ -339,7 +328,7 @@ class _BasicsSectionState extends State<_BasicsSection> {
                   SizedBox(
                     width: width,
                     child: _ModeCard(
-                      icon: _icons[mode]!,
+                      icon: mode.icon,
                       title: mode.label(l),
                       description: mode.description(l),
                       selected: mode == state.project.mode,

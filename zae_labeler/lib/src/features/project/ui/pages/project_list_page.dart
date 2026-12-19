@@ -99,7 +99,16 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
               decoration: InputDecoration(hintText: l.projectList_search, border: InputBorder.none),
               onChanged: (_) => setState(() {}),
             )
-          : Text(l.projectList_title),
+          : Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset('assets/zaevicon.png', width: 28, height: 28, filterQuality: FilterQuality.medium),
+                ),
+                const SizedBox(width: 10),
+                Flexible(child: Text(l.projectList_title, overflow: TextOverflow.ellipsis)),
+              ],
+            ),
       actions: [
         IconButton(
           tooltip: l.projectList_search,
@@ -122,8 +131,14 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             ],
           ),
           const AgentConnectButton(),
-          IconButton(tooltip: l.appbar_refresh, icon: const Icon(Icons.refresh), onPressed: _refresh),
-          IconButton(tooltip: l.appbar_project_import, icon: const Icon(Icons.file_upload_outlined), onPressed: _importProject),
+          _OverflowMenu(
+            sort: _sort,
+            onSort: (s) => setState(() => _sort = s),
+            onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
+            onRefresh: _refresh,
+            onImport: _importProject,
+            full: false,
+          ),
         ] else
           _OverflowMenu(
             sort: _sort,
@@ -261,7 +276,10 @@ class _OverflowMenu extends StatelessWidget {
   final VoidCallback onRefresh;
   final VoidCallback onImport;
 
-  const _OverflowMenu({required this.sort, required this.onSort, required this.onAgent, required this.onRefresh, required this.onImport});
+  /// false면 넓은 화면용: 정렬·에이전트는 앱 바에 따로 있으므로 빼고 보여 줍니다.
+  final bool full;
+
+  const _OverflowMenu({required this.sort, required this.onSort, required this.onAgent, required this.onRefresh, required this.onImport, this.full = true});
 
   @override
   Widget build(BuildContext context) {
@@ -273,7 +291,7 @@ class _OverflowMenu extends StatelessWidget {
     return PopupMenuButton<_ListAction>(
       key: const Key('project-list-more'),
       tooltip: l.common_more,
-      icon: const Icon(Icons.more_vert),
+      icon: const Icon(Icons.more_horiz_rounded),
       onSelected: (a) => switch (a) {
         _ListAction.sortDefault => onSort(ProjectSort.original),
         _ListAction.sortName => onSort(ProjectSort.name),
@@ -282,11 +300,13 @@ class _OverflowMenu extends StatelessWidget {
         _ListAction.import => onImport(),
       },
       itemBuilder: (_) => [
-        item(_ListAction.sortDefault, Icons.sort, l.sort_default, checked: sort == ProjectSort.original),
-        item(_ListAction.sortName, Icons.sort_by_alpha, l.sort_name, checked: sort == ProjectSort.name),
-        const PopupMenuDivider(),
+        if (full) ...[
+          item(_ListAction.sortDefault, Icons.sort, l.sort_default, checked: sort == ProjectSort.original),
+          item(_ListAction.sortName, Icons.sort_by_alpha, l.sort_name, checked: sort == ProjectSort.name),
+          const PopupMenuDivider(),
+        ],
         item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
-        item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
+        if (full) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
         item(_ListAction.refresh, Icons.refresh, l.appbar_refresh),
       ],
     );
