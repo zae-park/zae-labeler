@@ -1612,4 +1612,20 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get textSpan_inputHintTouch =>
       '단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.';
+
+  @override
+  String get review_keyboardHint =>
+      '↑↓ / J K: 이동 · Enter: 열기 · A: 확인 · F: 수정 필요';
+
+  @override
+  String get review_swipeHint => '오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요';
+
+  @override
+  String get configPage_changeMode => '다른 모드로 바꾸기';
+
+  @override
+  String get configPage_hideModes => '다른 모드 접기';
+
+  @override
+  String get configPage_submitShortcut => 'Ctrl/⌘+Enter';
 }

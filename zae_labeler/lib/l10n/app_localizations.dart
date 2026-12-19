@@ -2963,6 +2963,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.'**
   String get textSpan_inputHintTouch;
+
+  /// No description provided for @review_keyboardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'↑↓ / J K: move · Enter: open · A: approve · F: needs fix'**
+  String get review_keyboardHint;
+
+  /// No description provided for @review_swipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right to approve, left to mark needs fix'**
+  String get review_swipeHint;
+
+  /// No description provided for @configPage_changeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to another mode'**
+  String get configPage_changeMode;
+
+  /// No description provided for @configPage_hideModes.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide other modes'**
+  String get configPage_hideModes;
+
+  /// No description provided for @configPage_submitShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl/⌘+Enter'**
+  String get configPage_submitShortcut;
 }
 
 class _AppLocalizationsDelegate

@@ -19,6 +19,7 @@ import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
 import '../../widgets/quick_menu.dart' show isTouchPlatform;
 import '../../widgets/shortcut_help_dialog.dart';
+import '../../widgets/slide_switcher.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/viewers/viewer_builder.dart';
 
@@ -51,6 +52,9 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   /// 이미지 뷰어 확대/이동을 허용할지(그리기 모드는 끕니다).
   bool get zoomable => true;
 
+  /// 항목을 넘길 때 옆으로 밀려 바뀌는 전환을 쓸지(좌우 밀기로 넘기는 분류 화면).
+  bool get animatesNavigation => zoomable;
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -81,7 +85,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= kLabelingWideLayout;
         final compact = constraints.maxWidth < kLabelingCompactLayout;
-        final viewer = ClipRect(child: buildViewer(context, vm));
+        final viewer = animatesNavigation ? SlideSwitcher(index: vm.currentIndex, child: buildViewer(context, vm)) : ClipRect(child: buildViewer(context, vm));
         final panel = _buildPanel(context, vm, wide: wide);
         return Column(
           children: [

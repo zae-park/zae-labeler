@@ -494,5 +494,10 @@
     "classify_swipeHint": "좌우로 밀어 항목 이동 · 두 손가락으로 확대",
     "classify_wheelHint": "휠: 확대/축소 · ←/→: 이전 / 다음",
     "textSpan_tagAs": "{name}(으)로 표시",
-    "textSpan_inputHintTouch": "단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다."
+    "textSpan_inputHintTouch": "단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.",
+    "review_keyboardHint": "↑↓ / J K: 이동 · Enter: 열기 · A: 확인 · F: 수정 필요",
+    "review_swipeHint": "오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요",
+    "configPage_changeMode": "다른 모드로 바꾸기",
+    "configPage_hideModes": "다른 모드 접기",
+    "configPage_submitShortcut": "Ctrl/⌘+Enter"
 }
