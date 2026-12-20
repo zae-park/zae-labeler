@@ -13,6 +13,7 @@ import '../../../../core/models/label/label_model.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../platform_helpers/folder/folder_access.dart';
+import '../../../data/bucket/ui/bucket_connect_dialog.dart';
 import '../../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
 import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
@@ -666,6 +667,20 @@ class _DataSection extends ConsumerWidget {
     if (context.mounted) GlobalAlertManager.show(context, l.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
   }
 
+  Future<void> _connectBucket(BuildContext context, {required bool canLinkFolder}) async {
+    final result = await showBucketConnectDialog(context, canLinkFolder: canLinkFolder);
+    if (result == null || !context.mounted) return;
+    if (result.linkFolder) return _linkFolder(context);
+    if (result.urls.isEmpty) return;
+    final added = await editor.addUrls(result.urls.join('\n'));
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
+  static bool _isUrl(DataInfo d) {
+    final p = d.filePath ?? '';
+    return p.startsWith('http://') || p.startsWith('https://');
+  }
+
   /// 폴더 연결·URL이 아닌 데이터(파일을 골라 넣은 것)
   static bool _relinkable(DataInfo d) {
     final p = d.filePath ?? '';
@@ -766,6 +781,26 @@ class _DataSection extends ConsumerWidget {
                 icon: const Icon(Icons.link_rounded),
                 label: Text(l.data_addUrls),
                 onPressed: state.isBusy ? null : () => _addUrls(context),
+              ),
+            if (kIsWeb)
+              Tooltip(
+                message: l.data_addBucketHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('add-bucket'),
+                  icon: const Icon(Icons.cloud_download_outlined),
+                  label: Text(l.data_addBucket),
+                  onPressed: state.isBusy ? null : () => _connectBucket(context, canLinkFolder: folders.supported),
+                ),
+              ),
+            if (kIsWeb && infos.any(_isUrl))
+              TextButton.icon(
+                key: const ValueKey('url-doctor'),
+                icon: const Icon(Icons.health_and_safety_outlined),
+                label: Text(l.data_checkUrls),
+                onPressed: () => showUrlDoctorDialog(context, [
+                  for (final d in infos)
+                    if (_isUrl(d)) Uri.parse(d.filePath!),
+                ]),
               ),
             if (state.isEditing && infos.any(_relinkable))
               Tooltip(

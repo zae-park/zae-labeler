@@ -3785,6 +3785,372 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mark handled'**
   String get featureRequest_dismiss;
+
+  /// No description provided for @data_addBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud storage'**
+  String get data_addBucket;
+
+  /// No description provided for @data_addBucketHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder'**
+  String get data_addBucketHint;
+
+  /// No description provided for @data_checkUrls.
+  ///
+  /// In en, this message translates to:
+  /// **'Check URL data'**
+  String get data_checkUrls;
+
+  /// No description provided for @bucket_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect cloud storage'**
+  String get bucket_title;
+
+  /// No description provided for @bucket_checkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check URL data'**
+  String get bucket_checkTitle;
+
+  /// No description provided for @bucket_kindS3.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazon S3'**
+  String get bucket_kindS3;
+
+  /// No description provided for @bucket_kindGcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Cloud'**
+  String get bucket_kindGcs;
+
+  /// No description provided for @bucket_kindNas.
+  ///
+  /// In en, this message translates to:
+  /// **'NAS · other'**
+  String get bucket_kindNas;
+
+  /// No description provided for @bucket_inputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket address or file URLs'**
+  String get bucket_inputLabel;
+
+  /// No description provided for @bucket_inputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the address straight from the console. For a private bucket, paste a list of signed URLs.'**
+  String get bucket_inputHint;
+
+  /// No description provided for @bucket_nasHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsers can\'t open SMB/NFS shares directly. If the NAS folder is mounted on this computer, link it as a folder. Otherwise turn on the NAS\'s S3-compatible service and enter its address.'**
+  String get bucket_nasHint;
+
+  /// No description provided for @bucket_paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste & check'**
+  String get bucket_paste;
+
+  /// No description provided for @bucket_check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get bucket_check;
+
+  /// No description provided for @bucket_recheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get bucket_recheck;
+
+  /// No description provided for @bucket_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count}'**
+  String bucket_import(int count);
+
+  /// No description provided for @bucket_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} checks passed'**
+  String bucket_progress(int done, int total);
+
+  /// No description provided for @bucket_step_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get bucket_step_address;
+
+  /// No description provided for @bucket_step_list.
+  ///
+  /// In en, this message translates to:
+  /// **'File list'**
+  String get bucket_step_list;
+
+  /// No description provided for @bucket_step_files.
+  ///
+  /// In en, this message translates to:
+  /// **'File types'**
+  String get bucket_step_files;
+
+  /// No description provided for @bucket_step_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download in browser'**
+  String get bucket_step_download;
+
+  /// No description provided for @bucket_step_expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Link expiry'**
+  String get bucket_step_expiry;
+
+  /// No description provided for @bucket_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked after the previous step'**
+  String get bucket_waiting;
+
+  /// No description provided for @bucket_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get bucket_running;
+
+  /// No description provided for @bucket_ok_urls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} file URLs'**
+  String bucket_ok_urls(int count);
+
+  /// No description provided for @bucket_ok_list.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} files'**
+  String bucket_ok_list(int count);
+
+  /// No description provided for @bucket_ok_files.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files can be imported'**
+  String bucket_ok_files(int count);
+
+  /// No description provided for @bucket_ok_download.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can read the files'**
+  String get bucket_ok_download;
+
+  /// No description provided for @bucket_ok_expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Usable until {date}'**
+  String bucket_ok_expiry(String date);
+
+  /// No description provided for @bucket_skip_list.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped: you entered file URLs'**
+  String get bucket_skip_list;
+
+  /// No description provided for @bucket_skip_expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry (public URLs)'**
+  String get bucket_skip_expiry;
+
+  /// No description provided for @bucket_p_badAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.'**
+  String get bucket_p_badAddress;
+
+  /// No description provided for @bucket_p_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The server answered, but the browser isn\'t allowed to read it. CORS for this app is missing, or the bucket name is wrong.'**
+  String get bucket_p_blocked;
+
+  /// No description provided for @bucket_p_unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.'**
+  String get bucket_p_unreachable;
+
+  /// No description provided for @bucket_p_denied.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission (private bucket). Make it public or create signed URLs.'**
+  String get bucket_p_denied;
+
+  /// No description provided for @bucket_p_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket or file not found. Check the name.'**
+  String get bucket_p_notFound;
+
+  /// No description provided for @bucket_p_wrongRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'The bucket is in another region. Pick its region.'**
+  String get bucket_p_wrongRegion;
+
+  /// No description provided for @bucket_p_httpError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error (HTTP {status})'**
+  String bucket_p_httpError(int status);
+
+  /// No description provided for @bucket_p_badResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the list. Check that this is S3-compatible storage.'**
+  String get bucket_p_badResponse;
+
+  /// No description provided for @bucket_p_noFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No supported files (images, CSV, JSON, text) among {count}.'**
+  String bucket_p_noFiles(int count);
+
+  /// No description provided for @bucket_p_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files can be imported · {skipped} unsupported files skipped'**
+  String bucket_p_unsupported(int count, int skipped);
+
+  /// No description provided for @bucket_p_truncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many files: only the first {count} are imported. Narrow the folder.'**
+  String bucket_p_truncated(int count);
+
+  /// No description provided for @bucket_p_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'The links have expired. Create new signed URLs.'**
+  String get bucket_p_expired;
+
+  /// No description provided for @bucket_p_expiresSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}. To keep using it, make the folder public or create longer links.'**
+  String bucket_p_expiresSoon(String date);
+
+  /// No description provided for @bucket_fix_publicWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with a link can then view the files in this bucket (folder).'**
+  String get bucket_fix_publicWarn;
+
+  /// No description provided for @bucket_fix_signedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the whole output, then press “Paste & check”. Links last up to 7 days.'**
+  String get bucket_fix_signedHint;
+
+  /// No description provided for @bucket_fix_gcsSignedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.'**
+  String get bucket_fix_gcsSignedHint;
+
+  /// No description provided for @bucket_fix_corsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces the bucket\'s existing CORS settings.'**
+  String get bucket_fix_corsHint;
+
+  /// No description provided for @bucket_fix_region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get bucket_fix_region;
+
+  /// No description provided for @bucket_fix_folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a mounted folder'**
+  String get bucket_fix_folder;
+
+  /// No description provided for @bucket_fix_console.
+  ///
+  /// In en, this message translates to:
+  /// **'Open permissions in console'**
+  String get bucket_fix_console;
+
+  /// No description provided for @bucket_fix_showCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show command'**
+  String get bucket_fix_showCommand;
+
+  /// No description provided for @bucket_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it in the terminal, run it, then press “Check again”.'**
+  String get bucket_copied;
+
+  /// No description provided for @bucket_copiedNas.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.'**
+  String get bucket_copiedNas;
+
+  /// No description provided for @bucket_emptyClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'The clipboard is empty.'**
+  String get bucket_emptyClipboard;
+
+  /// No description provided for @bucket_fixName_cors.
+  ///
+  /// In en, this message translates to:
+  /// **'CORS'**
+  String get bucket_fixName_cors;
+
+  /// No description provided for @bucket_fixName_public.
+  ///
+  /// In en, this message translates to:
+  /// **'Public read'**
+  String get bucket_fixName_public;
+
+  /// No description provided for @bucket_fixName_signed.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed URL'**
+  String get bucket_fixName_signed;
+
+  /// No description provided for @bucket_fix_copyShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name} command & open terminal'**
+  String bucket_fix_copyShell(String name);
+
+  /// No description provided for @bucket_fix_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name} command'**
+  String bucket_fix_copy(String name);
+
+  /// No description provided for @bucket_importNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get bucket_importNone;
+
+  /// No description provided for @bucket_regionAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Region: auto-detect'**
+  String get bucket_regionAuto;
 }
 
 class _AppLocalizationsDelegate

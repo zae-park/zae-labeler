@@ -1341,5 +1341,163 @@
     "featureRequest_howTo": "To turn on file sharing: switch to the Blaze plan, deploy the rules, then set collab_data to true in app_config/features.",
     "featureRequest_collabData": "Data file sharing",
     "featureRequest_copyEmail": "Copy email",
-    "featureRequest_dismiss": "Mark handled"
+    "featureRequest_dismiss": "Mark handled",
+    "data_addBucket": "Cloud storage",
+    "data_addBucketHint": "Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder",
+    "data_checkUrls": "Check URL data",
+    "bucket_title": "Connect cloud storage",
+    "bucket_checkTitle": "Check URL data",
+    "bucket_kindS3": "Amazon S3",
+    "bucket_kindGcs": "Google Cloud",
+    "bucket_kindNas": "NAS · other",
+    "bucket_inputLabel": "Bucket address or file URLs",
+    "bucket_inputHint": "Paste the address straight from the console. For a private bucket, paste a list of signed URLs.",
+    "bucket_nasHint": "Browsers can't open SMB/NFS shares directly. If the NAS folder is mounted on this computer, link it as a folder. Otherwise turn on the NAS's S3-compatible service and enter its address.",
+    "bucket_paste": "Paste & check",
+    "bucket_check": "Check",
+    "bucket_recheck": "Check again",
+    "bucket_import": "Import {count}",
+    "@bucket_import": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_progress": "{done} of {total} checks passed",
+    "@bucket_progress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_step_address": "Address",
+    "bucket_step_list": "File list",
+    "bucket_step_files": "File types",
+    "bucket_step_download": "Download in browser",
+    "bucket_step_expiry": "Link expiry",
+    "bucket_waiting": "Checked after the previous step",
+    "bucket_running": "Checking…",
+    "bucket_ok_urls": "{count} file URLs",
+    "@bucket_ok_urls": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_ok_list": "Found {count} files",
+    "@bucket_ok_list": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_ok_files": "{count} files can be imported",
+    "@bucket_ok_files": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_ok_download": "This browser can read the files",
+    "bucket_ok_expiry": "Usable until {date}",
+    "@bucket_ok_expiry": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_skip_list": "Skipped: you entered file URLs",
+    "bucket_skip_expiry": "No expiry (public URLs)",
+    "bucket_p_badAddress": "Can't read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.",
+    "bucket_p_blocked": "The server answered, but the browser isn't allowed to read it. CORS for this app is missing, or the bucket name is wrong.",
+    "bucket_p_unreachable": "Can't reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.",
+    "bucket_p_denied": "No permission (private bucket). Make it public or create signed URLs.",
+    "bucket_p_notFound": "Bucket or file not found. Check the name.",
+    "bucket_p_wrongRegion": "The bucket is in another region. Pick its region.",
+    "bucket_p_httpError": "Server error (HTTP {status})",
+    "@bucket_p_httpError": {
+        "placeholders": {
+            "status": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_badResponse": "Couldn't read the list. Check that this is S3-compatible storage.",
+    "bucket_p_noFiles": "No supported files (images, CSV, JSON, text) among {count}.",
+    "@bucket_p_noFiles": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_unsupported": "{count} files can be imported · {skipped} unsupported files skipped",
+    "@bucket_p_unsupported": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "skipped": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_truncated": "Too many files: only the first {count} are imported. Narrow the folder.",
+    "@bucket_p_truncated": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_expired": "The links have expired. Create new signed URLs.",
+    "bucket_p_expiresSoon": "Expires {date}. To keep using it, make the folder public or create longer links.",
+    "@bucket_p_expiresSoon": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_fix_publicWarn": "Anyone with a link can then view the files in this bucket (folder).",
+    "bucket_fix_signedHint": "Copy the whole output, then press “Paste & check”. Links last up to 7 days.",
+    "bucket_fix_gcsSignedHint": "GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.",
+    "bucket_fix_corsHint": "Replaces the bucket's existing CORS settings.",
+    "bucket_fix_region": "Region",
+    "bucket_fix_folder": "Link a mounted folder",
+    "bucket_fix_console": "Open permissions in console",
+    "bucket_fix_showCommand": "Show command",
+    "bucket_copied": "Copied. Paste it in the terminal, run it, then press “Check again”.",
+    "bucket_copiedNas": "Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.",
+    "bucket_emptyClipboard": "The clipboard is empty.",
+    "bucket_fixName_cors": "CORS",
+    "bucket_fixName_public": "Public read",
+    "bucket_fixName_signed": "Signed URL",
+    "bucket_fix_copyShell": "Copy {name} command & open terminal",
+    "@bucket_fix_copyShell": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_fix_copy": "Copy {name} command",
+    "@bucket_fix_copy": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_importNone": "Import",
+    "bucket_regionAuto": "Region: auto-detect"
 }

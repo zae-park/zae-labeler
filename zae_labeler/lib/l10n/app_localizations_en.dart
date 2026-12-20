@@ -2254,4 +2254,229 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureRequest_dismiss => 'Mark handled';
+
+  @override
+  String get data_addBucket => 'Cloud storage';
+
+  @override
+  String get data_addBucketHint =>
+      'Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder';
+
+  @override
+  String get data_checkUrls => 'Check URL data';
+
+  @override
+  String get bucket_title => 'Connect cloud storage';
+
+  @override
+  String get bucket_checkTitle => 'Check URL data';
+
+  @override
+  String get bucket_kindS3 => 'Amazon S3';
+
+  @override
+  String get bucket_kindGcs => 'Google Cloud';
+
+  @override
+  String get bucket_kindNas => 'NAS · other';
+
+  @override
+  String get bucket_inputLabel => 'Bucket address or file URLs';
+
+  @override
+  String get bucket_inputHint =>
+      'Paste the address straight from the console. For a private bucket, paste a list of signed URLs.';
+
+  @override
+  String get bucket_nasHint =>
+      'Browsers can\'t open SMB/NFS shares directly. If the NAS folder is mounted on this computer, link it as a folder. Otherwise turn on the NAS\'s S3-compatible service and enter its address.';
+
+  @override
+  String get bucket_paste => 'Paste & check';
+
+  @override
+  String get bucket_check => 'Check';
+
+  @override
+  String get bucket_recheck => 'Check again';
+
+  @override
+  String bucket_import(int count) {
+    return 'Import $count';
+  }
+
+  @override
+  String bucket_progress(int done, int total) {
+    return '$done of $total checks passed';
+  }
+
+  @override
+  String get bucket_step_address => 'Address';
+
+  @override
+  String get bucket_step_list => 'File list';
+
+  @override
+  String get bucket_step_files => 'File types';
+
+  @override
+  String get bucket_step_download => 'Download in browser';
+
+  @override
+  String get bucket_step_expiry => 'Link expiry';
+
+  @override
+  String get bucket_waiting => 'Checked after the previous step';
+
+  @override
+  String get bucket_running => 'Checking…';
+
+  @override
+  String bucket_ok_urls(int count) {
+    return '$count file URLs';
+  }
+
+  @override
+  String bucket_ok_list(int count) {
+    return 'Found $count files';
+  }
+
+  @override
+  String bucket_ok_files(int count) {
+    return '$count files can be imported';
+  }
+
+  @override
+  String get bucket_ok_download => 'This browser can read the files';
+
+  @override
+  String bucket_ok_expiry(String date) {
+    return 'Usable until $date';
+  }
+
+  @override
+  String get bucket_skip_list => 'Skipped: you entered file URLs';
+
+  @override
+  String get bucket_skip_expiry => 'No expiry (public URLs)';
+
+  @override
+  String get bucket_p_badAddress =>
+      'Can\'t read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.';
+
+  @override
+  String get bucket_p_blocked =>
+      'The server answered, but the browser isn\'t allowed to read it. CORS for this app is missing, or the bucket name is wrong.';
+
+  @override
+  String get bucket_p_unreachable =>
+      'Can\'t reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.';
+
+  @override
+  String get bucket_p_denied =>
+      'No permission (private bucket). Make it public or create signed URLs.';
+
+  @override
+  String get bucket_p_notFound => 'Bucket or file not found. Check the name.';
+
+  @override
+  String get bucket_p_wrongRegion =>
+      'The bucket is in another region. Pick its region.';
+
+  @override
+  String bucket_p_httpError(int status) {
+    return 'Server error (HTTP $status)';
+  }
+
+  @override
+  String get bucket_p_badResponse =>
+      'Couldn\'t read the list. Check that this is S3-compatible storage.';
+
+  @override
+  String bucket_p_noFiles(int count) {
+    return 'No supported files (images, CSV, JSON, text) among $count.';
+  }
+
+  @override
+  String bucket_p_unsupported(int count, int skipped) {
+    return '$count files can be imported · $skipped unsupported files skipped';
+  }
+
+  @override
+  String bucket_p_truncated(int count) {
+    return 'Too many files: only the first $count are imported. Narrow the folder.';
+  }
+
+  @override
+  String get bucket_p_expired =>
+      'The links have expired. Create new signed URLs.';
+
+  @override
+  String bucket_p_expiresSoon(String date) {
+    return 'Expires $date. To keep using it, make the folder public or create longer links.';
+  }
+
+  @override
+  String get bucket_fix_publicWarn =>
+      'Anyone with a link can then view the files in this bucket (folder).';
+
+  @override
+  String get bucket_fix_signedHint =>
+      'Copy the whole output, then press “Paste & check”. Links last up to 7 days.';
+
+  @override
+  String get bucket_fix_gcsSignedHint =>
+      'GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.';
+
+  @override
+  String get bucket_fix_corsHint =>
+      'Replaces the bucket\'s existing CORS settings.';
+
+  @override
+  String get bucket_fix_region => 'Region';
+
+  @override
+  String get bucket_fix_folder => 'Link a mounted folder';
+
+  @override
+  String get bucket_fix_console => 'Open permissions in console';
+
+  @override
+  String get bucket_fix_showCommand => 'Show command';
+
+  @override
+  String get bucket_copied =>
+      'Copied. Paste it in the terminal, run it, then press “Check again”.';
+
+  @override
+  String get bucket_copiedNas =>
+      'Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.';
+
+  @override
+  String get bucket_emptyClipboard => 'The clipboard is empty.';
+
+  @override
+  String get bucket_fixName_cors => 'CORS';
+
+  @override
+  String get bucket_fixName_public => 'Public read';
+
+  @override
+  String get bucket_fixName_signed => 'Signed URL';
+
+  @override
+  String bucket_fix_copyShell(String name) {
+    return 'Copy $name command & open terminal';
+  }
+
+  @override
+  String bucket_fix_copy(String name) {
+    return 'Copy $name command';
+  }
+
+  @override
+  String get bucket_importNone => 'Import';
+
+  @override
+  String get bucket_regionAuto => 'Region: auto-detect';
 }
