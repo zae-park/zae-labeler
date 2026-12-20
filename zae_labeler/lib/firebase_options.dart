@@ -5,7 +5,7 @@ class DefaultFirebaseOptions {
     apiKey: 'AIzaSyCVqLH_XU4ga3sANOa3T3yPqBqxaNwB7Dk',
     authDomain: 'zae-labeler.firebaseapp.com',
     projectId: 'zae-labeler',
-    storageBucket: 'zae-labeler.firebasestorage.com',
+    storageBucket: 'zae-labeler.firebasestorage.app',
     messagingSenderId: '481999041784',
     appId: '1:481999041784:web:355ae31754e3c7731f370d',
     measurementId: 'G-5QDV4WJ1WL',

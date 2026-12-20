@@ -1328,5 +1328,18 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "collab_introDataSoon": "Data files aren't shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.",
+    "collabSetup_dataSoon": "Sharing data files is coming soon",
+    "collabSetup_dataSoonHint": "For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.",
+    "featureRequest_button": "Request this feature",
+    "featureRequest_privacy": "Your name and email go to the operator with the request.",
+    "featureRequest_sent": "Request sent. Thanks!",
+    "featureRequest_already": "Requested",
+    "featureRequest_title": "Feature requests",
+    "featureRequest_none": "No requests yet.",
+    "featureRequest_howTo": "To turn on file sharing: switch to the Blaze plan, deploy the rules, then set collab_data to true in app_config/features.",
+    "featureRequest_collabData": "Data file sharing",
+    "featureRequest_copyEmail": "Copy email",
+    "featureRequest_dismiss": "Mark handled"
 }

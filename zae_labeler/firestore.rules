@@ -17,6 +17,10 @@ rules_version = '2';
 //   - 코드를 아는 로그인 사용자는 문서 하나를 읽을 수 있습니다(목록 조회는 만든 사람만).
 //   - 공유 프로젝트의 소유자만 만들고, 만든 사람만 지웁니다.
 //
+// 4) 기능 스위치: app_config/features { collab_data: bool, admins: [uid] } — 누구나 읽기, 앱에서는 쓰기 불가(콘솔에서 수정)
+//
+// 5) 기능 요청: feature_requests/{feature}_{uid} — 본인이 만들고(다시 요청하면 덮어씀) 본인과 운영자(admins)만 읽음
+//
 // 그 밖의 모든 경로는 기본 거부입니다.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -30,6 +34,31 @@ service cloud.firestore {
 
     match /users/{uid}/{document=**} {
       allow read, write: if isOwner(uid);
+    }
+
+    // ── 기능 스위치·기능 요청 ─────────────────────────────────────────────────
+    match /app_config/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    function isAdmin() {
+      return signedIn() && request.auth.uid in get(/databases/$(database)/documents/app_config/features).data.get('admins', []);
+    }
+
+    match /feature_requests/{id} {
+      function validRequest() {
+        let d = request.resource.data;
+        return signedIn()
+          && d.uid == request.auth.uid
+          && d.feature in ['collab_data']
+          && id == d.feature + '_' + request.auth.uid
+          && d.keys().hasOnly(['feature', 'uid', 'name', 'email', 'project_name', 'note', 'requested_at'])
+          && (!('note' in d) || (d.note is string && d.note.size() <= 500));
+      }
+      allow create, update: if validRequest();
+      allow get: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
+      allow list, delete: if isAdmin();
     }
 
     // ── 공동 작업 ─────────────────────────────────────────────────────────────

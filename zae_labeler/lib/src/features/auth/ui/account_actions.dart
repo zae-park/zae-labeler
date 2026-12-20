@@ -2,6 +2,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../collab/app_features.dart';
+import '../../collab/ui/feature_requests_dialog.dart';
+
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
@@ -124,7 +127,7 @@ class AccountAvatar extends StatelessWidget {
   }
 }
 
-enum _AccountAction { signOut, settings, help }
+enum _AccountAction { signOut, requests, settings, help }
 
 /// 앱바 오른쪽 계정 메뉴: 로그인 상태, 로그인/로그아웃, 설정, 도움말.
 class AccountMenuButton extends ConsumerWidget {
@@ -141,13 +144,21 @@ class AccountMenuButton extends ConsumerWidget {
     final l = context.l10n;
     final auth = ref.watch(authProvider);
     final theme = Theme.of(context);
+    final isAdmin = ref.watch(isAdminProvider);
+    final requestCount = isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) : 0;
     final menu = PopupMenuButton<_AccountAction>(
       tooltip: l.account_menu,
-      icon: AccountAvatar(auth: auth),
+      icon: Badge(
+        isLabelVisible: requestCount > 0,
+        label: Text('$requestCount'),
+        child: AccountAvatar(auth: auth),
+      ),
       onSelected: (action) async {
         switch (action) {
           case _AccountAction.signOut:
             await confirmSignOut(context, ref);
+          case _AccountAction.requests:
+            await showFeatureRequestsDialog(context);
           case _AccountAction.settings:
             onOpenSettings();
           case _AccountAction.help:
@@ -170,6 +181,17 @@ class AccountMenuButton extends ConsumerWidget {
           PopupMenuItem(
             value: _AccountAction.signOut,
             child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout_rounded), title: Text(l.account_signOut)),
+          ),
+        // 운영자: 사용자가 보낸 기능 요청
+        if (isAdmin)
+          PopupMenuItem(
+            key: const Key('account-feature-requests'),
+            value: _AccountAction.requests,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Badge(isLabelVisible: requestCount > 0, label: Text('$requestCount'), child: const Icon(Icons.campaign_outlined)),
+              title: Text(l.featureRequest_title),
+            ),
           ),
         PopupMenuItem(
           value: _AccountAction.settings,
