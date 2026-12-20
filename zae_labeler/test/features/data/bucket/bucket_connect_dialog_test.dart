@@ -197,6 +197,7 @@ void main() {
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const ValueKey('bucket-input')), 'gs://my-data/img/');
+    await tester.ensureVisible(find.byKey(const ValueKey('bucket-check')));
     await tester.tap(find.byKey(const ValueKey('bucket-check')));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('fix-signedUrls-show')));
