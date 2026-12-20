@@ -2159,4 +2159,222 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get featureRequest_dismiss => '처리 완료';
+
+  @override
+  String get data_addBucket => '클라우드 저장소';
+
+  @override
+  String get data_addBucketHint =>
+      'Amazon S3·Google Cloud Storage·NAS(S3 호환) 폴더를 연결해요';
+
+  @override
+  String get data_checkUrls => 'URL 데이터 점검';
+
+  @override
+  String get bucket_title => '클라우드 저장소 연결';
+
+  @override
+  String get bucket_checkTitle => 'URL 데이터 점검';
+
+  @override
+  String get bucket_kindS3 => 'Amazon S3';
+
+  @override
+  String get bucket_kindGcs => 'Google Cloud';
+
+  @override
+  String get bucket_kindNas => 'NAS·기타';
+
+  @override
+  String get bucket_inputLabel => '버킷 주소 또는 파일 주소 목록';
+
+  @override
+  String get bucket_inputHint =>
+      '콘솔 주소를 그대로 붙여 넣어도 돼요. 비공개 버킷은 서명된 주소 목록을 붙여 넣으세요.';
+
+  @override
+  String get bucket_nasHint =>
+      '브라우저는 SMB·NFS 공유 폴더를 직접 열 수 없어요. NAS 폴더가 이 컴퓨터에 연결돼 있다면 폴더로 연결하세요. 아니면 NAS의 S3 호환 기능을 켜고 그 주소를 넣으세요.';
+
+  @override
+  String get bucket_paste => '붙여넣고 점검';
+
+  @override
+  String get bucket_check => '점검';
+
+  @override
+  String get bucket_recheck => '다시 점검';
+
+  @override
+  String bucket_import(int count) {
+    return '$count개 가져오기';
+  }
+
+  @override
+  String bucket_progress(int done, int total) {
+    return '$total단계 중 $done단계 통과';
+  }
+
+  @override
+  String get bucket_step_address => '주소 확인';
+
+  @override
+  String get bucket_step_list => '파일 목록 읽기';
+
+  @override
+  String get bucket_step_files => '파일 형식';
+
+  @override
+  String get bucket_step_download => '브라우저에서 내려받기';
+
+  @override
+  String get bucket_step_expiry => '주소 만료';
+
+  @override
+  String get bucket_waiting => '앞 단계가 끝나면 확인해요';
+
+  @override
+  String get bucket_running => '확인하는 중…';
+
+  @override
+  String bucket_ok_urls(int count) {
+    return '파일 주소 $count개';
+  }
+
+  @override
+  String bucket_ok_list(int count) {
+    return '파일 $count개를 찾았어요';
+  }
+
+  @override
+  String bucket_ok_files(int count) {
+    return '가져올 수 있는 파일 $count개';
+  }
+
+  @override
+  String get bucket_ok_download => '이 브라우저에서 파일을 읽을 수 있어요';
+
+  @override
+  String bucket_ok_expiry(String date) {
+    return '$date까지 쓸 수 있어요';
+  }
+
+  @override
+  String get bucket_skip_list => '파일 주소를 직접 넣어 건너뛰었어요';
+
+  @override
+  String get bucket_skip_expiry => '만료 없음(공개 주소)';
+
+  @override
+  String get bucket_p_badAddress =>
+      '주소를 알아볼 수 없어요. s3://버킷/폴더, gs://버킷/폴더, 콘솔 주소 또는 파일 주소를 넣어 주세요.';
+
+  @override
+  String get bucket_p_blocked =>
+      '서버는 응답했지만 브라우저가 읽지 못했어요. 이 앱 주소에 대한 CORS 허용이 없거나 버킷 이름이 틀렸어요.';
+
+  @override
+  String get bucket_p_unreachable =>
+      '서버에 닿지 않아요. 주소와 인터넷 연결을 확인하세요. NAS라면 HTTPS로 접속할 수 있어야 해요.';
+
+  @override
+  String get bucket_p_denied => '권한이 없어요(비공개 버킷). 공개로 열거나 서명된 주소를 만들어 주세요.';
+
+  @override
+  String get bucket_p_notFound => '버킷이나 파일을 찾지 못했어요. 이름을 확인하세요.';
+
+  @override
+  String get bucket_p_wrongRegion => '버킷이 다른 리전에 있어요. 리전을 골라 주세요.';
+
+  @override
+  String bucket_p_httpError(int status) {
+    return '서버 오류(HTTP $status)';
+  }
+
+  @override
+  String get bucket_p_badResponse => '목록 응답을 읽지 못했어요. S3 호환 저장소인지 확인하세요.';
+
+  @override
+  String bucket_p_noFiles(int count) {
+    return '$count개 중 지원하는 형식(이미지·CSV·JSON·텍스트)의 파일이 없어요.';
+  }
+
+  @override
+  String bucket_p_unsupported(int count, int skipped) {
+    return '가져올 파일 $count개 · 지원하지 않는 형식 $skipped개는 건너뛰어요';
+  }
+
+  @override
+  String bucket_p_truncated(int count) {
+    return '파일이 너무 많아 앞의 $count개만 가져와요. 폴더를 좁혀 보세요.';
+  }
+
+  @override
+  String get bucket_p_expired => '주소가 만료됐어요. 서명된 주소를 새로 만들어 주세요.';
+
+  @override
+  String bucket_p_expiresSoon(String date) {
+    return '$date에 만료돼요. 오래 쓰려면 폴더를 공개로 열거나 기간을 늘려 다시 만드세요.';
+  }
+
+  @override
+  String get bucket_fix_publicWarn => '이 버킷(폴더)의 파일을 주소를 아는 누구나 볼 수 있게 돼요.';
+
+  @override
+  String get bucket_fix_signedHint =>
+      '실행 결과를 모두 복사한 뒤 \'붙여넣고 점검\'을 누르세요. 최대 7일 동안 쓸 수 있어요.';
+
+  @override
+  String get bucket_fix_gcsSignedHint =>
+      'GCS는 서비스 계정이 필요해요. 명령의 SERVICE_ACCOUNT_EMAIL을 바꿔 실행하세요.';
+
+  @override
+  String get bucket_fix_corsHint => '버킷의 기존 CORS 설정을 덮어써요.';
+
+  @override
+  String get bucket_fix_region => '리전';
+
+  @override
+  String get bucket_fix_folder => '연결된 폴더로 가져오기';
+
+  @override
+  String get bucket_fix_console => '콘솔 권한 화면 열기';
+
+  @override
+  String get bucket_fix_showCommand => '명령 보기';
+
+  @override
+  String get bucket_copied => '복사했어요. 터미널에 붙여 넣어 실행한 뒤 \'다시 점검\'을 누르세요.';
+
+  @override
+  String get bucket_copiedNas =>
+      '복사했어요. NAS에 접속되는 터미널(aws CLI)에서 실행한 뒤 \'다시 점검\'을 누르세요.';
+
+  @override
+  String get bucket_emptyClipboard => '클립보드가 비어 있어요.';
+
+  @override
+  String get bucket_fixName_cors => 'CORS 허용';
+
+  @override
+  String get bucket_fixName_public => '공개 읽기';
+
+  @override
+  String get bucket_fixName_signed => '서명 주소';
+
+  @override
+  String bucket_fix_copyShell(String name) {
+    return '$name 명령 복사 + 터미널 열기';
+  }
+
+  @override
+  String bucket_fix_copy(String name) {
+    return '$name 명령 복사';
+  }
+
+  @override
+  String get bucket_importNone => '가져오기';
+
+  @override
+  String get bucket_regionAuto => '리전: 자동';
 }
