@@ -3707,6 +3707,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 conflict} other{{count} conflicts}}'**
   String projectList_conflicts(int count);
+
+  /// No description provided for @collab_introDataSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Data files aren\'t shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.'**
+  String get collab_introDataSoon;
+
+  /// No description provided for @collabSetup_dataSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing data files is coming soon'**
+  String get collabSetup_dataSoon;
+
+  /// No description provided for @collabSetup_dataSoonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.'**
+  String get collabSetup_dataSoonHint;
+
+  /// No description provided for @featureRequest_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Request this feature'**
+  String get featureRequest_button;
+
+  /// No description provided for @featureRequest_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and email go to the operator with the request.'**
+  String get featureRequest_privacy;
+
+  /// No description provided for @featureRequest_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. Thanks!'**
+  String get featureRequest_sent;
+
+  /// No description provided for @featureRequest_already.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get featureRequest_already;
+
+  /// No description provided for @featureRequest_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature requests'**
+  String get featureRequest_title;
+
+  /// No description provided for @featureRequest_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet.'**
+  String get featureRequest_none;
+
+  /// No description provided for @featureRequest_howTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To turn on file sharing: switch to the Blaze plan, deploy the rules, then set collab_data to true in app_config/features.'**
+  String get featureRequest_howTo;
+
+  /// No description provided for @featureRequest_collabData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data file sharing'**
+  String get featureRequest_collabData;
+
+  /// No description provided for @featureRequest_copyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy email'**
+  String get featureRequest_copyEmail;
+
+  /// No description provided for @featureRequest_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark handled'**
+  String get featureRequest_dismiss;
 }
 
 class _AppLocalizationsDelegate

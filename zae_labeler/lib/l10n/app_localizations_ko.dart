@@ -2117,4 +2117,46 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get collab_introDataSoon =>
+      '데이터 파일 공유는 아직 준비 중이에요. URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요. 시작 준비 화면에서 파일 공유를 요청할 수 있어요.';
+
+  @override
+  String get collabSetup_dataSoon => '데이터 파일 공유는 준비 중이에요';
+
+  @override
+  String get collabSetup_dataSoonHint =>
+      '지금은 URL 데이터를 쓰거나, 멤버가 각자 같은 파일을 연결해 주세요. 파일 공유가 필요하면 알려 주세요.';
+
+  @override
+  String get featureRequest_button => '이 기능 요청하기';
+
+  @override
+  String get featureRequest_privacy => '요청하면 이름과 이메일이 운영자에게 전달돼요.';
+
+  @override
+  String get featureRequest_sent => '요청을 보냈어요. 고마워요!';
+
+  @override
+  String get featureRequest_already => '요청했어요';
+
+  @override
+  String get featureRequest_title => '기능 요청';
+
+  @override
+  String get featureRequest_none => '아직 요청이 없어요.';
+
+  @override
+  String get featureRequest_howTo =>
+      '파일 공유를 켜려면: Blaze 요금제 전환 → 규칙 배포 → app_config/features의 collab_data를 true로.';
+
+  @override
+  String get featureRequest_collabData => '데이터 파일 공유';
+
+  @override
+  String get featureRequest_copyEmail => '이메일 복사';
+
+  @override
+  String get featureRequest_dismiss => '처리 완료';
 }

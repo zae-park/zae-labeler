@@ -16,6 +16,7 @@ import '../../auth/providers/auth_provider.dart';
 import '../../auth/ui/account_actions.dart';
 import '../../project/providers/project_providers.dart';
 import '../../review/providers/review_providers.dart';
+import '../app_features.dart';
 import '../collab_data.dart';
 import '../collab_providers.dart';
 import '../shared_project.dart';
@@ -279,10 +280,13 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
   }
 
   Widget _dataBody(AppLocalizations l, ThemeData theme, Project project, SharedProjectMeta meta, DataAvailability a, bool canEdit, bool busy) {
-    final cloud = a.count(DataSource.cloud);
+    // 데이터 파일 공유(Storage)가 꺼져 있으면 올리기·받기 대신 요청 안내를 보여 줍니다.
+    final enabled = ref.watch(collabDataEnabledProvider);
+    final cloud = enabled ? a.count(DataSource.cloud) : 0;
     final folder = a.count(DataSource.folder);
-    final missing = a.count(DataSource.missing);
-    final uploadable = canEdit ? a.uploadable.length : 0;
+    final missing = a.count(DataSource.missing) + (enabled ? 0 : a.count(DataSource.cloud));
+    final uploadable = canEdit && enabled ? a.uploadable.length : 0;
+    final wantsSharing = !enabled && (missing + folder > 0 || (canEdit && a.uploadable.isNotEmpty));
     final folders = ref.read(folderAccessProvider);
 
     Widget chip(String text, IconData icon, Color? color) => Chip(
@@ -364,7 +368,8 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
           ],
         ),
         if (uploadable > 0) _hint(theme, l.collabSetup_uploadHint(uploadable)),
-        if (missing > 0) _hint(theme, l.collabSetup_missingHint),
+        if (missing > 0 && enabled) _hint(theme, l.collabSetup_missingHint),
+        if (wantsSharing) ...[const SizedBox(height: 10), _RequestCard(projectName: project.name)],
         if (meta.dataFiles.isNotEmpty || uploadable > 0)
           _hint(theme, l.collabSetup_usage(formatBytes(meta.dataBytes), formatBytes(SharedProjectsRemote.maxProjectBytes))),
       ],
@@ -375,6 +380,88 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
     padding: const EdgeInsets.only(top: 6),
     child: Text(text, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
   );
+}
+
+/// 데이터 파일 공유가 아직 꺼져 있을 때: 다른 방법 안내 + 기능 요청.
+class _RequestCard extends ConsumerStatefulWidget {
+  final String projectName;
+  const _RequestCard({required this.projectName});
+
+  @override
+  ConsumerState<_RequestCard> createState() => _RequestCardState();
+}
+
+class _RequestCardState extends ConsumerState<_RequestCard> {
+  static const feature = 'collab_data';
+  bool _busy = false;
+
+  Future<void> _request() async {
+    final auth = ref.read(authProvider);
+    final uid = auth.user?.uid;
+    if (uid == null) return;
+    setState(() => _busy = true);
+    try {
+      await ref
+          .read(featureRequestServiceProvider)
+          .request(FeatureRequest(feature: feature, uid: uid, name: auth.userName, email: auth.userEmail, projectName: widget.projectName));
+      ref.invalidate(hasRequestedProvider(feature));
+      if (mounted) GlobalAlertManager.show(context, context.l10n.featureRequest_sent, type: AlertType.success, duration: const Duration(seconds: 3));
+    } catch (e) {
+      if (mounted) GlobalAlertManager.show(context, context.l10n.collab_failed('$e'), type: AlertType.error);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final requested = ref.watch(hasRequestedProvider(feature)).value ?? false;
+    return Container(
+      key: const Key('collab-data-soon'),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.cloud_off_outlined, size: 18, color: theme.colorScheme.onSurfaceVariant),
+              const SizedBox(width: 8),
+              Expanded(child: Text(l.collabSetup_dataSoon, style: theme.textTheme.titleSmall)),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(l.collabSetup_dataSoonHint, style: theme.textTheme.bodySmall),
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: requested
+                ? Row(
+                    key: const Key('collab-requested'),
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.check_circle_outline, size: 18, color: theme.colorScheme.primary),
+                      const SizedBox(width: 6),
+                      Text(l.featureRequest_already, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
+                    ],
+                  )
+                : FilledButton.tonalIcon(
+                    key: const Key('collab-request'),
+                    icon: const Icon(Icons.campaign_outlined),
+                    label: Text(l.featureRequest_button),
+                    onPressed: _busy ? null : _request,
+                  ),
+          ),
+          if (!requested) ...[
+            const SizedBox(height: 4),
+            Text(l.featureRequest_privacy, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 /// 진행 단계 한 줄(왼쪽 번호·체크, 오른쪽 내용). 단계 사이를 세로선으로 잇습니다.

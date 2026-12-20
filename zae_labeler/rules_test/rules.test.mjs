@@ -225,6 +225,32 @@ const dataObj = (ctx, uid = ALICE) => ref(ctx.storage(), `users/${uid}/projects/
 const labelsJson = (ctx, uid = ALICE) => ref(ctx.storage(), `users/${uid}/projects/p1/labels/latest.json`);
 const bytes = (n) => new Uint8Array(n);
 
+describe('기능 스위치·기능 요청', () => {
+  const req = (ctx, uid = BOB, feature = 'collab_data') => doc(ctx.firestore(), `feature_requests/${feature}_${uid}`);
+  const body = (uid = BOB, extra = {}) => ({ feature: 'collab_data', uid, name: 'Bob', email: 'b@x.com', requested_at: Timestamp.now(), ...extra });
+
+  test('누구나 기능 스위치를 읽지만 쓸 수 없다', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { collab_data: false, admins: [ALICE] }));
+    await assertSucceeds(getDoc(doc(anon().firestore(), 'app_config/features')));
+    await assertFails(setDoc(doc(asAlice().firestore(), 'app_config/features'), { collab_data: true }));
+  });
+
+  test('본인 이름으로만 요청하고, 본인과 운영자만 읽는다', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [ALICE] }));
+    await assertSucceeds(setDoc(req(asBob()), body()));
+    await assertSucceeds(setDoc(req(asBob()), body(BOB, { note: '영상 데이터도 필요해요' })), '다시 요청하면 덮어씀');
+    await assertFails(setDoc(req(asBob(), CAROL), body(CAROL)), '남의 이름으로');
+    await assertFails(setDoc(req(asBob(), BOB, 'other'), { ...body(), feature: 'other' }), '모르는 기능');
+    await assertFails(setDoc(req(asBob()), body(BOB, { admin: true })), '모르는 필드');
+    await assertFails(setDoc(req(anon(), BOB), body()));
+    await assertSucceeds(getDoc(req(asBob())));
+    await assertFails(getDoc(req(asCarol())));
+    await assertFails(getDocs(collection(asBob().firestore(), 'feature_requests')));
+    await assertSucceeds(getDocs(collection(asAlice().firestore(), 'feature_requests')));
+    await assertSucceeds(deleteDoc(req(asAlice())));
+  });
+});
+
 describe('Storage', () => {
   test('본인은 데이터 파일·라벨 스냅샷을 올리고 읽고 지울 수 있다', async () => {
     const s = asAlice();

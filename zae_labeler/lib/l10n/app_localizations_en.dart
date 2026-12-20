@@ -2211,4 +2211,47 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get collab_introDataSoon =>
+      'Data files aren\'t shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.';
+
+  @override
+  String get collabSetup_dataSoon => 'Sharing data files is coming soon';
+
+  @override
+  String get collabSetup_dataSoonHint =>
+      'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.';
+
+  @override
+  String get featureRequest_button => 'Request this feature';
+
+  @override
+  String get featureRequest_privacy =>
+      'Your name and email go to the operator with the request.';
+
+  @override
+  String get featureRequest_sent => 'Request sent. Thanks!';
+
+  @override
+  String get featureRequest_already => 'Requested';
+
+  @override
+  String get featureRequest_title => 'Feature requests';
+
+  @override
+  String get featureRequest_none => 'No requests yet.';
+
+  @override
+  String get featureRequest_howTo =>
+      'To turn on file sharing: switch to the Blaze plan, deploy the rules, then set collab_data to true in app_config/features.';
+
+  @override
+  String get featureRequest_collabData => 'Data file sharing';
+
+  @override
+  String get featureRequest_copyEmail => 'Copy email';
+
+  @override
+  String get featureRequest_dismiss => 'Mark handled';
 }

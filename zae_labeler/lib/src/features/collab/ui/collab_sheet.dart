@@ -16,6 +16,7 @@ import '../../auth/providers/auth_provider.dart';
 import '../../auth/ui/account_actions.dart';
 import '../../project/providers/project_providers.dart';
 import '../collab_providers.dart';
+import '../app_features.dart';
 import 'collab_setup_sheet.dart';
 import '../shared_project.dart';
 
@@ -146,7 +147,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
         children: [
           _Point(icon: Icons.groups_rounded, text: l.collab_introTogether),
           _Point(icon: Icons.merge_rounded, text: l.collab_introMerge),
-          _Point(icon: Icons.folder_shared_outlined, text: l.collab_introData),
+          _Point(icon: Icons.folder_shared_outlined, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           const SizedBox(height: 16),
           FilledButton.icon(
             key: const Key('collab-start'),
@@ -247,7 +248,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
           ],
           if (myRole == SharedRole.viewer) ...[const SizedBox(height: 8), _Point(icon: Icons.visibility_outlined, text: l.collab_viewerNote)],
           const Divider(height: 24),
-          _Point(icon: Icons.folder_shared_outlined, text: l.collab_introData),
+          _Point(icon: Icons.folder_shared_outlined, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           Align(
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(
