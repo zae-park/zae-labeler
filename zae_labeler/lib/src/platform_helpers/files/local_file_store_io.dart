@@ -41,6 +41,9 @@ class FileLocalFileStore extends LocalFileStore {
   }
 
   @override
+  Future<bool> has(String dataId) async => (await _file(dataId)).exists();
+
+  @override
   Future<void> delete(String dataId) async {
     final f = await _file(dataId);
     if (await f.exists()) await f.delete();

@@ -5,6 +5,7 @@ rules_version = '2';
 //   (데이터 파일 data/..., 라벨 스냅샷 labels/latest.json 등)
 // - 로그인한 본인만 읽기/쓰기/삭제할 수 있습니다.
 // - 업로드는 파일 하나당 100MB 미만으로 제한합니다.
+// - 공동 작업 데이터는 shared_projects/{pid}/data/{dataId} (멤버만, 아래 참고)
 // - 그 밖의 모든 경로는 기본 거부입니다.
 //
 // 참고: getDownloadURL()로 발급된 토큰 포함 URL은 규칙과 무관하게 접근됩니다(Firebase 설계).
@@ -12,6 +13,19 @@ service firebase.storage {
   match /b/{bucket}/o {
     function isOwner(uid) {
       return request.auth != null && request.auth.uid == uid;
+    }
+
+    // 공동 작업 데이터 파일: 멤버는 읽고, 소유자·편집자는 올리고 지웁니다(파일 하나 50MB 미만).
+    // 권한은 Firestore shared_projects/{pid} 문서의 roles를 그대로 씁니다.
+    function sharedRole(pid) {
+      return request.auth == null ? null
+        : firestore.get(/databases/(default)/documents/shared_projects/$(pid)).data.roles.get(request.auth.uid, null);
+    }
+
+    match /shared_projects/{pid}/data/{dataId} {
+      allow read: if sharedRole(pid) != null;
+      allow delete: if sharedRole(pid) in ['owner', 'editor'];
+      allow create, update: if sharedRole(pid) in ['owner', 'editor'] && request.resource.size < 50 * 1024 * 1024;
     }
 
     match /users/{uid}/{allPaths=**} {

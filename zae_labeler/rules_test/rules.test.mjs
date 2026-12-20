@@ -140,6 +140,7 @@ describe('공동 작업 프로젝트', () => {
     const bob = asBob();
     await assertSucceeds(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P2' }, label_buckets: 2 }));
     await assertSucceeds(setDoc(bucket(bob), { labels: { d1: { data_id: 'd1' } } }));
+    await assertSucceeds(updateDoc(shared(bob), { 'data_files.d1': 1024 }));
     await assertFails(updateDoc(shared(bob), { [`roles.${BOB}`]: 'owner' }));
     await assertFails(updateDoc(shared(bob), { member_ids: arrayUnion(CAROL), [`roles.${CAROL}`]: 'editor' }));
     await assertFails(deleteDoc(shared(bob)));
@@ -151,6 +152,7 @@ describe('공동 작업 프로젝트', () => {
     await assertSucceeds(getDoc(bucket(bob)));
     await assertFails(setDoc(bucket(bob), { labels: {} }));
     await assertFails(updateDoc(shared(bob), { project: { id: 'sp1', name: 'X' } }));
+    await assertFails(updateDoc(shared(bob), { 'data_files.d1': 1 }));
     await assertSucceeds(updateDoc(shared(bob), { [`names.${BOB}`]: 'Bobby' }));
     await assertFails(updateDoc(shared(bob), { [`names.${ALICE}`]: 'x' }));
   });
@@ -252,6 +254,31 @@ describe('Storage', () => {
     const s = asAlice();
     await assertSucceeds(uploadBytes(dataObj(s), bytes(1024 * 1024)));
     await assertFails(uploadBytes(dataObj(s), bytes(100 * 1024 * 1024)));
+  });
+
+  test('공동 작업 데이터: 멤버는 읽고 소유자·편집자만 올린다', async () => {
+    await seedShared({ bobRole: 'viewer' });
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(shared(ctx), { member_ids: arrayUnion(CAROL), [`roles.${CAROL}`]: 'editor' });
+    });
+    const obj = (ctx, id = 'd1') => ref(ctx.storage(), `shared_projects/sp1/data/${id}`);
+    await assertSucceeds(uploadBytes(obj(asAlice()), bytes(16)));
+    await assertSucceeds(uploadBytes(obj(asCarol(), 'd2'), bytes(16)));
+    await assertSucceeds(getBytes(obj(asBob())));
+    await assertFails(uploadBytes(obj(asBob(), 'd3'), bytes(4)), '보기 권한은 못 올림');
+    await assertFails(deleteObject(obj(asBob())));
+    await assertFails(getBytes(obj(anon())));
+    await assertFails(uploadBytes(obj(asAlice(), 'big'), bytes(50 * 1024 * 1024)), '50MB 이상 거부');
+    await assertSucceeds(deleteObject(obj(asCarol())));
+  });
+
+  test('공동 작업 데이터: 멤버가 아니면 읽을 수 없다', async () => {
+    await seedShared();
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await uploadBytes(ref(ctx.storage(), 'shared_projects/sp1/data/d1'), bytes(4));
+    });
+    await assertFails(getBytes(ref(asCarol().storage(), 'shared_projects/sp1/data/d1')));
+    await assertFails(uploadBytes(ref(asCarol().storage(), 'shared_projects/sp1/data/d2'), bytes(4)));
   });
 
   test('users/ 밖의 경로는 막혀 있다', async () => {

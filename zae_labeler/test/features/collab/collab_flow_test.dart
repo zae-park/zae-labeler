@@ -2,59 +2,18 @@
 //
 // 두 사람(두 기기)이 같은 공동 작업 저장소를 쓰는 흐름:
 // 공유 시작 → 초대 → 참여 → 서로의 라벨 받기 → 권한 바꾸기(보기) → 나가기 → 끝내기.
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
 import 'package:zae_labeler/src/features/collab/collab_providers.dart';
 import 'package:zae_labeler/src/features/collab/shared_project.dart';
 import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
-import 'package:zae_labeler/src/platform_helpers/storage/switchable_storage_helper.dart';
 
-import '../../support/fake_auth.dart';
-import '../../support/in_memory_storage_helper.dart';
-import '../../support/memory_cloud_sync_remote.dart';
+import '../../support/collab_device.dart';
 import '../../support/memory_shared_remote.dart';
-
-/// 기기 하나: 자기 로컬 저장소와 설정(SharedPreferences는 테스트에서 전역이라 세션마다 바꿔 끼웁니다).
-class Device {
-  Device(this.uid, this.name, this.backend, {List<Project> projects = const []}) : local = InMemoryStorageHelper()..projects = [...projects];
-
-  final String uid;
-  final String name;
-  final MemorySharedBackend backend;
-  final InMemoryStorageHelper local;
-  final personal = MemoryCloudSyncRemote();
-  Map<String, Object> _prefs = {'cloud_sync_enabled': true};
-
-  Future<T> session<T>(Future<T> Function(ProviderContainer c) body) async {
-    SharedPreferences.setMockInitialValues(_prefs);
-    final prefs = await SharedPreferences.getInstance();
-    final remote = MemorySharedRemote(backend, uid: uid, userName: name);
-    final c = ProviderContainer(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(prefs),
-        switchableStorageProvider.overrideWithValue(SwitchableStorageHelper(local)),
-        localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
-        authProvider.overrideWith(() => FakeAuth(FakeUser(uid: uid, displayName: name))),
-        cloudSyncRemoteProvider.overrideWithValue(personal),
-        sharedRemoteProvider.overrideWithValue(remote),
-      ],
-    );
-    try {
-      return await body(c);
-    } finally {
-      _prefs = {for (final k in prefs.getKeys()) k: prefs.get(k)!};
-      c.dispose();
-    }
-  }
-}
 
 LabelModel _label(String id, String v, DateTime at) => SingleClassificationLabelModel(dataId: id, dataPath: '$id.png', label: v, labeledAt: at);
 

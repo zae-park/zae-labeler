@@ -3,6 +3,7 @@
 // 공동 작업 저장소 메모리 구현. 여러 사용자가 같은 [MemorySharedBackend]를 쓰면 서로의 변경이 보입니다.
 // 권한 검사는 firestore.rules와 같은 규칙을 간단히 흉내 냅니다(규칙 자체는 rules_test에서 검증).
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/collab/firestore_shared_remote.dart';
@@ -15,6 +16,9 @@ class MemorySharedBackend {
   final Map<String, Map<String, dynamic>> docs = {};
   final Map<String, Map<int, Map<String, Map<String, dynamic>>>> buckets = {};
   final Map<String, Map<String, dynamic>> invites = {};
+
+  /// 'pid/dataId' → 파일 내용
+  final Map<String, Uint8List> files = {};
   int writes = 0;
 }
 
@@ -103,6 +107,21 @@ class MemorySharedRemote extends SharedProjectsRemote {
   }
 
   @override
+  Future<void> uploadData(String projectId, String dataId, Uint8List bytes, {String? mimeType}) async {
+    _need(projectId, (r) => r?.canEdit ?? false);
+    backend.files['$projectId/$dataId'] = Uint8List.fromList(bytes);
+    (_doc(projectId).putIfAbsent('data_files', () => <String, dynamic>{}) as Map)[dataId] = bytes.length;
+    backend.writes++;
+    _remote(projectId);
+  }
+
+  @override
+  Future<Uint8List?> downloadData(String projectId, String dataId) async {
+    _need(projectId, (r) => r != null);
+    return backend.files['$projectId/$dataId'];
+  }
+
+  @override
   Future<SharedProjectMeta> share(Project project, Map<String, dynamic> projectJson) async {
     backend.docs[project.id] = {
       'owner': uid,
@@ -121,6 +140,7 @@ class MemorySharedRemote extends SharedProjectsRemote {
     await revokeInvites(projectId);
     backend.docs.remove(projectId);
     backend.buckets.remove(projectId);
+    backend.files.removeWhere((k, _) => k.startsWith('$projectId/'));
     metas.remove(projectId);
     listed.remove(projectId);
   }

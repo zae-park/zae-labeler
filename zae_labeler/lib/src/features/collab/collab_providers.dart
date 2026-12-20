@@ -9,7 +9,9 @@ import '../../core/models/project/project_model.dart';
 import '../auth/providers/auth_provider.dart';
 import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_provider.dart';
+import 'collab_data.dart';
 import 'firestore_shared_remote.dart';
+import 'label_conflicts.dart';
 import 'shared_project.dart';
 import 'shared_remote.dart';
 
@@ -118,6 +120,7 @@ class CollabController {
   Future<void> endSharing(String projectId) async {
     await _remote.endSharing(projectId);
     await _registry.remove(projectId);
+    await ref.read(labelConflictsProvider.notifier).clearProject(projectId);
     await ref.read(syncTrackerProvider).markInfoDirty(projectId);
     await ref.read(cloudSyncProvider.notifier).syncPending();
   }
@@ -146,6 +149,7 @@ class CollabController {
     final meta = await _remote.join(invite);
     if (meta == null) return null;
     await _registry.put(meta);
+    await ref.read(collabSetupProvider.notifier).markPending(meta.id);
     await ref.read(cloudSyncProvider.notifier).syncAll();
     ref.read(storageRevisionProvider.notifier).bump();
     return meta;

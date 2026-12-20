@@ -5,6 +5,8 @@
 //
 // 라벨마다 마지막으로 고친 사람(uid)을 `by`로 함께 저장합니다. 엔진은 `by`를 모르게 하고(읽을 때 떼고,
 // 쓸 때 붙임), 내용이 바뀐 라벨만 지금 사용자로 바꿉니다. 멤버별 라벨 수는 이 값으로 셉니다.
+import 'dart:typed_data';
+
 import '../../core/models/project/project_model.dart';
 import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_remote.dart';
@@ -48,6 +50,9 @@ abstract class SharedProjectsRemote implements CloudSyncRemote {
     }
     return out;
   }
+
+  /// 이 라벨을 마지막으로 고친 사람(uid). 라벨 묶음을 읽은 뒤에만 압니다.
+  String? byOf(String projectId, String dataId) => _by[projectId]?[dataId];
 
   @override
   Future<Map<int, Map<String, Map<String, dynamic>>>> getBuckets(String projectId) async {
@@ -109,6 +114,20 @@ abstract class SharedProjectsRemote implements CloudSyncRemote {
 
   @override
   Future<List<Map<String, dynamic>>> getLegacyLabels(String projectId) async => const [];
+
+  // ── 데이터 파일(공동 작업 저장소, 멤버만) ──
+
+  /// 파일 하나의 최대 크기(storage.rules와 같은 값)
+  static const maxFileBytes = 50 * 1024 * 1024 - 1;
+
+  /// 프로젝트 하나에 올릴 수 있는 전체 크기(무료 사용량 안에서 여러 프로젝트를 쓰도록 앱에서 제한)
+  static const maxProjectBytes = 1024 * 1024 * 1024;
+
+  /// 데이터 파일을 올리고 프로젝트 문서의 `data_files`에 기록합니다(소유자·편집자).
+  Future<void> uploadData(String projectId, String dataId, Uint8List bytes, {String? mimeType});
+
+  /// 올린 데이터 파일을 받습니다. 없으면 null.
+  Future<Uint8List?> downloadData(String projectId, String dataId);
 
   // ── 멤버·초대 ──
 

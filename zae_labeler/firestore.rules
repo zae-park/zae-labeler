@@ -76,7 +76,7 @@ service cloud.firestore {
       // 편집자: 프로젝트 내용과 라벨 묶음 정보만
       function editorUpdate() {
         return roleIn(before()) == 'editor'
-          && changed().hasOnly(['project', 'label_layout', 'label_buckets', 'updated_at']);
+          && changed().hasOnly(['project', 'label_layout', 'label_buckets', 'data_files', 'updated_at']);
       }
 
       // 멤버 누구나: 자기 이름만

@@ -1033,8 +1033,8 @@
     "collab_needSignIn": "Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.",
     "collab_signIn": "Sign in",
     "collab_introTogether": "Split the labeling of one project across people. Invite links give edit or view access.",
-    "collab_introMerge": "Labels merge on their own. If two people change the same item, the later change wins, and who changed it is recorded.",
-    "collab_introData": "Data files aren't uploaded. URL data shows up as is; for folder or file data, each member links their own copy of the same folder (files).",
+    "collab_introMerge": "Labels merge on their own. If two people change the same item between syncs, it's flagged as a conflict so you can choose which label to keep.",
+    "collab_introData": "Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.",
     "collab_start": "Start collaborating",
     "collab_members": "{count} members",
     "@collab_members": {
@@ -1134,6 +1134,198 @@
         "placeholders": {
             "note": {
                 "type": "String"
+            }
+        }
+    },
+    "collab_signInRequired": "Sign-in required",
+    "collabSetup_title": "Get ready to collaborate",
+    "collabSetup_intro": "Set up this shared project so you can work on it on this device.",
+    "collabSetup_ownerIntro": "Upload data so members can work on it, and check what's available on this device.",
+    "collabSetup_stepProject": "Project received",
+    "collabSetup_stepLabels": "{count, plural, =0{No labels yet} =1{1 label received} other{{count} labels received}}",
+    "@collabSetup_stepLabels": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_stepData": "Connect data",
+    "collabSetup_dataReady": "{ready} of {total} ready",
+    "@collabSetup_dataReady": {
+        "placeholders": {
+            "ready": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_scanning": "Checking data…",
+    "collabSetup_srcLocal": "On this device {count}",
+    "@collabSetup_srcLocal": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcUrl": "Web address {count}",
+    "@collabSetup_srcUrl": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcCloud": "Ready to download {count}",
+    "@collabSetup_srcCloud": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcFolder": "Folder not linked {count}",
+    "@collabSetup_srcFolder": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcMissing": "Not shared yet {count}",
+    "@collabSetup_srcMissing": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_downloadAll": "Download all",
+    "collabSetup_upload": "Upload data",
+    "collabSetup_uploadHint": "{count, plural, =1{1 item on this device isn't uploaded yet.} other{{count} items on this device aren't uploaded yet.}}",
+    "@collabSetup_uploadHint": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_usage": "Uploaded {used} of {limit}",
+    "@collabSetup_usage": {
+        "placeholders": {
+            "used": {
+                "type": "String"
+            },
+            "limit": {
+                "type": "String"
+            }
+        }
+    },
+    "collabSetup_linkFiles": "Link same files",
+    "collabSetup_linkFolder": "Link folder",
+    "collabSetup_missingHint": "These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.",
+    "collabSetup_progress": "{done} / {total}",
+    "@collabSetup_progress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_uploaded": "{count, plural, =1{Uploaded 1 file} other{Uploaded {count} files}}",
+    "@collabSetup_uploaded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_uploadSkipped": "Skipped: too large {tooLarge}, over limit {overQuota}, unreadable {failed}",
+    "@collabSetup_uploadSkipped": {
+        "placeholders": {
+            "tooLarge": {
+                "type": "int"
+            },
+            "overQuota": {
+                "type": "int"
+            },
+            "failed": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_downloaded": "{count, plural, =1{Downloaded 1 file} other{Downloaded {count} files}}",
+    "@collabSetup_downloaded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_linked": "{count, plural, =0{No matching files} =1{Linked 1 file} other{Linked {count} files}}",
+    "@collabSetup_linked": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_storageFailed": "Couldn't reach shared storage. The project owner may need to enable Firebase Storage.",
+    "collabSetup_stepImport": "Bring previous work (optional)",
+    "collabSetup_importHint": "If you labeled the same data in a project of your own, bring over labels for items with the same file name. Only newer labels overwrite.",
+    "collabSetup_importFrom": "From project",
+    "collabSetup_import": "Import",
+    "collabSetup_imported": "{count, plural, =0{Nothing to import} =1{Imported 1 label} other{Imported {count} labels}}",
+    "@collabSetup_imported": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_noCandidates": "No personal project of the same type",
+    "collabSetup_viewerImport": "View-only members can't bring labels in.",
+    "collabSetup_done": "Done",
+    "collabSetup_later": "Later",
+    "collabSetup_resume": "Finish setup",
+    "collabSetup_open": "Data & setup",
+    "conflict_body": "{name} labeled this item differently.",
+    "@conflict_body": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "conflict_someone": "Another member",
+    "conflict_showingMine": "Showing your label",
+    "conflict_showingTheirs": "Showing their label",
+    "conflict_values": "Yours: {mine} · Theirs: {theirs}",
+    "@conflict_values": {
+        "placeholders": {
+            "mine": {
+                "type": "String"
+            },
+            "theirs": {
+                "type": "String"
+            }
+        }
+    },
+    "conflict_keepMine": "Keep mine",
+    "conflict_takeTheirs": "Use theirs",
+    "conflict_resolved": "Conflict resolved",
+    "itemBrowser_conflict": "Conflicts",
+    "projectList_conflicts": "{count, plural, =1{1 conflict} other{{count} conflicts}}",
+    "@projectList_conflicts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
             }
         }
     }

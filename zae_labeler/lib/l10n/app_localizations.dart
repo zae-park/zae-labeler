@@ -3231,13 +3231,13 @@ abstract class AppLocalizations {
   /// No description provided for @collab_introMerge.
   ///
   /// In en, this message translates to:
-  /// **'Labels merge on their own. If two people change the same item, the later change wins, and who changed it is recorded.'**
+  /// **'Labels merge on their own. If two people change the same item between syncs, it\'s flagged as a conflict so you can choose which label to keep.'**
   String get collab_introMerge;
 
   /// No description provided for @collab_introData.
   ///
   /// In en, this message translates to:
-  /// **'Data files aren\'t uploaded. URL data shows up as is; for folder or file data, each member links their own copy of the same folder (files).'**
+  /// **'Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.'**
   String get collab_introData;
 
   /// No description provided for @collab_start.
@@ -3419,6 +3419,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Note: {note}'**
   String itemBrowser_matchNote(String note);
+
+  /// No description provided for @collab_signInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in required'**
+  String get collab_signInRequired;
+
+  /// No description provided for @collabSetup_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready to collaborate'**
+  String get collabSetup_title;
+
+  /// No description provided for @collabSetup_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up this shared project so you can work on it on this device.'**
+  String get collabSetup_intro;
+
+  /// No description provided for @collabSetup_ownerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload data so members can work on it, and check what\'s available on this device.'**
+  String get collabSetup_ownerIntro;
+
+  /// No description provided for @collabSetup_stepProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project received'**
+  String get collabSetup_stepProject;
+
+  /// No description provided for @collabSetup_stepLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No labels yet} =1{1 label received} other{{count} labels received}}'**
+  String collabSetup_stepLabels(int count);
+
+  /// No description provided for @collabSetup_stepData.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect data'**
+  String get collabSetup_stepData;
+
+  /// No description provided for @collabSetup_dataReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} of {total} ready'**
+  String collabSetup_dataReady(int ready, int total);
+
+  /// No description provided for @collabSetup_scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking data…'**
+  String get collabSetup_scanning;
+
+  /// No description provided for @collabSetup_srcLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device {count}'**
+  String collabSetup_srcLocal(int count);
+
+  /// No description provided for @collabSetup_srcUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address {count}'**
+  String collabSetup_srcUrl(int count);
+
+  /// No description provided for @collabSetup_srcCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to download {count}'**
+  String collabSetup_srcCloud(int count);
+
+  /// No description provided for @collabSetup_srcFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder not linked {count}'**
+  String collabSetup_srcFolder(int count);
+
+  /// No description provided for @collabSetup_srcMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared yet {count}'**
+  String collabSetup_srcMissing(int count);
+
+  /// No description provided for @collabSetup_downloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all'**
+  String get collabSetup_downloadAll;
+
+  /// No description provided for @collabSetup_upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload data'**
+  String get collabSetup_upload;
+
+  /// No description provided for @collabSetup_uploadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item on this device isn\'t uploaded yet.} other{{count} items on this device aren\'t uploaded yet.}}'**
+  String collabSetup_uploadHint(int count);
+
+  /// No description provided for @collabSetup_usage.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded {used} of {limit}'**
+  String collabSetup_usage(String used, String limit);
+
+  /// No description provided for @collabSetup_linkFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Link same files'**
+  String get collabSetup_linkFiles;
+
+  /// No description provided for @collabSetup_linkFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Link folder'**
+  String get collabSetup_linkFolder;
+
+  /// No description provided for @collabSetup_missingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.'**
+  String get collabSetup_missingHint;
+
+  /// No description provided for @collabSetup_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String collabSetup_progress(int done, int total);
+
+  /// No description provided for @collabSetup_uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Uploaded 1 file} other{Uploaded {count} files}}'**
+  String collabSetup_uploaded(int count);
+
+  /// No description provided for @collabSetup_uploadSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped: too large {tooLarge}, over limit {overQuota}, unreadable {failed}'**
+  String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed);
+
+  /// No description provided for @collabSetup_downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Downloaded 1 file} other{Downloaded {count} files}}'**
+  String collabSetup_downloaded(int count);
+
+  /// No description provided for @collabSetup_linked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No matching files} =1{Linked 1 file} other{Linked {count} files}}'**
+  String collabSetup_linked(int count);
+
+  /// No description provided for @collabSetup_storageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.'**
+  String get collabSetup_storageFailed;
+
+  /// No description provided for @collabSetup_stepImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring previous work (optional)'**
+  String get collabSetup_stepImport;
+
+  /// No description provided for @collabSetup_importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If you labeled the same data in a project of your own, bring over labels for items with the same file name. Only newer labels overwrite.'**
+  String get collabSetup_importHint;
+
+  /// No description provided for @collabSetup_importFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From project'**
+  String get collabSetup_importFrom;
+
+  /// No description provided for @collabSetup_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get collabSetup_import;
+
+  /// No description provided for @collabSetup_imported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to import} =1{Imported 1 label} other{Imported {count} labels}}'**
+  String collabSetup_imported(int count);
+
+  /// No description provided for @collabSetup_noCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal project of the same type'**
+  String get collabSetup_noCandidates;
+
+  /// No description provided for @collabSetup_viewerImport.
+  ///
+  /// In en, this message translates to:
+  /// **'View-only members can\'t bring labels in.'**
+  String get collabSetup_viewerImport;
+
+  /// No description provided for @collabSetup_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get collabSetup_done;
+
+  /// No description provided for @collabSetup_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get collabSetup_later;
+
+  /// No description provided for @collabSetup_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setup'**
+  String get collabSetup_resume;
+
+  /// No description provided for @collabSetup_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Data & setup'**
+  String get collabSetup_open;
+
+  /// No description provided for @conflict_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} labeled this item differently.'**
+  String conflict_body(String name);
+
+  /// No description provided for @conflict_someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Another member'**
+  String get conflict_someone;
+
+  /// No description provided for @conflict_showingMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing your label'**
+  String get conflict_showingMine;
+
+  /// No description provided for @conflict_showingTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing their label'**
+  String get conflict_showingTheirs;
+
+  /// No description provided for @conflict_values.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours: {mine} · Theirs: {theirs}'**
+  String conflict_values(String mine, String theirs);
+
+  /// No description provided for @conflict_keepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get conflict_keepMine;
+
+  /// No description provided for @conflict_takeTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Use theirs'**
+  String get conflict_takeTheirs;
+
+  /// No description provided for @conflict_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict resolved'**
+  String get conflict_resolved;
+
+  /// No description provided for @itemBrowser_conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts'**
+  String get itemBrowser_conflict;
+
+  /// No description provided for @projectList_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 conflict} other{{count} conflicts}}'**
+  String projectList_conflicts(int count);
 }
 
 class _AppLocalizationsDelegate

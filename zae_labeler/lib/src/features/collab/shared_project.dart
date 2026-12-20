@@ -35,7 +35,20 @@ class SharedProjectMeta {
   /// uid → 마지막으로 고친 라벨 수
   final Map<String, int> labelCounts;
 
-  const SharedProjectMeta({required this.id, required this.owner, required this.roles, this.names = const {}, this.labelCounts = const {}});
+  /// 공동 작업 저장소에 올린 데이터 파일(dataId → 바이트 수)
+  final Map<String, int> dataFiles;
+
+  const SharedProjectMeta({
+    required this.id,
+    required this.owner,
+    required this.roles,
+    this.names = const {},
+    this.labelCounts = const {},
+    this.dataFiles = const {},
+  });
+
+  /// 올린 데이터 파일의 전체 크기(바이트)
+  int get dataBytes => dataFiles.values.fold(0, (a, b) => a + b);
 
   SharedRole? roleOf(String? uid) => uid == null ? null : roles[uid];
 
@@ -53,8 +66,22 @@ class SharedProjectMeta {
       if (m.name.trim().isNotEmpty) m.name,
   ];
 
-  SharedProjectMeta copyWith({Map<String, SharedRole>? roles, Map<String, String>? names, Map<String, int>? labelCounts}) =>
-      SharedProjectMeta(id: id, owner: owner, roles: roles ?? this.roles, names: names ?? this.names, labelCounts: labelCounts ?? this.labelCounts);
+  SharedProjectMeta copyWith({Map<String, SharedRole>? roles, Map<String, String>? names, Map<String, int>? labelCounts, Map<String, int>? dataFiles}) =>
+      SharedProjectMeta(
+        id: id,
+        owner: owner,
+        roles: roles ?? this.roles,
+        names: names ?? this.names,
+        labelCounts: labelCounts ?? this.labelCounts,
+        dataFiles: dataFiles ?? this.dataFiles,
+      );
+
+  static Map<String, int> _ints(Object? raw) => raw is Map
+      ? {
+          for (final e in raw.entries)
+            if (e.value is num) '${e.key}': (e.value as num).toInt(),
+        }
+      : const {};
 
   /// Firestore 문서(또는 저장한 JSON)에서 읽습니다. 형식이 맞지 않으면 null.
   static SharedProjectMeta? fromDoc(String id, Map<String, dynamic> d) {
@@ -66,18 +93,13 @@ class SharedProjectMeta {
         if (SharedRole.parse(e.value) case final r?) '${e.key}': r,
     };
     final rawNames = d['names'];
-    final rawCounts = d['label_counts'];
     return SharedProjectMeta(
       id: id,
       owner: owner,
       roles: roles,
       names: rawNames is Map ? {for (final e in rawNames.entries) '${e.key}': '${e.value ?? ''}'} : const {},
-      labelCounts: rawCounts is Map
-          ? {
-              for (final e in rawCounts.entries)
-                if (e.value is num) '${e.key}': (e.value as num).toInt(),
-            }
-          : const {},
+      labelCounts: _ints(d['label_counts']),
+      dataFiles: _ints(d['data_files']),
     );
   }
 
@@ -86,6 +108,7 @@ class SharedProjectMeta {
     'roles': {for (final e in roles.entries) e.key: e.value.name},
     'names': names,
     'label_counts': labelCounts,
+    'data_files': dataFiles,
   };
 }
 

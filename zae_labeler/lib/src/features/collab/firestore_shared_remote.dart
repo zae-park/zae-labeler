@@ -1,7 +1,9 @@
 // lib/src/features/collab/firestore_shared_remote.dart
 import 'dart:math';
+import 'dart:typed_data';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 
 import '../../core/models/project/project_model.dart';
 import '../sync/cloud_sync_remote.dart';
@@ -10,10 +12,15 @@ import 'shared_remote.dart';
 
 /// Firestore 공동 작업 저장소. 경로와 권한은 firestore.rules 설명 참고.
 class FirestoreSharedRemote extends SharedProjectsRemote {
-  FirestoreSharedRemote({FirebaseFirestore? firestore, required this.uid, required this.userName}) : _firestore = firestore;
+  FirestoreSharedRemote({this.firestoreOverride, this.storageOverride, required this.uid, required this.userName});
 
-  final FirebaseFirestore? _firestore;
-  FirebaseFirestore get firestore => _firestore ?? FirebaseFirestore.instance;
+  final FirebaseFirestore? firestoreOverride;
+  final FirebaseStorage? storageOverride;
+  FirebaseFirestore get firestore => firestoreOverride ?? FirebaseFirestore.instance;
+  FirebaseStorage get storage => storageOverride ?? FirebaseStorage.instance;
+
+  /// 공동 작업 데이터 파일 경로(storage.rules 참고)
+  Reference _file(String pid, String dataId) => storage.ref('shared_projects/$pid/data/$dataId');
 
   @override
   final String uid;
@@ -124,8 +131,42 @@ class FirestoreSharedRemote extends SharedProjectsRemote {
   }
 
   @override
+  Future<void> uploadData(String projectId, String dataId, Uint8List bytes, {String? mimeType}) async {
+    try {
+      await _file(projectId, dataId).putData(bytes, SettableMetadata(contentType: mimeType));
+      await _projects.doc(projectId).update({'data_files.$dataId': bytes.length});
+    } catch (e) {
+      if (_denied(e)) throw SharedAccessLost(projectId);
+      rethrow;
+    }
+    final m = metas[projectId];
+    if (m != null) metas[projectId] = m.copyWith(dataFiles: {...m.dataFiles, dataId: bytes.length});
+  }
+
+  @override
+  Future<Uint8List?> downloadData(String projectId, String dataId) async {
+    try {
+      return await _file(projectId, dataId).getData(SharedProjectsRemote.maxFileBytes + 1);
+    } on FirebaseException catch (e) {
+      if (e.code == 'object-not-found') return null;
+      rethrow;
+    }
+  }
+
+  @override
   Future<void> endSharing(String projectId) async {
     await revokeInvites(projectId);
+    // 문서를 지우면 파일 권한도 사라지므로 파일을 먼저 지웁니다.
+    final files = (await _projects.doc(projectId).get()).data()?['data_files'];
+    if (files is Map) {
+      for (final id in files.keys) {
+        try {
+          await _file(projectId, '$id').delete();
+        } on FirebaseException catch (e) {
+          if (e.code != 'object-not-found') rethrow;
+        }
+      }
+    }
     final buckets = await _buckets(projectId).get();
     final batch = firestore.batch();
     for (final d in buckets.docs) {
