@@ -30,6 +30,9 @@ class SyncTracker {
   final Set<String> deleted = {};
   DateTime? lastSyncedAt;
 
+  /// 프로젝트별 마지막 동기화 시각(라벨 충돌을 가릴 때 기준)
+  final Map<String, DateTime> syncedAt = {};
+
   void _load() {
     final raw = _prefs.getString(_key);
     if (raw == null) return;
@@ -43,6 +46,10 @@ class SyncTracker {
         if (t != null) resetAt['$k'] = t;
       });
       lastSyncedAt = DateTime.tryParse('${j['last_synced_at']}');
+      (j['synced'] as Map? ?? const {}).forEach((k, v) {
+        final t = DateTime.tryParse('$v');
+        if (t != null) syncedAt['$k'] = t;
+      });
     } catch (_) {
       // 읽을 수 없으면 비운 상태로 시작(다음 전체 동기화가 원격과 비교해 맞춥니다)
     }
@@ -56,6 +63,7 @@ class SyncTracker {
       'deleted': deleted.toList(),
       'reset': resetAt.map((k, v) => MapEntry(k, v.toIso8601String())),
       'last_synced_at': lastSyncedAt?.toIso8601String(),
+      'synced': syncedAt.map((k, v) => MapEntry(k, v.toIso8601String())),
     }),
   );
 
@@ -84,14 +92,17 @@ class SyncTracker {
     dirty.remove(projectId);
     infoDirty.remove(projectId);
     resetAt.remove(projectId);
+    syncedAt.remove(projectId);
     deleted.add(projectId);
     await _save();
   }
 
-  Future<void> clearProject(String projectId) async {
+  /// 프로젝트를 맞춘 뒤 부릅니다. [syncedAt]을 주면 그 시각을 이 프로젝트의 마지막 동기화로 기록합니다.
+  Future<void> clearProject(String projectId, {DateTime? syncedAt}) async {
     dirty.remove(projectId);
     infoDirty.remove(projectId);
     resetAt.remove(projectId);
+    if (syncedAt != null) this.syncedAt[projectId] = syncedAt;
     await _save();
   }
 
@@ -105,6 +116,7 @@ class SyncTracker {
     infoDirty.clear();
     resetAt.clear();
     deleted.clear();
+    syncedAt.clear();
     lastSyncedAt = null;
     await _save();
   }

@@ -19,7 +19,9 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/collab/label_conflicts.dart';
 import 'package:zae_labeler/src/features/label/export/image_codec.dart';
+import 'package:zae_labeler/src/features/sync/label_conflict.dart';
 import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
 import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
 import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
@@ -222,6 +224,48 @@ void main() {
       await tester.pump();
       expect(find.byKey(const Key('item-grid')), findsOneWidget);
       expect(find.byKey(const ValueKey('item-tile-1')), findsOneWidget);
+    });
+
+    testWidgets('공동 작업 충돌: 배너로 고르고, 항목 찾기에서 충돌만 걸러 본다', (tester) async {
+      final vm = await pumpPage(tester);
+      Map<String, dynamic> entry(String id, String v, int day) => {
+        'data_id': id,
+        'mode': 'singleClassification',
+        'labeled_at': DateTime(2026, 5, day).toIso8601String(),
+        'label_data': {'label': v},
+      };
+      await tester.runAsync(
+        () => container.read(labelConflictsProvider.notifier).addAll('p', [
+          LabelConflict(dataId: 'd0', mine: entry('d0', 'cat', 1), theirs: entry('d0', 'dog', 2), by: 'bob', detectedAt: DateTime(2026, 5, 3)),
+          LabelConflict(dataId: 'd3', mine: entry('d3', 'cat', 1), theirs: entry('d3', 'dog', 2), by: 'bob', detectedAt: DateTime(2026, 5, 3)),
+        ]),
+      );
+      await settle(tester);
+      expect(find.byKey(const Key('conflict-banner')), findsOneWidget);
+      expect(find.text('Another member labeled this item differently.'), findsOneWidget);
+      expect(find.textContaining('Yours: cat · Theirs: dog'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('item-browser-button')));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('item-conflict-0')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('item-filter-conflict')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('item-filter-conflict')));
+      await tester.pump();
+      expect(find.byKey(const ValueKey('item-row-0')), findsOneWidget);
+      expect(find.byKey(const ValueKey('item-row-3')), findsOneWidget);
+      expect(find.byKey(const ValueKey('item-row-1')), findsNothing);
+      await tester.tap(find.byKey(const ValueKey('item-row-0')));
+      await settle(tester);
+
+      await tester.tap(find.byKey(const Key('conflict-keep-mine')));
+      await settle(tester);
+      expect(vm.savedLabelOf('d0')?.label, 'cat');
+      expect(vm.savedLabelOf('d0')!.labeledAt.isAfter(DateTime(2026, 5, 2)), isTrue, reason: '고른 라벨은 새 시각으로 저장');
+      expect(container.read(projectConflictsProvider('p')).keys, ['d3']);
+      expect(find.byKey(const Key('conflict-banner')), findsNothing);
+      await tester.pump(const Duration(seconds: 3)); // 알림 닫힘
+      await tester.pump(const Duration(seconds: 1));
     });
 
     testWidgets('검수 메모로도 찾고, 메모에 맞으면 행에 메모를 보여 준다', (tester) async {

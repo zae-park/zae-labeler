@@ -1771,11 +1771,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get collab_introMerge =>
-      '라벨은 저절로 합쳐져요. 같은 항목을 두 사람이 고치면 나중에 고친 라벨이 남고, 누가 고쳤는지 기록돼요.';
+      '라벨은 저절로 합쳐져요. 두 사람이 같은 항목을 서로 다르게 고치면 충돌로 표시되고, 어느 라벨을 남길지 고를 수 있어요.';
 
   @override
   String get collab_introData =>
-      '데이터 파일은 올리지 않아요. URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 폴더(파일)를 연결하면 돼요.';
+      '소유자·편집자가 데이터 파일을 공동 작업 공간에 올리면 멤버가 받을 수 있어요(무료 범위: 파일당 50MB, 프로젝트당 1GB). URL 데이터는 그대로 보여요.';
 
   @override
   String get collab_start => '공동 작업 시작';
@@ -1894,5 +1894,227 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String itemBrowser_matchNote(String note) {
     return '메모: $note';
+  }
+
+  @override
+  String get collab_signInRequired => '로그인 필요';
+
+  @override
+  String get collabSetup_title => '공동 작업 시작 준비';
+
+  @override
+  String get collabSetup_intro => '받은 프로젝트를 이 기기에서 작업할 수 있게 준비해요.';
+
+  @override
+  String get collabSetup_ownerIntro =>
+      '멤버가 작업할 수 있게 데이터를 올리고, 이 기기에서 쓸 수 있는 데이터를 확인해요.';
+
+  @override
+  String get collabSetup_stepProject => '프로젝트 받음';
+
+  @override
+  String collabSetup_stepLabels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '라벨 $count개 받음',
+      zero: '아직 라벨 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_stepData => '데이터 연결';
+
+  @override
+  String collabSetup_dataReady(int ready, int total) {
+    return '$total개 중 $ready개 준비됨';
+  }
+
+  @override
+  String get collabSetup_scanning => '데이터 확인 중…';
+
+  @override
+  String collabSetup_srcLocal(int count) {
+    return '이 기기 $count';
+  }
+
+  @override
+  String collabSetup_srcUrl(int count) {
+    return '인터넷 주소 $count';
+  }
+
+  @override
+  String collabSetup_srcCloud(int count) {
+    return '받을 수 있음 $count';
+  }
+
+  @override
+  String collabSetup_srcFolder(int count) {
+    return '폴더 연결 필요 $count';
+  }
+
+  @override
+  String collabSetup_srcMissing(int count) {
+    return '아직 공유 안 됨 $count';
+  }
+
+  @override
+  String get collabSetup_downloadAll => '모두 받기';
+
+  @override
+  String get collabSetup_upload => '데이터 올리기';
+
+  @override
+  String collabSetup_uploadHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 기기에 있는 $count개를 아직 올리지 않았어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_usage(String used, String limit) {
+    return '올린 데이터 $used / $limit';
+  }
+
+  @override
+  String get collabSetup_linkFiles => '같은 파일 연결';
+
+  @override
+  String get collabSetup_linkFolder => '폴더 연결';
+
+  @override
+  String get collabSetup_missingHint =>
+      '소유자나 편집자가 올리면 받을 수 있어요. 같은 파일을 가지고 있다면 직접 연결하세요.';
+
+  @override
+  String collabSetup_progress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String collabSetup_uploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개를 올렸어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed) {
+    return '건너뜀: 너무 큼 $tooLarge, 용량 초과 $overQuota, 읽기 실패 $failed';
+  }
+
+  @override
+  String collabSetup_downloaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개를 받았어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_linked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개를 연결했어요',
+      zero: '이름이 같은 파일이 없어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_storageFailed =>
+      '공동 작업 저장소에 연결하지 못했어요. 프로젝트 소유자가 Firebase Storage를 켜야 할 수 있어요.';
+
+  @override
+  String get collabSetup_stepImport => '이전 작업 가져오기 (선택)';
+
+  @override
+  String get collabSetup_importHint =>
+      '같은 데이터로 혼자 하던 프로젝트가 있다면, 파일 이름이 같은 항목의 라벨을 가져와요. 더 새로운 라벨만 덮어써요.';
+
+  @override
+  String get collabSetup_importFrom => '가져올 프로젝트';
+
+  @override
+  String get collabSetup_import => '가져오기';
+
+  @override
+  String collabSetup_imported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '라벨 $count개를 가져왔어요',
+      zero: '가져올 라벨이 없어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_noCandidates => '같은 종류의 개인 프로젝트가 없어요';
+
+  @override
+  String get collabSetup_viewerImport => '보기 권한은 라벨을 가져올 수 없어요.';
+
+  @override
+  String get collabSetup_done => '완료';
+
+  @override
+  String get collabSetup_later => '나중에';
+
+  @override
+  String get collabSetup_resume => '시작 준비 이어서 하기';
+
+  @override
+  String get collabSetup_open => '데이터 연결 상태';
+
+  @override
+  String conflict_body(String name) {
+    return '$name님이 이 항목을 다르게 라벨링했어요.';
+  }
+
+  @override
+  String get conflict_someone => '다른 멤버';
+
+  @override
+  String get conflict_showingMine => '지금은 내 라벨이 보여요';
+
+  @override
+  String get conflict_showingTheirs => '지금은 상대 라벨이 보여요';
+
+  @override
+  String conflict_values(String mine, String theirs) {
+    return '내 라벨: $mine · 상대: $theirs';
+  }
+
+  @override
+  String get conflict_keepMine => '내 라벨 유지';
+
+  @override
+  String get conflict_takeTheirs => '상대 라벨로';
+
+  @override
+  String get conflict_resolved => '충돌을 정리했어요';
+
+  @override
+  String get itemBrowser_conflict => '충돌';
+
+  @override
+  String projectList_conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '충돌 $count',
+    );
+    return '$_temp0';
   }
 }

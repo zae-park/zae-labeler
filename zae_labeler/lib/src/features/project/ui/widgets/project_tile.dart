@@ -23,6 +23,10 @@ import '../../../activity/ui/activity_widgets.dart';
 import '../../../collab/collab_providers.dart';
 import '../../../collab/shared_project.dart';
 import '../../../collab/ui/collab_sheet.dart';
+import '../../../collab/collab_data.dart';
+import '../../../collab/label_conflicts.dart';
+import '../../../collab/ui/collab_setup_sheet.dart';
+import '../../../auth/providers/auth_provider.dart';
 
 enum _TileAction { edit, collab, review, activity, export, download, share, delete }
 
@@ -121,6 +125,9 @@ class ProjectTile extends ConsumerWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final shared = ref.watch(sharedMetaProvider(project.id));
     final myRole = shared?.roleOf(ref.watch(currentUidProvider));
+    final signedIn = ref.watch(authProvider.select((a) => a.isSignedIn));
+    final setupPending = shared != null && ref.watch(collabSetupProvider.select((s) => s.contains(project.id)));
+    final conflicts = shared == null ? 0 : ref.watch(projectConflictsProvider(project.id)).length;
 
     final menu = PopupMenuButton<_TileAction>(
       tooltip: l.projectTile_more,
@@ -137,7 +144,12 @@ class ProjectTile extends ConsumerWidget {
       },
       itemBuilder: (_) => [
         _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
-        _item(_TileAction.collab, Icons.group_outlined, l.collab_menu),
+        _item(
+          _TileAction.collab,
+          signedIn ? Icons.group_outlined : Icons.lock_outline_rounded,
+          l.collab_menu,
+          subtitle: signedIn ? null : l.collab_signInRequired,
+        ),
         _item(_TileAction.review, Icons.insights_outlined, l.review_title),
         _item(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
         _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
@@ -239,6 +251,29 @@ class ProjectTile extends ConsumerWidget {
                       ],
                     ),
                   ],
+                  if (setupPending || conflicts > 0) ...[
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        if (setupPending)
+                          ActionChip(
+                            key: const Key('project-setup-chip'),
+                            avatar: const Icon(Icons.playlist_add_check_rounded, size: 18),
+                            label: Text(l.collabSetup_resume),
+                            onPressed: () => showCollabSetupSheet(context, project.id),
+                          ),
+                        if (conflicts > 0)
+                          ActionChip(
+                            key: const Key('project-conflict-chip'),
+                            avatar: Icon(Icons.call_split_rounded, size: 18, color: theme.colorScheme.error),
+                            label: Text(l.projectList_conflicts(conflicts)),
+                            onPressed: () => _openLabelingPage(context, ref),
+                          ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 14),
                   _ClassPreview(classes: project.classes),
                   const SizedBox(height: 18),
@@ -297,12 +332,13 @@ class ProjectTile extends ConsumerWidget {
     return parts.isEmpty ? null : parts.join(' · ');
   }
 
-  PopupMenuItem<_TileAction> _item(_TileAction value, IconData icon, String label, {Color? color}) => PopupMenuItem(
+  PopupMenuItem<_TileAction> _item(_TileAction value, IconData icon, String label, {Color? color, String? subtitle}) => PopupMenuItem(
     value: value,
     child: ListTile(
       contentPadding: EdgeInsets.zero,
       leading: Icon(icon, color: color),
       title: Text(label, style: color == null ? null : TextStyle(color: color)),
+      subtitle: subtitle == null ? null : Text(subtitle),
     ),
   );
 }

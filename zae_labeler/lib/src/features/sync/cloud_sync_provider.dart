@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/di/providers.dart';
 import '../auth/providers/auth_provider.dart';
 import '../collab/collab_providers.dart';
+import '../collab/label_conflicts.dart';
 import '../collab/shared_remote.dart';
 import 'cloud_sync_engine.dart';
 import 'cloud_sync_remote.dart';
@@ -99,6 +100,9 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
       tracker: tracker,
       handles: listing ? (id) => remote.listed.contains(id) || (reg.contains(id) && tracker.deleted.contains(id)) : reg.contains,
       readOnly: (id) => (remote.metas[id] ?? ref.read(sharedRegistryProvider)[id])?.roleOf(remote.uid)?.canEdit == false,
+      authorOf: remote.byOf,
+      me: remote.uid,
+      onConflicts: (pid, list) => ref.read(labelConflictsProvider.notifier).addAll(pid, list),
     );
   }
 

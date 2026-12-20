@@ -41,6 +41,7 @@ dependencies:
   material_ui: ^1.11.1
   cupertino_ui: ^1.1.7
   idb_shim: ^2.11.3
+  firebase_storage: ^14.2.0
 
 dev_dependencies:
   flutter_test:

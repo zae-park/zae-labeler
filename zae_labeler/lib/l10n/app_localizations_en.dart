@@ -1853,11 +1853,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collab_introMerge =>
-      'Labels merge on their own. If two people change the same item, the later change wins, and who changed it is recorded.';
+      'Labels merge on their own. If two people change the same item between syncs, it\'s flagged as a conflict so you can choose which label to keep.';
 
   @override
   String get collab_introData =>
-      'Data files aren\'t uploaded. URL data shows up as is; for folder or file data, each member links their own copy of the same folder (files).';
+      'Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.';
 
   @override
   String get collab_start => 'Start collaborating';
@@ -1979,5 +1979,236 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String itemBrowser_matchNote(String note) {
     return 'Note: $note';
+  }
+
+  @override
+  String get collab_signInRequired => 'Sign-in required';
+
+  @override
+  String get collabSetup_title => 'Get ready to collaborate';
+
+  @override
+  String get collabSetup_intro =>
+      'Set up this shared project so you can work on it on this device.';
+
+  @override
+  String get collabSetup_ownerIntro =>
+      'Upload data so members can work on it, and check what\'s available on this device.';
+
+  @override
+  String get collabSetup_stepProject => 'Project received';
+
+  @override
+  String collabSetup_stepLabels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labels received',
+      one: '1 label received',
+      zero: 'No labels yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_stepData => 'Connect data';
+
+  @override
+  String collabSetup_dataReady(int ready, int total) {
+    return '$ready of $total ready';
+  }
+
+  @override
+  String get collabSetup_scanning => 'Checking data…';
+
+  @override
+  String collabSetup_srcLocal(int count) {
+    return 'On this device $count';
+  }
+
+  @override
+  String collabSetup_srcUrl(int count) {
+    return 'Web address $count';
+  }
+
+  @override
+  String collabSetup_srcCloud(int count) {
+    return 'Ready to download $count';
+  }
+
+  @override
+  String collabSetup_srcFolder(int count) {
+    return 'Folder not linked $count';
+  }
+
+  @override
+  String collabSetup_srcMissing(int count) {
+    return 'Not shared yet $count';
+  }
+
+  @override
+  String get collabSetup_downloadAll => 'Download all';
+
+  @override
+  String get collabSetup_upload => 'Upload data';
+
+  @override
+  String collabSetup_uploadHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items on this device aren\'t uploaded yet.',
+      one: '1 item on this device isn\'t uploaded yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_usage(String used, String limit) {
+    return 'Uploaded $used of $limit';
+  }
+
+  @override
+  String get collabSetup_linkFiles => 'Link same files';
+
+  @override
+  String get collabSetup_linkFolder => 'Link folder';
+
+  @override
+  String get collabSetup_missingHint =>
+      'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.';
+
+  @override
+  String collabSetup_progress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String collabSetup_uploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Uploaded $count files',
+      one: 'Uploaded 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed) {
+    return 'Skipped: too large $tooLarge, over limit $overQuota, unreadable $failed';
+  }
+
+  @override
+  String collabSetup_downloaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Downloaded $count files',
+      one: 'Downloaded 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_linked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Linked $count files',
+      one: 'Linked 1 file',
+      zero: 'No matching files',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_storageFailed =>
+      'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.';
+
+  @override
+  String get collabSetup_stepImport => 'Bring previous work (optional)';
+
+  @override
+  String get collabSetup_importHint =>
+      'If you labeled the same data in a project of your own, bring over labels for items with the same file name. Only newer labels overwrite.';
+
+  @override
+  String get collabSetup_importFrom => 'From project';
+
+  @override
+  String get collabSetup_import => 'Import';
+
+  @override
+  String collabSetup_imported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count labels',
+      one: 'Imported 1 label',
+      zero: 'Nothing to import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_noCandidates => 'No personal project of the same type';
+
+  @override
+  String get collabSetup_viewerImport =>
+      'View-only members can\'t bring labels in.';
+
+  @override
+  String get collabSetup_done => 'Done';
+
+  @override
+  String get collabSetup_later => 'Later';
+
+  @override
+  String get collabSetup_resume => 'Finish setup';
+
+  @override
+  String get collabSetup_open => 'Data & setup';
+
+  @override
+  String conflict_body(String name) {
+    return '$name labeled this item differently.';
+  }
+
+  @override
+  String get conflict_someone => 'Another member';
+
+  @override
+  String get conflict_showingMine => 'Showing your label';
+
+  @override
+  String get conflict_showingTheirs => 'Showing their label';
+
+  @override
+  String conflict_values(String mine, String theirs) {
+    return 'Yours: $mine · Theirs: $theirs';
+  }
+
+  @override
+  String get conflict_keepMine => 'Keep mine';
+
+  @override
+  String get conflict_takeTheirs => 'Use theirs';
+
+  @override
+  String get conflict_resolved => 'Conflict resolved';
+
+  @override
+  String get itemBrowser_conflict => 'Conflicts';
+
+  @override
+  String projectList_conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conflicts',
+      one: '1 conflict',
+    );
+    return '$_temp0';
   }
 }

@@ -16,6 +16,7 @@ import '../../auth/providers/auth_provider.dart';
 import '../../auth/ui/account_actions.dart';
 import '../../project/providers/project_providers.dart';
 import '../collab_providers.dart';
+import 'collab_setup_sheet.dart';
 import '../shared_project.dart';
 
 String roleLabel(AppLocalizations l, SharedRole r) => switch (r) {
@@ -247,6 +248,20 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
           if (myRole == SharedRole.viewer) ...[const SizedBox(height: 8), _Point(icon: Icons.visibility_outlined, text: l.collab_viewerNote)],
           const Divider(height: 24),
           _Point(icon: Icons.folder_shared_outlined, text: l.collab_introData),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              key: const Key('collab-setup-open'),
+              icon: const Icon(Icons.cloud_sync_outlined),
+              label: Text(l.collabSetup_open),
+              onPressed: () {
+                final nav = Navigator.of(context);
+                final root = nav.context;
+                nav.pop();
+                showCollabSetupSheet(root, project.id);
+              },
+            ),
+          ),
           const SizedBox(height: 8),
           Align(
             alignment: Alignment.centerLeft,
@@ -399,6 +414,7 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
       GlobalAlertManager.show(context, l.collab_inviteInvalid, type: AlertType.error);
     } else {
       GlobalAlertManager.show(context, l.collab_joined(info.projectName), type: AlertType.success);
+      await showCollabSetupSheet(context, meta.id);
     }
   } catch (e) {
     if (context.mounted) GlobalAlertManager.show(context, l.collab_failed('$e'), type: AlertType.error);

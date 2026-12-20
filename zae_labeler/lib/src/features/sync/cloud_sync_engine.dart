@@ -16,6 +16,7 @@ import '../../core/models/label/label_model.dart';
 import '../../core/models/project/project_model.dart';
 import '../../platform_helpers/storage/interface_storage_helper.dart';
 import 'cloud_sync_remote.dart';
+import 'label_conflict.dart';
 import 'sync_tracker.dart';
 
 /// 동기화 결과(화면 표시·테스트용).
@@ -43,8 +44,17 @@ class SyncReport {
 }
 
 class CloudSyncEngine {
-  CloudSyncEngine({required this.local, required this.remote, required this.tracker, DateTime Function()? clock, this.handles, this.readOnly})
-    : _clock = clock ?? DateTime.now;
+  CloudSyncEngine({
+    required this.local,
+    required this.remote,
+    required this.tracker,
+    DateTime Function()? clock,
+    this.handles,
+    this.readOnly,
+    this.authorOf,
+    this.me,
+    this.onConflicts,
+  }) : _clock = clock ?? DateTime.now;
 
   /// 동기화가 직접 쓰는 로컬 저장소(변경 기록 없이). 앱 코드는 [SyncTrackingStorageHelper]를 씁니다.
   final StorageHelperInterface local;
@@ -57,6 +67,15 @@ class CloudSyncEngine {
 
   /// 받기만 하고 올리지 않는 프로젝트(보기 권한).
   final bool Function(String projectId)? readOnly;
+
+  /// 원격 라벨을 마지막으로 고친 사람(공동 작업). 알면 충돌을 찾습니다.
+  final String? Function(String projectId, String dataId)? authorOf;
+
+  /// 지금 사용자 uid(내 다른 기기에서 고친 것은 충돌이 아님)
+  final String? me;
+
+  /// 이번 동기화에서 찾은 충돌(프로젝트마다 한 번, 없으면 부르지 않음).
+  final Future<void> Function(String projectId, List<LabelConflict> conflicts)? onConflicts;
 
   bool _mine(String id) => handles?.call(id) ?? true;
 
@@ -232,11 +251,21 @@ class CloudSyncEngine {
 
     final localEntries = {for (final m in await local.loadAllLabelModels(pid)) m.dataId: entryOf(m)};
     final merged = <String, Map<String, dynamic>>{};
+    final base = tracker.syncedAt[pid];
+    final conflicts = <LabelConflict>[];
     for (final id in {...localEntries.keys, ...remoteEntries.keys}) {
       final l = localEntries[id];
       final r = remoteEntries[id];
       merged[id] = (l == null || (r != null && !_at(l).isAfter(_at(r)))) ? r! : l;
+      // 충돌: 지난 동기화 뒤에 나도, 다른 멤버도 이 항목을 다르게 고침
+      if (base != null && canWrite && onConflicts != null && l != null && r != null && _at(l).isAfter(base) && _at(r).isAfter(base)) {
+        final who = authorOf?.call(pid, id);
+        if (who != null && who != me && _canon(l['label_data']) != _canon(r['label_data'])) {
+          conflicts.add(LabelConflict(dataId: id, mine: l, theirs: r, by: who, detectedAt: _clock()));
+        }
+      }
     }
+    if (conflicts.isNotEmpty) await onConflicts!(pid, conflicts);
 
     // 보기 권한: 원격이 정답(이 기기에서 바꾼 라벨은 원격 값으로 되돌림)
     if (!canWrite) {
@@ -255,7 +284,7 @@ class CloudSyncEngine {
     }
 
     if (!canWrite) {
-      await tracker.clearProject(pid);
+      await tracker.clearProject(pid, syncedAt: _clock());
       return report;
     }
 
@@ -299,7 +328,7 @@ class CloudSyncEngine {
       if (pushProject) report.projectsUp++;
     }
 
-    await tracker.clearProject(pid);
+    await tracker.clearProject(pid, syncedAt: _clock());
     return report;
   }
 }
