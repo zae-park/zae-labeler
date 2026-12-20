@@ -131,6 +131,7 @@ void main() {
         dataInfos: [
           for (var i = 0; i < 40; i++) DataInfo(id: 'd$i', fileName: i == 25 ? 'special_shot.png' : 'img_$i.png', base64Content: 'data:image/png;base64,$png'),
         ],
+        review: const ProjectReview({'d7': ReviewMark(ReviewStatus.needsFix, 'Blurry edge'), 'd9': ReviewMark.approved()}),
       );
       container = ProviderContainer(
         overrides: [
@@ -221,6 +222,17 @@ void main() {
       await tester.pump();
       expect(find.byKey(const Key('item-grid')), findsOneWidget);
       expect(find.byKey(const ValueKey('item-tile-1')), findsOneWidget);
+    });
+
+    testWidgets('검수 메모로도 찾고, 메모에 맞으면 행에 메모를 보여 준다', (tester) async {
+      await pumpPage(tester);
+      await tester.tap(find.byKey(const Key('item-browser-button')));
+      await settle(tester);
+      await tester.enterText(find.byKey(const Key('item-search')), 'blurry');
+      await tester.pump();
+      expect(find.byKey(const ValueKey('item-row-7')), findsOneWidget);
+      expect(find.text('1 of 40'), findsOneWidget);
+      expect(find.text('img_7.png · Note: Blurry edge'), findsOneWidget);
     });
 
     testWidgets('휴대폰: 가운데 진행률을 누르면 항목 찾기 시트가 열린다', (tester) async {

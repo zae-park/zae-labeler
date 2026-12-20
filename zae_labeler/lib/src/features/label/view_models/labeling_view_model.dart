@@ -302,6 +302,9 @@ abstract class LabelingViewModel extends ChangeNotifier {
   /// 항목 목록에 보일 이름.
   String itemNameAt(int index) => dataManager.dataInfos[index].fileName;
 
+  /// 항목 id(검수 표시 키). 교차 분류는 쌍 id.
+  String itemIdAt(int index) => dataManager.dataInfos[index].id;
+
   /// 항목 목록 썸네일에 쓸 데이터(이미지가 아니면 null).
   DataInfo? thumbnailInfoAt(int index) {
     final info = dataManager.dataInfos[index];

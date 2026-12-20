@@ -292,6 +292,7 @@ class ProjectTile extends ConsumerWidget {
       if (m.classes.isNotEmpty) l.projectList_matchClass(m.classes.join(', ')),
       if (m.fileCount > 0) l.projectList_matchFile(m.fileCount, m.files.first),
       if (m.actors.isNotEmpty) l.projectList_matchActor(m.actors.join(', ')),
+      if (m.noteCount > 0) l.projectList_matchNote(m.noteCount, m.notes.first.$2, m.notes.first.$1),
     ];
     return parts.isEmpty ? null : parts.join(' · ');
   }

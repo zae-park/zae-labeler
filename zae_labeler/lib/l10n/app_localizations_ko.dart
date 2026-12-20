@@ -1443,7 +1443,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemBrowser_open => '항목 찾기';
 
   @override
-  String get itemBrowser_search => '파일 이름 또는 번호';
+  String get itemBrowser_search => '파일 이름·번호·메모';
 
   @override
   String get itemBrowser_all => '전체';
@@ -1674,7 +1674,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_noNodeNeeded => '다른 설치는 필요 없습니다.';
 
   @override
-  String get projectList_searchHint => '이름·파일·클래스·작업자로 찾기';
+  String get projectList_searchHint => '이름·파일·클래스·작업자·메모로 찾기';
 
   @override
   String projectList_matchClass(String names) {
@@ -1878,5 +1878,21 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String data_relinked(int count) {
     return '파일 $count개를 다시 연결했어요';
+  }
+
+  @override
+  String projectList_matchNote(int count, String note, String item) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '메모 $count개: \"$note\" ($item) 등',
+      one: '메모: \"$note\" ($item)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemBrowser_matchNote(String note) {
+    return '메모: $note';
   }
 }

@@ -774,7 +774,7 @@
     "shortcut_quickMenu": "Quick tool menu (touch: long-press)",
     "itemBrowser_title": "Items",
     "itemBrowser_open": "Browse items",
-    "itemBrowser_search": "File name or number",
+    "itemBrowser_search": "File name, number, or note",
     "itemBrowser_all": "All",
     "itemBrowser_empty": "No matching items.",
     "itemBrowser_list": "List",
@@ -963,7 +963,7 @@
     "agent_withSkill": "Also install the labeling guide (skill)",
     "agent_afterAdd": "After adding, restart the app if needed — the status above turns to \"Connected\".",
     "agent_noNodeNeeded": "No other install needed.",
-    "projectList_searchHint": "Name, file, class or worker",
+    "projectList_searchHint": "Search names, files, classes, people, notes",
     "projectList_matchClass": "Class: {names}",
     "@projectList_matchClass": {
         "placeholders": {
@@ -1112,6 +1112,28 @@
         "placeholders": {
             "count": {
                 "type": "int"
+            }
+        }
+    },
+    "projectList_matchNote": "{count, plural, =1{Note: \"{note}\" ({item})} other{{count} notes: \"{note}\" ({item}) and more}}",
+    "itemBrowser_matchNote": "Note: {note}",
+    "@projectList_matchNote": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "note": {
+                "type": "String"
+            },
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "@itemBrowser_matchNote": {
+        "placeholders": {
+            "note": {
+                "type": "String"
             }
         }
     }
