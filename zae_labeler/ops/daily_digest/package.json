@@ -1,0 +1,13 @@
+{
+  "name": "zae-labeler-daily-digest",
+  "private": true,
+  "type": "module",
+  "description": "하루 한 번 주요 이벤트(신규 가입·기능 요청·공동 작업)를 모아 GitHub 이슈로 알립니다.",
+  "scripts": {
+    "start": "node digest.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "firebase-admin": "14.5.1"
+  }
+}
