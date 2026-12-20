@@ -20,8 +20,11 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../activity/activity_providers.dart';
 import '../../../activity/ui/activity_page.dart';
 import '../../../activity/ui/activity_widgets.dart';
+import '../../../collab/collab_providers.dart';
+import '../../../collab/shared_project.dart';
+import '../../../collab/ui/collab_sheet.dart';
 
-enum _TileAction { edit, review, activity, export, download, share, delete }
+enum _TileAction { edit, collab, review, activity, export, download, share, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작하고, 나머지 작업은 ⋮ 메뉴에 있습니다.
 class ProjectTile extends ConsumerWidget {
@@ -83,11 +86,15 @@ class ProjectTile extends ConsumerWidget {
   }
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
+    final meta = ref.read(sharedMetaProvider(project.id));
+    final role = meta?.roleOf(ref.read(currentUidProvider));
+    // 공동 작업 멤버는 지우기 대신 나가기(공동 작업 화면에서)
+    if (meta != null && role != SharedRole.owner) return showCollabSheet(context, project);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(context.l10n.projectTile_delete),
-        content: Text('${context.l10n.projectTile_deleteEnsure} "${project.name}"?'),
+        content: Text('${context.l10n.projectTile_deleteEnsure} "${project.name}"?${meta != null ? '\n\n${context.l10n.collab_deleteShared}' : ''}'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(context.l10n.common_cancel)),
           FilledButton(
@@ -112,12 +119,15 @@ class ProjectTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final summary = ref.watch(projectSummaryProvider(project.id)).value;
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final shared = ref.watch(sharedMetaProvider(project.id));
+    final myRole = shared?.roleOf(ref.watch(currentUidProvider));
 
     final menu = PopupMenuButton<_TileAction>(
       tooltip: l.projectTile_more,
       icon: const Icon(Icons.more_horiz_rounded),
       onSelected: (a) => switch (a) {
         _TileAction.edit => _openEditPage(context),
+        _TileAction.collab => showCollabSheet(context, project),
         _TileAction.review => _openReviewPage(context, ref),
         _TileAction.activity => openActivityPage(context, project.id),
         _TileAction.export => showExportDialog(context, project),
@@ -127,13 +137,17 @@ class ProjectTile extends ConsumerWidget {
       },
       itemBuilder: (_) => [
         _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
+        _item(_TileAction.collab, Icons.group_outlined, l.collab_menu),
         _item(_TileAction.review, Icons.insights_outlined, l.review_title),
         _item(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
         _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
         _item(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download),
         _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
         const PopupMenuDivider(),
-        _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),
+        if (shared != null && myRole != SharedRole.owner)
+          _item(_TileAction.delete, Icons.logout_rounded, l.collab_leave, color: theme.colorScheme.error)
+        else
+          _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),
       ],
     );
     final percent = summary == null || summary.total == 0 ? null : (summary.complete * 100 / summary.total).floor();
@@ -174,6 +188,26 @@ class ProjectTile extends ConsumerWidget {
                           ),
                           Text('·', style: muted),
                           Text('${l.projectTile_dataCount(project.dataInfos.length)} · ${l.projectTile_classCount(project.classes.length)}', style: muted),
+                          if (shared != null)
+                            Tooltip(
+                              message: shared.memberNames.join(', '),
+                              child: Row(
+                                key: const Key('project-shared-badge'),
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text('·', style: muted),
+                                  const SizedBox(width: 6),
+                                  Icon(Icons.group_rounded, size: 14, color: theme.colorScheme.tertiary),
+                                  const SizedBox(width: 3),
+                                  Text(
+                                    myRole == SharedRole.viewer
+                                        ? '${l.collab_badge(shared.memberCount)} · ${l.collab_viewOnly}'
+                                        : l.collab_badge(shared.memberCount),
+                                    style: muted?.copyWith(color: theme.colorScheme.tertiary, fontWeight: FontWeight.w600),
+                                  ),
+                                ],
+                              ),
+                            ),
                         ],
                       ),
                     ],

@@ -994,5 +994,125 @@
     "classSuggest_addDataFirst": "Add data first and we'll suggest classes from folder and file names.",
     "classSuggest_fromFolders": "Classes found in folder names",
     "classSuggest_fromFileNames": "Classes found in file names",
-    "classSuggest_useAll": "Use all"
+    "classSuggest_useAll": "Use all",
+    "collab_title": "Collaboration",
+    "collab_roleOwner": "Owner",
+    "collab_roleEditor": "Edit",
+    "collab_roleViewer": "View",
+    "collab_failed": "Collaboration failed: {error}",
+    "@collab_failed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_started": "Collaboration is on. Create an invite link and send it.",
+    "collab_linkCopied": "Invite link copied",
+    "collab_linksRevoked": "All invite links revoked",
+    "collab_end": "End collaboration",
+    "collab_endConfirm": "No member will be able to open this project anymore. The project and labels on this device stay as a personal project.",
+    "collab_leave": "Leave project",
+    "collab_leaveConfirm": "Leaving \"{name}\" also removes it from this device. You'll need a new invite to come back.",
+    "@collab_leaveConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_remove": "Remove",
+    "collab_removeConfirm": "Remove {name} from this project?",
+    "@collab_removeConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_needSignIn": "Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.",
+    "collab_signIn": "Sign in",
+    "collab_introTogether": "Split the labeling of one project across people. Invite links give edit or view access.",
+    "collab_introMerge": "Labels merge on their own. If two people change the same item, the later change wins, and who changed it is recorded.",
+    "collab_introData": "Data files aren't uploaded. URL data shows up as is; for folder or file data, each member links their own copy of the same folder (files).",
+    "collab_start": "Start collaborating",
+    "collab_members": "{count} members",
+    "@collab_members": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collab_me": "{name} (you)",
+    "@collab_me": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_labelCount": "{count} labels",
+    "@collab_labelCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collab_invite": "Invite",
+    "collab_inviteHint": "Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.",
+    "collab_createLink": "Create invite link",
+    "collab_copy": "Copy",
+    "collab_linkValid": "Valid for 7 days · anyone with the link can join, so send it only to the people who need it.",
+    "collab_revokeLinks": "Revoke all invite links",
+    "collab_viewerNote": "You have view access. You can see labels, but changes made on this device aren't shared.",
+    "collab_joinTitle": "Join a project",
+    "collab_joinNeedSignIn": "Sign in first to accept the invite. You can continue right after signing in.",
+    "collab_joinField": "Invite link or code",
+    "collab_inviteInvalid": "This invite link is invalid or has been revoked.",
+    "collab_inviteExpired": "This invite link has expired. Ask for a new one.",
+    "collab_alreadyMember": "You're already in this project.",
+    "collab_joinBody": "{inviter} invited you with {role} access. Joining downloads the project and its labels.",
+    "@collab_joinBody": {
+        "placeholders": {
+            "inviter": {
+                "type": "String"
+            },
+            "role": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_join": "Join",
+    "collab_joined": "Joined \"{name}\"",
+    "@collab_joined": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_menu": "Collaboration",
+    "collab_joinMenu": "Join with invite",
+    "collab_badge": "{count}",
+    "@collab_badge": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collab_viewOnly": "View only",
+    "collab_deleteShared": "This deletes the project for every member. To keep it only on this device, use 'End collaboration'.",
+    "data_relink": "Reconnect same files",
+    "data_relinkHint": "Match files added on another device or by a collaborator with files of the same name on this device.",
+    "data_relinked": "Reconnected {count} files",
+    "@data_relinked": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

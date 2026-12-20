@@ -12,7 +12,7 @@ import 'cloud_sync_provider.dart';
 String syncStatusText(BuildContext context, CloudSyncState s, int pending) {
   final l = context.l10n;
   if (!s.signedIn) return l.sync_needSignIn;
-  if (!s.enabled) return l.sync_off;
+  if (!s.enabled && s.shared == 0) return l.sync_off;
   if (s.syncing) return l.sync_syncing;
   if (s.error != null) return l.sync_failed(s.error!);
   if (pending > 0) return l.sync_pending(pending);
@@ -29,7 +29,7 @@ class SyncStatusButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final s = ref.watch(cloudSyncProvider);
-    if (!s.active) return const SizedBox.shrink();
+    if (!s.visible) return const SizedBox.shrink();
     final pending = ref.read(syncTrackerProvider).pendingCount;
     final icon = s.syncing
         ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))

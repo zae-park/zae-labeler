@@ -666,6 +666,17 @@ class _DataSection extends ConsumerWidget {
     if (context.mounted) GlobalAlertManager.show(context, l.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
   }
 
+  /// 폴더 연결·URL이 아닌 데이터(파일을 골라 넣은 것)
+  static bool _relinkable(DataInfo d) {
+    final p = d.filePath ?? '';
+    return parseFolderPath(p) == null && !p.startsWith('http://') && !p.startsWith('https://');
+  }
+
+  Future<void> _relink(BuildContext context) async {
+    final n = await editor.relinkFiles();
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_relinked(n), type: n > 0 ? AlertType.success : AlertType.info);
+  }
+
   static IconData _sourceIcon(DataInfo d) {
     if (parseFolderPath(d.filePath) != null) return Icons.folder_outlined;
     final p = d.filePath ?? '';
@@ -755,6 +766,16 @@ class _DataSection extends ConsumerWidget {
                 icon: const Icon(Icons.link_rounded),
                 label: Text(l.data_addUrls),
                 onPressed: state.isBusy ? null : () => _addUrls(context),
+              ),
+            if (state.isEditing && infos.any(_relinkable))
+              Tooltip(
+                message: l.data_relinkHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('relink-files'),
+                  icon: const Icon(Icons.link_rounded),
+                  label: Text(l.data_relink),
+                  onPressed: state.isBusy ? null : () => _relink(context),
+                ),
               ),
             if (infos.isNotEmpty)
               TextButton.icon(

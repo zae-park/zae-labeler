@@ -19,6 +19,7 @@ import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dar
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
+import 'package:zae_labeler/src/platform_helpers/pickers/data_info_picker_interface.dart';
 
 final _p1 = _build();
 Project _existing() => _p1;
@@ -70,6 +71,37 @@ void main() {
       await e.reorderClass(2, 0);
       expect(c.read(projectEditorProvider(_existing())).project.classes, ['a', 'b', 'c']);
       expect(storage.saveProjectCalls, greaterThan(0));
+    });
+
+    test('relinkFiles: 같은 이름 파일을 이 기기에 연결(웹은 같은 id로 보관, 데스크톱은 경로 교체)', () async {
+      final p = _existing().copyWith(
+        dataInfos: const [
+          DataInfo(id: 'd1', fileName: 'x.png', filePath: '/home/alice/x.png'),
+          DataInfo(id: 'd2', fileName: 'y.csv', filePath: '/home/alice/y.csv'),
+          DataInfo(id: 'd3', fileName: 'z.png', filePath: 'https://x.com/z.png'),
+        ],
+      );
+      storage.projects = [p];
+      c = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(files),
+          dataInfoPickerProvider.overrideWithValue(
+            _Picker([
+              const DataInfo(id: 'n1', fileName: 'X.PNG', base64Content: 'data:image/png;base64,AQID'),
+              const DataInfo(id: 'n2', fileName: 'y.csv', filePath: '/home/bob/data/y.csv'),
+              const DataInfo(id: 'n3', fileName: 'z.png', base64Content: 'data:image/png;base64,AQID'),
+            ]),
+          ),
+        ],
+      );
+      addTearDown(c.dispose);
+      final e = editorFor(p);
+      expect(await e.relinkFiles(), 2, reason: 'URL 데이터(z.png)는 대상이 아님');
+      expect(await files.get('d1'), [1, 2, 3]);
+      final infos = c.read(projectEditorProvider(p)).project.dataInfos;
+      expect(infos.map((d) => d.id), ['d1', 'd2', 'd3']);
+      expect(infos[1].filePath, '/home/bob/data/y.csv');
     });
 
     test('clearDataInfos: 데이터와 기기 파일을 모두 지움', () async {
@@ -265,4 +297,12 @@ void main() {
       expect(storage.projects.single.dataInfos, isEmpty);
     });
   });
+}
+
+class _Picker implements DataInfoPicker {
+  _Picker(this.infos);
+  final List<DataInfo> infos;
+
+  @override
+  Future<List<DataInfo>> pick() async => infos;
 }

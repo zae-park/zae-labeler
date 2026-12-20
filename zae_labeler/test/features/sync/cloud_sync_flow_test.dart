@@ -3,6 +3,7 @@
 // 앱 흐름: 라벨은 로컬에 먼저 저장 → 라벨링 화면(provider)을 나가면 그 프로젝트만 올라감.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zae_labeler/src/features/collab/collab_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
@@ -41,6 +42,7 @@ void main() {
         localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
         authProvider.overrideWith(() => FakeAuth(FakeUser())),
         cloudSyncRemoteProvider.overrideWithValue(remote),
+        sharedRemoteProvider.overrideWithValue(null),
       ],
     );
     addTearDown(c.dispose);
