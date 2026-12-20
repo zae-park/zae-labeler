@@ -25,7 +25,7 @@ class DriveConfig {
   final String appId;
   const DriveConfig({required this.clientId, required this.apiKey, required this.appId});
 
-  static const _defaultClientId = '';
+  static const _defaultClientId = '481999041784-j1n0aiuc0isbef0blpihuo4d35oqk8kr.apps.googleusercontent.com';
 
   factory DriveConfig.fromEnvironment() {
     const env = String.fromEnvironment('GOOGLE_DRIVE_CLIENT_ID');

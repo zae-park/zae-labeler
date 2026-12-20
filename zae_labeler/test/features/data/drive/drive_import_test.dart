@@ -19,8 +19,11 @@ void main() {
     expect(driveProblemOf(500, 'x'), DriveProblem.network);
   });
 
-  test('설정: 클라이언트 ID가 없으면 준비 안 됨, 키·프로젝트 번호는 Firebase 설정에서', () {
+  test('설정: 기본 클라이언트 ID로 준비됨, 키·프로젝트 번호는 Firebase 설정에서', () {
     final c = DriveConfig.fromEnvironment();
+    expect(c.clientId, endsWith('.apps.googleusercontent.com'));
+    expect(c.clientId, startsWith('481999041784-'));
+    expect(c.ready, isTrue);
     expect(c.apiKey, isNotEmpty);
     expect(c.appId, '481999041784');
     expect(const DriveConfig(clientId: '', apiKey: 'k', appId: '1').ready, isFalse);
