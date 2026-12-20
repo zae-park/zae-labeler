@@ -513,5 +513,9 @@
     "agent_stepsTerminal": "터미널에 붙여넣고 실행하세요.",
     "agent_withSkill": "라벨링 작업 지침(스킬)도 함께 설치",
     "agent_afterAdd": "추가한 뒤 필요하면 앱을 다시 시작하세요. 위 상태가 \"연결됨\"으로 바뀝니다.",
-    "agent_noNodeNeeded": "다른 설치는 필요 없습니다."
+    "agent_noNodeNeeded": "다른 설치는 필요 없습니다.",
+    "projectList_searchHint": "이름·파일·클래스·작업자로 찾기",
+    "projectList_matchClass": "클래스: {names}",
+    "projectList_matchFile": "{count, plural, =1{파일: {name}} other{파일 {count}개: {name} 등}}",
+    "projectList_matchActor": "작업자: {names}"
 }

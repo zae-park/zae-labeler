@@ -205,7 +205,9 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       unawaited(editor.rename(_latest, name).then(list.syncLocal, onError: (Object e) => debugPrint('❌ rename on dispose failed: $e')));
     });
 
-    _latest = initial ?? Project(id: const Uuid().v4(), name: 'New Project', mode: LabelingMode.singleClassification, classes: const ['True', 'False']);
+    _latest =
+        initial ??
+        Project(id: const Uuid().v4(), name: 'New Project', mode: LabelingMode.singleClassification, classes: LabelingMode.singleClassification.defaultClasses);
     return ProjectEditorState(project: _latest, isEditing: initial != null);
   }
 
@@ -256,7 +258,12 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   /// 모드를 바꾸면 기존 라벨은 삭제됩니다(EditProjectUseCase 기본 정책).
   Future<bool> setLabelingMode(LabelingMode mode) async {
     if (state.project.mode == mode) return true;
-    return _apply((p) => _editor.changeMode(p, mode));
+    // 새 프로젝트에서 클래스를 아직 손대지 않았다면 새 모드의 예시 클래스로 바꿉니다.
+    final untouched = !state.isEditing && listEquals(state.project.classes, state.project.mode.defaultClasses);
+    return _apply((p) async {
+      final changed = await _editor.changeMode(p, mode);
+      return untouched ? _editor.setClasses(changed, mode.defaultClasses) : changed;
+    });
   }
 
   Future<bool> addClass(String className) async {

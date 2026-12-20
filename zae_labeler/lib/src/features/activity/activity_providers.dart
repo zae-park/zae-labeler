@@ -61,3 +61,14 @@ final projectLastActivityProvider = FutureProvider.autoDispose.family<(DateTime,
   _watchLog(ref, log);
   return log.lastActivity(projectId);
 });
+
+/// 프로젝트별로 작업한 사람 이름(검색용). 이 기기·에이전트처럼 이름이 없는 기록은 뺍니다.
+final projectActorNamesProvider = FutureProvider.autoDispose.family<List<String>, String>((ref, projectId) async {
+  final log = ref.watch(activityLogProvider);
+  _watchLog(ref, log);
+  final actors = await log.actors(projectId);
+  return [
+    for (final a in actors)
+      if (a.name.isNotEmpty) a.name,
+  ];
+});

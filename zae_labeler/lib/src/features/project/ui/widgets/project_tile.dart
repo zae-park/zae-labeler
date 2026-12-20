@@ -13,6 +13,10 @@ import '../../../review/ui/review_page.dart';
 import '../../providers/project_providers.dart';
 import '../pages/configuration_page.dart';
 import 'mode_icon.dart';
+import '../../logic/project_search.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+
 import '../../../activity/activity_providers.dart';
 import '../../../activity/ui/activity_page.dart';
 import '../../../activity/ui/activity_widgets.dart';
@@ -23,7 +27,10 @@ enum _TileAction { edit, review, activity, export, download, share, delete }
 class ProjectTile extends ConsumerWidget {
   final Project project;
 
-  const ProjectTile({super.key, required this.project});
+  /// 검색 중이면 맞은 곳(이름 외에 파일·클래스·작업자가 맞았으면 카드에 알려 줍니다).
+  final ProjectMatch? match;
+
+  const ProjectTile({super.key, required this.project, this.match});
 
   Future<void> _openLabelingPage(BuildContext context, WidgetRef ref) async {
     final result = await Navigator.push<bool>(
@@ -130,6 +137,7 @@ class ProjectTile extends ConsumerWidget {
       ],
     );
     final percent = summary == null || summary.total == 0 ? null : (summary.complete * 100 / summary.total).floor();
+    final hint = match == null ? null : _matchText(l, match!);
     final started = summary != null && summary.complete + summary.warning > 0;
 
     return _HoverCard(
@@ -179,6 +187,24 @@ class ProjectTile extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (hint != null) ...[
+                    const SizedBox(height: 10),
+                    Row(
+                      key: const Key('project-match-hint'),
+                      children: [
+                        Icon(Icons.search_rounded, size: 14, color: theme.colorScheme.primary),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            hint,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: muted?.copyWith(color: theme.colorScheme.primary),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                   const SizedBox(height: 14),
                   _ClassPreview(classes: project.classes),
                   const SizedBox(height: 18),
@@ -224,6 +250,16 @@ class ProjectTile extends ConsumerWidget {
         ),
       ),
     );
+  }
+
+  /// 이름 말고 다른 곳이 맞았을 때 보여 줄 한 줄.
+  static String? _matchText(AppLocalizations l, ProjectMatch m) {
+    final parts = [
+      if (m.classes.isNotEmpty) l.projectList_matchClass(m.classes.join(', ')),
+      if (m.fileCount > 0) l.projectList_matchFile(m.fileCount, m.files.first),
+      if (m.actors.isNotEmpty) l.projectList_matchActor(m.actors.join(', ')),
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
   }
 
   PopupMenuItem<_TileAction> _item(_TileAction value, IconData icon, String label, {Color? color}) => PopupMenuItem(

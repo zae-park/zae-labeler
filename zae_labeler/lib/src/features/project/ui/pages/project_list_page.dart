@@ -15,6 +15,8 @@ import '../../../agent/ui/agent_connect_page.dart';
 import '../../../auth/ui/account_actions.dart';
 import '../../../settings/ui/settings_page.dart';
 import '../../../sync/sync_ui.dart';
+import '../../../activity/activity_providers.dart';
+import '../../logic/project_search.dart';
 import '../../providers/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
@@ -80,12 +82,21 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     }
   }
 
-  List<Project> _visible(List<Project> all) {
-    final q = _search.text.trim().toLowerCase();
-    final list = q.isEmpty ? [...all] : all.where((p) => p.name.toLowerCase().contains(q)).toList();
-    if (_sort == ProjectSort.name) list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  /// 검색어가 있으면 이름·파일 이름·클래스·작업자 이름 중 하나라도 맞는 프로젝트만, 맞은 곳과 함께.
+  List<(Project, ProjectMatch)> _visible(List<Project> all) {
+    final q = _search.text.trim();
+    final list = <(Project, ProjectMatch)>[];
+    for (final p in all) {
+      // 작업자 이름은 검색할 때만 이력에서 읽습니다.
+      final actors = q.isEmpty ? const <String>[] : (ref.watch(projectActorNamesProvider(p.id)).value ?? const <String>[]);
+      final m = matchProject(p, q, actors: actors);
+      if (m != null) list.add((p, m));
+    }
+    if (_sort == ProjectSort.name) list.sort((a, b) => a.$1.name.toLowerCase().compareTo(b.$1.name.toLowerCase()));
     return list;
   }
+
+  Widget _tile((Project, ProjectMatch) e) => ProjectTile(key: ValueKey(e.$1.id), project: e.$1, match: _search.text.trim().isEmpty ? null : e.$2);
 
   PreferredSizeWidget _appBar(BuildContext context) {
     final l = context.l10n;
@@ -96,7 +107,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           ? TextField(
               controller: _search,
               autofocus: true,
-              decoration: InputDecoration(hintText: l.projectList_search, border: InputBorder.none),
+              decoration: InputDecoration(hintText: l.projectList_searchHint, border: InputBorder.none),
               onChanged: (_) => setState(() {}),
             )
           : Row(
@@ -179,7 +190,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                     padding: padding,
                     itemCount: list.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (_, i) => ProjectTile(key: ValueKey(list[i].id), project: list[i]),
+                    itemBuilder: (_, i) => _tile(list[i]),
                   );
                 }
                 // 넓은 화면: 한 줄에 여러 카드. 카드 높이는 내용에 맞추고 같은 줄끼리 맞춥니다.
@@ -195,11 +206,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                       children: [
                         for (var c = 0; c < columns; c++) ...[
                           if (c > 0) const SizedBox(width: 12),
-                          Expanded(
-                            child: r * columns + c < list.length
-                                ? ProjectTile(key: ValueKey(list[r * columns + c].id), project: list[r * columns + c])
-                                : const SizedBox.shrink(),
-                          ),
+                          Expanded(child: r * columns + c < list.length ? _tile(list[r * columns + c]) : const SizedBox.shrink()),
                         ],
                       ],
                     ),
@@ -216,7 +223,11 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             children: [
               Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
               const SizedBox(height: 12),
-              FilledButton.icon(onPressed: () => ref.read(projectListProvider.notifier).reload(), icon: const Icon(Icons.refresh_rounded), label: Text(l.common_retry)),
+              FilledButton.icon(
+                onPressed: () => ref.read(projectListProvider.notifier).reload(),
+                icon: const Icon(Icons.refresh_rounded),
+                label: Text(l.common_retry),
+              ),
             ],
           ),
         ),
@@ -286,7 +297,12 @@ class _OverflowMenu extends StatelessWidget {
     final l = context.l10n;
     PopupMenuItem<_ListAction> item(_ListAction v, IconData icon, String text, {bool checked = false}) => PopupMenuItem(
       value: v,
-      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text), trailing: checked ? const Icon(Icons.check_rounded, size: 18) : null),
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(icon),
+        title: Text(text),
+        trailing: checked ? const Icon(Icons.check_rounded, size: 18) : null,
+      ),
     );
     return PopupMenuButton<_ListAction>(
       key: const Key('project-list-more'),

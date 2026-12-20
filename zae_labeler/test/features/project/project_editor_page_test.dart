@@ -167,7 +167,8 @@ void main() {
       final saved = storage.projects.single;
       expect(saved.name, 'Birds');
       expect(saved.mode, LabelingMode.multiClassification);
-      expect(saved.classes, ['True', 'False', 'crow', 'owl', 'hawk']);
+      // 클래스를 손대지 않고 모드를 바꾸면 새 모드의 예시 클래스로 바뀝니다.
+      expect(saved.classes, [...LabelingMode.multiClassification.defaultClasses, 'crow', 'owl', 'hawk']);
       await tester.pump(const Duration(seconds: 3));
     });
 

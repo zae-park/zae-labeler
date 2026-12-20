@@ -1751,4 +1751,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_noNodeNeeded => 'No other install needed.';
+
+  @override
+  String get projectList_searchHint => 'Name, file, class or worker';
+
+  @override
+  String projectList_matchClass(String names) {
+    return 'Class: $names';
+  }
+
+  @override
+  String projectList_matchFile(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files: $name …',
+      one: 'File: $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectList_matchActor(String names) {
+    return 'Worked on by $names';
+  }
 }

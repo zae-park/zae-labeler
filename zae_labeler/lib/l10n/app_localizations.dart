@@ -3077,6 +3077,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No other install needed.'**
   String get agent_noNodeNeeded;
+
+  /// No description provided for @projectList_searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name, file, class or worker'**
+  String get projectList_searchHint;
+
+  /// No description provided for @projectList_matchClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class: {names}'**
+  String projectList_matchClass(String names);
+
+  /// No description provided for @projectList_matchFile.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{File: {name}} other{{count} files: {name} …}}'**
+  String projectList_matchFile(int count, String name);
+
+  /// No description provided for @projectList_matchActor.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked on by {names}'**
+  String projectList_matchActor(String names);
 }
 
 class _AppLocalizationsDelegate
