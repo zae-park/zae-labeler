@@ -1696,4 +1696,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String projectList_matchActor(String names) {
     return '작업자: $names';
   }
+
+  @override
+  String get classSuggest_addDataFirst => '데이터를 먼저 넣으면 폴더·파일 이름에서 클래스를 찾아 드려요.';
+
+  @override
+  String get classSuggest_fromFolders => '폴더 이름에서 찾은 클래스';
+
+  @override
+  String get classSuggest_fromFileNames => '파일 이름에서 찾은 클래스';
+
+  @override
+  String get classSuggest_useAll => '모두 쓰기';
 }

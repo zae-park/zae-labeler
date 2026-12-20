@@ -990,5 +990,9 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "classSuggest_addDataFirst": "Add data first and we'll suggest classes from folder and file names.",
+    "classSuggest_fromFolders": "Classes found in folder names",
+    "classSuggest_fromFileNames": "Classes found in file names",
+    "classSuggest_useAll": "Use all"
 }

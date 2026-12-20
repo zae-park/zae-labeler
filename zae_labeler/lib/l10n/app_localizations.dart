@@ -3101,6 +3101,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Worked on by {names}'**
   String projectList_matchActor(String names);
+
+  /// No description provided for @classSuggest_addDataFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data first and we\'ll suggest classes from folder and file names.'**
+  String get classSuggest_addDataFirst;
+
+  /// No description provided for @classSuggest_fromFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes found in folder names'**
+  String get classSuggest_fromFolders;
+
+  /// No description provided for @classSuggest_fromFileNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes found in file names'**
+  String get classSuggest_fromFileNames;
+
+  /// No description provided for @classSuggest_useAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Use all'**
+  String get classSuggest_useAll;
 }
 
 class _AppLocalizationsDelegate
