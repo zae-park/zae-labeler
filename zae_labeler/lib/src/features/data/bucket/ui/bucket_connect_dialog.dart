@@ -65,6 +65,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
   StreamSubscription<DoctorReport>? _sub;
   String? _region;
   DoctorFix? _shownCommand;
+  bool _guideOpen = false;
   String? _notice;
 
   bool get _checkOnly => widget.checkOnly != null;
@@ -303,6 +304,16 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
           helperMaxLines: 3,
         ),
       ),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton.icon(
+          key: const ValueKey('bucket-guide'),
+          icon: Icon(_guideOpen ? Icons.expand_less_rounded : Icons.help_outline_rounded, size: 18),
+          label: Text(l.bucket_guideToggle),
+          onPressed: () => setState(() => _guideOpen = !_guideOpen),
+        ),
+      ),
+      if (_guideOpen) _guide(l, theme),
       if (_kind == BucketKind.compatible) ...[
         const SizedBox(height: 8),
         Container(
@@ -325,7 +336,24 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
           ),
         ),
       ],
-      if (_kind == BucketKind.s3) ...[const SizedBox(height: 8), Align(alignment: AlignmentDirectional.centerStart, child: _regionPicker(l))],
+      if (_kind == BucketKind.s3) ...[
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Flexible(child: _regionPicker(l)),
+            Tooltip(
+              key: const ValueKey('bucket-region-tip'),
+              message: l.bucket_regionTip,
+              triggerMode: TooltipTriggerMode.tap,
+              showDuration: const Duration(seconds: 6),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Icon(Icons.info_outline_rounded, size: 18, color: scheme.onSurfaceVariant),
+              ),
+            ),
+          ],
+        ),
+      ],
       const SizedBox(height: 12),
       Wrap(
         spacing: 8,
@@ -348,6 +376,54 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
         ],
       ),
     ];
+  }
+
+  /// 콘솔의 어디에서 주소를 복사하는지 단계별 안내
+  Widget _guide(AppLocalizations l, ThemeData theme) {
+    final scheme = theme.colorScheme;
+    final steps = switch (_kind) {
+      BucketKind.s3 => [l.bucket_guideS3_1, l.bucket_guideS3_2, l.bucket_guideS3_3, l.bucket_guideS3_4],
+      BucketKind.gcs => [l.bucket_guideGcs_1, l.bucket_guideGcs_2, l.bucket_guideGcs_3],
+      BucketKind.compatible => [l.bucket_guideNas_1, l.bucket_guideNas_2, l.bucket_guideNas_3],
+    };
+    final console = consoleHomeUrl(_kind);
+    return Container(
+      key: const ValueKey('bucket-guide-panel'),
+      margin: const EdgeInsets.only(bottom: 4),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final (i, step) in steps.indexed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 10,
+                    backgroundColor: scheme.primary,
+                    child: Text(
+                      '${i + 1}',
+                      style: TextStyle(fontSize: 11, color: scheme.onPrimary, fontWeight: FontWeight.w600),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(step, style: theme.textTheme.bodySmall)),
+                ],
+              ),
+            ),
+          if (console != null)
+            OutlinedButton.icon(
+              key: const ValueKey('bucket-open-console'),
+              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              label: Text(_kind == BucketKind.s3 ? l.bucket_guideConsoleS3 : l.bucket_guideConsoleGcs),
+              onPressed: () => _open(console),
+            ),
+        ],
+      ),
+    );
   }
 
   Widget _regionPicker(AppLocalizations l) => ConstrainedBox(

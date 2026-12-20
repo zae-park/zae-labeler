@@ -2446,7 +2446,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bucket_copied =>
-      'Copied. Paste it in the terminal, run it, then press “Check again”.';
+      'Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.';
 
   @override
   String get bucket_copiedNas =>
@@ -2479,4 +2479,57 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bucket_regionAuto => 'Region: auto-detect';
+
+  @override
+  String get bucket_guideToggle => 'Where do I find this?';
+
+  @override
+  String get bucket_guideConsoleS3 => 'Open S3 console';
+
+  @override
+  String get bucket_guideConsoleGcs => 'Open Cloud Storage console';
+
+  @override
+  String get bucket_guideS3_1 =>
+      'In the AWS console, open S3 → General purpose buckets.';
+
+  @override
+  String get bucket_guideS3_2 =>
+      'Click the bucket, then open the folder you want to import (optional).';
+
+  @override
+  String get bucket_guideS3_3 =>
+      'Select the folder and press “Copy S3 URI”, or copy the browser\'s address bar as is, and paste it here.';
+
+  @override
+  String get bucket_guideS3_4 =>
+      'The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.';
+
+  @override
+  String get bucket_guideGcs_1 =>
+      'In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.';
+
+  @override
+  String get bucket_guideGcs_2 =>
+      'Click the bucket name and open the folder you want to import.';
+
+  @override
+  String get bucket_guideGcs_3 =>
+      'Use the copy button next to the folder path (gs://…), or copy the browser\'s address bar as is, and paste it here.';
+
+  @override
+  String get bucket_guideNas_1 =>
+      'In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).';
+
+  @override
+  String get bucket_guideNas_2 =>
+      'In that service\'s settings, find its address (https://host:port) and the bucket name.';
+
+  @override
+  String get bucket_guideNas_3 =>
+      'Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.';
+
+  @override
+  String get bucket_regionTip =>
+      'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.';
 }

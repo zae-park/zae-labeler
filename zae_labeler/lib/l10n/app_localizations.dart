@@ -4095,7 +4095,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucket_copied.
   ///
   /// In en, this message translates to:
-  /// **'Copied. Paste it in the terminal, run it, then press “Check again”.'**
+  /// **'Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.'**
   String get bucket_copied;
 
   /// No description provided for @bucket_copiedNas.
@@ -4151,6 +4151,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Region: auto-detect'**
   String get bucket_regionAuto;
+
+  /// No description provided for @bucket_guideToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I find this?'**
+  String get bucket_guideToggle;
+
+  /// No description provided for @bucket_guideConsoleS3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open S3 console'**
+  String get bucket_guideConsoleS3;
+
+  /// No description provided for @bucket_guideConsoleGcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Cloud Storage console'**
+  String get bucket_guideConsoleGcs;
+
+  /// No description provided for @bucket_guideS3_1.
+  ///
+  /// In en, this message translates to:
+  /// **'In the AWS console, open S3 → General purpose buckets.'**
+  String get bucket_guideS3_1;
+
+  /// No description provided for @bucket_guideS3_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the bucket, then open the folder you want to import (optional).'**
+  String get bucket_guideS3_2;
+
+  /// No description provided for @bucket_guideS3_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the folder and press “Copy S3 URI”, or copy the browser\'s address bar as is, and paste it here.'**
+  String get bucket_guideS3_3;
+
+  /// No description provided for @bucket_guideS3_4.
+  ///
+  /// In en, this message translates to:
+  /// **'The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.'**
+  String get bucket_guideS3_4;
+
+  /// No description provided for @bucket_guideGcs_1.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.'**
+  String get bucket_guideGcs_1;
+
+  /// No description provided for @bucket_guideGcs_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the bucket name and open the folder you want to import.'**
+  String get bucket_guideGcs_2;
+
+  /// No description provided for @bucket_guideGcs_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the copy button next to the folder path (gs://…), or copy the browser\'s address bar as is, and paste it here.'**
+  String get bucket_guideGcs_3;
+
+  /// No description provided for @bucket_guideNas_1.
+  ///
+  /// In en, this message translates to:
+  /// **'In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).'**
+  String get bucket_guideNas_1;
+
+  /// No description provided for @bucket_guideNas_2.
+  ///
+  /// In en, this message translates to:
+  /// **'In that service\'s settings, find its address (https://host:port) and the bucket name.'**
+  String get bucket_guideNas_2;
+
+  /// No description provided for @bucket_guideNas_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.'**
+  String get bucket_guideNas_3;
+
+  /// No description provided for @bucket_regionTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.'**
+  String get bucket_regionTip;
 }
 
 class _AppLocalizationsDelegate

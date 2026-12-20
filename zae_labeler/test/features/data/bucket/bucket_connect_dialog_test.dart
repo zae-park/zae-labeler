@@ -205,6 +205,35 @@ void main() {
     expect(find.byKey(const ValueKey('fix-signedUrls-command')), findsOneWidget);
     await tester.tap(find.text('NAS·기타'));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byKey(const ValueKey('bucket-guide')));
+    await tester.tap(find.byKey(const ValueKey('bucket-guide')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Amazon S3'));
+    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('주소 찾는 법 안내: 저장소 종류마다 단계와 콘솔 버튼', (tester) async {
+    await _harness(tester, MockClient((_) async => http.Response('', 500)))();
+    expect(find.byKey(const ValueKey('bucket-guide-panel')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('bucket-guide')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Copy S3 URI'), findsOneWidget);
+    expect(find.text('Open S3 console'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bucket-region-tip')), findsOneWidget);
+
+    await tester.tap(find.text('Google Cloud'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Cloud Storage → Buckets'), findsOneWidget);
+    expect(find.text('Open Cloud Storage console'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bucket-region-tip')), findsNothing);
+
+    await tester.tap(find.text('NAS · other'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('MinIO'), findsOneWidget);
+    expect(find.byKey(const ValueKey('bucket-open-console')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('bucket-guide')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('bucket-guide-panel')), findsNothing);
   });
 }

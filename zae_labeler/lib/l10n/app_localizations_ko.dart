@@ -2344,7 +2344,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bucket_fix_showCommand => '명령 보기';
 
   @override
-  String get bucket_copied => '복사했어요. 터미널에 붙여 넣어 실행한 뒤 \'다시 점검\'을 누르세요.';
+  String get bucket_copied =>
+      '복사했어요. 열린 터미널(CloudShell)에 붙여 넣고 Enter를 누른 뒤 \'다시 점검\'을 누르세요.';
 
   @override
   String get bucket_copiedNas =>
@@ -2377,4 +2378,53 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bucket_regionAuto => '리전: 자동';
+
+  @override
+  String get bucket_guideToggle => '주소는 어디서 찾나요?';
+
+  @override
+  String get bucket_guideConsoleS3 => 'S3 콘솔 열기';
+
+  @override
+  String get bucket_guideConsoleGcs => 'Cloud Storage 콘솔 열기';
+
+  @override
+  String get bucket_guideS3_1 => 'AWS 콘솔에서 S3 → 범용 버킷 목록을 엽니다.';
+
+  @override
+  String get bucket_guideS3_2 => '가져올 버킷 이름을 누르고, 필요하면 폴더까지 들어갑니다.';
+
+  @override
+  String get bucket_guideS3_3 =>
+      '폴더를 선택하고 \'S3 URI 복사\'를 누르거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
+
+  @override
+  String get bucket_guideS3_4 =>
+      '리전은 버킷 목록의 \'AWS 리전\' 열에 있어요. 콘솔 주소를 붙여 넣으면 자동으로 채워져요.';
+
+  @override
+  String get bucket_guideGcs_1 =>
+      'Google Cloud 콘솔에서 Cloud Storage → 버킷을 엽니다. 위쪽에서 프로젝트가 맞는지 확인하세요.';
+
+  @override
+  String get bucket_guideGcs_2 => '버킷 이름을 누르고 가져올 폴더까지 들어갑니다.';
+
+  @override
+  String get bucket_guideGcs_3 =>
+      '폴더 경로 옆 복사 버튼으로 gs:// 경로를 복사하거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
+
+  @override
+  String get bucket_guideNas_1 =>
+      'NAS 관리 화면에서 S3 호환 서비스를 켭니다(예: MinIO, QNAP QuObjects).';
+
+  @override
+  String get bucket_guideNas_2 =>
+      '그 서비스 설정에서 접속 주소(https://호스트:포트)와 버킷 이름을 확인합니다.';
+
+  @override
+  String get bucket_guideNas_3 =>
+      'https://호스트:포트/버킷/폴더 형태로 넣습니다. 이 브라우저에서 HTTPS로 열려야 해요.';
+
+  @override
+  String get bucket_regionTip => 'S3 버킷 목록의 \'AWS 리전\' 열에 있어요. 모르면 자동으로 두세요.';
 }
