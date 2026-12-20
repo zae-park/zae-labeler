@@ -18,6 +18,25 @@ import '../../../collab/ui/collab_setup_sheet.dart' show formatBytes;
 import '../bucket_doctor.dart';
 import '../bucket_ref.dart';
 
+/// 저장소 종류 아이콘. S3·Cloud Storage는 각 회사의 공식 서비스 아이콘(변형 없이 사용, 상표는 각 소유자),
+/// NAS·기타는 일반 아이콘.
+class BucketKindIcon extends StatelessWidget {
+  final BucketKind kind;
+  final double size;
+  const BucketKindIcon(this.kind, {super.key, this.size = 20});
+
+  static const _assets = {BucketKind.s3: 'assets/brand/amazon_s3.png', BucketKind.gcs: 'assets/brand/google_cloud_storage.png'};
+
+  @override
+  Widget build(BuildContext context) {
+    final asset = _assets[kind];
+    if (asset == null) return Icon(Icons.dns_outlined, size: size);
+    final image = Image.asset(asset, width: size, height: size, filterQuality: FilterQuality.medium, excludeFromSemantics: true);
+    // S3 아이콘은 정사각형 배경이라 모서리만 살짝 둥글게(원본 비율·색은 그대로)
+    return kind == BucketKind.s3 ? ClipRRect(borderRadius: BorderRadius.circular(size * 0.12), child: image) : image;
+  }
+}
+
 /// 마법사 결과
 class BucketConnectResult {
   /// 가져올 파일 주소
@@ -275,16 +294,35 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
   List<Widget> _inputSection(AppLocalizations l, ThemeData theme, bool running) {
     final scheme = theme.colorScheme;
     return [
-      SegmentedButton<BucketKind>(
-        key: const ValueKey('bucket-kind'),
-        showSelectedIcon: false,
-        segments: [
-          ButtonSegment(value: BucketKind.s3, label: Text(l.bucket_kindS3)),
-          ButtonSegment(value: BucketKind.gcs, label: Text(l.bucket_kindGcs)),
-          ButtonSegment(value: BucketKind.compatible, label: Text(l.bucket_kindNas)),
-        ],
-        selected: {_kind},
-        onSelectionChanged: (s) => setState(() => _kind = s.first),
+      LayoutBuilder(
+        builder: (context, box) {
+          // 좁은 화면: 아이콘 위, 이름 아래 한 줄
+          final compact = box.maxWidth < 420;
+          ButtonSegment<BucketKind> seg(BucketKind k, String name) => compact
+              ? ButtonSegment(
+                  value: k,
+                  label: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        BucketKindIcon(k),
+                        const SizedBox(height: 4),
+                        Text(name, maxLines: 1, softWrap: false, overflow: TextOverflow.fade, style: const TextStyle(fontSize: 12)),
+                      ],
+                    ),
+                  ),
+                )
+              : ButtonSegment(value: k, label: Text(name), icon: BucketKindIcon(k));
+          return SegmentedButton<BucketKind>(
+            key: const ValueKey('bucket-kind'),
+            showSelectedIcon: false,
+            style: compact ? const ButtonStyle(padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 4))) : null,
+            segments: [seg(BucketKind.s3, l.bucket_kindS3), seg(BucketKind.gcs, l.bucket_kindGcs), seg(BucketKind.compatible, l.bucket_kindNas)],
+            selected: {_kind},
+            onSelectionChanged: (s) => setState(() => _kind = s.first),
+          );
+        },
       ),
       const SizedBox(height: 12),
       TextField(
@@ -417,7 +455,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
           if (console != null)
             OutlinedButton.icon(
               key: const ValueKey('bucket-open-console'),
-              icon: const Icon(Icons.open_in_new_rounded, size: 16),
+              icon: BucketKindIcon(_kind, size: 16),
               label: Text(_kind == BucketKind.s3 ? l.bucket_guideConsoleS3 : l.bucket_guideConsoleGcs),
               onPressed: () => _open(console),
             ),
