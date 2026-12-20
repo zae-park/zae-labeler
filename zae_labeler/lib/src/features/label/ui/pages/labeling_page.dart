@@ -71,7 +71,7 @@ class _LabelingBodyState extends ConsumerState<_LabelingBody> {
                 const SizedBox(height: 8),
                 Text('$error', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
                 const SizedBox(height: 16),
-                FilledButton.icon(onPressed: () => ref.invalidate(provider), icon: const Icon(Icons.refresh), label: Text(context.l10n.common_retry)),
+                FilledButton.icon(onPressed: () => ref.invalidate(provider), icon: const Icon(Icons.refresh_rounded), label: Text(context.l10n.common_retry)),
               ],
             ),
           ),

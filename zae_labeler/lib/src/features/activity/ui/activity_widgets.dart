@@ -213,7 +213,7 @@ class ActivityTile extends StatelessWidget {
       ),
       title: Text(eventText(l, event), maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Text('${actorLabel(l, event.actor)} · $time$detail', maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: onTap == null ? null : const Icon(Icons.chevron_right, size: 18),
+      trailing: onTap == null ? null : const Icon(Icons.chevron_right_rounded, size: 18),
     );
   }
 }

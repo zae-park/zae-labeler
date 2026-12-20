@@ -172,7 +172,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
                       }),
                     ),
                   if (widget.onClose != null)
-                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(Icons.close), onPressed: widget.onClose),
+                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(Icons.close_rounded), onPressed: widget.onClose),
                 ],
               ),
             ),
@@ -186,9 +186,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
                 textInputAction: TextInputAction.go,
                 decoration: InputDecoration(
                   isDense: true,
-                  prefixIcon: const Icon(Icons.search),
+                  prefixIcon: const Icon(Icons.search_rounded),
                   hintText: loc.itemBrowser_search,
-                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(Icons.clear), onPressed: _query.clear),
+                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(Icons.clear_rounded), onPressed: _query.clear),
                 ),
                 onChanged: (_) => _resetScroll(),
                 onSubmitted: (_) {

@@ -12,8 +12,8 @@ import 'package:material_ui/material_ui.dart';
 /// ```dart
 /// AppHeader(
 ///   title: 'My Page',
-///   leading: IconButton(icon: Icon(Icons.arrow_back), onPressed: () {}),
-///   actions: [Icon(Icons.more_vert)],
+///   leading: IconButton(icon: Icon(Icons.arrow_back_rounded), onPressed: () {}),
+///   actions: [Icon(Icons.more_vert_rounded)],
 /// )
 /// ```
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {

@@ -199,7 +199,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
           if (project != null)
             IconButton(
               key: const Key('review-activity'),
-              icon: const Icon(Icons.timeline),
+              icon: const Icon(Icons.timeline_rounded),
               tooltip: l.activity_title,
               onPressed: () => openActivityPage(context, project.id),
             ),
@@ -328,7 +328,12 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
         children: [
           SizedBox(
             width: 380,
-            child: ListView(padding: const EdgeInsets.all(16), children: summary),
+            child: Material(
+              color: Theme.of(context).brightness == Brightness.light
+                  ? Theme.of(context).colorScheme.surfaceContainerLowest
+                  : Theme.of(context).colorScheme.surface,
+              child: ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 24), children: summary),
+            ),
           ),
           const VerticalDivider(width: 1),
           Expanded(
@@ -380,7 +385,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
             const SizedBox(width: 4),
             OutlinedButton.icon(
               onPressed: () => _approveShown(shown),
-              icon: const Icon(Icons.done_all, size: 18),
+              icon: const Icon(Icons.done_all_rounded, size: 18),
               label: Text(l.review_approveShown, maxLines: 1, overflow: TextOverflow.ellipsis),
             ),
           ],
@@ -395,7 +400,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               width: phone ? double.infinity : 240,
               child: TextField(
                 controller: _search,
-                decoration: InputDecoration(prefixIcon: const Icon(Icons.search, size: 20), hintText: l.review_search),
+                decoration: InputDecoration(prefixIcon: const Icon(Icons.search_rounded, size: 20), hintText: l.review_search),
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),
@@ -834,20 +839,20 @@ class _ItemTile extends ConsumerWidget {
             tooltip: l.review_approve,
             isSelected: mark?.status == ReviewStatus.approved,
             icon: const Icon(Icons.check_circle_outline),
-            selectedIcon: Icon(Icons.verified, color: Colors.green.shade600),
+            selectedIcon: Icon(Icons.verified_rounded, color: Colors.green.shade600),
             onPressed: onApprove,
           ),
           IconButton(
             tooltip: mark?.status == ReviewStatus.needsFix ? l.review_clear : l.review_markNeedsFix,
             isSelected: mark?.status == ReviewStatus.needsFix,
-            icon: const Icon(Icons.outlined_flag),
-            selectedIcon: Icon(Icons.flag, color: theme.colorScheme.error),
+            icon: const Icon(Icons.outlined_flag_rounded),
+            selectedIcon: Icon(Icons.flag_rounded, color: theme.colorScheme.error),
             onPressed: onNeedsFix,
           ),
           if (mark?.status == ReviewStatus.needsFix)
             IconButton(
               tooltip: l.review_note,
-              icon: const Icon(Icons.edit_note),
+              icon: const Icon(Icons.edit_note_rounded),
               onPressed: () async {
                 final note = await showNeedsFixNoteDialog(context, initial: mark!.note);
                 if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
@@ -881,10 +886,15 @@ class _ItemTile extends ConsumerWidget {
     return Dismissible(
       key: ValueKey('swipe-${item.id}'),
       dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.3},
-      background: bg(Alignment.centerLeft, approved ? Icons.remove_done : Icons.verified, approved ? l.review_clear : l.review_approve, Colors.green.shade600),
+      background: bg(
+        Alignment.centerLeft,
+        approved ? Icons.remove_done_rounded : Icons.verified_rounded,
+        approved ? l.review_clear : l.review_approve,
+        Colors.green.shade600,
+      ),
       secondaryBackground: bg(
         Alignment.centerRight,
-        flagged ? Icons.outlined_flag : Icons.flag,
+        flagged ? Icons.outlined_flag_rounded : Icons.flag_rounded,
         flagged ? l.review_clear : l.review_markNeedsFix,
         theme.colorScheme.error,
       ),

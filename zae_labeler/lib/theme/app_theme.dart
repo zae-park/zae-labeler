@@ -114,6 +114,12 @@ class AppTheme {
       // 안드로이드식 반짝이는 물결 대신 옅고 짧은 물결
       splashFactory: InkRipple.splashFactory,
       hoverColor: scheme.onSurface.withValues(alpha: 0.04),
+      // 기본 뒤로 가기·닫기 아이콘도 둥근 모양으로
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(Icons.arrow_back_rounded),
+        closeButtonIconBuilder: (_) => const Icon(Icons.close_rounded),
+        drawerButtonIconBuilder: (_) => const Icon(Icons.menu_rounded),
+      ),
       highlightColor: Colors.transparent,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {

@@ -121,9 +121,9 @@ class ProjectTile extends ConsumerWidget {
       itemBuilder: (_) => [
         _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
         _item(_TileAction.review, Icons.insights_outlined, l.review_title),
-        _item(_TileAction.activity, Icons.timeline, l.activity_title),
+        _item(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
         _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
-        _item(_TileAction.download, Icons.settings_backup_restore, l.projectTile_download),
+        _item(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download),
         _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
         const PopupMenuDivider(),
         _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),

@@ -120,7 +120,7 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
         _bottomBar(
           Row(
             children: [
-              if (_step > 0) OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left), label: Text(l.common_back)),
+              if (_step > 0) OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left_rounded), label: Text(l.common_back)),
               const Spacer(),
               _withShortcutTip(
                 context,
@@ -128,14 +128,14 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
                     ? FilledButton.icon(
                         key: const Key('config-next'),
                         onPressed: () => setState(() => _step++),
-                        icon: const Icon(Icons.chevron_right),
+                        icon: const Icon(Icons.chevron_right_rounded),
                         iconAlignment: IconAlignment.end,
                         label: Text(l.navigation_next),
                       )
                     : FilledButton.icon(
                         key: const Key('config-create'),
                         onPressed: state.isBusy ? null : () => _confirm(true),
-                        icon: const Icon(Icons.check),
+                        icon: const Icon(Icons.check_rounded),
                         label: Text(state.isBusy ? l.configPage_saving : l.configPage_create),
                       ),
               ),
@@ -186,7 +186,7 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
               FilledButton.icon(
                 key: const Key('config-save'),
                 onPressed: state.isBusy ? null : () => _confirm(false),
-                icon: const Icon(Icons.check),
+                icon: const Icon(Icons.check_rounded),
                 label: Text(state.isBusy ? l.configPage_saving : l.configPage_confirm),
               ),
             ),
@@ -235,7 +235,7 @@ class _StepHeader extends StatelessWidget {
                         radius: 13,
                         backgroundColor: i <= current ? scheme.primary : scheme.surfaceContainerHighest,
                         foregroundColor: i <= current ? scheme.onPrimary : scheme.onSurfaceVariant,
-                        child: i < current ? const Icon(Icons.check, size: 16) : Text('${i + 1}', style: const TextStyle(fontSize: 13)),
+                        child: i < current ? const Icon(Icons.check_rounded, size: 16) : Text('${i + 1}', style: const TextStyle(fontSize: 13)),
                       ),
                       const SizedBox(width: 8),
                       Text(titles[i], style: theme.textTheme.labelLarge?.copyWith(fontWeight: i == current ? FontWeight.w700 : null)),
@@ -345,7 +345,7 @@ class _BasicsSectionState extends State<_BasicsSection> {
             child: TextButton.icon(
               key: const Key('mode-toggle'),
               onPressed: () => setState(() => _showAllModes = !_showAllModes),
-              icon: Icon(_showAllModes ? Icons.expand_less : Icons.swap_horiz),
+              icon: Icon(_showAllModes ? Icons.expand_less_rounded : Icons.swap_horiz_rounded),
               label: Text(_showAllModes ? l.configPage_hideModes : l.configPage_changeMode),
             ),
           ),
@@ -396,7 +396,7 @@ class _ModeCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (selected) Icon(Icons.check_circle, color: scheme.primary),
+                if (selected) Icon(Icons.check_circle_rounded, color: scheme.primary),
               ],
             ),
           ),
@@ -464,7 +464,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
             labelText: keypoint ? l.keypoint_nameLabel : l.configPage_className,
             helperText: keypoint ? l.keypoint_nameHint : l.configPage_classHint,
             helperMaxLines: 2,
-            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add), onPressed: _submit),
+            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add_rounded), onPressed: _submit),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -493,7 +493,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
               leading: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_indicator)),
+                  ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_indicator_rounded)),
                   const SizedBox(width: 8),
                   _ShortcutBadge(index: i, color: segmentation ? segmentationColorFor(i) : null),
                 ],
@@ -501,7 +501,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
               title: Text(classes[i]),
               trailing: IconButton(
                 tooltip: l.projectTile_delete,
-                icon: Icon(Icons.close, color: theme.colorScheme.error),
+                icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
                 onPressed: () => widget.editor.removeClass(i),
               ),
             ),
@@ -585,7 +585,7 @@ class _DataSection extends ConsumerWidget {
   static IconData _sourceIcon(DataInfo d) {
     if (parseFolderPath(d.filePath) != null) return Icons.folder_outlined;
     final p = d.filePath ?? '';
-    if (p.startsWith('http://') || p.startsWith('https://')) return Icons.link;
+    if (p.startsWith('http://') || p.startsWith('https://')) return Icons.link_rounded;
     return Icons.save_outlined;
   }
 
@@ -593,9 +593,9 @@ class _DataSection extends ConsumerWidget {
 
   static IconData iconOf(FileType t) => switch (t) {
     FileType.image => Icons.image_outlined,
-    FileType.series => Icons.show_chart,
-    FileType.object => Icons.data_object,
-    FileType.text => Icons.notes,
+    FileType.series => Icons.show_chart_rounded,
+    FileType.object => Icons.data_object_rounded,
+    FileType.text => Icons.notes_rounded,
     FileType.unsupported => Icons.insert_drive_file_outlined,
   };
 
@@ -658,7 +658,7 @@ class _DataSection extends ConsumerWidget {
             Tooltip(
               message: kIsWeb ? l.data_filesHint : '',
               child: FilledButton.tonalIcon(
-                icon: state.isBusy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.folder_open),
+                icon: state.isBusy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.folder_open_rounded),
                 label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
                 onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
               ),
@@ -666,7 +666,7 @@ class _DataSection extends ConsumerWidget {
             if (kIsWeb)
               OutlinedButton.icon(
                 key: const ValueKey('add-urls'),
-                icon: const Icon(Icons.link),
+                icon: const Icon(Icons.link_rounded),
                 label: Text(l.data_addUrls),
                 onPressed: state.isBusy ? null : () => _addUrls(context),
               ),
@@ -728,7 +728,7 @@ class _DataSection extends ConsumerWidget {
                     Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
                     IconButton(
                       tooltip: l.projectTile_delete,
-                      icon: Icon(Icons.close, color: theme.colorScheme.error),
+                      icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
                       onPressed: () => editor.removeDataInfoAt(i),
                     ),
                   ],

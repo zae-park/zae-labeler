@@ -112,7 +112,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       actions: [
         IconButton(
           tooltip: l.projectList_search,
-          icon: Icon(_searching ? Icons.close : Icons.search),
+          icon: Icon(_searching ? Icons.close_rounded : Icons.search_rounded),
           onPressed: () => setState(() {
             _searching = !_searching;
             if (!_searching) _search.clear();
@@ -122,7 +122,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         if (!compact) ...[
           PopupMenuButton<ProjectSort>(
             tooltip: l.projectList_sort,
-            icon: const Icon(Icons.sort),
+            icon: const Icon(Icons.sort_rounded),
             initialValue: _sort,
             onSelected: (s) => setState(() => _sort = s),
             itemBuilder: (_) => [
@@ -163,7 +163,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
       floatingActionButton: (projects.value?.isEmpty ?? true)
           ? null
-          : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
+          : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
       body: projects.when(
         data: (all) {
           if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
@@ -216,7 +216,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             children: [
               Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
               const SizedBox(height: 12),
-              FilledButton.icon(onPressed: () => ref.read(projectListProvider.notifier).reload(), icon: const Icon(Icons.refresh), label: Text(l.common_retry)),
+              FilledButton.icon(onPressed: () => ref.read(projectListProvider.notifier).reload(), icon: const Icon(Icons.refresh_rounded), label: Text(l.common_retry)),
             ],
           ),
         ),
@@ -255,7 +255,7 @@ class _EmptyState extends StatelessWidget {
               runSpacing: 12,
               alignment: WrapAlignment.center,
               children: [
-                FilledButton.icon(onPressed: onCreate, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
+                FilledButton.icon(onPressed: onCreate, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
                 OutlinedButton.icon(onPressed: onImport, icon: const Icon(Icons.file_upload_outlined), label: Text(l.appbar_project_import)),
               ],
             ),
@@ -286,7 +286,7 @@ class _OverflowMenu extends StatelessWidget {
     final l = context.l10n;
     PopupMenuItem<_ListAction> item(_ListAction v, IconData icon, String text, {bool checked = false}) => PopupMenuItem(
       value: v,
-      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text), trailing: checked ? const Icon(Icons.check, size: 18) : null),
+      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text), trailing: checked ? const Icon(Icons.check_rounded, size: 18) : null),
     );
     return PopupMenuButton<_ListAction>(
       key: const Key('project-list-more'),
@@ -301,13 +301,13 @@ class _OverflowMenu extends StatelessWidget {
       },
       itemBuilder: (_) => [
         if (full) ...[
-          item(_ListAction.sortDefault, Icons.sort, l.sort_default, checked: sort == ProjectSort.original),
-          item(_ListAction.sortName, Icons.sort_by_alpha, l.sort_name, checked: sort == ProjectSort.name),
+          item(_ListAction.sortDefault, Icons.sort_rounded, l.sort_default, checked: sort == ProjectSort.original),
+          item(_ListAction.sortName, Icons.sort_by_alpha_rounded, l.sort_name, checked: sort == ProjectSort.name),
           const PopupMenuDivider(),
         ],
         item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
         if (full) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
-        item(_ListAction.refresh, Icons.refresh, l.appbar_refresh),
+        item(_ListAction.refresh, Icons.refresh_rounded, l.appbar_refresh),
       ],
     );
   }

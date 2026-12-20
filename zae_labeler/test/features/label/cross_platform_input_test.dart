@@ -170,7 +170,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('object-list-sheet')), findsOneWidget);
       expect(find.byKey(const ValueKey('box-0')), findsOneWidget);
-      await tester.tap(find.descendant(of: find.byKey(const ValueKey('box-0')), matching: find.byIcon(Icons.close)));
+      await tester.tap(find.descendant(of: find.byKey(const ValueKey('box-0')), matching: find.byIcon(Icons.close_rounded)));
       await tester.pumpAndSettle();
       expect(vm.boxes, isEmpty);
     });

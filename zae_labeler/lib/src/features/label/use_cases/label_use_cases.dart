@@ -3,6 +3,7 @@ import '../../../core/models/project/project_model.dart';
 import '../../../core/models/label/label_model.dart' show LabelModel, LabelingMode, LabelStatus;
 import '../../label/repository/label_repository.dart';
 import '../../project/repository/project_repository.dart';
+
 import 'package:zae_labeler/src/utils/cross_pairing.dart';
 import 'package:zae_labeler/src/utils/label_validator.dart';
 

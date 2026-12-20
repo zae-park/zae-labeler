@@ -110,13 +110,13 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                           Text(l.account_syncInfo, style: theme.textTheme.bodyMedium),
                           const SizedBox(height: 16),
                           FilledButton.icon(
-                            icon: const Icon(Icons.g_mobiledata, size: 28),
+                            icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                             label: Text(l.account_google),
                             onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGoogle),
                           ),
                           const SizedBox(height: 8),
                           OutlinedButton.icon(
-                            icon: const Icon(Icons.code),
+                            icon: const Icon(Icons.code_rounded),
                             label: Text(l.account_github),
                             onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGitHub),
                           ),
