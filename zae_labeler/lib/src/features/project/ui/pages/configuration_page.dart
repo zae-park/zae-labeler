@@ -18,6 +18,7 @@ import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColor
 import '../../providers/project_providers.dart';
 import '../widgets/file_drop_area.dart';
 import '../widgets/mode_icon.dart';
+import '../../logic/class_suggest.dart';
 
 /// 프로젝트 생성/편집 페이지.
 /// - [project]가 null이면 새 프로젝트: 3단계(이름·모드 → 클래스 → 데이터)로 진행합니다.
@@ -53,9 +54,9 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final state = ref.watch(projectEditorProvider(widget.project));
+    // 데이터를 먼저 넣으면 폴더·파일 이름에서 클래스 후보를 찾아 줍니다.
     final sections = [
       _BasicsSection(state: state, editor: _editor),
-      _ClassesSection(state: state, editor: _editor),
       FileDropArea(
         enabled: !state.isBusy,
         onDrop: (items) async {
@@ -64,8 +65,9 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
         },
         child: _DataSection(state: state, editor: _editor),
       ),
+      _ClassesSection(state: state, editor: _editor),
     ];
-    final titles = [l.configPage_stepBasics, l.labeling_classes, l.configPage_stepData];
+    final titles = [l.configPage_stepBasics, l.configPage_stepData, l.labeling_classes];
 
     final last = sections.length - 1;
     // Ctrl/⌘+Enter: 다음 단계 / 만들기 / 저장(입력 칸에 있어도 동작)
@@ -473,6 +475,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
           const SizedBox(height: 8),
           Text(widget.state.error!, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),
         ],
+        if (_suggestable(widget.state.project.mode)) ...[const SizedBox(height: 12), _SuggestionPanel(state: widget.state, editor: widget.editor)],
         const SizedBox(height: 16),
         if (classes.isEmpty)
           Padding(
@@ -509,6 +512,86 @@ class _ClassesSectionState extends State<_ClassesSection> {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// 폴더·파일 이름으로 클래스를 정하기 어려운 모드(쌍 비교, 점 이름, 대상 하나)는 후보를 보이지 않습니다.
+bool _suggestable(LabelingMode mode) =>
+    !const {LabelingMode.crossClassification, LabelingMode.keypoint, LabelingMode.singleClassSegmentation, LabelingMode.textSpan}.contains(mode);
+
+/// 데이터에서 찾은 클래스 후보. 데이터가 없으면 먼저 넣으라고 안내합니다.
+class _SuggestionPanel extends StatelessWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+
+  const _SuggestionPanel({required this.state, required this.editor});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final infos = state.project.dataInfos;
+    final found = suggestClasses(infos);
+    if (found == null) {
+      if (infos.isNotEmpty) return const SizedBox.shrink();
+      return Row(
+        children: [
+          Icon(Icons.tips_and_updates_outlined, size: 18, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(l.classSuggest_addDataFirst, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+          ),
+        ],
+      );
+    }
+    final have = {for (final c in state.project.classes) c.toLowerCase()};
+    final missing = [
+      for (final n in found.names)
+        if (!have.contains(n.toLowerCase())) n,
+    ];
+    return Container(
+      key: const ValueKey('class-suggestions'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.auto_awesome_rounded, size: 18, color: scheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  found.source == ClassSuggestionSource.folder ? l.classSuggest_fromFolders : l.classSuggest_fromFileNames,
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+              if (missing.isNotEmpty)
+                TextButton(
+                  key: const ValueKey('class-suggest-all'),
+                  onPressed: state.isBusy ? null : () => editor.useSuggestedClasses(found.names),
+                  child: Text(l.classSuggest_useAll),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final s in found.items)
+                FilterChip(
+                  key: ValueKey('class-suggest-${s.name}'),
+                  selected: have.contains(s.name.toLowerCase()),
+                  label: Text('${s.name} · ${s.count}'),
+                  onSelected: have.contains(s.name.toLowerCase()) || state.isBusy ? null : (_) => editor.addClasses(s.name),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

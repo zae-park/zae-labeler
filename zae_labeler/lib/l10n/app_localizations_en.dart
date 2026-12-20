@@ -1775,4 +1775,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectList_matchActor(String names) {
     return 'Worked on by $names';
   }
+
+  @override
+  String get classSuggest_addDataFirst =>
+      'Add data first and we\'ll suggest classes from folder and file names.';
+
+  @override
+  String get classSuggest_fromFolders => 'Classes found in folder names';
+
+  @override
+  String get classSuggest_fromFileNames => 'Classes found in file names';
+
+  @override
+  String get classSuggest_useAll => 'Use all';
 }

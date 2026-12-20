@@ -138,7 +138,7 @@ void main() {
       return c;
     }
 
-    testWidgets('새 프로젝트: 이름·모드 → 클래스(Enter·붙여넣기) → 데이터 → 만들기', (tester) async {
+    testWidgets('새 프로젝트: 이름·모드 → 데이터 → 클래스(Enter·붙여넣기) → 만들기', (tester) async {
       await pump(tester, null);
       expect(find.text('Create New Project'), findsOneWidget);
 
@@ -149,6 +149,11 @@ void main() {
 
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();
+      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('Add data first and we\'ll suggest classes from folder and file names.'), findsOneWidget);
       await tester.enterText(find.byKey(const ValueKey('class-input')), 'crow');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
@@ -156,10 +161,6 @@ void main() {
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
       expect(find.text('hawk'), findsOneWidget);
-
-      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
-      await tester.pumpAndSettle();
-      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Create project'));
       await tester.pumpAndSettle();
@@ -201,6 +202,29 @@ void main() {
       expect(find.text('Single classification'), findsNothing, reason: '바꾼 뒤에는 다시 접힘');
     });
 
+    testWidgets('데이터 폴더 이름에서 클래스 후보: 하나씩 추가 · 모두 쓰기', (tester) async {
+      final p = _existing().copyWith(
+        classes: const ['cat'],
+        dataInfos: const [
+          DataInfo(id: 'd1', fileName: 'pets/cat/1.png', filePath: 'folder://f/cat/1.png'),
+          DataInfo(id: 'd2', fileName: 'pets/dog/2.png', filePath: 'folder://f/dog/2.png'),
+          DataInfo(id: 'd3', fileName: 'pets/bird/3.png', filePath: 'folder://f/bird/3.png'),
+        ],
+      );
+      storage.projects = [p];
+      await pump(tester, p);
+      expect(find.text('Classes found in folder names'), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('class-suggest-dog')));
+      await tester.tap(find.byKey(const ValueKey('class-suggest-dog')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('class-dog')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('class-suggest-all')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('class-bird')), findsOneWidget);
+      expect(find.byKey(const ValueKey('class-suggest-all')), findsNothing, reason: '다 넣으면 버튼이 사라짐');
+    });
+
     testWidgets('Ctrl+Enter: 새 프로젝트는 다음 단계로, 수정은 저장', (tester) async {
       Future<void> ctrlEnter() async {
         await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
@@ -212,9 +236,9 @@ void main() {
       await pump(tester, null);
       await tester.tap(find.byKey(const ValueKey('project-name'))); // 입력 칸에 있어도 동작
       await ctrlEnter();
-      expect(find.byKey(const ValueKey('class-input')), findsOneWidget, reason: '클래스 단계로');
-      await ctrlEnter();
       expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget, reason: '데이터 단계로');
+      await ctrlEnter();
+      expect(find.byKey(const ValueKey('class-input')), findsOneWidget, reason: '클래스 단계로');
     });
 
     testWidgets('수정 화면 Ctrl+Enter: 저장하고 닫힘', (tester) async {

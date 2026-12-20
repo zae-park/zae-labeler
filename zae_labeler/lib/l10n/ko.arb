@@ -517,5 +517,9 @@
     "projectList_searchHint": "이름·파일·클래스·작업자로 찾기",
     "projectList_matchClass": "클래스: {names}",
     "projectList_matchFile": "{count, plural, =1{파일: {name}} other{파일 {count}개: {name} 등}}",
-    "projectList_matchActor": "작업자: {names}"
+    "projectList_matchActor": "작업자: {names}",
+    "classSuggest_addDataFirst": "데이터를 먼저 넣으면 폴더·파일 이름에서 클래스를 찾아 드려요.",
+    "classSuggest_fromFolders": "폴더 이름에서 찾은 클래스",
+    "classSuggest_fromFileNames": "파일 이름에서 찾은 클래스",
+    "classSuggest_useAll": "모두 쓰기"
 }

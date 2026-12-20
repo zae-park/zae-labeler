@@ -289,6 +289,14 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     return _apply((p) => _editor.setClasses(p, [...p.classes, ...added]));
   }
 
+  /// 데이터에서 찾은 클래스 후보를 씁니다. 클래스를 아직 손대지 않았으면(모드 예시 그대로이거나 비어 있음) 바꾸고, 아니면 없는 것만 뒤에 붙입니다.
+  Future<bool> useSuggestedClasses(List<String> names) async {
+    final current = state.project.classes;
+    final untouched = current.isEmpty || listEquals(current, state.project.mode.defaultClasses);
+    if (untouched) return _apply((p) => _editor.setClasses(p, names));
+    return addClasses(names.join('\n'));
+  }
+
   /// 클래스 순서 변경. [newIndex]는 [ReorderableListView.onReorder] 규칙(제거 전 기준)을 따릅니다.
   Future<bool> reorderClass(int oldIndex, int newIndex) async {
     final classes = [...state.project.classes];
