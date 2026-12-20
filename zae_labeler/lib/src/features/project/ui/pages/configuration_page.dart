@@ -120,7 +120,8 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
         _bottomBar(
           Row(
             children: [
-              if (_step > 0) OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left_rounded), label: Text(l.common_back)),
+              if (_step > 0)
+                OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left_rounded), label: Text(l.common_back)),
               const Spacer(),
               _withShortcutTip(
                 context,
@@ -658,7 +659,9 @@ class _DataSection extends ConsumerWidget {
             Tooltip(
               message: kIsWeb ? l.data_filesHint : '',
               child: FilledButton.tonalIcon(
-                icon: state.isBusy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.folder_open_rounded),
+                icon: state.isBusy
+                    ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.folder_open_rounded),
                 label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
                 onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
               ),

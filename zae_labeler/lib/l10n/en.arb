@@ -962,5 +962,33 @@
     "agent_stepsTerminal": "Paste this into a terminal and run it.",
     "agent_withSkill": "Also install the labeling guide (skill)",
     "agent_afterAdd": "After adding, restart the app if needed — the status above turns to \"Connected\".",
-    "agent_noNodeNeeded": "No other install needed."
+    "agent_noNodeNeeded": "No other install needed.",
+    "projectList_searchHint": "Name, file, class or worker",
+    "projectList_matchClass": "Class: {names}",
+    "@projectList_matchClass": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "projectList_matchFile": "{count, plural, =1{File: {name}} other{{count} files: {name} …}}",
+    "@projectList_matchFile": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "projectList_matchActor": "Worked on by {names}",
+    "@projectList_matchActor": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    }
 }

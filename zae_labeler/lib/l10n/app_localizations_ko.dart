@@ -1672,4 +1672,28 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_noNodeNeeded => '다른 설치는 필요 없습니다.';
+
+  @override
+  String get projectList_searchHint => '이름·파일·클래스·작업자로 찾기';
+
+  @override
+  String projectList_matchClass(String names) {
+    return '클래스: $names';
+  }
+
+  @override
+  String projectList_matchFile(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '파일 $count개: $name 등',
+      one: '파일: $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectList_matchActor(String names) {
+    return '작업자: $names';
+  }
 }
