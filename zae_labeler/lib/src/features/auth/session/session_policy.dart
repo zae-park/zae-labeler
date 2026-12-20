@@ -11,6 +11,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../collab/collab_providers.dart';
+
 import '../../../core/di/providers.dart';
 import '../../sync/cloud_sync_provider.dart';
 import '../providers/auth_provider.dart';
@@ -108,6 +110,7 @@ class SessionController {
       }
     }
     await local.saveProjectList(const []);
+    await ref.read(sharedRegistryProvider.notifier).clear();
     await ref.read(syncTrackerProvider).clearAll();
     ref.read(storageRevisionProvider.notifier).bump();
   }

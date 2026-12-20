@@ -3125,6 +3125,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use all'**
   String get classSuggest_useAll;
+
+  /// No description provided for @collab_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration'**
+  String get collab_title;
+
+  /// No description provided for @collab_roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get collab_roleOwner;
+
+  /// No description provided for @collab_roleEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get collab_roleEditor;
+
+  /// No description provided for @collab_roleViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get collab_roleViewer;
+
+  /// No description provided for @collab_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration failed: {error}'**
+  String collab_failed(String error);
+
+  /// No description provided for @collab_started.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration is on. Create an invite link and send it.'**
+  String get collab_started;
+
+  /// No description provided for @collab_linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied'**
+  String get collab_linkCopied;
+
+  /// No description provided for @collab_linksRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'All invite links revoked'**
+  String get collab_linksRevoked;
+
+  /// No description provided for @collab_end.
+  ///
+  /// In en, this message translates to:
+  /// **'End collaboration'**
+  String get collab_end;
+
+  /// No description provided for @collab_endConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'No member will be able to open this project anymore. The project and labels on this device stay as a personal project.'**
+  String get collab_endConfirm;
+
+  /// No description provided for @collab_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave project'**
+  String get collab_leave;
+
+  /// No description provided for @collab_leaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving \"{name}\" also removes it from this device. You\'ll need a new invite to come back.'**
+  String collab_leaveConfirm(String name);
+
+  /// No description provided for @collab_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get collab_remove;
+
+  /// No description provided for @collab_removeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from this project?'**
+  String collab_removeConfirm(String name);
+
+  /// No description provided for @collab_needSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.'**
+  String get collab_needSignIn;
+
+  /// No description provided for @collab_signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get collab_signIn;
+
+  /// No description provided for @collab_introTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the labeling of one project across people. Invite links give edit or view access.'**
+  String get collab_introTogether;
+
+  /// No description provided for @collab_introMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels merge on their own. If two people change the same item, the later change wins, and who changed it is recorded.'**
+  String get collab_introMerge;
+
+  /// No description provided for @collab_introData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data files aren\'t uploaded. URL data shows up as is; for folder or file data, each member links their own copy of the same folder (files).'**
+  String get collab_introData;
+
+  /// No description provided for @collab_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start collaborating'**
+  String get collab_start;
+
+  /// No description provided for @collab_members.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String collab_members(int count);
+
+  /// No description provided for @collab_me.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String collab_me(String name);
+
+  /// No description provided for @collab_labelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} labels'**
+  String collab_labelCount(int count);
+
+  /// No description provided for @collab_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get collab_invite;
+
+  /// No description provided for @collab_inviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.'**
+  String get collab_inviteHint;
+
+  /// No description provided for @collab_createLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invite link'**
+  String get collab_createLink;
+
+  /// No description provided for @collab_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get collab_copy;
+
+  /// No description provided for @collab_linkValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.'**
+  String get collab_linkValid;
+
+  /// No description provided for @collab_revokeLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke all invite links'**
+  String get collab_revokeLinks;
+
+  /// No description provided for @collab_viewerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You have view access. You can see labels, but changes made on this device aren\'t shared.'**
+  String get collab_viewerNote;
+
+  /// No description provided for @collab_joinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a project'**
+  String get collab_joinTitle;
+
+  /// No description provided for @collab_joinNeedSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in first to accept the invite. You can continue right after signing in.'**
+  String get collab_joinNeedSignIn;
+
+  /// No description provided for @collab_joinField.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link or code'**
+  String get collab_joinField;
+
+  /// No description provided for @collab_inviteInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite link is invalid or has been revoked.'**
+  String get collab_inviteInvalid;
+
+  /// No description provided for @collab_inviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite link has expired. Ask for a new one.'**
+  String get collab_inviteExpired;
+
+  /// No description provided for @collab_alreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already in this project.'**
+  String get collab_alreadyMember;
+
+  /// No description provided for @collab_joinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{inviter} invited you with {role} access. Joining downloads the project and its labels.'**
+  String collab_joinBody(String inviter, String role);
+
+  /// No description provided for @collab_join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get collab_join;
+
+  /// No description provided for @collab_joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined \"{name}\"'**
+  String collab_joined(String name);
+
+  /// No description provided for @collab_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration'**
+  String get collab_menu;
+
+  /// No description provided for @collab_joinMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with invite'**
+  String get collab_joinMenu;
+
+  /// No description provided for @collab_badge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String collab_badge(int count);
+
+  /// No description provided for @collab_viewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get collab_viewOnly;
+
+  /// No description provided for @collab_deleteShared.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the project for every member. To keep it only on this device, use \'End collaboration\'.'**
+  String get collab_deleteShared;
+
+  /// No description provided for @data_relink.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect same files'**
+  String get data_relink;
+
+  /// No description provided for @data_relinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Match files added on another device or by a collaborator with files of the same name on this device.'**
+  String get data_relinkHint;
+
+  /// No description provided for @data_relinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnected {count} files'**
+  String data_relinked(int count);
 }
 
 class _AppLocalizationsDelegate

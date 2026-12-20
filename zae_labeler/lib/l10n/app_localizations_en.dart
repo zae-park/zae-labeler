@@ -1788,4 +1788,179 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classSuggest_useAll => 'Use all';
+
+  @override
+  String get collab_title => 'Collaboration';
+
+  @override
+  String get collab_roleOwner => 'Owner';
+
+  @override
+  String get collab_roleEditor => 'Edit';
+
+  @override
+  String get collab_roleViewer => 'View';
+
+  @override
+  String collab_failed(String error) {
+    return 'Collaboration failed: $error';
+  }
+
+  @override
+  String get collab_started =>
+      'Collaboration is on. Create an invite link and send it.';
+
+  @override
+  String get collab_linkCopied => 'Invite link copied';
+
+  @override
+  String get collab_linksRevoked => 'All invite links revoked';
+
+  @override
+  String get collab_end => 'End collaboration';
+
+  @override
+  String get collab_endConfirm =>
+      'No member will be able to open this project anymore. The project and labels on this device stay as a personal project.';
+
+  @override
+  String get collab_leave => 'Leave project';
+
+  @override
+  String collab_leaveConfirm(String name) {
+    return 'Leaving \"$name\" also removes it from this device. You\'ll need a new invite to come back.';
+  }
+
+  @override
+  String get collab_remove => 'Remove';
+
+  @override
+  String collab_removeConfirm(String name) {
+    return 'Remove $name from this project?';
+  }
+
+  @override
+  String get collab_needSignIn =>
+      'Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.';
+
+  @override
+  String get collab_signIn => 'Sign in';
+
+  @override
+  String get collab_introTogether =>
+      'Split the labeling of one project across people. Invite links give edit or view access.';
+
+  @override
+  String get collab_introMerge =>
+      'Labels merge on their own. If two people change the same item, the later change wins, and who changed it is recorded.';
+
+  @override
+  String get collab_introData =>
+      'Data files aren\'t uploaded. URL data shows up as is; for folder or file data, each member links their own copy of the same folder (files).';
+
+  @override
+  String get collab_start => 'Start collaborating';
+
+  @override
+  String collab_members(int count) {
+    return '$count members';
+  }
+
+  @override
+  String collab_me(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String collab_labelCount(int count) {
+    return '$count labels';
+  }
+
+  @override
+  String get collab_invite => 'Invite';
+
+  @override
+  String get collab_inviteHint =>
+      'Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.';
+
+  @override
+  String get collab_createLink => 'Create invite link';
+
+  @override
+  String get collab_copy => 'Copy';
+
+  @override
+  String get collab_linkValid =>
+      'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.';
+
+  @override
+  String get collab_revokeLinks => 'Revoke all invite links';
+
+  @override
+  String get collab_viewerNote =>
+      'You have view access. You can see labels, but changes made on this device aren\'t shared.';
+
+  @override
+  String get collab_joinTitle => 'Join a project';
+
+  @override
+  String get collab_joinNeedSignIn =>
+      'Sign in first to accept the invite. You can continue right after signing in.';
+
+  @override
+  String get collab_joinField => 'Invite link or code';
+
+  @override
+  String get collab_inviteInvalid =>
+      'This invite link is invalid or has been revoked.';
+
+  @override
+  String get collab_inviteExpired =>
+      'This invite link has expired. Ask for a new one.';
+
+  @override
+  String get collab_alreadyMember => 'You\'re already in this project.';
+
+  @override
+  String collab_joinBody(String inviter, String role) {
+    return '$inviter invited you with $role access. Joining downloads the project and its labels.';
+  }
+
+  @override
+  String get collab_join => 'Join';
+
+  @override
+  String collab_joined(String name) {
+    return 'Joined \"$name\"';
+  }
+
+  @override
+  String get collab_menu => 'Collaboration';
+
+  @override
+  String get collab_joinMenu => 'Join with invite';
+
+  @override
+  String collab_badge(int count) {
+    return '$count';
+  }
+
+  @override
+  String get collab_viewOnly => 'View only';
+
+  @override
+  String get collab_deleteShared =>
+      'This deletes the project for every member. To keep it only on this device, use \'End collaboration\'.';
+
+  @override
+  String get data_relink => 'Reconnect same files';
+
+  @override
+  String get data_relinkHint =>
+      'Match files added on another device or by a collaborator with files of the same name on this device.';
+
+  @override
+  String data_relinked(int count) {
+    return 'Reconnected $count files';
+  }
 }

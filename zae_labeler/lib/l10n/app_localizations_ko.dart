@@ -1708,4 +1708,175 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get classSuggest_useAll => '모두 쓰기';
+
+  @override
+  String get collab_title => '공동 작업';
+
+  @override
+  String get collab_roleOwner => '소유자';
+
+  @override
+  String get collab_roleEditor => '편집';
+
+  @override
+  String get collab_roleViewer => '보기';
+
+  @override
+  String collab_failed(String error) {
+    return '공동 작업 처리 실패: $error';
+  }
+
+  @override
+  String get collab_started => '공동 작업을 시작했어요. 초대 링크를 만들어 보내 보세요.';
+
+  @override
+  String get collab_linkCopied => '초대 링크를 복사했어요';
+
+  @override
+  String get collab_linksRevoked => '초대 링크를 모두 끊었어요';
+
+  @override
+  String get collab_end => '공동 작업 끝내기';
+
+  @override
+  String get collab_endConfirm =>
+      '모든 멤버가 이 프로젝트에 더는 접근할 수 없게 됩니다. 내 기기의 프로젝트와 라벨은 개인 프로젝트로 남아요.';
+
+  @override
+  String get collab_leave => '프로젝트에서 나가기';
+
+  @override
+  String collab_leaveConfirm(String name) {
+    return '\"$name\"에서 나가면 이 기기에서도 프로젝트가 지워집니다. 다시 들어오려면 초대가 필요해요.';
+  }
+
+  @override
+  String get collab_remove => '내보내기';
+
+  @override
+  String collab_removeConfirm(String name) {
+    return '$name님을 이 프로젝트에서 내보낼까요?';
+  }
+
+  @override
+  String get collab_needSignIn =>
+      '공동 작업은 로그인해야 쓸 수 있어요. 별도 서버 없이, 로그인에 쓰는 클라우드에 라벨이 함께 저장돼요.';
+
+  @override
+  String get collab_signIn => '로그인';
+
+  @override
+  String get collab_introTogether =>
+      '같은 프로젝트를 여러 사람이 나눠서 라벨링해요. 초대 링크로 편집 또는 보기 권한을 줄 수 있어요.';
+
+  @override
+  String get collab_introMerge =>
+      '라벨은 저절로 합쳐져요. 같은 항목을 두 사람이 고치면 나중에 고친 라벨이 남고, 누가 고쳤는지 기록돼요.';
+
+  @override
+  String get collab_introData =>
+      '데이터 파일은 올리지 않아요. URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 폴더(파일)를 연결하면 돼요.';
+
+  @override
+  String get collab_start => '공동 작업 시작';
+
+  @override
+  String collab_members(int count) {
+    return '멤버 $count명';
+  }
+
+  @override
+  String collab_me(String name) {
+    return '$name (나)';
+  }
+
+  @override
+  String collab_labelCount(int count) {
+    return '라벨 $count개';
+  }
+
+  @override
+  String get collab_invite => '초대';
+
+  @override
+  String get collab_inviteHint =>
+      '링크를 받은 사람이 로그인하고 열면 고른 권한으로 참여해요. 링크는 7일 동안 쓸 수 있어요.';
+
+  @override
+  String get collab_createLink => '초대 링크 만들기';
+
+  @override
+  String get collab_copy => '복사';
+
+  @override
+  String get collab_linkValid =>
+      '7일 동안 유효 · 받은 사람은 누구나 참여할 수 있으니 필요한 사람에게만 보내세요.';
+
+  @override
+  String get collab_revokeLinks => '초대 링크 모두 끊기';
+
+  @override
+  String get collab_viewerNote =>
+      '보기 권한이에요. 라벨을 볼 수는 있지만 이 기기에서 고친 라벨은 공유되지 않아요.';
+
+  @override
+  String get collab_joinTitle => '공동 작업 참여';
+
+  @override
+  String get collab_joinNeedSignIn =>
+      '초대를 받으려면 먼저 로그인해야 해요. 로그인하면 이어서 참여할 수 있어요.';
+
+  @override
+  String get collab_joinField => '초대 링크 또는 코드';
+
+  @override
+  String get collab_inviteInvalid => '초대 링크가 올바르지 않거나 이미 끊긴 링크예요.';
+
+  @override
+  String get collab_inviteExpired => '초대 링크가 만료됐어요. 새 링크를 받아 주세요.';
+
+  @override
+  String get collab_alreadyMember => '이미 참여한 프로젝트예요.';
+
+  @override
+  String collab_joinBody(String inviter, String role) {
+    return '$inviter님이 $role 권한으로 초대했어요. 참여하면 프로젝트와 라벨을 받아 와요.';
+  }
+
+  @override
+  String get collab_join => '참여하기';
+
+  @override
+  String collab_joined(String name) {
+    return '\"$name\" 프로젝트에 참여했어요';
+  }
+
+  @override
+  String get collab_menu => '공동 작업';
+
+  @override
+  String get collab_joinMenu => '초대로 참여';
+
+  @override
+  String collab_badge(int count) {
+    return '$count명';
+  }
+
+  @override
+  String get collab_viewOnly => '보기 전용';
+
+  @override
+  String get collab_deleteShared =>
+      '모든 멤버에게서 프로젝트가 지워집니다. 공동 작업을 끝내고 내 기기에만 남기려면 \'공동 작업 끝내기\'를 쓰세요.';
+
+  @override
+  String get data_relink => '같은 파일 다시 연결';
+
+  @override
+  String get data_relinkHint => '다른 기기나 공동 작업 멤버가 넣은 파일을 이 기기의 같은 이름 파일과 연결해요.';
+
+  @override
+  String data_relinked(int count) {
+    return '파일 $count개를 다시 연결했어요';
+  }
 }

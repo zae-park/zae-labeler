@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zae_labeler/src/features/collab/collab_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
@@ -73,6 +74,7 @@ void main() {
           localFileStoreProvider.overrideWithValue(files),
           authProvider.overrideWith(() => auth),
           cloudSyncRemoteProvider.overrideWithValue(remote ?? MemoryCloudSyncRemote()),
+          sharedRemoteProvider.overrideWithValue(null),
         ],
       );
       addTearDown(c.dispose);

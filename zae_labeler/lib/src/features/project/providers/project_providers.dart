@@ -15,6 +15,7 @@ import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
 import '../../../core/models/project/project_review.dart';
 import '../../activity/activity_event.dart';
+import '../../data/services/unified_data_decoder.dart' show inlineBytesOf;
 import '../../activity/activity_providers.dart';
 import '../../label/use_cases/label_use_cases.dart' show LabelingSummary;
 import '../logic/project_validator.dart';
@@ -428,6 +429,49 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       }
     }
     return ok;
+  }
+
+  /// 이 기기에 내용이 없을 수 있는 데이터(다른 기기·공동 작업 멤버가 고른 파일)를 이 기기의 같은 이름 파일과 연결합니다.
+  /// 폴더 연결·URL 데이터는 대상이 아닙니다. 연결한 개수를 돌려줍니다.
+  Future<int> relinkFiles() async {
+    state = state.copyWith(isBusy: true);
+    try {
+      final picked = await ref.read(dataInfoPickerProvider).pick();
+      if (picked.isEmpty) return 0;
+      String key(String name) => name.split(RegExp(r'[\\/]')).last.toLowerCase();
+      final byName = <String, DataInfo>{};
+      for (final d in state.project.dataInfos) {
+        final path = d.filePath ?? '';
+        if (parseFolderPath(path) != null || path.startsWith('http://') || path.startsWith('https://')) continue;
+        byName.putIfAbsent(key(d.fileName), () => d);
+      }
+      final files = ref.read(localFileStoreProvider);
+      final replaced = <String, DataInfo>{};
+      var stored = 0;
+      for (final p in picked) {
+        final target = byName.remove(key(p.fileName));
+        if (target == null) continue;
+        final bytes = inlineBytesOf(p);
+        if (bytes != null) {
+          // 웹: 이 브라우저에 같은 id로 보관
+          await files.put(target.id, bytes, mimeType: p.mimeType);
+          stored++;
+        } else if (p.filePath != null) {
+          // 데스크톱: 이 기기의 경로로 바꿈
+          replaced[target.id] = target.copyWith(filePath: p.filePath, mimeType: p.mimeType ?? target.mimeType);
+        }
+      }
+      if (replaced.isNotEmpty) {
+        final next = [for (final d in state.project.dataInfos) replaced[d.id] ?? d];
+        if (!await _apply((p) => _editor.setDataInfos(p, next))) return stored;
+      }
+      return stored + replaced.length;
+    } catch (e, st) {
+      debugPrint('❌ relinkFiles error: $e\n$st');
+      return 0;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
   }
 
   /// 파일 선택기로 데이터를 고르고 추가합니다. 진행 중에는 [ProjectEditorState.isBusy].

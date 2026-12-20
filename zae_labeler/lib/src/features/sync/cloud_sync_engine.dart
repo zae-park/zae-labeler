@@ -43,13 +43,22 @@ class SyncReport {
 }
 
 class CloudSyncEngine {
-  CloudSyncEngine({required this.local, required this.remote, required this.tracker, DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+  CloudSyncEngine({required this.local, required this.remote, required this.tracker, DateTime Function()? clock, this.handles, this.readOnly})
+    : _clock = clock ?? DateTime.now;
 
   /// 동기화가 직접 쓰는 로컬 저장소(변경 기록 없이). 앱 코드는 [SyncTrackingStorageHelper]를 씁니다.
   final StorageHelperInterface local;
   final CloudSyncRemote remote;
   final SyncTracker tracker;
   final DateTime Function() _clock;
+
+  /// 이 엔진이 맡는 프로젝트인지. 개인 저장소와 공동 작업 저장소가 프로젝트를 나눠 맡습니다. null이면 전부.
+  final bool Function(String projectId)? handles;
+
+  /// 받기만 하고 올리지 않는 프로젝트(보기 권한).
+  final bool Function(String projectId)? readOnly;
+
+  bool _mine(String id) => handles?.call(id) ?? true;
 
   /// 묶음 하나에 들어갈 라벨 수(목표). 세그멘테이션 라벨도 문서 한도(1MB) 안에 들어가도록 넉넉히 잡습니다.
   static const labelsPerBucket = 200;
@@ -88,6 +97,8 @@ class CloudSyncEngine {
   static DateTime _at(Map<String, dynamic>? e) => DateTime.tryParse('${e?['labeled_at']}') ?? DateTime.fromMillisecondsSinceEpoch(0);
 
   /// 키 순서와 상관없는 비교용 문자열.
+  static String canon(Object? v) => _canon(v);
+
   static String _canon(Object? v) {
     Object? norm(Object? x) {
       if (x is Map) {
@@ -117,9 +128,12 @@ class CloudSyncEngine {
   Future<SyncReport> syncAll() async {
     final report = SyncReport();
     final remoteList = await remote.listProjects();
-    final remoteById = {for (final p in remoteList) p.id: p};
+    final remoteById = {
+      for (final p in remoteList)
+        if (_mine(p.id)) p.id: p,
+    };
 
-    for (final id in tracker.deleted.toList()) {
+    for (final id in tracker.deleted.where(_mine).toList()) {
       if (remoteById.remove(id) != null) {
         await remote.deleteProject(id);
         report.projectsDeleted++;
@@ -140,7 +154,7 @@ class CloudSyncEngine {
       report.projectsDown += incoming.length;
     }
 
-    for (final p in localList) {
+    for (final p in localList.where((p) => _mine(p.id))) {
       report.add(await _syncProject(p, remoteById[p.id], newlyPulled: incoming.any((i) => i.id == p.id)));
     }
     await tracker.setLastSynced(_clock());
@@ -151,10 +165,10 @@ class CloudSyncEngine {
   /// 바뀐 프로젝트만(라벨링 화면을 나갈 때·탭이 가려질 때).
   Future<SyncReport> syncPending() async {
     final report = SyncReport();
-    for (final id in tracker.deleted.toList()) {
+    for (final id in tracker.deleted.where(_mine).toList()) {
       report.add(await syncProject(id));
     }
-    for (final id in tracker.dirty.toList()) {
+    for (final id in tracker.dirty.where(_mine).toList()) {
       report.add(await syncProject(id));
     }
     if (report.writes > 0 || report.labelsDown > 0) await tracker.setLastSynced(_clock());
@@ -184,11 +198,12 @@ class CloudSyncEngine {
     final pid = localProject.id;
     final infoDirty = tracker.infoDirty.contains(pid);
     final resetAt = tracker.resetAt[pid];
+    final canWrite = !(readOnly?.call(pid) ?? false);
 
     // 1) 프로젝트 정보
     var project = localProject;
-    var pushProject = rp == null || infoDirty;
-    if (rp != null && !infoDirty && !newlyPulled && _canon(rp.json) != _canon(projectJson(localProject))) {
+    var pushProject = canWrite && (rp == null || infoDirty);
+    if (rp != null && (!infoDirty || !canWrite) && !newlyPulled && _canon(rp.json) != _canon(projectJson(localProject))) {
       // 원격이 바뀜 → 받기. 이 기기에만 있는 데이터 정보(데스크톱 파일 경로 등)는 유지
       final pulled = Project.fromJson(rp.json);
       final mine = {for (final d in localProject.dataInfos) d.id: d};
@@ -223,6 +238,13 @@ class CloudSyncEngine {
       merged[id] = (l == null || (r != null && !_at(l).isAfter(_at(r)))) ? r! : l;
     }
 
+    // 보기 권한: 원격이 정답(이 기기에서 바꾼 라벨은 원격 값으로 되돌림)
+    if (!canWrite) {
+      merged
+        ..clear()
+        ..addAll(remoteEntries);
+    }
+
     // 원격이 더 새로운 라벨 → 로컬에 저장
     for (final e in merged.entries) {
       final l = localEntries[e.key];
@@ -230,6 +252,11 @@ class CloudSyncEngine {
       final m = modelOf(e.value, project.mode);
       await local.saveLabelData(pid, e.key, m.dataPath ?? '', m);
       report.labelsDown++;
+    }
+
+    if (!canWrite) {
+      await tracker.clearProject(pid);
+      return report;
     }
 
     // 3) 묶음 쓰기

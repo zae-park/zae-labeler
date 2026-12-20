@@ -14,8 +14,11 @@ import '../../../../views/dialogs/onboarding_dialog.dart';
 import '../../../agent/ui/agent_connect_page.dart';
 import '../../../auth/ui/account_actions.dart';
 import '../../../settings/ui/settings_page.dart';
+import '../../../sync/cloud_sync_provider.dart';
 import '../../../sync/sync_ui.dart';
 import '../../../activity/activity_providers.dart';
+import '../../../collab/collab_providers.dart';
+import '../../../collab/ui/collab_sheet.dart';
 import '../../logic/project_search.dart';
 import '../../providers/project_providers.dart';
 import '../widgets/project_tile.dart';
@@ -53,6 +56,8 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   }
 
   Future<void> _refresh() async {
+    // 공동 작업 프로젝트가 있으면 다른 사람의 변경도 받아 옵니다.
+    if (ref.read(cloudSyncProvider).visible) await ref.read(cloudSyncProvider.notifier).syncAll();
     await ref.read(projectListProvider.notifier).reload();
     ref.invalidate(projectSummaryProvider);
   }
@@ -88,7 +93,9 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     final list = <(Project, ProjectMatch)>[];
     for (final p in all) {
       // 작업자 이름은 검색할 때만 이력에서 읽습니다.
-      final actors = q.isEmpty ? const <String>[] : (ref.watch(projectActorNamesProvider(p.id)).value ?? const <String>[]);
+      final actors = q.isEmpty
+          ? const <String>[]
+          : {...?ref.watch(projectActorNamesProvider(p.id)).value, ...?ref.watch(sharedMetaProvider(p.id))?.memberNames}.toList();
       final m = matchProject(p, q, actors: actors);
       if (m != null) list.add((p, m));
     }
@@ -148,6 +155,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
             onRefresh: _refresh,
             onImport: _importProject,
+            onJoin: () => showJoinDialog(context, ref),
             full: false,
           ),
         ] else
@@ -157,6 +165,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
             onRefresh: _refresh,
             onImport: _importProject,
+            onJoin: () => showJoinDialog(context, ref),
           ),
         AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding, compact: compact),
         const SizedBox(width: 8),
@@ -164,10 +173,27 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     );
   }
 
+  bool _inviteOpen = false;
+
+  /// 초대 링크로 열었으면(로그인 뒤에도) 참여 창을 띄웁니다.
+  void _handleInvite() {
+    final code = ref.read(pendingInviteProvider);
+    if (code == null || _inviteOpen) return;
+    _inviteOpen = true;
+    ref.read(pendingInviteProvider.notifier).set(null);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (mounted) await showJoinDialog(context, ref, code: code);
+      _inviteOpen = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final projects = ref.watch(projectListProvider);
+    ref.watch(pendingInviteProvider);
+    ref.watch(currentUidProvider);
+    _handleInvite();
 
     return Scaffold(
       appBar: _appBar(context),
@@ -277,7 +303,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-enum _ListAction { sortDefault, sortName, agent, refresh, import }
+enum _ListAction { sortDefault, sortName, agent, refresh, import, join }
 
 /// 좁은 화면의 더보기 메뉴: 정렬·에이전트 연결·새로고침·프로젝트 가져오기
 class _OverflowMenu extends StatelessWidget {
@@ -286,11 +312,20 @@ class _OverflowMenu extends StatelessWidget {
   final VoidCallback onAgent;
   final VoidCallback onRefresh;
   final VoidCallback onImport;
+  final VoidCallback onJoin;
 
   /// false면 넓은 화면용: 정렬·에이전트는 앱 바에 따로 있으므로 빼고 보여 줍니다.
   final bool full;
 
-  const _OverflowMenu({required this.sort, required this.onSort, required this.onAgent, required this.onRefresh, required this.onImport, this.full = true});
+  const _OverflowMenu({
+    required this.sort,
+    required this.onSort,
+    required this.onAgent,
+    required this.onRefresh,
+    required this.onImport,
+    required this.onJoin,
+    this.full = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -314,6 +349,7 @@ class _OverflowMenu extends StatelessWidget {
         _ListAction.agent => onAgent(),
         _ListAction.refresh => onRefresh(),
         _ListAction.import => onImport(),
+        _ListAction.join => onJoin(),
       },
       itemBuilder: (_) => [
         if (full) ...[
@@ -322,6 +358,7 @@ class _OverflowMenu extends StatelessWidget {
           const PopupMenuDivider(),
         ],
         item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
+        item(_ListAction.join, Icons.group_add_outlined, l.collab_joinMenu),
         if (full) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
         item(_ListAction.refresh, Icons.refresh_rounded, l.appbar_refresh),
       ],
