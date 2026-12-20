@@ -1476,7 +1476,7 @@
     "bucket_fix_folder": "Link a mounted folder",
     "bucket_fix_console": "Open permissions in console",
     "bucket_fix_showCommand": "Show command",
-    "bucket_copied": "Copied. Paste it in the terminal, run it, then press “Check again”.",
+    "bucket_copied": "Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.",
     "bucket_copiedNas": "Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.",
     "bucket_emptyClipboard": "The clipboard is empty.",
     "bucket_fixName_cors": "CORS",
@@ -1499,5 +1499,19 @@
         }
     },
     "bucket_importNone": "Import",
-    "bucket_regionAuto": "Region: auto-detect"
+    "bucket_regionAuto": "Region: auto-detect",
+    "bucket_guideToggle": "Where do I find this?",
+    "bucket_guideConsoleS3": "Open S3 console",
+    "bucket_guideConsoleGcs": "Open Cloud Storage console",
+    "bucket_guideS3_1": "In the AWS console, open S3 → General purpose buckets.",
+    "bucket_guideS3_2": "Click the bucket, then open the folder you want to import (optional).",
+    "bucket_guideS3_3": "Select the folder and press “Copy S3 URI”, or copy the browser's address bar as is, and paste it here.",
+    "bucket_guideS3_4": "The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.",
+    "bucket_guideGcs_1": "In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.",
+    "bucket_guideGcs_2": "Click the bucket name and open the folder you want to import.",
+    "bucket_guideGcs_3": "Use the copy button next to the folder path (gs://…), or copy the browser's address bar as is, and paste it here.",
+    "bucket_guideNas_1": "In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).",
+    "bucket_guideNas_2": "In that service's settings, find its address (https://host:port) and the bucket name.",
+    "bucket_guideNas_3": "Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.",
+    "bucket_regionTip": "Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure."
 }

@@ -297,3 +297,10 @@ Uri? consolePermissionsUrl(BucketRef b) => switch (b.kind) {
   BucketKind.gcs => Uri.parse('https://console.cloud.google.com/storage/browser/${b.bucket};tab=permissions'),
   BucketKind.compatible => b.endpoint,
 };
+
+/// 버킷 목록을 보여 주는 콘솔 첫 화면(주소 찾기 안내용)
+Uri? consoleHomeUrl(BucketKind kind) => switch (kind) {
+  BucketKind.s3 => Uri.parse('https://s3.console.aws.amazon.com/s3/buckets'),
+  BucketKind.gcs => Uri.parse('https://console.cloud.google.com/storage/browser'),
+  BucketKind.compatible => null,
+};
