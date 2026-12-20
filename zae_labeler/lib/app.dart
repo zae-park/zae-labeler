@@ -141,7 +141,7 @@ class _StartFailed extends StatelessWidget {
                 const SizedBox(height: 8),
                 SelectableText('$error', style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
                 const SizedBox(height: 24),
-                FilledButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh), label: Text(l.common_retry)),
+                FilledButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: Text(l.common_retry)),
               ],
             ),
           ),

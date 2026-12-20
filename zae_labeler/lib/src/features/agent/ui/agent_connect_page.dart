@@ -28,7 +28,7 @@ class AgentConnectButton extends ConsumerWidget {
         isLabelVisible: connected,
         smallSize: 8,
         backgroundColor: Colors.green.shade600,
-        child: Icon(connected ? Icons.smart_toy : Icons.smart_toy_outlined),
+        child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined),
       ),
       onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
     );
@@ -390,7 +390,7 @@ class _CopyBox extends StatelessWidget {
           ),
           IconButton(
             tooltip: l.agent_copy,
-            icon: const Icon(Icons.copy, size: 18),
+            icon: const Icon(Icons.copy_rounded, size: 18),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: text));
               if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.agent_copied)));
@@ -429,7 +429,7 @@ class _ActivityList extends ConsumerWidget {
           ListTile(
             dense: true,
             contentPadding: EdgeInsets.zero,
-            leading: Icon(a.ok ? Icons.check : Icons.error_outline, size: 18, color: a.ok ? null : theme.colorScheme.error),
+            leading: Icon(a.ok ? Icons.check_rounded : Icons.error_outline, size: 18, color: a.ok ? null : theme.colorScheme.error),
             title: Text(a.detail.isEmpty ? a.tool : '${a.tool} · ${a.detail}', maxLines: 2, overflow: TextOverflow.ellipsis),
             trailing: Text(loc.formatTimeOfDay(TimeOfDay.fromDateTime(a.at)), style: theme.textTheme.bodySmall),
           ),

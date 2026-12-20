@@ -251,7 +251,7 @@ void main() {
 
       // img_1에 수정 필요(메모) 표시
       final row = find.ancestor(of: find.text('img_1.png'), matching: find.byType(ListTile));
-      await tester.tap(find.descendant(of: row, matching: find.byIcon(Icons.outlined_flag)));
+      await tester.tap(find.descendant(of: row, matching: find.byIcon(Icons.outlined_flag_rounded)));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).last, 'person box too loose');
       await tester.tap(find.widgetWithText(FilledButton, 'OK'));
@@ -354,7 +354,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
       await tester.pumpAndSettle();
       expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.approved);
-      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.byIcon(Icons.verified_rounded), findsOneWidget);
 
       await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
       await tester.pumpAndSettle();

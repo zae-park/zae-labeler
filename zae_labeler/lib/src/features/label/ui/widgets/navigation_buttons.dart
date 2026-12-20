@@ -54,7 +54,7 @@ class _NavigationButtonsState extends State<NavigationButtons> {
               IconButton.outlined(
                 tooltip: l.navigation_prev,
                 onPressed: _isLoading || !widget.hasPrevious ? null : () => _handle(widget.onPrevious),
-                icon: const Icon(Icons.chevron_left),
+                icon: const Icon(Icons.chevron_left_rounded),
               ),
               Expanded(child: widget.center ?? const SizedBox.shrink()),
               if (widget.onNextIncomplete != null)
@@ -66,7 +66,7 @@ class _NavigationButtonsState extends State<NavigationButtons> {
               const SizedBox(width: 4),
               FilledButton.icon(
                 onPressed: _isLoading || !widget.hasNext ? null : () => _handle(widget.onNext),
-                icon: const Icon(Icons.chevron_right),
+                icon: const Icon(Icons.chevron_right_rounded),
                 iconAlignment: IconAlignment.end,
                 label: Text(l.navigation_next),
               ),
@@ -81,7 +81,7 @@ class _NavigationButtonsState extends State<NavigationButtons> {
         children: [
           OutlinedButton.icon(
             onPressed: _isLoading || !widget.hasPrevious ? null : () => _handle(widget.onPrevious),
-            icon: const Icon(Icons.chevron_left),
+            icon: const Icon(Icons.chevron_left_rounded),
             label: Text(l.navigation_prev),
           ),
           Expanded(child: Center(child: widget.center ?? const SizedBox.shrink())),
@@ -95,7 +95,7 @@ class _NavigationButtonsState extends State<NavigationButtons> {
           ],
           FilledButton.icon(
             onPressed: _isLoading || !widget.hasNext ? null : () => _handle(widget.onNext),
-            icon: const Icon(Icons.chevron_right),
+            icon: const Icon(Icons.chevron_right_rounded),
             iconAlignment: IconAlignment.end,
             label: Text(l.navigation_next),
           ),

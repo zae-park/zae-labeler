@@ -31,13 +31,13 @@ Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
               Text(l.account_syncInfo),
               const SizedBox(height: 20),
               OutlinedButton.icon(
-                icon: const Icon(Icons.g_mobiledata, size: 28),
+                icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                 label: Text(l.account_google),
                 onPressed: () => run(ref.read(authProvider.notifier).signInWithGoogle),
               ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
-                icon: const Icon(Icons.code),
+                icon: const Icon(Icons.code_rounded),
                 label: Text(l.account_github),
                 onPressed: () => run(ref.read(authProvider.notifier).signInWithGitHub),
               ),
@@ -169,7 +169,7 @@ class AccountMenuButton extends ConsumerWidget {
         if (auth.isSignedIn)
           PopupMenuItem(
             value: _AccountAction.signOut,
-            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout), title: Text(l.account_signOut)),
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout_rounded), title: Text(l.account_signOut)),
           ),
         PopupMenuItem(
           value: _AccountAction.settings,
@@ -190,13 +190,13 @@ class AccountMenuButton extends ConsumerWidget {
           IconButton.filledTonal(
             key: const Key('appbar-sign-in'),
             tooltip: l.account_signIn,
-            icon: const Icon(Icons.login, size: 20),
+            icon: const Icon(Icons.login_rounded, size: 20),
             onPressed: () => showSignInDialog(context, ref),
           )
         else
           FilledButton.tonalIcon(
             key: const Key('appbar-sign-in'),
-            icon: const Icon(Icons.login, size: 18),
+            icon: const Icon(Icons.login_rounded, size: 18),
             label: Text(l.account_signIn),
             onPressed: () => showSignInDialog(context, ref),
           ),

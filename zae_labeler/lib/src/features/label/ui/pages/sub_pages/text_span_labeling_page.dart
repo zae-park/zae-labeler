@@ -148,8 +148,8 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
             count: spans.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.textSpan_count(vm.spans.length), build: (c) => _spanList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
           icon: const Icon(Icons.delete_sweep_outlined),
           label: Text(l.textSpan_clear),
@@ -191,7 +191,7 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
             onTap: () => vm.selectSpan(i),
             trailing: IconButton(
               tooltip: l.textSpan_delete,
-              icon: Icon(Icons.close, size: 18, color: theme.colorScheme.error),
+              icon: Icon(Icons.close_rounded, size: 18, color: theme.colorScheme.error),
               onPressed: () => vm.deleteSpan(i),
             ),
           ),

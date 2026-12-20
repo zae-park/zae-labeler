@@ -54,10 +54,10 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
           (label: classes[i], color: segmentationColorFor(i), selected: current == classes[i], done: false, onTap: () => vm.setSelectedClass(classes[i])),
       ],
       actions: [
-        if (sel != null) quickAction('deselect', Icons.deselect, l.shortcut_deselect, () => vm.selectBox(null)),
+        if (sel != null) quickAction('deselect', Icons.deselect_rounded, l.shortcut_deselect, () => vm.selectBox(null)),
         if (sel != null) quickAction('delete', Icons.delete_outline, l.shortcut_deleteBox, vm.deleteSelected, destructive: true),
-        quickAction('undo', Icons.undo, l.segmentation_undo, vm.canUndo ? vm.undo : null),
-        quickAction('redo', Icons.redo, l.segmentation_redo, vm.canRedo ? vm.redo : null),
+        quickAction('undo', Icons.undo_rounded, l.segmentation_undo, vm.canUndo ? vm.undo : null),
+        quickAction('redo', Icons.redo_rounded, l.segmentation_redo, vm.canRedo ? vm.redo : null),
       ],
     );
   }
@@ -95,8 +95,8 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
             count: boxes.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.bbox_boxes, build: (c) => _boxList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
           icon: const Icon(Icons.delete_sweep_outlined),
           label: Text(l.bbox_clear),
@@ -147,7 +147,7 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
                   onTap: () => vm.selectBox(i),
                   trailing: IconButton(
                     tooltip: l.projectTile_delete,
-                    icon: Icon(Icons.close, color: theme.colorScheme.error),
+                    icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
                     onPressed: () => vm.deleteBox(i),
                   ),
                 ),

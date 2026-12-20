@@ -93,7 +93,7 @@ class SyncSettingsSection extends ConsumerWidget {
           trailing: s.active
               ? FilledButton.tonalIcon(
                   onPressed: s.syncing ? null : () => runSyncNow(context, ref),
-                  icon: s.syncing ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.sync),
+                  icon: s.syncing ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.sync_rounded),
                   label: Text(l.sync_now),
                 )
               : null,

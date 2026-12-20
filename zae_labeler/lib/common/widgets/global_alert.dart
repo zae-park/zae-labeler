@@ -72,11 +72,11 @@ class _GlobalAlertWidget extends StatelessWidget {
   IconData get icon {
     switch (type) {
       case AlertType.success:
-        return Icons.check_circle;
+        return Icons.check_circle_rounded;
       case AlertType.error:
-        return Icons.error;
+        return Icons.error_rounded;
       case AlertType.info:
-        return Icons.info;
+        return Icons.info_rounded;
     }
   }
 

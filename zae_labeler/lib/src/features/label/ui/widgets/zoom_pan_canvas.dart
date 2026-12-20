@@ -310,7 +310,7 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.zoom_out_map, size: 16),
+                          const Icon(Icons.zoom_out_map_rounded, size: 16),
                           const SizedBox(width: 6),
                           Text('${(scale * 100).round()}%', style: theme.textTheme.labelMedium),
                         ],

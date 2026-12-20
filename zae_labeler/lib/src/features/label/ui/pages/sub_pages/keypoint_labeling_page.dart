@@ -70,11 +70,11 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
           ),
           quickAction('delete', Icons.delete_outline, l.shortcut_deletePoint, vm.deleteSelectedPoint, destructive: true),
         ],
-        if (hasObject) quickAction('new-object', Icons.add, l.keypoint_addObject, vm.startNewInstance),
+        if (hasObject) quickAction('new-object', Icons.add_rounded, l.keypoint_addObject, vm.startNewInstance),
         if (hasObject)
           quickAction('delete-object', Icons.delete_sweep_outlined, l.keypoint_deleteObject, () => vm.deleteInstance(vm.activeInstance), destructive: true),
-        quickAction('undo', Icons.undo, l.segmentation_undo, vm.canUndo ? vm.undo : null),
-        quickAction('redo', Icons.redo, l.segmentation_redo, vm.canRedo ? vm.redo : null),
+        quickAction('undo', Icons.undo_rounded, l.segmentation_undo, vm.canUndo ? vm.undo : null),
+        quickAction('redo', Icons.redo_rounded, l.segmentation_redo, vm.canRedo ? vm.redo : null),
       ],
     );
   }
@@ -96,7 +96,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
           ChoiceChip(
             avatar: CircleAvatar(
               backgroundColor: segmentationColorFor(i),
-              child: current[names[i]] == null ? null : const Icon(Icons.check, size: 12, color: Colors.white),
+              child: current[names[i]] == null ? null : const Icon(Icons.check_rounded, size: 12, color: Colors.white),
             ),
             label: Text(i < 9 ? '${i + 1}. ${names[i]}' : names[i]),
             selected: vm.selectedName == names[i],
@@ -121,7 +121,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
               ),
               IconButton(
                 tooltip: l.shortcut_deletePoint,
-                icon: Icon(Icons.close, color: theme.colorScheme.error),
+                icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
                 onPressed: vm.deleteSelectedPoint,
               ),
             ],
@@ -141,12 +141,12 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
           ),
         OutlinedButton.icon(
           key: const Key('keypoint-new-object'),
-          icon: const Icon(Icons.add),
+          icon: const Icon(Icons.add_rounded),
           label: Text(l.keypoint_addObject),
           onPressed: vm.activeInstance >= instances.length ? null : vm.startNewInstance,
         ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
           icon: const Icon(Icons.delete_sweep_outlined),
           label: Text(l.keypoint_clear),
@@ -194,7 +194,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
             onTap: () => vm.selectInstance(i),
             trailing: IconButton(
               tooltip: l.keypoint_deleteObject,
-              icon: Icon(Icons.close, color: theme.colorScheme.error),
+              icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
               onPressed: () => vm.deleteInstance(i),
             ),
           ),

@@ -125,7 +125,7 @@ class _LabelQuickMenu extends StatelessWidget {
                         visualDensity: VisualDensity.compact,
                         avatar: CircleAvatar(
                           backgroundColor: chips[i].color,
-                          child: chips[i].done ? const Icon(Icons.check, size: 12, color: Colors.white) : null,
+                          child: chips[i].done ? const Icon(Icons.check_rounded, size: 12, color: Colors.white) : null,
                         ),
                         label: Text(chips[i].label),
                         selected: chips[i].selected,
@@ -213,8 +213,12 @@ class ObjectListButton extends StatelessWidget {
   const ObjectListButton({super.key, required this.label, required this.count, required this.onPressed});
 
   @override
-  Widget build(BuildContext context) =>
-      TextButton.icon(key: const Key('object-list-button'), icon: const Icon(Icons.list_alt, size: 18), label: Text('$label ($count)'), onPressed: onPressed);
+  Widget build(BuildContext context) => TextButton.icon(
+    key: const Key('object-list-button'),
+    icon: const Icon(Icons.list_alt_rounded, size: 18),
+    label: Text('$label ($count)'),
+    onPressed: onPressed,
+  );
 }
 
 /// 입력 방법 안내: 터치 환경과 마우스 환경에 맞는 문구를 고릅니다.

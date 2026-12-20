@@ -113,7 +113,7 @@ void main() {
     await pump(tester, size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsNothing);
     expect(find.text('Project List'), findsOneWidget);
-    expect(find.byIcon(Icons.refresh), findsNothing);
+    expect(find.byIcon(Icons.refresh_rounded), findsNothing);
 
     await pump(tester, projects: [_p('p1', 'B'), _p('p2', 'A')], size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsOneWidget);

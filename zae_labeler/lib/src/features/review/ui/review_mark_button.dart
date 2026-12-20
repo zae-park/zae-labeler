@@ -20,8 +20,8 @@ class ReviewMarkIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return switch (mark?.status) {
-      ReviewStatus.approved => Icon(Icons.verified, size: size, color: Colors.green.shade600),
-      ReviewStatus.needsFix => Icon(Icons.flag, size: size, color: scheme.error),
+      ReviewStatus.approved => Icon(Icons.verified_rounded, size: size, color: Colors.green.shade600),
+      ReviewStatus.needsFix => Icon(Icons.flag_rounded, size: size, color: scheme.error),
       ReviewStatus.aiSuggested => Icon(Icons.smart_toy_outlined, size: size, color: scheme.tertiary),
       null => Icon(Icons.rate_review_outlined, size: size, color: scheme.onSurfaceVariant),
     };
@@ -117,7 +117,7 @@ class ReviewMarkButton extends ConsumerWidget {
         if (mark != null)
           PopupMenuItem(
             value: _MarkAction.clear,
-            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.close), title: Text(l.review_clear)),
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.close_rounded), title: Text(l.review_clear)),
           ),
       ],
     );
