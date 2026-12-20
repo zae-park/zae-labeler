@@ -2697,7 +2697,7 @@ abstract class AppLocalizations {
   /// No description provided for @itemBrowser_search.
   ///
   /// In en, this message translates to:
-  /// **'File name or number'**
+  /// **'File name, number, or note'**
   String get itemBrowser_search;
 
   /// No description provided for @itemBrowser_all.
@@ -3081,7 +3081,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_searchHint.
   ///
   /// In en, this message translates to:
-  /// **'Name, file, class or worker'**
+  /// **'Search names, files, classes, people, notes'**
   String get projectList_searchHint;
 
   /// No description provided for @projectList_matchClass.
@@ -3407,6 +3407,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reconnected {count} files'**
   String data_relinked(int count);
+
+  /// No description provided for @projectList_matchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Note: \"{note}\" ({item})} other{{count} notes: \"{note}\" ({item}) and more}}'**
+  String projectList_matchNote(int count, String note, String item);
+
+  /// No description provided for @itemBrowser_matchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String itemBrowser_matchNote(String note);
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,7 @@
 // lib/src/features/label/ui/widgets/item_browser.dart
 import 'dart:typed_data';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
@@ -9,6 +10,8 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
+
+import '../../../review/providers/review_providers.dart';
 
 /// 항목 찾기 필터
 enum ItemFilter { all, incomplete, warning, complete }
@@ -84,6 +87,33 @@ class _ItemBrowserState extends State<ItemBrowser> {
     super.dispose();
   }
 
+  /// 검수 메모(수정 필요 메모·AI 제안 에이전트 이름). 앱 밖(테스트 등)에서는 비어 있습니다.
+  Map<String, String> _notes = const {};
+
+  void _readNotes(BuildContext context) {
+    try {
+      final project = ProviderScope.containerOf(context, listen: false).read(projectByIdProvider(vm.project.id));
+      _notes = {
+        for (final e in (project ?? vm.project).review.marks.entries)
+          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+      };
+    } catch (_) {
+      _notes = {
+        for (final e in vm.project.review.marks.entries)
+          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+      };
+    }
+  }
+
+  /// 검색어가 이름이 아니라 메모에 맞았으면 그 메모.
+  String? _noteMatch(int i) {
+    final q = _query.text.trim().toLowerCase();
+    if (q.isEmpty || _notes.isEmpty) return null;
+    if (vm.itemNameAt(i).toLowerCase().contains(q)) return null;
+    final note = _notes[vm.itemIdAt(i)];
+    return note != null && note.toLowerCase().contains(q) ? note : null;
+  }
+
   bool get _hasThumbnails => vm.totalCount > 0 && vm.thumbnailInfoAt(0) != null;
 
   bool _matchesFilter(LabelStatus s) => switch (_filter) {
@@ -102,7 +132,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
     for (var i = 0; i < vm.totalCount; i++) {
       if (number != null && i == number - 1) continue;
       if (!_matchesFilter(vm.statusAt(i))) continue;
-      if (q.isNotEmpty && !vm.itemNameAt(i).toLowerCase().contains(q)) continue;
+      if (q.isNotEmpty && !vm.itemNameAt(i).toLowerCase().contains(q) && !(_notes[vm.itemIdAt(i)]?.toLowerCase().contains(q) ?? false)) continue;
       out.add(i);
     }
     return out;
@@ -146,6 +176,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
     return ListenableBuilder(
       listenable: vm,
       builder: (context, _) {
+        _readNotes(context);
         final results = _results();
         return Column(
           mainAxisSize: MainAxisSize.max,
@@ -249,7 +280,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemRow(
           key: ValueKey('item-row-$i'),
           index: i,
-          name: vm.itemNameAt(i),
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
@@ -272,7 +303,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemTile(
           key: ValueKey('item-tile-$i'),
           index: i,
-          name: vm.itemNameAt(i),
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),

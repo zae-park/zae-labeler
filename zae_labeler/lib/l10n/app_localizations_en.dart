@@ -1515,7 +1515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemBrowser_open => 'Browse items';
 
   @override
-  String get itemBrowser_search => 'File name or number';
+  String get itemBrowser_search => 'File name, number, or note';
 
   @override
   String get itemBrowser_all => 'All';
@@ -1753,7 +1753,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_noNodeNeeded => 'No other install needed.';
 
   @override
-  String get projectList_searchHint => 'Name, file, class or worker';
+  String get projectList_searchHint =>
+      'Search names, files, classes, people, notes';
 
   @override
   String projectList_matchClass(String names) {
@@ -1962,5 +1963,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String data_relinked(int count) {
     return 'Reconnected $count files';
+  }
+
+  @override
+  String projectList_matchNote(int count, String note, String item) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes: \"$note\" ($item) and more',
+      one: 'Note: \"$note\" ($item)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemBrowser_matchNote(String note) {
+    return 'Note: $note';
   }
 }
