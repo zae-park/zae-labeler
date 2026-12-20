@@ -12,8 +12,11 @@ import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
+import '../../../../platform_helpers/drop/file_drop.dart' show DroppedFile, DroppedItems;
 import '../../../../platform_helpers/folder/folder_access.dart';
 import '../../../data/bucket/ui/bucket_connect_dialog.dart';
+import '../../../data/drive/drive_import.dart' show driveConfigProvider;
+import '../../../data/drive/ui/drive_import_dialog.dart';
 import '../../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
 import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
@@ -676,6 +679,17 @@ class _DataSection extends ConsumerWidget {
     if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
   }
 
+  Future<void> _importDrive(BuildContext context) async {
+    final files = await showDriveImportDialog(context);
+    if (files == null || files.isEmpty || !context.mounted) return;
+    final added = await editor.addDropped(
+      DroppedItems(
+        files: [for (final f in files) DroppedFile(name: f.name, bytes: f.bytes, mimeType: f.mimeType)],
+      ),
+    );
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
   static bool _isUrl(DataInfo d) {
     final p = d.filePath ?? '';
     return p.startsWith('http://') || p.startsWith('https://');
@@ -790,6 +804,17 @@ class _DataSection extends ConsumerWidget {
                   icon: const Icon(Icons.cloud_download_outlined),
                   label: Text(l.data_addBucket),
                   onPressed: state.isBusy ? null : () => _connectBucket(context, canLinkFolder: folders.supported),
+                ),
+              ),
+            // 운영자가 OAuth 클라이언트 ID를 넣기 전에는 숨깁니다.
+            if (kIsWeb && ref.watch(driveConfigProvider).ready)
+              Tooltip(
+                message: l.data_addDriveHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('add-drive'),
+                  icon: const Icon(Icons.add_to_drive_rounded),
+                  label: Text(l.data_addDrive),
+                  onPressed: state.isBusy ? null : () => _importDrive(context),
                 ),
               ),
             if (kIsWeb && infos.any(_isUrl))

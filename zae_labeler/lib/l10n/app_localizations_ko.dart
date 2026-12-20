@@ -2427,4 +2427,136 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bucket_regionTip => 'S3 버킷 목록의 \'AWS 리전\' 열에 있어요. 모르면 자동으로 두세요.';
+
+  @override
+  String get data_addDrive => 'Google Drive';
+
+  @override
+  String get data_addDriveHint => 'Google Drive에서 고른 파일을 가져와요';
+
+  @override
+  String get drive_title => 'Google Drive에서 가져오기';
+
+  @override
+  String get drive_intro =>
+      '이 앱은 고른 파일만 읽을 수 있어요(drive.file 권한). 폴더째 가져오려면 폴더를 열고 파일을 함께 선택하세요(Shift·Ctrl+A).';
+
+  @override
+  String get drive_pick => 'Google Drive에서 파일 고르기';
+
+  @override
+  String get drive_pickAgain => '다시 고르기';
+
+  @override
+  String drive_import(int count) {
+    return '$count개 가져오기';
+  }
+
+  @override
+  String get drive_step_config => '설정 확인';
+
+  @override
+  String get drive_step_load => 'Google 구성 요소 불러오기';
+
+  @override
+  String get drive_step_auth => 'Google 권한';
+
+  @override
+  String get drive_step_pick => '파일 고르기';
+
+  @override
+  String get drive_step_download => '내려받기';
+
+  @override
+  String get drive_ok_config => '준비됐어요';
+
+  @override
+  String get drive_ok_load => '불러왔어요';
+
+  @override
+  String get drive_ok_auth => '고른 파일을 읽을 권한을 받았어요';
+
+  @override
+  String drive_ok_pick(int count) {
+    return '$count개를 골랐어요';
+  }
+
+  @override
+  String drive_ok_download(int count) {
+    return '$count개를 내려받았어요';
+  }
+
+  @override
+  String drive_downloading(int done, int total) {
+    return '$done/$total개 내려받는 중';
+  }
+
+  @override
+  String drive_skipped(int count) {
+    return '$count개는 형식이 맞지 않거나 너무 커서 건너뜀';
+  }
+
+  @override
+  String drive_failedSome(int count) {
+    return '$count개는 내려받지 못했어요';
+  }
+
+  @override
+  String get drive_p_notConfigured =>
+      '운영자 설정이 필요해요: Google OAuth 클라이언트 ID가 아직 없어요.';
+
+  @override
+  String get drive_p_unsupported => 'Google Drive 가져오기는 웹 브라우저에서만 쓸 수 있어요.';
+
+  @override
+  String get drive_p_scriptFailed =>
+      'Google 구성 요소를 불러오지 못했어요. 인터넷 연결과 광고 차단기를 확인하세요.';
+
+  @override
+  String get drive_p_popupBlocked =>
+      '로그인 팝업이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용한 뒤 다시 고르세요.';
+
+  @override
+  String get drive_p_popupClosed => '로그인 창이 닫혔어요. \'다시 고르기\'를 누르세요.';
+
+  @override
+  String get drive_p_consentDenied =>
+      '파일 읽기 권한을 받지 못했어요. 권한 화면에서 Google Drive 항목을 체크해 주세요.';
+
+  @override
+  String get drive_p_cancelled => '파일을 고르지 않았어요.';
+
+  @override
+  String get drive_p_apiDisabled =>
+      '이 앱의 Google Drive API가 꺼져 있어요. 운영자에게 알려 주세요.';
+
+  @override
+  String get drive_p_noPermission => '권한이 없거나 만료됐어요. 권한을 다시 받아 주세요.';
+
+  @override
+  String get drive_p_notFound => '파일을 찾지 못했어요.';
+
+  @override
+  String get drive_p_network => '내려받는 중 네트워크 오류가 났어요.';
+
+  @override
+  String drive_p_noUsable(int count) {
+    return '고른 $count개 중 가져올 수 있는 파일(이미지·CSV·JSON·텍스트, 100MB 이하)이 없어요.';
+  }
+
+  @override
+  String get drive_fix_retry => '다시 불러오기';
+
+  @override
+  String get drive_fix_consent => '권한 다시 받기';
+
+  @override
+  String get drive_fix_enableApi => 'Drive API 켜기(운영자)';
+
+  @override
+  String get drive_fix_enablePicker => 'Picker API 켜기(운영자)';
+
+  @override
+  String get drive_adminHint =>
+      '운영자: Google Cloud 콘솔에서 Google Drive API와 Google Picker API를 켜고, 브라우저 API 키가 두 API를 허용하는지 확인하세요.';
 }

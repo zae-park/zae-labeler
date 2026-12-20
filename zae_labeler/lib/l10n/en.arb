@@ -1513,5 +1513,94 @@
     "bucket_guideNas_1": "In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).",
     "bucket_guideNas_2": "In that service's settings, find its address (https://host:port) and the bucket name.",
     "bucket_guideNas_3": "Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.",
-    "bucket_regionTip": "Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure."
+    "bucket_regionTip": "Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.",
+    "data_addDrive": "Google Drive",
+    "data_addDriveHint": "Import files you pick from Google Drive",
+    "drive_title": "Import from Google Drive",
+    "drive_intro": "This app can read only the files you pick (drive.file). To take a whole folder, open it and select the files together (Shift or Ctrl+A).",
+    "drive_pick": "Pick files from Google Drive",
+    "drive_pickAgain": "Pick again",
+    "drive_import": "Import {count}",
+    "@drive_import": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_step_config": "Setup",
+    "drive_step_load": "Load Google components",
+    "drive_step_auth": "Google permission",
+    "drive_step_pick": "Pick files",
+    "drive_step_download": "Download",
+    "drive_ok_config": "Ready",
+    "drive_ok_load": "Loaded",
+    "drive_ok_auth": "Allowed to read the files you pick",
+    "drive_ok_pick": "Picked {count}",
+    "@drive_ok_pick": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_ok_download": "Downloaded {count}",
+    "@drive_ok_download": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_downloading": "Downloading {done}/{total}",
+    "@drive_downloading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_skipped": "{count} skipped (unsupported type or too large)",
+    "@drive_skipped": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_failedSome": "{count} couldn't be downloaded",
+    "@drive_failedSome": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_p_notConfigured": "Needs operator setup: the Google OAuth client ID isn't set yet.",
+    "drive_p_unsupported": "Google Drive import works in a web browser only.",
+    "drive_p_scriptFailed": "Couldn't load Google components. Check your connection and ad blocker.",
+    "drive_p_popupBlocked": "The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.",
+    "drive_p_popupClosed": "The sign-in window was closed. Press “Pick again”.",
+    "drive_p_consentDenied": "Permission wasn't granted. On the permission screen, check the Google Drive item.",
+    "drive_p_cancelled": "No files were picked.",
+    "drive_p_apiDisabled": "Google Drive API is off for this app. Please tell the operator.",
+    "drive_p_noPermission": "No permission, or it expired. Grant it again.",
+    "drive_p_notFound": "File not found.",
+    "drive_p_network": "A network error occurred while downloading.",
+    "drive_p_noUsable": "None of the {count} picked files can be imported (images, CSV, JSON, text up to 100 MB).",
+    "@drive_p_noUsable": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_fix_retry": "Load again",
+    "drive_fix_consent": "Grant permission again",
+    "drive_fix_enableApi": "Turn on Drive API (operator)",
+    "drive_fix_enablePicker": "Turn on Picker API (operator)",
+    "drive_adminHint": "Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both."
 }

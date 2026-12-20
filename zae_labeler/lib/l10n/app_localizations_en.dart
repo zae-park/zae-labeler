@@ -2532,4 +2532,139 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bucket_regionTip =>
       'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.';
+
+  @override
+  String get data_addDrive => 'Google Drive';
+
+  @override
+  String get data_addDriveHint => 'Import files you pick from Google Drive';
+
+  @override
+  String get drive_title => 'Import from Google Drive';
+
+  @override
+  String get drive_intro =>
+      'This app can read only the files you pick (drive.file). To take a whole folder, open it and select the files together (Shift or Ctrl+A).';
+
+  @override
+  String get drive_pick => 'Pick files from Google Drive';
+
+  @override
+  String get drive_pickAgain => 'Pick again';
+
+  @override
+  String drive_import(int count) {
+    return 'Import $count';
+  }
+
+  @override
+  String get drive_step_config => 'Setup';
+
+  @override
+  String get drive_step_load => 'Load Google components';
+
+  @override
+  String get drive_step_auth => 'Google permission';
+
+  @override
+  String get drive_step_pick => 'Pick files';
+
+  @override
+  String get drive_step_download => 'Download';
+
+  @override
+  String get drive_ok_config => 'Ready';
+
+  @override
+  String get drive_ok_load => 'Loaded';
+
+  @override
+  String get drive_ok_auth => 'Allowed to read the files you pick';
+
+  @override
+  String drive_ok_pick(int count) {
+    return 'Picked $count';
+  }
+
+  @override
+  String drive_ok_download(int count) {
+    return 'Downloaded $count';
+  }
+
+  @override
+  String drive_downloading(int done, int total) {
+    return 'Downloading $done/$total';
+  }
+
+  @override
+  String drive_skipped(int count) {
+    return '$count skipped (unsupported type or too large)';
+  }
+
+  @override
+  String drive_failedSome(int count) {
+    return '$count couldn\'t be downloaded';
+  }
+
+  @override
+  String get drive_p_notConfigured =>
+      'Needs operator setup: the Google OAuth client ID isn\'t set yet.';
+
+  @override
+  String get drive_p_unsupported =>
+      'Google Drive import works in a web browser only.';
+
+  @override
+  String get drive_p_scriptFailed =>
+      'Couldn\'t load Google components. Check your connection and ad blocker.';
+
+  @override
+  String get drive_p_popupBlocked =>
+      'The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.';
+
+  @override
+  String get drive_p_popupClosed =>
+      'The sign-in window was closed. Press “Pick again”.';
+
+  @override
+  String get drive_p_consentDenied =>
+      'Permission wasn\'t granted. On the permission screen, check the Google Drive item.';
+
+  @override
+  String get drive_p_cancelled => 'No files were picked.';
+
+  @override
+  String get drive_p_apiDisabled =>
+      'Google Drive API is off for this app. Please tell the operator.';
+
+  @override
+  String get drive_p_noPermission =>
+      'No permission, or it expired. Grant it again.';
+
+  @override
+  String get drive_p_notFound => 'File not found.';
+
+  @override
+  String get drive_p_network => 'A network error occurred while downloading.';
+
+  @override
+  String drive_p_noUsable(int count) {
+    return 'None of the $count picked files can be imported (images, CSV, JSON, text up to 100 MB).';
+  }
+
+  @override
+  String get drive_fix_retry => 'Load again';
+
+  @override
+  String get drive_fix_consent => 'Grant permission again';
+
+  @override
+  String get drive_fix_enableApi => 'Turn on Drive API (operator)';
+
+  @override
+  String get drive_fix_enablePicker => 'Turn on Picker API (operator)';
+
+  @override
+  String get drive_adminHint =>
+      'Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.';
 }

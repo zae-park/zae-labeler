@@ -4235,6 +4235,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.'**
   String get bucket_regionTip;
+
+  /// No description provided for @data_addDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive'**
+  String get data_addDrive;
+
+  /// No description provided for @data_addDriveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Import files you pick from Google Drive'**
+  String get data_addDriveHint;
+
+  /// No description provided for @drive_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Google Drive'**
+  String get drive_title;
+
+  /// No description provided for @drive_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'This app can read only the files you pick (drive.file). To take a whole folder, open it and select the files together (Shift or Ctrl+A).'**
+  String get drive_intro;
+
+  /// No description provided for @drive_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick files from Google Drive'**
+  String get drive_pick;
+
+  /// No description provided for @drive_pickAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick again'**
+  String get drive_pickAgain;
+
+  /// No description provided for @drive_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count}'**
+  String drive_import(int count);
+
+  /// No description provided for @drive_step_config.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get drive_step_config;
+
+  /// No description provided for @drive_step_load.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Google components'**
+  String get drive_step_load;
+
+  /// No description provided for @drive_step_auth.
+  ///
+  /// In en, this message translates to:
+  /// **'Google permission'**
+  String get drive_step_auth;
+
+  /// No description provided for @drive_step_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick files'**
+  String get drive_step_pick;
+
+  /// No description provided for @drive_step_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get drive_step_download;
+
+  /// No description provided for @drive_ok_config.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get drive_ok_config;
+
+  /// No description provided for @drive_ok_load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded'**
+  String get drive_ok_load;
+
+  /// No description provided for @drive_ok_auth.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed to read the files you pick'**
+  String get drive_ok_auth;
+
+  /// No description provided for @drive_ok_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked {count}'**
+  String drive_ok_pick(int count);
+
+  /// No description provided for @drive_ok_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded {count}'**
+  String drive_ok_download(int count);
+
+  /// No description provided for @drive_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {done}/{total}'**
+  String drive_downloading(int done, int total);
+
+  /// No description provided for @drive_skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped (unsupported type or too large)'**
+  String drive_skipped(int count);
+
+  /// No description provided for @drive_failedSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} couldn\'t be downloaded'**
+  String drive_failedSome(int count);
+
+  /// No description provided for @drive_p_notConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs operator setup: the Google OAuth client ID isn\'t set yet.'**
+  String get drive_p_notConfigured;
+
+  /// No description provided for @drive_p_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive import works in a web browser only.'**
+  String get drive_p_unsupported;
+
+  /// No description provided for @drive_p_scriptFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load Google components. Check your connection and ad blocker.'**
+  String get drive_p_scriptFailed;
+
+  /// No description provided for @drive_p_popupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.'**
+  String get drive_p_popupBlocked;
+
+  /// No description provided for @drive_p_popupClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in window was closed. Press “Pick again”.'**
+  String get drive_p_popupClosed;
+
+  /// No description provided for @drive_p_consentDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission wasn\'t granted. On the permission screen, check the Google Drive item.'**
+  String get drive_p_consentDenied;
+
+  /// No description provided for @drive_p_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'No files were picked.'**
+  String get drive_p_cancelled;
+
+  /// No description provided for @drive_p_apiDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive API is off for this app. Please tell the operator.'**
+  String get drive_p_apiDisabled;
+
+  /// No description provided for @drive_p_noPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission, or it expired. Grant it again.'**
+  String get drive_p_noPermission;
+
+  /// No description provided for @drive_p_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'File not found.'**
+  String get drive_p_notFound;
+
+  /// No description provided for @drive_p_network.
+  ///
+  /// In en, this message translates to:
+  /// **'A network error occurred while downloading.'**
+  String get drive_p_network;
+
+  /// No description provided for @drive_p_noUsable.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the {count} picked files can be imported (images, CSV, JSON, text up to 100 MB).'**
+  String drive_p_noUsable(int count);
+
+  /// No description provided for @drive_fix_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Load again'**
+  String get drive_fix_retry;
+
+  /// No description provided for @drive_fix_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant permission again'**
+  String get drive_fix_consent;
+
+  /// No description provided for @drive_fix_enableApi.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Drive API (operator)'**
+  String get drive_fix_enableApi;
+
+  /// No description provided for @drive_fix_enablePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Picker API (operator)'**
+  String get drive_fix_enablePicker;
+
+  /// No description provided for @drive_adminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.'**
+  String get drive_adminHint;
 }
 
 class _AppLocalizationsDelegate
