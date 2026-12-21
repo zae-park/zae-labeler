@@ -4801,6 +4801,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One class per label.'**
   String get taxo_fixed;
+
+  /// No description provided for @mode_timeSeriesSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Time-series ranges'**
+  String get mode_timeSeriesSpan;
+
+  /// No description provided for @mode_desc_timeSeriesSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.'**
+  String get mode_desc_timeSeriesSpan;
+
+  /// No description provided for @timeSpan_notSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is not a time series. Time-range labeling works with .csv files.'**
+  String get timeSpan_notSeries;
+
+  /// No description provided for @timeSpan_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.'**
+  String get timeSpan_hint;
+
+  /// No description provided for @timeSpan_inputHintTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across the chart to mark a range. Tap a range to select it.'**
+  String get timeSpan_inputHintTouch;
+
+  /// No description provided for @timeSpan_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete range'**
+  String get timeSpan_delete;
+
+  /// No description provided for @timeSpan_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear ranges'**
+  String get timeSpan_clear;
+
+  /// No description provided for @timeSpan_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every range on this item?'**
+  String get timeSpan_clearConfirm;
+
+  /// No description provided for @timeSpan_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No ranges yet} =1{1 range} other{{count} ranges}}'**
+  String timeSpan_count(int count);
+
+  /// No description provided for @timeSpan_samples.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} samples'**
+  String timeSpan_samples(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

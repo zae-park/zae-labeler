@@ -2642,4 +2642,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get taxo_fixed => 'One class per label.';
+
+  @override
+  String get mode_timeSeriesSpan => 'Time-series ranges';
+
+  @override
+  String get mode_desc_timeSeriesSpan => 'Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.';
+
+  @override
+  String get timeSpan_notSeries => 'This item is not a time series. Time-range labeling works with .csv files.';
+
+  @override
+  String get timeSpan_hint =>
+      'Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.';
+
+  @override
+  String get timeSpan_inputHintTouch => 'Drag across the chart to mark a range. Tap a range to select it.';
+
+  @override
+  String get timeSpan_delete => 'Delete range';
+
+  @override
+  String get timeSpan_clear => 'Clear ranges';
+
+  @override
+  String get timeSpan_clearConfirm => 'Remove every range on this item?';
+
+  @override
+  String timeSpan_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ranges', one: '1 range', zero: 'No ranges yet');
+    return '$_temp0';
+  }
+
+  @override
+  String timeSpan_samples(int count) {
+    return '$count samples';
+  }
 }

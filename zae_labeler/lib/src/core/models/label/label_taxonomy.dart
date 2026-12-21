@@ -104,6 +104,7 @@ extension LabelingModeTaxonomy on LabelingMode {
     LabelingMode.polygon => const LabelTaxonomy(LabelKind.polygon, ClassCardinality.exclusive),
     LabelingMode.keypoint => const LabelTaxonomy(LabelKind.point, ClassCardinality.exclusive),
     LabelingMode.textSpan => const LabelTaxonomy(LabelKind.textSpan, ClassCardinality.exclusive),
+    LabelingMode.timeSeriesSpan => const LabelTaxonomy(LabelKind.timeSpan, ClassCardinality.exclusive),
   };
 }
 

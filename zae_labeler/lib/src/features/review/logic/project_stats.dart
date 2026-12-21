@@ -109,6 +109,13 @@ Map<String, int> classCountsOf(LabelModel? m) {
         if (s.indices.isNotEmpty) s.classLabel: s.indices.length,
     };
   }
+  if (m is TimeSpanLabelModel) {
+    final out = <String, int>{};
+    for (final s in m.spans) {
+      out[s.classLabel] = (out[s.classLabel] ?? 0) + 1;
+    }
+    return out;
+  }
   if (m is BoundingBoxLabelModel) {
     final out = <String, int>{};
     for (final b in m.boxes) {

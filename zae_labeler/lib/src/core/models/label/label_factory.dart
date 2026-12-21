@@ -8,6 +8,7 @@ import 'bounding_box_label_model.dart';
 import 'polygon_label_model.dart';
 import 'keypoint_label_model.dart';
 import 'text_span_label_model.dart';
+import 'time_span_label_model.dart';
 
 /// LabelModelFactory
 /// - 새 라벨 인스턴스 생성(프로젝트 모드 기준)
@@ -33,6 +34,8 @@ abstract class LabelModelFactory {
         return KeypointLabelModel(dataId: dataId, labeledAt: now, label: const []);
       case LabelingMode.textSpan:
         return TextSpanLabelModel(dataId: dataId, labeledAt: now, label: const []);
+      case LabelingMode.timeSeriesSpan:
+        return TimeSpanLabelModel(dataId: dataId, labeledAt: now, label: const []);
     }
   }
 
@@ -56,6 +59,8 @@ abstract class LabelModelFactory {
         return KeypointLabelModel;
       case LabelingMode.textSpan:
         return TextSpanLabelModel;
+      case LabelingMode.timeSeriesSpan:
+        return TimeSpanLabelModel;
     }
   }
 }

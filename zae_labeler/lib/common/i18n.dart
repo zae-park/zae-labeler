@@ -20,6 +20,7 @@ extension LabelingModeL10n on LabelingMode {
     LabelingMode.polygon => l.mode_polygon,
     LabelingMode.keypoint => l.mode_keypoint,
     LabelingMode.textSpan => l.mode_textSpan,
+    LabelingMode.timeSeriesSpan => l.mode_timeSeriesSpan,
   };
 
   String description(AppLocalizations l) => switch (this) {
@@ -32,5 +33,6 @@ extension LabelingModeL10n on LabelingMode {
     LabelingMode.polygon => l.mode_desc_polygon,
     LabelingMode.keypoint => l.mode_desc_keypoint,
     LabelingMode.textSpan => l.mode_desc_textSpan,
+    LabelingMode.timeSeriesSpan => l.mode_desc_timeSeriesSpan,
   };
 }

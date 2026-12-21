@@ -564,6 +564,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
       LabelingMode.boundingBox,
       LabelingMode.polygon,
       LabelingMode.keypoint,
+      LabelingMode.timeSeriesSpan,
     }.contains(widget.state.project.mode);
     final keypoint = widget.state.project.mode == LabelingMode.keypoint;
 
@@ -628,8 +629,13 @@ class _ClassesSectionState extends State<_ClassesSection> {
 }
 
 /// 폴더·파일 이름으로 클래스를 정하기 어려운 모드(쌍 비교, 점 이름, 대상 하나)는 후보를 보이지 않습니다.
-bool _suggestable(LabelingMode mode) =>
-    !const {LabelingMode.crossClassification, LabelingMode.keypoint, LabelingMode.singleClassSegmentation, LabelingMode.textSpan}.contains(mode);
+bool _suggestable(LabelingMode mode) => !const {
+  LabelingMode.crossClassification,
+  LabelingMode.keypoint,
+  LabelingMode.singleClassSegmentation,
+  LabelingMode.textSpan,
+  LabelingMode.timeSeriesSpan,
+}.contains(mode);
 
 /// 데이터에서 찾은 클래스 후보. 데이터가 없으면 먼저 넣으라고 안내합니다.
 class _SuggestionPanel extends StatelessWidget {

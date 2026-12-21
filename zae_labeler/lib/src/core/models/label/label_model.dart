@@ -9,5 +9,6 @@ export 'bounding_box_label_model.dart';
 export 'polygon_label_model.dart';
 export 'keypoint_label_model.dart';
 export 'text_span_label_model.dart';
+export 'time_span_label_model.dart';
 export 'label_factory.dart';
 export 'label_model_converter.dart';

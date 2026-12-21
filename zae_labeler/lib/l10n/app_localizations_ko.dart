@@ -2617,4 +2617,39 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get taxo_fixed => '라벨마다 클래스 하나.';
+
+  @override
+  String get mode_timeSeriesSpan => '시계열 구간';
+
+  @override
+  String get mode_desc_timeSeriesSpan => '시계열(.csv) 그래프를 끌어 구간(이벤트·이상·동작)에 클래스를 붙여요.';
+
+  @override
+  String get timeSpan_notSeries => '시계열 파일이 아니에요. 시계열 구간 라벨링은 .csv 파일에서 쓸 수 있어요.';
+
+  @override
+  String get timeSpan_hint => '그래프를 끌어 고른 클래스로 구간을 표시하세요(1–9로 클래스 선택). 구간을 누르면 골라지고, 다른 클래스를 누르면 바뀌며, Delete로 지웁니다.';
+
+  @override
+  String get timeSpan_inputHintTouch => '그래프를 끌어 구간을 표시하세요. 구간을 누르면 골라져요.';
+
+  @override
+  String get timeSpan_delete => '구간 지우기';
+
+  @override
+  String get timeSpan_clear => '구간 모두 지우기';
+
+  @override
+  String get timeSpan_clearConfirm => '이 항목의 구간을 모두 지울까요?';
+
+  @override
+  String timeSpan_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '구간 $count개', zero: '구간 없음');
+    return '$_temp0';
+  }
+
+  @override
+  String timeSpan_samples(int count) {
+    return '샘플 $count개';
+  }
 }
