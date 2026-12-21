@@ -1,7 +1,7 @@
 // lib/src/features/sync/label_conflict.dart
 //
-// 같은 항목을 두 사람이 마지막 동기화 이후 서로 다르게 라벨링한 경우(충돌).
-// 동기화는 그대로 나중 값이 이기도록 합치고, 진 쪽 값을 여기 남겨 사용자가 고를 수 있게 합니다.
+// 같은 항목을 두 사람이 마지막 동기화 이후 서로 다르게 라벨링한 경우(충돌), 또는 이중 라벨링 표본의 두 라벨.
+// 공동 작업에서는 서버 값을 두고 이 기록을 "의견 불일치"로 공유합니다(collab/dispute_service.dart).
 import 'package:flutter/foundation.dart';
 
 @immutable
@@ -19,7 +19,10 @@ class LabelConflict {
 
   final DateTime detectedAt;
 
-  const LabelConflict({required this.dataId, required this.mine, required this.theirs, required this.by, required this.detectedAt});
+  /// 이중 라벨링 표본에서 두 번째 라벨이 들어온 것(같아도 기록)
+  final bool check;
+
+  const LabelConflict({required this.dataId, required this.mine, required this.theirs, required this.by, required this.detectedAt, this.check = false});
 
   static DateTime _at(Map<String, dynamic> e) => DateTime.tryParse('${e['labeled_at']}') ?? DateTime.fromMillisecondsSinceEpoch(0);
 

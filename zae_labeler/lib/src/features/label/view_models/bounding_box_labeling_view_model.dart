@@ -7,7 +7,7 @@ import 'labeling_view_model.dart';
 /// - 라벨의 단일 소스는 현재 데이터의 상자 목록([boxes]). 좌표는 이미지 대비 비율(0~1).
 /// - 끌기 도중의 미리보기는 화면이 들고 있고, 손을 떼면 [addBox]/[updateBox]로 한 번 저장합니다.
 /// - 실행 취소/다시 실행은 항목마다(옮기면 비움).
-class BoundingBoxLabelingViewModel extends LabelingViewModel {
+class BoundingBoxLabelingViewModel extends LabelingViewModel implements MarkTagging {
   BoundingBoxLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   /// 이보다 작은 상자(비율)는 실수로 보고 만들지 않습니다.
@@ -127,5 +127,24 @@ class BoundingBoxLabelingViewModel extends LabelingViewModel {
     _undo.add(boxes);
     _redo.clear();
     await applyInput(next);
+  }
+
+  // ── 태그 ──
+
+  @override
+  List<String> get tagVocabulary => project.tags;
+
+  @override
+  List<String>? get selectedMarkTags {
+    final i = selectedBox;
+    return i == null ? null : boxes[i].tags;
+  }
+
+  @override
+  Future<void> toggleSelectedTag(String tag) async {
+    final i = selectedBox;
+    if (i == null || !project.tags.contains(tag)) return;
+    final t = toggleTag(boxes[i].tags, tag);
+    await _apply([for (var k = 0; k < boxes.length; k++) k == i ? boxes[k].copyWith(tags: t) : boxes[k]]);
   }
 }

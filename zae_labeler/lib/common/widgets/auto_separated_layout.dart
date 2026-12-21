@@ -24,11 +24,7 @@ class AutoSeparatedColumn extends StatelessWidget {
       }
     }
 
-    return Column(
-      mainAxisAlignment: mainAxisAlignment,
-      crossAxisAlignment: crossAxisAlignment,
-      children: separated,
-    );
+    return Column(mainAxisAlignment: mainAxisAlignment, crossAxisAlignment: crossAxisAlignment, children: separated);
   }
 }
 
@@ -56,10 +52,6 @@ class AutoSeparatedRow extends StatelessWidget {
       }
     }
 
-    return Row(
-      mainAxisAlignment: mainAxisAlignment,
-      crossAxisAlignment: crossAxisAlignment,
-      children: separated,
-    );
+    return Row(mainAxisAlignment: mainAxisAlignment, crossAxisAlignment: crossAxisAlignment, children: separated);
   }
 }

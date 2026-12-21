@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 
 import 'base_label_model.dart';
 import 'label_types.dart';
+import 'mark_tags.dart';
 
 /// 점 하나(비율 좌표).
 @immutable
@@ -44,7 +45,10 @@ class PolygonShape {
   final String classLabel;
   final List<NormPoint> points;
 
-  const PolygonShape({required this.classLabel, required this.points});
+  /// 태그(속성). 프로젝트 태그 목록 중 여러 개.
+  final List<String> tags;
+
+  const PolygonShape({required this.classLabel, required this.points, this.tags = const []});
 
   static const minPoints = 3;
 
@@ -94,12 +98,13 @@ class PolygonShape {
 
   PolygonShape withPoint(int index, NormPoint p) => copyWith(points: [for (var i = 0; i < points.length; i++) i == index ? p : points[i]]);
 
-  PolygonShape copyWith({String? classLabel, List<NormPoint>? points}) =>
-      PolygonShape(classLabel: classLabel ?? this.classLabel, points: List.unmodifiable(points ?? this.points));
+  PolygonShape copyWith({String? classLabel, List<NormPoint>? points, List<String>? tags}) =>
+      PolygonShape(classLabel: classLabel ?? this.classLabel, points: List.unmodifiable(points ?? this.points), tags: tags ?? this.tags);
 
   Map<String, dynamic> toJson() => {
     'class': classLabel,
     'points': [for (final p in points) p.toJson()],
+    if (tags.isNotEmpty) 'tags': tags,
   };
 
   static PolygonShape? fromJson(Object? j) {
@@ -109,14 +114,14 @@ class PolygonShape {
     if (c is! String || raw is! List) return null;
     final pts = [for (final e in raw) ?NormPoint.fromJson(e)];
     if (pts.length != raw.length) return null;
-    return PolygonShape(classLabel: c, points: List.unmodifiable(pts));
+    return PolygonShape(classLabel: c, points: List.unmodifiable(pts), tags: readTags(j['tags']));
   }
 
   @override
-  bool operator ==(Object other) => other is PolygonShape && other.classLabel == classLabel && listEquals(other.points, points);
+  bool operator ==(Object other) => other is PolygonShape && other.classLabel == classLabel && listEquals(other.points, points) && sameTags(other.tags, tags);
 
   @override
-  int get hashCode => Object.hash(classLabel, Object.hashAll(points));
+  int get hashCode => Object.hash(classLabel, Object.hashAll(points), Object.hashAll(tags));
 
   @override
   String toString() => 'PolygonShape($classLabel, ${points.length} points)';

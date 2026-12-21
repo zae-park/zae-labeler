@@ -15,6 +15,7 @@ import '../../../core/models/project/project_model.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/ui/account_actions.dart';
 import '../../project/providers/project_providers.dart';
+import '../../sync/cloud_sync_provider.dart';
 import '../collab_providers.dart';
 import '../app_features.dart';
 import 'collab_setup_sheet.dart';
@@ -22,6 +23,7 @@ import '../shared_project.dart';
 
 String roleLabel(AppLocalizations l, SharedRole r) => switch (r) {
   SharedRole.owner => l.collab_roleOwner,
+  SharedRole.reviewer => l.collab_roleReviewer,
   SharedRole.editor => l.collab_roleEditor,
   SharedRole.viewer => l.collab_roleViewer,
 };
@@ -48,6 +50,10 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
   String? _link;
 
   Project get project => widget.project;
+
+  /// 이중 라벨링 비율(목록의 최신 프로젝트 기준)
+  int get _doubleCheck =>
+      ref.watch(projectListProvider.select((v) => v.value?.where((p) => p.id == project.id).firstOrNull?.doubleCheck)) ?? project.doubleCheck;
   CollabController get _collab => ref.read(collabControllerProvider);
 
   Future<void> _guard(Future<void> Function() job) async {
@@ -179,6 +185,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
                       icon: const Icon(Icons.more_horiz_rounded),
                       onSelected: (a) => _memberAction(m, a),
                       itemBuilder: (_) => [
+                        CheckedPopupMenuItem(value: 'reviewer', checked: m.role == SharedRole.reviewer, child: Text(l.collab_roleReviewer)),
                         CheckedPopupMenuItem(value: 'editor', checked: m.role == SharedRole.editor, child: Text(l.collab_roleEditor)),
                         CheckedPopupMenuItem(value: 'viewer', checked: m.role == SharedRole.viewer, child: Text(l.collab_roleViewer)),
                         const PopupMenuDivider(),
@@ -203,6 +210,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
               children: [
                 SegmentedButton<SharedRole>(
                   segments: [
+                    ButtonSegment(value: SharedRole.reviewer, label: Text(l.collab_roleReviewer), icon: const Icon(Icons.gavel_rounded)),
                     ButtonSegment(value: SharedRole.editor, label: Text(l.collab_roleEditor), icon: const Icon(Icons.edit_rounded)),
                     ButtonSegment(value: SharedRole.viewer, label: Text(l.collab_roleViewer), icon: const Icon(Icons.visibility_outlined)),
                   ],
@@ -247,6 +255,14 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
             ),
           ],
           if (myRole == SharedRole.viewer) ...[const SizedBox(height: 8), _Point(icon: Icons.visibility_outlined, text: l.collab_viewerNote)],
+          if (myRole == SharedRole.reviewer) ...[const SizedBox(height: 8), _Point(icon: Icons.gavel_rounded, text: l.collab_reviewerNote)],
+          if (owner) ...[const SizedBox(height: 8), _Point(icon: Icons.call_split_rounded, text: l.collab_disputeNote)],
+          if (owner)
+            _DoubleCheckSetting(projectId: project.id)
+          else if (_doubleCheck > 0) ...[
+            const SizedBox(height: 8),
+            _Point(icon: Icons.visibility_off_outlined, text: l.collab_doubleCheckOn(_doubleCheck)),
+          ],
           const Divider(height: 24),
           _Point(icon: Icons.folder_shared_outlined, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           Align(
@@ -419,5 +435,55 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
     }
   } catch (e) {
     if (context.mounted) GlobalAlertManager.show(context, l.collab_failed('$e'), type: AlertType.error);
+  }
+}
+
+/// 소유자: 블라인드 이중 라벨링 비율. 프로젝트 정보로 저장돼 모든 멤버에게 퍼집니다.
+class _DoubleCheckSetting extends ConsumerWidget {
+  final String projectId;
+  const _DoubleCheckSetting({required this.projectId});
+
+  static const choices = [0, 10, 20, 50, 100];
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final p = ref.watch(projectListProvider.select((v) => v.value?.where((p) => p.id == projectId).firstOrNull));
+    if (p == null) return const SizedBox.shrink();
+    final value = choices.contains(p.doubleCheck) ? p.doubleCheck : choices.lastWhere((c) => c <= p.doubleCheck, orElse: () => 0);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.collab_doubleCheck, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 4),
+          Text(l.collab_doubleCheckHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              for (final c in choices)
+                ChoiceChip(
+                  key: ValueKey('collab-double-check-$c'),
+                  label: Text(c == 0 ? l.collab_doubleCheckOff : '$c%'),
+                  selected: value == c,
+                  onSelected: (_) async {
+                    if (c == p.doubleCheck) return;
+                    await ref.read(projectListProvider.notifier).upsert(p.copyWith(doubleCheck: c));
+                    try {
+                      await ref.read(cloudSyncProvider.notifier).syncProject(projectId);
+                    } catch (_) {
+                      // 동기화를 쓸 수 없는 환경(테스트 등): 다음 동기화 때 올라갑니다.
+                    }
+                  },
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -8,11 +8,13 @@ List<CrossDataPair> generateCrossPairs(List<String> dataIds) {
 
   for (int i = 0; i < dataIds.length; i++) {
     for (int j = i + 1; j < dataIds.length; j++) {
-      pairs.add(CrossDataPair(
-        sourceId: dataIds[i],
-        targetId: dataIds[j],
-        relation: '', // 초기에는 관계 미지정
-      ));
+      pairs.add(
+        CrossDataPair(
+          sourceId: dataIds[i],
+          targetId: dataIds[j],
+          relation: '', // 초기에는 관계 미지정
+        ),
+      );
     }
   }
 

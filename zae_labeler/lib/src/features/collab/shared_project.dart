@@ -5,12 +5,18 @@ import 'package:flutter/foundation.dart';
 
 enum SharedRole {
   owner,
+
+  /// 검수자: 편집자처럼 라벨링하고, 의견 불일치를 확정합니다.
+  reviewer,
   editor,
   viewer;
 
   static SharedRole? parse(Object? v) => SharedRole.values.where((r) => r.name == v).firstOrNull;
 
   bool get canEdit => this != SharedRole.viewer;
+
+  /// 의견 불일치를 확정할 수 있는지(소유자·검수자)
+  bool get canResolve => this == SharedRole.owner || this == SharedRole.reviewer;
 }
 
 @immutable
@@ -54,7 +60,7 @@ class SharedProjectMeta {
 
   int get memberCount => roles.length;
 
-  /// 소유자 → 편집자 → 보기 순, 같은 권한은 이름순.
+  /// 소유자 → 검수자 → 편집자 → 보기 순, 같은 권한은 이름순.
   List<SharedMember> get members {
     final list = [for (final e in roles.entries) SharedMember(uid: e.key, name: names[e.key] ?? '', role: e.value, labels: labelCounts[e.key] ?? 0)];
     list.sort((a, b) => a.role.index != b.role.index ? a.role.index.compareTo(b.role.index) : a.name.compareTo(b.name));

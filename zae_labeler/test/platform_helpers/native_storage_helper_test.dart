@@ -37,9 +37,6 @@ void main() {
   test('readDataBytes throws if filePath is missing', () async {
     final info = DataInfo(id: 'n2', fileName: 'missing.bin');
     final helper = StorageHelperImpl();
-    expect(
-      () => helper.readDataBytes(info),
-      throwsA(isA<ArgumentError>()),
-    );
+    expect(() => helper.readDataBytes(info), throwsA(isA<ArgumentError>()));
   });
 }

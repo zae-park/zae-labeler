@@ -5,12 +5,7 @@ import 'package:zae_labeler/src/core/models/project/project_model.dart';
 void main() {
   group('Project model', () {
     test('serialization round-trip', () {
-      const project = Project(
-        id: 'abc-123',
-        name: 'My Project',
-        mode: LabelingMode.singleClassification,
-        classes: ['A', 'B'],
-      );
+      const project = Project(id: 'abc-123', name: 'My Project', mode: LabelingMode.singleClassification, classes: ['A', 'B']);
 
       final json = project.toJson();
       final restored = Project.fromJson(json);

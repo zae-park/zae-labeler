@@ -27,7 +27,7 @@ String autoLabelModelName(String id) => switch (id) {
 };
 
 bool autoLabelSupportsMode(LabelingMode mode) => switch (mode) {
-  LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => false,
+  LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation || LabelingMode.timeSeriesSpan => false,
   _ => true,
 };
 
@@ -193,7 +193,7 @@ class ClaudeLabeler {
       'Tag every mention in the text that belongs to one of the classes. For each mention give its class and the exact words, '
           'copied character for character from the text. If the same words appear more than once, set occurrence to which appearance '
           'you mean (1 = first); otherwise use 1. Return an empty list if there is nothing to tag.',
-    LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => throw UnsupportedError('segmentation'),
+    LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation || LabelingMode.timeSeriesSpan => throw UnsupportedError(p.mode.name),
   };
 
   /// 모드별 응답 스키마. 클래스는 enum으로 묶어 목록 밖의 값이 나오지 않게 합니다.
@@ -256,7 +256,7 @@ class ClaudeLabeler {
           }),
         },
       }),
-      LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => throw UnsupportedError('segmentation'),
+      LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation || LabelingMode.timeSeriesSpan => throw UnsupportedError(p.mode.name),
     };
   }
 

@@ -3,6 +3,8 @@
 // 로컬(항상 먼저 저장) ↔ 클라우드 동기화.
 //
 // - 라벨 충돌: 같은 항목이면 **나중에 라벨링한 값**(labeled_at)이 이깁니다. 같으면 원격을 둡니다(쓰기 절약).
+//   공동 작업([heldOf]가 있음)에서는 멤버끼리 다르게 고친 항목을 **서버에 먼저 올라간 값**으로 두고,
+//   나중 값은 [onConflicts]로 넘겨 "의견 불일치"로 기록합니다. 검수 대기 중인 항목도 서버 값을 유지합니다.
 // - 라벨을 모두 지운 프로젝트(모드 변경 등): 지운 시각보다 오래된 원격 라벨은 지워진 것으로 봅니다.
 // - 프로젝트 정보: 이 기기에서 바꿨으면 올리고, 아니면 원격 내용을 받습니다.
 // - 쓰기: 원격 묶음과 내용이 달라진 묶음만 씁니다(묶음 하나에 라벨 수백 개).
@@ -54,6 +56,7 @@ class CloudSyncEngine {
     this.authorOf,
     this.me,
     this.onConflicts,
+    this.heldOf,
   }) : _clock = clock ?? DateTime.now;
 
   /// 동기화가 직접 쓰는 로컬 저장소(변경 기록 없이). 앱 코드는 [SyncTrackingStorageHelper]를 씁니다.
@@ -76,6 +79,11 @@ class CloudSyncEngine {
 
   /// 이번 동기화에서 찾은 충돌(프로젝트마다 한 번, 없으면 부르지 않음).
   final Future<void> Function(String projectId, List<LabelConflict> conflicts)? onConflicts;
+
+  /// 의견 불일치 기록(공동 작업): [open]은 검수 대기 중인 항목, [recorded]는 기록이 있는 모든 항목.
+  /// 있으면 충돌·검수 대기 항목은 서버 값을 유지하고, 이중 라벨링 표본은 서로의 라벨을 숨깁니다.
+  /// 원격에 프로젝트가 있을 때 프로젝트마다 한 번 부릅니다.
+  final Future<({Set<String> open, Set<String> recorded})> Function(String projectId)? heldOf;
 
   bool _mine(String id) => handles?.call(id) ?? true;
 
@@ -253,17 +261,40 @@ class CloudSyncEngine {
     final merged = <String, Map<String, dynamic>>{};
     final base = tracker.syncedAt[pid];
     final conflicts = <LabelConflict>[];
+    final firstWins = heldOf != null;
+    final rec = (rp != null && firstWins) ? await heldOf!(pid) : (open: const <String>{}, recorded: const <String>{});
+    final held = rec.open;
+    // 이중 라벨링 표본 중 아직 다른 사람 라벨만 있는 항목: 내가 라벨링할 때까지 이 기기에 받지 않음(블라인드)
+    final blind = <String>{};
+    // 이 기기에서 라벨을 고치지 않았으면 충돌도 없습니다(받은 라벨의 시각이 이 기기 시계보다 앞서도).
+    final editedHere = tracker.dirty.contains(pid);
     for (final id in {...localEntries.keys, ...remoteEntries.keys}) {
       final l = localEntries[id];
       final r = remoteEntries[id];
       merged[id] = (l == null || (r != null && !_at(l).isAfter(_at(r)))) ? r! : l;
-      // 충돌: 지난 동기화 뒤에 나도, 다른 멤버도 이 항목을 다르게 고침
-      if (base != null && canWrite && onConflicts != null && l != null && r != null && _at(l).isAfter(base) && _at(r).isAfter(base)) {
+      if (firstWins && canWrite && r != null && project.isCheckItem(id) && !rec.recorded.contains(id)) {
         final who = authorOf?.call(pid, id);
-        if (who != null && who != me && _canon(l['label_data']) != _canon(r['label_data'])) {
-          conflicts.add(LabelConflict(dataId: id, mine: l, theirs: r, by: who, detectedAt: _clock()));
+        if (who != null && who != me) {
+          if (l == null) {
+            blind.add(id);
+            continue;
+          }
+          // 두 번째 라벨: 같든 다르든 기록하고, 다르면 서버 값을 둠
+          if (editedHere && onConflicts != null && base != null && _at(l).isAfter(base)) {
+            conflicts.add(LabelConflict(dataId: id, mine: l, theirs: r, by: who, detectedAt: _clock(), check: true));
+            merged[id] = r;
+            continue;
+          }
         }
       }
+      if (base == null || !editedHere || !canWrite || onConflicts == null || l == null || r == null || !_at(l).isAfter(base)) continue;
+      if (_canon(l['label_data']) == _canon(r['label_data'])) continue;
+      final who = authorOf?.call(pid, id);
+      // 충돌: 지난 동기화 뒤에 나도, 다른 멤버도 이 항목을 다르게 고침 / 검수 대기 중인 항목을 고침
+      final conflict = held.contains(id) || (_at(r).isAfter(base) && who != null && who != me);
+      if (!conflict) continue;
+      conflicts.add(LabelConflict(dataId: id, mine: l, theirs: r, by: who ?? '', detectedAt: _clock()));
+      if (firstWins) merged[id] = r;
     }
     if (conflicts.isNotEmpty) await onConflicts!(pid, conflicts);
 
@@ -276,6 +307,7 @@ class CloudSyncEngine {
 
     // 원격이 더 새로운 라벨 → 로컬에 저장
     for (final e in merged.entries) {
+      if (blind.contains(e.key)) continue;
       final l = localEntries[e.key];
       if (l != null && _canon(l) == _canon(e.value)) continue;
       final m = modelOf(e.value, project.mode);

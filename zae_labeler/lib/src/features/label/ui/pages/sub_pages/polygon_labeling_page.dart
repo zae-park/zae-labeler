@@ -6,6 +6,7 @@ import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/polygon_labeling_view_model.dart';
+import '../../widgets/mark_tag_strip.dart';
 import '../../widgets/polygon_canvas.dart';
 import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
@@ -141,6 +142,7 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
       mainAxisSize: MainAxisSize.min,
       children: [
         classChips,
+        MarkTagStrip(vm: vm, wide: wide),
         const SizedBox(height: 8),
         Text('${l.polygon_hint}\n${canvasInputHint(context)}', style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
         if (drawing != null) ...[const SizedBox(height: 8), drawing],

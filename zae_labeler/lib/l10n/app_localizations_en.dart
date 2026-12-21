@@ -203,10 +203,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get theme_dark => 'Dark';
 
   @override
-  String get mode_singleClassification => 'Single classification';
+  String get mode_singleClassification => 'Classification (pick one)';
 
   @override
-  String get mode_multiClassification => 'Multi classification';
+  String get mode_multiClassification => 'Classification (multi-label)';
 
   @override
   String get mode_crossClassification => 'Cross classification';
@@ -581,11 +581,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configPage_modeChange => 'Change mode';
 
   @override
-  String get mode_desc_singleClassification => 'Pick one class for each item.';
+  String get mode_desc_singleClassification =>
+      'Pick exactly one class for each item (multi-class).';
 
   @override
   String get mode_desc_multiClassification =>
-      'Pick any number of classes for each item.';
+      'Pick any number of classes for each item (multi-label).';
 
   @override
   String get mode_desc_crossClassification =>
@@ -593,11 +594,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mode_desc_singleClassSegmentation =>
-      'Paint the area of one class on a grid.';
+      'Paint where one class is present (binary mask).';
 
   @override
   String get mode_desc_multiClassSegmentation =>
-      'Paint the areas of several classes on a grid.';
+      'Paint areas; each pixel gets one of several classes.';
 
   @override
   String get fileType_image => 'Images';
@@ -2171,43 +2172,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collabSetup_open => 'Data & setup';
 
   @override
-  String conflict_body(String name) {
-    return '$name labeled this item differently.';
-  }
-
-  @override
-  String get conflict_someone => 'Another member';
-
-  @override
-  String get conflict_showingMine => 'Showing your label';
-
-  @override
-  String get conflict_showingTheirs => 'Showing their label';
-
-  @override
-  String conflict_values(String mine, String theirs) {
-    return 'Yours: $mine · Theirs: $theirs';
-  }
-
-  @override
-  String get conflict_keepMine => 'Keep mine';
-
-  @override
-  String get conflict_takeTheirs => 'Use theirs';
-
-  @override
-  String get conflict_resolved => 'Conflict resolved';
-
-  @override
-  String get itemBrowser_conflict => 'Conflicts';
+  String get itemBrowser_conflict => 'Disputed';
 
   @override
   String projectList_conflicts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count conflicts',
-      one: '1 conflict',
+      other: '$count disputed',
+      one: '1 disputed',
     );
     return '$_temp0';
   }
@@ -2768,4 +2741,344 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get drive_fix_pickAgain => 'Pick again';
+
+  @override
+  String get taxo_kindTitle => 'What do you label?';
+
+  @override
+  String get taxo_classesTitle => 'Classes per label';
+
+  @override
+  String get taxo_group_item => 'Whole data';
+
+  @override
+  String get taxo_group_region => 'Areas in images';
+
+  @override
+  String get taxo_group_span => 'Ranges';
+
+  @override
+  String get taxo_kind_item => 'Classify each item';
+
+  @override
+  String get taxo_kind_item_desc =>
+      'Give each file (image, text, series) a class.';
+
+  @override
+  String get taxo_kind_pair => 'Compare pairs';
+
+  @override
+  String get taxo_kind_pair_desc => 'Label how two items relate.';
+
+  @override
+  String get taxo_kind_mask => 'Paint areas';
+
+  @override
+  String get taxo_kind_mask_desc => 'Paint pixels on a grid (segmentation).';
+
+  @override
+  String get taxo_kind_box => 'Boxes';
+
+  @override
+  String get taxo_kind_box_desc => 'Draw boxes around objects (detection).';
+
+  @override
+  String get taxo_kind_polygon => 'Polygons';
+
+  @override
+  String get taxo_kind_polygon_desc =>
+      'Outline objects (instance segmentation).';
+
+  @override
+  String get taxo_kind_point => 'Keypoints';
+
+  @override
+  String get taxo_kind_point_desc => 'Place named points such as joints.';
+
+  @override
+  String get taxo_kind_textSpan => 'Text ranges';
+
+  @override
+  String get taxo_kind_textSpan_desc =>
+      'Select words in documents (NER, PII…).';
+
+  @override
+  String get taxo_kind_timeSpan => 'Time ranges';
+
+  @override
+  String get taxo_kind_timeSpan_desc =>
+      'Select a start–end range in a time series (events, anomalies).';
+
+  @override
+  String get taxo_classes_exclusive => 'Pick one';
+
+  @override
+  String get taxo_classes_multiLabel => 'Pick many';
+
+  @override
+  String get taxo_classes_binary => 'Present / absent';
+
+  @override
+  String get taxo_classes_exclusive_hint =>
+      'Exactly one class per label (multi-class).';
+
+  @override
+  String get taxo_classes_multiLabel_hint =>
+      'Any number of classes at once (multi-label).';
+
+  @override
+  String get taxo_classes_binary_hint =>
+      'One class; mark where it is (binary).';
+
+  @override
+  String get taxo_fixed_attrs => 'One class per mark, plus optional tags.';
+
+  @override
+  String get taxo_fixed => 'One class per label.';
+
+  @override
+  String get mode_timeSeriesSpan => 'Time-series ranges';
+
+  @override
+  String get mode_desc_timeSeriesSpan =>
+      'Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.';
+
+  @override
+  String get timeSpan_notSeries =>
+      'This item is not a time series. Time-range labeling works with .csv files.';
+
+  @override
+  String get timeSpan_hint =>
+      'Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.';
+
+  @override
+  String get timeSpan_inputHintTouch =>
+      'Drag across the chart to mark a range. Tap a range to select it.';
+
+  @override
+  String get timeSpan_delete => 'Delete range';
+
+  @override
+  String get timeSpan_clear => 'Clear ranges';
+
+  @override
+  String get timeSpan_clearConfirm => 'Remove every range on this item?';
+
+  @override
+  String timeSpan_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ranges',
+      one: '1 range',
+      zero: 'No ranges yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeSpan_samples(int count) {
+    return '$count samples';
+  }
+
+  @override
+  String get tags_title => 'Tags';
+
+  @override
+  String get tags_selectMark => 'Tags — select a mark to tag it';
+
+  @override
+  String get tags_sectionTitle => 'Tags (optional)';
+
+  @override
+  String get tags_sectionHint =>
+      'Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.';
+
+  @override
+  String get tags_inputHint => 'Add tags (comma or Enter)';
+
+  @override
+  String tags_remove(String name) {
+    return 'Remove tag $name';
+  }
+
+  @override
+  String get quality_title => 'Collaboration quality';
+
+  @override
+  String get quality_noConflicts => 'No disagreements recorded.';
+
+  @override
+  String quality_conflictAgreement(int count, String percent) {
+    return '$count disagreements · average agreement $percent';
+  }
+
+  @override
+  String get quality_member => 'Member';
+
+  @override
+  String get quality_labels => 'Labels';
+
+  @override
+  String get quality_approval => 'Approved';
+
+  @override
+  String get quality_approvalHint =>
+      'Share of this member\'s reviewed labels that were approved';
+
+  @override
+  String get quality_needsFix => 'Needs fix';
+
+  @override
+  String get quality_reviews => 'Reviews';
+
+  @override
+  String get quality_conflicts => 'Disagreements';
+
+  @override
+  String get quality_agreementHint =>
+      'Disagreements this member was part of, and how close the candidate labels were on average (100% = same)';
+
+  @override
+  String get quality_me => 'Me';
+
+  @override
+  String get quality_unknown => '(unknown)';
+
+  @override
+  String get collab_roleReviewer => 'Reviewer';
+
+  @override
+  String get collab_reviewerNote =>
+      'You\'re a reviewer: you can label and decide items where members disagreed.';
+
+  @override
+  String get collab_disputeNote =>
+      'When members label the same item differently, the value that reached the server first is kept and the item waits for review. You or a reviewer decide it on the review screen.';
+
+  @override
+  String get dispute_title => 'Disagreement';
+
+  @override
+  String get dispute_someone => 'Another member';
+
+  @override
+  String dispute_openBody(String names) {
+    return 'Labeled differently by $names · awaiting review';
+  }
+
+  @override
+  String get dispute_serverKept =>
+      'The value that reached the server first is kept until it\'s decided.';
+
+  @override
+  String get dispute_review => 'Compare & decide';
+
+  @override
+  String get dispute_view => 'View candidates';
+
+  @override
+  String get dispute_intro =>
+      'Each member\'s label is shown below. Pick one to decide; the decision and your note are shared with everyone.';
+
+  @override
+  String get dispute_pick => 'Use this';
+
+  @override
+  String get dispute_acceptCurrent => 'Decide with current';
+
+  @override
+  String get dispute_current => 'Current value on this device';
+
+  @override
+  String get dispute_noteLabel => 'Note (optional)';
+
+  @override
+  String get dispute_noteHint => 'Visible to all members';
+
+  @override
+  String get dispute_customHint =>
+      'To decide with your own fix, edit the label on the labeling screen, then choose “Decide with current”.';
+
+  @override
+  String get dispute_onlyResolvers =>
+      'The owner or a reviewer can decide this.';
+
+  @override
+  String get dispute_resolved => 'Decision saved';
+
+  @override
+  String dispute_failed(String error) {
+    return 'Couldn\'t save the decision: $error';
+  }
+
+  @override
+  String dispute_resolvedBy(String name) {
+    return 'Decided by $name';
+  }
+
+  @override
+  String dispute_chose(String name) {
+    return 'Chose $name\'s label';
+  }
+
+  @override
+  String get dispute_choseCustom => 'Chose an edited label';
+
+  @override
+  String dispute_note(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get dispute_dismiss => 'Got it';
+
+  @override
+  String dispute_marks(int count) {
+    return '$count marks';
+  }
+
+  @override
+  String get dispute_noPreview => 'No preview — open it on the labeling screen';
+
+  @override
+  String get review_disputed => 'Disputed';
+
+  @override
+  String export_excludeDisputed(int count) {
+    return 'Leave out $count disputed items';
+  }
+
+  @override
+  String get export_excludeDisputedHint =>
+      'Items members disagree on stay out until they\'re decided.';
+
+  @override
+  String get collab_doubleCheck => 'Blind double labeling';
+
+  @override
+  String get collab_doubleCheckHint =>
+      'This share of items is labeled by two members who can\'t see each other\'s label. Matches are recorded as agreement; differences wait for review. It gives a true agreement score (κ).';
+
+  @override
+  String get collab_doubleCheckOff => 'Off';
+
+  @override
+  String collab_doubleCheckOn(int percent) {
+    return '$percent% of items are labeled twice, blind: another member\'s label stays hidden until you label it.';
+  }
+
+  @override
+  String dispute_checkOpenBody(String names) {
+    return 'Double labeling differs from $names · awaiting review';
+  }
+
+  @override
+  String quality_doubleCheck(int count, String percent, String kappa) {
+    return 'Blind double labeling: $count · agreement $percent · κ $kappa';
+  }
+
+  @override
+  String get quality_kappaHint =>
+      'κ (Cohen\'s kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification.';
 }

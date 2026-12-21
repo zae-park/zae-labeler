@@ -7,7 +7,7 @@ import 'package:zae_labeler/common/i18n.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../modes/labeling_mode_registry.dart';
 import '../../providers/labeling_providers.dart';
-import '../widgets/conflict_banner.dart';
+import '../widgets/dispute_banner.dart';
 import '../widgets/folder_permission_gate.dart';
 
 /// 라벨링 진입 페이지.
@@ -55,7 +55,7 @@ class _LabelingBodyState extends ConsumerState<_LabelingBody> {
           _jumped = true;
           WidgetsBinding.instance.addPostFrameCallback((_) => vm.jumpTo(target));
         }
-        // 공동 작업 충돌이 있으면 앱바 아래에 알림을 띄웁니다.
+        // 공동 작업 의견 불일치가 있으면 앱바 아래에 알림을 띄웁니다.
         return Stack(
           children: [
             Positioned.fill(child: labelingModeSpecFor(project.mode).buildPage(vm)),
@@ -66,7 +66,7 @@ class _LabelingBodyState extends ConsumerState<_LabelingBody> {
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 560),
-                  child: ConflictBanner(vm: vm),
+                  child: DisputeBanner(vm: vm),
                 ),
               ),
             ),
