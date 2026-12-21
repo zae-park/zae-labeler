@@ -64,13 +64,29 @@ class DisputeService {
     for (final c in conflicts) {
       final entries = {if (c.by.isNotEmpty && c.by != me) c.by: c.theirs, me: c.mine};
       final cur = _cache.find(projectId, c.dataId);
-      final d = (cur != null && cur.open)
-          ? cur.copyWith(entries: {...cur.entries, ...entries}, updatedAt: now)
-          : LabelDispute(itemId: c.dataId, entries: entries, createdAt: now, updatedAt: now);
+      final LabelDispute d;
+      if (c.check) {
+        // 이중 라벨링: 같으면 일치로 끝내고, 다르면 검수 대기
+        final same = CloudSyncEngine.canon(c.mine['label_data']) == CloudSyncEngine.canon(c.theirs['label_data']);
+        d = LabelDispute(
+          itemId: c.dataId,
+          kind: DisputeKind.check,
+          entries: entries,
+          createdAt: now,
+          updatedAt: now,
+          resolved: same,
+          resolvedBy: same ? me : null,
+          chosen: same ? LabelDispute.agree : null,
+        );
+      } else {
+        d = (cur != null && cur.open)
+            ? cur.copyWith(entries: {...cur.entries, ...entries}, updatedAt: now)
+            : LabelDispute(itemId: c.dataId, entries: entries, createdAt: now, updatedAt: now);
+      }
       out.add(d);
       try {
         // 확정됐던 항목이 다시 어긋나면 지난 후보를 비우고 새로 엽니다.
-        await remote.putDispute(projectId, d, merge: cur == null || cur.open);
+        await remote.putDispute(projectId, d, merge: !c.check && (cur == null || cur.open));
       } catch (e) {
         debugPrint('⚠️ [Dispute] 기록을 올리지 못함(다음 동기화 때 다시): $e');
       }

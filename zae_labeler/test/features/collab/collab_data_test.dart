@@ -15,6 +15,7 @@ import 'package:zae_labeler/src/features/collab/dispute_service.dart';
 import 'package:zae_labeler/src/features/collab/label_dispute.dart';
 import 'package:zae_labeler/src/features/collab/label_disputes.dart';
 import 'package:zae_labeler/src/features/collab/shared_project.dart';
+import 'package:zae_labeler/src/features/review/logic/quality_stats.dart';
 import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
 
 import '../../support/collab_device.dart';
@@ -39,14 +40,14 @@ void main() {
   );
 
   /// 앨리스가 공유하고 밥이 편집자로 참여한 상태
-  Future<(MemorySharedBackend, Device, Device)> setUpShared({List<Project> bobProjects = const []}) async {
+  Future<(MemorySharedBackend, Device, Device)> setUpShared({List<Project> bobProjects = const [], Project shared = project}) async {
     final backend = MemorySharedBackend();
-    final alice = Device('alice', 'Alice', backend, projects: [project]);
+    final alice = Device('alice', 'Alice', backend, projects: [shared]);
     await alice.files.put('d0', _bytes(10));
     await alice.files.put('d1', _bytes(20));
     final bob = Device('bob', 'Bob', backend, projects: bobProjects);
     final code = await alice.session((c) async {
-      await c.read(collabControllerProvider).share(project);
+      await c.read(collabControllerProvider).share(shared);
       return parseInviteCode(await c.read(collabControllerProvider).createInviteLink('p1', 'Pets', SharedRole.editor))!;
     });
     await bob.session((c) async {
@@ -234,5 +235,50 @@ void main() {
     expect(backend.disputes['p1']!['d2']!['status'], 'resolved');
     await alice.session((c) => c.read(collabControllerProvider).endSharing('p1'));
     expect(backend.disputes['p1'], isNull);
+  });
+
+  test('블라인드 이중 라벨링: 다른 사람 라벨은 내가 라벨링할 때까지 안 보이고, 같으면 일치·다르면 검수 대기로 기록된다', () async {
+    final (backend, alice, bob) = await setUpShared(shared: project.copyWith(doubleCheck: 100));
+    await alice.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
+    await bob.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
+
+    final later = DateTime.now().add(const Duration(minutes: 1));
+    await alice.session((c) async {
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'cat', later));
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd1', '', _label('d1', 'cat', later));
+      await c.read(cloudSyncProvider.notifier).syncPending();
+    });
+
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      expect(bob.local.stored('p1', 'd0'), isNull, reason: '내가 라벨링하기 전에는 앨리스 라벨을 받지 않음');
+      expect(bob.local.stored('p1', 'd1'), isNull);
+
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'cat', later.add(const Duration(minutes: 1))));
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd1', '', _label('d1', 'dog', later.add(const Duration(minutes: 1))));
+      await c.read(cloudSyncProvider.notifier).syncPending();
+
+      final all = c.read(projectDisputesProvider('p1'));
+      expect(all['d0']!.kind, DisputeKind.check);
+      expect(all['d0']!.agreedCheck, isTrue, reason: '같으면 일치로 끝남');
+      expect(all['d1']!.kind, DisputeKind.check);
+      expect(all['d1']!.open, isTrue, reason: '다르면 검수 대기');
+      expect(bob.local.stored('p1', 'd1')?.label, 'cat', reason: '서버에 먼저 올라간 값이 남음');
+      expect(c.read(openDisputesProvider('p1')).keys, ['d1']);
+
+      final p = bob.local.projects.firstWhere((p) => p.id == 'p1');
+      expect(p.doubleCheck, 100, reason: '설정이 멤버에게 퍼짐');
+    });
+    expect(backend.disputes['p1']!['d0']!['chosen'], LabelDispute.agree);
+
+    // 품질 카드용 지표: 두 표본, 일치도 50%
+    await alice.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final p = alice.local.projects.firstWhere((p) => p.id == 'p1');
+      final report = computeQuality(project: p, labelBy: const {}, disputes: c.read(projectDisputesProvider('p1')));
+      expect(report.checkCount, 2);
+      expect(report.checkAgreement, 0.5);
+      expect(report.kappa, 0);
+    });
   });
 }

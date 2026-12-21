@@ -213,6 +213,8 @@ describe('검수자·의견 불일치', () => {
     await assertSucceeds(setDoc(dispute(bob), open()));
     await assertSucceeds(setDoc(dispute(bob), { entries: { [BOB]: { label_data: { label: 'bird' } } } }, { merge: true }));
     await assertFails(setDoc(dispute(bob), open({ status: 'resolved', resolved_by: BOB })), '편집자는 확정 불가');
+    await assertSucceeds(setDoc(dispute(bob, 'CHK'), open({ kind: 'check', status: 'resolved', resolved_by: BOB, chosen: 'agree' })), '이중 라벨링 일치는 기록');
+    await assertFails(setDoc(dispute(bob, 'CHK2'), open({ kind: 'conflict', status: 'resolved', resolved_by: BOB, chosen: 'agree' })));
     await assertFails(setDoc(dispute(bob), open({ extra: 1 })), '모르는 필드');
     await assertFails(deleteDoc(dispute(bob)));
     await assertFails(setDoc(dispute(asAlice()), open({ status: 'resolved', resolved_by: BOB })), '확정한 사람은 자기 자신');

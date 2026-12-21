@@ -27,6 +27,9 @@ class LabelDispute {
   /// 사용자가 값을 직접 고쳐 확정했을 때의 [chosen]
   static const custom = 'custom';
 
+  /// 이중 라벨링에서 두 라벨이 같아 저절로 끝났을 때의 [chosen]
+  static const agree = 'agree';
+
   final String itemId;
   final DisputeKind kind;
 
@@ -56,6 +59,9 @@ class LabelDispute {
   });
 
   bool get open => !resolved;
+
+  /// 이중 라벨링에서 두 라벨이 같았음
+  bool get agreedCheck => kind == DisputeKind.check && chosen == agree;
 
   /// Firestore 문서 id(항목 id를 base64url로, 패딩 없이)
   static String docIdOf(String itemId) => base64Url.encode(utf8.encode(itemId)).replaceAll('=', '');

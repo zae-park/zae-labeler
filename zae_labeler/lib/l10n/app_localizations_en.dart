@@ -3052,4 +3052,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get export_excludeDisputedHint =>
       'Items members disagree on stay out until they\'re decided.';
+
+  @override
+  String get collab_doubleCheck => 'Blind double labeling';
+
+  @override
+  String get collab_doubleCheckHint =>
+      'This share of items is labeled by two members who can\'t see each other\'s label. Matches are recorded as agreement; differences wait for review. It gives a true agreement score (κ).';
+
+  @override
+  String get collab_doubleCheckOff => 'Off';
+
+  @override
+  String collab_doubleCheckOn(int percent) {
+    return '$percent% of items are labeled twice, blind: another member\'s label stays hidden until you label it.';
+  }
+
+  @override
+  String dispute_checkOpenBody(String names) {
+    return 'Double labeling differs from $names · awaiting review';
+  }
+
+  @override
+  String quality_doubleCheck(int count, String percent, String kappa) {
+    return 'Blind double labeling: $count · agreement $percent · κ $kappa';
+  }
+
+  @override
+  String get quality_kappaHint =>
+      'κ (Cohen\'s kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification.';
 }

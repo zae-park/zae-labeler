@@ -1805,5 +1805,39 @@
             }
         }
     },
-    "export_excludeDisputedHint": "Items members disagree on stay out until they're decided."
+    "export_excludeDisputedHint": "Items members disagree on stay out until they're decided.",
+    "collab_doubleCheck": "Blind double labeling",
+    "collab_doubleCheckHint": "This share of items is labeled by two members who can't see each other's label. Matches are recorded as agreement; differences wait for review. It gives a true agreement score (κ).",
+    "collab_doubleCheckOff": "Off",
+    "collab_doubleCheckOn": "{percent}% of items are labeled twice, blind: another member's label stays hidden until you label it.",
+    "@collab_doubleCheckOn": {
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
+    },
+    "dispute_checkOpenBody": "Double labeling differs from {names} · awaiting review",
+    "@dispute_checkOpenBody": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "quality_doubleCheck": "Blind double labeling: {count} · agreement {percent} · κ {kappa}",
+    "@quality_doubleCheck": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "percent": {
+                "type": "String"
+            },
+            "kappa": {
+                "type": "String"
+            }
+        }
+    },
+    "quality_kappaHint": "κ (Cohen's kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification."
 }

@@ -121,7 +121,7 @@ class MemorySharedRemote extends SharedProjectsRemote {
 
   @override
   Future<void> putDispute(String projectId, LabelDispute dispute, {bool merge = false}) async {
-    final resolving = dispute.resolved && !merge;
+    final resolving = dispute.resolved && !merge && !dispute.agreedCheck;
     _need(projectId, (r) => resolving ? (r?.canResolve ?? false) : (r?.canEdit ?? false));
     final store = backend.disputes.putIfAbsent(projectId, () => {});
     final cur = store[dispute.itemId];

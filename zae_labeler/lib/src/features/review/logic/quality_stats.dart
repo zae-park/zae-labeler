@@ -47,7 +47,19 @@ class QualityReport {
   final double? conflictAgreement;
   final int conflictCount;
 
-  const QualityReport({required this.members, required this.conflictAgreement, required this.conflictCount});
+  /// 이중 라벨링(블라인드) 표본 수, 두 라벨의 평균 일치도, 분류면 Cohen's kappa(우연 일치를 뺀 일치도)
+  final int checkCount;
+  final double? checkAgreement;
+  final double? kappa;
+
+  const QualityReport({
+    required this.members,
+    required this.conflictAgreement,
+    required this.conflictCount,
+    this.checkCount = 0,
+    this.checkAgreement,
+    this.kappa,
+  });
 
   bool get isEmpty => members.isEmpty;
 }
@@ -77,7 +89,23 @@ QualityReport computeQuality({required Project project, required Map<String, Str
 
   var total = 0.0;
   var counted = 0;
-  for (final d in disputes.values) {
+  // 이중 라벨링: 서로 보지 않고 단 두 라벨이라 진짜 일치도(IAA)를 셀 수 있음
+  var checkSum = 0.0;
+  var checks = 0;
+  final kappaPairs = <(String, String)>[];
+  for (final d in disputes.values.where((d) => d.kind == DisputeKind.check)) {
+    final pair = d.ordered.take(2).toList();
+    if (pair.length < 2) continue;
+    final a = _model(project.mode, pair[0].value), b = _model(project.mode, pair[1].value);
+    if (a == null || b == null) continue;
+    checkSum += labelAgreement(a, b);
+    checks++;
+    if (project.mode == LabelingMode.singleClassification) {
+      kappaPairs.add((LabelDispute.preview(pair[0].value) ?? '', LabelDispute.preview(pair[1].value) ?? ''));
+    }
+  }
+
+  for (final d in disputes.values.where((d) => d.kind == DisputeKind.conflict || !d.agreedCheck)) {
     final models = <String, LabelModel>{
       for (final e in d.entries.entries)
         if (_model(project.mode, e.value) case final m?) e.key: m,
@@ -118,7 +146,14 @@ QualityReport computeQuality({required Project project, required Map<String, Str
         meanAgreement: conflictN[u] == null ? null : agreementSum[u]! / conflictN[u]!,
       ),
   ]..sort((a, b) => b.labels != a.labels ? b.labels.compareTo(a.labels) : a.uid.compareTo(b.uid));
-  return QualityReport(members: members, conflictAgreement: counted == 0 ? null : total / counted, conflictCount: counted);
+  return QualityReport(
+    members: members,
+    conflictAgreement: counted == 0 ? null : total / counted,
+    conflictCount: counted,
+    checkCount: checks,
+    checkAgreement: checks == 0 ? null : checkSum / checks,
+    kappa: kappaPairs.length < 2 ? null : cohenKappa(kappaPairs),
+  );
 }
 
 /// 동기화 엔트리(data_id, labeled_at, label_data …) → 라벨. 읽을 수 없으면 null.

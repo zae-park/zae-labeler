@@ -2930,4 +2930,33 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get export_excludeDisputedHint => '의견이 갈린 항목은 확정하기 전까지 빼요.';
+
+  @override
+  String get collab_doubleCheck => '블라인드 이중 라벨링';
+
+  @override
+  String get collab_doubleCheckHint =>
+      '고른 비율만큼의 항목은 두 멤버가 서로의 라벨을 보지 않고 따로 라벨링해요. 같으면 일치로 기록되고, 다르면 검수 대기로 묶여요. 진짜 일치도(κ)를 볼 수 있어요.';
+
+  @override
+  String get collab_doubleCheckOff => '끔';
+
+  @override
+  String collab_doubleCheckOn(int percent) {
+    return '항목의 $percent%는 두 사람이 따로 라벨링해요. 내가 라벨링하기 전까지 다른 멤버의 라벨이 보이지 않아요.';
+  }
+
+  @override
+  String dispute_checkOpenBody(String names) {
+    return '이중 라벨링 결과가 $names와(과) 달라요 · 검수 대기';
+  }
+
+  @override
+  String quality_doubleCheck(int count, String percent, String kappa) {
+    return '블라인드 이중 라벨링 $count건 · 일치도 $percent · κ $kappa';
+  }
+
+  @override
+  String get quality_kappaHint =>
+      'κ(Cohen\'s kappa)는 우연히 맞을 확률을 뺀 일치도예요. 1이면 완전히 같고 0이면 우연 수준이에요. 하나만 고르는 분류에서 보여요.';
 }

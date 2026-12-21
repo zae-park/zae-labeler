@@ -29,7 +29,7 @@ class DisputeBanner extends ConsumerWidget {
       listenable: vm,
       builder: (context, _) {
         final d = vm.isEmpty ? null : disputes[vm.currentItemId];
-        if (d == null || (d.resolved && seen.contains(SeenDisputes.keyOf(vm.project.id, d)))) return const SizedBox.shrink();
+        if (d == null || d.agreedCheck || (d.resolved && seen.contains(SeenDisputes.keyOf(vm.project.id, d)))) return const SizedBox.shrink();
         return _Banner(vm: vm, dispute: d);
       },
     );
@@ -71,7 +71,7 @@ class _Banner extends ConsumerWidget {
     final bg = open ? cs.errorContainer : cs.secondaryContainer;
     final fg = open ? cs.onErrorContainer : cs.onSecondaryContainer;
     final title = open
-        ? l.dispute_openBody(others.isEmpty ? l.dispute_someone : others.join(', '))
+        ? (d.kind == DisputeKind.check ? l.dispute_checkOpenBody : l.dispute_openBody)(others.isEmpty ? l.dispute_someone : others.join(', '))
         : l.dispute_resolvedBy(disputeMemberName(l, names, me, d.resolvedBy ?? ''));
     final detail = open
         ? l.dispute_serverKept

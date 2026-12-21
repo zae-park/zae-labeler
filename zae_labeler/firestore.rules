@@ -9,7 +9,8 @@ rules_version = '2';
 //     { owner, member_ids: [uid], roles: {uid: 'owner'|'reviewer'|'editor'|'viewer'}, names: {uid: 이름},
 //       project: {프로젝트 JSON}, label_layout, label_buckets, updated_at, join_code? }
 //     shared_projects/{projectId}/label_buckets/{n}
-//     shared_projects/{projectId}/disputes/{id} — 의견 불일치 { item_id, kind, status: 'open'|'resolved', entries, … }
+//     shared_projects/{projectId}/disputes/{id} — 의견 불일치 { item_id, kind: 'conflict'|'check', status: 'open'|'resolved', entries, … }
+//       (check: 이중 라벨링 표본의 두 라벨. 같으면 chosen 'agree'로 끝남)
 //   - 멤버만 읽습니다(운영자는 개수 집계를 위해 목록 조회 가능). 소유자·검수자·편집자는 프로젝트 내용과 라벨을 쓰고, 보기 권한은 읽기만 합니다.
 //   - 의견 불일치는 라벨을 쓸 수 있는 멤버가 "검수 대기"로 기록하고, 확정(resolved)과 삭제는 소유자·검수자만 합니다.
 //   - 멤버 목록과 권한은 소유자만 바꿉니다. 멤버는 자기 이름을 고치거나 스스로 나갈 수 있습니다.
@@ -176,10 +177,12 @@ service cloud.firestore {
         }
 
         allow read: if roleIn(sharedDoc(pid).data) != null;
-        // 소유자·검수자: 기록·확정 / 편집자: "검수 대기"로만 기록(확정 불가)
+        // 소유자·검수자: 기록·확정 / 편집자: "검수 대기"로만 기록(확정 불가). 이중 라벨링 일치는 누구나 기록.
         allow create, update: if validDispute()
           && (roleIn(sharedDoc(pid).data) in ['owner', 'reviewer']
-            || (roleIn(sharedDoc(pid).data) == 'editor' && request.resource.data.status == 'open'));
+            || (roleIn(sharedDoc(pid).data) == 'editor'
+              && (request.resource.data.status == 'open'
+                || (request.resource.data.kind == 'check' && request.resource.data.get('chosen', '') == 'agree'))));
         allow delete: if roleIn(sharedDoc(pid).data) in ['owner', 'reviewer'];
       }
     }
