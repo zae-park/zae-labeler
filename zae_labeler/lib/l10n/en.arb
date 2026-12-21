@@ -1839,5 +1839,17 @@
             }
         }
     },
-    "quality_kappaHint": "κ (Cohen's kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification."
+    "quality_kappaHint": "κ (Cohen's kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification.",
+    "collab_assign": "Item assignment",
+    "collab_assignHint": "Split items among the chosen members. Double-check samples go to the next member too. Assignment is a guide; anyone who can edit may still label any item.",
+    "collab_assignOn": "Items are assigned. Use the \"Mine\" filter in the item list to see yours.",
+    "collab_assignedCount": "{count} assigned",
+    "@collab_assignedCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemBrowser_mine": "Mine"
 }

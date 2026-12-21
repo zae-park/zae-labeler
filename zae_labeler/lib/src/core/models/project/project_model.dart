@@ -30,6 +30,9 @@ class Project {
   /// 공동 작업 이중 라벨링 비율(0~100%). 고른 비율만큼의 항목은 두 사람이 서로의 라벨을 보지 않고 따로 라벨링합니다.
   final int doubleCheck;
 
+  /// 공동 작업 항목 배정 대상 멤버 uid(순서 있음). 비어 있으면 배정하지 않습니다.
+  final List<String> assignees;
+
   const Project({
     required this.id,
     required this.name,
@@ -40,18 +43,36 @@ class Project {
     this.labels = const [],
     this.review = ProjectReview.empty,
     this.doubleCheck = 0,
+    this.assignees = const [],
   });
+
+  static int _hash(String s) {
+    var h = 0x811c9dc5;
+    for (final c in utf8.encode(s)) {
+      h ^= c;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h;
+  }
+
+  /// 이 항목을 맡은 멤버 uid. 배정하지 않으면 비어 있습니다.
+  /// 이중 라벨링 표본은 다음 멤버가 한 명 더 맡습니다(멤버가 둘 이상일 때).
+  List<String> assigneesOf(String itemId) {
+    if (assignees.isEmpty) return const [];
+    final first = _hash('as:$itemId') % assignees.length;
+    final out = [assignees[first]];
+    if (assignees.length > 1 && isCheckItem(itemId)) out.add(assignees[(first + 1) % assignees.length]);
+    return out;
+  }
+
+  /// [uid]가 이 항목을 맡았는지. 배정하지 않은 프로젝트는 항상 false.
+  bool isAssignedTo(String itemId, String? uid) => uid != null && assigneesOf(itemId).contains(uid);
 
   /// 이 항목이 이중 라벨링 표본인지(항목 id로 정해져 기기와 상관없이 같음)
   bool isCheckItem(String itemId) {
     if (doubleCheck <= 0) return false;
     if (doubleCheck >= 100) return true;
-    var h = 0x811c9dc5;
-    for (final c in utf8.encode('qa:$itemId')) {
-      h ^= c;
-      h = (h * 0x01000193) & 0xffffffff;
-    }
-    return h % 100 < doubleCheck;
+    return _hash('qa:$itemId') % 100 < doubleCheck;
   }
 
   /// 테스트/초기화용 빈 프로젝트
@@ -68,6 +89,7 @@ class Project {
     List<LabelModel>? labels,
     ProjectReview? review,
     int? doubleCheck,
+    List<String>? assignees,
   }) {
     return Project(
       id: id ?? this.id,
@@ -79,6 +101,7 @@ class Project {
       labels: labels ?? List<LabelModel>.unmodifiable(this.labels),
       review: review ?? this.review,
       doubleCheck: doubleCheck ?? this.doubleCheck,
+      assignees: assignees ?? this.assignees,
     );
   }
 
@@ -110,6 +133,13 @@ class Project {
         {'double_check': final num n} => n.toInt().clamp(0, 100),
         _ => 0,
       },
+      assignees: switch (json['qa']) {
+        {'assign': final List a} => [
+          for (final u in a)
+            if (u is String && u.isNotEmpty) u,
+        ],
+        _ => const [],
+      },
     );
   }
 
@@ -124,7 +154,7 @@ class Project {
       if (tags.isNotEmpty) 'tags': tags,
       'dataInfos': dataInfos.map((e) => e.toJson()).toList(),
       if (!review.isEmpty) 'review': review.toJson(),
-      if (doubleCheck > 0) 'qa': {'double_check': doubleCheck},
+      if (doubleCheck > 0 || assignees.isNotEmpty) 'qa': {if (doubleCheck > 0) 'double_check': doubleCheck, if (assignees.isNotEmpty) 'assign': assignees},
     };
 
     if (includeLabels) {

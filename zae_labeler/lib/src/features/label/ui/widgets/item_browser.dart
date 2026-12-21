@@ -7,15 +7,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
 
+import '../../../collab/collab_providers.dart';
 import '../../../collab/label_disputes.dart';
 import '../../../review/providers/review_providers.dart';
 
 /// 항목 찾기 필터
-enum ItemFilter { all, incomplete, warning, complete, conflict }
+enum ItemFilter { all, mine, incomplete, warning, complete, conflict }
 
 /// 데스크톱: 가운데 대화상자로 항목 찾기를 엽니다.
 Future<void> showItemBrowserDialog(BuildContext context, LabelingViewModel vm) {
@@ -117,6 +119,23 @@ class _ItemBrowserState extends State<ItemBrowser> {
     }
   }
 
+  /// 항목 배정이 있고 내가 맡은 몫이 있으면 그 프로젝트(아니면 null).
+  Project? _assigned;
+  String? _me;
+
+  void _readAssign(BuildContext context) {
+    try {
+      final c = ProviderScope.containerOf(context, listen: false);
+      final p = c.read(projectByIdProvider(vm.project.id)) ?? vm.project;
+      _me = c.read(currentUidProvider);
+      _assigned = p.assignees.contains(_me) ? p : null;
+    } catch (_) {
+      _assigned = null;
+    }
+  }
+
+  bool _mineAt(int i) => _assigned?.isAssignedTo(vm.itemIdAt(i), _me) ?? false;
+
   bool _conflictAt(int i) => _conflicts.isNotEmpty && _conflicts.contains(vm.itemIdAt(i));
 
   /// 검색어가 이름이 아니라 메모에 맞았으면 그 메모.
@@ -134,6 +153,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
     final s = vm.statusAt(i);
     return switch (_filter) {
       ItemFilter.all => true,
+      ItemFilter.mine => _mineAt(i),
       ItemFilter.incomplete => s != LabelStatus.complete,
       ItemFilter.warning => s == LabelStatus.warning,
       ItemFilter.complete => s == LabelStatus.complete,
@@ -158,6 +178,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
 
   int _countFor(ItemFilter f) => switch (f) {
     ItemFilter.all => vm.totalCount,
+    ItemFilter.mine => [for (var i = 0; i < vm.totalCount; i++) i].where(_mineAt).length,
     ItemFilter.incomplete => vm.totalCount - vm.completeCount,
     ItemFilter.warning => vm.warningCount,
     ItemFilter.complete => vm.completeCount,
@@ -166,6 +187,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
 
   String _filterLabel(AppLocalizations loc, ItemFilter f) => switch (f) {
     ItemFilter.all => loc.itemBrowser_all,
+    ItemFilter.mine => loc.itemBrowser_mine,
     ItemFilter.incomplete => loc.status_incomplete,
     ItemFilter.warning => loc.status_warning,
     ItemFilter.complete => loc.status_complete,
@@ -198,7 +220,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
       builder: (context, _) {
         _readNotes(context);
         _readConflicts(context);
+        _readAssign(context);
         if (_filter == ItemFilter.conflict && _conflicts.isEmpty) _filter = ItemFilter.all;
+        if (_filter == ItemFilter.mine && _assigned == null) _filter = ItemFilter.all;
         final results = _results();
         return Column(
           mainAxisSize: MainAxisSize.max,
@@ -255,7 +279,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
               child: Row(
                 children: [
                   for (final f in ItemFilter.values)
-                    if (f != ItemFilter.conflict || _conflicts.isNotEmpty)
+                    if ((f != ItemFilter.conflict || _conflicts.isNotEmpty) && (f != ItemFilter.mine || _assigned != null))
                       Padding(
                         padding: const EdgeInsets.only(right: 8),
                         child: ChoiceChip(
