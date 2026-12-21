@@ -109,7 +109,7 @@ class LabelCodec {
           if (x < -0.01 || y < -0.01 || x + w > 1.01 || y + h > 1.01) {
             throw const AgentToolError('Box coordinates are fractions of the image size (0 to 1); this box is outside the image.');
           }
-          boxes.add(BoundingBox.fromCorners(cls(b['class'], 'class'), x, y, x + w, y + h));
+          boxes.add(BoundingBox.fromCorners(cls(b['class'], 'class'), x, y, x + w, y + h).copyWith(tags: _tags(b)));
         }
         return BoundingBoxLabelModel(dataId: itemId, dataPath: path, label: boxes, labeledAt: now);
       case LabelingMode.polygon:
@@ -120,7 +120,7 @@ class LabelCodec {
           if (g is! Map) throw const AgentToolError('Each polygon must be an object.');
           final pts = g['points'];
           if (pts is! List || pts.length < PolygonShape.minPoints) throw const AgentToolError('Each polygon needs "points" with at least 3 [x, y] pairs.');
-          polygons.add(PolygonShape(classLabel: cls(g['class'], 'class'), points: [for (final p in pts) _point(p)]));
+          polygons.add(PolygonShape(classLabel: cls(g['class'], 'class'), points: [for (final p in pts) _point(p)], tags: _tags(g)));
         }
         return PolygonLabelModel(dataId: itemId, dataPath: path, label: polygons, labeledAt: now);
       case LabelingMode.keypoint:
@@ -143,7 +143,7 @@ class LabelCodec {
         var spans = <EntitySpan>[];
         for (final raw in list) {
           if (raw is! Map) throw const AgentToolError('Each span must be an object.');
-          spans = putSpan(spans, _span(raw, cls(raw['class'] ?? raw['label'], 'class'), text));
+          spans = putSpan(spans, _span(raw, cls(raw['class'] ?? raw['label'], 'class'), text).copyWith(tags: _tags(raw)));
         }
         return TextSpanLabelModel(dataId: itemId, dataPath: path, label: spans, labeledAt: now);
       case LabelingMode.timeSeriesSpan:
@@ -156,12 +156,21 @@ class LabelCodec {
           if (s is! num || e is! num || s < 0 || e <= s) {
             throw const AgentToolError('Each span needs "start" ≥ 0 and "end" greater than "start" (sample indices).');
           }
-          spans = putTimeSpan(spans, TimeSpan(start: s.toInt(), end: e.toInt(), classLabel: cls(raw['class'] ?? raw['label'], 'class')));
+          spans = putTimeSpan(spans, TimeSpan(start: s.toInt(), end: e.toInt(), classLabel: cls(raw['class'] ?? raw['label'], 'class'), tags: _tags(raw)));
         }
         return TimeSpanLabelModel(dataId: itemId, dataPath: path, label: spans, labeledAt: now);
       case LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation:
         throw const AgentToolError('Segmentation labels cannot be imported this way yet.');
     }
+  }
+
+  /// 선택 항목 "tags": 프로젝트 태그 목록에 있는 이름만 받습니다.
+  List<String> _tags(Map raw) {
+    final tags = readTags(raw['tags']);
+    for (final t in tags) {
+      if (!project.tags.contains(t)) throw AgentToolError('Unknown tag "$t". Use one of: ${project.tags.join(', ')}.');
+    }
+    return tags;
   }
 
   /// 구간 하나: "text"(+occurrence)로 위치를 찾거나, "start"/"end"를 씁니다.

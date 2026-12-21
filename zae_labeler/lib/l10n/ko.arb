@@ -812,5 +812,11 @@
     "timeSpan_clear": "구간 모두 지우기",
     "timeSpan_clearConfirm": "이 항목의 구간을 모두 지울까요?",
     "timeSpan_count": "{count, plural, =0{구간 없음} other{구간 {count}개}}",
-    "timeSpan_samples": "샘플 {count}개"
+    "timeSpan_samples": "샘플 {count}개",
+    "tags_title": "태그",
+    "tags_selectMark": "태그 — 표시를 고르면 붙일 수 있어요",
+    "tags_sectionTitle": "태그 (선택)",
+    "tags_sectionHint": "표시마다 붙이는 추가 속성이에요(예: 가려짐, 잘림, 불확실). 표시마다 클래스는 하나, 태그는 여러 개 붙일 수 있어요.",
+    "tags_inputHint": "태그 추가 (쉼표 또는 Enter)",
+    "tags_remove": "{name} 태그 지우기"
 }

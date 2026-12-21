@@ -290,6 +290,24 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     return _apply((p) => _editor.setClasses(p, [...p.classes, ...added]));
   }
 
+  /// 쉼표·줄바꿈으로 구분된 태그를 더합니다(이미 있는 이름은 건너뜀).
+  Future<bool> addTags(String raw) async {
+    final existing = {for (final t in state.project.tags) t.toLowerCase()};
+    final added = [
+      for (final part in raw.split(RegExp(r'[,\n\t]')))
+        if (part.trim().isNotEmpty && existing.add(part.trim().toLowerCase())) part.trim(),
+    ];
+    if (added.isEmpty) return true;
+    return _apply((p) => _editor.setTags(p, [...p.tags, ...added]));
+  }
+
+  Future<bool> removeTag(String tag) => _apply(
+    (p) => _editor.setTags(p, [
+      for (final t in p.tags)
+        if (t != tag) t,
+    ]),
+  );
+
   /// 데이터에서 찾은 클래스 후보를 씁니다. 클래스를 아직 손대지 않았으면(모드 예시 그대로이거나 비어 있음) 바꾸고, 아니면 없는 것만 뒤에 붙입니다.
   Future<bool> useSuggestedClasses(List<String> names) async {
     final current = state.project.classes;

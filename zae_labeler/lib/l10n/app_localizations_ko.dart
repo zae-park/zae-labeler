@@ -2652,4 +2652,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String timeSpan_samples(int count) {
     return '샘플 $count개';
   }
+
+  @override
+  String get tags_title => '태그';
+
+  @override
+  String get tags_selectMark => '태그 — 표시를 고르면 붙일 수 있어요';
+
+  @override
+  String get tags_sectionTitle => '태그 (선택)';
+
+  @override
+  String get tags_sectionHint => '표시마다 붙이는 추가 속성이에요(예: 가려짐, 잘림, 불확실). 표시마다 클래스는 하나, 태그는 여러 개 붙일 수 있어요.';
+
+  @override
+  String get tags_inputHint => '태그 추가 (쉼표 또는 Enter)';
+
+  @override
+  String tags_remove(String name) {
+    return '$name 태그 지우기';
+  }
 }

@@ -243,7 +243,13 @@ class LabelExporter {
       'format': 'zae-labeler',
       'version': 1,
       'exported_at': _now.toIso8601String(),
-      'project': {'id': project.id, 'name': project.name, 'mode': project.mode.name, 'task': project.mode.taxonomy.toJson(), 'classes': project.classes},
+      'project': {
+        'id': project.id,
+        'name': project.name,
+        'mode': project.mode.name,
+        'task': {...project.mode.taxonomy.toJson(), if (project.tags.isNotEmpty) 'tags': project.tags},
+        'classes': project.classes,
+      },
       'labels': entries,
     };
     return {'labels.json': _text(const JsonEncoder.withIndent('  ').convert(doc))};
@@ -257,24 +263,24 @@ class LabelExporter {
     if (project.mode == LabelingMode.textSpan) {
       return {
         'labels.csv': _csvBytes([
-          ['file_name', 'start', 'end', 'class', 'text'],
+          ['file_name', 'start', 'end', 'class', 'text', if (_tagged) 'tags'],
           for (final (d, m) in _items(labeledOnly))
             if (_spansOf(m).isEmpty)
-              [nameOf(d.id), '', '', '', '']
+              [nameOf(d.id), '', '', '', '', if (_tagged) '']
             else
-              for (final sp in _spansOf(m)) [nameOf(d.id), '${sp.start}', '${sp.end}', sp.classLabel, sp.text],
+              for (final sp in _spansOf(m)) [nameOf(d.id), '${sp.start}', '${sp.end}', sp.classLabel, sp.text, if (_tagged) sp.tags.join(';')],
         ]),
       };
     }
     if (project.mode == LabelingMode.timeSeriesSpan) {
       return {
         'labels.csv': _csvBytes([
-          ['file_name', 'start', 'end', 'class'],
+          ['file_name', 'start', 'end', 'class', if (_tagged) 'tags'],
           for (final (d, m) in _items(labeledOnly))
             if (_timeSpansOf(m).isEmpty)
-              [nameOf(d.id), '', '', '']
+              [nameOf(d.id), '', '', '', if (_tagged) '']
             else
-              for (final sp in _timeSpansOf(m)) [nameOf(d.id), '${sp.start}', '${sp.end}', sp.classLabel],
+              for (final sp in _timeSpansOf(m)) [nameOf(d.id), '${sp.start}', '${sp.end}', sp.classLabel, if (_tagged) sp.tags.join(';')],
         ]),
       };
     }
@@ -286,6 +292,9 @@ class LabelExporter {
       ]),
     };
   }
+
+  /// 프로젝트에 태그가 있으면 CSV에 `tags` 열(`;`로 구분)을 더합니다. 없으면 기존 열 그대로.
+  bool get _tagged => project.tags.isNotEmpty;
 
   static List<EntitySpan> _spansOf(LabelModel? m) => m is TextSpanLabelModel ? m.spans : const [];
   static List<TimeSpan> _timeSpansOf(LabelModel? m) => m is TimeSpanLabelModel ? m.spans : const [];
@@ -594,15 +603,25 @@ class LabelExporter {
   /// 상자마다 한 줄. 이미지 크기를 알면 픽셀 좌표, 모르면 비율(0~1) 좌표와 빈 크기 칸.
   Future<Map<String, Uint8List>> _boxCsv(bool labeledOnly) async {
     final rows = <List<String>>[
-      ['file_name', 'class', 'x_min', 'y_min', 'x_max', 'y_max', 'image_width', 'image_height'],
+      ['file_name', 'class', 'x_min', 'y_min', 'x_max', 'y_max', 'image_width', 'image_height', if (_tagged) 'tags'],
     ];
     for (final (d, m) in _items(labeledOnly)) {
       final size = await _imageSize(d);
       final boxes = _boxesOf(m);
-      if (boxes.isEmpty) rows.add([nameOf(d.id), '', '', '', '', '', '${size?.$1 ?? ''}', '${size?.$2 ?? ''}']);
+      if (boxes.isEmpty) rows.add([nameOf(d.id), '', '', '', '', '', '${size?.$1 ?? ''}', '${size?.$2 ?? ''}', if (_tagged) '']);
       for (final b in boxes) {
         final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
-        rows.add([nameOf(d.id), b.classLabel, _num(b.x * w), _num(b.y * h), _num(b.right * w), _num(b.bottom * h), '${size?.$1 ?? ''}', '${size?.$2 ?? ''}']);
+        rows.add([
+          nameOf(d.id),
+          b.classLabel,
+          _num(b.x * w),
+          _num(b.y * h),
+          _num(b.right * w),
+          _num(b.bottom * h),
+          '${size?.$1 ?? ''}',
+          '${size?.$2 ?? ''}',
+          if (_tagged) b.tags.join(';'),
+        ]);
       }
     }
     return {'labels.csv': _csvBytes(rows)};
@@ -644,6 +663,7 @@ class LabelExporter {
           'bbox': [_round(b.x * w), _round(b.y * h), _round(bw), _round(bh)],
           'area': _round(bw * bh),
           'iscrowd': 0,
+          if (b.tags.isNotEmpty) 'attributes': {'tags': b.tags},
         });
       }
     }
@@ -669,17 +689,17 @@ class LabelExporter {
   /// 다각형마다 한 줄. points = `x1 y1;x2 y2;...` (이미지 크기를 알면 픽셀, 모르면 비율)
   Future<Map<String, Uint8List>> _polygonCsv(bool labeledOnly) async {
     final rows = <List<String>>[
-      ['file_name', 'class', 'points', 'image_width', 'image_height'],
+      ['file_name', 'class', 'points', 'image_width', 'image_height', if (_tagged) 'tags'],
     ];
     for (final (d, m) in _items(labeledOnly)) {
       final size = await _imageSize(d);
       final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
       final sw = '${size?.$1 ?? ''}', sh = '${size?.$2 ?? ''}';
       final polygons = _polygonsOf(m);
-      if (polygons.isEmpty) rows.add([nameOf(d.id), '', '', sw, sh]);
+      if (polygons.isEmpty) rows.add([nameOf(d.id), '', '', sw, sh, if (_tagged) '']);
       for (final g in polygons) {
         final pts = size == null ? [for (final p in g.points) '${_f6(p.x)} ${_f6(p.y)}'] : [for (final p in g.points) '${_num(p.x * w)} ${_num(p.y * h)}'];
-        rows.add([nameOf(d.id), g.classLabel, pts.join(';'), sw, sh]);
+        rows.add([nameOf(d.id), g.classLabel, pts.join(';'), sw, sh, if (_tagged) g.tags.join(';')]);
       }
     }
     return {'labels.csv': _csvBytes(rows)};
@@ -721,6 +741,7 @@ class LabelExporter {
           'bbox': [_round(l * w), _round(t * h), _round((r - l) * w), _round((b - t) * h)],
           'area': _round(PolygonShape.areaOf(g.points, w, h)),
           'iscrowd': 0,
+          if (g.tags.isNotEmpty) 'attributes': {'tags': g.tags},
         });
       }
     }

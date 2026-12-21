@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 
 import 'base_label_model.dart';
 import 'label_types.dart';
+import 'mark_tags.dart';
 
 @immutable
 class EntitySpan {
@@ -17,16 +18,20 @@ class EntitySpan {
   /// 구간의 글자(사람이 읽기 쉽도록 함께 저장, 확인용).
   final String text;
 
-  const EntitySpan({required this.start, required this.end, required this.classLabel, this.text = ''});
+  /// 태그(속성). 프로젝트 태그 목록 중 여러 개.
+  final List<String> tags;
+
+  const EntitySpan({required this.start, required this.end, required this.classLabel, this.text = '', this.tags = const []});
 
   bool get isValid => start >= 0 && end > start;
   int get length => end - start;
 
   bool overlaps(EntitySpan o) => start < o.end && o.start < end;
 
-  EntitySpan copyWith({String? classLabel}) => EntitySpan(start: start, end: end, classLabel: classLabel ?? this.classLabel, text: text);
+  EntitySpan copyWith({String? classLabel, List<String>? tags}) =>
+      EntitySpan(start: start, end: end, classLabel: classLabel ?? this.classLabel, text: text, tags: tags ?? this.tags);
 
-  Map<String, dynamic> toJson() => {'start': start, 'end': end, 'class': classLabel, if (text.isNotEmpty) 'text': text};
+  Map<String, dynamic> toJson() => {'start': start, 'end': end, 'class': classLabel, if (text.isNotEmpty) 'text': text, if (tags.isNotEmpty) 'tags': tags};
 
   static EntitySpan? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -34,14 +39,15 @@ class EntitySpan {
     final c = j['class'] ?? j['label'];
     if (s is! num || e is! num || c is! String) return null;
     final t = j['text'];
-    return EntitySpan(start: s.toInt(), end: e.toInt(), classLabel: c, text: t is String ? t : '');
+    return EntitySpan(start: s.toInt(), end: e.toInt(), classLabel: c, text: t is String ? t : '', tags: readTags(j['tags']));
   }
 
   @override
-  bool operator ==(Object other) => other is EntitySpan && other.start == start && other.end == end && other.classLabel == classLabel;
+  bool operator ==(Object other) =>
+      other is EntitySpan && other.start == start && other.end == end && other.classLabel == classLabel && sameTags(other.tags, tags);
 
   @override
-  int get hashCode => Object.hash(start, end, classLabel);
+  int get hashCode => Object.hash(start, end, classLabel, Object.hashAll(tags));
 
   @override
   String toString() => 'EntitySpan($start-$end $classLabel "$text")';

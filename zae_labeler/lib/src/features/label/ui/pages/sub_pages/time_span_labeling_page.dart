@@ -9,6 +9,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../../view_models/time_span_labeling_view_model.dart';
+import '../../widgets/mark_tag_strip.dart';
 import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
@@ -97,6 +98,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
       mainAxisSize: MainAxisSize.min,
       children: [
         chips,
+        MarkTagStrip(vm: vm, wide: wide),
         const SizedBox(height: 8),
         Text(isTouchPlatform(context) ? l.timeSpan_inputHintTouch : l.timeSpan_hint, style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
         if (vm.hasSeries) Text(l.timeSpan_samples(vm.series.length), style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),

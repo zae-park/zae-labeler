@@ -65,6 +65,16 @@ void main() {
       expect(c.read(projectEditorProvider(_existing())).project.classes, ['a', 'b', 'c', 'd', 'e', 'f']);
     });
 
+    test('addTags/removeTag: 쉼표로 여러 개, 중복(대소문자 무시) 건너뜀, 저장됨', () async {
+      final p = _existing().copyWith(mode: LabelingMode.boundingBox);
+      final e = editorFor(p);
+      await e.addTags('occluded, Truncated\nOCCLUDED,,');
+      expect(c.read(projectEditorProvider(p)).project.tags, ['occluded', 'Truncated']);
+      await e.removeTag('occluded');
+      expect(c.read(projectEditorProvider(p)).project.tags, ['Truncated']);
+      expect((await storage.loadProjectList()).single.tags, ['Truncated']);
+    });
+
     test('reorderClass: ReorderableListView 규칙대로 이동하고 저장', () async {
       final e = editorFor(_existing());
       await e.reorderClass(0, 3); // a를 맨 뒤로
