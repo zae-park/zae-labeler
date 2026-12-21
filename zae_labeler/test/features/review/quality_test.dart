@@ -17,7 +17,7 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/review/logic/label_agreement.dart';
 import 'package:zae_labeler/src/features/review/logic/quality_stats.dart';
-import 'package:zae_labeler/src/features/sync/label_conflict.dart';
+import 'package:zae_labeler/src/features/collab/label_dispute.dart';
 
 final _t = DateTime(2026, 1, 1);
 
@@ -126,12 +126,19 @@ void main() {
       final report = computeQuality(
         project: p,
         labelBy: const {'d1': 'alice', 'd2': 'alice', 'd3': 'bob', 'd4': 'bob', 'd5': 'bob'},
-        conflicts: {
-          'd4': LabelConflict(dataId: 'd4', mine: entry('d4', 'a'), theirs: entry('d4', 'b'), by: 'bob', detectedAt: _t),
-          'd5': LabelConflict(dataId: 'd5', mine: entry('d5', 'a'), theirs: entry('d5', 'a'), by: 'bob', detectedAt: _t),
-          'bad': LabelConflict(dataId: 'bad', mine: const {'x': 1}, theirs: entry('bad', 'a'), by: 'bob', detectedAt: _t),
+        disputes: {
+          'd4': LabelDispute(itemId: 'd4', entries: {'alice': entry('d4', 'a'), 'bob': entry('d4', 'b')}, createdAt: _t, updatedAt: _t),
+          'd5': LabelDispute(itemId: 'd5', entries: {'alice': entry('d5', 'a'), 'bob': entry('d5', 'a')}, createdAt: _t, updatedAt: _t, resolved: true),
+          'bad': LabelDispute(
+            itemId: 'bad',
+            entries: {
+              'alice': const {'x': 1},
+              'bob': entry('bad', 'a'),
+            },
+            createdAt: _t,
+            updatedAt: _t,
+          ),
         },
-        me: 'alice',
       );
       final byUid = {for (final m in report.members) m.uid: m};
       expect(report.members.first.uid, 'bob', reason: '라벨 수 많은 순');
@@ -193,7 +200,7 @@ void main() {
       expect(find.byKey(const Key('quality-card')), findsOneWidget);
       expect(find.text('Me'), findsOneWidget);
       expect(find.text('Bob'), findsOneWidget);
-      expect(find.textContaining('No conflicting labels'), findsOneWidget);
+      expect(find.textContaining('No disagreements recorded'), findsOneWidget);
     });
 
     testWidgets('공동 작업이 아니면 카드 없음', (tester) async {

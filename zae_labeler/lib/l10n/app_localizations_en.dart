@@ -2172,43 +2172,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collabSetup_open => 'Data & setup';
 
   @override
-  String conflict_body(String name) {
-    return '$name labeled this item differently.';
-  }
-
-  @override
-  String get conflict_someone => 'Another member';
-
-  @override
-  String get conflict_showingMine => 'Showing your label';
-
-  @override
-  String get conflict_showingTheirs => 'Showing their label';
-
-  @override
-  String conflict_values(String mine, String theirs) {
-    return 'Yours: $mine · Theirs: $theirs';
-  }
-
-  @override
-  String get conflict_keepMine => 'Keep mine';
-
-  @override
-  String get conflict_takeTheirs => 'Use theirs';
-
-  @override
-  String get conflict_resolved => 'Conflict resolved';
-
-  @override
-  String get itemBrowser_conflict => 'Conflicts';
+  String get itemBrowser_conflict => 'Disputed';
 
   @override
   String projectList_conflicts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count conflicts',
-      one: '1 conflict',
+      other: '$count disputed',
+      one: '1 disputed',
     );
     return '$_temp0';
   }
@@ -2934,12 +2906,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quality_title => 'Collaboration quality';
 
   @override
-  String get quality_noConflicts =>
-      'No conflicting labels recorded on this device.';
+  String get quality_noConflicts => 'No disagreements recorded.';
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count conflicts · average agreement $percent';
+    return '$count disagreements · average agreement $percent';
   }
 
   @override
@@ -2962,15 +2933,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quality_reviews => 'Reviews';
 
   @override
-  String get quality_conflicts => 'Conflicts';
+  String get quality_conflicts => 'Disagreements';
 
   @override
   String get quality_agreementHint =>
-      'Conflicts this member was part of, and how close the two labels were on average (100% = same)';
+      'Disagreements this member was part of, and how close the candidate labels were on average (100% = same)';
 
   @override
   String get quality_me => 'Me';
 
   @override
   String get quality_unknown => '(unknown)';
+
+  @override
+  String get collab_roleReviewer => 'Reviewer';
+
+  @override
+  String get collab_reviewerNote =>
+      'You\'re a reviewer: you can label and decide items where members disagreed.';
+
+  @override
+  String get collab_disputeNote =>
+      'When members label the same item differently, the value that reached the server first is kept and the item waits for review. You or a reviewer decide it on the review screen.';
+
+  @override
+  String get dispute_title => 'Disagreement';
+
+  @override
+  String get dispute_someone => 'Another member';
+
+  @override
+  String dispute_openBody(String names) {
+    return 'Labeled differently by $names · awaiting review';
+  }
+
+  @override
+  String get dispute_serverKept =>
+      'The value that reached the server first is kept until it\'s decided.';
+
+  @override
+  String get dispute_review => 'Compare & decide';
+
+  @override
+  String get dispute_view => 'View candidates';
+
+  @override
+  String get dispute_intro =>
+      'Each member\'s label is shown below. Pick one to decide; the decision and your note are shared with everyone.';
+
+  @override
+  String get dispute_pick => 'Use this';
+
+  @override
+  String get dispute_acceptCurrent => 'Decide with current';
+
+  @override
+  String get dispute_current => 'Current value on this device';
+
+  @override
+  String get dispute_noteLabel => 'Note (optional)';
+
+  @override
+  String get dispute_noteHint => 'Visible to all members';
+
+  @override
+  String get dispute_customHint =>
+      'To decide with your own fix, edit the label on the labeling screen, then choose “Decide with current”.';
+
+  @override
+  String get dispute_onlyResolvers =>
+      'The owner or a reviewer can decide this.';
+
+  @override
+  String get dispute_resolved => 'Decision saved';
+
+  @override
+  String dispute_failed(String error) {
+    return 'Couldn\'t save the decision: $error';
+  }
+
+  @override
+  String dispute_resolvedBy(String name) {
+    return 'Decided by $name';
+  }
+
+  @override
+  String dispute_chose(String name) {
+    return 'Chose $name\'s label';
+  }
+
+  @override
+  String get dispute_choseCustom => 'Chose an edited label';
+
+  @override
+  String dispute_note(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get dispute_dismiss => 'Got it';
+
+  @override
+  String dispute_marks(int count) {
+    return '$count marks';
+  }
+
+  @override
+  String get dispute_noPreview => 'No preview — open it on the labeling screen';
+
+  @override
+  String get review_disputed => 'Disputed';
+
+  @override
+  String export_excludeDisputed(int count) {
+    return 'Leave out $count disputed items';
+  }
+
+  @override
+  String get export_excludeDisputedHint =>
+      'Items members disagree on stay out until they\'re decided.';
 }

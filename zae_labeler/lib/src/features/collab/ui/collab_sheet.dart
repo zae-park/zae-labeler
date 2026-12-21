@@ -22,6 +22,7 @@ import '../shared_project.dart';
 
 String roleLabel(AppLocalizations l, SharedRole r) => switch (r) {
   SharedRole.owner => l.collab_roleOwner,
+  SharedRole.reviewer => l.collab_roleReviewer,
   SharedRole.editor => l.collab_roleEditor,
   SharedRole.viewer => l.collab_roleViewer,
 };
@@ -179,6 +180,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
                       icon: const Icon(Icons.more_horiz_rounded),
                       onSelected: (a) => _memberAction(m, a),
                       itemBuilder: (_) => [
+                        CheckedPopupMenuItem(value: 'reviewer', checked: m.role == SharedRole.reviewer, child: Text(l.collab_roleReviewer)),
                         CheckedPopupMenuItem(value: 'editor', checked: m.role == SharedRole.editor, child: Text(l.collab_roleEditor)),
                         CheckedPopupMenuItem(value: 'viewer', checked: m.role == SharedRole.viewer, child: Text(l.collab_roleViewer)),
                         const PopupMenuDivider(),
@@ -203,6 +205,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
               children: [
                 SegmentedButton<SharedRole>(
                   segments: [
+                    ButtonSegment(value: SharedRole.reviewer, label: Text(l.collab_roleReviewer), icon: const Icon(Icons.gavel_rounded)),
                     ButtonSegment(value: SharedRole.editor, label: Text(l.collab_roleEditor), icon: const Icon(Icons.edit_rounded)),
                     ButtonSegment(value: SharedRole.viewer, label: Text(l.collab_roleViewer), icon: const Icon(Icons.visibility_outlined)),
                   ],
@@ -247,6 +250,8 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
             ),
           ],
           if (myRole == SharedRole.viewer) ...[const SizedBox(height: 8), _Point(icon: Icons.visibility_outlined, text: l.collab_viewerNote)],
+          if (myRole == SharedRole.reviewer) ...[const SizedBox(height: 8), _Point(icon: Icons.gavel_rounded, text: l.collab_reviewerNote)],
+          if (owner) ...[const SizedBox(height: 8), _Point(icon: Icons.call_split_rounded, text: l.collab_disputeNote)],
           const Divider(height: 24),
           _Point(icon: Icons.folder_shared_outlined, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           Align(

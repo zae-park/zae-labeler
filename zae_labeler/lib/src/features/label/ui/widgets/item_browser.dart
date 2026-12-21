@@ -11,7 +11,7 @@ import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.d
 import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
 
-import '../../../collab/label_conflicts.dart';
+import '../../../collab/label_disputes.dart';
 import '../../../review/providers/review_providers.dart';
 
 /// 항목 찾기 필터
@@ -111,7 +111,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
 
   void _readConflicts(BuildContext context) {
     try {
-      _conflicts = ProviderScope.containerOf(context, listen: false).read(projectConflictsProvider(vm.project.id)).keys.toSet();
+      _conflicts = ProviderScope.containerOf(context, listen: false).read(openDisputesProvider(vm.project.id)).keys.toSet();
     } catch (_) {
       _conflicts = const {};
     }

@@ -6,7 +6,7 @@ import 'package:zae_labeler/common/i18n.dart';
 
 import '../../../core/models/project/project_model.dart';
 import '../../collab/collab_providers.dart';
-import '../../collab/label_conflicts.dart';
+import '../../collab/label_disputes.dart';
 import '../logic/quality_stats.dart';
 
 /// 공동 작업 프로젝트의 품질 지표. 공동 작업이 아니거나 셀 값이 없으면 null.
@@ -15,12 +15,7 @@ final qualityReportProvider = Provider.autoDispose.family<QualityReport?, Projec
   if (meta == null) return null;
   ref.watch(sharedRegistryProvider); // 동기화가 끝나면 다시 셈
   final authors = ref.watch(sharedRemoteProvider)?.labelAuthorsOf(project.id) ?? const <String, String>{};
-  final report = computeQuality(
-    project: project,
-    labelBy: authors,
-    conflicts: ref.watch(projectConflictsProvider(project.id)),
-    me: ref.watch(currentUidProvider),
-  );
+  final report = computeQuality(project: project, labelBy: authors, disputes: ref.watch(projectDisputesProvider(project.id)));
   return report.isEmpty ? null : report;
 });
 

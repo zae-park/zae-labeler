@@ -95,6 +95,15 @@ void main() {
     await tester.pumpAndSettle();
     expect((backend.docs['p1']!['roles'] as Map)['bob'], 'viewer');
     expect(find.text('View · 0 labels'), findsOneWidget);
+
+    // 검수자: 의견 불일치를 확정할 수 있는 권한
+    await tester.tap(find.byKey(const ValueKey('collab-member-menu-bob')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reviewer').last);
+    await tester.pumpAndSettle();
+    expect((backend.docs['p1']!['roles'] as Map)['bob'], 'reviewer');
+    expect(find.text('Reviewer · 0 labels'), findsOneWidget);
+    expect(SharedRole.reviewer.canResolve && SharedRole.owner.canResolve && !SharedRole.editor.canResolve, isTrue);
     await tester.pump(const Duration(seconds: 4));
   });
 }

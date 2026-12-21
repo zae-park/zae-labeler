@@ -1,6 +1,6 @@
 // test/features/collab/collab_data_test.dart
 //
-// 공동 작업 v2: 데이터 파일 올리기·받기, 이전 작업 가져오기, 라벨 충돌 찾기·정리.
+// 공동 작업 v2: 데이터 파일 올리기·받기, 이전 작업 가져오기, 의견 불일치 기록·확정.
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -11,7 +11,9 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/collab/collab_data.dart';
 import 'package:zae_labeler/src/features/collab/collab_providers.dart';
-import 'package:zae_labeler/src/features/collab/label_conflicts.dart';
+import 'package:zae_labeler/src/features/collab/dispute_service.dart';
+import 'package:zae_labeler/src/features/collab/label_dispute.dart';
+import 'package:zae_labeler/src/features/collab/label_disputes.dart';
 import 'package:zae_labeler/src/features/collab/shared_project.dart';
 import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
 
@@ -134,8 +136,13 @@ void main() {
     expect(d0['by'], 'bob', reason: '가져온 라벨이 공동 작업 저장소로 올라감');
   });
 
-  test('두 사람이 같은 항목을 다르게 고치면 늦게 동기화한 쪽에 충돌이 남고, 고르면 사라진다', () async {
-    final (_, alice, bob) = await setUpShared();
+  String? bucketLabel(MemorySharedBackend backend, String id) {
+    final e = backend.buckets['p1']!.values.expand((b) => b.entries).firstWhere((e) => e.key == id).value;
+    return (e['label_data'] as Map)['label'] as String?;
+  }
+
+  test('두 사람이 같은 항목을 다르게 고치면 먼저 올린 값이 남고 "검수 대기"로 공유되며, 소유자가 확정하면 모두에게 퍼진다', () async {
+    final (backend, alice, bob) = await setUpShared();
     await alice.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
     await bob.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
 
@@ -143,24 +150,89 @@ void main() {
     await alice.session((c) async {
       await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'cat', later));
       await c.read(cloudSyncProvider.notifier).syncPending();
-      expect(c.read(labelConflictsProvider), isEmpty, reason: '먼저 올린 쪽은 충돌 없음');
+      expect(c.read(labelDisputesProvider), isEmpty, reason: '먼저 올린 쪽은 불일치 없음');
     });
 
     await bob.session((c) async {
       await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'dog', later.add(const Duration(minutes: 1))));
-      // 상대가 고치지 않은 항목은 충돌이 아님
+      // 상대가 고치지 않은 항목은 불일치가 아님
       await c.read(storageHelperProvider).saveLabelData('p1', 'd1', '', _label('d1', 'dog', later));
       await c.read(cloudSyncProvider.notifier).syncPending();
-      final conflicts = c.read(projectConflictsProvider('p1'));
-      expect(conflicts.keys, ['d0']);
-      final c0 = conflicts['d0']!;
-      expect(c0.by, 'alice');
-      expect(c0.mineWon, isTrue, reason: '밥이 나중에 라벨링함');
-      expect(bob.local.stored('p1', 'd0')?.label, 'dog');
+      final open = c.read(openDisputesProvider('p1'));
+      expect(open.keys, ['d0']);
+      expect(open['d0']!.entries.keys.toSet(), {'alice', 'bob'});
+      expect(bob.local.stored('p1', 'd0')?.label, 'cat', reason: '나중 값이 자동으로 이기지 않고 서버 값이 남음');
+      expect(bob.local.stored('p1', 'd1')?.label, 'dog');
 
-      // 상대 라벨로: 앨리스 값이 새 시각으로 저장되고 충돌이 사라짐
-      await c.read(labelConflictsProvider.notifier).resolve('p1', 'd0');
-      expect(c.read(labelConflictsProvider), isEmpty);
+      // 검수 대기 중에 또 고쳐도 서버 값은 그대로, 내 후보만 바뀜
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'dog', later.add(const Duration(minutes: 2))));
+      await c.read(cloudSyncProvider.notifier).syncPending();
+      expect(bob.local.stored('p1', 'd0')?.label, 'cat');
+
+      // 편집자는 확정할 수 없음
+      final d = c.read(openDisputesProvider('p1'))['d0']!;
+      await expectLater(c.read(disputeServiceProvider).resolve(project: project, dispute: d, pick: d.entries['bob']!, chosen: 'bob'), throwsA(anything));
     });
+    expect(bucketLabel(backend, 'd0'), 'cat');
+    expect(backend.disputes['p1']!['d0']!['status'], 'open');
+
+    // 소유자: 동기화하면 불일치가 보이고, 밥의 값으로 확정
+    await alice.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final d = c.read(openDisputesProvider('p1'))['d0']!;
+      expect(LabelDispute.preview(d.entries['bob']!), 'dog');
+      await c.read(disputeServiceProvider).resolve(project: project, dispute: d, pick: d.entries['bob']!, chosen: 'bob', note: '귀 모양');
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      expect(c.read(openDisputesProvider('p1')), isEmpty);
+      expect(alice.local.stored('p1', 'd0')?.label, 'dog');
+      final p = alice.local.projects.firstWhere((p) => p.id == 'p1');
+      expect(p.review['d0']?.status, ReviewStatus.approved);
+    });
+    expect(bucketLabel(backend, 'd0'), 'dog');
+    expect(backend.disputes['p1']!['d0']!['status'], 'resolved');
+    expect(backend.disputes['p1']!['d0']!['note'], '귀 모양');
+
+    // 밥: 확정된 값을 받고, 확정 기록(누가·메모)을 봄
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      expect(bob.local.stored('p1', 'd0')?.label, 'dog');
+      final d = c.read(projectDisputesProvider('p1'))['d0']!;
+      expect(d.resolved, isTrue);
+      expect(d.resolvedBy, 'alice');
+      expect(d.chosen, 'bob');
+      expect(c.read(openDisputesProvider('p1')), isEmpty);
+    });
+  });
+
+  test('검수자도 확정할 수 있고, 공동 작업을 끝내면 불일치 기록도 지운다', () async {
+    final (backend, alice, bob) = await setUpShared();
+    await alice.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      await c.read(collabControllerProvider).setRole('p1', 'bob', SharedRole.reviewer);
+    });
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final remote = c.read(sharedRemoteProvider)!;
+      final now = DateTime.now();
+      final d = LabelDispute(
+        itemId: 'd2',
+        entries: {
+          'alice': {
+            'data_id': 'd2',
+            'mode': 'singleClassification',
+            'labeled_at': now.toIso8601String(),
+            'label_data': {'label': 'cat'},
+          },
+        },
+        createdAt: now,
+        updatedAt: now,
+      );
+      await remote.putDispute('p1', d);
+      await c.read(disputeServiceProvider).resolve(project: project, dispute: d, pick: d.entries['alice']!, chosen: 'alice');
+      expect(c.read(projectDisputesProvider('p1'))['d2']!.resolvedBy, 'bob');
+    });
+    expect(backend.disputes['p1']!['d2']!['status'], 'resolved');
+    await alice.session((c) => c.read(collabControllerProvider).endSharing('p1'));
+    expect(backend.disputes['p1'], isNull);
   });
 }
