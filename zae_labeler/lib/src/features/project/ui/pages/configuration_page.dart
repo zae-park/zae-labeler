@@ -623,6 +623,75 @@ class _ClassesSectionState extends State<_ClassesSection> {
             ),
           ),
         ],
+        if (widget.state.project.mode.taxonomy.attributes) ...[const SizedBox(height: 24), _TagsEditor(state: widget.state, editor: widget.editor)],
+      ],
+    );
+  }
+}
+
+/// 표시마다 붙이는 태그(속성) 목록. 상자·다각형·구간 모드에서만 보입니다.
+class _TagsEditor extends StatefulWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+  const _TagsEditor({required this.state, required this.editor});
+
+  @override
+  State<_TagsEditor> createState() => _TagsEditorState();
+}
+
+class _TagsEditorState extends State<_TagsEditor> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final text = _controller.text;
+    if (text.trim().isEmpty) return;
+    if (await widget.editor.addTags(text)) _controller.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final tags = widget.state.project.tags;
+    return Column(
+      key: const ValueKey('tags-section'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.tags_sectionTitle, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        Text(l.tags_sectionHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        const SizedBox(height: 8),
+        TextField(
+          key: const ValueKey('tag-input'),
+          controller: _controller,
+          decoration: InputDecoration(
+            labelText: l.tags_inputHint,
+            suffixIcon: IconButton(tooltip: l.tags_inputHint, icon: const Icon(Icons.add_rounded), onPressed: _submit),
+          ),
+          onSubmitted: (_) => _submit(),
+        ),
+        if (tags.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              for (final t in tags)
+                InputChip(
+                  key: ValueKey('project-tag-$t'),
+                  label: Text(t),
+                  deleteButtonTooltipMessage: l.tags_remove(t),
+                  onDeleted: () => widget.editor.removeTag(t),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }

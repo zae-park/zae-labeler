@@ -6,6 +6,7 @@ import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/bounding_box_labeling_view_model.dart';
+import '../../widgets/mark_tag_strip.dart';
 import '../../widgets/bounding_box_canvas.dart';
 import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
@@ -111,6 +112,7 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
       mainAxisSize: MainAxisSize.min,
       children: [
         classChips,
+        MarkTagStrip(vm: vm, wide: wide),
         const SizedBox(height: 8),
         Text('${l.bbox_hint}\n${canvasInputHint(context)}', style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
         if (wide) ...[const SizedBox(height: 16), Text('${l.bbox_boxes} (${boxes.length})', style: theme.textTheme.titleSmall), _boxList(context, vm)],

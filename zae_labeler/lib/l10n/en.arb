@@ -1716,5 +1716,18 @@
                 "type": "int"
             }
         }
+    },
+    "tags_title": "Tags",
+    "tags_selectMark": "Tags — select a mark to tag it",
+    "tags_sectionTitle": "Tags (optional)",
+    "tags_sectionHint": "Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.",
+    "tags_inputHint": "Add tags (comma or Enter)",
+    "tags_remove": "Remove tag {name}",
+    "@tags_remove": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
     }
 }

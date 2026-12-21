@@ -4861,6 +4861,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} samples'**
   String timeSpan_samples(int count);
+
+  /// No description provided for @tags_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags_title;
+
+  /// No description provided for @tags_selectMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags — select a mark to tag it'**
+  String get tags_selectMark;
+
+  /// No description provided for @tags_sectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags (optional)'**
+  String get tags_sectionTitle;
+
+  /// No description provided for @tags_sectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.'**
+  String get tags_sectionHint;
+
+  /// No description provided for @tags_inputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tags (comma or Enter)'**
+  String get tags_inputHint;
+
+  /// No description provided for @tags_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {name}'**
+  String tags_remove(String name);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

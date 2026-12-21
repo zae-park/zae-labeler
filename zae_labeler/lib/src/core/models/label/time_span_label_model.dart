@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import 'base_label_model.dart';
 import 'label_types.dart';
+import 'mark_tags.dart';
 
 @immutable
 class TimeSpan {
@@ -13,7 +14,10 @@ class TimeSpan {
   final int end;
   final String classLabel;
 
-  const TimeSpan({required this.start, required this.end, required this.classLabel});
+  /// 태그(속성). 프로젝트 태그 목록 중 여러 개.
+  final List<String> tags;
+
+  const TimeSpan({required this.start, required this.end, required this.classLabel, this.tags = const []});
 
   bool get isValid => start >= 0 && end > start;
   int get length => end - start;
@@ -21,24 +25,25 @@ class TimeSpan {
   bool overlaps(TimeSpan o) => start < o.end && o.start < end;
   bool contains(int i) => start <= i && i < end;
 
-  TimeSpan copyWith({int? start, int? end, String? classLabel}) =>
-      TimeSpan(start: start ?? this.start, end: end ?? this.end, classLabel: classLabel ?? this.classLabel);
+  TimeSpan copyWith({int? start, int? end, String? classLabel, List<String>? tags}) =>
+      TimeSpan(start: start ?? this.start, end: end ?? this.end, classLabel: classLabel ?? this.classLabel, tags: tags ?? this.tags);
 
-  Map<String, dynamic> toJson() => {'start': start, 'end': end, 'class': classLabel};
+  Map<String, dynamic> toJson() => {'start': start, 'end': end, 'class': classLabel, if (tags.isNotEmpty) 'tags': tags};
 
   static TimeSpan? fromJson(Object? j) {
     if (j is! Map) return null;
     final s = j['start'], e = j['end'];
     final c = j['class'] ?? j['label'];
     if (s is! num || e is! num || c is! String) return null;
-    return TimeSpan(start: s.toInt(), end: e.toInt(), classLabel: c);
+    return TimeSpan(start: s.toInt(), end: e.toInt(), classLabel: c, tags: readTags(j['tags']));
   }
 
   @override
-  bool operator ==(Object other) => other is TimeSpan && other.start == start && other.end == end && other.classLabel == classLabel;
+  bool operator ==(Object other) =>
+      other is TimeSpan && other.start == start && other.end == end && other.classLabel == classLabel && sameTags(other.tags, tags);
 
   @override
-  int get hashCode => Object.hash(start, end, classLabel);
+  int get hashCode => Object.hash(start, end, classLabel, Object.hashAll(tags));
 
   @override
   String toString() => 'TimeSpan($start-$end $classLabel)';

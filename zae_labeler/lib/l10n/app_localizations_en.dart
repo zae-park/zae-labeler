@@ -2678,4 +2678,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String timeSpan_samples(int count) {
     return '$count samples';
   }
+
+  @override
+  String get tags_title => 'Tags';
+
+  @override
+  String get tags_selectMark => 'Tags — select a mark to tag it';
+
+  @override
+  String get tags_sectionTitle => 'Tags (optional)';
+
+  @override
+  String get tags_sectionHint => 'Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.';
+
+  @override
+  String get tags_inputHint => 'Add tags (comma or Enter)';
+
+  @override
+  String tags_remove(String name) {
+    return 'Remove tag $name';
+  }
 }

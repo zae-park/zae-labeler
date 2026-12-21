@@ -100,11 +100,11 @@ extension LabelingModeTaxonomy on LabelingMode {
     LabelingMode.crossClassification => const LabelTaxonomy(LabelKind.pair, ClassCardinality.exclusive),
     LabelingMode.multiClassSegmentation => const LabelTaxonomy(LabelKind.mask, ClassCardinality.exclusive),
     LabelingMode.singleClassSegmentation => const LabelTaxonomy(LabelKind.mask, ClassCardinality.binary),
-    LabelingMode.boundingBox => const LabelTaxonomy(LabelKind.box, ClassCardinality.exclusive),
-    LabelingMode.polygon => const LabelTaxonomy(LabelKind.polygon, ClassCardinality.exclusive),
+    LabelingMode.boundingBox => const LabelTaxonomy(LabelKind.box, ClassCardinality.exclusive, attributes: true),
+    LabelingMode.polygon => const LabelTaxonomy(LabelKind.polygon, ClassCardinality.exclusive, attributes: true),
     LabelingMode.keypoint => const LabelTaxonomy(LabelKind.point, ClassCardinality.exclusive),
-    LabelingMode.textSpan => const LabelTaxonomy(LabelKind.textSpan, ClassCardinality.exclusive),
-    LabelingMode.timeSeriesSpan => const LabelTaxonomy(LabelKind.timeSpan, ClassCardinality.exclusive),
+    LabelingMode.textSpan => const LabelTaxonomy(LabelKind.textSpan, ClassCardinality.exclusive, attributes: true),
+    LabelingMode.timeSeriesSpan => const LabelTaxonomy(LabelKind.timeSpan, ClassCardinality.exclusive, attributes: true),
   };
 }
 

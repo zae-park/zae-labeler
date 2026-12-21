@@ -8,7 +8,7 @@ import 'labeling_view_model.dart';
 /// - 본문은 현재 데이터의 텍스트([text]). 텍스트 파일이 아니면 [hasText]가 false.
 /// - 사용자가 고른 글자 범위([selection])에 클래스를 붙여 구간을 만듭니다(앞뒤 공백 제외, 겹치면 새 구간이 이김).
 /// - 구간을 누르면 고르고([selectedSpan]), 클래스를 바꾸거나 지울 수 있습니다.
-class TextSpanLabelingViewModel extends LabelingViewModel {
+class TextSpanLabelingViewModel extends LabelingViewModel implements MarkTagging {
   TextSpanLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   bool get hasText => currentData.fileType == FileType.text && currentData.textData != null;
@@ -145,5 +145,24 @@ class TextSpanLabelingViewModel extends LabelingViewModel {
     _undo.add(spans);
     _redo.clear();
     await applyInput(List<EntitySpan>.unmodifiable(next));
+  }
+
+  // ── 태그 ──
+
+  @override
+  List<String> get tagVocabulary => project.tags;
+
+  @override
+  List<String>? get selectedMarkTags {
+    final i = selectedSpan;
+    return i == null ? null : spans[i].tags;
+  }
+
+  @override
+  Future<void> toggleSelectedTag(String tag) async {
+    final i = selectedSpan;
+    if (i == null || !project.tags.contains(tag)) return;
+    final t = toggleTag(spans[i].tags, tag);
+    await _apply([for (var k = 0; k < spans.length; k++) k == i ? spans[k].copyWith(tags: t) : spans[k]]);
   }
 }

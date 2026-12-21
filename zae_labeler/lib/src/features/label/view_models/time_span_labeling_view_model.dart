@@ -8,7 +8,7 @@ import 'labeling_view_model.dart';
 /// - 값은 현재 데이터의 시계열([series]). 시계열 파일이 아니면 [hasSeries]가 false.
 /// - 그래프에서 끈 샘플 범위에 고른 클래스를 붙여 구간을 만듭니다(겹치면 새 구간이 이김).
 /// - 구간을 누르면 고르고([selectedSpan]), 클래스를 바꾸거나 지울 수 있습니다.
-class TimeSpanLabelingViewModel extends LabelingViewModel {
+class TimeSpanLabelingViewModel extends LabelingViewModel implements MarkTagging {
   TimeSpanLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   bool get hasSeries => currentData.fileType == FileType.series && (currentData.seriesData?.isNotEmpty ?? false);
@@ -125,5 +125,24 @@ class TimeSpanLabelingViewModel extends LabelingViewModel {
     _undo.add(spans);
     _redo.clear();
     await applyInput(List<TimeSpan>.unmodifiable(next));
+  }
+
+  // ── 태그 ──
+
+  @override
+  List<String> get tagVocabulary => project.tags;
+
+  @override
+  List<String>? get selectedMarkTags {
+    final i = selectedSpan;
+    return i == null ? null : spans[i].tags;
+  }
+
+  @override
+  Future<void> toggleSelectedTag(String tag) async {
+    final i = selectedSpan;
+    if (i == null || !project.tags.contains(tag)) return;
+    final t = toggleTag(spans[i].tags, tag);
+    await _apply([for (var k = 0; k < spans.length; k++) k == i ? spans[k].copyWith(tags: t) : spans[k]]);
   }
 }
