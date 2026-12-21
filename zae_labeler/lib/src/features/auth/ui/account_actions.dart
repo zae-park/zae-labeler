@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../collab/app_features.dart';
-import '../../collab/ui/feature_requests_dialog.dart';
+import '../../admin/ui/admin_page.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
@@ -158,7 +158,7 @@ class AccountMenuButton extends ConsumerWidget {
           case _AccountAction.signOut:
             await confirmSignOut(context, ref);
           case _AccountAction.requests:
-            await showFeatureRequestsDialog(context);
+            await openAdminPage(context);
           case _AccountAction.settings:
             onOpenSettings();
           case _AccountAction.help:
@@ -182,15 +182,15 @@ class AccountMenuButton extends ConsumerWidget {
             value: _AccountAction.signOut,
             child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout_rounded), title: Text(l.account_signOut)),
           ),
-        // 운영자: 사용자가 보낸 기능 요청
+        // 운영자: 운영자 화면(기능 요청·현황·바로 가기)
         if (isAdmin)
           PopupMenuItem(
-            key: const Key('account-feature-requests'),
+            key: const Key('account-admin'),
             value: _AccountAction.requests,
             child: ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: Badge(isLabelVisible: requestCount > 0, label: Text('$requestCount'), child: const Icon(Icons.campaign_outlined)),
-              title: Text(l.featureRequest_title),
+              leading: Badge(isLabelVisible: requestCount > 0, label: Text('$requestCount'), child: const Icon(Icons.admin_panel_settings_outlined)),
+              title: Text(l.admin_menu),
             ),
           ),
         PopupMenuItem(

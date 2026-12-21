@@ -2559,4 +2559,92 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get drive_adminHint =>
       '운영자: Google Cloud 콘솔에서 Google Drive API와 Google Picker API를 켜고, 브라우저 API 키가 두 API를 허용하는지 확인하세요.';
+
+  @override
+  String get admin_title => '운영자 화면';
+
+  @override
+  String get admin_menu => '운영자 화면';
+
+  @override
+  String get admin_refresh => '새로 고침';
+
+  @override
+  String get admin_summary => '요약';
+
+  @override
+  String get admin_requests => '기능 요청';
+
+  @override
+  String get admin_shared => '공유 프로젝트';
+
+  @override
+  String admin_sharedActive(int count) {
+    return '최근 7일 활동 $count';
+  }
+
+  @override
+  String get admin_invites => '유효한 초대';
+
+  @override
+  String get admin_users => '가입자';
+
+  @override
+  String get admin_usersHint => '콘솔·일일 알림에서 확인';
+
+  @override
+  String get admin_statsDenied =>
+      '개수를 보려면 최신 Firestore 규칙이 필요해요. 배포: firebase deploy --only firestore:rules';
+
+  @override
+  String admin_statsFailed(String error) {
+    return '개수를 불러오지 못했어요: $error';
+  }
+
+  @override
+  String get admin_switches => '기능 스위치';
+
+  @override
+  String get admin_switchesHint => 'Firestore의 app_config/features에서 바꿔요.';
+
+  @override
+  String get admin_switchCollab => '공동 작업 데이터 공유(collab_data)';
+
+  @override
+  String get admin_on => '켜짐';
+
+  @override
+  String get admin_off => '꺼짐';
+
+  @override
+  String get admin_edit => '바꾸러 가기';
+
+  @override
+  String admin_admins(int count) {
+    return '운영자 $count명';
+  }
+
+  @override
+  String get admin_links => '바로 가기';
+
+  @override
+  String get admin_linkUsers => '가입자 목록(Firebase Authentication)';
+
+  @override
+  String get admin_linkFirestore => '데이터(Firestore)';
+
+  @override
+  String get admin_linkApis => '사용 중인 API(Google Cloud)';
+
+  @override
+  String get admin_linkOauth => 'OAuth 클라이언트·API 키';
+
+  @override
+  String get admin_linkUsage => '사용량·요금';
+
+  @override
+  String get admin_linkDigest => '일일 알림 이슈(GitHub)';
+
+  @override
+  String get admin_linkActions => '워크플로 실행 기록(GitHub Actions)';
 }

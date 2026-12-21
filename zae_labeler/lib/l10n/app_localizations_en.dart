@@ -2667,4 +2667,93 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get drive_adminHint =>
       'Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.';
+
+  @override
+  String get admin_title => 'Operator console';
+
+  @override
+  String get admin_menu => 'Operator console';
+
+  @override
+  String get admin_refresh => 'Refresh';
+
+  @override
+  String get admin_summary => 'Summary';
+
+  @override
+  String get admin_requests => 'Feature requests';
+
+  @override
+  String get admin_shared => 'Shared projects';
+
+  @override
+  String admin_sharedActive(int count) {
+    return '$count active in 7 days';
+  }
+
+  @override
+  String get admin_invites => 'Active invites';
+
+  @override
+  String get admin_users => 'Users';
+
+  @override
+  String get admin_usersHint => 'See the console or the daily digest';
+
+  @override
+  String get admin_statsDenied =>
+      'Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules';
+
+  @override
+  String admin_statsFailed(String error) {
+    return 'Couldn\'t load counts: $error';
+  }
+
+  @override
+  String get admin_switches => 'Feature switches';
+
+  @override
+  String get admin_switchesHint =>
+      'Change them in Firestore app_config/features.';
+
+  @override
+  String get admin_switchCollab => 'Collaboration data sharing (collab_data)';
+
+  @override
+  String get admin_on => 'On';
+
+  @override
+  String get admin_off => 'Off';
+
+  @override
+  String get admin_edit => 'Edit';
+
+  @override
+  String admin_admins(int count) {
+    return '$count operators';
+  }
+
+  @override
+  String get admin_links => 'Shortcuts';
+
+  @override
+  String get admin_linkUsers => 'Users (Firebase Authentication)';
+
+  @override
+  String get admin_linkFirestore => 'Data (Firestore)';
+
+  @override
+  String get admin_linkApis => 'Enabled APIs (Google Cloud)';
+
+  @override
+  String get admin_linkOauth => 'OAuth client · API keys';
+
+  @override
+  String get admin_linkUsage => 'Usage and billing';
+
+  @override
+  String get admin_linkDigest => 'Daily digest issues (GitHub)';
+
+  @override
+  String get admin_linkActions => 'Workflow runs (GitHub Actions)';
 }

@@ -4457,6 +4457,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.'**
   String get drive_adminHint;
+
+  /// No description provided for @admin_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator console'**
+  String get admin_title;
+
+  /// No description provided for @admin_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator console'**
+  String get admin_menu;
+
+  /// No description provided for @admin_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get admin_refresh;
+
+  /// No description provided for @admin_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get admin_summary;
+
+  /// No description provided for @admin_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature requests'**
+  String get admin_requests;
+
+  /// No description provided for @admin_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared projects'**
+  String get admin_shared;
+
+  /// No description provided for @admin_sharedActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active in 7 days'**
+  String admin_sharedActive(int count);
+
+  /// No description provided for @admin_invites.
+  ///
+  /// In en, this message translates to:
+  /// **'Active invites'**
+  String get admin_invites;
+
+  /// No description provided for @admin_users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get admin_users;
+
+  /// No description provided for @admin_usersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See the console or the daily digest'**
+  String get admin_usersHint;
+
+  /// No description provided for @admin_statsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules'**
+  String get admin_statsDenied;
+
+  /// No description provided for @admin_statsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load counts: {error}'**
+  String admin_statsFailed(String error);
+
+  /// No description provided for @admin_switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature switches'**
+  String get admin_switches;
+
+  /// No description provided for @admin_switchesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change them in Firestore app_config/features.'**
+  String get admin_switchesHint;
+
+  /// No description provided for @admin_switchCollab.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration data sharing (collab_data)'**
+  String get admin_switchCollab;
+
+  /// No description provided for @admin_on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get admin_on;
+
+  /// No description provided for @admin_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get admin_off;
+
+  /// No description provided for @admin_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get admin_edit;
+
+  /// No description provided for @admin_admins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} operators'**
+  String admin_admins(int count);
+
+  /// No description provided for @admin_links.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get admin_links;
+
+  /// No description provided for @admin_linkUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users (Firebase Authentication)'**
+  String get admin_linkUsers;
+
+  /// No description provided for @admin_linkFirestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Data (Firestore)'**
+  String get admin_linkFirestore;
+
+  /// No description provided for @admin_linkApis.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled APIs (Google Cloud)'**
+  String get admin_linkApis;
+
+  /// No description provided for @admin_linkOauth.
+  ///
+  /// In en, this message translates to:
+  /// **'OAuth client · API keys'**
+  String get admin_linkOauth;
+
+  /// No description provided for @admin_linkUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage and billing'**
+  String get admin_linkUsage;
+
+  /// No description provided for @admin_linkDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily digest issues (GitHub)'**
+  String get admin_linkDigest;
+
+  /// No description provided for @admin_linkActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflow runs (GitHub Actions)'**
+  String get admin_linkActions;
 }
 
 class _AppLocalizationsDelegate
