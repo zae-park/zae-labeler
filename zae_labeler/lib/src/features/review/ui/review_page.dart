@@ -18,6 +18,7 @@ import '../../project/providers/project_providers.dart';
 import '../logic/project_stats.dart';
 import '../providers/review_providers.dart';
 import 'prediction_import_dialog.dart';
+import 'quality_card.dart';
 import 'review_mark_button.dart' show showNeedsFixNoteDialog;
 import '../../autolabel/ui/auto_label_dialog.dart';
 import '../../activity/ui/activity_page.dart';
@@ -248,6 +249,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
             _ClassDistribution(project: project, stats: stats, selected: _class, onSelect: (c) => pick(() => _class = _class == c ? null : c)),
             const SizedBox(height: 24),
             ActivitySummaryCard(project: project),
+            QualityCard(project: project),
           ];
           return _layout(context, project, stats, shown, summary, phone: phone, wide: wide, touch: touch);
         },

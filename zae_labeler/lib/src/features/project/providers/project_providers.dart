@@ -61,7 +61,13 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     final p = _current.where((p) => p.id == projectId).firstOrNull;
     if (p == null || p.review[itemId] == mark) return;
     _recordReview(p, {itemId: mark});
-    await upsert(p.copyWith(review: p.review.set(itemId, mark)));
+    await upsert(p.copyWith(review: p.review.set(itemId, mark, by: _reviewer)));
+  }
+
+  /// 검수한 사람(로그인했으면 uid, 아니면 null)
+  String? get _reviewer {
+    final a = ref.read(activityActorProvider);
+    return a == ActivityActor.local ? null : a.id;
   }
 
   /// 검수 표시 변경을 작업 이력에 남깁니다. 한 항목이면 항목 이름과 함께, 여러 항목이면 종류별로 묶어 한 건씩.
@@ -99,7 +105,7 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     _recordReview(p, marks);
     var review = p.review;
     for (final e in marks.entries) {
-      review = review.set(e.key, e.value);
+      review = review.set(e.key, e.value, by: _reviewer);
     }
     await upsert(p.copyWith(review: review));
   }

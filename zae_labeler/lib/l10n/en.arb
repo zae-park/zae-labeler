@@ -1729,5 +1729,28 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "quality_title": "Collaboration quality",
+    "quality_noConflicts": "No conflicting labels recorded on this device.",
+    "quality_conflictAgreement": "{count} conflicts · average agreement {percent}",
+    "@quality_conflictAgreement": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "percent": {
+                "type": "String"
+            }
+        }
+    },
+    "quality_member": "Member",
+    "quality_labels": "Labels",
+    "quality_approval": "Approved",
+    "quality_approvalHint": "Share of this member's reviewed labels that were approved",
+    "quality_needsFix": "Needs fix",
+    "quality_reviews": "Reviews",
+    "quality_conflicts": "Conflicts",
+    "quality_agreementHint": "Conflicts this member was part of, and how close the two labels were on average (100% = same)",
+    "quality_me": "Me",
+    "quality_unknown": "(unknown)"
 }

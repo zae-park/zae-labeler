@@ -62,7 +62,8 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,15 +84,19 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ko'),
+  ];
 
   /// No description provided for @app_title.
   ///
@@ -342,7 +348,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(Object complete, Object warning, Object incomplete);
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  );
 
   /// No description provided for @navigation_prev.
   ///
@@ -4897,9 +4907,88 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove tag {name}'**
   String tags_remove(String name);
+
+  /// No description provided for @quality_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration quality'**
+  String get quality_title;
+
+  /// No description provided for @quality_noConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'No conflicting labels recorded on this device.'**
+  String get quality_noConflicts;
+
+  /// No description provided for @quality_conflictAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} conflicts · average agreement {percent}'**
+  String quality_conflictAgreement(int count, String percent);
+
+  /// No description provided for @quality_member.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get quality_member;
+
+  /// No description provided for @quality_labels.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels'**
+  String get quality_labels;
+
+  /// No description provided for @quality_approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get quality_approval;
+
+  /// No description provided for @quality_approvalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of this member\'s reviewed labels that were approved'**
+  String get quality_approvalHint;
+
+  /// No description provided for @quality_needsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fix'**
+  String get quality_needsFix;
+
+  /// No description provided for @quality_reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get quality_reviews;
+
+  /// No description provided for @quality_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts'**
+  String get quality_conflicts;
+
+  /// No description provided for @quality_agreementHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts this member was part of, and how close the two labels were on average (100% = same)'**
+  String get quality_agreementHint;
+
+  /// No description provided for @quality_me.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get quality_me;
+
+  /// No description provided for @quality_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'(unknown)'**
+  String get quality_unknown;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -4908,7 +4997,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
