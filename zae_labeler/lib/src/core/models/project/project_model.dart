@@ -27,6 +27,9 @@ class Project {
   final List<LabelModel> labels; // 라벨 데이터 (보관만 함. 가공/검증/변환은 UseCase/VM에서)
   final ProjectReview review; // 검수 표시(확인/수정 필요)
 
+  /// 공동 작업 이중 라벨링 비율(0~100%). 고른 비율만큼의 항목은 두 사람이 서로의 라벨을 보지 않고 따로 라벨링합니다.
+  final int doubleCheck;
+
   const Project({
     required this.id,
     required this.name,
@@ -36,7 +39,20 @@ class Project {
     this.dataInfos = const [],
     this.labels = const [],
     this.review = ProjectReview.empty,
+    this.doubleCheck = 0,
   });
+
+  /// 이 항목이 이중 라벨링 표본인지(항목 id로 정해져 기기와 상관없이 같음)
+  bool isCheckItem(String itemId) {
+    if (doubleCheck <= 0) return false;
+    if (doubleCheck >= 100) return true;
+    var h = 0x811c9dc5;
+    for (final c in utf8.encode('qa:$itemId')) {
+      h ^= c;
+      h = (h * 0x01000193) & 0xffffffff;
+    }
+    return h % 100 < doubleCheck;
+  }
 
   /// 테스트/초기화용 빈 프로젝트
   factory Project.empty() => const Project(id: 'empty', name: '', mode: LabelingMode.singleClassification, classes: <String>[]);
@@ -51,6 +67,7 @@ class Project {
     List<DataInfo>? dataInfos,
     List<LabelModel>? labels,
     ProjectReview? review,
+    int? doubleCheck,
   }) {
     return Project(
       id: id ?? this.id,
@@ -61,6 +78,7 @@ class Project {
       dataInfos: dataInfos ?? List<DataInfo>.unmodifiable(this.dataInfos),
       labels: labels ?? List<LabelModel>.unmodifiable(this.labels),
       review: review ?? this.review,
+      doubleCheck: doubleCheck ?? this.doubleCheck,
     );
   }
 
@@ -88,6 +106,10 @@ class Project {
       dataInfos: (json['dataInfos'] as List?)?.map((e) => DataInfo.fromJson(e as Map<String, dynamic>)).toList().cast<DataInfo>() ?? const <DataInfo>[],
       labels: (labelsRaw as List?)?.map((e) => LabelModelConverter.fromJson(resolvedMode, e)).toList().cast<LabelModel>() ?? const <LabelModel>[],
       review: ProjectReview.fromJson(json['review']),
+      doubleCheck: switch (json['qa']) {
+        {'double_check': final num n} => n.toInt().clamp(0, 100),
+        _ => 0,
+      },
     );
   }
 
@@ -102,6 +124,7 @@ class Project {
       if (tags.isNotEmpty) 'tags': tags,
       'dataInfos': dataInfos.map((e) => e.toJson()).toList(),
       if (!review.isEmpty) 'review': review.toJson(),
+      if (doubleCheck > 0) 'qa': {'double_check': doubleCheck},
     };
 
     if (includeLabels) {

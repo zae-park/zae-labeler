@@ -5111,6 +5111,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Items members disagree on stay out until they\'re decided.'**
   String get export_excludeDisputedHint;
+
+  /// No description provided for @collab_doubleCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind double labeling'**
+  String get collab_doubleCheck;
+
+  /// No description provided for @collab_doubleCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This share of items is labeled by two members who can\'t see each other\'s label. Matches are recorded as agreement; differences wait for review. It gives a true agreement score (κ).'**
+  String get collab_doubleCheckHint;
+
+  /// No description provided for @collab_doubleCheckOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get collab_doubleCheckOff;
+
+  /// No description provided for @collab_doubleCheckOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of items are labeled twice, blind: another member\'s label stays hidden until you label it.'**
+  String collab_doubleCheckOn(int percent);
+
+  /// No description provided for @dispute_checkOpenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Double labeling differs from {names} · awaiting review'**
+  String dispute_checkOpenBody(String names);
+
+  /// No description provided for @quality_doubleCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind double labeling: {count} · agreement {percent} · κ {kappa}'**
+  String quality_doubleCheck(int count, String percent, String kappa);
+
+  /// No description provided for @quality_kappaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'κ (Cohen\'s kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification.'**
+  String get quality_kappaHint;
 }
 
 class _AppLocalizationsDelegate

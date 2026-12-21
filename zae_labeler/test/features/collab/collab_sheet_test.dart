@@ -9,6 +9,7 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
 import 'package:zae_labeler/src/features/collab/collab_providers.dart';
 import 'package:zae_labeler/src/features/collab/shared_project.dart';
 import 'package:zae_labeler/src/features/collab/ui/collab_sheet.dart';
@@ -73,6 +74,13 @@ void main() {
     expect(find.byKey(const Key('collab-link')), findsOneWidget);
     expect(backend.invites.values.single['role'], 'viewer');
     expect(find.byKey(const Key('collab-end')), findsOneWidget);
+
+    // 소유자: 블라인드 이중 라벨링 비율
+    await tester.ensureVisible(find.byKey(const ValueKey('collab-double-check-20')));
+    await tester.tap(find.byKey(const ValueKey('collab-double-check-20')));
+    await tester.pumpAndSettle();
+    expect(c.read(projectListProvider).value!.single.doubleCheck, 20);
+    expect(((backend.docs['p1']!['project'] as Map)['qa'] as Map)['double_check'], 20, reason: '공동 작업 저장소로 올라감');
     await tester.pump(const Duration(seconds: 4));
   });
 

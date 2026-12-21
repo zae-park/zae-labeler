@@ -45,6 +45,15 @@ class QualityCard extends ConsumerWidget {
           report.conflictAgreement == null ? l.quality_noConflicts : l.quality_conflictAgreement(report.conflictCount, pct(report.conflictAgreement)),
           style: muted,
         ),
+        if (report.checkCount > 0)
+          Tooltip(
+            message: l.quality_kappaHint,
+            child: Text(
+              l.quality_doubleCheck(report.checkCount, pct(report.checkAgreement), report.kappa?.toStringAsFixed(2) ?? '–'),
+              key: const Key('quality-double-check'),
+              style: muted,
+            ),
+          ),
         const SizedBox(height: 8),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,

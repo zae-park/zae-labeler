@@ -80,9 +80,10 @@ class CloudSyncEngine {
   /// 이번 동기화에서 찾은 충돌(프로젝트마다 한 번, 없으면 부르지 않음).
   final Future<void> Function(String projectId, List<LabelConflict> conflicts)? onConflicts;
 
-  /// 검수 대기 중인 항목 id(공동 작업). 있으면 충돌·검수 대기 항목은 서버 값을 유지합니다.
+  /// 의견 불일치 기록(공동 작업): [open]은 검수 대기 중인 항목, [recorded]는 기록이 있는 모든 항목.
+  /// 있으면 충돌·검수 대기 항목은 서버 값을 유지하고, 이중 라벨링 표본은 서로의 라벨을 숨깁니다.
   /// 원격에 프로젝트가 있을 때 프로젝트마다 한 번 부릅니다.
-  final Future<Set<String>> Function(String projectId)? heldOf;
+  final Future<({Set<String> open, Set<String> recorded})> Function(String projectId)? heldOf;
 
   bool _mine(String id) => handles?.call(id) ?? true;
 
@@ -261,13 +262,31 @@ class CloudSyncEngine {
     final base = tracker.syncedAt[pid];
     final conflicts = <LabelConflict>[];
     final firstWins = heldOf != null;
-    final held = (rp != null && firstWins) ? await heldOf!(pid) : const <String>{};
+    final rec = (rp != null && firstWins) ? await heldOf!(pid) : (open: const <String>{}, recorded: const <String>{});
+    final held = rec.open;
+    // 이중 라벨링 표본 중 아직 다른 사람 라벨만 있는 항목: 내가 라벨링할 때까지 이 기기에 받지 않음(블라인드)
+    final blind = <String>{};
     // 이 기기에서 라벨을 고치지 않았으면 충돌도 없습니다(받은 라벨의 시각이 이 기기 시계보다 앞서도).
     final editedHere = tracker.dirty.contains(pid);
     for (final id in {...localEntries.keys, ...remoteEntries.keys}) {
       final l = localEntries[id];
       final r = remoteEntries[id];
       merged[id] = (l == null || (r != null && !_at(l).isAfter(_at(r)))) ? r! : l;
+      if (firstWins && canWrite && r != null && project.isCheckItem(id) && !rec.recorded.contains(id)) {
+        final who = authorOf?.call(pid, id);
+        if (who != null && who != me) {
+          if (l == null) {
+            blind.add(id);
+            continue;
+          }
+          // 두 번째 라벨: 같든 다르든 기록하고, 다르면 서버 값을 둠
+          if (editedHere && onConflicts != null && base != null && _at(l).isAfter(base)) {
+            conflicts.add(LabelConflict(dataId: id, mine: l, theirs: r, by: who, detectedAt: _clock(), check: true));
+            merged[id] = r;
+            continue;
+          }
+        }
+      }
       if (base == null || !editedHere || !canWrite || onConflicts == null || l == null || r == null || !_at(l).isAfter(base)) continue;
       if (_canon(l['label_data']) == _canon(r['label_data'])) continue;
       final who = authorOf?.call(pid, id);
@@ -288,6 +307,7 @@ class CloudSyncEngine {
 
     // 원격이 더 새로운 라벨 → 로컬에 저장
     for (final e in merged.entries) {
+      if (blind.contains(e.key)) continue;
       final l = localEntries[e.key];
       if (l != null && _canon(l) == _canon(e.value)) continue;
       final m = modelOf(e.value, project.mode);

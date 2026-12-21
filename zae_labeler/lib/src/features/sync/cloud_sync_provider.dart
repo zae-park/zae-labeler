@@ -104,9 +104,15 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
       authorOf: remote.byOf,
       me: remote.uid,
       onConflicts: (pid, list) => ref.read(disputeServiceProvider).record(remote, pid, list),
-      heldOf: (pid) async => {
-        for (final d in (await ref.read(disputeServiceProvider).refresh(remote, pid)).values)
-          if (d.open) d.itemId,
+      heldOf: (pid) async {
+        final all = await ref.read(disputeServiceProvider).refresh(remote, pid);
+        return (
+          open: {
+            for (final d in all.values)
+              if (d.open) d.itemId,
+          },
+          recorded: all.keys.toSet(),
+        );
       },
     );
   }
