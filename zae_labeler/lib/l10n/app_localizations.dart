@@ -3648,64 +3648,16 @@ abstract class AppLocalizations {
   /// **'Data & setup'**
   String get collabSetup_open;
 
-  /// No description provided for @conflict_body.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} labeled this item differently.'**
-  String conflict_body(String name);
-
-  /// No description provided for @conflict_someone.
-  ///
-  /// In en, this message translates to:
-  /// **'Another member'**
-  String get conflict_someone;
-
-  /// No description provided for @conflict_showingMine.
-  ///
-  /// In en, this message translates to:
-  /// **'Showing your label'**
-  String get conflict_showingMine;
-
-  /// No description provided for @conflict_showingTheirs.
-  ///
-  /// In en, this message translates to:
-  /// **'Showing their label'**
-  String get conflict_showingTheirs;
-
-  /// No description provided for @conflict_values.
-  ///
-  /// In en, this message translates to:
-  /// **'Yours: {mine} · Theirs: {theirs}'**
-  String conflict_values(String mine, String theirs);
-
-  /// No description provided for @conflict_keepMine.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep mine'**
-  String get conflict_keepMine;
-
-  /// No description provided for @conflict_takeTheirs.
-  ///
-  /// In en, this message translates to:
-  /// **'Use theirs'**
-  String get conflict_takeTheirs;
-
-  /// No description provided for @conflict_resolved.
-  ///
-  /// In en, this message translates to:
-  /// **'Conflict resolved'**
-  String get conflict_resolved;
-
   /// No description provided for @itemBrowser_conflict.
   ///
   /// In en, this message translates to:
-  /// **'Conflicts'**
+  /// **'Disputed'**
   String get itemBrowser_conflict;
 
   /// No description provided for @projectList_conflicts.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 conflict} other{{count} conflicts}}'**
+  /// **'{count, plural, =1{1 disputed} other{{count} disputed}}'**
   String projectList_conflicts(int count);
 
   /// No description provided for @collab_introDataSoon.
@@ -4917,13 +4869,13 @@ abstract class AppLocalizations {
   /// No description provided for @quality_noConflicts.
   ///
   /// In en, this message translates to:
-  /// **'No conflicting labels recorded on this device.'**
+  /// **'No disagreements recorded.'**
   String get quality_noConflicts;
 
   /// No description provided for @quality_conflictAgreement.
   ///
   /// In en, this message translates to:
-  /// **'{count} conflicts · average agreement {percent}'**
+  /// **'{count} disagreements · average agreement {percent}'**
   String quality_conflictAgreement(int count, String percent);
 
   /// No description provided for @quality_member.
@@ -4965,13 +4917,13 @@ abstract class AppLocalizations {
   /// No description provided for @quality_conflicts.
   ///
   /// In en, this message translates to:
-  /// **'Conflicts'**
+  /// **'Disagreements'**
   String get quality_conflicts;
 
   /// No description provided for @quality_agreementHint.
   ///
   /// In en, this message translates to:
-  /// **'Conflicts this member was part of, and how close the two labels were on average (100% = same)'**
+  /// **'Disagreements this member was part of, and how close the candidate labels were on average (100% = same)'**
   String get quality_agreementHint;
 
   /// No description provided for @quality_me.
@@ -4985,6 +4937,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'(unknown)'**
   String get quality_unknown;
+
+  /// No description provided for @collab_roleReviewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer'**
+  String get collab_roleReviewer;
+
+  /// No description provided for @collab_reviewerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a reviewer: you can label and decide items where members disagreed.'**
+  String get collab_reviewerNote;
+
+  /// No description provided for @collab_disputeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When members label the same item differently, the value that reached the server first is kept and the item waits for review. You or a reviewer decide it on the review screen.'**
+  String get collab_disputeNote;
+
+  /// No description provided for @dispute_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Disagreement'**
+  String get dispute_title;
+
+  /// No description provided for @dispute_someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Another member'**
+  String get dispute_someone;
+
+  /// No description provided for @dispute_openBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeled differently by {names} · awaiting review'**
+  String dispute_openBody(String names);
+
+  /// No description provided for @dispute_serverKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The value that reached the server first is kept until it\'s decided.'**
+  String get dispute_serverKept;
+
+  /// No description provided for @dispute_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare & decide'**
+  String get dispute_review;
+
+  /// No description provided for @dispute_view.
+  ///
+  /// In en, this message translates to:
+  /// **'View candidates'**
+  String get dispute_view;
+
+  /// No description provided for @dispute_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each member\'s label is shown below. Pick one to decide; the decision and your note are shared with everyone.'**
+  String get dispute_intro;
+
+  /// No description provided for @dispute_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get dispute_pick;
+
+  /// No description provided for @dispute_acceptCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide with current'**
+  String get dispute_acceptCurrent;
+
+  /// No description provided for @dispute_current.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value on this device'**
+  String get dispute_current;
+
+  /// No description provided for @dispute_noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get dispute_noteLabel;
+
+  /// No description provided for @dispute_noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to all members'**
+  String get dispute_noteHint;
+
+  /// No description provided for @dispute_customHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To decide with your own fix, edit the label on the labeling screen, then choose “Decide with current”.'**
+  String get dispute_customHint;
+
+  /// No description provided for @dispute_onlyResolvers.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner or a reviewer can decide this.'**
+  String get dispute_onlyResolvers;
+
+  /// No description provided for @dispute_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision saved'**
+  String get dispute_resolved;
+
+  /// No description provided for @dispute_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the decision: {error}'**
+  String dispute_failed(String error);
+
+  /// No description provided for @dispute_resolvedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided by {name}'**
+  String dispute_resolvedBy(String name);
+
+  /// No description provided for @dispute_chose.
+  ///
+  /// In en, this message translates to:
+  /// **'Chose {name}\'s label'**
+  String dispute_chose(String name);
+
+  /// No description provided for @dispute_choseCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Chose an edited label'**
+  String get dispute_choseCustom;
+
+  /// No description provided for @dispute_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String dispute_note(String note);
+
+  /// No description provided for @dispute_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get dispute_dismiss;
+
+  /// No description provided for @dispute_marks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} marks'**
+  String dispute_marks(int count);
+
+  /// No description provided for @dispute_noPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'No preview — open it on the labeling screen'**
+  String get dispute_noPreview;
+
+  /// No description provided for @review_disputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed'**
+  String get review_disputed;
+
+  /// No description provided for @export_excludeDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out {count} disputed items'**
+  String export_excludeDisputed(int count);
+
+  /// No description provided for @export_excludeDisputedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Items members disagree on stay out until they\'re decided.'**
+  String get export_excludeDisputedHint;
 }
 
 class _AppLocalizationsDelegate

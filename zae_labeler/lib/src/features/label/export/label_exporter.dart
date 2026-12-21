@@ -98,7 +98,10 @@ class ExportOptions {
   /// 검수에서 "확인"한 항목만 내보낼지(라벨 있는 항목만으로 제한됨).
   final bool approvedOnly;
 
-  const ExportOptions({required this.formats, this.includeData = false, this.labeledOnly = true, this.approvedOnly = false});
+  /// 빼고 내보낼 항목 id(예: 공동 작업에서 검수 대기 중인 항목). 항목 자체가 결과에서 빠집니다.
+  final Set<String> excludeIds;
+
+  const ExportOptions({required this.formats, this.includeData = false, this.labeledOnly = true, this.approvedOnly = false, this.excludeIds = const {}});
 }
 
 /// 만들어진 내보내기 파일 하나.
@@ -894,6 +897,24 @@ class LabelExporter {
   /// 선택한 형식으로 내보내기 파일을 만듭니다.
   /// 결과가 파일 하나면 그 파일 그대로(예: `프로젝트_labels.csv`), 아니면 ZIP(`프로젝트_export.zip`).
   Future<ExportArtifact> build(ExportOptions options) async {
+    if (options.excludeIds.isNotEmpty) {
+      final ex = options.excludeIds;
+      return LabelExporter(
+        project: project.copyWith(
+          dataInfos: [
+            for (final d in project.dataInfos)
+              if (!ex.contains(d.id)) d,
+          ],
+        ),
+        labels: {
+          for (final e in labels.entries)
+            if (!ex.contains(e.key)) e.key: e.value,
+        },
+        readData: readData,
+        gridSize: gridSize,
+        now: _now,
+      ).build(ExportOptions(formats: options.formats, includeData: options.includeData, labeledOnly: options.labeledOnly, approvedOnly: options.approvedOnly));
+    }
     if (options.approvedOnly) {
       final approved = {
         for (final e in labels.entries)

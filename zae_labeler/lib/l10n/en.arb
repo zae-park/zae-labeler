@@ -1295,33 +1295,8 @@
     "collabSetup_later": "Later",
     "collabSetup_resume": "Finish setup",
     "collabSetup_open": "Data & setup",
-    "conflict_body": "{name} labeled this item differently.",
-    "@conflict_body": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "conflict_someone": "Another member",
-    "conflict_showingMine": "Showing your label",
-    "conflict_showingTheirs": "Showing their label",
-    "conflict_values": "Yours: {mine} · Theirs: {theirs}",
-    "@conflict_values": {
-        "placeholders": {
-            "mine": {
-                "type": "String"
-            },
-            "theirs": {
-                "type": "String"
-            }
-        }
-    },
-    "conflict_keepMine": "Keep mine",
-    "conflict_takeTheirs": "Use theirs",
-    "conflict_resolved": "Conflict resolved",
-    "itemBrowser_conflict": "Conflicts",
-    "projectList_conflicts": "{count, plural, =1{1 conflict} other{{count} conflicts}}",
+    "itemBrowser_conflict": "Disputed",
+    "projectList_conflicts": "{count, plural, =1{1 disputed} other{{count} disputed}}",
     "@projectList_conflicts": {
         "placeholders": {
             "count": {
@@ -1731,8 +1706,8 @@
         }
     },
     "quality_title": "Collaboration quality",
-    "quality_noConflicts": "No conflicting labels recorded on this device.",
-    "quality_conflictAgreement": "{count} conflicts · average agreement {percent}",
+    "quality_noConflicts": "No disagreements recorded.",
+    "quality_conflictAgreement": "{count} disagreements · average agreement {percent}",
     "@quality_conflictAgreement": {
         "placeholders": {
             "count": {
@@ -1749,8 +1724,86 @@
     "quality_approvalHint": "Share of this member's reviewed labels that were approved",
     "quality_needsFix": "Needs fix",
     "quality_reviews": "Reviews",
-    "quality_conflicts": "Conflicts",
-    "quality_agreementHint": "Conflicts this member was part of, and how close the two labels were on average (100% = same)",
+    "quality_conflicts": "Disagreements",
+    "quality_agreementHint": "Disagreements this member was part of, and how close the candidate labels were on average (100% = same)",
     "quality_me": "Me",
-    "quality_unknown": "(unknown)"
+    "quality_unknown": "(unknown)",
+    "collab_roleReviewer": "Reviewer",
+    "collab_reviewerNote": "You're a reviewer: you can label and decide items where members disagreed.",
+    "collab_disputeNote": "When members label the same item differently, the value that reached the server first is kept and the item waits for review. You or a reviewer decide it on the review screen.",
+    "dispute_title": "Disagreement",
+    "dispute_someone": "Another member",
+    "dispute_openBody": "Labeled differently by {names} · awaiting review",
+    "@dispute_openBody": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_serverKept": "The value that reached the server first is kept until it's decided.",
+    "dispute_review": "Compare & decide",
+    "dispute_view": "View candidates",
+    "dispute_intro": "Each member's label is shown below. Pick one to decide; the decision and your note are shared with everyone.",
+    "dispute_pick": "Use this",
+    "dispute_acceptCurrent": "Decide with current",
+    "dispute_current": "Current value on this device",
+    "dispute_noteLabel": "Note (optional)",
+    "dispute_noteHint": "Visible to all members",
+    "dispute_customHint": "To decide with your own fix, edit the label on the labeling screen, then choose “Decide with current”.",
+    "dispute_onlyResolvers": "The owner or a reviewer can decide this.",
+    "dispute_resolved": "Decision saved",
+    "dispute_failed": "Couldn't save the decision: {error}",
+    "@dispute_failed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_resolvedBy": "Decided by {name}",
+    "@dispute_resolvedBy": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_chose": "Chose {name}'s label",
+    "@dispute_chose": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_choseCustom": "Chose an edited label",
+    "dispute_note": "Note: {note}",
+    "@dispute_note": {
+        "placeholders": {
+            "note": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_dismiss": "Got it",
+    "dispute_marks": "{count} marks",
+    "@dispute_marks": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "dispute_noPreview": "No preview — open it on the labeling screen",
+    "review_disputed": "Disputed",
+    "export_excludeDisputed": "Leave out {count} disputed items",
+    "@export_excludeDisputed": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "export_excludeDisputedHint": "Items members disagree on stay out until they're decided."
 }

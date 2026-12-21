@@ -7,6 +7,7 @@ import 'package:firebase_storage/firebase_storage.dart';
 
 import '../../core/models/project/project_model.dart';
 import '../sync/cloud_sync_remote.dart';
+import 'label_dispute.dart';
 import 'shared_project.dart';
 import 'shared_remote.dart';
 
@@ -32,6 +33,7 @@ class FirestoreSharedRemote extends SharedProjectsRemote {
   CollectionReference<Map<String, dynamic>> get _projects => firestore.collection('shared_projects');
   CollectionReference<Map<String, dynamic>> get _invites => firestore.collection('invites');
   CollectionReference<Map<String, dynamic>> _buckets(String pid) => _projects.doc(pid).collection('label_buckets');
+  CollectionReference<Map<String, dynamic>> _disputes(String pid) => _projects.doc(pid).collection('disputes');
 
   RemoteProject? _toRemote(String id, Map<String, dynamic> d) {
     final meta = SharedProjectMeta.fromDoc(id, d);
@@ -113,6 +115,37 @@ class FirestoreSharedRemote extends SharedProjectsRemote {
   }
 
   @override
+  Future<Map<String, LabelDispute>> getDisputes(String projectId) async {
+    final snap = await _disputes(projectId).get();
+    return {
+      for (final d in snap.docs)
+        if (LabelDispute.fromJson(d.data()) case final x?) x.itemId: x,
+    };
+  }
+
+  @override
+  Future<void> putDispute(String projectId, LabelDispute dispute, {bool merge = false}) async {
+    final ref = _disputes(projectId).doc(dispute.docId);
+    if (merge) {
+      await ref.set({
+        'item_id': dispute.itemId,
+        'kind': dispute.kind.name,
+        'status': 'open',
+        'entries': dispute.entries,
+        'updated_at': FieldValue.serverTimestamp(),
+        'resolved_by': FieldValue.delete(),
+        'chosen': FieldValue.delete(),
+        'note': FieldValue.delete(),
+      }, SetOptions(merge: true));
+      return;
+    }
+    await ref.set({...dispute.toJson(), 'created_at': Timestamp.fromDate(dispute.createdAt), 'updated_at': FieldValue.serverTimestamp()});
+  }
+
+  @override
+  Future<void> deleteDispute(String projectId, String itemId) => _disputes(projectId).doc(LabelDispute.docIdOf(itemId)).delete();
+
+  @override
   Future<SharedProjectMeta> share(Project project, Map<String, dynamic> projectJson) async {
     final meta = SharedProjectMeta(id: project.id, owner: uid, roles: {uid: SharedRole.owner}, names: {uid: userName});
     await _projects.doc(project.id).set({
@@ -167,13 +200,15 @@ class FirestoreSharedRemote extends SharedProjectsRemote {
         }
       }
     }
-    final buckets = await _buckets(projectId).get();
-    final batch = firestore.batch();
-    for (final d in buckets.docs) {
-      batch.delete(d.reference);
+    final children = [...(await _buckets(projectId).get()).docs, ...(await _disputes(projectId).get()).docs];
+    for (var i = 0; i < children.length; i += 450) {
+      final batch = firestore.batch();
+      for (final d in children.skip(i).take(450)) {
+        batch.delete(d.reference);
+      }
+      await batch.commit();
     }
-    batch.delete(_projects.doc(projectId));
-    await batch.commit();
+    await _projects.doc(projectId).delete();
     metas.remove(projectId);
     listed.remove(projectId);
   }

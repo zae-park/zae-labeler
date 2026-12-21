@@ -7,6 +7,7 @@ import 'dart:typed_data';
 
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/collab/firestore_shared_remote.dart';
+import 'package:zae_labeler/src/features/collab/label_dispute.dart';
 import 'package:zae_labeler/src/features/collab/shared_project.dart';
 import 'package:zae_labeler/src/features/collab/shared_remote.dart';
 import 'package:zae_labeler/src/features/sync/cloud_sync_remote.dart';
@@ -16,6 +17,9 @@ class MemorySharedBackend {
   final Map<String, Map<String, dynamic>> docs = {};
   final Map<String, Map<int, Map<String, Map<String, dynamic>>>> buckets = {};
   final Map<String, Map<String, dynamic>> invites = {};
+
+  /// pid → 항목 id → 불일치 문서(JSON)
+  final Map<String, Map<String, Map<String, dynamic>>> disputes = {};
 
   /// 'pid/dataId' → 파일 내용
   final Map<String, Uint8List> files = {};
@@ -107,6 +111,44 @@ class MemorySharedRemote extends SharedProjectsRemote {
   }
 
   @override
+  Future<Map<String, LabelDispute>> getDisputes(String projectId) async {
+    _need(projectId, (r) => r != null);
+    return {
+      for (final d in (backend.disputes[projectId] ?? const {}).values)
+        if (LabelDispute.fromJson(_copy(d)) case final x?) x.itemId: x,
+    };
+  }
+
+  @override
+  Future<void> putDispute(String projectId, LabelDispute dispute, {bool merge = false}) async {
+    final resolving = dispute.resolved && !merge;
+    _need(projectId, (r) => resolving ? (r?.canResolve ?? false) : (r?.canEdit ?? false));
+    final store = backend.disputes.putIfAbsent(projectId, () => {});
+    final cur = store[dispute.itemId];
+    final now = DateTime.now().toIso8601String();
+    if (merge && cur != null) {
+      cur
+        ..['status'] = 'open'
+        ..['kind'] = dispute.kind.name
+        ..['updated_at'] = now
+        ..remove('resolved_by')
+        ..remove('chosen')
+        ..remove('note');
+      (cur['entries'] as Map).addAll(_copy(dispute.entries) as Map);
+    } else {
+      store[dispute.itemId] = _copy({...dispute.toJson(), 'updated_at': now});
+    }
+    backend.writes++;
+  }
+
+  @override
+  Future<void> deleteDispute(String projectId, String itemId) async {
+    _need(projectId, (r) => r?.canResolve ?? false);
+    backend.disputes[projectId]?.remove(itemId);
+    backend.writes++;
+  }
+
+  @override
   Future<void> uploadData(String projectId, String dataId, Uint8List bytes, {String? mimeType}) async {
     _need(projectId, (r) => r?.canEdit ?? false);
     backend.files['$projectId/$dataId'] = Uint8List.fromList(bytes);
@@ -140,6 +182,7 @@ class MemorySharedRemote extends SharedProjectsRemote {
     await revokeInvites(projectId);
     backend.docs.remove(projectId);
     backend.buckets.remove(projectId);
+    backend.disputes.remove(projectId);
     backend.files.removeWhere((k, _) => k.startsWith('$projectId/'));
     metas.remove(projectId);
     listed.remove(projectId);

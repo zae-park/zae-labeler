@@ -24,7 +24,7 @@ import '../../../collab/collab_providers.dart';
 import '../../../collab/shared_project.dart';
 import '../../../collab/ui/collab_sheet.dart';
 import '../../../collab/collab_data.dart';
-import '../../../collab/label_conflicts.dart';
+import '../../../collab/label_disputes.dart';
 import '../../../collab/ui/collab_setup_sheet.dart';
 import '../../../auth/providers/auth_provider.dart';
 
@@ -127,7 +127,7 @@ class ProjectTile extends ConsumerWidget {
     final myRole = shared?.roleOf(ref.watch(currentUidProvider));
     final signedIn = ref.watch(authProvider.select((a) => a.isSignedIn));
     final setupPending = shared != null && ref.watch(collabSetupProvider.select((s) => s.contains(project.id)));
-    final conflicts = shared == null ? 0 : ref.watch(projectConflictsProvider(project.id)).length;
+    final conflicts = shared == null ? 0 : ref.watch(openDisputesProvider(project.id)).length;
 
     final menu = PopupMenuButton<_TileAction>(
       tooltip: l.projectTile_more,

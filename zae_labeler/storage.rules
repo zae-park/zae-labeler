@@ -24,8 +24,8 @@ service firebase.storage {
 
     match /shared_projects/{pid}/data/{dataId} {
       allow read: if sharedRole(pid) != null;
-      allow delete: if sharedRole(pid) in ['owner', 'editor'];
-      allow create, update: if sharedRole(pid) in ['owner', 'editor'] && request.resource.size < 50 * 1024 * 1024;
+      allow delete: if sharedRole(pid) in ['owner', 'reviewer', 'editor'];
+      allow create, update: if sharedRole(pid) in ['owner', 'reviewer', 'editor'] && request.resource.size < 50 * 1024 * 1024;
     }
 
     match /users/{uid}/{allPaths=**} {

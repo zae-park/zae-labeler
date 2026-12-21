@@ -2081,42 +2081,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collabSetup_open => '데이터 연결 상태';
 
   @override
-  String conflict_body(String name) {
-    return '$name님이 이 항목을 다르게 라벨링했어요.';
-  }
-
-  @override
-  String get conflict_someone => '다른 멤버';
-
-  @override
-  String get conflict_showingMine => '지금은 내 라벨이 보여요';
-
-  @override
-  String get conflict_showingTheirs => '지금은 상대 라벨이 보여요';
-
-  @override
-  String conflict_values(String mine, String theirs) {
-    return '내 라벨: $mine · 상대: $theirs';
-  }
-
-  @override
-  String get conflict_keepMine => '내 라벨 유지';
-
-  @override
-  String get conflict_takeTheirs => '상대 라벨로';
-
-  @override
-  String get conflict_resolved => '충돌을 정리했어요';
-
-  @override
-  String get itemBrowser_conflict => '충돌';
+  String get itemBrowser_conflict => '검수 대기';
 
   @override
   String projectList_conflicts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '충돌 $count',
+      other: '검수 대기 $count',
     );
     return '$_temp0';
   }
@@ -2817,11 +2789,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quality_title => '공동 작업 품질';
 
   @override
-  String get quality_noConflicts => '이 기기에 기록된 라벨 충돌이 없어요.';
+  String get quality_noConflicts => '기록된 의견 불일치가 없어요.';
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '충돌 $count건 · 평균 일치도 $percent';
+    return '의견 불일치 $count건 · 평균 일치도 $percent';
   }
 
   @override
@@ -2843,15 +2815,119 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quality_reviews => '검수';
 
   @override
-  String get quality_conflicts => '충돌';
+  String get quality_conflicts => '불일치';
 
   @override
   String get quality_agreementHint =>
-      '이 멤버가 낀 충돌 수와 두 라벨이 평균적으로 얼마나 가까웠는지(100% = 같음)';
+      '이 멤버가 낀 의견 불일치 수와 후보 라벨끼리 평균적으로 얼마나 가까웠는지(100% = 같음)';
 
   @override
   String get quality_me => '나';
 
   @override
   String get quality_unknown => '(알 수 없음)';
+
+  @override
+  String get collab_roleReviewer => '검수';
+
+  @override
+  String get collab_reviewerNote =>
+      '검수 권한이에요. 라벨링하고, 멤버끼리 의견이 갈린 항목을 확정할 수 있어요.';
+
+  @override
+  String get collab_disputeNote =>
+      '멤버끼리 같은 항목을 다르게 라벨링하면 서버에 먼저 올라간 값을 두고 \'검수 대기\'로 묶어요. 소유자나 검수자가 검수 화면에서 확정해요.';
+
+  @override
+  String get dispute_title => '의견 불일치';
+
+  @override
+  String get dispute_someone => '다른 멤버';
+
+  @override
+  String dispute_openBody(String names) {
+    return '$names와(과) 의견이 달라요 · 검수 대기';
+  }
+
+  @override
+  String get dispute_serverKept => '확정할 때까지 서버에 먼저 올라간 값이 유지돼요.';
+
+  @override
+  String get dispute_review => '비교하고 확정';
+
+  @override
+  String get dispute_view => '후보 보기';
+
+  @override
+  String get dispute_intro => '멤버별 라벨이에요. 하나를 골라 확정하면 결정과 메모가 모두에게 공유돼요.';
+
+  @override
+  String get dispute_pick => '이 값으로';
+
+  @override
+  String get dispute_acceptCurrent => '지금 값으로 확정';
+
+  @override
+  String get dispute_current => '이 기기의 지금 값';
+
+  @override
+  String get dispute_noteLabel => '메모(선택)';
+
+  @override
+  String get dispute_noteHint => '모든 멤버에게 보여요';
+
+  @override
+  String get dispute_customHint =>
+      '직접 고친 값으로 확정하려면 라벨링 화면에서 고친 뒤 \'지금 값으로 확정\'을 누르세요.';
+
+  @override
+  String get dispute_onlyResolvers => '소유자나 검수자가 확정할 수 있어요.';
+
+  @override
+  String get dispute_resolved => '확정했어요';
+
+  @override
+  String dispute_failed(String error) {
+    return '확정하지 못했어요: $error';
+  }
+
+  @override
+  String dispute_resolvedBy(String name) {
+    return '$name님이 확정했어요';
+  }
+
+  @override
+  String dispute_chose(String name) {
+    return '선택: $name의 라벨';
+  }
+
+  @override
+  String get dispute_choseCustom => '선택: 직접 고친 라벨';
+
+  @override
+  String dispute_note(String note) {
+    return '메모: $note';
+  }
+
+  @override
+  String get dispute_dismiss => '확인';
+
+  @override
+  String dispute_marks(int count) {
+    return '표시 $count개';
+  }
+
+  @override
+  String get dispute_noPreview => '미리보기 없음 · 라벨링 화면에서 확인';
+
+  @override
+  String get review_disputed => '검수 대기';
+
+  @override
+  String export_excludeDisputed(int count) {
+    return '검수 대기 $count개 항목 빼기';
+  }
+
+  @override
+  String get export_excludeDisputedHint => '의견이 갈린 항목은 확정하기 전까지 빼요.';
 }

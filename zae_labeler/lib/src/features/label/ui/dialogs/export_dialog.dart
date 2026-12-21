@@ -12,6 +12,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../platform_helpers/files/save_file.dart';
+import '../../../collab/label_disputes.dart';
 import '../../../project/providers/project_providers.dart';
 import '../../export/label_exporter.dart';
 
@@ -64,7 +65,12 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
   late bool _includeData;
   late bool _labeledOnly;
   bool _approvedOnly = false;
+
+  /// 공동 작업에서 검수 대기 중인 항목은 기본으로 뺍니다.
+  bool _excludeDisputed = true;
   bool _busy = false;
+
+  Set<String> get _disputed => ref.read(openDisputesProvider(widget.project.id)).keys.toSet();
 
   /// 검수 표시는 목록의 최신 프로젝트에 있습니다(라벨링 화면이 받은 프로젝트는 예전 값일 수 있음).
   Project get _project => ref.read(projectListProvider).value?.where((p) => p.id == widget.project.id).firstOrNull ?? widget.project;
@@ -95,11 +101,15 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
 
       final labels = await ref.read(labelUseCasesProvider).loadMap(widget.project.id);
       final storage = ref.read(storageHelperProvider);
-      final artifact = await LabelExporter(
-        project: _project,
-        labels: labels,
-        readData: storage.readDataBytes,
-      ).build(ExportOptions(formats: _selected, includeData: _includeData, labeledOnly: _labeledOnly, approvedOnly: _approvedOnly));
+      final artifact = await LabelExporter(project: _project, labels: labels, readData: storage.readDataBytes).build(
+        ExportOptions(
+          formats: _selected,
+          includeData: _includeData,
+          labeledOnly: _labeledOnly,
+          approvedOnly: _approvedOnly,
+          excludeIds: _excludeDisputed ? _disputed : const {},
+        ),
+      );
 
       final saved = await widget.saver(artifact.bytes, artifact.fileName, mimeType: artifact.mimeType);
       if (!mounted) return;
@@ -160,6 +170,16 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
                   subtitle: Text(l.export_approvedOnlyHint(_project.review.count(ReviewStatus.approved))),
                   value: _approvedOnly,
                   onChanged: _busy ? null : (v) => setState(() => _approvedOnly = v),
+                ),
+              if (ref.watch(openDisputesProvider(widget.project.id)).isNotEmpty)
+                SwitchListTile(
+                  key: const ValueKey('opt-exclude-disputed'),
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  title: Text(l.export_excludeDisputed(ref.watch(openDisputesProvider(widget.project.id)).length)),
+                  subtitle: Text(l.export_excludeDisputedHint),
+                  value: _excludeDisputed,
+                  onChanged: _busy ? null : (v) => setState(() => _excludeDisputed = v),
                 ),
               SwitchListTile(
                 key: const ValueKey('opt-include-data'),

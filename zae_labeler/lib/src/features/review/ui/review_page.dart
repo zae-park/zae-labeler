@@ -8,6 +8,7 @@ import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
 
+import '../../../core/di/providers.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../label/ui/dialogs/export_dialog.dart';
@@ -22,6 +23,9 @@ import 'quality_card.dart';
 import 'review_mark_button.dart' show showNeedsFixNoteDialog;
 import '../../autolabel/ui/auto_label_dialog.dart';
 import '../../activity/ui/activity_page.dart';
+import '../../collab/label_disputes.dart';
+import '../../collab/ui/dispute_dialog.dart';
+import '../../sync/cloud_sync_engine.dart';
 
 const double _kWide = 960;
 
@@ -220,7 +224,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   }
 
   Widget _body(BuildContext context, Project project, ProjectStats stats) {
-    final shown = filterReviewItems(stats.items, status: _status, review: _review, classFilter: _class, query: _query);
+    final disputes = ref.watch(openDisputesProvider(project.id));
+    if (_review == ReviewFilter.disputed && disputes.isEmpty) _review = ReviewFilter.all;
+    final shown = filterReviewItems(stats.items, status: _status, review: _review, classFilter: _class, query: _query, disputed: disputes.keys.toSet());
     _shown = shown;
     final touch = isTouchPlatform(context);
 
@@ -244,6 +250,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               onReview: (r) => pick(() => _review = _review == r ? ReviewFilter.all : r),
               status: _status,
               review: _review,
+              disputed: disputes.length,
             ),
             const SizedBox(height: 16),
             _ClassDistribution(project: project, stats: stats, selected: _class, onSelect: (c) => pick(() => _class = _class == c ? null : c)),
@@ -430,6 +437,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                 ReviewFilter.approved: l.review_approved,
                 ReviewFilter.needsFix: l.review_needsFix,
                 ReviewFilter.aiSuggested: l.review_aiSuggested,
+                if (ref.watch(openDisputesProvider(_id)).isNotEmpty) ReviewFilter.disputed: l.review_disputed,
               },
               onChanged: (v) => setState(() => _review = v),
             ),
@@ -467,7 +475,10 @@ class _Overview extends StatelessWidget {
   final ReviewFilter review;
   final ValueChanged<StatusFilter> onStatus;
   final ValueChanged<ReviewFilter> onReview;
-  const _Overview({required this.stats, required this.status, required this.review, required this.onStatus, required this.onReview});
+
+  /// 공동 작업에서 검수 대기 중인 항목 수
+  final int disputed;
+  const _Overview({required this.stats, required this.status, required this.review, required this.onStatus, required this.onReview, this.disputed = 0});
 
   @override
   Widget build(BuildContext context) {
@@ -558,6 +569,21 @@ class _Overview extends StatelessWidget {
             ),
           ],
         ),
+        if (disputed > 0) ...[
+          const SizedBox(height: 8),
+          _ChipRow(
+            children: [
+              _StatChip(
+                key: const Key('review-disputed-chip'),
+                label: l.review_disputed,
+                value: disputed,
+                color: theme.colorScheme.error,
+                selected: review == ReviewFilter.disputed,
+                onTap: () => onReview(ReviewFilter.disputed),
+              ),
+            ],
+          ),
+        ],
       ],
     );
   }
@@ -610,7 +636,7 @@ class _StatChip extends StatelessWidget {
   final Color color;
   final bool selected;
   final VoidCallback onTap;
-  const _StatChip({required this.label, required this.value, required this.color, required this.selected, required this.onTap});
+  const _StatChip({super.key, required this.label, required this.value, required this.color, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -837,6 +863,17 @@ class _ItemTile extends ConsumerWidget {
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
+          if (ref.watch(openDisputesProvider(project.id))[item.id] case final d?)
+            IconButton(
+              key: ValueKey('review-dispute-${item.id}'),
+              tooltip: l.review_disputed,
+              icon: Icon(Icons.call_split_rounded, color: theme.colorScheme.error),
+              onPressed: () async {
+                final label = await ref.read(labelUseCasesProvider).loadOrCreate(projectId: project.id, dataId: item.id, mode: project.mode);
+                if (!context.mounted) return;
+                await showDisputeDialog(context, project: project, dispute: d, current: CloudSyncEngine.entryOf(label));
+              },
+            ),
           IconButton(
             tooltip: l.review_approve,
             isSelected: mark?.status == ReviewStatus.approved,

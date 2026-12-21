@@ -11,7 +11,7 @@ import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_provider.dart';
 import 'collab_data.dart';
 import 'firestore_shared_remote.dart';
-import 'label_conflicts.dart';
+import 'label_disputes.dart';
 import 'shared_project.dart';
 import 'shared_remote.dart';
 
@@ -75,7 +75,13 @@ final sharedRemoteProvider = Provider<SharedProjectsRemote?>((ref) {
 });
 
 /// 지금 사용자 uid(로그아웃이면 null)
-final currentUidProvider = Provider<String?>((ref) => ref.watch(authProvider.select((a) => a.user?.uid)));
+final currentUidProvider = Provider<String?>((ref) {
+  try {
+    return ref.watch(authProvider.select((a) => a.user?.uid));
+  } catch (_) {
+    return null; // 인증을 쓸 수 없는 환경(테스트 등)
+  }
+});
 
 /// 열 때 받은 초대 코드(웹 주소의 `?join=`). 처리하면 비웁니다.
 class PendingInvite extends Notifier<String?> {
@@ -120,7 +126,7 @@ class CollabController {
   Future<void> endSharing(String projectId) async {
     await _remote.endSharing(projectId);
     await _registry.remove(projectId);
-    await ref.read(labelConflictsProvider.notifier).clearProject(projectId);
+    await ref.read(labelDisputesProvider.notifier).clearProject(projectId);
     await ref.read(syncTrackerProvider).markInfoDirty(projectId);
     await ref.read(cloudSyncProvider.notifier).syncPending();
   }
