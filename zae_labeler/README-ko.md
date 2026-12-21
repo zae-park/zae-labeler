@@ -2,11 +2,13 @@
 
 [![Open app](https://img.shields.io/badge/app-zae--labeler.web.app-4f46e5?logo=firebase&logoColor=white)](https://zae-labeler.web.app)
 [![App users (30d)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Fapp-users-30d.json&logo=googleanalytics&logoColor=white)](https://zae-labeler.web.app)
-[![App users](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Fapp-users.json&logo=googleanalytics&logoColor=white)](https://zae-labeler.web.app)
-[![Repo views](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Frepo-views.json&logo=github)](https://github.com/zae-park/zae-labeler)
+[![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fmain%2Fzae_labeler%2Fpubspec.yaml&query=%24.version&label=version&prefix=v&color=4f46e5)](https://github.com/zae-park/zae-labeler/blob/main/zae_labeler/pubspec.yaml)
+[![CI](https://img.shields.io/github/actions/workflow/status/zae-park/zae-labeler/dart.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/zae-park/zae-labeler/actions/workflows/dart.yml)
+[![Platforms](https://img.shields.io/badge/platform-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-02569B?logo=flutter&logoColor=white)](https://zae-labeler.web.app)
 [![GitHub stars](https://img.shields.io/github/stars/zae-park/zae-labeler?style=flat&logo=github)](https://github.com/zae-park/zae-labeler/stargazers)
-[![Repo views (14d)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Frepo-views-14d.json&logo=github)](https://github.com/zae-park/zae-labeler/graphs/traffic)
-[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Frepo-clones.json&logo=github)](https://github.com/zae-park/zae-labeler/graphs/traffic)
+[![Last commit](https://img.shields.io/github/last-commit/zae-park/zae-labeler/dev?logo=git&logoColor=white)](https://github.com/zae-park/zae-labeler/commits/dev)
+[![Repo views](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Frepo-views.json&logo=github)](https://github.com/zae-park/zae-labeler/graphs/traffic)
+[![License](https://img.shields.io/github/license/zae-park/zae-labeler)](https://github.com/zae-park/zae-labeler/blob/main/LICENSE)
 
 
 ## App 개요

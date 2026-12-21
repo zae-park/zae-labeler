@@ -3,7 +3,7 @@
 //   GITHUB_REPOSITORY, TRAFFIC_TOKEN  저장소 트래픽(푸시 권한 있는 토큰 필요)
 //   GA_PROPERTY_ID, GA_SERVICE_ACCOUNT  Google Analytics 4 속성 번호와 서비스 계정 키(JSON). 없으면 앱 방문자는 건너뜀
 //   OUT_DIR  결과 폴더(이전 결과가 있으면 누적에 씀, 기본 ./out)
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { badge, dayString, mergeDaily, sumSince } from './lib.mjs';
 
@@ -39,7 +39,8 @@ async function repoTraffic() {
   const since = dayString(new Date(Date.now() - 13 * 86400000));
   write('repo-views.json', badge('repo views', sumSince(history.views)));
   write('repo-views-14d.json', badge('repo views (14d)', sumSince(history.views, since)));
-  write('repo-clones.json', badge('clones', sumSince(history.clones), 'brightgreen'));
+  // 클론 수는 CI(actions/checkout)가 대부분이라 뱃지로 쓰지 않고 기록만 남깁니다.
+  rmSync(join(out, 'repo-clones.json'), { force: true });
   console.log('repo', { views: sumSince(history.views), clones: sumSince(history.clones) });
 }
 
