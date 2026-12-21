@@ -20,6 +20,7 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/collab/label_dispute.dart';
+import 'package:zae_labeler/src/features/collab/collab_providers.dart';
 import 'package:zae_labeler/src/features/collab/label_disputes.dart';
 import 'package:zae_labeler/src/features/label/export/image_codec.dart';
 import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
@@ -118,7 +119,12 @@ void main() {
     late Project project;
     late ProviderContainer container;
 
-    Future<ClassificationLabelingViewModel> pumpPage(WidgetTester tester, {Size size = const Size(1400, 1000)}) async {
+    Future<ClassificationLabelingViewModel> pumpPage(
+      WidgetTester tester, {
+      Size size = const Size(1400, 1000),
+      List<String> assignees = const [],
+      String? uid,
+    }) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -134,12 +140,14 @@ void main() {
           for (var i = 0; i < 40; i++) DataInfo(id: 'd$i', fileName: i == 25 ? 'special_shot.png' : 'img_$i.png', base64Content: 'data:image/png;base64,$png'),
         ],
         review: const ProjectReview({'d7': ReviewMark(ReviewStatus.needsFix, 'Blurry edge'), 'd9': ReviewMark.approved()}),
+        assignees: assignees,
       );
       container = ProviderContainer(
         overrides: [
           storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
           localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
           sharedPreferencesProvider.overrideWithValue(prefs),
+          if (uid != null) currentUidProvider.overrideWithValue(uid),
         ],
       );
       addTearDown(container.dispose);
@@ -282,6 +290,27 @@ void main() {
       });
       await settle(tester);
       expect(find.byKey(const Key('dispute-resolved-banner')), findsNothing);
+    });
+
+    testWidgets('항목 배정: 내가 맡은 항목만 걸러 보고, 배정에 없으면 필터가 없다', (tester) async {
+      await pumpPage(tester, assignees: ['alice', 'bob'], uid: 'alice');
+      final mine = [for (var i = 0; i < 40; i++) i].where((i) => project.isAssignedTo('d$i', 'alice')).toList();
+      expect(mine.length, inInclusiveRange(1, 39));
+      await tester.tap(find.byKey(const Key('item-browser-button')));
+      await settle(tester);
+      expect(find.text('Mine ${mine.length}'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('item-filter-mine')));
+      await tester.pump();
+      expect(find.byKey(ValueKey('item-row-${mine.first}')), findsOneWidget);
+      final other = [for (var i = 0; i < 40; i++) i].firstWhere((i) => !mine.contains(i));
+      expect(find.byKey(ValueKey('item-row-$other')), findsNothing);
+    });
+
+    testWidgets('항목 배정에 내가 없으면 내 담당 필터를 보이지 않는다', (tester) async {
+      await pumpPage(tester, assignees: ['bob'], uid: 'alice');
+      await tester.tap(find.byKey(const Key('item-browser-button')));
+      await settle(tester);
+      expect(find.byKey(const ValueKey('item-filter-mine')), findsNothing);
     });
 
     testWidgets('검수 메모로도 찾고, 메모에 맞으면 행에 메모를 보여 준다', (tester) async {

@@ -17,6 +17,9 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/review/logic/label_agreement.dart';
 import 'package:zae_labeler/src/features/review/logic/quality_stats.dart';
+import 'package:zae_labeler/src/features/review/logic/project_stats.dart';
+import 'package:zae_labeler/src/features/review/providers/review_providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/features/collab/label_dispute.dart';
 
 final _t = DateTime(2026, 1, 1);
@@ -154,6 +157,30 @@ void main() {
       expect(report.conflictCount, 2);
     });
 
+    test('항목 배정: 담당자별 맡은 수와 완료 수', () {
+      final p = Project(id: 'p', name: 'P', mode: LabelingMode.singleClassification, classes: const ['a'], assignees: const ['alice', 'bob']);
+      final ids = [for (var i = 0; i < 30; i++) 'd$i'];
+      final progress = {for (var i = 0; i < 30; i++) ids[i]: i.isEven};
+      final report = computeQuality(project: p, labelBy: const {}, progress: progress);
+      final byUid = {for (final m in report.members) m.uid: m};
+      expect(byUid.keys.toSet(), {'alice', 'bob'}, reason: '라벨이 없어도 맡은 사람은 표에 나옴');
+      for (final who in ['alice', 'bob']) {
+        final mine = ids.where((id) => p.isAssignedTo(id, who));
+        expect(byUid[who]!.assigned, mine.length);
+        expect(byUid[who]!.assignedDone, mine.where((id) => progress[id]!).length);
+      }
+      expect(byUid['alice']!.assigned + byUid['bob']!.assigned, 30);
+      expect(
+        computeQuality(
+          project: p.copyWith(assignees: const []),
+          labelBy: const {},
+          progress: progress,
+        ).isEmpty,
+        isTrue,
+        reason: '배정하지 않으면 세지 않음',
+      );
+    });
+
     test('셀 것이 없으면 비어 있음', () {
       final p = Project(id: 'p', name: 'P', mode: LabelingMode.singleClassification, classes: const ['a']);
       expect(computeQuality(project: p, labelBy: const {}).isEmpty, isTrue);
@@ -161,7 +188,7 @@ void main() {
   });
 
   group('카드', () {
-    Future<void> pump(WidgetTester tester, Project p, SharedProjectMeta? meta) async {
+    Future<void> pump(WidgetTester tester, Project p, SharedProjectMeta? meta, {List<LabelModel> labels = const []}) async {
       SharedPreferences.setMockInitialValues({});
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(
@@ -171,6 +198,7 @@ void main() {
             sharedMetaProvider.overrideWith((ref, id) => meta),
             sharedRemoteProvider.overrideWithValue(null),
             currentUidProvider.overrideWithValue('rev'),
+            projectStatsProvider.overrideWith((ref, id) => AsyncValue.data(computeProjectStats(p, labels))),
           ],
           child: MaterialApp(
             locale: const Locale('en'),
@@ -201,6 +229,24 @@ void main() {
       expect(find.text('Me'), findsOneWidget);
       expect(find.text('Bob'), findsOneWidget);
       expect(find.textContaining('No disagreements recorded'), findsOneWidget);
+    });
+
+    testWidgets('항목을 배정하면 담당 진행 열', (tester) async {
+      final p = project.copyWith(
+        dataInfos: [for (var i = 0; i < 6; i++) DataInfo(id: 'd$i', fileName: 'f$i.png')],
+        assignees: const ['rev', 'bob'],
+      );
+      final done = [for (var i = 0; i < 6; i++) 'd$i'].where((id) => p.isAssignedTo(id, 'rev')).take(1).toList();
+      await pump(
+        tester,
+        p,
+        const SharedProjectMeta(id: 'p', owner: 'rev', roles: {'rev': SharedRole.owner, 'bob': SharedRole.editor}, names: {'bob': 'Bob'}),
+        labels: [for (final id in done) SingleClassificationLabelModel(dataId: id, label: 'a', labeledAt: _t)],
+      );
+      expect(find.text('Assigned'), findsOneWidget);
+      final mine = [for (var i = 0; i < 6; i++) 'd$i'].where((id) => p.isAssignedTo(id, 'rev')).length;
+      expect(find.byKey(const ValueKey('quality-assigned-rev')), findsOneWidget);
+      expect((tester.widget<Text>(find.byKey(const ValueKey('quality-assigned-rev')))).data, mine == 0 ? '–' : startsWith('${done.length}/$mine'));
     });
 
     testWidgets('공동 작업이 아니면 카드 없음', (tester) async {

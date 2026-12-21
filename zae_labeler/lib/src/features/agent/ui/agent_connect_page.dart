@@ -30,32 +30,84 @@ class AgentConnectButton extends ConsumerWidget {
         backgroundColor: Colors.green.shade600,
         child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined),
       ),
-      onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
+      onPressed: () => showAgentConnectDialog(context),
     );
   }
 }
 
-/// 연결할 에이전트 앱
-enum AgentApp { claudeDesktop, claudeCode, cursor, vscode, codex, other }
+/// 에이전트 연결 창(좁은 화면은 전체 화면).
+Future<void> showAgentConnectDialog(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  const frame = _AgentDialogFrame();
+  return showDialog<void>(
+    context: context,
+    builder: (_) => size.width < 600
+        ? const Dialog.fullscreen(child: frame)
+        : Dialog(
+            clipBehavior: Clip.antiAlias,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: 720, maxHeight: size.height * 0.88),
+              child: frame,
+            ),
+          ),
+  );
+}
 
-class AgentConnectPage extends ConsumerStatefulWidget {
-  const AgentConnectPage({super.key});
+class _AgentDialogFrame extends StatelessWidget {
+  const _AgentDialogFrame();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Column(
+      key: const ValueKey('agent-dialog'),
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 8, 8, 0),
+          child: Row(
+            children: [
+              Expanded(child: Text(l.agent_title, style: Theme.of(context).textTheme.titleLarge)),
+              IconButton(
+                key: const ValueKey('agent-close'),
+                tooltip: l.common_close,
+                icon: const Icon(Icons.close_rounded),
+                onPressed: () => Navigator.of(context).pop(),
+              ),
+            ],
+          ),
+        ),
+        const Expanded(child: AgentConnectView()),
+      ],
+    );
+  }
+}
+
+/// 연결할 에이전트 앱(직접 설정할 때)
+enum AgentApp { claude, cursor, copilot, codex, other }
+
+/// 에이전트 연결 내용: 상태 → 한 번에 설정(추천) → 직접 설정 → 부탁하기.
+class AgentConnectView extends ConsumerStatefulWidget {
+  const AgentConnectView({super.key});
 
   static const appPrefKey = 'agent_app';
 
   @override
-  ConsumerState<AgentConnectPage> createState() => _AgentConnectPageState();
+  ConsumerState<AgentConnectView> createState() => _AgentConnectViewState();
 }
 
-class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
-  AgentApp _app = AgentApp.claudeDesktop;
+class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
+  AgentApp _app = AgentApp.claude;
   bool _withSkill = true;
 
   @override
   void initState() {
     super.initState();
-    final saved = ref.read(sharedPreferencesProvider).getString(AgentConnectPage.appPrefKey);
-    _app = AgentApp.values.firstWhere((a) => a.name == saved, orElse: () => AgentApp.claudeDesktop);
+    final saved = ref.read(sharedPreferencesProvider).getString(AgentConnectView.appPrefKey);
+    _app = switch (saved) {
+      'claudeDesktop' || 'claudeCode' => AgentApp.claude, // 예전 값
+      'vscode' => AgentApp.copilot,
+      _ => AgentApp.values.firstWhere((a) => a.name == saved, orElse: () => AgentApp.claude),
+    };
     // 이 화면을 연 것 자체가 연결하겠다는 뜻이므로, 한 번도 고른 적 없으면 바로 켭니다.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(agentBridgeProvider.notifier).enableIfUndecided();
@@ -64,7 +116,7 @@ class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
 
   void _pick(AgentApp app) {
     setState(() => _app = app);
-    ref.read(sharedPreferencesProvider).setString(AgentConnectPage.appPrefKey, app.name);
+    ref.read(sharedPreferencesProvider).setString(AgentConnectView.appPrefKey, app.name);
   }
 
   @override
@@ -77,32 +129,44 @@ class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
     final prompt = firstProject == null ? l.agent_examplePromptAny : l.agent_examplePrompt(firstProject);
     final supported = state.status != AgentBridgeStatus.unsupported;
 
-    return Scaffold(
-      appBar: AppBar(title: Text(l.agent_title)),
-      body: Align(
-        alignment: Alignment.topCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: ListView(
-            padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
-            children: [
-              _StatusHero(state: state),
-              if (supported) ...[
-                const SizedBox(height: 28),
-                _SectionTitle(l.agent_pickApp, subtitle: l.agent_pickAppHint),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final app in AgentApp.values)
-                      ChoiceChip(
-                        key: ValueKey('agent-app-${app.name}'),
-                        avatar: Icon(_icon(app), size: 18),
-                        label: Text(_name(context, app)),
-                        selected: _app == app,
-                        onSelected: (_) => _pick(app),
-                      ),
-                  ],
+    final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
+      children: [
+        _StatusHero(state: state),
+        if (supported) ...[
+          const SizedBox(height: 24),
+          _SectionTitle(l.agent_setupTitle, subtitle: l.agent_setupDesc),
+          _CopyBox(key: const ValueKey('agent-setup'), text: install.setupCommand),
+          const SizedBox(height: 4),
+          _nodeNote(context),
+          Text(l.agent_setupNote, style: note),
+          const SizedBox(height: 8),
+          Theme(
+            data: theme.copyWith(dividerColor: Colors.transparent),
+            child: ExpansionTile(
+              key: const ValueKey('agent-manual'),
+              tilePadding: EdgeInsets.zero,
+              childrenPadding: const EdgeInsets.only(bottom: 8),
+              title: Text(l.agent_manualTitle, style: theme.textTheme.titleSmall),
+              subtitle: Text(l.agent_pickAppHint, style: note),
+              children: [
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final app in AgentApp.values)
+                        ChoiceChip(
+                          key: ValueKey('agent-app-${app.name}'),
+                          avatar: Icon(_icon(app), size: 18),
+                          label: Text(_name(context, app)),
+                          selected: _app == app,
+                          onSelected: (_) => _pick(app),
+                        ),
+                    ],
+                  ),
                 ),
                 const SizedBox(height: 12),
                 AnimatedSize(
@@ -113,22 +177,36 @@ class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
                     child: Padding(padding: const EdgeInsets.all(16), child: _panel(context, install)),
                   ),
                 ),
-                const SizedBox(height: 28),
-                _SectionTitle(l.agent_useTitle, subtitle: l.agent_reviewHint),
-                _CopyBox(text: prompt),
-                const SizedBox(height: 8),
-                Text(l.agent_promptsHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                if (state.activity.isNotEmpty) ...[const SizedBox(height: 28), _ActivityList(state: state)],
-                const SizedBox(height: 20),
-                Text(l.agent_intro, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-              ] else ...[
-                const SizedBox(height: 16),
-                Text(l.agent_intro, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               ],
-            ],
+            ),
           ),
+          const SizedBox(height: 20),
+          _SectionTitle(l.agent_useTitle, subtitle: l.agent_reviewHint),
+          _CopyBox(text: prompt),
+          const SizedBox(height: 8),
+          Text(l.agent_promptsHint, style: note),
+          if (state.activity.isNotEmpty) ...[const SizedBox(height: 28), _ActivityList(state: state)],
+          const SizedBox(height: 20),
+          Text(l.agent_intro, style: note),
+        ] else ...[
+          const SizedBox(height: 16),
+          Text(l.agent_intro, style: note),
+        ],
+      ],
+    );
+  }
+
+  Widget _nodeNote(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Icon(Icons.info_outline_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(context.l10n.agent_nodeHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ),
-      ),
+        TextButton(onPressed: () => _open('https://nodejs.org/'), child: const Text('Node.js')),
+      ],
     );
   }
 
@@ -136,18 +214,13 @@ class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
     final l = context.l10n;
     final theme = Theme.of(context);
     final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    Widget nodeNote() => Row(
-      children: [
-        Icon(Icons.info_outline_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant),
-        const SizedBox(width: 6),
-        Expanded(child: Text(l.agent_nodeHint, style: note)),
-        TextButton(onPressed: () => _open('https://nodejs.org/'), child: const Text('Node.js')),
-      ],
-    );
+    Widget nodeNote() => _nodeNote(context);
     final children = <Widget>[];
     switch (_app) {
-      case AgentApp.claudeDesktop:
+      case AgentApp.claude:
         children.addAll([
+          Text(l.agent_claudeDesktopPart, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 4),
           Text(l.agent_stepsDesktop),
           const SizedBox(height: 12),
           Wrap(
@@ -165,11 +238,28 @@ class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
           ),
           const SizedBox(height: 8),
           Text(l.agent_noNodeNeeded, style: note),
+          const Divider(height: 28),
+          Text(l.agent_claudeCodePart, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 4),
+          Text(l.agent_stepsTerminal),
+          const SizedBox(height: 12),
+          _CopyBox(key: const ValueKey('agent-claude-code'), text: _withSkill ? install.claudeCodeFullCommand : install.claudeCodeCommand),
+          CheckboxListTile(
+            key: const ValueKey('agent-with-skill'),
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _withSkill,
+            onChanged: (v) => setState(() => _withSkill = v ?? true),
+            title: Text(l.agent_withSkill),
+          ),
+          nodeNote(),
         ]);
-      case AgentApp.cursor || AgentApp.vscode:
+      case AgentApp.cursor || AgentApp.copilot:
         final cursor = _app == AgentApp.cursor;
         final name = cursor ? 'Cursor' : 'VS Code';
         children.addAll([
+          if (!cursor) ...[Text(l.agent_copilotDesc, style: note), const SizedBox(height: 8)],
           Text(l.agent_deepLinkDesc),
           const SizedBox(height: 12),
           Wrap(
@@ -189,22 +279,6 @@ class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
             ],
           ),
           const SizedBox(height: 4),
-          nodeNote(),
-        ]);
-      case AgentApp.claudeCode:
-        children.addAll([
-          Text(l.agent_stepsTerminal),
-          const SizedBox(height: 12),
-          _CopyBox(key: const ValueKey('agent-primary'), text: _withSkill ? install.claudeCodeFullCommand : install.claudeCodeCommand),
-          CheckboxListTile(
-            key: const ValueKey('agent-with-skill'),
-            contentPadding: EdgeInsets.zero,
-            dense: true,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _withSkill,
-            onChanged: (v) => setState(() => _withSkill = v ?? true),
-            title: Text(l.agent_withSkill),
-          ),
           nodeNote(),
         ]);
       case AgentApp.codex:
@@ -229,17 +303,16 @@ class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
   }
 
   static IconData _icon(AgentApp app) => switch (app) {
-    AgentApp.claudeDesktop => Icons.desktop_windows_outlined,
-    AgentApp.claudeCode || AgentApp.codex => Icons.terminal_rounded,
-    AgentApp.cursor || AgentApp.vscode => Icons.code_rounded,
+    AgentApp.claude => Icons.auto_awesome_outlined,
+    AgentApp.codex => Icons.terminal_rounded,
+    AgentApp.cursor || AgentApp.copilot => Icons.code_rounded,
     AgentApp.other => Icons.more_horiz_rounded,
   };
 
   static String _name(BuildContext context, AgentApp app) => switch (app) {
-    AgentApp.claudeDesktop => 'Claude Desktop',
-    AgentApp.claudeCode => 'Claude Code',
+    AgentApp.claude => 'Claude',
     AgentApp.cursor => 'Cursor',
-    AgentApp.vscode => 'VS Code',
+    AgentApp.copilot => 'GitHub Copilot (VS Code)',
     AgentApp.codex => 'Codex',
     AgentApp.other => context.l10n.agent_otherApps,
   };
@@ -306,7 +379,13 @@ class _StatusHero extends ConsumerWidget {
         if (desc.isNotEmpty) ...[const SizedBox(height: 4), Text(desc, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant))],
         if (state.enabled && state.status == AgentBridgeStatus.searching) ...[
           const SizedBox(height: 8),
-          Text(l.agent_permissionHint, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+          Text(l.agent_troubleTitle, style: theme.textTheme.labelLarge),
+          const SizedBox(height: 2),
+          for (final t in [l.agent_trouble1, l.agent_trouble2, l.agent_permissionHint])
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text('• $t', style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+            ),
         ],
       ],
     );

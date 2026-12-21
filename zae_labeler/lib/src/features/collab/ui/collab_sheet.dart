@@ -11,6 +11,7 @@ import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
+import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../auth/ui/account_actions.dart';
@@ -54,6 +55,9 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
   /// 이중 라벨링 비율(목록의 최신 프로젝트 기준)
   int get _doubleCheck =>
       ref.watch(projectListProvider.select((v) => v.value?.where((p) => p.id == project.id).firstOrNull?.doubleCheck)) ?? project.doubleCheck;
+
+  /// 목록의 최신 프로젝트(설정을 바꾸면 바로 반영)
+  Project get _latest => ref.watch(projectListProvider.select((v) => v.value?.where((p) => p.id == project.id).firstOrNull)) ?? project;
   CollabController get _collab => ref.read(collabControllerProvider);
 
   Future<void> _guard(Future<void> Function() job) async {
@@ -125,9 +129,23 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
     if (action == 'remove') {
       if (!await _confirm(l.collab_remove, l.collab_removeConfirm(m.name.isEmpty ? '?' : m.name), l.collab_remove)) return;
       await _guard(() => _collab.removeMember(project.id, m.uid));
+      await _unassign(m.uid);
     } else {
       final role = SharedRole.parse(action);
       if (role != null) await _guard(() => _collab.setRole(project.id, m.uid, role));
+      if (role == SharedRole.viewer) await _unassign(m.uid);
+    }
+  }
+
+  /// 라벨링할 수 없게 된 멤버를 배정에서 뺍니다.
+  Future<void> _unassign(String uid) async {
+    final p = ref.read(projectListProvider).value?.where((p) => p.id == project.id).firstOrNull;
+    if (p == null || !p.assignees.contains(uid)) return;
+    await ref.read(projectListProvider.notifier).upsert(p.copyWith(assignees: [...p.assignees]..remove(uid)));
+    try {
+      await ref.read(cloudSyncProvider.notifier).syncProject(project.id);
+    } catch (_) {
+      // 다음 동기화 때 올라갑니다.
     }
   }
 
@@ -177,7 +195,14 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
               contentPadding: EdgeInsets.zero,
               leading: CircleAvatar(child: Text(m.name.isEmpty ? '?' : m.name.characters.first.toUpperCase())),
               title: Text(m.uid == uid ? l.collab_me(m.name) : (m.name.isEmpty ? '?' : m.name), overflow: TextOverflow.ellipsis),
-              subtitle: Text('${roleLabel(l, m.role)} · ${l.collab_labelCount(m.labels)}'),
+              subtitle: Text(
+                [
+                  roleLabel(l, m.role),
+                  l.collab_labelCount(m.labels),
+                  if (_latest.assignees.contains(m.uid) && _latest.mode != LabelingMode.crossClassification)
+                    l.collab_assignedCount(assignedCount(_latest, m.uid)),
+                ].join(' · '),
+              ),
               trailing: owner && m.role != SharedRole.owner
                   ? PopupMenuButton<String>(
                       key: ValueKey('collab-member-menu-${m.uid}'),
@@ -262,6 +287,18 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
           else if (_doubleCheck > 0) ...[
             const SizedBox(height: 8),
             _Point(icon: Icons.visibility_off_outlined, text: l.collab_doubleCheckOn(_doubleCheck)),
+          ],
+          if (owner)
+            _AssignSetting(
+              projectId: project.id,
+              members: [
+                for (final m in meta.members)
+                  if (m.role.canEdit) m,
+              ],
+            )
+          else if (_latest.assignees.contains(uid)) ...[
+            const SizedBox(height: 8),
+            _Point(icon: Icons.assignment_ind_outlined, text: l.collab_assignOn),
           ],
           const Divider(height: 24),
           _Point(icon: Icons.folder_shared_outlined, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
@@ -479,6 +516,64 @@ class _DoubleCheckSetting extends ConsumerWidget {
                       // 동기화를 쓸 수 없는 환경(테스트 등): 다음 동기화 때 올라갑니다.
                     }
                   },
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// [uid]가 맡은 항목 수(교차 분류는 쌍 단위라 세지 않습니다)
+int assignedCount(Project p, String uid) => p.dataInfos.where((d) => p.isAssignedTo(d.id, uid)).length;
+
+/// 소유자용: 항목을 나눠 맡을 멤버를 고릅니다. 아무도 고르지 않으면 배정하지 않습니다.
+class _AssignSetting extends ConsumerWidget {
+  final String projectId;
+  final List<SharedMember> members;
+  const _AssignSetting({required this.projectId, required this.members});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final p = ref.watch(projectListProvider.select((v) => v.value?.where((p) => p.id == projectId).firstOrNull));
+    if (p == null || members.isEmpty) return const SizedBox.shrink();
+    final chosen = p.assignees.toSet();
+
+    Future<void> save(List<String> next) async {
+      await ref.read(projectListProvider.notifier).upsert(p.copyWith(assignees: next));
+      try {
+        await ref.read(cloudSyncProvider.notifier).syncProject(projectId);
+      } catch (_) {
+        // 동기화를 쓸 수 없는 환경(테스트 등): 다음 동기화 때 올라갑니다.
+      }
+    }
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.collab_assign, style: theme.textTheme.titleSmall),
+          const SizedBox(height: 4),
+          Text(l.collab_assignHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              for (final m in members)
+                FilterChip(
+                  key: ValueKey('collab-assign-${m.uid}'),
+                  label: Text(m.name.isEmpty ? '?' : m.name),
+                  selected: chosen.contains(m.uid),
+                  // 멤버 목록 순서를 유지해 기기마다 같은 배정이 나오게 합니다.
+                  onSelected: (on) => save([
+                    for (final x in members)
+                      if (x.uid == m.uid ? on : chosen.contains(x.uid)) x.uid,
+                  ]),
                 ),
             ],
           ),

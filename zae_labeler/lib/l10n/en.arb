@@ -952,13 +952,13 @@
     "agent_heroOff": "Connection is off",
     "agent_heroOffDesc": "Turn it on to connect this tab to the agent app on this computer.",
     "agent_heroWaiting": "Waiting for your agent app",
-    "agent_heroWaitingDesc": "Add zae-labeler to your app below and keep the app open. It connects automatically.",
+    "agent_heroWaitingDesc": "Set up below, then reopen the agent app. It connects automatically.",
     "agent_heroConnectedDesc": "Ask your agent to label — results show up in Review as AI suggestions.",
     "agent_turnOn": "Turn on",
     "agent_turnOff": "Turn off",
     "agent_pickApp": "1. Pick your agent app",
-    "agent_pickAppHint": "You only add zae-labeler once per app.",
-    "agent_stepsDesktop": "Download the extension, open the file, then click Install in Claude Desktop.",
+    "agent_pickAppHint": "Use this if you don't have Node.js or want to add just one app.",
+    "agent_stepsDesktop": "Download the extension, open the file, and choose Install in the Claude app.",
     "agent_stepsTerminal": "Paste this into a terminal and run it.",
     "agent_withSkill": "Also install the labeling guide (skill)",
     "agent_afterAdd": "After adding, restart the app if needed — the status above turns to \"Connected\".",
@@ -1839,5 +1839,30 @@
             }
         }
     },
-    "quality_kappaHint": "κ (Cohen's kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification."
+    "quality_kappaHint": "κ (Cohen's kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification.",
+    "collab_assign": "Item assignment",
+    "collab_assignHint": "Split items among the chosen members. Double-check samples go to the next member too. Assignment is a guide; anyone who can edit may still label any item.",
+    "collab_assignOn": "Items are assigned. Use the \"Mine\" filter in the item list to see yours.",
+    "collab_assignedCount": "{count} assigned",
+    "@collab_assignedCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "itemBrowser_mine": "Mine",
+    "quality_assigned": "Assigned",
+    "quality_assignedHint": "Completed / assigned items under item assignment",
+    "agent_setupTitle": "1. Set up in one step (recommended)",
+    "agent_setupDesc": "Paste this into a terminal on this computer. It finds the agent apps you have (Claude, Claude Code, Cursor, VS Code, Codex) and adds zae-labeler to all of them.",
+    "agent_setupNote": "When it finishes, quit and reopen the agent app. A browser page can't look at the apps on your computer, so this one command does the scan.",
+    "agent_manualTitle": "Set up one app yourself",
+    "agent_claudeDesktopPart": "Claude desktop app",
+    "agent_claudeCodePart": "Claude Code (terminal · desktop app's Code tab)",
+    "agent_copilotDesc": "In VS Code, the GitHub Copilot chat in Agent mode uses these tools.",
+    "agent_troubleTitle": "Not connecting?",
+    "agent_trouble1": "Quit the agent app completely (also from the tray/menu bar) and reopen it. The helper starts with the app.",
+    "agent_trouble2": "In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.",
+    "sync_permissionDenied": "Some shared projects couldn't be synced because access changed. Your labels are safe on this device."
 }

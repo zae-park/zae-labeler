@@ -9,11 +9,15 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../core/di/providers.dart';
 import 'cloud_sync_provider.dart';
 
+/// 서버 권한 거부(공유가 끝났거나 접근이 바뀜). 고장이 아니라 안내로 보여 줍니다.
+bool isPermissionError(String? e) => e != null && (e.contains('permission-denied') || e.contains('PERMISSION_DENIED'));
+
 String syncStatusText(BuildContext context, CloudSyncState s, int pending) {
   final l = context.l10n;
   if (!s.signedIn) return l.sync_needSignIn;
   if (!s.enabled && s.shared == 0) return l.sync_off;
   if (s.syncing) return l.sync_syncing;
+  if (isPermissionError(s.error)) return l.sync_permissionDenied;
   if (s.error != null) return l.sync_failed(s.error!);
   if (pending > 0) return l.sync_pending(pending);
   final t = s.lastSyncedAt;
@@ -39,7 +43,11 @@ class SyncStatusButton extends ConsumerWidget {
                 : pending > 0
                 ? Icons.cloud_upload_outlined
                 : Icons.cloud_done_outlined,
-            color: s.error != null ? Theme.of(context).colorScheme.error : null,
+            color: s.error == null
+                ? null
+                : isPermissionError(s.error)
+                ? Theme.of(context).colorScheme.tertiary
+                : Theme.of(context).colorScheme.error,
           );
     return IconButton(
       tooltip: '${context.l10n.sync_now} · ${syncStatusText(context, s, pending)}',
@@ -55,7 +63,9 @@ Future<void> runSyncNow(BuildContext context, WidgetRef ref) async {
   final report = await ref.read(cloudSyncProvider.notifier).syncAll();
   if (!context.mounted) return;
   final s = ref.read(cloudSyncProvider);
-  if (s.error != null) {
+  if (isPermissionError(s.error)) {
+    GlobalAlertManager.show(context, l.sync_permissionDenied, type: AlertType.info);
+  } else if (s.error != null) {
     GlobalAlertManager.show(context, l.sync_failed(s.error!), type: AlertType.error);
   } else if (report != null) {
     GlobalAlertManager.show(context, l.sync_done, type: AlertType.success);
@@ -88,7 +98,9 @@ class SyncSettingsSection extends ConsumerWidget {
           leading: const SizedBox(width: 24),
           title: Text(
             syncStatusText(context, s, pending),
-            style: theme.textTheme.bodyMedium?.copyWith(color: s.error != null ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: s.error != null && !isPermissionError(s.error) ? theme.colorScheme.error : theme.colorScheme.onSurfaceVariant,
+            ),
           ),
           trailing: s.active
               ? FilledButton.tonalIcon(

@@ -7,7 +7,9 @@ import 'package:zae_labeler/common/i18n.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../collab/collab_providers.dart';
 import '../../collab/label_disputes.dart';
+import '../../../core/models/label/label_model.dart';
 import '../logic/quality_stats.dart';
+import '../providers/review_providers.dart';
 
 /// 공동 작업 프로젝트의 품질 지표. 공동 작업이 아니거나 셀 값이 없으면 null.
 final qualityReportProvider = Provider.autoDispose.family<QualityReport?, Project>((ref, project) {
@@ -15,7 +17,13 @@ final qualityReportProvider = Provider.autoDispose.family<QualityReport?, Projec
   if (meta == null) return null;
   ref.watch(sharedRegistryProvider); // 동기화가 끝나면 다시 셈
   final authors = ref.watch(sharedRemoteProvider)?.labelAuthorsOf(project.id) ?? const <String, String>{};
-  final report = computeQuality(project: project, labelBy: authors, disputes: ref.watch(projectDisputesProvider(project.id)));
+  final items = project.assignees.isEmpty ? null : ref.watch(projectStatsProvider(project.id)).value?.items;
+  final report = computeQuality(
+    project: project,
+    labelBy: authors,
+    disputes: ref.watch(projectDisputesProvider(project.id)),
+    progress: {for (final i in items ?? const []) i.id: i.status == LabelStatus.complete},
+  );
   return report.isEmpty ? null : report;
 });
 
@@ -33,6 +41,7 @@ class QualityCard extends ConsumerWidget {
     final names = ref.watch(sharedMetaProvider(project.id))?.names ?? const <String, String>{};
     final me = ref.watch(currentUidProvider);
     String pct(double? v) => v == null ? '–' : '${(v * 100).round()}%';
+    final assigning = report.members.any((m) => m.assigned > 0);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
 
     return Column(
@@ -70,6 +79,11 @@ class QualityCard extends ConsumerWidget {
                 label: Tooltip(message: l.quality_approvalHint, child: Text(l.quality_approval)),
                 numeric: true,
               ),
+              if (assigning)
+                DataColumn(
+                  label: Tooltip(message: l.quality_assignedHint, child: Text(l.quality_assigned)),
+                  numeric: true,
+                ),
               DataColumn(label: Text(l.quality_needsFix), numeric: true),
               DataColumn(label: Text(l.quality_reviews), numeric: true),
               DataColumn(
@@ -85,6 +99,10 @@ class QualityCard extends ConsumerWidget {
                     DataCell(Text(m.uid == me ? l.quality_me : ((names[m.uid] ?? '').isEmpty ? l.quality_unknown : names[m.uid]!))),
                     DataCell(Text('${m.labels}')),
                     DataCell(Text(pct(m.approvalRate))),
+                    if (assigning)
+                      DataCell(
+                        Text(m.assigned == 0 ? '–' : '${m.assignedDone}/${m.assigned} · ${pct(m.assignedRate)}', key: ValueKey('quality-assigned-${m.uid}')),
+                      ),
                     DataCell(Text('${m.needsFix}')),
                     DataCell(Text('${m.reviewsGiven}')),
                     DataCell(Text(m.conflicts == 0 ? '0' : '${m.conflicts} · ${pct(m.meanAgreement)}')),
