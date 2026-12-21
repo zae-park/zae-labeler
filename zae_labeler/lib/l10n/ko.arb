@@ -859,5 +859,10 @@
     "collab_doubleCheckOn": "항목의 {percent}%는 두 사람이 따로 라벨링해요. 내가 라벨링하기 전까지 다른 멤버의 라벨이 보이지 않아요.",
     "dispute_checkOpenBody": "이중 라벨링 결과가 {names}와(과) 달라요 · 검수 대기",
     "quality_doubleCheck": "블라인드 이중 라벨링 {count}건 · 일치도 {percent} · κ {kappa}",
-    "quality_kappaHint": "κ(Cohen's kappa)는 우연히 맞을 확률을 뺀 일치도예요. 1이면 완전히 같고 0이면 우연 수준이에요. 하나만 고르는 분류에서 보여요."
+    "quality_kappaHint": "κ(Cohen's kappa)는 우연히 맞을 확률을 뺀 일치도예요. 1이면 완전히 같고 0이면 우연 수준이에요. 하나만 고르는 분류에서 보여요.",
+    "collab_assign": "항목 배정",
+    "collab_assignHint": "고른 멤버에게 항목을 나눠 맡깁니다. 이중 라벨링 표본은 다음 멤버도 함께 맡습니다. 배정은 안내용이라 편집 권한이 있으면 다른 항목도 라벨링할 수 있어요.",
+    "collab_assignOn": "항목이 배정되어 있어요. 항목 목록의 '내 담당' 필터로 맡은 항목만 볼 수 있어요.",
+    "collab_assignedCount": "담당 {count}개",
+    "itemBrowser_mine": "내 담당"
 }

@@ -95,7 +95,7 @@ void main() {
     };
     await c.read(sharedRegistryProvider.notifier).put(SharedProjectMeta.fromDoc('p1', backend.docs['p1']!)!);
     await tester.pumpAndSettle();
-    expect(find.text('Bob'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('collab-member-bob')), matching: find.text('Bob')), findsOneWidget);
     expect(find.text('Edit · 0 labels'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('collab-member-menu-bob')));
     await tester.pumpAndSettle();
@@ -112,6 +112,36 @@ void main() {
     expect((backend.docs['p1']!['roles'] as Map)['bob'], 'reviewer');
     expect(find.text('Reviewer · 0 labels'), findsOneWidget);
     expect(SharedRole.reviewer.canResolve && SharedRole.owner.canResolve && !SharedRole.editor.canResolve, isTrue);
+    await tester.pump(const Duration(seconds: 4));
+  });
+
+  testWidgets('소유자는 항목을 나눠 맡길 멤버를 고르고, 보기 권한이 되면 배정에서 빠진다', (tester) async {
+    final (c, backend) = await pump(tester);
+    backend.docs['p1'] = {
+      'owner': 'alice',
+      'roles': {'alice': 'owner', 'bob': 'editor'},
+      'names': {'alice': 'Alice', 'bob': 'Bob'},
+      'project': project.toJson(includeLabels: false),
+      'label_buckets': 1,
+    };
+    await c.read(sharedRegistryProvider.notifier).put(SharedProjectMeta.fromDoc('p1', backend.docs['p1']!)!);
+    await tester.pumpAndSettle();
+
+    for (final uid in ['bob', 'alice']) {
+      await tester.ensureVisible(find.byKey(ValueKey('collab-assign-$uid')));
+      await tester.tap(find.byKey(ValueKey('collab-assign-$uid')));
+      await tester.pumpAndSettle();
+    }
+    expect(c.read(projectListProvider).value!.single.assignees, ['alice', 'bob'], reason: '고른 순서가 아니라 멤버 순서');
+    expect(((backend.docs['p1']!['project'] as Map)['qa'] as Map)['assign'], ['alice', 'bob'], reason: '공동 작업 저장소로 올라감');
+    expect(find.text('Edit · 0 labels · 0 assigned'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('collab-member-menu-bob')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View').last);
+    await tester.pumpAndSettle();
+    expect(c.read(projectListProvider).value!.single.assignees, ['alice']);
+    expect(find.byKey(const ValueKey('collab-assign-bob')), findsNothing, reason: '보기 권한은 배정 대상이 아님');
     await tester.pump(const Duration(seconds: 4));
   });
 }
