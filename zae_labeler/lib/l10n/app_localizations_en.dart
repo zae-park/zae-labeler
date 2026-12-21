@@ -2860,4 +2860,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemBrowser_mine => 'Mine';
+
+  @override
+  String get quality_assigned => 'Assigned';
+
+  @override
+  String get quality_assignedHint => 'Completed / assigned items under item assignment';
 }

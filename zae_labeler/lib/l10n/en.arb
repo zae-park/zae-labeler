@@ -1851,5 +1851,7 @@
             }
         }
     },
-    "itemBrowser_mine": "Mine"
+    "itemBrowser_mine": "Mine",
+    "quality_assigned": "Assigned",
+    "quality_assignedHint": "Completed / assigned items under item assignment"
 }
