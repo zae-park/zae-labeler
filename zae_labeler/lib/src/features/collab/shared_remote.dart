@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import '../../core/models/project/project_model.dart';
 import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_remote.dart';
+import 'label_dispute.dart';
 import 'shared_project.dart';
 
 /// 공동 작업 프로젝트에 더는 접근할 수 없음(내보내졌거나 프로젝트가 끝남).
@@ -50,6 +51,9 @@ abstract class SharedProjectsRemote implements CloudSyncRemote {
     }
     return out;
   }
+
+  /// 항목 → 마지막으로 고친 사람(uid). 라벨 묶음을 읽거나 쓴 뒤에만 압니다.
+  Map<String, String>? labelAuthorsOf(String projectId) => _by[projectId] == null ? null : Map.unmodifiable(_by[projectId]!);
 
   /// 이 라벨을 마지막으로 고친 사람(uid). 라벨 묶음을 읽은 뒤에만 압니다.
   String? byOf(String projectId, String dataId) => _by[projectId]?[dataId];
@@ -114,6 +118,18 @@ abstract class SharedProjectsRemote implements CloudSyncRemote {
 
   @override
   Future<List<Map<String, dynamic>>> getLegacyLabels(String projectId) async => const [];
+
+  // ── 의견 불일치(멤버가 읽고, 소유자·검수자·편집자가 기록, 소유자·검수자가 확정) ──
+
+  /// 프로젝트의 의견 불일치(항목 id → 불일치)
+  Future<Map<String, LabelDispute>> getDisputes(String projectId);
+
+  /// 불일치를 씁니다. [merge]면 기존 문서에 후보(entries의 uid별)를 더하고 다시 "검수 대기"로 둡니다
+  /// (두 사람이 동시에 써도 서로의 후보를 지우지 않음). 아니면 문서를 통째로 바꿉니다.
+  Future<void> putDispute(String projectId, LabelDispute dispute, {bool merge = false});
+
+  /// 소유자·검수자: 불일치 기록을 지웁니다.
+  Future<void> deleteDispute(String projectId, String itemId);
 
   // ── 데이터 파일(공동 작업 저장소, 멤버만) ──
 

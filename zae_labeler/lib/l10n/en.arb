@@ -69,8 +69,8 @@
     "theme_system": "System",
     "theme_light": "Light",
     "theme_dark": "Dark",
-    "mode_singleClassification": "Single classification",
-    "mode_multiClassification": "Multi classification",
+    "mode_singleClassification": "Classification (pick one)",
+    "mode_multiClassification": "Classification (multi-label)",
     "mode_crossClassification": "Cross classification",
     "mode_singleClassSegmentation": "Segmentation (binary)",
     "mode_multiClassSegmentation": "Segmentation (multi-class)",
@@ -280,11 +280,11 @@
         }
     },
     "configPage_modeChange": "Change mode",
-    "mode_desc_singleClassification": "Pick one class for each item.",
-    "mode_desc_multiClassification": "Pick any number of classes for each item.",
+    "mode_desc_singleClassification": "Pick exactly one class for each item (multi-class).",
+    "mode_desc_multiClassification": "Pick any number of classes for each item (multi-label).",
     "mode_desc_crossClassification": "Compare two items at a time and label how they relate.",
-    "mode_desc_singleClassSegmentation": "Paint the area of one class on a grid.",
-    "mode_desc_multiClassSegmentation": "Paint the areas of several classes on a grid.",
+    "mode_desc_singleClassSegmentation": "Paint where one class is present (binary mask).",
+    "mode_desc_multiClassSegmentation": "Paint areas; each pixel gets one of several classes.",
     "fileType_image": "Images",
     "fileType_series": "Time series",
     "fileType_object": "JSON",
@@ -1295,33 +1295,8 @@
     "collabSetup_later": "Later",
     "collabSetup_resume": "Finish setup",
     "collabSetup_open": "Data & setup",
-    "conflict_body": "{name} labeled this item differently.",
-    "@conflict_body": {
-        "placeholders": {
-            "name": {
-                "type": "String"
-            }
-        }
-    },
-    "conflict_someone": "Another member",
-    "conflict_showingMine": "Showing your label",
-    "conflict_showingTheirs": "Showing their label",
-    "conflict_values": "Yours: {mine} · Theirs: {theirs}",
-    "@conflict_values": {
-        "placeholders": {
-            "mine": {
-                "type": "String"
-            },
-            "theirs": {
-                "type": "String"
-            }
-        }
-    },
-    "conflict_keepMine": "Keep mine",
-    "conflict_takeTheirs": "Use theirs",
-    "conflict_resolved": "Conflict resolved",
-    "itemBrowser_conflict": "Conflicts",
-    "projectList_conflicts": "{count, plural, =1{1 conflict} other{{count} conflicts}}",
+    "itemBrowser_conflict": "Disputed",
+    "projectList_conflicts": "{count, plural, =1{1 disputed} other{{count} disputed}}",
     "@projectList_conflicts": {
         "placeholders": {
             "count": {
@@ -1663,5 +1638,206 @@
             }
         }
     },
-    "drive_fix_pickAgain": "Pick again"
+    "drive_fix_pickAgain": "Pick again",
+    "taxo_kindTitle": "What do you label?",
+    "taxo_classesTitle": "Classes per label",
+    "taxo_group_item": "Whole data",
+    "taxo_group_region": "Areas in images",
+    "taxo_group_span": "Ranges",
+    "taxo_kind_item": "Classify each item",
+    "taxo_kind_item_desc": "Give each file (image, text, series) a class.",
+    "taxo_kind_pair": "Compare pairs",
+    "taxo_kind_pair_desc": "Label how two items relate.",
+    "taxo_kind_mask": "Paint areas",
+    "taxo_kind_mask_desc": "Paint pixels on a grid (segmentation).",
+    "taxo_kind_box": "Boxes",
+    "taxo_kind_box_desc": "Draw boxes around objects (detection).",
+    "taxo_kind_polygon": "Polygons",
+    "taxo_kind_polygon_desc": "Outline objects (instance segmentation).",
+    "taxo_kind_point": "Keypoints",
+    "taxo_kind_point_desc": "Place named points such as joints.",
+    "taxo_kind_textSpan": "Text ranges",
+    "taxo_kind_textSpan_desc": "Select words in documents (NER, PII…).",
+    "taxo_kind_timeSpan": "Time ranges",
+    "taxo_kind_timeSpan_desc": "Select a start–end range in a time series (events, anomalies).",
+    "taxo_classes_exclusive": "Pick one",
+    "taxo_classes_multiLabel": "Pick many",
+    "taxo_classes_binary": "Present / absent",
+    "taxo_classes_exclusive_hint": "Exactly one class per label (multi-class).",
+    "taxo_classes_multiLabel_hint": "Any number of classes at once (multi-label).",
+    "taxo_classes_binary_hint": "One class; mark where it is (binary).",
+    "taxo_fixed_attrs": "One class per mark, plus optional tags.",
+    "taxo_fixed": "One class per label.",
+    "mode_timeSeriesSpan": "Time-series ranges",
+    "mode_desc_timeSeriesSpan": "Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.",
+    "timeSpan_notSeries": "This item is not a time series. Time-range labeling works with .csv files.",
+    "timeSpan_hint": "Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.",
+    "timeSpan_inputHintTouch": "Drag across the chart to mark a range. Tap a range to select it.",
+    "timeSpan_delete": "Delete range",
+    "timeSpan_clear": "Clear ranges",
+    "timeSpan_clearConfirm": "Remove every range on this item?",
+    "timeSpan_count": "{count, plural, =0{No ranges yet} =1{1 range} other{{count} ranges}}",
+    "@timeSpan_count": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "timeSpan_samples": "{count} samples",
+    "@timeSpan_samples": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "tags_title": "Tags",
+    "tags_selectMark": "Tags — select a mark to tag it",
+    "tags_sectionTitle": "Tags (optional)",
+    "tags_sectionHint": "Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.",
+    "tags_inputHint": "Add tags (comma or Enter)",
+    "tags_remove": "Remove tag {name}",
+    "@tags_remove": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "quality_title": "Collaboration quality",
+    "quality_noConflicts": "No disagreements recorded.",
+    "quality_conflictAgreement": "{count} disagreements · average agreement {percent}",
+    "@quality_conflictAgreement": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "percent": {
+                "type": "String"
+            }
+        }
+    },
+    "quality_member": "Member",
+    "quality_labels": "Labels",
+    "quality_approval": "Approved",
+    "quality_approvalHint": "Share of this member's reviewed labels that were approved",
+    "quality_needsFix": "Needs fix",
+    "quality_reviews": "Reviews",
+    "quality_conflicts": "Disagreements",
+    "quality_agreementHint": "Disagreements this member was part of, and how close the candidate labels were on average (100% = same)",
+    "quality_me": "Me",
+    "quality_unknown": "(unknown)",
+    "collab_roleReviewer": "Reviewer",
+    "collab_reviewerNote": "You're a reviewer: you can label and decide items where members disagreed.",
+    "collab_disputeNote": "When members label the same item differently, the value that reached the server first is kept and the item waits for review. You or a reviewer decide it on the review screen.",
+    "dispute_title": "Disagreement",
+    "dispute_someone": "Another member",
+    "dispute_openBody": "Labeled differently by {names} · awaiting review",
+    "@dispute_openBody": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_serverKept": "The value that reached the server first is kept until it's decided.",
+    "dispute_review": "Compare & decide",
+    "dispute_view": "View candidates",
+    "dispute_intro": "Each member's label is shown below. Pick one to decide; the decision and your note are shared with everyone.",
+    "dispute_pick": "Use this",
+    "dispute_acceptCurrent": "Decide with current",
+    "dispute_current": "Current value on this device",
+    "dispute_noteLabel": "Note (optional)",
+    "dispute_noteHint": "Visible to all members",
+    "dispute_customHint": "To decide with your own fix, edit the label on the labeling screen, then choose “Decide with current”.",
+    "dispute_onlyResolvers": "The owner or a reviewer can decide this.",
+    "dispute_resolved": "Decision saved",
+    "dispute_failed": "Couldn't save the decision: {error}",
+    "@dispute_failed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_resolvedBy": "Decided by {name}",
+    "@dispute_resolvedBy": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_chose": "Chose {name}'s label",
+    "@dispute_chose": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_choseCustom": "Chose an edited label",
+    "dispute_note": "Note: {note}",
+    "@dispute_note": {
+        "placeholders": {
+            "note": {
+                "type": "String"
+            }
+        }
+    },
+    "dispute_dismiss": "Got it",
+    "dispute_marks": "{count} marks",
+    "@dispute_marks": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "dispute_noPreview": "No preview — open it on the labeling screen",
+    "review_disputed": "Disputed",
+    "export_excludeDisputed": "Leave out {count} disputed items",
+    "@export_excludeDisputed": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "export_excludeDisputedHint": "Items members disagree on stay out until they're decided.",
+    "collab_doubleCheck": "Blind double labeling",
+    "collab_doubleCheckHint": "This share of items is labeled by two members who can't see each other's label. Matches are recorded as agreement; differences wait for review. It gives a true agreement score (κ).",
+    "collab_doubleCheckOff": "Off",
+    "collab_doubleCheckOn": "{percent}% of items are labeled twice, blind: another member's label stays hidden until you label it.",
+    "@collab_doubleCheckOn": {
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
+    },
+    "dispute_checkOpenBody": "Double labeling differs from {names} · awaiting review",
+    "@dispute_checkOpenBody": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "quality_doubleCheck": "Blind double labeling: {count} · agreement {percent} · κ {kappa}",
+    "@quality_doubleCheck": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "percent": {
+                "type": "String"
+            },
+            "kappa": {
+                "type": "String"
+            }
+        }
+    },
+    "quality_kappaHint": "κ (Cohen's kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification."
 }

@@ -8,7 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/di/providers.dart';
 import '../auth/providers/auth_provider.dart';
 import '../collab/collab_providers.dart';
-import '../collab/label_conflicts.dart';
+import '../collab/dispute_service.dart';
+import '../collab/label_disputes.dart';
 import '../collab/shared_remote.dart';
 import 'cloud_sync_engine.dart';
 import 'cloud_sync_remote.dart';
@@ -102,7 +103,17 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
       readOnly: (id) => (remote.metas[id] ?? ref.read(sharedRegistryProvider)[id])?.roleOf(remote.uid)?.canEdit == false,
       authorOf: remote.byOf,
       me: remote.uid,
-      onConflicts: (pid, list) => ref.read(labelConflictsProvider.notifier).addAll(pid, list),
+      onConflicts: (pid, list) => ref.read(disputeServiceProvider).record(remote, pid, list),
+      heldOf: (pid) async {
+        final all = await ref.read(disputeServiceProvider).refresh(remote, pid);
+        return (
+          open: {
+            for (final d in all.values)
+              if (d.open) d.itemId,
+          },
+          recorded: all.keys.toSet(),
+        );
+      },
     );
   }
 
@@ -132,6 +143,9 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
         if (!tracker.deleted.contains(id) && ((listed && !remote.listed.contains(id)) || !localIds.contains(id))) id,
     ];
     await reg.removeAll(gone);
+    for (final id in gone) {
+      await ref.read(labelDisputesProvider.notifier).clearProject(id);
+    }
     // 내보내졌거나 끝난 프로젝트는 이 기기에 개인 프로젝트로 남깁니다(개인 동기화가 켜져 있으면 올라감).
     for (final id in gone) {
       if (localIds.contains(id)) await tracker.markInfoDirty(id);

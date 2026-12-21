@@ -200,19 +200,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get theme_dark => '다크';
 
   @override
-  String get mode_singleClassification => '단일 분류';
+  String get mode_singleClassification => '분류 (하나만)';
 
   @override
-  String get mode_multiClassification => '다중 분류';
+  String get mode_multiClassification => '분류 (여러 개)';
 
   @override
   String get mode_crossClassification => '교차 분류';
 
   @override
-  String get mode_singleClassSegmentation => '세그멘테이션 (이진)';
+  String get mode_singleClassSegmentation => '세그멘테이션 (있다/없다)';
 
   @override
-  String get mode_multiClassSegmentation => '세그멘테이션 (다중 클래스)';
+  String get mode_multiClassSegmentation => '세그멘테이션 (여러 클래스)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -572,19 +572,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_modeChange => '모드 변경';
 
   @override
-  String get mode_desc_singleClassification => '항목마다 클래스 하나를 고릅니다.';
+  String get mode_desc_singleClassification =>
+      '항목마다 클래스를 하나만 고릅니다(multi-class).';
 
   @override
-  String get mode_desc_multiClassification => '항목마다 여러 클래스를 고를 수 있습니다.';
+  String get mode_desc_multiClassification =>
+      '항목마다 클래스를 여러 개 고를 수 있습니다(multi-label).';
 
   @override
   String get mode_desc_crossClassification => '두 항목씩 짝지어 비교하고 관계를 라벨링합니다.';
 
   @override
-  String get mode_desc_singleClassSegmentation => '격자 위에 한 클래스의 영역을 칠합니다.';
+  String get mode_desc_singleClassSegmentation => '한 클래스가 있는 곳을 칠합니다(이진 마스크).';
 
   @override
-  String get mode_desc_multiClassSegmentation => '격자 위에 여러 클래스의 영역을 칠합니다.';
+  String get mode_desc_multiClassSegmentation =>
+      '영역을 칠하고, 픽셀마다 여러 클래스 중 하나를 붙입니다.';
 
   @override
   String get fileType_image => '이미지';
@@ -2078,42 +2081,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collabSetup_open => '데이터 연결 상태';
 
   @override
-  String conflict_body(String name) {
-    return '$name님이 이 항목을 다르게 라벨링했어요.';
-  }
-
-  @override
-  String get conflict_someone => '다른 멤버';
-
-  @override
-  String get conflict_showingMine => '지금은 내 라벨이 보여요';
-
-  @override
-  String get conflict_showingTheirs => '지금은 상대 라벨이 보여요';
-
-  @override
-  String conflict_values(String mine, String theirs) {
-    return '내 라벨: $mine · 상대: $theirs';
-  }
-
-  @override
-  String get conflict_keepMine => '내 라벨 유지';
-
-  @override
-  String get conflict_takeTheirs => '상대 라벨로';
-
-  @override
-  String get conflict_resolved => '충돌을 정리했어요';
-
-  @override
-  String get itemBrowser_conflict => '충돌';
+  String get itemBrowser_conflict => '검수 대기';
 
   @override
   String projectList_conflicts(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '충돌 $count',
+      other: '검수 대기 $count',
     );
     return '$_temp0';
   }
@@ -2658,4 +2633,330 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get drive_fix_pickAgain => '다시 고르기';
+
+  @override
+  String get taxo_kindTitle => '무엇에 라벨을 붙이나요?';
+
+  @override
+  String get taxo_classesTitle => '라벨 하나에 클래스';
+
+  @override
+  String get taxo_group_item => '데이터 전체';
+
+  @override
+  String get taxo_group_region => '이미지 안의 영역';
+
+  @override
+  String get taxo_group_span => '구간';
+
+  @override
+  String get taxo_kind_item => '항목 분류';
+
+  @override
+  String get taxo_kind_item_desc => '파일(이미지·텍스트·시계열)마다 클래스를 붙여요.';
+
+  @override
+  String get taxo_kind_pair => '두 항목 비교';
+
+  @override
+  String get taxo_kind_pair_desc => '두 항목의 관계를 라벨링해요.';
+
+  @override
+  String get taxo_kind_mask => '영역 칠하기';
+
+  @override
+  String get taxo_kind_mask_desc => '격자 위에 픽셀을 칠해요(세그멘테이션).';
+
+  @override
+  String get taxo_kind_box => '박스';
+
+  @override
+  String get taxo_kind_box_desc => '객체에 사각형을 그려요(객체 탐지).';
+
+  @override
+  String get taxo_kind_polygon => '다각형';
+
+  @override
+  String get taxo_kind_polygon_desc => '객체 윤곽을 따요(인스턴스 세그멘테이션).';
+
+  @override
+  String get taxo_kind_point => '키포인트';
+
+  @override
+  String get taxo_kind_point_desc => '관절처럼 이름 붙은 점을 찍어요.';
+
+  @override
+  String get taxo_kind_textSpan => '텍스트 구간';
+
+  @override
+  String get taxo_kind_textSpan_desc => '문서에서 단어를 골라요(개체명, 개인정보 등).';
+
+  @override
+  String get taxo_kind_timeSpan => '시계열 구간';
+
+  @override
+  String get taxo_kind_timeSpan_desc => '시계열에서 시작~끝 구간을 골라요(이벤트, 이상 구간).';
+
+  @override
+  String get taxo_classes_exclusive => '하나만';
+
+  @override
+  String get taxo_classes_multiLabel => '여러 개';
+
+  @override
+  String get taxo_classes_binary => '있다/없다';
+
+  @override
+  String get taxo_classes_exclusive_hint => '라벨마다 클래스를 하나만(multi-class).';
+
+  @override
+  String get taxo_classes_multiLabel_hint => '여러 클래스를 동시에(multi-label).';
+
+  @override
+  String get taxo_classes_binary_hint => '클래스 하나가 있는 곳만 표시(binary).';
+
+  @override
+  String get taxo_fixed_attrs => '표시마다 클래스 하나, 태그는 여러 개 붙일 수 있어요.';
+
+  @override
+  String get taxo_fixed => '라벨마다 클래스 하나.';
+
+  @override
+  String get mode_timeSeriesSpan => '시계열 구간';
+
+  @override
+  String get mode_desc_timeSeriesSpan =>
+      '시계열(.csv) 그래프를 끌어 구간(이벤트·이상·동작)에 클래스를 붙여요.';
+
+  @override
+  String get timeSpan_notSeries =>
+      '시계열 파일이 아니에요. 시계열 구간 라벨링은 .csv 파일에서 쓸 수 있어요.';
+
+  @override
+  String get timeSpan_hint =>
+      '그래프를 끌어 고른 클래스로 구간을 표시하세요(1–9로 클래스 선택). 구간을 누르면 골라지고, 다른 클래스를 누르면 바뀌며, Delete로 지웁니다.';
+
+  @override
+  String get timeSpan_inputHintTouch => '그래프를 끌어 구간을 표시하세요. 구간을 누르면 골라져요.';
+
+  @override
+  String get timeSpan_delete => '구간 지우기';
+
+  @override
+  String get timeSpan_clear => '구간 모두 지우기';
+
+  @override
+  String get timeSpan_clearConfirm => '이 항목의 구간을 모두 지울까요?';
+
+  @override
+  String timeSpan_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '구간 $count개',
+      zero: '구간 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeSpan_samples(int count) {
+    return '샘플 $count개';
+  }
+
+  @override
+  String get tags_title => '태그';
+
+  @override
+  String get tags_selectMark => '태그 — 표시를 고르면 붙일 수 있어요';
+
+  @override
+  String get tags_sectionTitle => '태그 (선택)';
+
+  @override
+  String get tags_sectionHint =>
+      '표시마다 붙이는 추가 속성이에요(예: 가려짐, 잘림, 불확실). 표시마다 클래스는 하나, 태그는 여러 개 붙일 수 있어요.';
+
+  @override
+  String get tags_inputHint => '태그 추가 (쉼표 또는 Enter)';
+
+  @override
+  String tags_remove(String name) {
+    return '$name 태그 지우기';
+  }
+
+  @override
+  String get quality_title => '공동 작업 품질';
+
+  @override
+  String get quality_noConflicts => '기록된 의견 불일치가 없어요.';
+
+  @override
+  String quality_conflictAgreement(int count, String percent) {
+    return '의견 불일치 $count건 · 평균 일치도 $percent';
+  }
+
+  @override
+  String get quality_member => '멤버';
+
+  @override
+  String get quality_labels => '라벨';
+
+  @override
+  String get quality_approval => '확인 비율';
+
+  @override
+  String get quality_approvalHint => '이 멤버의 라벨 중 검수받은 것에서 확인된 비율';
+
+  @override
+  String get quality_needsFix => '수정 필요';
+
+  @override
+  String get quality_reviews => '검수';
+
+  @override
+  String get quality_conflicts => '불일치';
+
+  @override
+  String get quality_agreementHint =>
+      '이 멤버가 낀 의견 불일치 수와 후보 라벨끼리 평균적으로 얼마나 가까웠는지(100% = 같음)';
+
+  @override
+  String get quality_me => '나';
+
+  @override
+  String get quality_unknown => '(알 수 없음)';
+
+  @override
+  String get collab_roleReviewer => '검수';
+
+  @override
+  String get collab_reviewerNote =>
+      '검수 권한이에요. 라벨링하고, 멤버끼리 의견이 갈린 항목을 확정할 수 있어요.';
+
+  @override
+  String get collab_disputeNote =>
+      '멤버끼리 같은 항목을 다르게 라벨링하면 서버에 먼저 올라간 값을 두고 \'검수 대기\'로 묶어요. 소유자나 검수자가 검수 화면에서 확정해요.';
+
+  @override
+  String get dispute_title => '의견 불일치';
+
+  @override
+  String get dispute_someone => '다른 멤버';
+
+  @override
+  String dispute_openBody(String names) {
+    return '$names와(과) 의견이 달라요 · 검수 대기';
+  }
+
+  @override
+  String get dispute_serverKept => '확정할 때까지 서버에 먼저 올라간 값이 유지돼요.';
+
+  @override
+  String get dispute_review => '비교하고 확정';
+
+  @override
+  String get dispute_view => '후보 보기';
+
+  @override
+  String get dispute_intro => '멤버별 라벨이에요. 하나를 골라 확정하면 결정과 메모가 모두에게 공유돼요.';
+
+  @override
+  String get dispute_pick => '이 값으로';
+
+  @override
+  String get dispute_acceptCurrent => '지금 값으로 확정';
+
+  @override
+  String get dispute_current => '이 기기의 지금 값';
+
+  @override
+  String get dispute_noteLabel => '메모(선택)';
+
+  @override
+  String get dispute_noteHint => '모든 멤버에게 보여요';
+
+  @override
+  String get dispute_customHint =>
+      '직접 고친 값으로 확정하려면 라벨링 화면에서 고친 뒤 \'지금 값으로 확정\'을 누르세요.';
+
+  @override
+  String get dispute_onlyResolvers => '소유자나 검수자가 확정할 수 있어요.';
+
+  @override
+  String get dispute_resolved => '확정했어요';
+
+  @override
+  String dispute_failed(String error) {
+    return '확정하지 못했어요: $error';
+  }
+
+  @override
+  String dispute_resolvedBy(String name) {
+    return '$name님이 확정했어요';
+  }
+
+  @override
+  String dispute_chose(String name) {
+    return '선택: $name의 라벨';
+  }
+
+  @override
+  String get dispute_choseCustom => '선택: 직접 고친 라벨';
+
+  @override
+  String dispute_note(String note) {
+    return '메모: $note';
+  }
+
+  @override
+  String get dispute_dismiss => '확인';
+
+  @override
+  String dispute_marks(int count) {
+    return '표시 $count개';
+  }
+
+  @override
+  String get dispute_noPreview => '미리보기 없음 · 라벨링 화면에서 확인';
+
+  @override
+  String get review_disputed => '검수 대기';
+
+  @override
+  String export_excludeDisputed(int count) {
+    return '검수 대기 $count개 항목 빼기';
+  }
+
+  @override
+  String get export_excludeDisputedHint => '의견이 갈린 항목은 확정하기 전까지 빼요.';
+
+  @override
+  String get collab_doubleCheck => '블라인드 이중 라벨링';
+
+  @override
+  String get collab_doubleCheckHint =>
+      '고른 비율만큼의 항목은 두 멤버가 서로의 라벨을 보지 않고 따로 라벨링해요. 같으면 일치로 기록되고, 다르면 검수 대기로 묶여요. 진짜 일치도(κ)를 볼 수 있어요.';
+
+  @override
+  String get collab_doubleCheckOff => '끔';
+
+  @override
+  String collab_doubleCheckOn(int percent) {
+    return '항목의 $percent%는 두 사람이 따로 라벨링해요. 내가 라벨링하기 전까지 다른 멤버의 라벨이 보이지 않아요.';
+  }
+
+  @override
+  String dispute_checkOpenBody(String names) {
+    return '이중 라벨링 결과가 $names와(과) 달라요 · 검수 대기';
+  }
+
+  @override
+  String quality_doubleCheck(int count, String percent, String kappa) {
+    return '블라인드 이중 라벨링 $count건 · 일치도 $percent · κ $kappa';
+  }
+
+  @override
+  String get quality_kappaHint =>
+      'κ(Cohen\'s kappa)는 우연히 맞을 확률을 뺀 일치도예요. 1이면 완전히 같고 0이면 우연 수준이에요. 하나만 고르는 분류에서 보여요.';
 }

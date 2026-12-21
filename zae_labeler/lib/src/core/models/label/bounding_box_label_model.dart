@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 
 import 'base_label_model.dart';
 import 'label_types.dart';
+import 'mark_tags.dart';
 
 /// 상자 하나. (x, y)는 왼쪽 위, (w, h)는 너비·높이. 모두 이미지 대비 비율(0~1).
 @immutable
@@ -16,7 +17,10 @@ class BoundingBox {
   final double w;
   final double h;
 
-  const BoundingBox({required this.classLabel, required this.x, required this.y, required this.w, required this.h});
+  /// 태그(속성). 프로젝트 태그 목록 중 여러 개.
+  final List<String> tags;
+
+  const BoundingBox({required this.classLabel, required this.x, required this.y, required this.w, required this.h, this.tags = const []});
 
   /// 두 꼭짓점(순서 무관)으로 만들고 0~1 안으로 자릅니다.
   factory BoundingBox.fromCorners(String classLabel, double x1, double y1, double x2, double y2) {
@@ -35,13 +39,13 @@ class BoundingBox {
   /// 이미지 안에 머물도록 옮깁니다.
   BoundingBox movedBy(double dx, double dy) => copyWith(x: _r((x + dx).clamp(0.0, 1.0 - w)), y: _r((y + dy).clamp(0.0, 1.0 - h)));
 
-  BoundingBox copyWith({String? classLabel, double? x, double? y, double? w, double? h}) =>
-      BoundingBox(classLabel: classLabel ?? this.classLabel, x: x ?? this.x, y: y ?? this.y, w: w ?? this.w, h: h ?? this.h);
+  BoundingBox copyWith({String? classLabel, double? x, double? y, double? w, double? h, List<String>? tags}) =>
+      BoundingBox(classLabel: classLabel ?? this.classLabel, x: x ?? this.x, y: y ?? this.y, w: w ?? this.w, h: h ?? this.h, tags: tags ?? this.tags);
 
   /// 소수 6자리로 맞춰 저장·비교가 흔들리지 않게 합니다(화면 픽셀보다 충분히 정밀).
   static double _r(double v) => (v * 1e6).roundToDouble() / 1e6;
 
-  Map<String, dynamic> toJson() => {'class': classLabel, 'x': _r(x), 'y': _r(y), 'w': _r(w), 'h': _r(h)};
+  Map<String, dynamic> toJson() => {'class': classLabel, 'x': _r(x), 'y': _r(y), 'w': _r(w), 'h': _r(h), if (tags.isNotEmpty) 'tags': tags};
 
   static BoundingBox? fromJson(Object? j) {
     if (j is! Map) return null;
@@ -49,14 +53,15 @@ class BoundingBox {
     final c = j['class'] ?? j['class_label'];
     final x = n(j['x']), y = n(j['y']), w = n(j['w']), h = n(j['h']);
     if (c is! String || x == null || y == null || w == null || h == null) return null;
-    return BoundingBox(classLabel: c, x: x, y: y, w: w, h: h);
+    return BoundingBox(classLabel: c, x: x, y: y, w: w, h: h, tags: readTags(j['tags']));
   }
 
   @override
-  bool operator ==(Object other) => other is BoundingBox && other.classLabel == classLabel && other.x == x && other.y == y && other.w == w && other.h == h;
+  bool operator ==(Object other) =>
+      other is BoundingBox && other.classLabel == classLabel && other.x == x && other.y == y && other.w == w && other.h == h && sameTags(other.tags, tags);
 
   @override
-  int get hashCode => Object.hash(classLabel, x, y, w, h);
+  int get hashCode => Object.hash(classLabel, x, y, w, h, Object.hashAll(tags));
 
   @override
   String toString() => 'BoundingBox($classLabel, $x, $y, $w, $h)';

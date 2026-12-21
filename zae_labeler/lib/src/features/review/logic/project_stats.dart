@@ -109,6 +109,13 @@ Map<String, int> classCountsOf(LabelModel? m) {
         if (s.indices.isNotEmpty) s.classLabel: s.indices.length,
     };
   }
+  if (m is TimeSpanLabelModel) {
+    final out = <String, int>{};
+    for (final s in m.spans) {
+      out[s.classLabel] = (out[s.classLabel] ?? 0) + 1;
+    }
+    return out;
+  }
   if (m is BoundingBoxLabelModel) {
     final out = <String, int>{};
     for (final b in m.boxes) {
@@ -194,15 +201,25 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
 
 enum StatusFilter { all, complete, warning, incomplete }
 
-enum ReviewFilter { all, unreviewed, approved, needsFix, aiSuggested }
+enum ReviewFilter {
+  all,
+  unreviewed,
+  approved,
+  needsFix,
+  aiSuggested,
 
-/// 검수 목록 거르기. [classFilter]가 있으면 그 클래스가 쓰인 항목만.
+  /// 공동 작업에서 의견이 갈려 검수 대기 중인 항목
+  disputed,
+}
+
+/// 검수 목록 거르기. [classFilter]가 있으면 그 클래스가 쓰인 항목만. [disputed]: 검수 대기 중인 항목 id.
 List<ReviewItem> filterReviewItems(
   List<ReviewItem> items, {
   StatusFilter status = StatusFilter.all,
   ReviewFilter review = ReviewFilter.all,
   String? classFilter,
   String query = '',
+  Set<String> disputed = const {},
 }) {
   final q = query.trim().toLowerCase();
   return [
@@ -219,6 +236,7 @@ List<ReviewItem> filterReviewItems(
             ReviewFilter.approved => it.mark?.status == ReviewStatus.approved,
             ReviewFilter.needsFix => it.mark?.status == ReviewStatus.needsFix,
             ReviewFilter.aiSuggested => it.mark?.status == ReviewStatus.aiSuggested,
+            ReviewFilter.disputed => disputed.contains(it.id),
           } &&
           (classFilter == null || it.classes.contains(classFilter)) &&
           (q.isEmpty || it.name.toLowerCase().contains(q)))

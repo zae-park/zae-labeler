@@ -10,6 +10,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/label_model.dart';
+import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../platform_helpers/drop/file_drop.dart' show DroppedFile, DroppedItems;
@@ -319,29 +320,54 @@ class _BasicsSectionState extends State<_BasicsSection> {
           onChanged: editor.setName,
         ),
         const SizedBox(height: 24),
-        Text(l.configPage_labeling_mode, style: theme.textTheme.titleSmall),
+        Text(l.taxo_kindTitle, style: theme.textTheme.titleSmall),
         const SizedBox(height: 8),
         LayoutBuilder(
           builder: (context, constraints) {
             final columns = constraints.maxWidth >= 600 ? 2 : 1;
             final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
+            final current = state.project.mode.taxonomy.kind;
             final collapsed = state.isEditing && !_showAllModes;
-            final modes = collapsed ? [state.project.mode] : LabelingMode.values;
-            return Wrap(
-              spacing: 12,
-              runSpacing: 12,
+            final kinds = [
+              for (final k in LabelKind.values)
+                if (k.modes.isNotEmpty && (!collapsed || k == current)) k,
+            ];
+            final groups = <LabelTarget, List<LabelKind>>{};
+            for (final k in kinds) {
+              groups.putIfAbsent(k.target == LabelTarget.pair ? LabelTarget.item : k.target, () => []).add(k);
+            }
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                for (final mode in modes)
-                  SizedBox(
-                    width: width,
-                    child: _ModeCard(
-                      icon: mode.icon,
-                      title: mode.label(l),
-                      description: mode.description(l),
-                      selected: mode == state.project.mode,
-                      onTap: collapsed ? () => setState(() => _showAllModes = true) : () => _changeMode(context, mode),
+                for (final g in groups.entries) ...[
+                  if (!collapsed)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4, bottom: 6),
+                      child: Text(_groupLabel(l, g.key), style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                     ),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 12,
+                    children: [
+                      for (final kind in g.value)
+                        SizedBox(
+                          width: width,
+                          child: _ModeCard(
+                            key: ValueKey('kind-${kind.name}'),
+                            icon: kind == current ? state.project.mode.icon : kind.modes.first.icon,
+                            title: _kindLabel(l, kind),
+                            description: _kindDesc(l, kind),
+                            selected: kind == current,
+                            onTap: collapsed
+                                ? () => setState(() => _showAllModes = true)
+                                : () => kind == current ? null : _changeMode(context, kind.modes.first),
+                          ),
+                        ),
+                    ],
                   ),
+                  const SizedBox(height: 12),
+                ],
+                _CardinalityPicker(mode: state.project.mode, onChanged: (c) => _changeMode(context, modeFor(state.project.mode.taxonomy.kind, c))),
               ],
             );
           },
@@ -361,6 +387,87 @@ class _BasicsSectionState extends State<_BasicsSection> {
   }
 }
 
+String _groupLabel(AppLocalizations l, LabelTarget t) => switch (t) {
+  LabelTarget.item || LabelTarget.pair => l.taxo_group_item,
+  LabelTarget.region => l.taxo_group_region,
+  LabelTarget.span => l.taxo_group_span,
+};
+
+String _kindLabel(AppLocalizations l, LabelKind k) => switch (k) {
+  LabelKind.item => l.taxo_kind_item,
+  LabelKind.pair => l.taxo_kind_pair,
+  LabelKind.mask => l.taxo_kind_mask,
+  LabelKind.box => l.taxo_kind_box,
+  LabelKind.polygon => l.taxo_kind_polygon,
+  LabelKind.point => l.taxo_kind_point,
+  LabelKind.textSpan => l.taxo_kind_textSpan,
+  LabelKind.timeSpan => l.taxo_kind_timeSpan,
+};
+
+String _kindDesc(AppLocalizations l, LabelKind k) => switch (k) {
+  LabelKind.item => l.taxo_kind_item_desc,
+  LabelKind.pair => l.taxo_kind_pair_desc,
+  LabelKind.mask => l.taxo_kind_mask_desc,
+  LabelKind.box => l.taxo_kind_box_desc,
+  LabelKind.polygon => l.taxo_kind_polygon_desc,
+  LabelKind.point => l.taxo_kind_point_desc,
+  LabelKind.textSpan => l.taxo_kind_textSpan_desc,
+  LabelKind.timeSpan => l.taxo_kind_timeSpan_desc,
+};
+
+String cardinalityLabel(AppLocalizations l, ClassCardinality c) => switch (c) {
+  ClassCardinality.exclusive => l.taxo_classes_exclusive,
+  ClassCardinality.multiLabel => l.taxo_classes_multiLabel,
+  ClassCardinality.binary => l.taxo_classes_binary,
+};
+
+String _cardinalityHint(AppLocalizations l, ClassCardinality c) => switch (c) {
+  ClassCardinality.exclusive => l.taxo_classes_exclusive_hint,
+  ClassCardinality.multiLabel => l.taxo_classes_multiLabel_hint,
+  ClassCardinality.binary => l.taxo_classes_binary_hint,
+};
+
+/// 두 번째 축: 라벨 하나에 클래스를 몇 개 고르나(고를 수 있는 종류에서만 버튼)
+class _CardinalityPicker extends StatelessWidget {
+  final LabelingMode mode;
+  final ValueChanged<ClassCardinality> onChanged;
+  const _CardinalityPicker({required this.mode, required this.onChanged});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final t = mode.taxonomy;
+    final choices = [for (final m in t.kind.modes) m.taxonomy.classes];
+    final hint = t.kind.hasCardinalityChoice ? _cardinalityHint(l, t.classes) : (t.attributes ? l.taxo_fixed_attrs : l.taxo_fixed);
+    return Column(
+      key: const Key('cardinality'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.taxo_classesTitle, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        if (t.kind.hasCardinalityChoice)
+          SegmentedButton<ClassCardinality>(
+            segments: [
+              for (final c in choices)
+                ButtonSegment(
+                  value: c,
+                  label: Text(cardinalityLabel(l, c), key: ValueKey('cardinality-${c.name}')),
+                ),
+            ],
+            selected: {t.classes},
+            showSelectedIcon: false,
+            onSelectionChanged: (s) => onChanged(s.first),
+          ),
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: Text(hint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        ),
+      ],
+    );
+  }
+}
+
 class _ModeCard extends StatelessWidget {
   final IconData icon;
   final String title;
@@ -368,7 +475,7 @@ class _ModeCard extends StatelessWidget {
   final bool selected;
   final VoidCallback onTap;
 
-  const _ModeCard({required this.icon, required this.title, required this.description, required this.selected, required this.onTap});
+  const _ModeCard({super.key, required this.icon, required this.title, required this.description, required this.selected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -457,6 +564,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
       LabelingMode.boundingBox,
       LabelingMode.polygon,
       LabelingMode.keypoint,
+      LabelingMode.timeSeriesSpan,
     }.contains(widget.state.project.mode);
     final keypoint = widget.state.project.mode == LabelingMode.keypoint;
 
@@ -515,14 +623,88 @@ class _ClassesSectionState extends State<_ClassesSection> {
             ),
           ),
         ],
+        if (widget.state.project.mode.taxonomy.attributes) ...[const SizedBox(height: 24), _TagsEditor(state: widget.state, editor: widget.editor)],
+      ],
+    );
+  }
+}
+
+/// 표시마다 붙이는 태그(속성) 목록. 상자·다각형·구간 모드에서만 보입니다.
+class _TagsEditor extends StatefulWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+  const _TagsEditor({required this.state, required this.editor});
+
+  @override
+  State<_TagsEditor> createState() => _TagsEditorState();
+}
+
+class _TagsEditorState extends State<_TagsEditor> {
+  final _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    final text = _controller.text;
+    if (text.trim().isEmpty) return;
+    if (await widget.editor.addTags(text)) _controller.clear();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final tags = widget.state.project.tags;
+    return Column(
+      key: const ValueKey('tags-section'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.tags_sectionTitle, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        Text(l.tags_sectionHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        const SizedBox(height: 8),
+        TextField(
+          key: const ValueKey('tag-input'),
+          controller: _controller,
+          decoration: InputDecoration(
+            labelText: l.tags_inputHint,
+            suffixIcon: IconButton(tooltip: l.tags_inputHint, icon: const Icon(Icons.add_rounded), onPressed: _submit),
+          ),
+          onSubmitted: (_) => _submit(),
+        ),
+        if (tags.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 4,
+            children: [
+              for (final t in tags)
+                InputChip(
+                  key: ValueKey('project-tag-$t'),
+                  label: Text(t),
+                  deleteButtonTooltipMessage: l.tags_remove(t),
+                  onDeleted: () => widget.editor.removeTag(t),
+                ),
+            ],
+          ),
+        ],
       ],
     );
   }
 }
 
 /// 폴더·파일 이름으로 클래스를 정하기 어려운 모드(쌍 비교, 점 이름, 대상 하나)는 후보를 보이지 않습니다.
-bool _suggestable(LabelingMode mode) =>
-    !const {LabelingMode.crossClassification, LabelingMode.keypoint, LabelingMode.singleClassSegmentation, LabelingMode.textSpan}.contains(mode);
+bool _suggestable(LabelingMode mode) => !const {
+  LabelingMode.crossClassification,
+  LabelingMode.keypoint,
+  LabelingMode.singleClassSegmentation,
+  LabelingMode.textSpan,
+  LabelingMode.timeSeriesSpan,
+}.contains(mode);
 
 /// 데이터에서 찾은 클래스 후보. 데이터가 없으면 먼저 넣으라고 안내합니다.
 class _SuggestionPanel extends StatelessWidget {

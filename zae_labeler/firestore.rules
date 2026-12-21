@@ -6,10 +6,13 @@ rules_version = '2';
 //     users/{uid}/projects/{projectId}/label_buckets/{n}
 //
 // 2) 공동 작업 프로젝트: shared_projects/{projectId}
-//     { owner, member_ids: [uid], roles: {uid: 'owner'|'editor'|'viewer'}, names: {uid: 이름},
+//     { owner, member_ids: [uid], roles: {uid: 'owner'|'reviewer'|'editor'|'viewer'}, names: {uid: 이름},
 //       project: {프로젝트 JSON}, label_layout, label_buckets, updated_at, join_code? }
 //     shared_projects/{projectId}/label_buckets/{n}
-//   - 멤버만 읽습니다(운영자는 개수 집계를 위해 목록 조회 가능). 소유자·편집자는 프로젝트 내용과 라벨을 쓰고, 보기 권한은 읽기만 합니다.
+//     shared_projects/{projectId}/disputes/{id} — 의견 불일치 { item_id, kind: 'conflict'|'check', status: 'open'|'resolved', entries, … }
+//       (check: 이중 라벨링 표본의 두 라벨. 같으면 chosen 'agree'로 끝남)
+//   - 멤버만 읽습니다(운영자는 개수 집계를 위해 목록 조회 가능). 소유자·검수자·편집자는 프로젝트 내용과 라벨을 쓰고, 보기 권한은 읽기만 합니다.
+//   - 의견 불일치는 라벨을 쓸 수 있는 멤버가 "검수 대기"로 기록하고, 확정(resolved)과 삭제는 소유자·검수자만 합니다.
 //   - 멤버 목록과 권한은 소유자만 바꿉니다. 멤버는 자기 이름을 고치거나 스스로 나갈 수 있습니다.
 //   - 초대 코드가 있으면 그 코드에 적힌 권한으로 자기 자신만 멤버에 넣을 수 있습니다.
 //
@@ -94,7 +97,7 @@ service cloud.firestore {
           && after().roles is map
           && after().member_ids.toSet() == after().roles.keys().toSet()
           && after().roles.get(after().owner, null) == 'owner'
-          && after().roles.values().toSet().hasOnly(['owner', 'editor', 'viewer']);
+          && after().roles.values().toSet().hasOnly(['owner', 'reviewer', 'editor', 'viewer']);
       }
 
       // 소유자: 무엇이든(소유자 바꾸기 제외)
@@ -102,9 +105,9 @@ service cloud.firestore {
         return roleIn(before()) == 'owner' && consistent();
       }
 
-      // 편집자: 프로젝트 내용과 라벨 묶음 정보만
+      // 검수자·편집자: 프로젝트 내용과 라벨 묶음 정보만
       function editorUpdate() {
-        return roleIn(before()) == 'editor'
+        return roleIn(before()) in ['reviewer', 'editor']
           && changed().hasOnly(['project', 'label_layout', 'label_buckets', 'data_files', 'updated_at']);
       }
 
@@ -117,7 +120,7 @@ service cloud.firestore {
 
       // 스스로 나가기(소유자는 나갈 수 없고 프로젝트를 끝내야 함)
       function leave() {
-        return roleIn(before()) in ['editor', 'viewer']
+        return roleIn(before()) in ['reviewer', 'editor', 'viewer']
           && changed().hasOnly(['member_ids', 'roles', 'names'])
           && after().member_ids.toSet() == before().member_ids.toSet().difference([me()].toSet())
           && after().roles.diff(before().roles).affectedKeys().hasOnly([me()])
@@ -158,7 +161,29 @@ service cloud.firestore {
 
       match /label_buckets/{bucket} {
         allow read: if roleIn(sharedDoc(pid).data) != null;
-        allow write: if roleIn(sharedDoc(pid).data) in ['owner', 'editor'];
+        allow write: if roleIn(sharedDoc(pid).data) in ['owner', 'reviewer', 'editor'];
+      }
+
+      match /disputes/{id} {
+        function validDispute() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['item_id', 'kind', 'status', 'entries', 'created_at', 'updated_at', 'resolved_by', 'chosen', 'note'])
+            && d.item_id is string
+            && d.kind in ['conflict', 'check']
+            && d.status in ['open', 'resolved']
+            && d.entries is map
+            && (!('note' in d) || (d.note is string && d.note.size() <= 1000))
+            && (d.status == 'open' || d.resolved_by == request.auth.uid);
+        }
+
+        allow read: if roleIn(sharedDoc(pid).data) != null;
+        // 소유자·검수자: 기록·확정 / 편집자: "검수 대기"로만 기록(확정 불가). 이중 라벨링 일치는 누구나 기록.
+        allow create, update: if validDispute()
+          && (roleIn(sharedDoc(pid).data) in ['owner', 'reviewer']
+            || (roleIn(sharedDoc(pid).data) == 'editor'
+              && (request.resource.data.status == 'open'
+                || (request.resource.data.kind == 'check' && request.resource.data.get('chosen', '') == 'agree'))));
+        allow delete: if roleIn(sharedDoc(pid).data) in ['owner', 'reviewer'];
       }
     }
 
@@ -168,7 +193,7 @@ service cloud.firestore {
       allow create: if signedIn()
         && code.size() >= 16
         && request.resource.data.created_by == request.auth.uid
-        && request.resource.data.role in ['editor', 'viewer']
+        && request.resource.data.role in ['reviewer', 'editor', 'viewer']
         && request.resource.data.expires_at is timestamp
         && request.resource.data.expires_at < request.time + duration.value(31, 'd')
         && roleIn(sharedDoc(request.resource.data.project).data) == 'owner';

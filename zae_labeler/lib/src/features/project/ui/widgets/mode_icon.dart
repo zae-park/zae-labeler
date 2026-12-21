@@ -16,6 +16,7 @@ extension LabelingModeIcon on LabelingMode {
     LabelingMode.polygon => Icons.pentagon_outlined,
     LabelingMode.keypoint => Icons.scatter_plot_outlined,
     LabelingMode.textSpan => Icons.text_fields_rounded,
+    LabelingMode.timeSeriesSpan => Icons.timeline_rounded,
   };
 }
 

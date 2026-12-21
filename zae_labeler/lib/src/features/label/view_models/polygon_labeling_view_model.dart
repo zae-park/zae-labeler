@@ -7,7 +7,7 @@ import 'labeling_view_model.dart';
 /// - 저장된 라벨 = 현재 데이터의 다각형 목록([polygons]). 좌표는 이미지 대비 비율(0~1).
 /// - 그리는 중인 도형([draft])은 저장하지 않고 들고 있다가, 닫을 때([finishDraft]) 한 번 저장합니다.
 /// - 실행 취소/다시 실행은 항목마다(옮기면 비움).
-class PolygonLabelingViewModel extends LabelingViewModel {
+class PolygonLabelingViewModel extends LabelingViewModel implements MarkTagging {
   PolygonLabelingViewModel({required super.project, required super.storageHelper, required super.labelUseCases, super.dataManager, super.files});
 
   /// 이보다 작은 도형(넓이 비율)은 실수로 보고 만들지 않습니다.
@@ -166,5 +166,24 @@ class PolygonLabelingViewModel extends LabelingViewModel {
     _undo.add(polygons);
     _redo.clear();
     await applyInput(next);
+  }
+
+  // ── 태그 ──
+
+  @override
+  List<String> get tagVocabulary => project.tags;
+
+  @override
+  List<String>? get selectedMarkTags {
+    final i = selectedPolygon;
+    return i == null ? null : polygons[i].tags;
+  }
+
+  @override
+  Future<void> toggleSelectedTag(String tag) async {
+    final i = selectedPolygon;
+    if (i == null || !project.tags.contains(tag)) return;
+    final t = toggleTag(polygons[i].tags, tag);
+    await _apply([for (var k = 0; k < polygons.length; k++) k == i ? polygons[k].copyWith(tags: t) : polygons[k]]);
   }
 }

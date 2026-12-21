@@ -159,6 +159,8 @@ void main() {
       expect(ids(filterReviewItems(items, review: ReviewFilter.needsFix)), ['d1']);
       expect(ids(filterReviewItems(items, review: ReviewFilter.unreviewed, classFilter: 'car')), ['d0']);
       expect(ids(filterReviewItems(items, query: 'IMG_2')), ['d2']);
+      expect(ids(filterReviewItems(items, review: ReviewFilter.disputed, disputed: {'d0', 'd2'})), ['d0', 'd2']);
+      expect(filterReviewItems(items, review: ReviewFilter.disputed), isEmpty);
     });
   });
 
@@ -171,6 +173,13 @@ void main() {
     expect(approved, contains('img_1.png'));
     expect(approved, isNot(contains('img_0.png')));
     expect(approved, isNot(contains('img_2.png')));
+  });
+
+  test('내보내기: 검수 대기 항목 빼기(라벨 없이 남기지 않고 항목째)', () async {
+    final exporter = LabelExporter(project: _bboxProject(), labels: {for (final m in _bboxLabels()) m.dataId: m}, readData: (_) async => null);
+    final out = utf8.decode((await exporter.build(const ExportOptions(formats: {ExportFormat.csv}, labeledOnly: false, excludeIds: {'d1'}))).bytes);
+    expect(out, contains('img_0.png'));
+    expect(out, isNot(contains('img_1.png')));
   });
 
   group('검수 표시 저장', () {

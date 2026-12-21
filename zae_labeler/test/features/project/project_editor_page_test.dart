@@ -19,6 +19,7 @@ import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dar
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
+
 import 'package:zae_labeler/src/platform_helpers/pickers/data_info_picker_interface.dart';
 
 final _p1 = _build();
@@ -62,6 +63,16 @@ void main() {
       final e = editorFor(_existing());
       await e.addClasses('d, A ,e\nf,, d');
       expect(c.read(projectEditorProvider(_existing())).project.classes, ['a', 'b', 'c', 'd', 'e', 'f']);
+    });
+
+    test('addTags/removeTag: 쉼표로 여러 개, 중복(대소문자 무시) 건너뜀, 저장됨', () async {
+      final p = _existing().copyWith(mode: LabelingMode.boundingBox);
+      final e = editorFor(p);
+      await e.addTags('occluded, Truncated\nOCCLUDED,,');
+      expect(c.read(projectEditorProvider(p)).project.tags, ['occluded', 'Truncated']);
+      await e.removeTag('occluded');
+      expect(c.read(projectEditorProvider(p)).project.tags, ['Truncated']);
+      expect((await storage.loadProjectList()).single.tags, ['Truncated']);
     });
 
     test('reorderClass: ReorderableListView 규칙대로 이동하고 저장', () async {
@@ -175,9 +186,14 @@ void main() {
       expect(find.text('Create New Project'), findsOneWidget);
 
       await tester.enterText(find.byKey(const ValueKey('project-name')), 'Birds');
-      await tester.tap(find.text('Multi classification'));
+      // 1단계: 무엇에 붙이나(기본 = 항목 분류), 2단계: 클래스 방식
+      expect(find.text('What do you label?'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('kind-item')));
       await tester.pumpAndSettle();
-      expect(find.text('Pick any number of classes for each item.'), findsOneWidget);
+      expect(find.text('Exactly one class per label (multi-class).'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('cardinality-multiLabel')));
+      await tester.pumpAndSettle();
+      expect(find.text('Any number of classes at once (multi-label).'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();
@@ -215,23 +231,23 @@ void main() {
       expect(find.text('Time series 1'), findsOneWidget);
 
       // 수정 화면: 지금 모드만 보이고, 눌러야 다른 모드가 펼쳐짐
-      expect(find.text('Cross classification'), findsNothing);
+      expect(find.text('Compare pairs'), findsNothing);
       await tester.tap(find.byKey(const Key('mode-toggle')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Cross classification'));
+      await tester.tap(find.text('Compare pairs'));
       await tester.pumpAndSettle();
       expect(find.text('1 saved labels will be deleted. This can\'t be undone.'), findsOneWidget);
       await tester.tap(find.text('Cancel'));
       await tester.pumpAndSettle();
       expect(storage.stored('p1', 'd1'), isNotNull, reason: '취소하면 그대로');
 
-      await tester.tap(find.text('Cross classification'));
+      await tester.tap(find.text('Compare pairs'));
       await tester.pumpAndSettle();
       await tester.tap(find.widgetWithText(FilledButton, 'Change mode'));
       await tester.pumpAndSettle();
       expect(storage.stored('p1', 'd1'), isNull);
       expect(storage.projects.single.mode, LabelingMode.crossClassification);
-      expect(find.text('Single classification'), findsNothing, reason: '바꾼 뒤에는 다시 접힘');
+      expect(find.text('Classify each item'), findsNothing, reason: '바꾼 뒤에는 다시 접힘');
     });
 
     testWidgets('데이터 폴더 이름에서 클래스 후보: 하나씩 추가 · 모두 쓰기', (tester) async {

@@ -471,13 +471,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Single classification'**
+  /// **'Classification (pick one)'**
   String get mode_singleClassification;
 
   /// No description provided for @mode_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Multi classification'**
+  /// **'Classification (multi-label)'**
   String get mode_multiClassification;
 
   /// No description provided for @mode_crossClassification.
@@ -1155,13 +1155,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_desc_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick one class for each item.'**
+  /// **'Pick exactly one class for each item (multi-class).'**
   String get mode_desc_singleClassification;
 
   /// No description provided for @mode_desc_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick any number of classes for each item.'**
+  /// **'Pick any number of classes for each item (multi-label).'**
   String get mode_desc_multiClassification;
 
   /// No description provided for @mode_desc_crossClassification.
@@ -1173,13 +1173,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_desc_singleClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Paint the area of one class on a grid.'**
+  /// **'Paint where one class is present (binary mask).'**
   String get mode_desc_singleClassSegmentation;
 
   /// No description provided for @mode_desc_multiClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Paint the areas of several classes on a grid.'**
+  /// **'Paint areas; each pixel gets one of several classes.'**
   String get mode_desc_multiClassSegmentation;
 
   /// No description provided for @fileType_image.
@@ -3648,64 +3648,16 @@ abstract class AppLocalizations {
   /// **'Data & setup'**
   String get collabSetup_open;
 
-  /// No description provided for @conflict_body.
-  ///
-  /// In en, this message translates to:
-  /// **'{name} labeled this item differently.'**
-  String conflict_body(String name);
-
-  /// No description provided for @conflict_someone.
-  ///
-  /// In en, this message translates to:
-  /// **'Another member'**
-  String get conflict_someone;
-
-  /// No description provided for @conflict_showingMine.
-  ///
-  /// In en, this message translates to:
-  /// **'Showing your label'**
-  String get conflict_showingMine;
-
-  /// No description provided for @conflict_showingTheirs.
-  ///
-  /// In en, this message translates to:
-  /// **'Showing their label'**
-  String get conflict_showingTheirs;
-
-  /// No description provided for @conflict_values.
-  ///
-  /// In en, this message translates to:
-  /// **'Yours: {mine} · Theirs: {theirs}'**
-  String conflict_values(String mine, String theirs);
-
-  /// No description provided for @conflict_keepMine.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep mine'**
-  String get conflict_keepMine;
-
-  /// No description provided for @conflict_takeTheirs.
-  ///
-  /// In en, this message translates to:
-  /// **'Use theirs'**
-  String get conflict_takeTheirs;
-
-  /// No description provided for @conflict_resolved.
-  ///
-  /// In en, this message translates to:
-  /// **'Conflict resolved'**
-  String get conflict_resolved;
-
   /// No description provided for @itemBrowser_conflict.
   ///
   /// In en, this message translates to:
-  /// **'Conflicts'**
+  /// **'Disputed'**
   String get itemBrowser_conflict;
 
   /// No description provided for @projectList_conflicts.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 conflict} other{{count} conflicts}}'**
+  /// **'{count, plural, =1{1 disputed} other{{count} disputed}}'**
   String projectList_conflicts(int count);
 
   /// No description provided for @collab_introDataSoon.
@@ -4637,6 +4589,570 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick again'**
   String get drive_fix_pickAgain;
+
+  /// No description provided for @taxo_kindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you label?'**
+  String get taxo_kindTitle;
+
+  /// No description provided for @taxo_classesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes per label'**
+  String get taxo_classesTitle;
+
+  /// No description provided for @taxo_group_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole data'**
+  String get taxo_group_item;
+
+  /// No description provided for @taxo_group_region.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas in images'**
+  String get taxo_group_region;
+
+  /// No description provided for @taxo_group_span.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranges'**
+  String get taxo_group_span;
+
+  /// No description provided for @taxo_kind_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Classify each item'**
+  String get taxo_kind_item;
+
+  /// No description provided for @taxo_kind_item_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each file (image, text, series) a class.'**
+  String get taxo_kind_item_desc;
+
+  /// No description provided for @taxo_kind_pair.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare pairs'**
+  String get taxo_kind_pair;
+
+  /// No description provided for @taxo_kind_pair_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Label how two items relate.'**
+  String get taxo_kind_pair_desc;
+
+  /// No description provided for @taxo_kind_mask.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint areas'**
+  String get taxo_kind_mask;
+
+  /// No description provided for @taxo_kind_mask_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint pixels on a grid (segmentation).'**
+  String get taxo_kind_mask_desc;
+
+  /// No description provided for @taxo_kind_box.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes'**
+  String get taxo_kind_box;
+
+  /// No description provided for @taxo_kind_box_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw boxes around objects (detection).'**
+  String get taxo_kind_box_desc;
+
+  /// No description provided for @taxo_kind_polygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygons'**
+  String get taxo_kind_polygon;
+
+  /// No description provided for @taxo_kind_polygon_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline objects (instance segmentation).'**
+  String get taxo_kind_polygon_desc;
+
+  /// No description provided for @taxo_kind_point.
+  ///
+  /// In en, this message translates to:
+  /// **'Keypoints'**
+  String get taxo_kind_point;
+
+  /// No description provided for @taxo_kind_point_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Place named points such as joints.'**
+  String get taxo_kind_point_desc;
+
+  /// No description provided for @taxo_kind_textSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Text ranges'**
+  String get taxo_kind_textSpan;
+
+  /// No description provided for @taxo_kind_textSpan_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select words in documents (NER, PII…).'**
+  String get taxo_kind_textSpan_desc;
+
+  /// No description provided for @taxo_kind_timeSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Time ranges'**
+  String get taxo_kind_timeSpan;
+
+  /// No description provided for @taxo_kind_timeSpan_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a start–end range in a time series (events, anomalies).'**
+  String get taxo_kind_timeSpan_desc;
+
+  /// No description provided for @taxo_classes_exclusive.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get taxo_classes_exclusive;
+
+  /// No description provided for @taxo_classes_multiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick many'**
+  String get taxo_classes_multiLabel;
+
+  /// No description provided for @taxo_classes_binary.
+  ///
+  /// In en, this message translates to:
+  /// **'Present / absent'**
+  String get taxo_classes_binary;
+
+  /// No description provided for @taxo_classes_exclusive_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly one class per label (multi-class).'**
+  String get taxo_classes_exclusive_hint;
+
+  /// No description provided for @taxo_classes_multiLabel_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of classes at once (multi-label).'**
+  String get taxo_classes_multiLabel_hint;
+
+  /// No description provided for @taxo_classes_binary_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'One class; mark where it is (binary).'**
+  String get taxo_classes_binary_hint;
+
+  /// No description provided for @taxo_fixed_attrs.
+  ///
+  /// In en, this message translates to:
+  /// **'One class per mark, plus optional tags.'**
+  String get taxo_fixed_attrs;
+
+  /// No description provided for @taxo_fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'One class per label.'**
+  String get taxo_fixed;
+
+  /// No description provided for @mode_timeSeriesSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Time-series ranges'**
+  String get mode_timeSeriesSpan;
+
+  /// No description provided for @mode_desc_timeSeriesSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.'**
+  String get mode_desc_timeSeriesSpan;
+
+  /// No description provided for @timeSpan_notSeries.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is not a time series. Time-range labeling works with .csv files.'**
+  String get timeSpan_notSeries;
+
+  /// No description provided for @timeSpan_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.'**
+  String get timeSpan_hint;
+
+  /// No description provided for @timeSpan_inputHintTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across the chart to mark a range. Tap a range to select it.'**
+  String get timeSpan_inputHintTouch;
+
+  /// No description provided for @timeSpan_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete range'**
+  String get timeSpan_delete;
+
+  /// No description provided for @timeSpan_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear ranges'**
+  String get timeSpan_clear;
+
+  /// No description provided for @timeSpan_clearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove every range on this item?'**
+  String get timeSpan_clearConfirm;
+
+  /// No description provided for @timeSpan_count.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No ranges yet} =1{1 range} other{{count} ranges}}'**
+  String timeSpan_count(int count);
+
+  /// No description provided for @timeSpan_samples.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} samples'**
+  String timeSpan_samples(int count);
+
+  /// No description provided for @tags_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags'**
+  String get tags_title;
+
+  /// No description provided for @tags_selectMark.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags — select a mark to tag it'**
+  String get tags_selectMark;
+
+  /// No description provided for @tags_sectionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tags (optional)'**
+  String get tags_sectionTitle;
+
+  /// No description provided for @tags_sectionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.'**
+  String get tags_sectionHint;
+
+  /// No description provided for @tags_inputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tags (comma or Enter)'**
+  String get tags_inputHint;
+
+  /// No description provided for @tags_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove tag {name}'**
+  String tags_remove(String name);
+
+  /// No description provided for @quality_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration quality'**
+  String get quality_title;
+
+  /// No description provided for @quality_noConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'No disagreements recorded.'**
+  String get quality_noConflicts;
+
+  /// No description provided for @quality_conflictAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} disagreements · average agreement {percent}'**
+  String quality_conflictAgreement(int count, String percent);
+
+  /// No description provided for @quality_member.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get quality_member;
+
+  /// No description provided for @quality_labels.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels'**
+  String get quality_labels;
+
+  /// No description provided for @quality_approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get quality_approval;
+
+  /// No description provided for @quality_approvalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of this member\'s reviewed labels that were approved'**
+  String get quality_approvalHint;
+
+  /// No description provided for @quality_needsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fix'**
+  String get quality_needsFix;
+
+  /// No description provided for @quality_reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get quality_reviews;
+
+  /// No description provided for @quality_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Disagreements'**
+  String get quality_conflicts;
+
+  /// No description provided for @quality_agreementHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Disagreements this member was part of, and how close the candidate labels were on average (100% = same)'**
+  String get quality_agreementHint;
+
+  /// No description provided for @quality_me.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get quality_me;
+
+  /// No description provided for @quality_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'(unknown)'**
+  String get quality_unknown;
+
+  /// No description provided for @collab_roleReviewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewer'**
+  String get collab_roleReviewer;
+
+  /// No description provided for @collab_reviewerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re a reviewer: you can label and decide items where members disagreed.'**
+  String get collab_reviewerNote;
+
+  /// No description provided for @collab_disputeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When members label the same item differently, the value that reached the server first is kept and the item waits for review. You or a reviewer decide it on the review screen.'**
+  String get collab_disputeNote;
+
+  /// No description provided for @dispute_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Disagreement'**
+  String get dispute_title;
+
+  /// No description provided for @dispute_someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Another member'**
+  String get dispute_someone;
+
+  /// No description provided for @dispute_openBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeled differently by {names} · awaiting review'**
+  String dispute_openBody(String names);
+
+  /// No description provided for @dispute_serverKept.
+  ///
+  /// In en, this message translates to:
+  /// **'The value that reached the server first is kept until it\'s decided.'**
+  String get dispute_serverKept;
+
+  /// No description provided for @dispute_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare & decide'**
+  String get dispute_review;
+
+  /// No description provided for @dispute_view.
+  ///
+  /// In en, this message translates to:
+  /// **'View candidates'**
+  String get dispute_view;
+
+  /// No description provided for @dispute_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Each member\'s label is shown below. Pick one to decide; the decision and your note are shared with everyone.'**
+  String get dispute_intro;
+
+  /// No description provided for @dispute_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this'**
+  String get dispute_pick;
+
+  /// No description provided for @dispute_acceptCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Decide with current'**
+  String get dispute_acceptCurrent;
+
+  /// No description provided for @dispute_current.
+  ///
+  /// In en, this message translates to:
+  /// **'Current value on this device'**
+  String get dispute_current;
+
+  /// No description provided for @dispute_noteLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get dispute_noteLabel;
+
+  /// No description provided for @dispute_noteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Visible to all members'**
+  String get dispute_noteHint;
+
+  /// No description provided for @dispute_customHint.
+  ///
+  /// In en, this message translates to:
+  /// **'To decide with your own fix, edit the label on the labeling screen, then choose “Decide with current”.'**
+  String get dispute_customHint;
+
+  /// No description provided for @dispute_onlyResolvers.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner or a reviewer can decide this.'**
+  String get dispute_onlyResolvers;
+
+  /// No description provided for @dispute_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision saved'**
+  String get dispute_resolved;
+
+  /// No description provided for @dispute_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save the decision: {error}'**
+  String dispute_failed(String error);
+
+  /// No description provided for @dispute_resolvedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Decided by {name}'**
+  String dispute_resolvedBy(String name);
+
+  /// No description provided for @dispute_chose.
+  ///
+  /// In en, this message translates to:
+  /// **'Chose {name}\'s label'**
+  String dispute_chose(String name);
+
+  /// No description provided for @dispute_choseCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Chose an edited label'**
+  String get dispute_choseCustom;
+
+  /// No description provided for @dispute_note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String dispute_note(String note);
+
+  /// No description provided for @dispute_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get dispute_dismiss;
+
+  /// No description provided for @dispute_marks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} marks'**
+  String dispute_marks(int count);
+
+  /// No description provided for @dispute_noPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'No preview — open it on the labeling screen'**
+  String get dispute_noPreview;
+
+  /// No description provided for @review_disputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Disputed'**
+  String get review_disputed;
+
+  /// No description provided for @export_excludeDisputed.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave out {count} disputed items'**
+  String export_excludeDisputed(int count);
+
+  /// No description provided for @export_excludeDisputedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Items members disagree on stay out until they\'re decided.'**
+  String get export_excludeDisputedHint;
+
+  /// No description provided for @collab_doubleCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind double labeling'**
+  String get collab_doubleCheck;
+
+  /// No description provided for @collab_doubleCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This share of items is labeled by two members who can\'t see each other\'s label. Matches are recorded as agreement; differences wait for review. It gives a true agreement score (κ).'**
+  String get collab_doubleCheckHint;
+
+  /// No description provided for @collab_doubleCheckOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get collab_doubleCheckOff;
+
+  /// No description provided for @collab_doubleCheckOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of items are labeled twice, blind: another member\'s label stays hidden until you label it.'**
+  String collab_doubleCheckOn(int percent);
+
+  /// No description provided for @dispute_checkOpenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Double labeling differs from {names} · awaiting review'**
+  String dispute_checkOpenBody(String names);
+
+  /// No description provided for @quality_doubleCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Blind double labeling: {count} · agreement {percent} · κ {kappa}'**
+  String quality_doubleCheck(int count, String percent, String kappa);
+
+  /// No description provided for @quality_kappaHint.
+  ///
+  /// In en, this message translates to:
+  /// **'κ (Cohen\'s kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification.'**
+  String get quality_kappaHint;
 }
 
 class _AppLocalizationsDelegate

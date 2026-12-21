@@ -32,6 +32,8 @@ abstract class LabelInputMapper {
         return KeypointInputMapper();
       case LabelingMode.textSpan:
         return TextSpanInputMapper();
+      case LabelingMode.timeSeriesSpan:
+        return TimeSpanInputMapper();
     }
   }
 }
@@ -124,5 +126,13 @@ class TextSpanInputMapper extends LabelInputMapper {
   LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
     if (labelData is! Iterable<EntitySpan>) throw ArgumentError('Expected Iterable<EntitySpan> for TextSpan');
     return TextSpanLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
+  }
+}
+
+class TimeSpanInputMapper extends LabelInputMapper {
+  @override
+  LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
+    if (labelData is! Iterable<TimeSpan>) throw ArgumentError('Expected Iterable<TimeSpan> for TimeSpan');
+    return TimeSpanLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: DateTime.now(), label: List.unmodifiable(labelData));
   }
 }

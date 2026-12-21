@@ -7,6 +7,7 @@ import 'package:zae_labeler/common/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/text_span_labeling_view_model.dart';
+import '../../widgets/mark_tag_strip.dart';
 import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
@@ -164,6 +165,7 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
       mainAxisSize: MainAxisSize.min,
       children: [
         chips,
+        MarkTagStrip(vm: vm, wide: wide),
         const SizedBox(height: 8),
         Text(isTouchPlatform(context) ? l.textSpan_inputHintTouch : l.textSpan_hint, style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
         if (wide) ...[const SizedBox(height: 16), Text(l.textSpan_count(spans.length), style: theme.textTheme.titleSmall), _spanList(context, vm)],

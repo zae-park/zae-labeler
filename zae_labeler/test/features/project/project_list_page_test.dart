@@ -81,7 +81,7 @@ void main() {
         _p('p1', 'Cats', data: 3, classes: const ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']),
       ],
     );
-    expect(find.text('Single classification'), findsOneWidget);
+    expect(find.text('Classification (pick one)'), findsOneWidget);
     expect(find.text('3 items · 6 classes'), findsOneWidget);
     expect(find.text('c4'), findsOneWidget);
     expect(find.text('c5'), findsNothing);

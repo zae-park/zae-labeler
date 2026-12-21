@@ -166,6 +166,17 @@ class EditProjectUseCase {
     return _save(np);
   }
 
+  /// **태그 목록 지정** (표시마다 붙이는 속성). 앞뒤 공백을 걷고 중복·빈 이름은 뺀다.
+  Future<Project> setTags(Project p, List<String> tags) async {
+    final list = <String>[];
+    for (final t in tags) {
+      final name = t.trim();
+      if (name.isNotEmpty && !list.contains(name)) list.add(name);
+    }
+    final np = _touch(p.copyWith(tags: List.unmodifiable(list)));
+    return _save(np);
+  }
+
   /// **클래스 삭제**.
   ///
   /// - [index] 범위를 체크하고 해당 항목을 제거한다.

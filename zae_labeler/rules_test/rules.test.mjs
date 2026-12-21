@@ -179,6 +179,63 @@ describe('공동 작업 프로젝트', () => {
   });
 });
 
+describe('검수자·의견 불일치', () => {
+  const dispute = (ctx, id = 'ZDE') => doc(ctx.firestore(), `shared_projects/sp1/disputes/${id}`);
+  const open = (extra = {}) => ({
+    item_id: 'd1',
+    kind: 'conflict',
+    status: 'open',
+    entries: { [ALICE]: { label_data: { label: 'cat' } }, [BOB]: { label_data: { label: 'dog' } } },
+    created_at: Timestamp.now(),
+    updated_at: Timestamp.now(),
+    ...extra,
+  });
+
+  test('검수자는 편집자처럼 라벨·내용을 쓰고 스스로 나갈 수 있다', async () => {
+    await seedShared({ bobRole: 'reviewer' });
+    const bob = asBob();
+    await assertSucceeds(setDoc(bucket(bob), { labels: { d1: { data_id: 'd1' } } }));
+    await assertSucceeds(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P2' } }));
+    await assertFails(updateDoc(shared(bob), { [`roles.${BOB}`]: 'owner' }));
+    await assertSucceeds(updateDoc(shared(bob), { member_ids: arrayRemove(BOB), [`roles.${BOB}`]: deleteField(), [`names.${BOB}`]: deleteField() }));
+  });
+
+  test('소유자는 검수자 권한을 주고 검수자 초대를 만들 수 있다', async () => {
+    await seedShared();
+    await assertSucceeds(updateDoc(shared(asAlice()), { [`roles.${BOB}`]: 'reviewer' }));
+    const data = { project: 'sp1', project_name: 'P', role: 'reviewer', created_by: ALICE, expires_at: inDays(7) };
+    await assertSucceeds(setDoc(invite(asAlice()), data));
+  });
+
+  test('편집자는 불일치를 "검수 대기"로만 기록하고, 확정·삭제는 소유자·검수자만 한다', async () => {
+    await seedShared();
+    const bob = asBob();
+    await assertSucceeds(setDoc(dispute(bob), open()));
+    await assertSucceeds(setDoc(dispute(bob), { entries: { [BOB]: { label_data: { label: 'bird' } } } }, { merge: true }));
+    await assertFails(setDoc(dispute(bob), open({ status: 'resolved', resolved_by: BOB })), '편집자는 확정 불가');
+    await assertSucceeds(setDoc(dispute(bob, 'CHK'), open({ kind: 'check', status: 'resolved', resolved_by: BOB, chosen: 'agree' })), '이중 라벨링 일치는 기록');
+    await assertFails(setDoc(dispute(bob, 'CHK2'), open({ kind: 'conflict', status: 'resolved', resolved_by: BOB, chosen: 'agree' })));
+    await assertFails(setDoc(dispute(bob), open({ extra: 1 })), '모르는 필드');
+    await assertFails(deleteDoc(dispute(bob)));
+    await assertFails(setDoc(dispute(asAlice()), open({ status: 'resolved', resolved_by: BOB })), '확정한 사람은 자기 자신');
+    await assertSucceeds(setDoc(dispute(asAlice()), open({ status: 'resolved', resolved_by: ALICE, chosen: BOB, note: '개로 봅니다' })));
+    await assertSucceeds(getDoc(dispute(bob)));
+    await assertSucceeds(deleteDoc(dispute(asAlice())));
+  });
+
+  test('검수자는 확정하고, 보기 권한·멤버가 아닌 사람은 기록할 수 없다', async () => {
+    await seedShared({ bobRole: 'reviewer' });
+    await assertSucceeds(setDoc(dispute(asBob()), open({ status: 'resolved', resolved_by: BOB, chosen: ALICE })));
+    await assertFails(getDoc(dispute(asCarol())));
+    await assertFails(setDoc(dispute(asCarol(), 'X'), open()));
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(shared(ctx), { [`roles.${BOB}`]: 'viewer' });
+    });
+    await assertSucceeds(getDoc(dispute(asBob())));
+    await assertFails(setDoc(dispute(asBob(), 'Y'), open()));
+  });
+});
+
 describe('초대', () => {
   test('소유자만 초대를 만들고, 코드를 아는 사람은 읽을 수 있다(목록은 만든 사람만)', async () => {
     await seedShared();

@@ -88,10 +88,7 @@ class DataRepository {
     final projects = await storageHelper.loadProjectList();
     final index = projects.indexWhere((p) => p.id == projectId);
     if (index != -1) {
-      final updated = projects[index].copyWith(dataInfos: [
-        ...projects[index].dataInfos,
-        newDataInfo,
-      ]);
+      final updated = projects[index].copyWith(dataInfos: [...projects[index].dataInfos, newDataInfo]);
       projects[index] = updated;
       await storageHelper.saveProjectList(projects);
     }
@@ -105,9 +102,7 @@ class DataRepository {
     final projects = await storageHelper.loadProjectList();
     final index = projects.indexWhere((p) => p.id == projectId);
     if (index != -1) {
-      final updated = projects[index].copyWith(
-        dataInfos: projects[index].dataInfos.where((e) => e.id != dataInfoId).toList(),
-      );
+      final updated = projects[index].copyWith(dataInfos: projects[index].dataInfos.where((e) => e.id != dataInfoId).toList());
       projects[index] = updated;
       await storageHelper.saveProjectList(projects);
     }
