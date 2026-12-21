@@ -31,14 +31,8 @@ void main() {
 
     test('generic ctor enforces invariants', () {
       final info = DataInfo.fromPath('x.csv', id: 'id4');
-      expect(
-        () => UnifiedData(dataInfo: info, fileType: FileType.series, objectData: {}),
-        throwsArgumentError,
-      );
-      expect(
-        () => UnifiedData(dataInfo: info, fileType: FileType.series, seriesData: [double.nan]),
-        throwsArgumentError,
-      );
+      expect(() => UnifiedData(dataInfo: info, fileType: FileType.series, objectData: {}), throwsArgumentError);
+      expect(() => UnifiedData(dataInfo: info, fileType: FileType.series, seriesData: [double.nan]), throwsArgumentError);
     });
   });
 

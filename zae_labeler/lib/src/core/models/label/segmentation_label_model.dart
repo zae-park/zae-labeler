@@ -45,20 +45,19 @@ class SingleClassSegmentationLabelModel extends SegmentationLabelModel<Segmentat
   /// ⚠️ `payload`는 **label_data**에 해당하는 JSON이어야 합니다.
   /// 즉, `{"segments": {...}}` 같은 형태만 받습니다.
   /// (누락/빈 객체일 경우 안전하게 빈 마스크로 복원)
-  factory SingleClassSegmentationLabelModel.fromPayloadJson(
-      {required String dataId, String? dataPath, required DateTime labeledAt, required Map<String, dynamic> payload}) {
+  factory SingleClassSegmentationLabelModel.fromPayloadJson({
+    required String dataId,
+    String? dataPath,
+    required DateTime labeledAt,
+    required Map<String, dynamic> payload,
+  }) {
     final seg = (payload['segments'] is Map) ? SegmentationData.fromJson(payload) : const SegmentationData(segments: {});
     return SingleClassSegmentationLabelModel(dataId: dataId, dataPath: dataPath, label: seg, labeledAt: labeledAt);
   }
 
   @override
   SingleClassSegmentationLabelModel copyWith({DateTime? labeledAt, SegmentationData? label}) {
-    return SingleClassSegmentationLabelModel(
-      dataId: dataId,
-      dataPath: dataPath,
-      labeledAt: labeledAt ?? this.labeledAt,
-      label: label ?? this.label,
-    );
+    return SingleClassSegmentationLabelModel(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt ?? this.labeledAt, label: label ?? this.label);
   }
 }
 
@@ -81,8 +80,12 @@ class MultiClassSegmentationLabelModel extends SegmentationLabelModel<Segmentati
 
   /// ⚠️ `payload`는 **label_data**에 해당하는 JSON이어야 합니다.
   /// (누락/빈 객체일 경우 안전하게 빈 마스크로 복원)
-  factory MultiClassSegmentationLabelModel.fromPayloadJson(
-      {required String dataId, String? dataPath, required DateTime labeledAt, required Map<String, dynamic> payload}) {
+  factory MultiClassSegmentationLabelModel.fromPayloadJson({
+    required String dataId,
+    String? dataPath,
+    required DateTime labeledAt,
+    required Map<String, dynamic> payload,
+  }) {
     final seg = (payload['segments'] is Map) ? SegmentationData.fromJson(payload) : const SegmentationData(segments: {});
     return MultiClassSegmentationLabelModel(dataId: dataId, dataPath: dataPath, label: seg, labeledAt: labeledAt);
   }

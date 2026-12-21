@@ -62,8 +62,7 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ko'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
 
   /// No description provided for @app_title.
   ///
@@ -348,11 +342,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  );
+  String labeling_status_summary(Object complete, Object warning, Object incomplete);
 
   /// No description provided for @navigation_prev.
   ///
@@ -471,13 +461,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Single classification'**
+  /// **'Classification (pick one)'**
   String get mode_singleClassification;
 
   /// No description provided for @mode_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Multi classification'**
+  /// **'Classification (multi-label)'**
   String get mode_multiClassification;
 
   /// No description provided for @mode_crossClassification.
@@ -1155,13 +1145,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_desc_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick one class for each item.'**
+  /// **'Pick exactly one class for each item (multi-class).'**
   String get mode_desc_singleClassification;
 
   /// No description provided for @mode_desc_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick any number of classes for each item.'**
+  /// **'Pick any number of classes for each item (multi-label).'**
   String get mode_desc_multiClassification;
 
   /// No description provided for @mode_desc_crossClassification.
@@ -1173,13 +1163,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_desc_singleClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Paint the area of one class on a grid.'**
+  /// **'Paint where one class is present (binary mask).'**
   String get mode_desc_singleClassSegmentation;
 
   /// No description provided for @mode_desc_multiClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Paint the areas of several classes on a grid.'**
+  /// **'Paint areas; each pixel gets one of several classes.'**
   String get mode_desc_multiClassSegmentation;
 
   /// No description provided for @fileType_image.
@@ -4637,10 +4627,183 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick again'**
   String get drive_fix_pickAgain;
+
+  /// No description provided for @taxo_kindTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you label?'**
+  String get taxo_kindTitle;
+
+  /// No description provided for @taxo_classesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes per label'**
+  String get taxo_classesTitle;
+
+  /// No description provided for @taxo_group_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole data'**
+  String get taxo_group_item;
+
+  /// No description provided for @taxo_group_region.
+  ///
+  /// In en, this message translates to:
+  /// **'Areas in images'**
+  String get taxo_group_region;
+
+  /// No description provided for @taxo_group_span.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranges'**
+  String get taxo_group_span;
+
+  /// No description provided for @taxo_kind_item.
+  ///
+  /// In en, this message translates to:
+  /// **'Classify each item'**
+  String get taxo_kind_item;
+
+  /// No description provided for @taxo_kind_item_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Give each file (image, text, series) a class.'**
+  String get taxo_kind_item_desc;
+
+  /// No description provided for @taxo_kind_pair.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare pairs'**
+  String get taxo_kind_pair;
+
+  /// No description provided for @taxo_kind_pair_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Label how two items relate.'**
+  String get taxo_kind_pair_desc;
+
+  /// No description provided for @taxo_kind_mask.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint areas'**
+  String get taxo_kind_mask;
+
+  /// No description provided for @taxo_kind_mask_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint pixels on a grid (segmentation).'**
+  String get taxo_kind_mask_desc;
+
+  /// No description provided for @taxo_kind_box.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes'**
+  String get taxo_kind_box;
+
+  /// No description provided for @taxo_kind_box_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw boxes around objects (detection).'**
+  String get taxo_kind_box_desc;
+
+  /// No description provided for @taxo_kind_polygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygons'**
+  String get taxo_kind_polygon;
+
+  /// No description provided for @taxo_kind_polygon_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline objects (instance segmentation).'**
+  String get taxo_kind_polygon_desc;
+
+  /// No description provided for @taxo_kind_point.
+  ///
+  /// In en, this message translates to:
+  /// **'Keypoints'**
+  String get taxo_kind_point;
+
+  /// No description provided for @taxo_kind_point_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Place named points such as joints.'**
+  String get taxo_kind_point_desc;
+
+  /// No description provided for @taxo_kind_textSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Text ranges'**
+  String get taxo_kind_textSpan;
+
+  /// No description provided for @taxo_kind_textSpan_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select words in documents (NER, PII…).'**
+  String get taxo_kind_textSpan_desc;
+
+  /// No description provided for @taxo_kind_timeSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Time ranges'**
+  String get taxo_kind_timeSpan;
+
+  /// No description provided for @taxo_kind_timeSpan_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a start–end range in a time series (events, anomalies).'**
+  String get taxo_kind_timeSpan_desc;
+
+  /// No description provided for @taxo_classes_exclusive.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one'**
+  String get taxo_classes_exclusive;
+
+  /// No description provided for @taxo_classes_multiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick many'**
+  String get taxo_classes_multiLabel;
+
+  /// No description provided for @taxo_classes_binary.
+  ///
+  /// In en, this message translates to:
+  /// **'Present / absent'**
+  String get taxo_classes_binary;
+
+  /// No description provided for @taxo_classes_exclusive_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly one class per label (multi-class).'**
+  String get taxo_classes_exclusive_hint;
+
+  /// No description provided for @taxo_classes_multiLabel_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Any number of classes at once (multi-label).'**
+  String get taxo_classes_multiLabel_hint;
+
+  /// No description provided for @taxo_classes_binary_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'One class; mark where it is (binary).'**
+  String get taxo_classes_binary_hint;
+
+  /// No description provided for @taxo_fixed_attrs.
+  ///
+  /// In en, this message translates to:
+  /// **'One class per mark, plus optional tags.'**
+  String get taxo_fixed_attrs;
+
+  /// No description provided for @taxo_fixed.
+  ///
+  /// In en, this message translates to:
+  /// **'One class per label.'**
+  String get taxo_fixed;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -4649,8 +4812,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

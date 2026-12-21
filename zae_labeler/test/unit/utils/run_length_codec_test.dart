@@ -30,7 +30,7 @@ void main() {
     test('decode with count missing defaults to 1', () {
       final rle = [
         {'x': 7, 'y': 1},
-        {'x': 9, 'y': 1, 'count': 2}
+        {'x': 9, 'y': 1, 'count': 2},
       ];
 
       final decoded = RunLengthCodec.decode(rle);

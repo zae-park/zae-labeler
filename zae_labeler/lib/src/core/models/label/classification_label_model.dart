@@ -38,14 +38,13 @@ class SingleClassificationLabelModel extends ClassificationLabelModel<String> {
 
   /// ⚠️ payload는 **label_data**에 해당하는 JSON이어야 합니다.
   /// 예: {"label": "cat"}
-  factory SingleClassificationLabelModel.fromPayloadJson(
-      {required String dataId, String? dataPath, required DateTime labeledAt, required Map<String, dynamic> payload}) {
-    return SingleClassificationLabelModel(
-      dataId: dataId,
-      dataPath: dataPath,
-      label: payload['label'] as String?,
-      labeledAt: labeledAt,
-    );
+  factory SingleClassificationLabelModel.fromPayloadJson({
+    required String dataId,
+    String? dataPath,
+    required DateTime labeledAt,
+    required Map<String, dynamic> payload,
+  }) {
+    return SingleClassificationLabelModel(dataId: dataId, dataPath: dataPath, label: payload['label'] as String?, labeledAt: labeledAt);
   }
 
   @override
@@ -74,15 +73,14 @@ class MultiClassificationLabelModel extends ClassificationLabelModel<Set<String>
 
   /// ⚠️ payload는 **label_data**에 해당하는 JSON이어야 합니다.
   /// 예: {"labels": ["cat","dog"]}
-  factory MultiClassificationLabelModel.fromPayloadJson(
-      {required String dataId, String? dataPath, required DateTime labeledAt, required Map<String, dynamic> payload}) {
+  factory MultiClassificationLabelModel.fromPayloadJson({
+    required String dataId,
+    String? dataPath,
+    required DateTime labeledAt,
+    required Map<String, dynamic> payload,
+  }) {
     final raw = payload['labels'];
-    return MultiClassificationLabelModel(
-      dataId: dataId,
-      dataPath: dataPath,
-      label: raw == null ? null : Set<String>.from(raw as List),
-      labeledAt: labeledAt,
-    );
+    return MultiClassificationLabelModel(dataId: dataId, dataPath: dataPath, label: raw == null ? null : Set<String>.from(raw as List), labeledAt: labeledAt);
   }
 
   @override
@@ -111,8 +109,12 @@ class CrossClassificationLabelModel extends ClassificationLabelModel<CrossDataPa
 
   /// ⚠️ payload는 **label_data**에 해당하는 JSON이어야 합니다.
   /// 예: {"sourceId":"...", "targetId":"...", "relation":"..."}
-  factory CrossClassificationLabelModel.fromPayloadJson(
-      {required String dataId, String? dataPath, required DateTime labeledAt, required Map<String, dynamic> payload}) {
+  factory CrossClassificationLabelModel.fromPayloadJson({
+    required String dataId,
+    String? dataPath,
+    required DateTime labeledAt,
+    required Map<String, dynamic> payload,
+  }) {
     return CrossClassificationLabelModel(dataId: dataId, dataPath: dataPath, label: CrossDataPair.fromJson(payload), labeledAt: labeledAt);
   }
 
@@ -138,17 +140,11 @@ class CrossDataPair {
 
   String get pairId => idFor(sourceId, targetId);
 
-  CrossDataPair copyWith({String? sourceId, String? targetId, String? relation}) => CrossDataPair(
-        sourceId: sourceId ?? this.sourceId,
-        targetId: targetId ?? this.targetId,
-        relation: relation ?? this.relation,
-      );
+  CrossDataPair copyWith({String? sourceId, String? targetId, String? relation}) =>
+      CrossDataPair(sourceId: sourceId ?? this.sourceId, targetId: targetId ?? this.targetId, relation: relation ?? this.relation);
 
   Map<String, dynamic> toJson() => {'sourceId': sourceId, 'targetId': targetId, 'relation': relation};
 
-  factory CrossDataPair.fromJson(Map<String, dynamic> json) => CrossDataPair(
-        sourceId: (json['sourceId'] ?? '') as String,
-        targetId: (json['targetId'] ?? '') as String,
-        relation: (json['relation'] ?? '') as String,
-      );
+  factory CrossDataPair.fromJson(Map<String, dynamic> json) =>
+      CrossDataPair(sourceId: (json['sourceId'] ?? '') as String, targetId: (json['targetId'] ?? '') as String, relation: (json['relation'] ?? '') as String);
 }
