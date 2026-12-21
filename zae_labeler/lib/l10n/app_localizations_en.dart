@@ -34,7 +34,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashPage_start => 'Click to Start';
 
   @override
-  String get splashPage_error => 'e-mail is already registered. Please try another authentication method.';
+  String get splashPage_error =>
+      'e-mail is already registered. Please try another authentication method.';
 
   @override
   String get splashPage_google => 'Google Login';
@@ -62,7 +63,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectList_title => 'Project List';
 
   @override
-  String get projectList_empty => 'No projects available. Please create a project.';
+  String get projectList_empty =>
+      'No projects available. Please create a project.';
 
   @override
   String get appbar_onboarding => 'Onboarding Again';
@@ -98,7 +100,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_delete => 'Delete';
 
   @override
-  String get projectTile_deleteEnsure => 'Are you sure you want to delete the project?';
+  String get projectTile_deleteEnsure =>
+      'Are you sure you want to delete the project?';
 
   @override
   String get projectTile_deleteMessage => 'Project deleted successfully';
@@ -134,7 +137,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressBar_warning => 'warning';
 
   @override
-  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  ) {
     return 'Done: $complete  |  Warning: $warning  |  Incomplete: $incomplete';
   }
 
@@ -263,7 +270,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labeling_noData => 'There is no data to label.';
 
   @override
-  String get labeling_crossNeedsTwo => 'Cross classification needs at least two data items.';
+  String get labeling_crossNeedsTwo =>
+      'Cross classification needs at least two data items.';
 
   @override
   String get labeling_exportZip => 'Download labels (ZIP)';
@@ -303,7 +311,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notFound_title => 'Page not found';
 
   @override
-  String get notFound_message => 'This page doesn\'t exist.\nGoing home in 5 seconds.';
+  String get notFound_message =>
+      'This page doesn\'t exist.\nGoing home in 5 seconds.';
 
   @override
   String get notFound_goHome => 'Go home now';
@@ -399,7 +408,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segmentation_toolEdge => 'Edge trace';
 
   @override
-  String get segmentation_fillHint => 'Click a point — the fill spreads to connected similar cells.';
+  String get segmentation_fillHint =>
+      'Click a point — the fill spreads to connected similar cells.';
 
   @override
   String get segmentation_fillByColor => 'Image color';
@@ -453,7 +463,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectList_emptyTitle => 'No projects yet';
 
   @override
-  String get projectList_emptyBody => 'Create a project to start labeling, or import a project file.';
+  String get projectList_emptyBody =>
+      'Create a project to start labeling, or import a project file.';
 
   @override
   String projectTile_dataCount(int count) {
@@ -480,7 +491,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account_localOnly => 'Projects are saved on this device only.';
 
   @override
-  String get account_syncInfo => 'Sign in to sync projects and labels across devices. Data files stay on each device.';
+  String get account_syncInfo =>
+      'Sign in to sync projects and labels across devices. Data files stay on each device.';
 
   @override
   String get account_signIn => 'Sign in';
@@ -489,7 +501,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get account_signOut => 'Sign out';
 
   @override
-  String get account_signOutConfirm => 'Sign out? Projects saved to your account stay there.';
+  String get account_signOutConfirm =>
+      'Sign out? Projects saved to your account stay there.';
 
   @override
   String get account_google => 'Continue with Google';
@@ -534,16 +547,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configPage_create => 'Create project';
 
   @override
-  String get configPage_classHint => 'Type a class and press Enter. Paste a comma-separated list to add several at once.';
+  String get configPage_classHint =>
+      'Type a class and press Enter. Paste a comma-separated list to add several at once.';
 
   @override
-  String get configPage_classOrderHint => 'Drag to reorder. The first nine get the 1–9 shortcuts.';
+  String get configPage_classOrderHint =>
+      'Drag to reorder. The first nine get the 1–9 shortcuts.';
 
   @override
   String get configPage_noClasses => 'No classes yet.';
 
   @override
-  String get configPage_noData => 'No data yet. Add the files you want to label.';
+  String get configPage_noData =>
+      'No data yet. Add the files you want to label.';
 
   @override
   String get configPage_clearData => 'Remove all';
@@ -565,19 +581,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configPage_modeChange => 'Change mode';
 
   @override
-  String get mode_desc_singleClassification => 'Pick exactly one class for each item (multi-class).';
+  String get mode_desc_singleClassification =>
+      'Pick exactly one class for each item (multi-class).';
 
   @override
-  String get mode_desc_multiClassification => 'Pick any number of classes for each item (multi-label).';
+  String get mode_desc_multiClassification =>
+      'Pick any number of classes for each item (multi-label).';
 
   @override
-  String get mode_desc_crossClassification => 'Compare two items at a time and label how they relate.';
+  String get mode_desc_crossClassification =>
+      'Compare two items at a time and label how they relate.';
 
   @override
-  String get mode_desc_singleClassSegmentation => 'Paint where one class is present (binary mask).';
+  String get mode_desc_singleClassSegmentation =>
+      'Paint where one class is present (binary mask).';
 
   @override
-  String get mode_desc_multiClassSegmentation => 'Paint areas; each pixel gets one of several classes.';
+  String get mode_desc_multiClassSegmentation =>
+      'Paint areas; each pixel gets one of several classes.';
 
   @override
   String get fileType_image => 'Images';
@@ -592,13 +613,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileType_other => 'Other';
 
   @override
-  String get splash_tagline => 'Label images, time series and JSON right in your browser.';
+  String get splash_tagline =>
+      'Label images, time series and JSON right in your browser.';
 
   @override
   String get splash_continueGuest => 'Continue without signing in';
 
   @override
-  String get splash_guestInfo => 'Without signing in, projects and labels are saved in this browser only.';
+  String get splash_guestInfo =>
+      'Without signing in, projects and labels are saved in this browser only.';
 
   @override
   String splash_conflict(String email) {
@@ -606,7 +629,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip => 'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
+  String get labeling_tip =>
+      'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
 
   @override
   String get common_gotIt => 'Got it';
@@ -618,7 +642,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_formats => 'Formats';
 
   @override
-  String get export_formatsHint => 'Pick one or more. Several formats are bundled into one ZIP.';
+  String get export_formatsHint =>
+      'Pick one or more. Several formats are bundled into one ZIP.';
 
   @override
   String get export_options => 'Options';
@@ -627,7 +652,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_includeData => 'Include original data files';
 
   @override
-  String get export_includeDataHint => 'Adds them to a data/ folder in the ZIP.';
+  String get export_includeDataHint =>
+      'Adds them to a data/ folder in the ZIP.';
 
   @override
   String get export_labeledOnly => 'Only labeled items';
@@ -639,7 +665,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get export_resultSingle => 'You\'ll get a single file.';
 
   @override
-  String get export_browserNote => 'Files are made in your browser and are not uploaded anywhere.';
+  String get export_browserNote =>
+      'Files are made in your browser and are not uploaded anywhere.';
 
   @override
   String get export_run => 'Export';
@@ -659,13 +686,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_appJson => 'ZAE Labeler JSON';
 
   @override
-  String get fmt_appJson_desc => 'App format with everything; can be imported again.';
+  String get fmt_appJson_desc =>
+      'App format with everything; can be imported again.';
 
   @override
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => 'One row per item (per box, polygon, or object for shape modes). Opens in Excel.';
+  String get fmt_csv_desc =>
+      'One row per item (per box, polygon, or object for shape modes). Opens in Excel.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -677,31 +706,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fmt_oneHotCsv => 'One-hot CSV';
 
   @override
-  String get fmt_oneHotCsv_desc => 'A 0/1 column per class, ready for training.';
+  String get fmt_oneHotCsv_desc =>
+      'A 0/1 column per class, ready for training.';
 
   @override
   String get fmt_classFolders => 'Folder per class';
 
   @override
-  String get fmt_classFolders_desc => 'Original files sorted into class folders, for image classification training.';
+  String get fmt_classFolders_desc =>
+      'Original files sorted into class folders, for image classification training.';
 
   @override
   String get fmt_pairCsv => 'Pairs CSV';
 
   @override
-  String get fmt_pairCsv_desc => 'Reference, compared file and relation per row.';
+  String get fmt_pairCsv_desc =>
+      'Reference, compared file and relation per row.';
 
   @override
   String get fmt_maskPng => 'Mask PNG';
 
   @override
-  String get fmt_maskPng_desc => 'Masks at the original image size; pixel value = class number (see classes.csv).';
+  String get fmt_maskPng_desc =>
+      'Masks at the original image size; pixel value = class number (see classes.csv).';
 
   @override
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO annotations: RLE masks for segmentation, boxes, polygons, or keypoints.';
+  String get fmt_coco_desc =>
+      'COCO annotations: RLE masks for segmentation, boxes, polygons, or keypoints.';
 
   @override
   String get sync_title => 'Cloud sync';
@@ -750,7 +784,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get session_title => 'Stay signed in';
 
   @override
-  String get session_hint => 'Signs you out after this long without using the app.';
+  String get session_hint =>
+      'Signs you out after this long without using the app.';
 
   @override
   String get session_browser => 'Until the browser closes';
@@ -768,25 +803,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get session_forever => 'Until I sign out';
 
   @override
-  String get session_clearOnSignOut => 'Clear this device\'s projects when signing out';
+  String get session_clearOnSignOut =>
+      'Clear this device\'s projects when signing out';
 
   @override
-  String get session_clearHint => 'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.';
+  String get session_clearHint =>
+      'Changes are uploaded first. Data files (images, etc.) are not in the cloud and must be picked again.';
 
   @override
-  String get session_clearNeedsSync => 'Turn on cloud sync to use this, so nothing is lost.';
+  String get session_clearNeedsSync =>
+      'Turn on cloud sync to use this, so nothing is lost.';
 
   @override
-  String get session_signOutSyncFailed => 'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.';
+  String get session_signOutSyncFailed =>
+      'Couldn\'t upload your changes, so you are still signed in and nothing was cleared.';
 
   @override
-  String get session_cleared => 'Signed out and cleared this device\'s projects.';
+  String get session_cleared =>
+      'Signed out and cleared this device\'s projects.';
 
   @override
   String get data_linkFolder => 'Link a folder';
 
   @override
-  String get data_linkFolderHint => 'Reads files straight from a folder without copying (Chrome, Edge).';
+  String get data_linkFolderHint =>
+      'Reads files straight from a folder without copying (Chrome, Edge).';
 
   @override
   String get data_filesHint => 'Copies the files into this browser.';
@@ -798,7 +839,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get data_urlsTitle => 'Add data by URL';
 
   @override
-  String get data_urlsHint => 'One http(s) address per line. The server must allow access from this site (CORS).';
+  String get data_urlsHint =>
+      'One http(s) address per line. The server must allow access from this site (CORS).';
 
   @override
   String data_added(int count) {
@@ -819,10 +861,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get folder_relink => 'Link the folder again';
 
   @override
-  String get folder_missing => 'This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.';
+  String get folder_missing =>
+      'This browser has no link to this folder (for example, the project was made on another device). Pick the same folder again.';
 
   @override
-  String get folder_unsupported => 'This browser can\'t open linked folders. Use Chrome or Edge on a computer.';
+  String get folder_unsupported =>
+      'This browser can\'t open linked folders. Use Chrome or Edge on a computer.';
 
   @override
   String get folder_continue => 'Continue without them';
@@ -837,19 +881,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mode_boundingBox => 'Bounding box';
 
   @override
-  String get mode_desc_boundingBox => 'Draw boxes around objects and give each a class.';
+  String get mode_desc_boundingBox =>
+      'Draw boxes around objects and give each a class.';
 
   @override
   String get fmt_yolo => 'YOLO';
 
   @override
-  String get fmt_yolo_desc => 'One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.';
+  String get fmt_yolo_desc =>
+      'One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.';
 
   @override
   String get bbox_boxes => 'Boxes';
 
   @override
-  String get bbox_hint => 'Drag to draw · click a box to select · drag a corner to resize';
+  String get bbox_hint =>
+      'Drag to draw · click a box to select · drag a corner to resize';
 
   @override
   String get bbox_noBoxes => 'No boxes yet. Drag on the image to draw one.';
@@ -867,7 +914,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_deselect => 'Deselect';
 
   @override
-  String get shortcut_boxClass => 'Set the class (also changes the selected box)';
+  String get shortcut_boxClass =>
+      'Set the class (also changes the selected box)';
 
   @override
   String get review_title => 'Review & stats';
@@ -913,19 +961,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String review_itemsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count items', one: '1 item');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
     return '$_temp0';
   }
 
   @override
   String review_boxesCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count boxes', one: '1 box');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count boxes',
+      one: '1 box',
+    );
     return '$_temp0';
   }
 
   @override
   String review_cellsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count cells', one: '1 cell');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cells',
+      one: '1 cell',
+    );
     return '$_temp0';
   }
 
@@ -950,7 +1013,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get review_nothingToApprove => 'No labeled, unreviewed items in this list.';
+  String get review_nothingToApprove =>
+      'No labeled, unreviewed items in this list.';
 
   @override
   String get review_noLabel => 'No label';
@@ -1012,7 +1076,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_statusOff => 'Off';
 
   @override
-  String get agent_statusSearching => 'Waiting for an agent app. Add zae-labeler to your agent below and keep the app open.';
+  String get agent_statusSearching =>
+      'Waiting for an agent app. Add zae-labeler to your agent below and keep the app open.';
 
   @override
   String agent_statusConnected(String client) {
@@ -1023,10 +1088,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_statusConnectedUnknown => 'Connected';
 
   @override
-  String get agent_statusReplaced => 'Another zae-labeler tab took over the connection.';
+  String get agent_statusReplaced =>
+      'Another zae-labeler tab took over the connection.';
 
   @override
-  String get agent_statusUnsupported => 'Available in a desktop web browser (Chrome or Edge).';
+  String get agent_statusUnsupported =>
+      'Available in a desktop web browser (Chrome or Edge).';
 
   @override
   String get agent_takeBack => 'Use this tab';
@@ -1042,13 +1109,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_installOnce => 'Once per app. Pick the one you use.';
 
   @override
-  String get agent_claudeDesktopDesc => 'Download the extension and open the file — Claude Desktop installs it.';
+  String get agent_claudeDesktopDesc =>
+      'Download the extension and open the file — Claude Desktop installs it.';
 
   @override
   String get agent_download => 'Download extension';
 
   @override
-  String get agent_deepLinkDesc => 'Opens the app and asks to add zae-labeler. If nothing happens, install the app first.';
+  String get agent_deepLinkDesc =>
+      'Opens the app and asks to add zae-labeler. If nothing happens, install the app first.';
 
   @override
   String agent_addTo(String app) {
@@ -1065,16 +1134,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_otherApps => 'Other apps';
 
   @override
-  String get agent_otherAppsDesc => 'Add this to the app\'s MCP server settings:';
+  String get agent_otherAppsDesc =>
+      'Add this to the app\'s MCP server settings:';
 
   @override
-  String get agent_nodeHint => 'Needs Node.js 18 or later (not needed for Claude Desktop).';
+  String get agent_nodeHint =>
+      'Needs Node.js 18 or later (not needed for Claude Desktop).';
 
   @override
   String get agent_useTitle => '2. Ask your agent';
 
   @override
-  String get agent_reviewHint => 'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.';
+  String get agent_reviewHint =>
+      'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1082,7 +1154,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get agent_examplePromptAny => 'Use zae-labeler to label the unlabeled items in my project.';
+  String get agent_examplePromptAny =>
+      'Use zae-labeler to label the unlabeled items in my project.';
 
   @override
   String get agent_copy => 'Copy';
@@ -1109,7 +1182,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get predict_import => 'Import predictions';
 
   @override
-  String get predict_formats => 'labels from another model (JSON, JSONL, CSV, COCO), matched by file name';
+  String get predict_formats =>
+      'labels from another model (JSON, JSONL, CSV, COCO), matched by file name';
 
   @override
   String predict_found(int count) {
@@ -1125,7 +1199,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get predict_overwrite => 'Replace existing labels';
 
   @override
-  String get predict_approvedKept => 'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.';
+  String get predict_approvedKept =>
+      'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.';
 
   @override
   String predict_unmatched(int count) {
@@ -1169,13 +1244,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Create a key at platform.claude.com. It is kept only in this browser and removed when you sign out. Usage is billed to the key\'s account.';
 
   @override
-  String get ai_privacy => 'The files are sent from this device straight to Anthropic, not through our servers.';
+  String get ai_privacy =>
+      'The files are sent from this device straight to Anthropic, not through our servers.';
 
   @override
   String get ai_model => 'Model';
 
   @override
-  String get ai_modelHint => 'Opus is the most accurate; Haiku is the cheapest.';
+  String get ai_modelHint =>
+      'Opus is the most accurate; Haiku is the cheapest.';
 
   @override
   String get ai_forgetKey => 'Forget key';
@@ -1229,23 +1306,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mode_polygon => 'Polygon';
 
   @override
-  String get mode_desc_polygon => 'Outline objects with polygons and give each a class.';
+  String get mode_desc_polygon =>
+      'Outline objects with polygons and give each a class.';
 
   @override
   String get mode_keypoint => 'Keypoints';
 
   @override
-  String get mode_desc_keypoint => 'Place named points (e.g. joints, landmarks) on each object. The classes are the point names.';
+  String get mode_desc_keypoint =>
+      'Place named points (e.g. joints, landmarks) on each object. The classes are the point names.';
 
   @override
   String get keypoint_nameLabel => 'Keypoint name';
 
   @override
-  String get keypoint_nameHint => 'Add the point names in order, e.g. nose, left_eye, right_eye. Each object gets one of each.';
+  String get keypoint_nameHint =>
+      'Add the point names in order, e.g. nose, left_eye, right_eye. Each object gets one of each.';
 
   @override
   String review_polygonsCount(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count polygons', one: '1 polygon');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count polygons',
+      one: '1 polygon',
+    );
     return '$_temp0';
   }
 
@@ -1253,10 +1338,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get polygon_polygons => 'Polygons';
 
   @override
-  String get polygon_hint => 'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it';
+  String get polygon_hint =>
+      'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it';
 
   @override
-  String get polygon_noPolygons => 'No polygons yet. Click on the image to start one.';
+  String get polygon_noPolygons =>
+      'No polygons yet. Click on the image to start one.';
 
   @override
   String get polygon_clear => 'Clear polygons';
@@ -1282,7 +1369,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_polygonEsc => 'Cancel the shape being drawn, or deselect';
 
   @override
-  String get keypoint_hint => 'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it';
+  String get keypoint_hint =>
+      'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it';
 
   @override
   String keypoint_object(int n) {
@@ -1310,13 +1398,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keypoint_clearConfirm => 'Remove every object on this item?';
 
   @override
-  String get keypoint_noNames => 'Add keypoint names in the project settings first.';
+  String get keypoint_noNames =>
+      'Add keypoint names in the project settings first.';
 
   @override
   String get shortcut_deletePoint => 'Delete the selected point';
 
   @override
-  String get shortcut_toggleHidden => 'Mark the selected point hidden / visible';
+  String get shortcut_toggleHidden =>
+      'Mark the selected point hidden / visible';
 
   @override
   String get shortcut_newObject => 'Start a new object';
@@ -1331,7 +1421,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ai_keySaved => 'API key saved in this browser';
 
   @override
-  String get ai_keyNone => 'No API key saved. Enter one when you start AI auto-label on the review page.';
+  String get ai_keyNone =>
+      'No API key saved. Enter one when you start AI auto-label on the review page.';
 
   @override
   String get agent_skillTitle => 'Claude Code skill (optional)';
@@ -1351,10 +1442,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mode_textSpan => 'Text spans (NER)';
 
   @override
-  String get mode_desc_textSpan => 'Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).';
+  String get mode_desc_textSpan =>
+      'Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).';
 
   @override
-  String get textSpan_notText => 'This item is not a text file. Text span labeling works with .txt and .md files.';
+  String get textSpan_notText =>
+      'This item is not a text file. Text span labeling works with .txt and .md files.';
 
   @override
   String get textSpan_hint =>
@@ -1371,7 +1464,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String textSpan_count(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count spans', one: '1 span', zero: 'No spans yet');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spans',
+      one: '1 span',
+      zero: 'No spans yet',
+    );
     return '$_temp0';
   }
 
@@ -1388,10 +1487,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segmentation_settings => 'Tool settings';
 
   @override
-  String get segmentation_inputHintDesktop => 'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu';
+  String get segmentation_inputHintDesktop =>
+      'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu';
 
   @override
-  String get segmentation_inputHintTouch => 'Long-press: quick menu · two fingers: zoom and move';
+  String get segmentation_inputHintTouch =>
+      'Long-press: quick menu · two fingers: zoom and move';
 
   @override
   String get key_wheel => 'Wheel';
@@ -1447,7 +1548,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activity_progress => 'Progress over time';
 
   @override
-  String get activity_noProgress => 'No progress recorded yet. It is recorded daily as you label.';
+  String get activity_noProgress =>
+      'No progress recorded yet. It is recorded daily as you label.';
 
   @override
   String get activity_today => 'Today';
@@ -1558,10 +1660,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get activity_recent => 'Recent activity';
 
   @override
-  String get canvas_inputHintDesktop => 'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan';
+  String get canvas_inputHintDesktop =>
+      'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan';
 
   @override
-  String get canvas_inputHintTouch => 'Long-press: quick menu · Two fingers: zoom / pan';
+  String get canvas_inputHintTouch =>
+      'Long-press: quick menu · Two fingers: zoom / pan';
 
   @override
   String get canvas_removeLastPoint => 'Remove last point';
@@ -1570,7 +1674,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get canvas_objects => 'List';
 
   @override
-  String get classify_swipeHint => 'Swipe left/right to move between items · Pinch to zoom';
+  String get classify_swipeHint =>
+      'Swipe left/right to move between items · Pinch to zoom';
 
   @override
   String get classify_wheelHint => 'Wheel: zoom · ←/→: previous / next';
@@ -1581,13 +1686,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get textSpan_inputHintTouch => 'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.';
+  String get textSpan_inputHintTouch =>
+      'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K: move · Enter: open · A: approve · F: needs fix';
+  String get review_keyboardHint =>
+      '↑↓ / J K: move · Enter: open · A: approve · F: needs fix';
 
   @override
-  String get review_swipeHint => 'Swipe right to approve, left to mark needs fix';
+  String get review_swipeHint =>
+      'Swipe right to approve, left to mark needs fix';
 
   @override
   String get configPage_changeMode => 'Switch to another mode';
@@ -1602,16 +1710,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_heroOff => 'Connection is off';
 
   @override
-  String get agent_heroOffDesc => 'Turn it on to connect this tab to the agent app on this computer.';
+  String get agent_heroOffDesc =>
+      'Turn it on to connect this tab to the agent app on this computer.';
 
   @override
   String get agent_heroWaiting => 'Waiting for your agent app';
 
   @override
-  String get agent_heroWaitingDesc => 'Add zae-labeler to your app below and keep the app open. It connects automatically.';
+  String get agent_heroWaitingDesc =>
+      'Add zae-labeler to your app below and keep the app open. It connects automatically.';
 
   @override
-  String get agent_heroConnectedDesc => 'Ask your agent to label — results show up in Review as AI suggestions.';
+  String get agent_heroConnectedDesc =>
+      'Ask your agent to label — results show up in Review as AI suggestions.';
 
   @override
   String get agent_turnOn => 'Turn on';
@@ -1626,7 +1737,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_pickAppHint => 'You only add zae-labeler once per app.';
 
   @override
-  String get agent_stepsDesktop => 'Download the extension, open the file, then click Install in Claude Desktop.';
+  String get agent_stepsDesktop =>
+      'Download the extension, open the file, then click Install in Claude Desktop.';
 
   @override
   String get agent_stepsTerminal => 'Paste this into a terminal and run it.';
@@ -1635,13 +1747,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_withSkill => 'Also install the labeling guide (skill)';
 
   @override
-  String get agent_afterAdd => 'After adding, restart the app if needed — the status above turns to \"Connected\".';
+  String get agent_afterAdd =>
+      'After adding, restart the app if needed — the status above turns to \"Connected\".';
 
   @override
   String get agent_noNodeNeeded => 'No other install needed.';
 
   @override
-  String get projectList_searchHint => 'Search names, files, classes, people, notes';
+  String get projectList_searchHint =>
+      'Search names, files, classes, people, notes';
 
   @override
   String projectList_matchClass(String names) {
@@ -1650,7 +1764,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectList_matchFile(int count, String name) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count files: $name …', one: 'File: $name');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files: $name …',
+      one: 'File: $name',
+    );
     return '$_temp0';
   }
 
@@ -1660,7 +1779,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get classSuggest_addDataFirst => 'Add data first and we\'ll suggest classes from folder and file names.';
+  String get classSuggest_addDataFirst =>
+      'Add data first and we\'ll suggest classes from folder and file names.';
 
   @override
   String get classSuggest_fromFolders => 'Classes found in folder names';
@@ -1689,7 +1809,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get collab_started => 'Collaboration is on. Create an invite link and send it.';
+  String get collab_started =>
+      'Collaboration is on. Create an invite link and send it.';
 
   @override
   String get collab_linkCopied => 'Invite link copied';
@@ -1701,7 +1822,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collab_end => 'End collaboration';
 
   @override
-  String get collab_endConfirm => 'No member will be able to open this project anymore. The project and labels on this device stay as a personal project.';
+  String get collab_endConfirm =>
+      'No member will be able to open this project anymore. The project and labels on this device stay as a personal project.';
 
   @override
   String get collab_leave => 'Leave project';
@@ -1720,13 +1842,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get collab_needSignIn => 'Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.';
+  String get collab_needSignIn =>
+      'Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.';
 
   @override
   String get collab_signIn => 'Sign in';
 
   @override
-  String get collab_introTogether => 'Split the labeling of one project across people. Invite links give edit or view access.';
+  String get collab_introTogether =>
+      'Split the labeling of one project across people. Invite links give edit or view access.';
 
   @override
   String get collab_introMerge =>
@@ -1758,7 +1882,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collab_invite => 'Invite';
 
   @override
-  String get collab_inviteHint => 'Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.';
+  String get collab_inviteHint =>
+      'Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.';
 
   @override
   String get collab_createLink => 'Create invite link';
@@ -1767,28 +1892,33 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collab_copy => 'Copy';
 
   @override
-  String get collab_linkValid => 'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.';
+  String get collab_linkValid =>
+      'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.';
 
   @override
   String get collab_revokeLinks => 'Revoke all invite links';
 
   @override
-  String get collab_viewerNote => 'You have view access. You can see labels, but changes made on this device aren\'t shared.';
+  String get collab_viewerNote =>
+      'You have view access. You can see labels, but changes made on this device aren\'t shared.';
 
   @override
   String get collab_joinTitle => 'Join a project';
 
   @override
-  String get collab_joinNeedSignIn => 'Sign in first to accept the invite. You can continue right after signing in.';
+  String get collab_joinNeedSignIn =>
+      'Sign in first to accept the invite. You can continue right after signing in.';
 
   @override
   String get collab_joinField => 'Invite link or code';
 
   @override
-  String get collab_inviteInvalid => 'This invite link is invalid or has been revoked.';
+  String get collab_inviteInvalid =>
+      'This invite link is invalid or has been revoked.';
 
   @override
-  String get collab_inviteExpired => 'This invite link has expired. Ask for a new one.';
+  String get collab_inviteExpired =>
+      'This invite link has expired. Ask for a new one.';
 
   @override
   String get collab_alreadyMember => 'You\'re already in this project.';
@@ -1821,13 +1951,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collab_viewOnly => 'View only';
 
   @override
-  String get collab_deleteShared => 'This deletes the project for every member. To keep it only on this device, use \'End collaboration\'.';
+  String get collab_deleteShared =>
+      'This deletes the project for every member. To keep it only on this device, use \'End collaboration\'.';
 
   @override
   String get data_relink => 'Reconnect same files';
 
   @override
-  String get data_relinkHint => 'Match files added on another device or by a collaborator with files of the same name on this device.';
+  String get data_relinkHint =>
+      'Match files added on another device or by a collaborator with files of the same name on this device.';
 
   @override
   String data_relinked(int count) {
@@ -1836,7 +1968,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectList_matchNote(int count, String note, String item) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count notes: \"$note\" ($item) and more', one: 'Note: \"$note\" ($item)');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes: \"$note\" ($item) and more',
+      one: 'Note: \"$note\" ($item)',
+    );
     return '$_temp0';
   }
 
@@ -1852,17 +1989,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collabSetup_title => 'Get ready to collaborate';
 
   @override
-  String get collabSetup_intro => 'Set up this shared project so you can work on it on this device.';
+  String get collabSetup_intro =>
+      'Set up this shared project so you can work on it on this device.';
 
   @override
-  String get collabSetup_ownerIntro => 'Upload data so members can work on it, and check what\'s available on this device.';
+  String get collabSetup_ownerIntro =>
+      'Upload data so members can work on it, and check what\'s available on this device.';
 
   @override
   String get collabSetup_stepProject => 'Project received';
 
   @override
   String collabSetup_stepLabels(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count labels received', one: '1 label received', zero: 'No labels yet');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labels received',
+      one: '1 label received',
+      zero: 'No labels yet',
+    );
     return '$_temp0';
   }
 
@@ -1931,7 +2076,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collabSetup_linkFolder => 'Link folder';
 
   @override
-  String get collabSetup_missingHint => 'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.';
+  String get collabSetup_missingHint =>
+      'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.';
 
   @override
   String collabSetup_progress(int done, int total) {
@@ -1940,7 +2086,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String collabSetup_uploaded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Uploaded $count files', one: 'Uploaded 1 file');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Uploaded $count files',
+      one: 'Uploaded 1 file',
+    );
     return '$_temp0';
   }
 
@@ -1951,18 +2102,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String collabSetup_downloaded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Downloaded $count files', one: 'Downloaded 1 file');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Downloaded $count files',
+      one: 'Downloaded 1 file',
+    );
     return '$_temp0';
   }
 
   @override
   String collabSetup_linked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Linked $count files', one: 'Linked 1 file', zero: 'No matching files');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Linked $count files',
+      one: 'Linked 1 file',
+      zero: 'No matching files',
+    );
     return '$_temp0';
   }
 
   @override
-  String get collabSetup_storageFailed => 'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.';
+  String get collabSetup_storageFailed =>
+      'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.';
 
   @override
   String get collabSetup_stepImport => 'Bring previous work (optional)';
@@ -1979,7 +2142,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String collabSetup_imported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: 'Imported $count labels', one: 'Imported 1 label', zero: 'Nothing to import');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count labels',
+      one: 'Imported 1 label',
+      zero: 'Nothing to import',
+    );
     return '$_temp0';
   }
 
@@ -1987,7 +2156,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collabSetup_noCandidates => 'No personal project of the same type';
 
   @override
-  String get collabSetup_viewerImport => 'View-only members can\'t bring labels in.';
+  String get collabSetup_viewerImport =>
+      'View-only members can\'t bring labels in.';
 
   @override
   String get collabSetup_done => 'Done';
@@ -2034,7 +2204,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectList_conflicts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count conflicts', one: '1 conflict');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conflicts',
+      one: '1 conflict',
+    );
     return '$_temp0';
   }
 
@@ -2046,13 +2221,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get collabSetup_dataSoon => 'Sharing data files is coming soon';
 
   @override
-  String get collabSetup_dataSoonHint => 'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.';
+  String get collabSetup_dataSoonHint =>
+      'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.';
 
   @override
   String get featureRequest_button => 'Request this feature';
 
   @override
-  String get featureRequest_privacy => 'Your name and email go to the operator with the request.';
+  String get featureRequest_privacy =>
+      'Your name and email go to the operator with the request.';
 
   @override
   String get featureRequest_sent => 'Request sent. Thanks!';
@@ -2083,7 +2260,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get data_addBucket => 'Cloud storage';
 
   @override
-  String get data_addBucketHint => 'Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder';
+  String get data_addBucketHint =>
+      'Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder';
 
   @override
   String get data_checkUrls => 'Check URL data';
@@ -2107,7 +2285,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucket_inputLabel => 'Bucket address or file URLs';
 
   @override
-  String get bucket_inputHint => 'Paste the address straight from the console. For a private bucket, paste a list of signed URLs.';
+  String get bucket_inputHint =>
+      'Paste the address straight from the console. For a private bucket, paste a list of signed URLs.';
 
   @override
   String get bucket_nasHint =>
@@ -2183,22 +2362,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucket_skip_expiry => 'No expiry (public URLs)';
 
   @override
-  String get bucket_p_badAddress => 'Can\'t read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.';
+  String get bucket_p_badAddress =>
+      'Can\'t read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.';
 
   @override
-  String get bucket_p_blocked => 'The server answered, but the browser isn\'t allowed to read it. CORS for this app is missing, or the bucket name is wrong.';
+  String get bucket_p_blocked =>
+      'The server answered, but the browser isn\'t allowed to read it. CORS for this app is missing, or the bucket name is wrong.';
 
   @override
-  String get bucket_p_unreachable => 'Can\'t reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.';
+  String get bucket_p_unreachable =>
+      'Can\'t reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.';
 
   @override
-  String get bucket_p_denied => 'No permission (private bucket). Make it public or create signed URLs.';
+  String get bucket_p_denied =>
+      'No permission (private bucket). Make it public or create signed URLs.';
 
   @override
   String get bucket_p_notFound => 'Bucket or file not found. Check the name.';
 
   @override
-  String get bucket_p_wrongRegion => 'The bucket is in another region. Pick its region.';
+  String get bucket_p_wrongRegion =>
+      'The bucket is in another region. Pick its region.';
 
   @override
   String bucket_p_httpError(int status) {
@@ -2206,7 +2390,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bucket_p_badResponse => 'Couldn\'t read the list. Check that this is S3-compatible storage.';
+  String get bucket_p_badResponse =>
+      'Couldn\'t read the list. Check that this is S3-compatible storage.';
 
   @override
   String bucket_p_noFiles(int count) {
@@ -2224,7 +2409,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bucket_p_expired => 'The links have expired. Create new signed URLs.';
+  String get bucket_p_expired =>
+      'The links have expired. Create new signed URLs.';
 
   @override
   String bucket_p_expiresSoon(String date) {
@@ -2232,16 +2418,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get bucket_fix_publicWarn => 'Anyone with a link can then view the files in this bucket (folder).';
+  String get bucket_fix_publicWarn =>
+      'Anyone with a link can then view the files in this bucket (folder).';
 
   @override
-  String get bucket_fix_signedHint => 'Copy the whole output, then press “Paste & check”. Links last up to 7 days.';
+  String get bucket_fix_signedHint =>
+      'Copy the whole output, then press “Paste & check”. Links last up to 7 days.';
 
   @override
-  String get bucket_fix_gcsSignedHint => 'GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.';
+  String get bucket_fix_gcsSignedHint =>
+      'GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.';
 
   @override
-  String get bucket_fix_corsHint => 'Replaces the bucket\'s existing CORS settings.';
+  String get bucket_fix_corsHint =>
+      'Replaces the bucket\'s existing CORS settings.';
 
   @override
   String get bucket_fix_region => 'Region';
@@ -2256,10 +2446,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucket_fix_showCommand => 'Show command';
 
   @override
-  String get bucket_copied => 'Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.';
+  String get bucket_copied =>
+      'Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.';
 
   @override
-  String get bucket_copiedNas => 'Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.';
+  String get bucket_copiedNas =>
+      'Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.';
 
   @override
   String get bucket_emptyClipboard => 'The clipboard is empty.';
@@ -2299,37 +2491,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucket_guideConsoleGcs => 'Open Cloud Storage console';
 
   @override
-  String get bucket_guideS3_1 => 'In the AWS console, open S3 → General purpose buckets.';
+  String get bucket_guideS3_1 =>
+      'In the AWS console, open S3 → General purpose buckets.';
 
   @override
-  String get bucket_guideS3_2 => 'Click the bucket, then open the folder you want to import (optional).';
+  String get bucket_guideS3_2 =>
+      'Click the bucket, then open the folder you want to import (optional).';
 
   @override
-  String get bucket_guideS3_3 => 'Select the folder and press “Copy S3 URI”, or copy the browser\'s address bar as is, and paste it here.';
+  String get bucket_guideS3_3 =>
+      'Select the folder and press “Copy S3 URI”, or copy the browser\'s address bar as is, and paste it here.';
 
   @override
-  String get bucket_guideS3_4 => 'The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.';
+  String get bucket_guideS3_4 =>
+      'The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.';
 
   @override
-  String get bucket_guideGcs_1 => 'In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.';
+  String get bucket_guideGcs_1 =>
+      'In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.';
 
   @override
-  String get bucket_guideGcs_2 => 'Click the bucket name and open the folder you want to import.';
+  String get bucket_guideGcs_2 =>
+      'Click the bucket name and open the folder you want to import.';
 
   @override
-  String get bucket_guideGcs_3 => 'Use the copy button next to the folder path (gs://…), or copy the browser\'s address bar as is, and paste it here.';
+  String get bucket_guideGcs_3 =>
+      'Use the copy button next to the folder path (gs://…), or copy the browser\'s address bar as is, and paste it here.';
 
   @override
-  String get bucket_guideNas_1 => 'In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).';
+  String get bucket_guideNas_1 =>
+      'In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).';
 
   @override
-  String get bucket_guideNas_2 => 'In that service\'s settings, find its address (https://host:port) and the bucket name.';
+  String get bucket_guideNas_2 =>
+      'In that service\'s settings, find its address (https://host:port) and the bucket name.';
 
   @override
-  String get bucket_guideNas_3 => 'Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.';
+  String get bucket_guideNas_3 =>
+      'Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.';
 
   @override
-  String get bucket_regionTip => 'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.';
+  String get bucket_regionTip =>
+      'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.';
 
   @override
   String get data_addDrive => 'Google Drive';
@@ -2405,31 +2608,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get drive_p_notConfigured => 'Needs operator setup: the Google OAuth client ID isn\'t set yet.';
+  String get drive_p_notConfigured =>
+      'Needs operator setup: the Google OAuth client ID isn\'t set yet.';
 
   @override
-  String get drive_p_unsupported => 'Google Drive import works in a web browser only.';
+  String get drive_p_unsupported =>
+      'Google Drive import works in a web browser only.';
 
   @override
-  String get drive_p_scriptFailed => 'Couldn\'t load Google components. Check your connection and ad blocker.';
+  String get drive_p_scriptFailed =>
+      'Couldn\'t load Google components. Check your connection and ad blocker.';
 
   @override
-  String get drive_p_popupBlocked => 'The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.';
+  String get drive_p_popupBlocked =>
+      'The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.';
 
   @override
-  String get drive_p_popupClosed => 'The sign-in window was closed. Press “Pick again”.';
+  String get drive_p_popupClosed =>
+      'The sign-in window was closed. Press “Pick again”.';
 
   @override
-  String get drive_p_consentDenied => 'Permission wasn\'t granted. On the permission screen, check the Google Drive item.';
+  String get drive_p_consentDenied =>
+      'Permission wasn\'t granted. On the permission screen, check the Google Drive item.';
 
   @override
   String get drive_p_cancelled => 'No files were picked.';
 
   @override
-  String get drive_p_apiDisabled => 'Google Drive API is off for this app. Please tell the operator.';
+  String get drive_p_apiDisabled =>
+      'Google Drive API is off for this app. Please tell the operator.';
 
   @override
-  String get drive_p_noPermission => 'No permission, or it expired. Grant it again.';
+  String get drive_p_noPermission =>
+      'No permission, or it expired. Grant it again.';
 
   @override
   String get drive_p_notFound => 'File not found.';
@@ -2491,7 +2702,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_usersHint => 'See the console or the daily digest';
 
   @override
-  String get admin_statsDenied => 'Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules';
+  String get admin_statsDenied =>
+      'Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules';
 
   @override
   String admin_statsFailed(String error) {
@@ -2502,7 +2714,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_switches => 'Feature switches';
 
   @override
-  String get admin_switchesHint => 'Change them in Firestore app_config/features.';
+  String get admin_switchesHint =>
+      'Change them in Firestore app_config/features.';
 
   @override
   String get admin_switchCollab => 'Collaboration data sharing (collab_data)';
@@ -2546,7 +2759,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_linkActions => 'Workflow runs (GitHub Actions)';
 
   @override
-  String get drive_p_rateLimited => 'Google is limiting requests right now. Wait a minute and pick again.';
+  String get drive_p_rateLimited =>
+      'Google is limiting requests right now. Wait a minute and pick again.';
 
   @override
   String drive_overBudget(int count, String limit) {
@@ -2575,7 +2789,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxo_kind_item => 'Classify each item';
 
   @override
-  String get taxo_kind_item_desc => 'Give each file (image, text, series) a class.';
+  String get taxo_kind_item_desc =>
+      'Give each file (image, text, series) a class.';
 
   @override
   String get taxo_kind_pair => 'Compare pairs';
@@ -2599,7 +2814,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxo_kind_polygon => 'Polygons';
 
   @override
-  String get taxo_kind_polygon_desc => 'Outline objects (instance segmentation).';
+  String get taxo_kind_polygon_desc =>
+      'Outline objects (instance segmentation).';
 
   @override
   String get taxo_kind_point => 'Keypoints';
@@ -2611,13 +2827,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxo_kind_textSpan => 'Text ranges';
 
   @override
-  String get taxo_kind_textSpan_desc => 'Select words in documents (NER, PII…).';
+  String get taxo_kind_textSpan_desc =>
+      'Select words in documents (NER, PII…).';
 
   @override
   String get taxo_kind_timeSpan => 'Time ranges';
 
   @override
-  String get taxo_kind_timeSpan_desc => 'Select a start–end range in a time series (events, anomalies).';
+  String get taxo_kind_timeSpan_desc =>
+      'Select a start–end range in a time series (events, anomalies).';
 
   @override
   String get taxo_classes_exclusive => 'Pick one';
@@ -2629,13 +2847,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxo_classes_binary => 'Present / absent';
 
   @override
-  String get taxo_classes_exclusive_hint => 'Exactly one class per label (multi-class).';
+  String get taxo_classes_exclusive_hint =>
+      'Exactly one class per label (multi-class).';
 
   @override
-  String get taxo_classes_multiLabel_hint => 'Any number of classes at once (multi-label).';
+  String get taxo_classes_multiLabel_hint =>
+      'Any number of classes at once (multi-label).';
 
   @override
-  String get taxo_classes_binary_hint => 'One class; mark where it is (binary).';
+  String get taxo_classes_binary_hint =>
+      'One class; mark where it is (binary).';
 
   @override
   String get taxo_fixed_attrs => 'One class per mark, plus optional tags.';
@@ -2647,17 +2868,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mode_timeSeriesSpan => 'Time-series ranges';
 
   @override
-  String get mode_desc_timeSeriesSpan => 'Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.';
+  String get mode_desc_timeSeriesSpan =>
+      'Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.';
 
   @override
-  String get timeSpan_notSeries => 'This item is not a time series. Time-range labeling works with .csv files.';
+  String get timeSpan_notSeries =>
+      'This item is not a time series. Time-range labeling works with .csv files.';
 
   @override
   String get timeSpan_hint =>
       'Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.';
 
   @override
-  String get timeSpan_inputHintTouch => 'Drag across the chart to mark a range. Tap a range to select it.';
+  String get timeSpan_inputHintTouch =>
+      'Drag across the chart to mark a range. Tap a range to select it.';
 
   @override
   String get timeSpan_delete => 'Delete range';
@@ -2670,7 +2894,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String timeSpan_count(int count) {
-    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count ranges', one: '1 range', zero: 'No ranges yet');
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ranges',
+      one: '1 range',
+      zero: 'No ranges yet',
+    );
     return '$_temp0';
   }
 
@@ -2689,7 +2919,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tags_sectionTitle => 'Tags (optional)';
 
   @override
-  String get tags_sectionHint => 'Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.';
+  String get tags_sectionHint =>
+      'Extra yes/no attributes for each mark, e.g. occluded, truncated, uncertain. A mark has one class and any number of tags.';
 
   @override
   String get tags_inputHint => 'Add tags (comma or Enter)';
@@ -2703,7 +2934,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quality_title => 'Collaboration quality';
 
   @override
-  String get quality_noConflicts => 'No conflicting labels recorded on this device.';
+  String get quality_noConflicts =>
+      'No conflicting labels recorded on this device.';
 
   @override
   String quality_conflictAgreement(int count, String percent) {
@@ -2720,7 +2952,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quality_approval => 'Approved';
 
   @override
-  String get quality_approvalHint => 'Share of this member\'s reviewed labels that were approved';
+  String get quality_approvalHint =>
+      'Share of this member\'s reviewed labels that were approved';
 
   @override
   String get quality_needsFix => 'Needs fix';
@@ -2732,7 +2965,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quality_conflicts => 'Conflicts';
 
   @override
-  String get quality_agreementHint => 'Conflicts this member was part of, and how close the two labels were on average (100% = same)';
+  String get quality_agreementHint =>
+      'Conflicts this member was part of, and how close the two labels were on average (100% = same)';
 
   @override
   String get quality_me => 'Me';
