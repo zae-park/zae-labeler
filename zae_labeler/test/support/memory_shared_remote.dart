@@ -1,0 +1,222 @@
+// test/support/memory_shared_remote.dart
+//
+// 공동 작업 저장소 메모리 구현. 여러 사용자가 같은 [MemorySharedBackend]를 쓰면 서로의 변경이 보입니다.
+// 권한 검사는 firestore.rules와 같은 규칙을 간단히 흉내 냅니다(규칙 자체는 rules_test에서 검증).
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/collab/firestore_shared_remote.dart';
+import 'package:zae_labeler/src/features/collab/shared_project.dart';
+import 'package:zae_labeler/src/features/collab/shared_remote.dart';
+import 'package:zae_labeler/src/features/sync/cloud_sync_remote.dart';
+
+class MemorySharedBackend {
+  /// 프로젝트 문서: owner, roles, names, project, label_buckets
+  final Map<String, Map<String, dynamic>> docs = {};
+  final Map<String, Map<int, Map<String, Map<String, dynamic>>>> buckets = {};
+  final Map<String, Map<String, dynamic>> invites = {};
+
+  /// 'pid/dataId' → 파일 내용
+  final Map<String, Uint8List> files = {};
+  int writes = 0;
+}
+
+class PermissionDenied implements Exception {
+  @override
+  String toString() => 'permission-denied';
+}
+
+class MemorySharedRemote extends SharedProjectsRemote {
+  MemorySharedRemote(this.backend, {required this.uid, required this.userName});
+
+  final MemorySharedBackend backend;
+  @override
+  final String uid;
+  @override
+  final String userName;
+
+  static dynamic _copy(Object? v) => jsonDecode(jsonEncode(v));
+
+  Map<String, dynamic> _doc(String pid) => backend.docs[pid] ?? (throw SharedAccessLost(pid));
+
+  SharedRole? _role(String pid) => SharedRole.parse((backend.docs[pid]?['roles'] as Map?)?[uid]);
+
+  void _need(String pid, bool Function(SharedRole?) ok) {
+    if (!ok(_role(pid))) throw SharedAccessLost(pid);
+  }
+
+  RemoteProject _remote(String pid) {
+    final d = _doc(pid);
+    metas[pid] = SharedProjectMeta.fromDoc(pid, _copy(d))!;
+    return RemoteProject(id: pid, json: _copy(Map<String, dynamic>.from(d['project'] as Map)), buckets: d['label_buckets'] as int? ?? 1);
+  }
+
+  @override
+  Future<List<RemoteProject>> listProjects() async {
+    final ids = [
+      for (final e in backend.docs.entries)
+        if ((e.value['roles'] as Map).containsKey(uid)) e.key,
+    ];
+    listed
+      ..clear()
+      ..addAll(ids);
+    return [for (final id in ids) _remote(id)];
+  }
+
+  @override
+  Future<RemoteProject?> getProject(String projectId) async {
+    _need(projectId, (r) => r != null);
+    return _remote(projectId);
+  }
+
+  @override
+  Future<void> putProject(String projectId, Map<String, dynamic> json, {required int buckets}) async {
+    _need(projectId, (r) => r?.canEdit ?? false);
+    final d = _doc(projectId);
+    d['project'] = _copy(json);
+    d['label_buckets'] = buckets;
+    backend.writes++;
+  }
+
+  @override
+  Future<Map<int, Map<String, Map<String, dynamic>>>> readBucketsRaw(String projectId) async {
+    _need(projectId, (r) => r != null);
+    final src = backend.buckets[projectId] ?? const {};
+    return {for (final e in src.entries) e.key: _labels(_copy(e.value))};
+  }
+
+  static Map<String, Map<String, dynamic>> _labels(Object? v) => {for (final e in (v as Map).entries) '${e.key}': Map<String, dynamic>.from(e.value as Map)};
+
+  @override
+  Future<void> writeBucketsRaw(String projectId, Map<int, Map<String, Map<String, dynamic>>> next, Iterable<int> delete) async {
+    _need(projectId, (r) => r?.canEdit ?? false);
+    final store = backend.buckets.putIfAbsent(projectId, () => {});
+    next.forEach((i, labels) {
+      if (labels.isEmpty) {
+        store.remove(i);
+      } else {
+        store[i] = _labels(_copy(labels));
+      }
+      backend.writes++;
+    });
+    for (final i in delete) {
+      store.remove(i);
+      backend.writes++;
+    }
+  }
+
+  @override
+  Future<void> uploadData(String projectId, String dataId, Uint8List bytes, {String? mimeType}) async {
+    _need(projectId, (r) => r?.canEdit ?? false);
+    backend.files['$projectId/$dataId'] = Uint8List.fromList(bytes);
+    (_doc(projectId).putIfAbsent('data_files', () => <String, dynamic>{}) as Map)[dataId] = bytes.length;
+    backend.writes++;
+    _remote(projectId);
+  }
+
+  @override
+  Future<Uint8List?> downloadData(String projectId, String dataId) async {
+    _need(projectId, (r) => r != null);
+    return backend.files['$projectId/$dataId'];
+  }
+
+  @override
+  Future<SharedProjectMeta> share(Project project, Map<String, dynamic> projectJson) async {
+    backend.docs[project.id] = {
+      'owner': uid,
+      'roles': {uid: 'owner'},
+      'names': {uid: userName},
+      'project': _copy(projectJson),
+      'label_buckets': 1,
+    };
+    listed.add(project.id);
+    return metas[project.id] = SharedProjectMeta.fromDoc(project.id, _copy(backend.docs[project.id]!))!;
+  }
+
+  @override
+  Future<void> endSharing(String projectId) async {
+    _need(projectId, (r) => r == SharedRole.owner);
+    await revokeInvites(projectId);
+    backend.docs.remove(projectId);
+    backend.buckets.remove(projectId);
+    backend.files.removeWhere((k, _) => k.startsWith('$projectId/'));
+    metas.remove(projectId);
+    listed.remove(projectId);
+  }
+
+  @override
+  Future<void> leave(String projectId) async {
+    final d = backend.docs[projectId];
+    if (d != null) {
+      (d['roles'] as Map).remove(uid);
+      (d['names'] as Map).remove(uid);
+    }
+    metas.remove(projectId);
+    listed.remove(projectId);
+  }
+
+  @override
+  Future<void> setRole(String projectId, String memberUid, SharedRole role) async {
+    _need(projectId, (r) => r == SharedRole.owner);
+    (_doc(projectId)['roles'] as Map)[memberUid] = role.name;
+    _remote(projectId);
+  }
+
+  @override
+  Future<void> removeMember(String projectId, String memberUid) async {
+    _need(projectId, (r) => r == SharedRole.owner);
+    (_doc(projectId)['roles'] as Map).remove(memberUid);
+    (_doc(projectId)['names'] as Map).remove(memberUid);
+    _remote(projectId);
+  }
+
+  @override
+  Future<String> createInvite(String projectId, String projectName, SharedRole role, {Duration valid = const Duration(days: 7)}) async {
+    _need(projectId, (r) => r == SharedRole.owner);
+    final code = FirestoreSharedRemote.newCode();
+    backend.invites[code] = {
+      'project': projectId,
+      'project_name': projectName,
+      'role': role.name,
+      'created_by': uid,
+      'created_by_name': userName,
+      'expires_at': DateTime.now().add(valid).toIso8601String(),
+    };
+    return code;
+  }
+
+  @override
+  Future<void> revokeInvites(String projectId) async {
+    backend.invites.removeWhere((_, v) => v['created_by'] == uid && v['project'] == projectId);
+  }
+
+  @override
+  Future<InviteInfo?> lookupInvite(String code) async {
+    final d = backend.invites[code];
+    if (d == null) return null;
+    return InviteInfo(
+      code: code,
+      projectId: d['project'] as String,
+      projectName: d['project_name'] as String,
+      role: SharedRole.parse(d['role'])!,
+      createdByName: d['created_by_name'] as String,
+      expiresAt: DateTime.parse(d['expires_at'] as String),
+    );
+  }
+
+  @override
+  Future<SharedProjectMeta?> join(InviteInfo invite) async {
+    final d = backend.invites[invite.code];
+    final doc = backend.docs[invite.projectId];
+    if (d == null || doc == null || d['project'] != invite.projectId || DateTime.parse(d['expires_at'] as String).isBefore(DateTime.now())) {
+      throw PermissionDenied();
+    }
+    if (_role(invite.projectId) != null) throw PermissionDenied();
+    (doc['roles'] as Map)[uid] = d['role'];
+    (doc['names'] as Map)[uid] = userName;
+    listed.add(invite.projectId);
+    _remote(invite.projectId);
+    return metas[invite.projectId];
+  }
+}

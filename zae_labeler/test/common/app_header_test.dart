@@ -32,13 +32,13 @@ void main() {
           home: Scaffold(
             appBar: AppHeader(
               title: 'Actions Test',
-              actions: [IconButton(icon: const Icon(Icons.search), onPressed: () {})],
+              actions: [IconButton(icon: const Icon(Icons.search_rounded), onPressed: () {})],
             ),
           ),
         ),
       );
 
-      expect(find.byIcon(Icons.search), findsOneWidget);
+      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
     });
 
     test('has correct preferred size', () {

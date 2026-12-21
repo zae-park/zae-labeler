@@ -69,8 +69,8 @@ class _SegQuickMenu extends StatelessWidget {
                 Row(
                   children: [
                     toolButton(SegTool.brush, Icons.brush_outlined, l.segmentation_toolBrush),
-                    toolButton(SegTool.fill, Icons.format_color_fill, l.segmentation_toolFill),
-                    toolButton(SegTool.edge, Icons.gesture, l.segmentation_toolEdge),
+                    toolButton(SegTool.fill, Icons.format_color_fill_rounded, l.segmentation_toolFill),
+                    toolButton(SegTool.edge, Icons.gesture_rounded, l.segmentation_toolEdge),
                   ],
                 ),
                 const Divider(height: 20),
@@ -93,7 +93,7 @@ class _SegQuickMenu extends StatelessWidget {
                     FilterChip(
                       key: const Key('quick-eraser'),
                       visualDensity: VisualDensity.compact,
-                      avatar: const Icon(Icons.auto_fix_normal, size: 18),
+                      avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
                       label: Text(l.segmentation_eraser),
                       selected: vm.isErasing,
                       onSelected: (v) {
@@ -122,8 +122,8 @@ class _SegQuickMenu extends StatelessWidget {
                 ],
                 Row(
                   children: [
-                    IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
-                    IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
+                    IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
+                    IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
                     const Spacer(),
                     TextButton(onPressed: close, child: Text(l.common_close)),
                   ],

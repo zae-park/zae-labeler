@@ -1,6 +1,7 @@
 // lib/src/features/label/ui/widgets/item_browser.dart
 import 'dart:typed_data';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
@@ -10,8 +11,11 @@ import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.d
 import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
 
+import '../../../collab/label_conflicts.dart';
+import '../../../review/providers/review_providers.dart';
+
 /// 항목 찾기 필터
-enum ItemFilter { all, incomplete, warning, complete }
+enum ItemFilter { all, incomplete, warning, complete, conflict }
 
 /// 데스크톱: 가운데 대화상자로 항목 찾기를 엽니다.
 Future<void> showItemBrowserDialog(BuildContext context, LabelingViewModel vm) {
@@ -84,25 +88,69 @@ class _ItemBrowserState extends State<ItemBrowser> {
     super.dispose();
   }
 
+  /// 검수 메모(수정 필요 메모·AI 제안 에이전트 이름). 앱 밖(테스트 등)에서는 비어 있습니다.
+  Map<String, String> _notes = const {};
+
+  void _readNotes(BuildContext context) {
+    try {
+      final project = ProviderScope.containerOf(context, listen: false).read(projectByIdProvider(vm.project.id));
+      _notes = {
+        for (final e in (project ?? vm.project).review.marks.entries)
+          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+      };
+    } catch (_) {
+      _notes = {
+        for (final e in vm.project.review.marks.entries)
+          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+      };
+    }
+  }
+
+  /// 공동 작업 라벨 충돌이 있는 항목 id. 앱 밖(테스트 등)에서는 비어 있습니다.
+  Set<String> _conflicts = const {};
+
+  void _readConflicts(BuildContext context) {
+    try {
+      _conflicts = ProviderScope.containerOf(context, listen: false).read(projectConflictsProvider(vm.project.id)).keys.toSet();
+    } catch (_) {
+      _conflicts = const {};
+    }
+  }
+
+  bool _conflictAt(int i) => _conflicts.isNotEmpty && _conflicts.contains(vm.itemIdAt(i));
+
+  /// 검색어가 이름이 아니라 메모에 맞았으면 그 메모.
+  String? _noteMatch(int i) {
+    final q = _query.text.trim().toLowerCase();
+    if (q.isEmpty || _notes.isEmpty) return null;
+    if (vm.itemNameAt(i).toLowerCase().contains(q)) return null;
+    final note = _notes[vm.itemIdAt(i)];
+    return note != null && note.toLowerCase().contains(q) ? note : null;
+  }
+
   bool get _hasThumbnails => vm.totalCount > 0 && vm.thumbnailInfoAt(0) != null;
 
-  bool _matchesFilter(LabelStatus s) => switch (_filter) {
-    ItemFilter.all => true,
-    ItemFilter.incomplete => s != LabelStatus.complete,
-    ItemFilter.warning => s == LabelStatus.warning,
-    ItemFilter.complete => s == LabelStatus.complete,
-  };
+  bool _matches(int i) {
+    final s = vm.statusAt(i);
+    return switch (_filter) {
+      ItemFilter.all => true,
+      ItemFilter.incomplete => s != LabelStatus.complete,
+      ItemFilter.warning => s == LabelStatus.warning,
+      ItemFilter.complete => s == LabelStatus.complete,
+      ItemFilter.conflict => _conflictAt(i),
+    };
+  }
 
   /// 조건에 맞는 항목 번호(0부터). 숫자를 입력하면 그 번호 항목도 맨 앞에 넣습니다.
   List<int> _results() {
     final q = _query.text.trim().toLowerCase();
     final number = int.tryParse(q);
     final out = <int>[];
-    if (number != null && number >= 1 && number <= vm.totalCount && _matchesFilter(vm.statusAt(number - 1))) out.add(number - 1);
+    if (number != null && number >= 1 && number <= vm.totalCount && _matches(number - 1)) out.add(number - 1);
     for (var i = 0; i < vm.totalCount; i++) {
       if (number != null && i == number - 1) continue;
-      if (!_matchesFilter(vm.statusAt(i))) continue;
-      if (q.isNotEmpty && !vm.itemNameAt(i).toLowerCase().contains(q)) continue;
+      if (!_matches(i)) continue;
+      if (q.isNotEmpty && !vm.itemNameAt(i).toLowerCase().contains(q) && !(_notes[vm.itemIdAt(i)]?.toLowerCase().contains(q) ?? false)) continue;
       out.add(i);
     }
     return out;
@@ -113,6 +161,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
     ItemFilter.incomplete => vm.totalCount - vm.completeCount,
     ItemFilter.warning => vm.warningCount,
     ItemFilter.complete => vm.completeCount,
+    ItemFilter.conflict => [for (var i = 0; i < vm.totalCount; i++) i].where(_conflictAt).length,
   };
 
   String _filterLabel(AppLocalizations loc, ItemFilter f) => switch (f) {
@@ -120,6 +169,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
     ItemFilter.incomplete => loc.status_incomplete,
     ItemFilter.warning => loc.status_warning,
     ItemFilter.complete => loc.status_complete,
+    ItemFilter.conflict => loc.itemBrowser_conflict,
   };
 
   /// 처음 열 때 현재 항목이 보이도록 스크롤 위치를 정합니다.
@@ -146,6 +196,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
     return ListenableBuilder(
       listenable: vm,
       builder: (context, _) {
+        _readNotes(context);
+        _readConflicts(context);
+        if (_filter == ItemFilter.conflict && _conflicts.isEmpty) _filter = ItemFilter.all;
         final results = _results();
         return Column(
           mainAxisSize: MainAxisSize.max,
@@ -172,7 +225,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
                       }),
                     ),
                   if (widget.onClose != null)
-                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(Icons.close), onPressed: widget.onClose),
+                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(Icons.close_rounded), onPressed: widget.onClose),
                 ],
               ),
             ),
@@ -186,9 +239,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
                 textInputAction: TextInputAction.go,
                 decoration: InputDecoration(
                   isDense: true,
-                  prefixIcon: const Icon(Icons.search),
+                  prefixIcon: const Icon(Icons.search_rounded),
                   hintText: loc.itemBrowser_search,
-                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(Icons.clear), onPressed: _query.clear),
+                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(Icons.clear_rounded), onPressed: _query.clear),
                 ),
                 onChanged: (_) => _resetScroll(),
                 onSubmitted: (_) {
@@ -202,19 +255,20 @@ class _ItemBrowserState extends State<ItemBrowser> {
               child: Row(
                 children: [
                   for (final f in ItemFilter.values)
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: ChoiceChip(
-                        key: ValueKey('item-filter-${f.name}'),
-                        label: Text('${_filterLabel(loc, f)} ${_countFor(f)}'),
-                        selected: _filter == f,
-                        onSelected: (_) => setState(() {
-                          _filter = f;
-                          _resetScroll();
-                          _refocusSearch();
-                        }),
+                    if (f != ItemFilter.conflict || _conflicts.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ChoiceChip(
+                          key: ValueKey('item-filter-${f.name}'),
+                          label: Text('${_filterLabel(loc, f)} ${_countFor(f)}'),
+                          selected: _filter == f,
+                          onSelected: (_) => setState(() {
+                            _filter = f;
+                            _resetScroll();
+                            _refocusSearch();
+                          }),
+                        ),
                       ),
-                    ),
                 ],
               ),
             ),
@@ -249,8 +303,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemRow(
           key: ValueKey('item-row-$i'),
           index: i,
-          name: vm.itemNameAt(i),
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
+          conflict: _conflictAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
           loader: vm.dataManager.thumbnails,
@@ -272,8 +327,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemTile(
           key: ValueKey('item-tile-$i'),
           index: i,
-          name: vm.itemNameAt(i),
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
+          conflict: _conflictAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
           loader: vm.dataManager.thumbnails,
@@ -297,6 +353,7 @@ class _ItemRow extends StatelessWidget {
   final int index;
   final String name;
   final LabelStatus status;
+  final bool conflict;
   final bool current;
   final DataInfo? thumbnail;
   final ThumbnailLoader loader;
@@ -307,6 +364,7 @@ class _ItemRow extends StatelessWidget {
     required this.index,
     required this.name,
     required this.status,
+    this.conflict = false,
     required this.current,
     required this.thumbnail,
     required this.loader,
@@ -348,6 +406,7 @@ class _ItemRow extends StatelessWidget {
                 child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
               ),
               const SizedBox(width: 8),
+              if (conflict) ...[Icon(Icons.call_split_rounded, key: ValueKey('item-conflict-$index'), size: 16, color: scheme.error), const SizedBox(width: 6)],
               Container(
                 width: 10,
                 height: 10,
@@ -365,6 +424,7 @@ class _ItemTile extends StatelessWidget {
   final int index;
   final String name;
   final LabelStatus status;
+  final bool conflict;
   final bool current;
   final DataInfo? thumbnail;
   final ThumbnailLoader loader;
@@ -375,6 +435,7 @@ class _ItemTile extends StatelessWidget {
     required this.index,
     required this.name,
     required this.status,
+    this.conflict = false,
     required this.current,
     required this.thumbnail,
     required this.loader,
@@ -414,6 +475,16 @@ class _ItemTile extends StatelessWidget {
                     child: Text('${index + 1}', style: theme.textTheme.labelSmall),
                   ),
                 ),
+                if (conflict)
+                  Positioned(
+                    right: 4,
+                    top: 4,
+                    child: CircleAvatar(
+                      radius: 10,
+                      backgroundColor: scheme.errorContainer,
+                      child: Icon(Icons.call_split_rounded, size: 14, color: scheme.onErrorContainer),
+                    ),
+                  ),
               ],
             ),
           ),

@@ -1443,7 +1443,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemBrowser_open => '항목 찾기';
 
   @override
-  String get itemBrowser_search => '파일 이름 또는 번호';
+  String get itemBrowser_search => '파일 이름·번호·메모';
 
   @override
   String get itemBrowser_all => '전체';
@@ -1612,4 +1612,1050 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get textSpan_inputHintTouch =>
       '단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.';
+
+  @override
+  String get review_keyboardHint =>
+      '↑↓ / J K: 이동 · Enter: 열기 · A: 확인 · F: 수정 필요';
+
+  @override
+  String get review_swipeHint => '오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요';
+
+  @override
+  String get configPage_changeMode => '다른 모드로 바꾸기';
+
+  @override
+  String get configPage_hideModes => '다른 모드 접기';
+
+  @override
+  String get configPage_submitShortcut => 'Ctrl/⌘+Enter';
+
+  @override
+  String get agent_heroOff => '연결이 꺼져 있습니다';
+
+  @override
+  String get agent_heroOffDesc => '켜면 이 탭이 이 컴퓨터의 에이전트 앱과 연결됩니다.';
+
+  @override
+  String get agent_heroWaiting => '에이전트 앱을 기다리는 중';
+
+  @override
+  String get agent_heroWaitingDesc =>
+      '아래에서 쓰는 앱에 zae-labeler를 추가하고 앱을 켜 두면 자동으로 연결됩니다.';
+
+  @override
+  String get agent_heroConnectedDesc =>
+      '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
+
+  @override
+  String get agent_turnOn => '연결 켜기';
+
+  @override
+  String get agent_turnOff => '연결 끄기';
+
+  @override
+  String get agent_pickApp => '1. 쓰는 에이전트 앱 고르기';
+
+  @override
+  String get agent_pickAppHint => '고른 앱에 zae-labeler를 한 번만 추가하면 됩니다.';
+
+  @override
+  String get agent_stepsDesktop => '확장을 받아 파일을 열고, Claude Desktop에서 설치를 누르세요.';
+
+  @override
+  String get agent_stepsTerminal => '터미널에 붙여넣고 실행하세요.';
+
+  @override
+  String get agent_withSkill => '라벨링 작업 지침(스킬)도 함께 설치';
+
+  @override
+  String get agent_afterAdd => '추가한 뒤 필요하면 앱을 다시 시작하세요. 위 상태가 \"연결됨\"으로 바뀝니다.';
+
+  @override
+  String get agent_noNodeNeeded => '다른 설치는 필요 없습니다.';
+
+  @override
+  String get projectList_searchHint => '이름·파일·클래스·작업자·메모로 찾기';
+
+  @override
+  String projectList_matchClass(String names) {
+    return '클래스: $names';
+  }
+
+  @override
+  String projectList_matchFile(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '파일 $count개: $name 등',
+      one: '파일: $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectList_matchActor(String names) {
+    return '작업자: $names';
+  }
+
+  @override
+  String get classSuggest_addDataFirst => '데이터를 먼저 넣으면 폴더·파일 이름에서 클래스를 찾아 드려요.';
+
+  @override
+  String get classSuggest_fromFolders => '폴더 이름에서 찾은 클래스';
+
+  @override
+  String get classSuggest_fromFileNames => '파일 이름에서 찾은 클래스';
+
+  @override
+  String get classSuggest_useAll => '모두 쓰기';
+
+  @override
+  String get collab_title => '공동 작업';
+
+  @override
+  String get collab_roleOwner => '소유자';
+
+  @override
+  String get collab_roleEditor => '편집';
+
+  @override
+  String get collab_roleViewer => '보기';
+
+  @override
+  String collab_failed(String error) {
+    return '공동 작업 처리 실패: $error';
+  }
+
+  @override
+  String get collab_started => '공동 작업을 시작했어요. 초대 링크를 만들어 보내 보세요.';
+
+  @override
+  String get collab_linkCopied => '초대 링크를 복사했어요';
+
+  @override
+  String get collab_linksRevoked => '초대 링크를 모두 끊었어요';
+
+  @override
+  String get collab_end => '공동 작업 끝내기';
+
+  @override
+  String get collab_endConfirm =>
+      '모든 멤버가 이 프로젝트에 더는 접근할 수 없게 됩니다. 내 기기의 프로젝트와 라벨은 개인 프로젝트로 남아요.';
+
+  @override
+  String get collab_leave => '프로젝트에서 나가기';
+
+  @override
+  String collab_leaveConfirm(String name) {
+    return '\"$name\"에서 나가면 이 기기에서도 프로젝트가 지워집니다. 다시 들어오려면 초대가 필요해요.';
+  }
+
+  @override
+  String get collab_remove => '내보내기';
+
+  @override
+  String collab_removeConfirm(String name) {
+    return '$name님을 이 프로젝트에서 내보낼까요?';
+  }
+
+  @override
+  String get collab_needSignIn =>
+      '공동 작업은 로그인해야 쓸 수 있어요. 별도 서버 없이, 로그인에 쓰는 클라우드에 라벨이 함께 저장돼요.';
+
+  @override
+  String get collab_signIn => '로그인';
+
+  @override
+  String get collab_introTogether =>
+      '같은 프로젝트를 여러 사람이 나눠서 라벨링해요. 초대 링크로 편집 또는 보기 권한을 줄 수 있어요.';
+
+  @override
+  String get collab_introMerge =>
+      '라벨은 저절로 합쳐져요. 두 사람이 같은 항목을 서로 다르게 고치면 충돌로 표시되고, 어느 라벨을 남길지 고를 수 있어요.';
+
+  @override
+  String get collab_introData =>
+      '소유자·편집자가 데이터 파일을 공동 작업 공간에 올리면 멤버가 받을 수 있어요(무료 범위: 파일당 50MB, 프로젝트당 1GB). URL 데이터는 그대로 보여요.';
+
+  @override
+  String get collab_start => '공동 작업 시작';
+
+  @override
+  String collab_members(int count) {
+    return '멤버 $count명';
+  }
+
+  @override
+  String collab_me(String name) {
+    return '$name (나)';
+  }
+
+  @override
+  String collab_labelCount(int count) {
+    return '라벨 $count개';
+  }
+
+  @override
+  String get collab_invite => '초대';
+
+  @override
+  String get collab_inviteHint =>
+      '링크를 받은 사람이 로그인하고 열면 고른 권한으로 참여해요. 링크는 7일 동안 쓸 수 있어요.';
+
+  @override
+  String get collab_createLink => '초대 링크 만들기';
+
+  @override
+  String get collab_copy => '복사';
+
+  @override
+  String get collab_linkValid =>
+      '7일 동안 유효 · 받은 사람은 누구나 참여할 수 있으니 필요한 사람에게만 보내세요.';
+
+  @override
+  String get collab_revokeLinks => '초대 링크 모두 끊기';
+
+  @override
+  String get collab_viewerNote =>
+      '보기 권한이에요. 라벨을 볼 수는 있지만 이 기기에서 고친 라벨은 공유되지 않아요.';
+
+  @override
+  String get collab_joinTitle => '공동 작업 참여';
+
+  @override
+  String get collab_joinNeedSignIn =>
+      '초대를 받으려면 먼저 로그인해야 해요. 로그인하면 이어서 참여할 수 있어요.';
+
+  @override
+  String get collab_joinField => '초대 링크 또는 코드';
+
+  @override
+  String get collab_inviteInvalid => '초대 링크가 올바르지 않거나 이미 끊긴 링크예요.';
+
+  @override
+  String get collab_inviteExpired => '초대 링크가 만료됐어요. 새 링크를 받아 주세요.';
+
+  @override
+  String get collab_alreadyMember => '이미 참여한 프로젝트예요.';
+
+  @override
+  String collab_joinBody(String inviter, String role) {
+    return '$inviter님이 $role 권한으로 초대했어요. 참여하면 프로젝트와 라벨을 받아 와요.';
+  }
+
+  @override
+  String get collab_join => '참여하기';
+
+  @override
+  String collab_joined(String name) {
+    return '\"$name\" 프로젝트에 참여했어요';
+  }
+
+  @override
+  String get collab_menu => '공동 작업';
+
+  @override
+  String get collab_joinMenu => '초대로 참여';
+
+  @override
+  String collab_badge(int count) {
+    return '$count명';
+  }
+
+  @override
+  String get collab_viewOnly => '보기 전용';
+
+  @override
+  String get collab_deleteShared =>
+      '모든 멤버에게서 프로젝트가 지워집니다. 공동 작업을 끝내고 내 기기에만 남기려면 \'공동 작업 끝내기\'를 쓰세요.';
+
+  @override
+  String get data_relink => '같은 파일 다시 연결';
+
+  @override
+  String get data_relinkHint => '다른 기기나 공동 작업 멤버가 넣은 파일을 이 기기의 같은 이름 파일과 연결해요.';
+
+  @override
+  String data_relinked(int count) {
+    return '파일 $count개를 다시 연결했어요';
+  }
+
+  @override
+  String projectList_matchNote(int count, String note, String item) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '메모 $count개: \"$note\" ($item) 등',
+      one: '메모: \"$note\" ($item)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemBrowser_matchNote(String note) {
+    return '메모: $note';
+  }
+
+  @override
+  String get collab_signInRequired => '로그인 필요';
+
+  @override
+  String get collabSetup_title => '공동 작업 시작 준비';
+
+  @override
+  String get collabSetup_intro => '받은 프로젝트를 이 기기에서 작업할 수 있게 준비해요.';
+
+  @override
+  String get collabSetup_ownerIntro =>
+      '멤버가 작업할 수 있게 데이터를 올리고, 이 기기에서 쓸 수 있는 데이터를 확인해요.';
+
+  @override
+  String get collabSetup_stepProject => '프로젝트 받음';
+
+  @override
+  String collabSetup_stepLabels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '라벨 $count개 받음',
+      zero: '아직 라벨 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_stepData => '데이터 연결';
+
+  @override
+  String collabSetup_dataReady(int ready, int total) {
+    return '$total개 중 $ready개 준비됨';
+  }
+
+  @override
+  String get collabSetup_scanning => '데이터 확인 중…';
+
+  @override
+  String collabSetup_srcLocal(int count) {
+    return '이 기기 $count';
+  }
+
+  @override
+  String collabSetup_srcUrl(int count) {
+    return '인터넷 주소 $count';
+  }
+
+  @override
+  String collabSetup_srcCloud(int count) {
+    return '받을 수 있음 $count';
+  }
+
+  @override
+  String collabSetup_srcFolder(int count) {
+    return '폴더 연결 필요 $count';
+  }
+
+  @override
+  String collabSetup_srcMissing(int count) {
+    return '아직 공유 안 됨 $count';
+  }
+
+  @override
+  String get collabSetup_downloadAll => '모두 받기';
+
+  @override
+  String get collabSetup_upload => '데이터 올리기';
+
+  @override
+  String collabSetup_uploadHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 기기에 있는 $count개를 아직 올리지 않았어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_usage(String used, String limit) {
+    return '올린 데이터 $used / $limit';
+  }
+
+  @override
+  String get collabSetup_linkFiles => '같은 파일 연결';
+
+  @override
+  String get collabSetup_linkFolder => '폴더 연결';
+
+  @override
+  String get collabSetup_missingHint =>
+      '소유자나 편집자가 올리면 받을 수 있어요. 같은 파일을 가지고 있다면 직접 연결하세요.';
+
+  @override
+  String collabSetup_progress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String collabSetup_uploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개를 올렸어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed) {
+    return '건너뜀: 너무 큼 $tooLarge, 용량 초과 $overQuota, 읽기 실패 $failed';
+  }
+
+  @override
+  String collabSetup_downloaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개를 받았어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_linked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개를 연결했어요',
+      zero: '이름이 같은 파일이 없어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_storageFailed =>
+      '공동 작업 저장소에 연결하지 못했어요. 프로젝트 소유자가 Firebase Storage를 켜야 할 수 있어요.';
+
+  @override
+  String get collabSetup_stepImport => '이전 작업 가져오기 (선택)';
+
+  @override
+  String get collabSetup_importHint =>
+      '같은 데이터로 혼자 하던 프로젝트가 있다면, 파일 이름이 같은 항목의 라벨을 가져와요. 더 새로운 라벨만 덮어써요.';
+
+  @override
+  String get collabSetup_importFrom => '가져올 프로젝트';
+
+  @override
+  String get collabSetup_import => '가져오기';
+
+  @override
+  String collabSetup_imported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '라벨 $count개를 가져왔어요',
+      zero: '가져올 라벨이 없어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_noCandidates => '같은 종류의 개인 프로젝트가 없어요';
+
+  @override
+  String get collabSetup_viewerImport => '보기 권한은 라벨을 가져올 수 없어요.';
+
+  @override
+  String get collabSetup_done => '완료';
+
+  @override
+  String get collabSetup_later => '나중에';
+
+  @override
+  String get collabSetup_resume => '시작 준비 이어서 하기';
+
+  @override
+  String get collabSetup_open => '데이터 연결 상태';
+
+  @override
+  String conflict_body(String name) {
+    return '$name님이 이 항목을 다르게 라벨링했어요.';
+  }
+
+  @override
+  String get conflict_someone => '다른 멤버';
+
+  @override
+  String get conflict_showingMine => '지금은 내 라벨이 보여요';
+
+  @override
+  String get conflict_showingTheirs => '지금은 상대 라벨이 보여요';
+
+  @override
+  String conflict_values(String mine, String theirs) {
+    return '내 라벨: $mine · 상대: $theirs';
+  }
+
+  @override
+  String get conflict_keepMine => '내 라벨 유지';
+
+  @override
+  String get conflict_takeTheirs => '상대 라벨로';
+
+  @override
+  String get conflict_resolved => '충돌을 정리했어요';
+
+  @override
+  String get itemBrowser_conflict => '충돌';
+
+  @override
+  String projectList_conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '충돌 $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collab_introDataSoon =>
+      '데이터 파일 공유는 아직 준비 중이에요. URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요. 시작 준비 화면에서 파일 공유를 요청할 수 있어요.';
+
+  @override
+  String get collabSetup_dataSoon => '데이터 파일 공유는 준비 중이에요';
+
+  @override
+  String get collabSetup_dataSoonHint =>
+      '지금은 URL 데이터를 쓰거나, 멤버가 각자 같은 파일을 연결해 주세요. 파일 공유가 필요하면 알려 주세요.';
+
+  @override
+  String get featureRequest_button => '이 기능 요청하기';
+
+  @override
+  String get featureRequest_privacy => '요청하면 이름과 이메일이 운영자에게 전달돼요.';
+
+  @override
+  String get featureRequest_sent => '요청을 보냈어요. 고마워요!';
+
+  @override
+  String get featureRequest_already => '요청했어요';
+
+  @override
+  String get featureRequest_title => '기능 요청';
+
+  @override
+  String get featureRequest_none => '아직 요청이 없어요.';
+
+  @override
+  String get featureRequest_howTo =>
+      '파일 공유를 켜려면: Blaze 요금제 전환 → 규칙 배포 → app_config/features의 collab_data를 true로.';
+
+  @override
+  String get featureRequest_collabData => '데이터 파일 공유';
+
+  @override
+  String get featureRequest_copyEmail => '이메일 복사';
+
+  @override
+  String get featureRequest_dismiss => '처리 완료';
+
+  @override
+  String get data_addBucket => '클라우드 저장소';
+
+  @override
+  String get data_addBucketHint =>
+      'Amazon S3·Google Cloud Storage·NAS(S3 호환) 폴더를 연결해요';
+
+  @override
+  String get data_checkUrls => 'URL 데이터 점검';
+
+  @override
+  String get bucket_title => '클라우드 저장소 연결';
+
+  @override
+  String get bucket_checkTitle => 'URL 데이터 점검';
+
+  @override
+  String get bucket_kindS3 => 'Amazon S3';
+
+  @override
+  String get bucket_kindGcs => 'Google Cloud';
+
+  @override
+  String get bucket_kindNas => 'NAS·기타';
+
+  @override
+  String get bucket_inputLabel => '버킷 주소 또는 파일 주소 목록';
+
+  @override
+  String get bucket_inputHint =>
+      '콘솔 주소를 그대로 붙여 넣어도 돼요. 비공개 버킷은 서명된 주소 목록을 붙여 넣으세요.';
+
+  @override
+  String get bucket_nasHint =>
+      '브라우저는 SMB·NFS 공유 폴더를 직접 열 수 없어요. NAS 폴더가 이 컴퓨터에 연결돼 있다면 폴더로 연결하세요. 아니면 NAS의 S3 호환 기능을 켜고 그 주소를 넣으세요.';
+
+  @override
+  String get bucket_paste => '붙여넣고 점검';
+
+  @override
+  String get bucket_check => '점검';
+
+  @override
+  String get bucket_recheck => '다시 점검';
+
+  @override
+  String bucket_import(int count) {
+    return '$count개 가져오기';
+  }
+
+  @override
+  String bucket_progress(int done, int total) {
+    return '$total단계 중 $done단계 통과';
+  }
+
+  @override
+  String get bucket_step_address => '주소 확인';
+
+  @override
+  String get bucket_step_list => '파일 목록 읽기';
+
+  @override
+  String get bucket_step_files => '파일 형식';
+
+  @override
+  String get bucket_step_download => '브라우저에서 내려받기';
+
+  @override
+  String get bucket_step_expiry => '주소 만료';
+
+  @override
+  String get bucket_waiting => '앞 단계가 끝나면 확인해요';
+
+  @override
+  String get bucket_running => '확인하는 중…';
+
+  @override
+  String bucket_ok_urls(int count) {
+    return '파일 주소 $count개';
+  }
+
+  @override
+  String bucket_ok_list(int count) {
+    return '파일 $count개를 찾았어요';
+  }
+
+  @override
+  String bucket_ok_files(int count) {
+    return '가져올 수 있는 파일 $count개';
+  }
+
+  @override
+  String get bucket_ok_download => '이 브라우저에서 파일을 읽을 수 있어요';
+
+  @override
+  String bucket_ok_expiry(String date) {
+    return '$date까지 쓸 수 있어요';
+  }
+
+  @override
+  String get bucket_skip_list => '파일 주소를 직접 넣어 건너뛰었어요';
+
+  @override
+  String get bucket_skip_expiry => '만료 없음(공개 주소)';
+
+  @override
+  String get bucket_p_badAddress =>
+      '주소를 알아볼 수 없어요. s3://버킷/폴더, gs://버킷/폴더, 콘솔 주소 또는 파일 주소를 넣어 주세요.';
+
+  @override
+  String get bucket_p_blocked =>
+      '서버는 응답했지만 브라우저가 읽지 못했어요. 이 앱 주소에 대한 CORS 허용이 없거나 버킷 이름이 틀렸어요.';
+
+  @override
+  String get bucket_p_unreachable =>
+      '서버에 닿지 않아요. 주소와 인터넷 연결을 확인하세요. NAS라면 HTTPS로 접속할 수 있어야 해요.';
+
+  @override
+  String get bucket_p_denied => '권한이 없어요(비공개 버킷). 공개로 열거나 서명된 주소를 만들어 주세요.';
+
+  @override
+  String get bucket_p_notFound => '버킷이나 파일을 찾지 못했어요. 이름을 확인하세요.';
+
+  @override
+  String get bucket_p_wrongRegion => '버킷이 다른 리전에 있어요. 리전을 골라 주세요.';
+
+  @override
+  String bucket_p_httpError(int status) {
+    return '서버 오류(HTTP $status)';
+  }
+
+  @override
+  String get bucket_p_badResponse => '목록 응답을 읽지 못했어요. S3 호환 저장소인지 확인하세요.';
+
+  @override
+  String bucket_p_noFiles(int count) {
+    return '$count개 중 지원하는 형식(이미지·CSV·JSON·텍스트)의 파일이 없어요.';
+  }
+
+  @override
+  String bucket_p_unsupported(int count, int skipped) {
+    return '가져올 파일 $count개 · 지원하지 않는 형식 $skipped개는 건너뛰어요';
+  }
+
+  @override
+  String bucket_p_truncated(int count) {
+    return '파일이 너무 많아 앞의 $count개만 가져와요. 폴더를 좁혀 보세요.';
+  }
+
+  @override
+  String get bucket_p_expired => '주소가 만료됐어요. 서명된 주소를 새로 만들어 주세요.';
+
+  @override
+  String bucket_p_expiresSoon(String date) {
+    return '$date에 만료돼요. 오래 쓰려면 폴더를 공개로 열거나 기간을 늘려 다시 만드세요.';
+  }
+
+  @override
+  String get bucket_fix_publicWarn => '이 버킷(폴더)의 파일을 주소를 아는 누구나 볼 수 있게 돼요.';
+
+  @override
+  String get bucket_fix_signedHint =>
+      '실행 결과를 모두 복사한 뒤 \'붙여넣고 점검\'을 누르세요. 최대 7일 동안 쓸 수 있어요.';
+
+  @override
+  String get bucket_fix_gcsSignedHint =>
+      'GCS는 서비스 계정이 필요해요. 명령의 SERVICE_ACCOUNT_EMAIL을 바꿔 실행하세요.';
+
+  @override
+  String get bucket_fix_corsHint => '버킷의 기존 CORS 설정을 덮어써요.';
+
+  @override
+  String get bucket_fix_region => '리전';
+
+  @override
+  String get bucket_fix_folder => '연결된 폴더로 가져오기';
+
+  @override
+  String get bucket_fix_console => '콘솔 권한 화면 열기';
+
+  @override
+  String get bucket_fix_showCommand => '명령 보기';
+
+  @override
+  String get bucket_copied =>
+      '복사했어요. 열린 터미널(CloudShell)에 붙여 넣고 Enter를 누른 뒤 \'다시 점검\'을 누르세요.';
+
+  @override
+  String get bucket_copiedNas =>
+      '복사했어요. NAS에 접속되는 터미널(aws CLI)에서 실행한 뒤 \'다시 점검\'을 누르세요.';
+
+  @override
+  String get bucket_emptyClipboard => '클립보드가 비어 있어요.';
+
+  @override
+  String get bucket_fixName_cors => 'CORS 허용';
+
+  @override
+  String get bucket_fixName_public => '공개 읽기';
+
+  @override
+  String get bucket_fixName_signed => '서명 주소';
+
+  @override
+  String bucket_fix_copyShell(String name) {
+    return '$name 명령 복사 + 터미널 열기';
+  }
+
+  @override
+  String bucket_fix_copy(String name) {
+    return '$name 명령 복사';
+  }
+
+  @override
+  String get bucket_importNone => '가져오기';
+
+  @override
+  String get bucket_regionAuto => '리전: 자동';
+
+  @override
+  String get bucket_guideToggle => '주소는 어디서 찾나요?';
+
+  @override
+  String get bucket_guideConsoleS3 => 'S3 콘솔 열기';
+
+  @override
+  String get bucket_guideConsoleGcs => 'Cloud Storage 콘솔 열기';
+
+  @override
+  String get bucket_guideS3_1 => 'AWS 콘솔에서 S3 → 범용 버킷 목록을 엽니다.';
+
+  @override
+  String get bucket_guideS3_2 => '가져올 버킷 이름을 누르고, 필요하면 폴더까지 들어갑니다.';
+
+  @override
+  String get bucket_guideS3_3 =>
+      '폴더를 선택하고 \'S3 URI 복사\'를 누르거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
+
+  @override
+  String get bucket_guideS3_4 =>
+      '리전은 버킷 목록의 \'AWS 리전\' 열에 있어요. 콘솔 주소를 붙여 넣으면 자동으로 채워져요.';
+
+  @override
+  String get bucket_guideGcs_1 =>
+      'Google Cloud 콘솔에서 Cloud Storage → 버킷을 엽니다. 위쪽에서 프로젝트가 맞는지 확인하세요.';
+
+  @override
+  String get bucket_guideGcs_2 => '버킷 이름을 누르고 가져올 폴더까지 들어갑니다.';
+
+  @override
+  String get bucket_guideGcs_3 =>
+      '폴더 경로 옆 복사 버튼으로 gs:// 경로를 복사하거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
+
+  @override
+  String get bucket_guideNas_1 =>
+      'NAS 관리 화면에서 S3 호환 서비스를 켭니다(예: MinIO, QNAP QuObjects).';
+
+  @override
+  String get bucket_guideNas_2 =>
+      '그 서비스 설정에서 접속 주소(https://호스트:포트)와 버킷 이름을 확인합니다.';
+
+  @override
+  String get bucket_guideNas_3 =>
+      'https://호스트:포트/버킷/폴더 형태로 넣습니다. 이 브라우저에서 HTTPS로 열려야 해요.';
+
+  @override
+  String get bucket_regionTip => 'S3 버킷 목록의 \'AWS 리전\' 열에 있어요. 모르면 자동으로 두세요.';
+
+  @override
+  String get data_addDrive => 'Google Drive';
+
+  @override
+  String get data_addDriveHint => 'Google Drive에서 고른 파일을 가져와요';
+
+  @override
+  String get drive_title => 'Google Drive에서 가져오기';
+
+  @override
+  String get drive_intro =>
+      '이 앱은 고른 파일만 읽을 수 있어요(drive.file 권한). 폴더째 가져오려면 폴더를 열고 파일을 함께 선택하세요(Shift·Ctrl+A).';
+
+  @override
+  String get drive_pick => 'Google Drive에서 파일 고르기';
+
+  @override
+  String get drive_pickAgain => '다시 고르기';
+
+  @override
+  String drive_import(int count) {
+    return '$count개 가져오기';
+  }
+
+  @override
+  String get drive_step_config => '설정 확인';
+
+  @override
+  String get drive_step_load => 'Google 구성 요소 불러오기';
+
+  @override
+  String get drive_step_auth => 'Google 권한';
+
+  @override
+  String get drive_step_pick => '파일 고르기';
+
+  @override
+  String get drive_step_download => '내려받기';
+
+  @override
+  String get drive_ok_config => '준비됐어요';
+
+  @override
+  String get drive_ok_load => '불러왔어요';
+
+  @override
+  String get drive_ok_auth => '고른 파일을 읽을 권한을 받았어요';
+
+  @override
+  String drive_ok_pick(int count) {
+    return '$count개를 골랐어요';
+  }
+
+  @override
+  String drive_ok_download(int count) {
+    return '$count개를 내려받았어요';
+  }
+
+  @override
+  String drive_downloading(int done, int total) {
+    return '$done/$total개 내려받는 중';
+  }
+
+  @override
+  String drive_skipped(int count) {
+    return '$count개는 형식이 맞지 않거나 너무 커서 건너뜀';
+  }
+
+  @override
+  String drive_failedSome(int count) {
+    return '$count개는 내려받지 못했어요';
+  }
+
+  @override
+  String get drive_p_notConfigured =>
+      '운영자 설정이 필요해요: Google OAuth 클라이언트 ID가 아직 없어요.';
+
+  @override
+  String get drive_p_unsupported => 'Google Drive 가져오기는 웹 브라우저에서만 쓸 수 있어요.';
+
+  @override
+  String get drive_p_scriptFailed =>
+      'Google 구성 요소를 불러오지 못했어요. 인터넷 연결과 광고 차단기를 확인하세요.';
+
+  @override
+  String get drive_p_popupBlocked =>
+      '로그인 팝업이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용한 뒤 다시 고르세요.';
+
+  @override
+  String get drive_p_popupClosed => '로그인 창이 닫혔어요. \'다시 고르기\'를 누르세요.';
+
+  @override
+  String get drive_p_consentDenied =>
+      '파일 읽기 권한을 받지 못했어요. 권한 화면에서 Google Drive 항목을 체크해 주세요.';
+
+  @override
+  String get drive_p_cancelled => '파일을 고르지 않았어요.';
+
+  @override
+  String get drive_p_apiDisabled =>
+      '이 앱의 Google Drive API가 꺼져 있어요. 운영자에게 알려 주세요.';
+
+  @override
+  String get drive_p_noPermission => '권한이 없거나 만료됐어요. 권한을 다시 받아 주세요.';
+
+  @override
+  String get drive_p_notFound => '파일을 찾지 못했어요.';
+
+  @override
+  String get drive_p_network => '내려받는 중 네트워크 오류가 났어요.';
+
+  @override
+  String drive_p_noUsable(int count) {
+    return '고른 $count개 중 가져올 수 있는 파일(이미지·CSV·JSON·텍스트, 100MB 이하)이 없어요.';
+  }
+
+  @override
+  String get drive_fix_retry => '다시 불러오기';
+
+  @override
+  String get drive_fix_consent => '권한 다시 받기';
+
+  @override
+  String get drive_fix_enableApi => 'Drive API 켜기(운영자)';
+
+  @override
+  String get drive_fix_enablePicker => 'Picker API 켜기(운영자)';
+
+  @override
+  String get drive_adminHint =>
+      '운영자: Google Cloud 콘솔에서 Google Drive API와 Google Picker API를 켜고, 브라우저 API 키가 두 API를 허용하는지 확인하세요.';
+
+  @override
+  String get admin_title => '운영자 화면';
+
+  @override
+  String get admin_menu => '운영자 화면';
+
+  @override
+  String get admin_refresh => '새로 고침';
+
+  @override
+  String get admin_summary => '요약';
+
+  @override
+  String get admin_requests => '기능 요청';
+
+  @override
+  String get admin_shared => '공유 프로젝트';
+
+  @override
+  String admin_sharedActive(int count) {
+    return '최근 7일 활동 $count';
+  }
+
+  @override
+  String get admin_invites => '유효한 초대';
+
+  @override
+  String get admin_users => '가입자';
+
+  @override
+  String get admin_usersHint => '콘솔·일일 알림에서 확인';
+
+  @override
+  String get admin_statsDenied =>
+      '개수를 보려면 최신 Firestore 규칙이 필요해요. 배포: firebase deploy --only firestore:rules';
+
+  @override
+  String admin_statsFailed(String error) {
+    return '개수를 불러오지 못했어요: $error';
+  }
+
+  @override
+  String get admin_switches => '기능 스위치';
+
+  @override
+  String get admin_switchesHint => 'Firestore의 app_config/features에서 바꿔요.';
+
+  @override
+  String get admin_switchCollab => '공동 작업 데이터 공유(collab_data)';
+
+  @override
+  String get admin_on => '켜짐';
+
+  @override
+  String get admin_off => '꺼짐';
+
+  @override
+  String get admin_edit => '바꾸러 가기';
+
+  @override
+  String admin_admins(int count) {
+    return '운영자 $count명';
+  }
+
+  @override
+  String get admin_links => '바로 가기';
+
+  @override
+  String get admin_linkUsers => '가입자 목록(Firebase Authentication)';
+
+  @override
+  String get admin_linkFirestore => '데이터(Firestore)';
+
+  @override
+  String get admin_linkApis => '사용 중인 API(Google Cloud)';
+
+  @override
+  String get admin_linkOauth => 'OAuth 클라이언트·API 키';
+
+  @override
+  String get admin_linkUsage => '사용량·요금';
+
+  @override
+  String get admin_linkDigest => '일일 알림 이슈(GitHub)';
+
+  @override
+  String get admin_linkActions => '워크플로 실행 기록(GitHub Actions)';
+
+  @override
+  String get drive_p_rateLimited => '지금 Google 요청이 너무 많아요. 1분쯤 뒤 다시 골라 주세요.';
+
+  @override
+  String drive_overBudget(int count, String limit) {
+    return '한 번에 $limit까지만 가져와서 $count개는 건너뜀. 나머지는 한 번 더 가져오세요.';
+  }
+
+  @override
+  String get drive_fix_pickAgain => '다시 고르기';
 }

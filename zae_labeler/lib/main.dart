@@ -5,6 +5,8 @@
 /// - Firebase 초기화
 /// - 시스템 로케일을 읽어 App 루트(ZaeLabeler)에 전달
 /// 나머지(Provider, 라우팅, 로컬라이제이션 등)는 app.dart가 담당합니다.
+import 'package:flutter/foundation.dart' show LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:firebase_core/firebase_core.dart';
 
@@ -13,6 +15,11 @@ import 'app.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // 번들한 ZaeSans(Pretendard 수정본) 글꼴의 라이선스(SIL OFL 1.1)를 앱 정보의 라이선스 목록에 넣습니다.
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const ['ZaeSans (Pretendard)'], await rootBundle.loadString('assets/fonts/ZaeSans-OFL.txt'));
+  });
 
   // 1) Firebase 초기화 (플랫폼별 옵션)
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

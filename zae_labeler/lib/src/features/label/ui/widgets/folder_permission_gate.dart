@@ -96,7 +96,7 @@ class _FolderPermissionGateState extends ConsumerState<FolderPermissionGate> {
                               const Icon(Icons.folder_outlined),
                               const SizedBox(width: 12),
                               Expanded(child: Text(_names[e.key] ?? l.folder_unknown, style: theme.textTheme.titleSmall)),
-                              if (e.value == FolderPermission.granted) Chip(avatar: const Icon(Icons.check, size: 18), label: Text(l.folder_ready)),
+                              if (e.value == FolderPermission.granted) Chip(avatar: const Icon(Icons.check_rounded, size: 18), label: Text(l.folder_ready)),
                             ],
                           ),
                           if (e.value == FolderPermission.missing) ...[const SizedBox(height: 8), Text(l.folder_missing, style: theme.textTheme.bodySmall)],

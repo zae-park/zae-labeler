@@ -12,6 +12,8 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/activity/activity_event.dart';
+import 'package:zae_labeler/src/features/activity/activity_providers.dart';
 import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
 import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
 import 'package:zae_labeler/src/features/project/ui/pages/project_list_page.dart';
@@ -109,11 +111,65 @@ void main() {
     expect(find.text('No projects match "xyz".'), findsOneWidget);
   });
 
+  testWidgets('검색: 파일 이름·클래스 이름·작업자 이름으로도 찾고, 맞은 곳을 카드에 알려 준다', (tester) async {
+    await pump(
+      tester,
+      projects: [
+        _p('p1', 'Animals', classes: const ['cat', 'dog']),
+        Project(
+          id: 'p2',
+          name: 'Street',
+          mode: LabelingMode.boundingBox,
+          classes: const ['car', 'person'],
+          dataInfos: const [
+            DataInfo(id: 'x1', fileName: 'scene_cat_01.jpg'),
+            DataInfo(id: 'x2', fileName: 'road.jpg'),
+          ],
+        ),
+        _p('p3', 'Docs', classes: const ['PER', 'ORG']),
+      ],
+    );
+    List<String> names() => tester.widgetList<ProjectTile>(find.byType(ProjectTile)).map((t) => t.project.name).toList();
+    final container = ProviderScope.containerOf(tester.element(find.byType(ProjectListPage)));
+    await container
+        .read(activityLogProvider)
+        .record(
+          'p3',
+          ActivityEvent.create(
+            actor: const ActivityActor(id: 'u1', name: 'Alice Kim'),
+            type: ActivityType.labeled,
+            itemId: 'p3-d0',
+          ),
+        );
+
+    await tester.tap(find.byTooltip('Search projects'));
+    await tester.pumpAndSettle();
+
+    // 클래스 'cat'(Animals) + 파일 이름 scene_cat_01.jpg(Street)
+    await tester.enterText(find.byType(TextField), 'cat');
+    await tester.pumpAndSettle();
+    expect(names(), ['Animals', 'Street']);
+    expect(find.text('Class: cat'), findsOneWidget);
+    expect(find.text('File: scene_cat_01.jpg'), findsOneWidget);
+
+    // 작업자 이름
+    await tester.enterText(find.byType(TextField), 'alice');
+    await tester.pumpAndSettle();
+    expect(names(), ['Docs']);
+    expect(find.text('Worked on by Alice Kim'), findsOneWidget);
+
+    // 이름이 맞으면 따로 알리지 않음
+    await tester.enterText(find.byType(TextField), 'stre');
+    await tester.pumpAndSettle();
+    expect(names(), ['Street']);
+    expect(find.byKey(const Key('project-match-hint')), findsNothing);
+  });
+
   testWidgets('휴대폰 폭: 제목이 보이고 정렬·가져오기 등은 더보기 메뉴로, 빈 화면에는 떠 있는 버튼 없음', (tester) async {
     await pump(tester, size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsNothing);
     expect(find.text('Project List'), findsOneWidget);
-    expect(find.byIcon(Icons.refresh), findsNothing);
+    expect(find.byIcon(Icons.refresh_rounded), findsNothing);
 
     await pump(tester, projects: [_p('p1', 'B'), _p('p2', 'A')], size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsOneWidget);

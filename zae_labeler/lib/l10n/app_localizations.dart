@@ -2697,7 +2697,7 @@ abstract class AppLocalizations {
   /// No description provided for @itemBrowser_search.
   ///
   /// In en, this message translates to:
-  /// **'File name or number'**
+  /// **'File name, number, or note'**
   String get itemBrowser_search;
 
   /// No description provided for @itemBrowser_all.
@@ -2963,6 +2963,1680 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.'**
   String get textSpan_inputHintTouch;
+
+  /// No description provided for @review_keyboardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'↑↓ / J K: move · Enter: open · A: approve · F: needs fix'**
+  String get review_keyboardHint;
+
+  /// No description provided for @review_swipeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe right to approve, left to mark needs fix'**
+  String get review_swipeHint;
+
+  /// No description provided for @configPage_changeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch to another mode'**
+  String get configPage_changeMode;
+
+  /// No description provided for @configPage_hideModes.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide other modes'**
+  String get configPage_hideModes;
+
+  /// No description provided for @configPage_submitShortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Ctrl/⌘+Enter'**
+  String get configPage_submitShortcut;
+
+  /// No description provided for @agent_heroOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection is off'**
+  String get agent_heroOff;
+
+  /// No description provided for @agent_heroOffDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn it on to connect this tab to the agent app on this computer.'**
+  String get agent_heroOffDesc;
+
+  /// No description provided for @agent_heroWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for your agent app'**
+  String get agent_heroWaiting;
+
+  /// No description provided for @agent_heroWaitingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Add zae-labeler to your app below and keep the app open. It connects automatically.'**
+  String get agent_heroWaitingDesc;
+
+  /// No description provided for @agent_heroConnectedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agent to label — results show up in Review as AI suggestions.'**
+  String get agent_heroConnectedDesc;
+
+  /// No description provided for @agent_turnOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on'**
+  String get agent_turnOn;
+
+  /// No description provided for @agent_turnOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off'**
+  String get agent_turnOff;
+
+  /// No description provided for @agent_pickApp.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Pick your agent app'**
+  String get agent_pickApp;
+
+  /// No description provided for @agent_pickAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You only add zae-labeler once per app.'**
+  String get agent_pickAppHint;
+
+  /// No description provided for @agent_stepsDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Download the extension, open the file, then click Install in Claude Desktop.'**
+  String get agent_stepsDesktop;
+
+  /// No description provided for @agent_stepsTerminal.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste this into a terminal and run it.'**
+  String get agent_stepsTerminal;
+
+  /// No description provided for @agent_withSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Also install the labeling guide (skill)'**
+  String get agent_withSkill;
+
+  /// No description provided for @agent_afterAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'After adding, restart the app if needed — the status above turns to \"Connected\".'**
+  String get agent_afterAdd;
+
+  /// No description provided for @agent_noNodeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'No other install needed.'**
+  String get agent_noNodeNeeded;
+
+  /// No description provided for @projectList_searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search names, files, classes, people, notes'**
+  String get projectList_searchHint;
+
+  /// No description provided for @projectList_matchClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Class: {names}'**
+  String projectList_matchClass(String names);
+
+  /// No description provided for @projectList_matchFile.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{File: {name}} other{{count} files: {name} …}}'**
+  String projectList_matchFile(int count, String name);
+
+  /// No description provided for @projectList_matchActor.
+  ///
+  /// In en, this message translates to:
+  /// **'Worked on by {names}'**
+  String projectList_matchActor(String names);
+
+  /// No description provided for @classSuggest_addDataFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data first and we\'ll suggest classes from folder and file names.'**
+  String get classSuggest_addDataFirst;
+
+  /// No description provided for @classSuggest_fromFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes found in folder names'**
+  String get classSuggest_fromFolders;
+
+  /// No description provided for @classSuggest_fromFileNames.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes found in file names'**
+  String get classSuggest_fromFileNames;
+
+  /// No description provided for @classSuggest_useAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Use all'**
+  String get classSuggest_useAll;
+
+  /// No description provided for @collab_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration'**
+  String get collab_title;
+
+  /// No description provided for @collab_roleOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner'**
+  String get collab_roleOwner;
+
+  /// No description provided for @collab_roleEditor.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get collab_roleEditor;
+
+  /// No description provided for @collab_roleViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get collab_roleViewer;
+
+  /// No description provided for @collab_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration failed: {error}'**
+  String collab_failed(String error);
+
+  /// No description provided for @collab_started.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration is on. Create an invite link and send it.'**
+  String get collab_started;
+
+  /// No description provided for @collab_linkCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link copied'**
+  String get collab_linkCopied;
+
+  /// No description provided for @collab_linksRevoked.
+  ///
+  /// In en, this message translates to:
+  /// **'All invite links revoked'**
+  String get collab_linksRevoked;
+
+  /// No description provided for @collab_end.
+  ///
+  /// In en, this message translates to:
+  /// **'End collaboration'**
+  String get collab_end;
+
+  /// No description provided for @collab_endConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'No member will be able to open this project anymore. The project and labels on this device stay as a personal project.'**
+  String get collab_endConfirm;
+
+  /// No description provided for @collab_leave.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave project'**
+  String get collab_leave;
+
+  /// No description provided for @collab_leaveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Leaving \"{name}\" also removes it from this device. You\'ll need a new invite to come back.'**
+  String collab_leaveConfirm(String name);
+
+  /// No description provided for @collab_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get collab_remove;
+
+  /// No description provided for @collab_removeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {name} from this project?'**
+  String collab_removeConfirm(String name);
+
+  /// No description provided for @collab_needSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.'**
+  String get collab_needSignIn;
+
+  /// No description provided for @collab_signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get collab_signIn;
+
+  /// No description provided for @collab_introTogether.
+  ///
+  /// In en, this message translates to:
+  /// **'Split the labeling of one project across people. Invite links give edit or view access.'**
+  String get collab_introTogether;
+
+  /// No description provided for @collab_introMerge.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels merge on their own. If two people change the same item between syncs, it\'s flagged as a conflict so you can choose which label to keep.'**
+  String get collab_introMerge;
+
+  /// No description provided for @collab_introData.
+  ///
+  /// In en, this message translates to:
+  /// **'Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.'**
+  String get collab_introData;
+
+  /// No description provided for @collab_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Start collaborating'**
+  String get collab_start;
+
+  /// No description provided for @collab_members.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String collab_members(int count);
+
+  /// No description provided for @collab_me.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String collab_me(String name);
+
+  /// No description provided for @collab_labelCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} labels'**
+  String collab_labelCount(int count);
+
+  /// No description provided for @collab_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite'**
+  String get collab_invite;
+
+  /// No description provided for @collab_inviteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.'**
+  String get collab_inviteHint;
+
+  /// No description provided for @collab_createLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Create invite link'**
+  String get collab_createLink;
+
+  /// No description provided for @collab_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get collab_copy;
+
+  /// No description provided for @collab_linkValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.'**
+  String get collab_linkValid;
+
+  /// No description provided for @collab_revokeLinks.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke all invite links'**
+  String get collab_revokeLinks;
+
+  /// No description provided for @collab_viewerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You have view access. You can see labels, but changes made on this device aren\'t shared.'**
+  String get collab_viewerNote;
+
+  /// No description provided for @collab_joinTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join a project'**
+  String get collab_joinTitle;
+
+  /// No description provided for @collab_joinNeedSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in first to accept the invite. You can continue right after signing in.'**
+  String get collab_joinNeedSignIn;
+
+  /// No description provided for @collab_joinField.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link or code'**
+  String get collab_joinField;
+
+  /// No description provided for @collab_inviteInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite link is invalid or has been revoked.'**
+  String get collab_inviteInvalid;
+
+  /// No description provided for @collab_inviteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This invite link has expired. Ask for a new one.'**
+  String get collab_inviteExpired;
+
+  /// No description provided for @collab_alreadyMember.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re already in this project.'**
+  String get collab_alreadyMember;
+
+  /// No description provided for @collab_joinBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{inviter} invited you with {role} access. Joining downloads the project and its labels.'**
+  String collab_joinBody(String inviter, String role);
+
+  /// No description provided for @collab_join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join'**
+  String get collab_join;
+
+  /// No description provided for @collab_joined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined \"{name}\"'**
+  String collab_joined(String name);
+
+  /// No description provided for @collab_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration'**
+  String get collab_menu;
+
+  /// No description provided for @collab_joinMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Join with invite'**
+  String get collab_joinMenu;
+
+  /// No description provided for @collab_badge.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}'**
+  String collab_badge(int count);
+
+  /// No description provided for @collab_viewOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'View only'**
+  String get collab_viewOnly;
+
+  /// No description provided for @collab_deleteShared.
+  ///
+  /// In en, this message translates to:
+  /// **'This deletes the project for every member. To keep it only on this device, use \'End collaboration\'.'**
+  String get collab_deleteShared;
+
+  /// No description provided for @data_relink.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnect same files'**
+  String get data_relink;
+
+  /// No description provided for @data_relinkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Match files added on another device or by a collaborator with files of the same name on this device.'**
+  String get data_relinkHint;
+
+  /// No description provided for @data_relinked.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnected {count} files'**
+  String data_relinked(int count);
+
+  /// No description provided for @projectList_matchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Note: \"{note}\" ({item})} other{{count} notes: \"{note}\" ({item}) and more}}'**
+  String projectList_matchNote(int count, String note, String item);
+
+  /// No description provided for @itemBrowser_matchNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String itemBrowser_matchNote(String note);
+
+  /// No description provided for @collab_signInRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in required'**
+  String get collab_signInRequired;
+
+  /// No description provided for @collabSetup_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Get ready to collaborate'**
+  String get collabSetup_title;
+
+  /// No description provided for @collabSetup_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up this shared project so you can work on it on this device.'**
+  String get collabSetup_intro;
+
+  /// No description provided for @collabSetup_ownerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload data so members can work on it, and check what\'s available on this device.'**
+  String get collabSetup_ownerIntro;
+
+  /// No description provided for @collabSetup_stepProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Project received'**
+  String get collabSetup_stepProject;
+
+  /// No description provided for @collabSetup_stepLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No labels yet} =1{1 label received} other{{count} labels received}}'**
+  String collabSetup_stepLabels(int count);
+
+  /// No description provided for @collabSetup_stepData.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect data'**
+  String get collabSetup_stepData;
+
+  /// No description provided for @collabSetup_dataReady.
+  ///
+  /// In en, this message translates to:
+  /// **'{ready} of {total} ready'**
+  String collabSetup_dataReady(int ready, int total);
+
+  /// No description provided for @collabSetup_scanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking data…'**
+  String get collabSetup_scanning;
+
+  /// No description provided for @collabSetup_srcLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device {count}'**
+  String collabSetup_srcLocal(int count);
+
+  /// No description provided for @collabSetup_srcUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Web address {count}'**
+  String collabSetup_srcUrl(int count);
+
+  /// No description provided for @collabSetup_srcCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to download {count}'**
+  String collabSetup_srcCloud(int count);
+
+  /// No description provided for @collabSetup_srcFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Folder not linked {count}'**
+  String collabSetup_srcFolder(int count);
+
+  /// No description provided for @collabSetup_srcMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Not shared yet {count}'**
+  String collabSetup_srcMissing(int count);
+
+  /// No description provided for @collabSetup_downloadAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Download all'**
+  String get collabSetup_downloadAll;
+
+  /// No description provided for @collabSetup_upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload data'**
+  String get collabSetup_upload;
+
+  /// No description provided for @collabSetup_uploadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item on this device isn\'t uploaded yet.} other{{count} items on this device aren\'t uploaded yet.}}'**
+  String collabSetup_uploadHint(int count);
+
+  /// No description provided for @collabSetup_usage.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded {used} of {limit}'**
+  String collabSetup_usage(String used, String limit);
+
+  /// No description provided for @collabSetup_linkFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Link same files'**
+  String get collabSetup_linkFiles;
+
+  /// No description provided for @collabSetup_linkFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Link folder'**
+  String get collabSetup_linkFolder;
+
+  /// No description provided for @collabSetup_missingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.'**
+  String get collabSetup_missingHint;
+
+  /// No description provided for @collabSetup_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} / {total}'**
+  String collabSetup_progress(int done, int total);
+
+  /// No description provided for @collabSetup_uploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Uploaded 1 file} other{Uploaded {count} files}}'**
+  String collabSetup_uploaded(int count);
+
+  /// No description provided for @collabSetup_uploadSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped: too large {tooLarge}, over limit {overQuota}, unreadable {failed}'**
+  String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed);
+
+  /// No description provided for @collabSetup_downloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Downloaded 1 file} other{Downloaded {count} files}}'**
+  String collabSetup_downloaded(int count);
+
+  /// No description provided for @collabSetup_linked.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No matching files} =1{Linked 1 file} other{Linked {count} files}}'**
+  String collabSetup_linked(int count);
+
+  /// No description provided for @collabSetup_storageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.'**
+  String get collabSetup_storageFailed;
+
+  /// No description provided for @collabSetup_stepImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring previous work (optional)'**
+  String get collabSetup_stepImport;
+
+  /// No description provided for @collabSetup_importHint.
+  ///
+  /// In en, this message translates to:
+  /// **'If you labeled the same data in a project of your own, bring over labels for items with the same file name. Only newer labels overwrite.'**
+  String get collabSetup_importHint;
+
+  /// No description provided for @collabSetup_importFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From project'**
+  String get collabSetup_importFrom;
+
+  /// No description provided for @collabSetup_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get collabSetup_import;
+
+  /// No description provided for @collabSetup_imported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Nothing to import} =1{Imported 1 label} other{Imported {count} labels}}'**
+  String collabSetup_imported(int count);
+
+  /// No description provided for @collabSetup_noCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal project of the same type'**
+  String get collabSetup_noCandidates;
+
+  /// No description provided for @collabSetup_viewerImport.
+  ///
+  /// In en, this message translates to:
+  /// **'View-only members can\'t bring labels in.'**
+  String get collabSetup_viewerImport;
+
+  /// No description provided for @collabSetup_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get collabSetup_done;
+
+  /// No description provided for @collabSetup_later.
+  ///
+  /// In en, this message translates to:
+  /// **'Later'**
+  String get collabSetup_later;
+
+  /// No description provided for @collabSetup_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setup'**
+  String get collabSetup_resume;
+
+  /// No description provided for @collabSetup_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Data & setup'**
+  String get collabSetup_open;
+
+  /// No description provided for @conflict_body.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} labeled this item differently.'**
+  String conflict_body(String name);
+
+  /// No description provided for @conflict_someone.
+  ///
+  /// In en, this message translates to:
+  /// **'Another member'**
+  String get conflict_someone;
+
+  /// No description provided for @conflict_showingMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing your label'**
+  String get conflict_showingMine;
+
+  /// No description provided for @conflict_showingTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Showing their label'**
+  String get conflict_showingTheirs;
+
+  /// No description provided for @conflict_values.
+  ///
+  /// In en, this message translates to:
+  /// **'Yours: {mine} · Theirs: {theirs}'**
+  String conflict_values(String mine, String theirs);
+
+  /// No description provided for @conflict_keepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep mine'**
+  String get conflict_keepMine;
+
+  /// No description provided for @conflict_takeTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Use theirs'**
+  String get conflict_takeTheirs;
+
+  /// No description provided for @conflict_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflict resolved'**
+  String get conflict_resolved;
+
+  /// No description provided for @itemBrowser_conflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts'**
+  String get itemBrowser_conflict;
+
+  /// No description provided for @projectList_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 conflict} other{{count} conflicts}}'**
+  String projectList_conflicts(int count);
+
+  /// No description provided for @collab_introDataSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Data files aren\'t shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.'**
+  String get collab_introDataSoon;
+
+  /// No description provided for @collabSetup_dataSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing data files is coming soon'**
+  String get collabSetup_dataSoon;
+
+  /// No description provided for @collabSetup_dataSoonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.'**
+  String get collabSetup_dataSoonHint;
+
+  /// No description provided for @featureRequest_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Request this feature'**
+  String get featureRequest_button;
+
+  /// No description provided for @featureRequest_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name and email go to the operator with the request.'**
+  String get featureRequest_privacy;
+
+  /// No description provided for @featureRequest_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent. Thanks!'**
+  String get featureRequest_sent;
+
+  /// No description provided for @featureRequest_already.
+  ///
+  /// In en, this message translates to:
+  /// **'Requested'**
+  String get featureRequest_already;
+
+  /// No description provided for @featureRequest_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature requests'**
+  String get featureRequest_title;
+
+  /// No description provided for @featureRequest_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests yet.'**
+  String get featureRequest_none;
+
+  /// No description provided for @featureRequest_howTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To turn on file sharing: switch to the Blaze plan, deploy the rules, then set collab_data to true in app_config/features.'**
+  String get featureRequest_howTo;
+
+  /// No description provided for @featureRequest_collabData.
+  ///
+  /// In en, this message translates to:
+  /// **'Data file sharing'**
+  String get featureRequest_collabData;
+
+  /// No description provided for @featureRequest_copyEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy email'**
+  String get featureRequest_copyEmail;
+
+  /// No description provided for @featureRequest_dismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark handled'**
+  String get featureRequest_dismiss;
+
+  /// No description provided for @data_addBucket.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud storage'**
+  String get data_addBucket;
+
+  /// No description provided for @data_addBucketHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder'**
+  String get data_addBucketHint;
+
+  /// No description provided for @data_checkUrls.
+  ///
+  /// In en, this message translates to:
+  /// **'Check URL data'**
+  String get data_checkUrls;
+
+  /// No description provided for @bucket_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect cloud storage'**
+  String get bucket_title;
+
+  /// No description provided for @bucket_checkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check URL data'**
+  String get bucket_checkTitle;
+
+  /// No description provided for @bucket_kindS3.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazon S3'**
+  String get bucket_kindS3;
+
+  /// No description provided for @bucket_kindGcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Cloud'**
+  String get bucket_kindGcs;
+
+  /// No description provided for @bucket_kindNas.
+  ///
+  /// In en, this message translates to:
+  /// **'NAS · other'**
+  String get bucket_kindNas;
+
+  /// No description provided for @bucket_inputLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket address or file URLs'**
+  String get bucket_inputLabel;
+
+  /// No description provided for @bucket_inputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste the address straight from the console. For a private bucket, paste a list of signed URLs.'**
+  String get bucket_inputHint;
+
+  /// No description provided for @bucket_nasHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Browsers can\'t open SMB/NFS shares directly. If the NAS folder is mounted on this computer, link it as a folder. Otherwise turn on the NAS\'s S3-compatible service and enter its address.'**
+  String get bucket_nasHint;
+
+  /// No description provided for @bucket_paste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste & check'**
+  String get bucket_paste;
+
+  /// No description provided for @bucket_check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get bucket_check;
+
+  /// No description provided for @bucket_recheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get bucket_recheck;
+
+  /// No description provided for @bucket_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count}'**
+  String bucket_import(int count);
+
+  /// No description provided for @bucket_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total} checks passed'**
+  String bucket_progress(int done, int total);
+
+  /// No description provided for @bucket_step_address.
+  ///
+  /// In en, this message translates to:
+  /// **'Address'**
+  String get bucket_step_address;
+
+  /// No description provided for @bucket_step_list.
+  ///
+  /// In en, this message translates to:
+  /// **'File list'**
+  String get bucket_step_list;
+
+  /// No description provided for @bucket_step_files.
+  ///
+  /// In en, this message translates to:
+  /// **'File types'**
+  String get bucket_step_files;
+
+  /// No description provided for @bucket_step_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download in browser'**
+  String get bucket_step_download;
+
+  /// No description provided for @bucket_step_expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Link expiry'**
+  String get bucket_step_expiry;
+
+  /// No description provided for @bucket_waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked after the previous step'**
+  String get bucket_waiting;
+
+  /// No description provided for @bucket_running.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get bucket_running;
+
+  /// No description provided for @bucket_ok_urls.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} file URLs'**
+  String bucket_ok_urls(int count);
+
+  /// No description provided for @bucket_ok_list.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} files'**
+  String bucket_ok_list(int count);
+
+  /// No description provided for @bucket_ok_files.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files can be imported'**
+  String bucket_ok_files(int count);
+
+  /// No description provided for @bucket_ok_download.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser can read the files'**
+  String get bucket_ok_download;
+
+  /// No description provided for @bucket_ok_expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'Usable until {date}'**
+  String bucket_ok_expiry(String date);
+
+  /// No description provided for @bucket_skip_list.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped: you entered file URLs'**
+  String get bucket_skip_list;
+
+  /// No description provided for @bucket_skip_expiry.
+  ///
+  /// In en, this message translates to:
+  /// **'No expiry (public URLs)'**
+  String get bucket_skip_expiry;
+
+  /// No description provided for @bucket_p_badAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.'**
+  String get bucket_p_badAddress;
+
+  /// No description provided for @bucket_p_blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The server answered, but the browser isn\'t allowed to read it. CORS for this app is missing, or the bucket name is wrong.'**
+  String get bucket_p_blocked;
+
+  /// No description provided for @bucket_p_unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.'**
+  String get bucket_p_unreachable;
+
+  /// No description provided for @bucket_p_denied.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission (private bucket). Make it public or create signed URLs.'**
+  String get bucket_p_denied;
+
+  /// No description provided for @bucket_p_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Bucket or file not found. Check the name.'**
+  String get bucket_p_notFound;
+
+  /// No description provided for @bucket_p_wrongRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'The bucket is in another region. Pick its region.'**
+  String get bucket_p_wrongRegion;
+
+  /// No description provided for @bucket_p_httpError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error (HTTP {status})'**
+  String bucket_p_httpError(int status);
+
+  /// No description provided for @bucket_p_badResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t read the list. Check that this is S3-compatible storage.'**
+  String get bucket_p_badResponse;
+
+  /// No description provided for @bucket_p_noFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No supported files (images, CSV, JSON, text) among {count}.'**
+  String bucket_p_noFiles(int count);
+
+  /// No description provided for @bucket_p_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} files can be imported · {skipped} unsupported files skipped'**
+  String bucket_p_unsupported(int count, int skipped);
+
+  /// No description provided for @bucket_p_truncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many files: only the first {count} are imported. Narrow the folder.'**
+  String bucket_p_truncated(int count);
+
+  /// No description provided for @bucket_p_expired.
+  ///
+  /// In en, this message translates to:
+  /// **'The links have expired. Create new signed URLs.'**
+  String get bucket_p_expired;
+
+  /// No description provided for @bucket_p_expiresSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {date}. To keep using it, make the folder public or create longer links.'**
+  String bucket_p_expiresSoon(String date);
+
+  /// No description provided for @bucket_fix_publicWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with a link can then view the files in this bucket (folder).'**
+  String get bucket_fix_publicWarn;
+
+  /// No description provided for @bucket_fix_signedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the whole output, then press “Paste & check”. Links last up to 7 days.'**
+  String get bucket_fix_signedHint;
+
+  /// No description provided for @bucket_fix_gcsSignedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.'**
+  String get bucket_fix_gcsSignedHint;
+
+  /// No description provided for @bucket_fix_corsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces the bucket\'s existing CORS settings.'**
+  String get bucket_fix_corsHint;
+
+  /// No description provided for @bucket_fix_region.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get bucket_fix_region;
+
+  /// No description provided for @bucket_fix_folder.
+  ///
+  /// In en, this message translates to:
+  /// **'Link a mounted folder'**
+  String get bucket_fix_folder;
+
+  /// No description provided for @bucket_fix_console.
+  ///
+  /// In en, this message translates to:
+  /// **'Open permissions in console'**
+  String get bucket_fix_console;
+
+  /// No description provided for @bucket_fix_showCommand.
+  ///
+  /// In en, this message translates to:
+  /// **'Show command'**
+  String get bucket_fix_showCommand;
+
+  /// No description provided for @bucket_copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.'**
+  String get bucket_copied;
+
+  /// No description provided for @bucket_copiedNas.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.'**
+  String get bucket_copiedNas;
+
+  /// No description provided for @bucket_emptyClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'The clipboard is empty.'**
+  String get bucket_emptyClipboard;
+
+  /// No description provided for @bucket_fixName_cors.
+  ///
+  /// In en, this message translates to:
+  /// **'CORS'**
+  String get bucket_fixName_cors;
+
+  /// No description provided for @bucket_fixName_public.
+  ///
+  /// In en, this message translates to:
+  /// **'Public read'**
+  String get bucket_fixName_public;
+
+  /// No description provided for @bucket_fixName_signed.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed URL'**
+  String get bucket_fixName_signed;
+
+  /// No description provided for @bucket_fix_copyShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name} command & open terminal'**
+  String bucket_fix_copyShell(String name);
+
+  /// No description provided for @bucket_fix_copy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy {name} command'**
+  String bucket_fix_copy(String name);
+
+  /// No description provided for @bucket_importNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get bucket_importNone;
+
+  /// No description provided for @bucket_regionAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Region: auto-detect'**
+  String get bucket_regionAuto;
+
+  /// No description provided for @bucket_guideToggle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where do I find this?'**
+  String get bucket_guideToggle;
+
+  /// No description provided for @bucket_guideConsoleS3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open S3 console'**
+  String get bucket_guideConsoleS3;
+
+  /// No description provided for @bucket_guideConsoleGcs.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Cloud Storage console'**
+  String get bucket_guideConsoleGcs;
+
+  /// No description provided for @bucket_guideS3_1.
+  ///
+  /// In en, this message translates to:
+  /// **'In the AWS console, open S3 → General purpose buckets.'**
+  String get bucket_guideS3_1;
+
+  /// No description provided for @bucket_guideS3_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the bucket, then open the folder you want to import (optional).'**
+  String get bucket_guideS3_2;
+
+  /// No description provided for @bucket_guideS3_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the folder and press “Copy S3 URI”, or copy the browser\'s address bar as is, and paste it here.'**
+  String get bucket_guideS3_3;
+
+  /// No description provided for @bucket_guideS3_4.
+  ///
+  /// In en, this message translates to:
+  /// **'The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.'**
+  String get bucket_guideS3_4;
+
+  /// No description provided for @bucket_guideGcs_1.
+  ///
+  /// In en, this message translates to:
+  /// **'In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.'**
+  String get bucket_guideGcs_1;
+
+  /// No description provided for @bucket_guideGcs_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the bucket name and open the folder you want to import.'**
+  String get bucket_guideGcs_2;
+
+  /// No description provided for @bucket_guideGcs_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the copy button next to the folder path (gs://…), or copy the browser\'s address bar as is, and paste it here.'**
+  String get bucket_guideGcs_3;
+
+  /// No description provided for @bucket_guideNas_1.
+  ///
+  /// In en, this message translates to:
+  /// **'In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).'**
+  String get bucket_guideNas_1;
+
+  /// No description provided for @bucket_guideNas_2.
+  ///
+  /// In en, this message translates to:
+  /// **'In that service\'s settings, find its address (https://host:port) and the bucket name.'**
+  String get bucket_guideNas_2;
+
+  /// No description provided for @bucket_guideNas_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.'**
+  String get bucket_guideNas_3;
+
+  /// No description provided for @bucket_regionTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.'**
+  String get bucket_regionTip;
+
+  /// No description provided for @data_addDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive'**
+  String get data_addDrive;
+
+  /// No description provided for @data_addDriveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Import files you pick from Google Drive'**
+  String get data_addDriveHint;
+
+  /// No description provided for @drive_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Google Drive'**
+  String get drive_title;
+
+  /// No description provided for @drive_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'This app can read only the files you pick (drive.file). To take a whole folder, open it and select the files together (Shift or Ctrl+A).'**
+  String get drive_intro;
+
+  /// No description provided for @drive_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick files from Google Drive'**
+  String get drive_pick;
+
+  /// No description provided for @drive_pickAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick again'**
+  String get drive_pickAgain;
+
+  /// No description provided for @drive_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count}'**
+  String drive_import(int count);
+
+  /// No description provided for @drive_step_config.
+  ///
+  /// In en, this message translates to:
+  /// **'Setup'**
+  String get drive_step_config;
+
+  /// No description provided for @drive_step_load.
+  ///
+  /// In en, this message translates to:
+  /// **'Load Google components'**
+  String get drive_step_load;
+
+  /// No description provided for @drive_step_auth.
+  ///
+  /// In en, this message translates to:
+  /// **'Google permission'**
+  String get drive_step_auth;
+
+  /// No description provided for @drive_step_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick files'**
+  String get drive_step_pick;
+
+  /// No description provided for @drive_step_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get drive_step_download;
+
+  /// No description provided for @drive_ok_config.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get drive_ok_config;
+
+  /// No description provided for @drive_ok_load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loaded'**
+  String get drive_ok_load;
+
+  /// No description provided for @drive_ok_auth.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed to read the files you pick'**
+  String get drive_ok_auth;
+
+  /// No description provided for @drive_ok_pick.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked {count}'**
+  String drive_ok_pick(int count);
+
+  /// No description provided for @drive_ok_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded {count}'**
+  String drive_ok_download(int count);
+
+  /// No description provided for @drive_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {done}/{total}'**
+  String drive_downloading(int done, int total);
+
+  /// No description provided for @drive_skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped (unsupported type or too large)'**
+  String drive_skipped(int count);
+
+  /// No description provided for @drive_failedSome.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} couldn\'t be downloaded'**
+  String drive_failedSome(int count);
+
+  /// No description provided for @drive_p_notConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs operator setup: the Google OAuth client ID isn\'t set yet.'**
+  String get drive_p_notConfigured;
+
+  /// No description provided for @drive_p_unsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive import works in a web browser only.'**
+  String get drive_p_unsupported;
+
+  /// No description provided for @drive_p_scriptFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load Google components. Check your connection and ad blocker.'**
+  String get drive_p_scriptFailed;
+
+  /// No description provided for @drive_p_popupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.'**
+  String get drive_p_popupBlocked;
+
+  /// No description provided for @drive_p_popupClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in window was closed. Press “Pick again”.'**
+  String get drive_p_popupClosed;
+
+  /// No description provided for @drive_p_consentDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission wasn\'t granted. On the permission screen, check the Google Drive item.'**
+  String get drive_p_consentDenied;
+
+  /// No description provided for @drive_p_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'No files were picked.'**
+  String get drive_p_cancelled;
+
+  /// No description provided for @drive_p_apiDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive API is off for this app. Please tell the operator.'**
+  String get drive_p_apiDisabled;
+
+  /// No description provided for @drive_p_noPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'No permission, or it expired. Grant it again.'**
+  String get drive_p_noPermission;
+
+  /// No description provided for @drive_p_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'File not found.'**
+  String get drive_p_notFound;
+
+  /// No description provided for @drive_p_network.
+  ///
+  /// In en, this message translates to:
+  /// **'A network error occurred while downloading.'**
+  String get drive_p_network;
+
+  /// No description provided for @drive_p_noUsable.
+  ///
+  /// In en, this message translates to:
+  /// **'None of the {count} picked files can be imported (images, CSV, JSON, text up to 100 MB).'**
+  String drive_p_noUsable(int count);
+
+  /// No description provided for @drive_fix_retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Load again'**
+  String get drive_fix_retry;
+
+  /// No description provided for @drive_fix_consent.
+  ///
+  /// In en, this message translates to:
+  /// **'Grant permission again'**
+  String get drive_fix_consent;
+
+  /// No description provided for @drive_fix_enableApi.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Drive API (operator)'**
+  String get drive_fix_enableApi;
+
+  /// No description provided for @drive_fix_enablePicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on Picker API (operator)'**
+  String get drive_fix_enablePicker;
+
+  /// No description provided for @drive_adminHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.'**
+  String get drive_adminHint;
+
+  /// No description provided for @admin_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator console'**
+  String get admin_title;
+
+  /// No description provided for @admin_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator console'**
+  String get admin_menu;
+
+  /// No description provided for @admin_refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get admin_refresh;
+
+  /// No description provided for @admin_summary.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get admin_summary;
+
+  /// No description provided for @admin_requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature requests'**
+  String get admin_requests;
+
+  /// No description provided for @admin_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared projects'**
+  String get admin_shared;
+
+  /// No description provided for @admin_sharedActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} active in 7 days'**
+  String admin_sharedActive(int count);
+
+  /// No description provided for @admin_invites.
+  ///
+  /// In en, this message translates to:
+  /// **'Active invites'**
+  String get admin_invites;
+
+  /// No description provided for @admin_users.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get admin_users;
+
+  /// No description provided for @admin_usersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'See the console or the daily digest'**
+  String get admin_usersHint;
+
+  /// No description provided for @admin_statsDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules'**
+  String get admin_statsDenied;
+
+  /// No description provided for @admin_statsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load counts: {error}'**
+  String admin_statsFailed(String error);
+
+  /// No description provided for @admin_switches.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature switches'**
+  String get admin_switches;
+
+  /// No description provided for @admin_switchesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change them in Firestore app_config/features.'**
+  String get admin_switchesHint;
+
+  /// No description provided for @admin_switchCollab.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration data sharing (collab_data)'**
+  String get admin_switchCollab;
+
+  /// No description provided for @admin_on.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get admin_on;
+
+  /// No description provided for @admin_off.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get admin_off;
+
+  /// No description provided for @admin_edit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get admin_edit;
+
+  /// No description provided for @admin_admins.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} operators'**
+  String admin_admins(int count);
+
+  /// No description provided for @admin_links.
+  ///
+  /// In en, this message translates to:
+  /// **'Shortcuts'**
+  String get admin_links;
+
+  /// No description provided for @admin_linkUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users (Firebase Authentication)'**
+  String get admin_linkUsers;
+
+  /// No description provided for @admin_linkFirestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Data (Firestore)'**
+  String get admin_linkFirestore;
+
+  /// No description provided for @admin_linkApis.
+  ///
+  /// In en, this message translates to:
+  /// **'Enabled APIs (Google Cloud)'**
+  String get admin_linkApis;
+
+  /// No description provided for @admin_linkOauth.
+  ///
+  /// In en, this message translates to:
+  /// **'OAuth client · API keys'**
+  String get admin_linkOauth;
+
+  /// No description provided for @admin_linkUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage and billing'**
+  String get admin_linkUsage;
+
+  /// No description provided for @admin_linkDigest.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily digest issues (GitHub)'**
+  String get admin_linkDigest;
+
+  /// No description provided for @admin_linkActions.
+  ///
+  /// In en, this message translates to:
+  /// **'Workflow runs (GitHub Actions)'**
+  String get admin_linkActions;
+
+  /// No description provided for @drive_p_rateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Google is limiting requests right now. Wait a minute and pick again.'**
+  String get drive_p_rateLimited;
+
+  /// No description provided for @drive_overBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped to stay under {limit} per import. Import the rest in another round.'**
+  String drive_overBudget(int count, String limit);
+
+  /// No description provided for @drive_fix_pickAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick again'**
+  String get drive_fix_pickAgain;
 }
 
 class _AppLocalizationsDelegate

@@ -1,7 +1,6 @@
 // test/features/project/project_editor_page_test.dart
 //
 // 프로젝트 생성·편집 화면(4단계 개편): 단계 진행, 모드 카드, 클래스 일괄 입력·순서, 데이터 정리, 모드 변경 경고.
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
@@ -20,6 +19,7 @@ import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dar
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
+import 'package:zae_labeler/src/platform_helpers/pickers/data_info_picker_interface.dart';
 
 final _p1 = _build();
 Project _existing() => _p1;
@@ -71,6 +71,37 @@ void main() {
       await e.reorderClass(2, 0);
       expect(c.read(projectEditorProvider(_existing())).project.classes, ['a', 'b', 'c']);
       expect(storage.saveProjectCalls, greaterThan(0));
+    });
+
+    test('relinkFiles: 같은 이름 파일을 이 기기에 연결(웹은 같은 id로 보관, 데스크톱은 경로 교체)', () async {
+      final p = _existing().copyWith(
+        dataInfos: const [
+          DataInfo(id: 'd1', fileName: 'x.png', filePath: '/home/alice/x.png'),
+          DataInfo(id: 'd2', fileName: 'y.csv', filePath: '/home/alice/y.csv'),
+          DataInfo(id: 'd3', fileName: 'z.png', filePath: 'https://x.com/z.png'),
+        ],
+      );
+      storage.projects = [p];
+      c = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(storage),
+          localFileStoreProvider.overrideWithValue(files),
+          dataInfoPickerProvider.overrideWithValue(
+            _Picker([
+              const DataInfo(id: 'n1', fileName: 'X.PNG', base64Content: 'data:image/png;base64,AQID'),
+              const DataInfo(id: 'n2', fileName: 'y.csv', filePath: '/home/bob/data/y.csv'),
+              const DataInfo(id: 'n3', fileName: 'z.png', base64Content: 'data:image/png;base64,AQID'),
+            ]),
+          ),
+        ],
+      );
+      addTearDown(c.dispose);
+      final e = editorFor(p);
+      expect(await e.relinkFiles(), 2, reason: 'URL 데이터(z.png)는 대상이 아님');
+      expect(await files.get('d1'), [1, 2, 3]);
+      final infos = c.read(projectEditorProvider(p)).project.dataInfos;
+      expect(infos.map((d) => d.id), ['d1', 'd2', 'd3']);
+      expect(infos[1].filePath, '/home/bob/data/y.csv');
     });
 
     test('clearDataInfos: 데이터와 기기 파일을 모두 지움', () async {
@@ -139,7 +170,7 @@ void main() {
       return c;
     }
 
-    testWidgets('새 프로젝트: 이름·모드 → 클래스(Enter·붙여넣기) → 데이터 → 만들기', (tester) async {
+    testWidgets('새 프로젝트: 이름·모드 → 데이터 → 클래스(Enter·붙여넣기) → 만들기', (tester) async {
       await pump(tester, null);
       expect(find.text('Create New Project'), findsOneWidget);
 
@@ -150,6 +181,11 @@ void main() {
 
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();
+      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('Add data first and we\'ll suggest classes from folder and file names.'), findsOneWidget);
       await tester.enterText(find.byKey(const ValueKey('class-input')), 'crow');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
@@ -158,17 +194,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('hawk'), findsOneWidget);
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
-      await tester.pumpAndSettle();
-      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
-
       await tester.tap(find.widgetWithText(FilledButton, 'Create project'));
       await tester.pumpAndSettle();
       expect(find.byType(ConfigureProjectPage), findsNothing);
       final saved = storage.projects.single;
       expect(saved.name, 'Birds');
       expect(saved.mode, LabelingMode.multiClassification);
-      expect(saved.classes, ['True', 'False', 'crow', 'owl', 'hawk']);
+      // 클래스를 손대지 않고 모드를 바꾸면 새 모드의 예시 클래스로 바뀝니다.
+      expect(saved.classes, [...LabelingMode.multiClassification.defaultClasses, 'crow', 'owl', 'hawk']);
       await tester.pump(const Duration(seconds: 3));
     });
 
@@ -181,6 +214,10 @@ void main() {
       expect(find.text('Images 1'), findsOneWidget);
       expect(find.text('Time series 1'), findsOneWidget);
 
+      // 수정 화면: 지금 모드만 보이고, 눌러야 다른 모드가 펼쳐짐
+      expect(find.text('Cross classification'), findsNothing);
+      await tester.tap(find.byKey(const Key('mode-toggle')));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Cross classification'));
       await tester.pumpAndSettle();
       expect(find.text('1 saved labels will be deleted. This can\'t be undone.'), findsOneWidget);
@@ -194,6 +231,59 @@ void main() {
       await tester.pumpAndSettle();
       expect(storage.stored('p1', 'd1'), isNull);
       expect(storage.projects.single.mode, LabelingMode.crossClassification);
+      expect(find.text('Single classification'), findsNothing, reason: '바꾼 뒤에는 다시 접힘');
+    });
+
+    testWidgets('데이터 폴더 이름에서 클래스 후보: 하나씩 추가 · 모두 쓰기', (tester) async {
+      final p = _existing().copyWith(
+        classes: const ['cat'],
+        dataInfos: const [
+          DataInfo(id: 'd1', fileName: 'pets/cat/1.png', filePath: 'folder://f/cat/1.png'),
+          DataInfo(id: 'd2', fileName: 'pets/dog/2.png', filePath: 'folder://f/dog/2.png'),
+          DataInfo(id: 'd3', fileName: 'pets/bird/3.png', filePath: 'folder://f/bird/3.png'),
+        ],
+      );
+      storage.projects = [p];
+      await pump(tester, p);
+      expect(find.text('Classes found in folder names'), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('class-suggest-dog')));
+      await tester.tap(find.byKey(const ValueKey('class-suggest-dog')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('class-dog')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('class-suggest-all')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('class-bird')), findsOneWidget);
+      expect(find.byKey(const ValueKey('class-suggest-all')), findsNothing, reason: '다 넣으면 버튼이 사라짐');
+    });
+
+    testWidgets('Ctrl+Enter: 새 프로젝트는 다음 단계로, 수정은 저장', (tester) async {
+      Future<void> ctrlEnter() async {
+        await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+        await tester.pumpAndSettle();
+      }
+
+      await pump(tester, null);
+      await tester.tap(find.byKey(const ValueKey('project-name'))); // 입력 칸에 있어도 동작
+      await ctrlEnter();
+      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget, reason: '데이터 단계로');
+      await ctrlEnter();
+      expect(find.byKey(const ValueKey('class-input')), findsOneWidget, reason: '클래스 단계로');
+    });
+
+    testWidgets('수정 화면 Ctrl+Enter: 저장하고 닫힘', (tester) async {
+      storage.projects = [_existing()];
+      await pump(tester, _existing());
+      await tester.enterText(find.byKey(const ValueKey('project-name')), 'Renamed');
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
+      await tester.pumpAndSettle();
+      expect(find.byType(ConfigureProjectPage), findsNothing);
+      expect(storage.projects.single.name, 'Renamed');
+      await tester.pump(const Duration(seconds: 3));
     });
 
     testWidgets('기존 프로젝트: 데이터 모두 삭제는 확인 후', (tester) async {
@@ -207,4 +297,12 @@ void main() {
       expect(storage.projects.single.dataInfos, isEmpty);
     });
   });
+}
+
+class _Picker implements DataInfoPicker {
+  _Picker(this.infos);
+  final List<DataInfo> infos;
+
+  @override
+  Future<List<DataInfo>> pick() async => infos;
 }

@@ -7,6 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/di/providers.dart';
 import '../auth/providers/auth_provider.dart';
+import '../collab/collab_providers.dart';
+import '../collab/label_conflicts.dart';
+import '../collab/shared_remote.dart';
 import 'cloud_sync_engine.dart';
 import 'cloud_sync_remote.dart';
 import 'firestore_cloud_sync_remote.dart';
@@ -30,9 +33,15 @@ class CloudSyncState {
   final int pending;
   final String? error;
 
-  const CloudSyncState({required this.enabled, required this.signedIn, this.syncing = false, this.lastSyncedAt, this.pending = 0, this.error});
+  /// 이 기기가 아는 공동 작업 프로젝트 수(개인 동기화를 꺼도 공동 작업은 동기화합니다)
+  final int shared;
+
+  const CloudSyncState({required this.enabled, required this.signedIn, this.syncing = false, this.lastSyncedAt, this.pending = 0, this.error, this.shared = 0});
 
   bool get active => enabled && signedIn;
+
+  /// 동기화 버튼을 보여 줄지(개인 동기화를 켰거나 공동 작업 프로젝트가 있음)
+  bool get visible => signedIn && (enabled || shared > 0);
 
   CloudSyncState copyWith({bool? syncing, DateTime? lastSyncedAt, int? pending, String? error, bool clearError = false, bool? enabled}) => CloudSyncState(
     enabled: enabled ?? this.enabled,
@@ -41,6 +50,7 @@ class CloudSyncState {
     lastSyncedAt: lastSyncedAt ?? this.lastSyncedAt,
     pending: pending ?? this.pending,
     error: clearError ? null : (error ?? this.error),
+    shared: shared,
   );
 }
 
@@ -59,13 +69,79 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
       signedIn: ref.watch(cloudSyncRemoteProvider) != null,
       lastSyncedAt: tracker.lastSyncedAt,
       pending: tracker.pendingCount,
+      shared: ref.watch(sharedRegistryProvider.select((m) => m.length)),
     );
   }
 
-  CloudSyncEngine? _engine() {
+  SharedRegistry get _registry => ref.read(sharedRegistryProvider.notifier);
+
+  /// 개인 클라우드(공동 작업 프로젝트는 빼고).
+  CloudSyncEngine? _personal() {
     final remote = ref.read(cloudSyncRemoteProvider);
     if (remote == null || !state.enabled) return null;
-    return CloudSyncEngine(local: ref.read(switchableStorageProvider), remote: remote, tracker: ref.read(syncTrackerProvider));
+    final reg = _registry;
+    return CloudSyncEngine(
+      local: ref.read(switchableStorageProvider),
+      remote: remote,
+      tracker: ref.read(syncTrackerProvider),
+      handles: (id) => !reg.contains(id),
+    );
+  }
+
+  /// 공동 작업 저장소. [listing]이면 원격 목록에 있는 프로젝트(새로 참여한 것 포함)를 맡습니다.
+  CloudSyncEngine? _shared({bool listing = false}) {
+    final remote = ref.read(sharedRemoteProvider);
+    if (remote == null) return null;
+    final reg = _registry;
+    final tracker = ref.read(syncTrackerProvider);
+    return CloudSyncEngine(
+      local: ref.read(switchableStorageProvider),
+      remote: remote,
+      tracker: tracker,
+      handles: listing ? (id) => remote.listed.contains(id) || (reg.contains(id) && tracker.deleted.contains(id)) : reg.contains,
+      readOnly: (id) => (remote.metas[id] ?? ref.read(sharedRegistryProvider)[id])?.roleOf(remote.uid)?.canEdit == false,
+      authorOf: remote.byOf,
+      me: remote.uid,
+      onConflicts: (pid, list) => ref.read(labelConflictsProvider.notifier).addAll(pid, list),
+    );
+  }
+
+  bool get _available => (ref.read(cloudSyncRemoteProvider) != null && state.enabled) || ref.read(sharedRemoteProvider) != null;
+
+  /// 공동 작업 전체: 목록 받기 → 맞추기 → 멤버 정보 저장 → 접근할 수 없게 된 프로젝트는 개인 프로젝트로.
+  Future<SyncReport> _syncSharedAll() async {
+    final remote = ref.read(sharedRemoteProvider);
+    final engine = _shared(listing: true);
+    if (remote == null || engine == null) return SyncReport();
+    final report = await engine.syncAll();
+    await _afterShared(remote, listed: true);
+    return report;
+  }
+
+  Future<void> _afterShared(SharedProjectsRemote remote, {required bool listed}) async {
+    final reg = _registry;
+    final tracker = ref.read(syncTrackerProvider);
+    final ids = listed ? remote.listed : ref.read(sharedRegistryProvider).keys.where(remote.metas.containsKey).toSet();
+    await reg.putAll([
+      for (final id in ids)
+        if (remote.metas[id] case final m?) m.copyWith(labelCounts: remote.labelCountsOf(id) ?? ref.read(sharedRegistryProvider)[id]?.labelCounts),
+    ]);
+    final localIds = {for (final p in await ref.read(switchableStorageProvider).loadProjectList()) p.id};
+    final gone = [
+      for (final id in ref.read(sharedRegistryProvider).keys)
+        if (!tracker.deleted.contains(id) && ((listed && !remote.listed.contains(id)) || !localIds.contains(id))) id,
+    ];
+    await reg.removeAll(gone);
+    // 내보내졌거나 끝난 프로젝트는 이 기기에 개인 프로젝트로 남깁니다(개인 동기화가 켜져 있으면 올라감).
+    for (final id in gone) {
+      if (localIds.contains(id)) await tracker.markInfoDirty(id);
+    }
+  }
+
+  /// 공동 작업 프로젝트에 접근할 수 없게 됨 → 개인 프로젝트로.
+  Future<void> _lost(String projectId) async {
+    await _registry.remove(projectId);
+    await ref.read(syncTrackerProvider).markInfoDirty(projectId);
   }
 
   Future<void> setEnabled(bool enabled) async {
@@ -78,26 +154,60 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
   void refreshPending() => state = state.copyWith(pending: ref.read(syncTrackerProvider).pendingCount);
 
   /// 전체 동기화(받기 + 올리기). 새로 받은 프로젝트가 있으면 목록을 다시 읽게 합니다.
-  Future<SyncReport?> syncAll() => _run((e) => e.syncAll());
+  Future<SyncReport?> syncAll() => _run(() async {
+    final report = SyncReport();
+    final personal = _personal();
+    if (personal != null) report.add(await personal.syncAll());
+    report.add(await _syncSharedAll());
+    return report;
+  });
 
   /// 바뀐 프로젝트만 올립니다(조용히).
   Future<SyncReport?> syncPending() async {
     if (!ref.mounted) return null;
     if (!ref.read(syncTrackerProvider).hasPending) return null;
-    return _run((e) => e.syncPending());
+    return _run(() async {
+      final report = SyncReport();
+      final personal = _personal();
+      if (personal != null) report.add(await personal.syncPending());
+      final shared = _shared();
+      if (shared != null && ref.read(sharedRegistryProvider).isNotEmpty) {
+        try {
+          report.add(await shared.syncPending());
+        } on SharedAccessLost catch (e) {
+          await _lost(e.projectId);
+        }
+        await _afterShared(ref.read(sharedRemoteProvider)!, listed: false);
+      }
+      return report;
+    });
   }
 
   /// 프로젝트 하나(라벨링 화면을 나갈 때).
   Future<SyncReport?> syncProject(String projectId) async {
     if (!ref.mounted) return null;
     final t = ref.read(syncTrackerProvider);
+    // 공동 작업 프로젝트는 바뀐 것이 없어도 다른 사람의 라벨을 받습니다.
+    if (_registry.contains(projectId)) {
+      return _run(() async {
+        final shared = _shared();
+        if (shared == null) return SyncReport();
+        try {
+          final report = await shared.syncProject(projectId);
+          await _afterShared(ref.read(sharedRemoteProvider)!, listed: false);
+          return report;
+        } on SharedAccessLost {
+          await _lost(projectId);
+          return SyncReport();
+        }
+      });
+    }
     if (!t.dirty.contains(projectId) && !t.deleted.contains(projectId)) return null;
-    return _run((e) => e.syncProject(projectId));
+    return _run(() async => await _personal()?.syncProject(projectId) ?? SyncReport());
   }
 
-  Future<SyncReport?> _run(Future<SyncReport> Function(CloudSyncEngine) job) async {
-    final engine = _engine();
-    if (engine == null) return null;
+  Future<SyncReport?> _run(Future<SyncReport> Function() job) async {
+    if (!_available) return null;
     if (_running != null) {
       _again = true;
       await _running;
@@ -108,7 +218,7 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
     final done = Completer<void>();
     _running = done.future;
     try {
-      report = await job(engine);
+      report = await job();
       if (report.projectsDown > 0 || report.labelsDown > 0 || report.projectsDeleted > 0) {
         ref.read(storageRevisionProvider.notifier).bump();
       }

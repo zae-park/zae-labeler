@@ -2,6 +2,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../collab/app_features.dart';
+import '../../admin/ui/admin_page.dart';
+
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
@@ -31,13 +34,13 @@ Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
               Text(l.account_syncInfo),
               const SizedBox(height: 20),
               OutlinedButton.icon(
-                icon: const Icon(Icons.g_mobiledata, size: 28),
+                icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
                 label: Text(l.account_google),
                 onPressed: () => run(ref.read(authProvider.notifier).signInWithGoogle),
               ),
               const SizedBox(height: 8),
               OutlinedButton.icon(
-                icon: const Icon(Icons.code),
+                icon: const Icon(Icons.code_rounded),
                 label: Text(l.account_github),
                 onPressed: () => run(ref.read(authProvider.notifier).signInWithGitHub),
               ),
@@ -124,7 +127,7 @@ class AccountAvatar extends StatelessWidget {
   }
 }
 
-enum _AccountAction { signOut, settings, help }
+enum _AccountAction { signOut, requests, settings, help }
 
 /// 앱바 오른쪽 계정 메뉴: 로그인 상태, 로그인/로그아웃, 설정, 도움말.
 class AccountMenuButton extends ConsumerWidget {
@@ -141,13 +144,21 @@ class AccountMenuButton extends ConsumerWidget {
     final l = context.l10n;
     final auth = ref.watch(authProvider);
     final theme = Theme.of(context);
+    final isAdmin = ref.watch(isAdminProvider);
+    final requestCount = isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) : 0;
     final menu = PopupMenuButton<_AccountAction>(
       tooltip: l.account_menu,
-      icon: AccountAvatar(auth: auth),
+      icon: Badge(
+        isLabelVisible: requestCount > 0,
+        label: Text('$requestCount'),
+        child: AccountAvatar(auth: auth),
+      ),
       onSelected: (action) async {
         switch (action) {
           case _AccountAction.signOut:
             await confirmSignOut(context, ref);
+          case _AccountAction.requests:
+            await openAdminPage(context);
           case _AccountAction.settings:
             onOpenSettings();
           case _AccountAction.help:
@@ -169,7 +180,18 @@ class AccountMenuButton extends ConsumerWidget {
         if (auth.isSignedIn)
           PopupMenuItem(
             value: _AccountAction.signOut,
-            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout), title: Text(l.account_signOut)),
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout_rounded), title: Text(l.account_signOut)),
+          ),
+        // 운영자: 운영자 화면(기능 요청·현황·바로 가기)
+        if (isAdmin)
+          PopupMenuItem(
+            key: const Key('account-admin'),
+            value: _AccountAction.requests,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: Badge(isLabelVisible: requestCount > 0, label: Text('$requestCount'), child: const Icon(Icons.admin_panel_settings_outlined)),
+              title: Text(l.admin_menu),
+            ),
           ),
         PopupMenuItem(
           value: _AccountAction.settings,
@@ -190,13 +212,13 @@ class AccountMenuButton extends ConsumerWidget {
           IconButton.filledTonal(
             key: const Key('appbar-sign-in'),
             tooltip: l.account_signIn,
-            icon: const Icon(Icons.login, size: 20),
+            icon: const Icon(Icons.login_rounded, size: 20),
             onPressed: () => showSignInDialog(context, ref),
           )
         else
           FilledButton.tonalIcon(
             key: const Key('appbar-sign-in'),
-            icon: const Icon(Icons.login, size: 18),
+            icon: const Icon(Icons.login_rounded, size: 18),
             label: Text(l.account_signIn),
             onPressed: () => showSignInDialog(context, ref),
           ),

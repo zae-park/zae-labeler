@@ -67,6 +67,9 @@ jobs:
       - name: Run bridge tests
         working-directory: ./zae_labeler/agent_bridge
         run: npm test
+      - name: Run daily digest tests
+        working-directory: ./zae_labeler/ops/daily_digest
+        run: npm test
       - name: Pack (tgz + mcpb)
         working-directory: ./zae_labeler
         run: ./agent_bridge/pack.sh

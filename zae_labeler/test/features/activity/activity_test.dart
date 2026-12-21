@@ -1,6 +1,9 @@
 // test/features/activity/activity_test.dart
 //
 // 작업 이력: 기록·합치기·달 단위 보관·진행 스냅샷·삭제, 라벨링/검수에서 자동 기록, 이력 화면.
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -117,6 +120,21 @@ void main() {
       final all = await again.load('p', months: 3);
       expect(all.events.map((e) => e.itemId), ['new', 'old']);
       expect(all.hasMore, isFalse);
+    });
+
+    test('작업한 사람 목록: 기록할 때 모으고, 예전 형식 이력은 한 번 전체를 읽어 채운다', () async {
+      await log.record('p', _ev(ActivityType.labeled, t0, item: 'a'));
+      await log.record('p', _ev(ActivityType.labeled, t0.add(const Duration(hours: 1)), item: 'b', actor: _bob));
+      expect((await log.actors('p')).map((a) => a.id).toSet(), {_me.id, _bob.id});
+      await log.flush();
+
+      // 예전 형식: 색인에 작업자 목록이 없음
+      final key = ActivityLog.indexKey('p');
+      final j = jsonDecode(utf8.decode(store.data[key]!)) as Map<String, dynamic>..remove('actors');
+      store.data[key] = Uint8List.fromList(utf8.encode(jsonEncode(j)));
+      final again = ActivityLog(store);
+      addTearDown(again.dispose);
+      expect((await again.actors('p')).map((a) => a.name).toSet(), {_me.name, _bob.name});
     });
 
     test('프로젝트를 지우면 이력도 지운다', () async {

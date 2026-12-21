@@ -3,6 +3,7 @@
 // 앱 전체 테마. 색은 여기서만 정하고, 화면에서는 Theme.of(context)로 읽습니다.
 // - Material 3, 시드 색 하나로 라이트/다크 ColorScheme 생성
 // - 라벨링 상태(완료·경고·미완료)는 [StatusColors] 확장으로 제공
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
 class AppTheme {
@@ -16,6 +17,9 @@ class AppTheme {
   static const radiusMd = 10.0;
   static const radiusLg = 14.0;
   static const radiusXl = 20.0;
+
+  /// 앱 글꼴(Pretendard 수정본). 묶음에 없는 글자는 기본 대체 글꼴로 그립니다.
+  static const fontFamily = 'ZaeSans';
 
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
@@ -98,14 +102,35 @@ class AppTheme {
     final buttonShape = WidgetStatePropertyAll<OutlinedBorder>(rounded(radiusMd));
     const buttonSize = WidgetStatePropertyAll(Size(0, 40));
     const buttonPadding = WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16));
-    const buttonText = WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w600, fontSize: 14));
+    const buttonText = WidgetStatePropertyAll(TextStyle(fontFamily: fontFamily, fontWeight: FontWeight.w600, fontSize: 14, letterSpacing: -0.1));
 
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme,
+      fontFamily: fontFamily,
+      textTheme: _text(scheme),
       scaffoldBackgroundColor: scheme.surface,
       visualDensity: VisualDensity.standard,
-      splashFactory: InkSparkle.splashFactory,
+      // 안드로이드식 반짝이는 물결 대신 옅고 짧은 물결
+      splashFactory: InkRipple.splashFactory,
+      hoverColor: scheme.onSurface.withValues(alpha: 0.04),
+      // 기본 뒤로 가기·닫기 아이콘도 둥근 모양으로
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const Icon(Icons.arrow_back_rounded),
+        closeButtonIconBuilder: (_) => const Icon(Icons.close_rounded),
+        drawerButtonIconBuilder: (_) => const Icon(Icons.menu_rounded),
+      ),
+      highlightColor: Colors.transparent,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: _FadeSlidePageTransitionsBuilder(),
+          TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
+          TargetPlatform.macOS: _FadeSlidePageTransitionsBuilder(),
+          TargetPlatform.windows: _FadeSlidePageTransitionsBuilder(),
+          TargetPlatform.linux: _FadeSlidePageTransitionsBuilder(),
+          TargetPlatform.fuchsia: _FadeSlidePageTransitionsBuilder(),
+        },
+      ),
       extensions: [light ? StatusColors.light : StatusColors.dark],
       appBarTheme: AppBarTheme(
         centerTitle: false,
@@ -114,7 +139,7 @@ class AppTheme {
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
-        titleTextStyle: TextStyle(fontSize: 19, fontWeight: FontWeight.w600, color: scheme.onSurface, letterSpacing: -0.2),
+        titleTextStyle: TextStyle(fontFamily: fontFamily, fontSize: 18, fontWeight: FontWeight.w700, color: scheme.onSurface, letterSpacing: -0.3),
         shape: Border(bottom: hairline),
       ),
       cardTheme: CardThemeData(
@@ -237,6 +262,46 @@ class AppTheme {
         waitDuration: const Duration(milliseconds: 400),
       ),
       snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, shape: rounded(radiusMd)),
+    );
+  }
+}
+
+/// 글자 크기·굵기·자간. 한글은 기본 자간이 넓어 보여 살짝 좁히고, 줄 간격은 넉넉히 둡니다.
+TextTheme _text(ColorScheme scheme) {
+  TextStyle t(double size, FontWeight weight, {double tracking = -0.2, double height = 1.4}) =>
+      TextStyle(fontFamily: AppTheme.fontFamily, fontSize: size, fontWeight: weight, letterSpacing: tracking, height: height, color: scheme.onSurface);
+  return TextTheme(
+    displayLarge: t(48, FontWeight.w700, tracking: -1.2, height: 1.15),
+    displayMedium: t(40, FontWeight.w700, tracking: -1.0, height: 1.15),
+    displaySmall: t(32, FontWeight.w700, tracking: -0.8, height: 1.2),
+    headlineLarge: t(28, FontWeight.w700, tracking: -0.6, height: 1.25),
+    headlineMedium: t(24, FontWeight.w700, tracking: -0.5, height: 1.3),
+    headlineSmall: t(20, FontWeight.w700, tracking: -0.4, height: 1.3),
+    titleLarge: t(18, FontWeight.w600, tracking: -0.3, height: 1.35),
+    titleMedium: t(16, FontWeight.w600, tracking: -0.2),
+    titleSmall: t(14, FontWeight.w600, tracking: -0.1),
+    bodyLarge: t(16, FontWeight.w400, tracking: -0.2, height: 1.5),
+    bodyMedium: t(14, FontWeight.w400, tracking: -0.1, height: 1.5),
+    bodySmall: t(12.5, FontWeight.w400, tracking: 0, height: 1.45),
+    labelLarge: t(14, FontWeight.w600, tracking: -0.1),
+    labelMedium: t(12.5, FontWeight.w500, tracking: 0),
+    labelSmall: t(11.5, FontWeight.w500, tracking: 0),
+  );
+}
+
+/// 화면 전환: 새 화면이 살짝 아래에서 올라오며 나타납니다(안드로이드식 확대 전환 대신).
+class _FadeSlidePageTransitionsBuilder extends PageTransitionsBuilder {
+  const _FadeSlidePageTransitionsBuilder();
+
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> animation, Animation<double> secondaryAnimation, Widget child) {
+    final curved = CurvedAnimation(parent: animation, curve: Curves.easeOutCubic, reverseCurve: Curves.easeInCubic);
+    return FadeTransition(
+      opacity: curved,
+      child: SlideTransition(
+        position: Tween(begin: const Offset(0, 0.025), end: Offset.zero).animate(curved),
+        child: child,
+      ),
     );
   }
 }

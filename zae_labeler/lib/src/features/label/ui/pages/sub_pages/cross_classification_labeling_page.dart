@@ -20,6 +20,10 @@ class CrossClassificationLabelingPage extends BaseLabelingPage<CrossClassificati
   @override
   bool get zoomable => false;
 
+  /// 화면별로 좌우 밀기로 넘기므로 넘김 전환은 씁니다.
+  @override
+  bool get animatesNavigation => true;
+
   @override
   Widget buildViewer(BuildContext context, CrossClassificationLabelingViewModel vm) {
     if (vm.currentPair == null) {

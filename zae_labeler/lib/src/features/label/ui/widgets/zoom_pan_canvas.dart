@@ -83,6 +83,15 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
   Offset _singleLast = Offset.zero;
   PointerDeviceKind? _singleKind;
 
+  // 터치로 밀고 있는 가로 거리(손가락을 따라 화면이 움직이는 미리보기)
+  double _swipeDx = 0;
+  bool _swiping = false;
+
+  /// 좌우 밀기는 손가락·펜으로만 합니다. 마우스·트랙패드(맥의 두 손가락 뒤로 가기 등)와 겹치지 않게 합니다.
+  static bool _isTouch(PointerDeviceKind? k) => k == PointerDeviceKind.touch || k == PointerDeviceKind.stylus || k == PointerDeviceKind.invertedStylus;
+
+  bool get _canSwipe => widget.onSwipe != null && _isTouch(_singleKind) && scale <= 1.01;
+
   @override
   void initState() {
     super.initState();
@@ -130,7 +139,8 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
         final s = event as PointerScrollEvent;
         final shift = HardwareKeyboard.instance.isShiftPressed;
         // Shift+휠은 브라우저에 따라 가로 스크롤(dx)로 들어옵니다.
-        final delta = s.scrollDelta.dy != 0 ? s.scrollDelta.dy : s.scrollDelta.dx;
+        // Shift 없이 가로로만 굴리는 것(맥 트랙패드 두 손가락 좌우 등)은 확대하지 않습니다.
+        final delta = s.scrollDelta.dy != 0 ? s.scrollDelta.dy : (shift ? s.scrollDelta.dx : 0.0);
         if (delta == 0) return;
         if (shift && widget.onShiftScroll != null) {
           widget.onShiftScroll!(delta < 0 ? 1 : -1);
@@ -148,6 +158,7 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
       _touches[e.pointer] = e.localPosition;
       if (_touches.length == 2) {
         _single = null;
+        _resetSwipe();
         _startPinch();
       } else if (_touches.length == 1 && widget.dragToPan) {
         _startSingle(e);
@@ -163,6 +174,15 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
       _middleDown = _middleLast = e.localPosition;
       _middleMoved = false;
     }
+  }
+
+  /// 넘기지 않았으면 제자리로 부드럽게 돌아갑니다.
+  void _resetSwipe() {
+    if (_swipeDx == 0 && !_swiping) return;
+    setState(() {
+      _swiping = false;
+      _swipeDx = 0;
+    });
   }
 
   void _startSingle(PointerDownEvent e) {
@@ -181,7 +201,15 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
 
   void _onMove(PointerMoveEvent e) {
     if (e.pointer == _single) {
-      if (scale > 1.01) _panBy(e.localPosition - _singleLast);
+      if (scale > 1.01) {
+        _panBy(e.localPosition - _singleLast);
+      } else if (_canSwipe) {
+        final dx = e.localPosition.dx - _singleDown.dx;
+        setState(() {
+          _swiping = true;
+          _swipeDx = dx;
+        });
+      }
       _singleLast = e.localPosition;
     }
     if (_touches.containsKey(e.pointer)) {
@@ -215,8 +243,14 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
     if (e.pointer == _single) {
       _single = null;
       final d = e.localPosition - _singleDown;
-      final swipe = e is PointerUpEvent && _singleKind != PointerDeviceKind.mouse && scale <= 1.01;
-      if (swipe && d.dx.abs() >= ZoomPanCanvas.swipeDistance && d.dx.abs() > d.dy.abs() * 1.5) widget.onSwipe?.call(d.dx < 0 ? 1 : -1);
+      final swipe = e is PointerUpEvent && _canSwipe && d.dx.abs() >= ZoomPanCanvas.swipeDistance && d.dx.abs() > d.dy.abs() * 1.5;
+      if (swipe) {
+        // 밀던 자리에서 그대로 빠져나가도록 위치는 두고 넘깁니다(넘김 애니메이션은 [SlideSwitcher]).
+        setState(() => _swiping = false);
+        widget.onSwipe!(d.dx < 0 ? 1 : -1);
+      } else {
+        _resetSwipe();
+      }
     }
     if (_touches.remove(e.pointer) != null) {
       if (_touches.length < 2) _pinchStart = null;
@@ -248,9 +282,14 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                 onPointerUp: _onUp,
                 onPointerCancel: _onUp,
                 child: ClipRect(
-                  child: Transform(
-                    transform: _m,
-                    child: ZoomPanScope(pinching: _pinching, child: widget.child),
+                  child: AnimatedSlide(
+                    offset: Offset(_viewport.width > 0 ? _swipeDx / _viewport.width : 0, 0),
+                    duration: _swiping ? Duration.zero : const Duration(milliseconds: 180),
+                    curve: Curves.easeOut,
+                    child: Transform(
+                      transform: _m,
+                      child: ZoomPanScope(pinching: _pinching, child: widget.child),
+                    ),
                   ),
                 ),
               ),
@@ -271,7 +310,7 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.zoom_out_map, size: 16),
+                          const Icon(Icons.zoom_out_map_rounded, size: 16),
                           const SizedBox(width: 6),
                           Text('${(scale * 100).round()}%', style: theme.textTheme.labelMedium),
                         ],

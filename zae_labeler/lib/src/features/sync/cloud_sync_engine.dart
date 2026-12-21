@@ -16,6 +16,7 @@ import '../../core/models/label/label_model.dart';
 import '../../core/models/project/project_model.dart';
 import '../../platform_helpers/storage/interface_storage_helper.dart';
 import 'cloud_sync_remote.dart';
+import 'label_conflict.dart';
 import 'sync_tracker.dart';
 
 /// 동기화 결과(화면 표시·테스트용).
@@ -43,13 +44,40 @@ class SyncReport {
 }
 
 class CloudSyncEngine {
-  CloudSyncEngine({required this.local, required this.remote, required this.tracker, DateTime Function()? clock}) : _clock = clock ?? DateTime.now;
+  CloudSyncEngine({
+    required this.local,
+    required this.remote,
+    required this.tracker,
+    DateTime Function()? clock,
+    this.handles,
+    this.readOnly,
+    this.authorOf,
+    this.me,
+    this.onConflicts,
+  }) : _clock = clock ?? DateTime.now;
 
   /// 동기화가 직접 쓰는 로컬 저장소(변경 기록 없이). 앱 코드는 [SyncTrackingStorageHelper]를 씁니다.
   final StorageHelperInterface local;
   final CloudSyncRemote remote;
   final SyncTracker tracker;
   final DateTime Function() _clock;
+
+  /// 이 엔진이 맡는 프로젝트인지. 개인 저장소와 공동 작업 저장소가 프로젝트를 나눠 맡습니다. null이면 전부.
+  final bool Function(String projectId)? handles;
+
+  /// 받기만 하고 올리지 않는 프로젝트(보기 권한).
+  final bool Function(String projectId)? readOnly;
+
+  /// 원격 라벨을 마지막으로 고친 사람(공동 작업). 알면 충돌을 찾습니다.
+  final String? Function(String projectId, String dataId)? authorOf;
+
+  /// 지금 사용자 uid(내 다른 기기에서 고친 것은 충돌이 아님)
+  final String? me;
+
+  /// 이번 동기화에서 찾은 충돌(프로젝트마다 한 번, 없으면 부르지 않음).
+  final Future<void> Function(String projectId, List<LabelConflict> conflicts)? onConflicts;
+
+  bool _mine(String id) => handles?.call(id) ?? true;
 
   /// 묶음 하나에 들어갈 라벨 수(목표). 세그멘테이션 라벨도 문서 한도(1MB) 안에 들어가도록 넉넉히 잡습니다.
   static const labelsPerBucket = 200;
@@ -88,6 +116,8 @@ class CloudSyncEngine {
   static DateTime _at(Map<String, dynamic>? e) => DateTime.tryParse('${e?['labeled_at']}') ?? DateTime.fromMillisecondsSinceEpoch(0);
 
   /// 키 순서와 상관없는 비교용 문자열.
+  static String canon(Object? v) => _canon(v);
+
   static String _canon(Object? v) {
     Object? norm(Object? x) {
       if (x is Map) {
@@ -117,9 +147,12 @@ class CloudSyncEngine {
   Future<SyncReport> syncAll() async {
     final report = SyncReport();
     final remoteList = await remote.listProjects();
-    final remoteById = {for (final p in remoteList) p.id: p};
+    final remoteById = {
+      for (final p in remoteList)
+        if (_mine(p.id)) p.id: p,
+    };
 
-    for (final id in tracker.deleted.toList()) {
+    for (final id in tracker.deleted.where(_mine).toList()) {
       if (remoteById.remove(id) != null) {
         await remote.deleteProject(id);
         report.projectsDeleted++;
@@ -140,7 +173,7 @@ class CloudSyncEngine {
       report.projectsDown += incoming.length;
     }
 
-    for (final p in localList) {
+    for (final p in localList.where((p) => _mine(p.id))) {
       report.add(await _syncProject(p, remoteById[p.id], newlyPulled: incoming.any((i) => i.id == p.id)));
     }
     await tracker.setLastSynced(_clock());
@@ -151,10 +184,10 @@ class CloudSyncEngine {
   /// 바뀐 프로젝트만(라벨링 화면을 나갈 때·탭이 가려질 때).
   Future<SyncReport> syncPending() async {
     final report = SyncReport();
-    for (final id in tracker.deleted.toList()) {
+    for (final id in tracker.deleted.where(_mine).toList()) {
       report.add(await syncProject(id));
     }
-    for (final id in tracker.dirty.toList()) {
+    for (final id in tracker.dirty.where(_mine).toList()) {
       report.add(await syncProject(id));
     }
     if (report.writes > 0 || report.labelsDown > 0) await tracker.setLastSynced(_clock());
@@ -184,11 +217,12 @@ class CloudSyncEngine {
     final pid = localProject.id;
     final infoDirty = tracker.infoDirty.contains(pid);
     final resetAt = tracker.resetAt[pid];
+    final canWrite = !(readOnly?.call(pid) ?? false);
 
     // 1) 프로젝트 정보
     var project = localProject;
-    var pushProject = rp == null || infoDirty;
-    if (rp != null && !infoDirty && !newlyPulled && _canon(rp.json) != _canon(projectJson(localProject))) {
+    var pushProject = canWrite && (rp == null || infoDirty);
+    if (rp != null && (!infoDirty || !canWrite) && !newlyPulled && _canon(rp.json) != _canon(projectJson(localProject))) {
       // 원격이 바뀜 → 받기. 이 기기에만 있는 데이터 정보(데스크톱 파일 경로 등)는 유지
       final pulled = Project.fromJson(rp.json);
       final mine = {for (final d in localProject.dataInfos) d.id: d};
@@ -217,10 +251,27 @@ class CloudSyncEngine {
 
     final localEntries = {for (final m in await local.loadAllLabelModels(pid)) m.dataId: entryOf(m)};
     final merged = <String, Map<String, dynamic>>{};
+    final base = tracker.syncedAt[pid];
+    final conflicts = <LabelConflict>[];
     for (final id in {...localEntries.keys, ...remoteEntries.keys}) {
       final l = localEntries[id];
       final r = remoteEntries[id];
       merged[id] = (l == null || (r != null && !_at(l).isAfter(_at(r)))) ? r! : l;
+      // 충돌: 지난 동기화 뒤에 나도, 다른 멤버도 이 항목을 다르게 고침
+      if (base != null && canWrite && onConflicts != null && l != null && r != null && _at(l).isAfter(base) && _at(r).isAfter(base)) {
+        final who = authorOf?.call(pid, id);
+        if (who != null && who != me && _canon(l['label_data']) != _canon(r['label_data'])) {
+          conflicts.add(LabelConflict(dataId: id, mine: l, theirs: r, by: who, detectedAt: _clock()));
+        }
+      }
+    }
+    if (conflicts.isNotEmpty) await onConflicts!(pid, conflicts);
+
+    // 보기 권한: 원격이 정답(이 기기에서 바꾼 라벨은 원격 값으로 되돌림)
+    if (!canWrite) {
+      merged
+        ..clear()
+        ..addAll(remoteEntries);
     }
 
     // 원격이 더 새로운 라벨 → 로컬에 저장
@@ -230,6 +281,11 @@ class CloudSyncEngine {
       final m = modelOf(e.value, project.mode);
       await local.saveLabelData(pid, e.key, m.dataPath ?? '', m);
       report.labelsDown++;
+    }
+
+    if (!canWrite) {
+      await tracker.clearProject(pid, syncedAt: _clock());
+      return report;
     }
 
     // 3) 묶음 쓰기
@@ -272,7 +328,7 @@ class CloudSyncEngine {
       if (pushProject) report.projectsUp++;
     }
 
-    await tracker.clearProject(pid);
+    await tracker.clearProject(pid, syncedAt: _clock());
     return report;
   }
 }

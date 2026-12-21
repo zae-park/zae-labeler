@@ -170,7 +170,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('object-list-sheet')), findsOneWidget);
       expect(find.byKey(const ValueKey('box-0')), findsOneWidget);
-      await tester.tap(find.descendant(of: find.byKey(const ValueKey('box-0')), matching: find.byIcon(Icons.close)));
+      await tester.tap(find.descendant(of: find.byKey(const ValueKey('box-0')), matching: find.byIcon(Icons.close_rounded)));
       await tester.pumpAndSettle();
       expect(vm.boxes, isEmpty);
     });
@@ -256,6 +256,64 @@ void main() {
       await g.up();
       await tester.pumpAndSettle();
       expect(vm.currentIndex, 0, reason: '확대 중 한 손가락은 이동');
+    });
+
+    testWidgets('터치: 미는 동안 화면이 손가락을 따라오고, 넘기면 두 화면이 옆으로 밀리며 바뀜', (tester) async {
+      final vm = await pumpMode<LabelingViewModel>(tester, LabelingMode.singleClassification, find.byType(ZoomPanCanvas), size: _phone);
+      final center = tester.getCenter(find.byType(ZoomPanCanvas));
+      double slide() => tester.widget<AnimatedSlide>(find.descendant(of: find.byType(ZoomPanCanvas).first, matching: find.byType(AnimatedSlide))).offset.dx;
+
+      final g = await tester.startGesture(center, kind: PointerDeviceKind.touch);
+      await g.moveBy(const Offset(-50, 0));
+      await g.moveBy(const Offset(-50, 0));
+      await tester.pump();
+      expect(slide(), lessThan(0), reason: '손가락을 따라 왼쪽으로 움직임');
+      await g.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(ZoomPanCanvas), findsNWidgets(2), reason: '전환 중에는 나가는 화면과 들어오는 화면이 함께 보임');
+      await tester.pumpAndSettle();
+      expect(vm.currentIndex, 1);
+      expect(find.byType(ZoomPanCanvas), findsOneWidget);
+      expect(slide(), 0);
+
+      // 덜 밀면 제자리로 돌아감
+      final h = await tester.startGesture(center, kind: PointerDeviceKind.touch);
+      await h.moveBy(const Offset(30, 0));
+      await tester.pump();
+      expect(slide(), greaterThan(0));
+      await h.up();
+      await tester.pumpAndSettle();
+      expect(slide(), 0);
+      expect(vm.currentIndex, 1);
+    });
+
+    testWidgets('마우스·트랙패드: 끌기나 가로 스크롤로는 넘기지도 확대하지도 않음(맥 두 손가락 뒤로 가기와 겹치지 않게)', (tester) async {
+      final vm = await pumpMode<LabelingViewModel>(tester, LabelingMode.singleClassification, find.byType(ZoomPanCanvas));
+      final center = tester.getCenter(find.byType(ZoomPanCanvas));
+
+      final g = await tester.startGesture(center, kind: PointerDeviceKind.mouse);
+      await g.moveBy(const Offset(-100, 0));
+      await g.moveBy(const Offset(-100, 0));
+      await g.up();
+      await tester.pumpAndSettle();
+      expect(vm.currentIndex, 0);
+
+      await tester.sendEventToBinding(PointerScrollEvent(position: center, kind: PointerDeviceKind.trackpad, scrollDelta: const Offset(-200, 0)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('zoom-reset')), findsNothing, reason: '가로 스크롤은 확대가 아님');
+      expect(vm.currentIndex, 0);
+    });
+
+    testWidgets('버튼으로 넘겨도 같은 전환을 씀', (tester) async {
+      final vm = await pumpMode<LabelingViewModel>(tester, LabelingMode.singleClassification, find.byType(ZoomPanCanvas));
+      vm.moveNext();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.byType(SlideTransition), findsWidgets);
+      expect(find.byType(ZoomPanCanvas), findsNWidgets(2));
+      await tester.pumpAndSettle();
+      expect(find.byType(ZoomPanCanvas), findsOneWidget);
     });
   });
 

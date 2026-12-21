@@ -1,0 +1,166 @@
+// test/features/collab/collab_data_test.dart
+//
+// 공동 작업 v2: 데이터 파일 올리기·받기, 이전 작업 가져오기, 라벨 충돌 찾기·정리.
+import 'dart:typed_data';
+
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/collab/collab_data.dart';
+import 'package:zae_labeler/src/features/collab/collab_providers.dart';
+import 'package:zae_labeler/src/features/collab/label_conflicts.dart';
+import 'package:zae_labeler/src/features/collab/shared_project.dart';
+import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
+
+import '../../support/collab_device.dart';
+import '../../support/memory_shared_remote.dart';
+
+LabelModel _label(String id, String v, DateTime at) => SingleClassificationLabelModel(dataId: id, dataPath: '', label: v, labeledAt: at);
+
+Uint8List _bytes(int n) => Uint8List.fromList(List.filled(n, 7));
+
+void main() {
+  // d0·d1: 앨리스 브라우저에만 있는 파일, d2: 인터넷 주소
+  const project = Project(
+    id: 'p1',
+    name: 'Pets',
+    mode: LabelingMode.singleClassification,
+    classes: ['cat', 'dog'],
+    dataInfos: [
+      DataInfo(id: 'd0', fileName: 'cat_0.png', mimeType: 'image/png'),
+      DataInfo(id: 'd1', fileName: 'dog_1.png', mimeType: 'image/png'),
+      DataInfo(id: 'd2', fileName: 'web.png', filePath: 'https://x.com/web.png'),
+    ],
+  );
+
+  /// 앨리스가 공유하고 밥이 편집자로 참여한 상태
+  Future<(MemorySharedBackend, Device, Device)> setUpShared({List<Project> bobProjects = const []}) async {
+    final backend = MemorySharedBackend();
+    final alice = Device('alice', 'Alice', backend, projects: [project]);
+    await alice.files.put('d0', _bytes(10));
+    await alice.files.put('d1', _bytes(20));
+    final bob = Device('bob', 'Bob', backend, projects: bobProjects);
+    final code = await alice.session((c) async {
+      await c.read(collabControllerProvider).share(project);
+      return parseInviteCode(await c.read(collabControllerProvider).createInviteLink('p1', 'Pets', SharedRole.editor))!;
+    });
+    await bob.session((c) async {
+      final invite = (await c.read(collabControllerProvider).lookupInvite(code))!;
+      await c.read(collabControllerProvider).join(invite);
+      expect(c.read(collabSetupProvider), {'p1'}, reason: '받은 프로젝트는 시작 준비가 필요함');
+    });
+    return (backend, alice, bob);
+  }
+
+  test('소유자가 데이터를 올리면 멤버가 받아 이 기기에서 쓸 수 있다', () async {
+    final (backend, alice, bob) = await setUpShared();
+
+    await alice.session((c) async {
+      final ctl = c.read(collabDataProvider);
+      final a = await ctl.scan(project);
+      expect(a.count(DataSource.local), 2);
+      expect(a.count(DataSource.url), 1);
+      expect(a.uploadable, unorderedEquals(['d0', 'd1']));
+      final r = await ctl.uploadAll(project, a);
+      expect(r.uploaded, 2);
+      expect(c.read(sharedMetaProvider('p1'))!.dataFiles, {'d0': 10, 'd1': 20});
+      expect((await ctl.scan(project)).uploadable, isEmpty);
+    });
+    expect(backend.files.keys, unorderedEquals(['p1/d0', 'p1/d1']));
+
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final ctl = c.read(collabDataProvider);
+      final p = bob.local.projects.single;
+      var a = await ctl.scan(p);
+      expect(a.count(DataSource.cloud), 2);
+      expect(a.ready, 1);
+      expect(a.complete, isFalse);
+      final progress = <int>[];
+      expect(await ctl.downloadAll(p, a.idsOf(DataSource.cloud), onProgress: (d, _) => progress.add(d)), 2);
+      expect(progress, [1, 2]);
+      expect((await bob.files.get('d1'))!.length, 20);
+      a = await ctl.scan(p);
+      expect(a.complete, isTrue);
+      await c.read(collabSetupProvider.notifier).done('p1');
+      expect(c.read(collabSetupProvider), isEmpty);
+    });
+  });
+
+  test('공동 작업을 끝내면 올린 파일도 지운다', () async {
+    final (backend, alice, _) = await setUpShared();
+    await alice.session((c) async {
+      final ctl = c.read(collabDataProvider);
+      await ctl.uploadAll(project, await ctl.scan(project));
+      await c.read(collabControllerProvider).endSharing('p1');
+    });
+    expect(backend.files, isEmpty);
+  });
+
+  test('혼자 하던 프로젝트의 라벨을 파일 이름으로 가져온다(더 새로운 것만)', () async {
+    final mine = const Project(
+      id: 'mine',
+      name: 'My pets',
+      mode: LabelingMode.singleClassification,
+      classes: ['cat', 'dog'],
+      dataInfos: [
+        DataInfo(id: 'x0', fileName: 'Cat_0.PNG'),
+        DataInfo(id: 'x1', fileName: 'dog_1.png'),
+        DataInfo(id: 'x9', fileName: 'other.png'),
+      ],
+    );
+    final (backend, alice, bob) = await setUpShared(bobProjects: [mine]);
+    // 공동 작업 쪽 d1은 이미 더 새 라벨이 있음
+    await alice.session((c) async {
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd1', '', _label('d1', 'cat', DateTime(2026, 6, 1)));
+      await c.read(cloudSyncProvider.notifier).syncPending();
+    });
+    bob.local.seed('mine', [_label('x0', 'cat', DateTime(2026, 3, 1)), _label('x1', 'dog', DateTime(2026, 3, 1)), _label('x9', 'dog', DateTime(2026, 3, 1))]);
+
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final ctl = c.read(collabDataProvider);
+      final target = bob.local.projects.firstWhere((p) => p.id == 'p1');
+      final candidates = ctl.importCandidates(target, bob.local.projects);
+      expect(candidates.map((p) => p.id), ['mine'], reason: '공동 작업 프로젝트 자신은 후보가 아님');
+      expect(await ctl.importLabels(target: target, source: mine), 1);
+      expect(bob.local.stored('p1', 'd0')?.label, 'cat');
+      expect(bob.local.stored('p1', 'd1')?.label, 'cat', reason: '공동 작업 쪽이 더 새로우면 그대로');
+    });
+    final d0 = backend.buckets['p1']!.values.expand((b) => b.entries).firstWhere((e) => e.key == 'd0').value;
+    expect(d0['by'], 'bob', reason: '가져온 라벨이 공동 작업 저장소로 올라감');
+  });
+
+  test('두 사람이 같은 항목을 다르게 고치면 늦게 동기화한 쪽에 충돌이 남고, 고르면 사라진다', () async {
+    final (_, alice, bob) = await setUpShared();
+    await alice.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
+    await bob.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
+
+    final later = DateTime.now().add(const Duration(minutes: 1));
+    await alice.session((c) async {
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'cat', later));
+      await c.read(cloudSyncProvider.notifier).syncPending();
+      expect(c.read(labelConflictsProvider), isEmpty, reason: '먼저 올린 쪽은 충돌 없음');
+    });
+
+    await bob.session((c) async {
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'dog', later.add(const Duration(minutes: 1))));
+      // 상대가 고치지 않은 항목은 충돌이 아님
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd1', '', _label('d1', 'dog', later));
+      await c.read(cloudSyncProvider.notifier).syncPending();
+      final conflicts = c.read(projectConflictsProvider('p1'));
+      expect(conflicts.keys, ['d0']);
+      final c0 = conflicts['d0']!;
+      expect(c0.by, 'alice');
+      expect(c0.mineWon, isTrue, reason: '밥이 나중에 라벨링함');
+      expect(bob.local.stored('p1', 'd0')?.label, 'dog');
+
+      // 상대 라벨로: 앨리스 값이 새 시각으로 저장되고 충돌이 사라짐
+      await c.read(labelConflictsProvider.notifier).resolve('p1', 'd0');
+      expect(c.read(labelConflictsProvider), isEmpty);
+    });
+  });
+}
