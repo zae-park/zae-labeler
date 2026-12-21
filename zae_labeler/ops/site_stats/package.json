@@ -1,0 +1,13 @@
+{
+  "name": "zae-labeler-site-stats",
+  "private": true,
+  "type": "module",
+  "description": "저장소 방문수(GitHub 트래픽)와 앱 방문자(Google Analytics)를 모아 README 뱃지용 JSON을 만듭니다.",
+  "scripts": {
+    "start": "node stats.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "google-auth-library": "11.3.4"
+  }
+}

@@ -1,13 +1,12 @@
 # Zae-Labeler - Dev Readme
 
-<!-- <img alt="Hits" src="https://hits.sh/github.com/zae-park/zae-labeler.svg?view=today-total&extraCount=8&color=11cc18&unique=true"/>
-![GitHub clones (14 days)](https://zae-park.github.io/zae-labeler/badges/clones.svg)
-![GitHub clones per week](https://zae-park.github.io/zae-labeler/badges/clones_week.svg)
-![GitHub total clones](https://zae-park.github.io/zae-labeler/badges/total_clones.svg)
-
-<!-- (옵션) 조회수도 원하면 -->
-<!-- ![GitHub views (14 days)](https://zae-park.github.io/zae-labeler/badges/views.svg)
-![GitHub total views](https://zae-park.github.io/zae-labeler/badges/total_views.svg) -->
+[![Open app](https://img.shields.io/badge/app-zae--labeler.web.app-4f46e5?logo=firebase&logoColor=white)](https://zae-labeler.web.app)
+[![App users (30d)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Fapp-users-30d.json&logo=googleanalytics&logoColor=white)](https://zae-labeler.web.app)
+[![App users](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Fapp-users.json&logo=googleanalytics&logoColor=white)](https://zae-labeler.web.app)
+[![Repo views](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Frepo-views.json&logo=github)](https://github.com/zae-park/zae-labeler)
+[![GitHub stars](https://img.shields.io/github/stars/zae-park/zae-labeler?style=flat&logo=github)](https://github.com/zae-park/zae-labeler/stargazers)
+[![Repo views (14d)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Frepo-views-14d.json&logo=github)](https://github.com/zae-park/zae-labeler/graphs/traffic)
+[![Clones](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Frepo-clones.json&logo=github)](https://github.com/zae-park/zae-labeler/graphs/traffic)
 
 
 ## App 개요

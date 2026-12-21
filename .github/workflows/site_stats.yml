@@ -1,0 +1,67 @@
+name: Site Stats
+
+# 하루 한 번 방문수를 모아 README 뱃지용 JSON을 `badges` 브랜치에 올립니다.
+# - 저장소 방문수·클론: GitHub 트래픽(최근 14일만 주므로 날짜별로 누적 보관)
+# - 앱 방문자: Google Analytics 4 (설정 전에는 건너뜀)
+# 필요한 값
+#   secrets.PAT_LABLER                       저장소 트래픽 읽기(푸시 권한 있는 토큰)
+#   secrets.FIREBASE_DIGEST_SERVICE_ACCOUNT  GA 속성에 '뷰어'로 추가한 서비스 계정 키(일일 알림과 같은 키)
+#   vars.GA_PROPERTY_ID                      GA4 속성 번호(숫자)
+# 뱃지 주소: https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/<repo>/badges/<이름>.json
+
+on:
+  schedule:
+    - cron: '23 0 * * *' # 매일 09:23 (한국 시간)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: site-stats
+  cancel-in-progress: false
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: zae_labeler/ops/site_stats
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Load previous data
+        run: |
+          mkdir -p out
+          if git ls-remote --exit-code --heads origin badges >/dev/null; then
+            git fetch --depth=1 origin badges
+            git --work-tree=out checkout FETCH_HEAD -- .
+            git reset -q
+          fi
+      - name: Install
+        working-directory: ./zae_labeler/ops/site_stats
+        run: npm ci --omit=dev
+      - name: Collect
+        working-directory: ./zae_labeler/ops/site_stats
+        env:
+          OUT_DIR: ${{ github.workspace }}/out
+          TRAFFIC_TOKEN: ${{ secrets.PAT_LABLER }}
+          GA_PROPERTY_ID: ${{ vars.GA_PROPERTY_ID }}
+          GA_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_DIGEST_SERVICE_ACCOUNT }}
+        run: node stats.mjs
+      - name: Publish to badges branch
+        if: always()
+        working-directory: ./out
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          [ -f updated.json ] || exit 0
+          cat > README.md <<'MD'
+          # badges
+          README 뱃지용 데이터입니다. `.github/workflows/site_stats.yml`이 매일 덮어씁니다. 직접 고치지 마세요.
+          MD
+          git init -q -b badges
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com add -A
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "chore(stats): 방문수 갱신 [skip ci]"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" badges
