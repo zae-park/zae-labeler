@@ -1,6 +1,6 @@
 // lib/src/features/collab/ui/feature_requests_dialog.dart
 //
-// 운영자용: 사용자가 보낸 기능 요청 목록(계정 메뉴 → 기능 요청).
+// 운영자용: 사용자가 보낸 기능 요청 목록. 운영자 화면에 들어가고, 단독 창으로도 열 수 있습니다.
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,29 +11,41 @@ import '../app_features.dart';
 
 Future<void> showFeatureRequestsDialog(BuildContext context) => showDialog<void>(context: context, builder: (_) => const FeatureRequestsDialog());
 
-class FeatureRequestsDialog extends ConsumerWidget {
+class FeatureRequestsDialog extends StatelessWidget {
   const FeatureRequestsDialog({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = MaterialLocalizations.of(context);
+    return AlertDialog(
+      title: Text(context.l10n.featureRequest_title),
+      content: const SizedBox(width: 480, child: SingleChildScrollView(child: FeatureRequestList())),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(loc.closeButtonLabel))],
+    );
+  }
+}
+
+/// 기능 요청 목록(스크롤은 바깥에서)
+class FeatureRequestList extends ConsumerWidget {
+  const FeatureRequestList({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final requests = ref.watch(featureRequestsProvider);
     final loc = MaterialLocalizations.of(context);
-    return AlertDialog(
-      title: Text(l.featureRequest_title),
-      content: SizedBox(
-        width: 480,
-        child: requests.when(
+    return ref
+        .watch(featureRequestsProvider)
+        .when(
           loading: () => const Padding(
             padding: EdgeInsets.all(24),
             child: Center(child: CircularProgressIndicator()),
           ),
           error: (e, _) => Text('$e'),
           data: (list) => list.isEmpty
-              ? Text(l.featureRequest_none)
-              : ListView(
-                  shrinkWrap: true,
+              ? Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(l.featureRequest_none))
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Text(l.featureRequest_howTo, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                     const SizedBox(height: 8),
@@ -62,6 +74,7 @@ class FeatureRequestsDialog extends ConsumerWidget {
                                 onPressed: () => Clipboard.setData(ClipboardData(text: r.email)),
                               ),
                             IconButton(
+                              key: ValueKey('feature-request-done-${r.uid}'),
                               tooltip: l.featureRequest_dismiss,
                               icon: const Icon(Icons.done_rounded),
                               onPressed: () async {
@@ -74,9 +87,6 @@ class FeatureRequestsDialog extends ConsumerWidget {
                       ),
                   ],
                 ),
-        ),
-      ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(loc.closeButtonLabel))],
-    );
+        );
   }
 }

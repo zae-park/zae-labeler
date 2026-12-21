@@ -2,11 +2,12 @@
 //
 // 실행: cd zae_labeler/rules_test && npm install && npm test
 // (firebase emulators:exec가 에뮬레이터를 띄운 뒤 node --test로 이 파일을 실행합니다)
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { arrayRemove, arrayUnion, collection, deleteDoc, deleteField, doc, getDoc, getDocs, query, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
+import { arrayRemove, arrayUnion, collection, getCountFromServer, deleteDoc, deleteField, doc, getDoc, getDocs, query, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { deleteObject, getBytes, ref, uploadBytes } from 'firebase/storage';
 
 const PROJECT_ID = 'demo-zae-labeler';
@@ -248,6 +249,22 @@ describe('기능 스위치·기능 요청', () => {
     await assertFails(getDocs(collection(asBob().firestore(), 'feature_requests')));
     await assertSucceeds(getDocs(collection(asAlice().firestore(), 'feature_requests')));
     await assertSucceeds(deleteDoc(req(asAlice())));
+  });
+  test('운영자는 공유 프로젝트·초대 개수를 셀 수 있고, 다른 사용자는 전체를 볼 수 없다', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [CAROL] });
+      await setDoc(shared(ctx), { owner: ALICE, member_ids: [ALICE], roles: { [ALICE]: 'owner' }, names: {}, updated_at: Timestamp.now() });
+      await setDoc(invite(ctx), { project: 'sp1', role: 'editor', created_by: ALICE, expires_at: Timestamp.fromMillis(Date.now() + 86400000) });
+    });
+    const sharedCol = (ctx) => collection(ctx.firestore(), 'shared_projects');
+    const inviteCol = (ctx) => collection(ctx.firestore(), 'invites');
+    const n = async (q) => (await getCountFromServer(q)).data().count;
+    assert.equal(await n(sharedCol(asCarol())), 1);
+    assert.equal(await n(query(sharedCol(asCarol()), where('updated_at', '>=', Timestamp.fromMillis(Date.now() - 7 * 86400000)))), 1);
+    assert.equal(await n(query(inviteCol(asCarol()), where('expires_at', '>', Timestamp.now()))), 1);
+    await assertFails(getCountFromServer(sharedCol(asBob())), '운영자가 아니면 전체 목록 불가');
+    await assertFails(getCountFromServer(inviteCol(asBob())));
+    await assertFails(getCountFromServer(sharedCol(anon())));
   });
 });
 

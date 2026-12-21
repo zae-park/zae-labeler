@@ -1602,5 +1602,53 @@
     "drive_fix_consent": "Grant permission again",
     "drive_fix_enableApi": "Turn on Drive API (operator)",
     "drive_fix_enablePicker": "Turn on Picker API (operator)",
-    "drive_adminHint": "Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both."
+    "drive_adminHint": "Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.",
+    "admin_title": "Operator console",
+    "admin_menu": "Operator console",
+    "admin_refresh": "Refresh",
+    "admin_summary": "Summary",
+    "admin_requests": "Feature requests",
+    "admin_shared": "Shared projects",
+    "admin_sharedActive": "{count} active in 7 days",
+    "@admin_sharedActive": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "admin_invites": "Active invites",
+    "admin_users": "Users",
+    "admin_usersHint": "See the console or the daily digest",
+    "admin_statsDenied": "Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules",
+    "admin_statsFailed": "Couldn't load counts: {error}",
+    "@admin_statsFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "admin_switches": "Feature switches",
+    "admin_switchesHint": "Change them in Firestore app_config/features.",
+    "admin_switchCollab": "Collaboration data sharing (collab_data)",
+    "admin_on": "On",
+    "admin_off": "Off",
+    "admin_edit": "Edit",
+    "admin_admins": "{count} operators",
+    "@admin_admins": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "admin_links": "Shortcuts",
+    "admin_linkUsers": "Users (Firebase Authentication)",
+    "admin_linkFirestore": "Data (Firestore)",
+    "admin_linkApis": "Enabled APIs (Google Cloud)",
+    "admin_linkOauth": "OAuth client · API keys",
+    "admin_linkUsage": "Usage and billing",
+    "admin_linkDigest": "Daily digest issues (GitHub)",
+    "admin_linkActions": "Workflow runs (GitHub Actions)"
 }
