@@ -152,7 +152,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           _OverflowMenu(
             sort: _sort,
             onSort: (s) => setState(() => _sort = s),
-            onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
+            onAgent: () => showAgentConnectDialog(context),
             onRefresh: _refresh,
             onImport: _importProject,
             onJoin: () => showJoinDialog(context, ref),
@@ -162,7 +162,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           _OverflowMenu(
             sort: _sort,
             onSort: (s) => setState(() => _sort = s),
-            onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
+            onAgent: () => showAgentConnectDialog(context),
             onRefresh: _refresh,
             onImport: _importProject,
             onJoin: () => showJoinDialog(context, ref),

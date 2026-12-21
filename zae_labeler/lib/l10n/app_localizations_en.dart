@@ -1608,7 +1608,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_heroWaiting => 'Waiting for your agent app';
 
   @override
-  String get agent_heroWaitingDesc => 'Add zae-labeler to your app below and keep the app open. It connects automatically.';
+  String get agent_heroWaitingDesc => 'Set up below, then reopen the agent app. It connects automatically.';
 
   @override
   String get agent_heroConnectedDesc => 'Ask your agent to label — results show up in Review as AI suggestions.';
@@ -1623,10 +1623,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_pickApp => '1. Pick your agent app';
 
   @override
-  String get agent_pickAppHint => 'You only add zae-labeler once per app.';
+  String get agent_pickAppHint => 'Use this if you don\'t have Node.js or want to add just one app.';
 
   @override
-  String get agent_stepsDesktop => 'Download the extension, open the file, then click Install in Claude Desktop.';
+  String get agent_stepsDesktop => 'Download the extension, open the file, and choose Install in the Claude app.';
 
   @override
   String get agent_stepsTerminal => 'Paste this into a terminal and run it.';
@@ -2866,4 +2866,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quality_assignedHint => 'Completed / assigned items under item assignment';
+
+  @override
+  String get agent_setupTitle => '1. Set up in one step (recommended)';
+
+  @override
+  String get agent_setupDesc =>
+      'Paste this into a terminal on this computer. It finds the agent apps you have (Claude, Claude Code, Cursor, VS Code, Codex) and adds zae-labeler to all of them.';
+
+  @override
+  String get agent_setupNote =>
+      'When it finishes, quit and reopen the agent app. A browser page can\'t look at the apps on your computer, so this one command does the scan.';
+
+  @override
+  String get agent_manualTitle => 'Set up one app yourself';
+
+  @override
+  String get agent_claudeDesktopPart => 'Claude desktop app';
+
+  @override
+  String get agent_claudeCodePart => 'Claude Code (terminal · desktop app\'s Code tab)';
+
+  @override
+  String get agent_copilotDesc => 'In VS Code, the GitHub Copilot chat in Agent mode uses these tools.';
+
+  @override
+  String get agent_troubleTitle => 'Not connecting?';
+
+  @override
+  String get agent_trouble1 => 'Quit the agent app completely (also from the tray/menu bar) and reopen it. The helper starts with the app.';
+
+  @override
+  String get agent_trouble2 => 'In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.';
+
+  @override
+  String get sync_permissionDenied => 'Some shared projects couldn\'t be synced because access changed. Your labels are safe on this device.';
 }

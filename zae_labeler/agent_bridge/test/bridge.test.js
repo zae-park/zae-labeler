@@ -187,3 +187,62 @@ test('스킬: 저장소의 SKILL.md가 최신이고, --install-skill로 폴더�
   assert.equal(fs.readFileSync(path.join(target, 'SKILL.md'), 'utf8'), printed);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test('자동 설정: 설치된 앱만 찾아 등록하고, 다시 돌리면 갱신하며 다른 설정은 그대로 둔다', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const { setup, upsertToml } = require('../bin/setup.js');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'zl-setup-'));
+  const env = { home, platform: 'linux' };
+  // Claude 데스크톱(기존 설정 있음), Cursor(폴더만), Codex(다른 서버 있음) 설치. VS Code·Claude Code는 없음.
+  fs.mkdirSync(path.join(home, '.config', 'Claude'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.config', 'Claude', 'claude_desktop_config.json'), JSON.stringify({ mcpServers: { other: { command: 'x' } }, theme: 'dark' }));
+  fs.mkdirSync(path.join(home, '.cursor'));
+  fs.mkdirSync(path.join(home, '.codex'));
+  fs.writeFileSync(path.join(home, '.codex', 'config.toml'), 'model = "o4"\n\n[mcp_servers.other]\ncommand = "y"\n');
+
+  const skills = [];
+  const r1 = setup({ env, packageUrl: 'https://example.test/a.tgz', installSkill: (d) => skills.push(d) });
+  const by = Object.fromEntries(r1.map((r) => [r.id, r.status]));
+  assert.deepStrictEqual(by, { 'claude-desktop': 'added', 'claude-code': 'skipped', cursor: 'added', vscode: 'skipped', codex: 'added' });
+  assert.deepStrictEqual(skills, [], 'Claude Code가 없으면 스킬도 설치하지 않음');
+
+  const desktop = JSON.parse(fs.readFileSync(path.join(home, '.config', 'Claude', 'claude_desktop_config.json'), 'utf8'));
+  assert.deepStrictEqual(desktop.mcpServers['zae-labeler'], { command: 'npx', args: ['-y', 'https://example.test/a.tgz'] });
+  assert.deepStrictEqual(desktop.mcpServers.other, { command: 'x' });
+  assert.strictEqual(desktop.theme, 'dark');
+  assert.ok(fs.existsSync(path.join(home, '.config', 'Claude', 'claude_desktop_config.json.bak')));
+  assert.ok(JSON.parse(fs.readFileSync(path.join(home, '.cursor', 'mcp.json'), 'utf8')).mcpServers['zae-labeler']);
+
+  // VS Code·Claude Code를 설치하고 다시 돌림: 갱신 + 새로 추가, Codex 블록은 하나만
+  fs.mkdirSync(path.join(home, '.config', 'Code', 'User'), { recursive: true });
+  fs.mkdirSync(path.join(home, '.claude'));
+  fs.writeFileSync(path.join(home, '.claude.json'), JSON.stringify({ projects: { a: 1 } }));
+  const r2 = setup({ env, packageUrl: 'https://example.test/b.tgz', installSkill: (d) => skills.push(d) });
+  const by2 = Object.fromEntries(r2.map((r) => [r.id, r.status]));
+  assert.deepStrictEqual(by2, { 'claude-desktop': 'updated', 'claude-code': 'added', cursor: 'updated', vscode: 'added', codex: 'updated' });
+  assert.deepStrictEqual(skills, [path.join(home, '.claude', 'skills', 'zae-labeler')]);
+  const vscode = JSON.parse(fs.readFileSync(path.join(home, '.config', 'Code', 'User', 'mcp.json'), 'utf8'));
+  assert.deepStrictEqual(vscode.servers['zae-labeler'], { type: 'stdio', command: 'npx', args: ['-y', 'https://example.test/b.tgz'] });
+  const code = JSON.parse(fs.readFileSync(path.join(home, '.claude.json'), 'utf8'));
+  assert.deepStrictEqual(code.projects, { a: 1 });
+  assert.ok(code.mcpServers['zae-labeler']);
+  const toml = fs.readFileSync(path.join(home, '.codex', 'config.toml'), 'utf8');
+  assert.strictEqual(toml.match(/\[mcp_servers\.zae-labeler\]/g).length, 1);
+  assert.match(toml, /args = \["-y", "https:\/\/example\.test\/b\.tgz"\]/);
+  assert.match(toml, /\[mcp_servers\.other\]\ncommand = "y"/);
+  assert.match(toml, /^model = "o4"/);
+
+  // 블록이 가운데 있어도 뒤 표는 그대로
+  const mid = upsertToml('[mcp_servers.zae-labeler]\ncommand = "old"\n\n[after]\nx = 1\n', ['-y', 'u']);
+  assert.match(mid, /command = "npx"/);
+  assert.match(mid, /\[after\]\nx = 1/);
+  assert.doesNotMatch(mid, /old/);
+
+  // 읽을 수 없는 JSON은 건드리지 않고 실패로 알림
+  fs.writeFileSync(path.join(home, '.cursor', 'mcp.json'), '{ // comment\n}');
+  const r3 = setup({ env });
+  assert.strictEqual(r3.find((r) => r.id === 'cursor').status, 'failed');
+  assert.strictEqual(fs.readFileSync(path.join(home, '.cursor', 'mcp.json'), 'utf8'), '{ // comment\n}');
+  fs.rmSync(home, { recursive: true, force: true });
+});

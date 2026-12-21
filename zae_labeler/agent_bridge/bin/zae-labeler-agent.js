@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.2.0';
+const VERSION = '1.3.0';
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
 const PORT_COUNT = 10;
 const TOOL_TIMEOUT_MS = Number(process.env.ZAE_LABELER_TIMEOUT_MS || 120000);
@@ -483,8 +483,26 @@ async function handleRpc(msg) {
   }
 }
 
-/** `--print-skill`: SKILL.md 내용을 출력, `--install-skill [폴더]`: Claude Code 스킬로 설치(기본 ~/.claude/skills/zae-labeler). */
+/** SKILL.md를 [dir]에 씁니다. */
+function installSkill(dir) {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  fs.mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, 'SKILL.md');
+  fs.writeFileSync(file, skillMarkdown());
+  return file;
+}
+
+/**
+ * `--print-skill`: SKILL.md 내용을 출력, `--install-skill [폴더]`: Claude Code 스킬로 설치(기본 ~/.claude/skills/zae-labeler).
+ * `--setup [패키지 주소]`: 이 PC의 에이전트 앱을 찾아 한 번에 등록.
+ */
 function runCli(argv) {
+  if (argv[0] === '--setup') {
+    const { setup, report } = require('./setup.js');
+    process.stdout.write(report(setup({ packageUrl: argv[1], installSkill })));
+    return true;
+  }
   if (argv[0] === '--print-skill') {
     process.stdout.write(skillMarkdown());
     return true;

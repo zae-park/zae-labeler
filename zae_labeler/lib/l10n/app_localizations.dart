@@ -3005,7 +3005,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_heroWaitingDesc.
   ///
   /// In en, this message translates to:
-  /// **'Add zae-labeler to your app below and keep the app open. It connects automatically.'**
+  /// **'Set up below, then reopen the agent app. It connects automatically.'**
   String get agent_heroWaitingDesc;
 
   /// No description provided for @agent_heroConnectedDesc.
@@ -3035,13 +3035,13 @@ abstract class AppLocalizations {
   /// No description provided for @agent_pickAppHint.
   ///
   /// In en, this message translates to:
-  /// **'You only add zae-labeler once per app.'**
+  /// **'Use this if you don\'t have Node.js or want to add just one app.'**
   String get agent_pickAppHint;
 
   /// No description provided for @agent_stepsDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Download the extension, open the file, then click Install in Claude Desktop.'**
+  /// **'Download the extension, open the file, and choose Install in the Claude app.'**
   String get agent_stepsDesktop;
 
   /// No description provided for @agent_stepsTerminal.
@@ -5185,6 +5185,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Completed / assigned items under item assignment'**
   String get quality_assignedHint;
+
+  /// No description provided for @agent_setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Set up in one step (recommended)'**
+  String get agent_setupTitle;
+
+  /// No description provided for @agent_setupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste this into a terminal on this computer. It finds the agent apps you have (Claude, Claude Code, Cursor, VS Code, Codex) and adds zae-labeler to all of them.'**
+  String get agent_setupDesc;
+
+  /// No description provided for @agent_setupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When it finishes, quit and reopen the agent app. A browser page can\'t look at the apps on your computer, so this one command does the scan.'**
+  String get agent_setupNote;
+
+  /// No description provided for @agent_manualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up one app yourself'**
+  String get agent_manualTitle;
+
+  /// No description provided for @agent_claudeDesktopPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude desktop app'**
+  String get agent_claudeDesktopPart;
+
+  /// No description provided for @agent_claudeCodePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude Code (terminal · desktop app\'s Code tab)'**
+  String get agent_claudeCodePart;
+
+  /// No description provided for @agent_copilotDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'In VS Code, the GitHub Copilot chat in Agent mode uses these tools.'**
+  String get agent_copilotDesc;
+
+  /// No description provided for @agent_troubleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connecting?'**
+  String get agent_troubleTitle;
+
+  /// No description provided for @agent_trouble1.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit the agent app completely (also from the tray/menu bar) and reopen it. The helper starts with the app.'**
+  String get agent_trouble1;
+
+  /// No description provided for @agent_trouble2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.'**
+  String get agent_trouble2;
+
+  /// No description provided for @sync_permissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Some shared projects couldn\'t be synced because access changed. Your labels are safe on this device.'**
+  String get sync_permissionDenied;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

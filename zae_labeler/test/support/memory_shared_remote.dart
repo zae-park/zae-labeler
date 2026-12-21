@@ -24,6 +24,9 @@ class MemorySharedBackend {
   /// 'pid/dataId' → 파일 내용
   final Map<String, Uint8List> files = {};
   int writes = 0;
+
+  /// true면 불일치 읽기·쓰기를 권한 거부로 실패시킴(규칙이 예전 것일 때 흉내)
+  bool denyDisputes = false;
 }
 
 class PermissionDenied implements Exception {
@@ -112,6 +115,7 @@ class MemorySharedRemote extends SharedProjectsRemote {
 
   @override
   Future<Map<String, LabelDispute>> getDisputes(String projectId) async {
+    if (backend.denyDisputes) throw Exception('[cloud_firestore/permission-denied] Missing or insufficient permissions.');
     _need(projectId, (r) => r != null);
     return {
       for (final d in (backend.disputes[projectId] ?? const {}).values)
@@ -121,6 +125,7 @@ class MemorySharedRemote extends SharedProjectsRemote {
 
   @override
   Future<void> putDispute(String projectId, LabelDispute dispute, {bool merge = false}) async {
+    if (backend.denyDisputes) throw Exception('[cloud_firestore/permission-denied] Missing or insufficient permissions.');
     final resolving = dispute.resolved && !merge && !dispute.agreedCheck;
     _need(projectId, (r) => resolving ? (r?.canResolve ?? false) : (r?.canEdit ?? false));
     final store = backend.disputes.putIfAbsent(projectId, () => {});
