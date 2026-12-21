@@ -205,6 +205,27 @@ void main() {
     });
   });
 
+  test('의견 불일치 기록을 읽거나 쓸 권한이 없어도 라벨 동기화는 계속된다', () async {
+    final (backend, alice, bob) = await setUpShared();
+    await alice.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
+    await bob.session((c) => c.read(cloudSyncProvider.notifier).syncAll());
+    backend.denyDisputes = true;
+    final later = DateTime.now().add(const Duration(minutes: 1));
+    await alice.session((c) async {
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'cat', later));
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      expect(c.read(cloudSyncProvider).error, isNull);
+    });
+    await bob.session((c) async {
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd0', '', _label('d0', 'dog', later.add(const Duration(minutes: 1))));
+      await c.read(storageHelperProvider).saveLabelData('p1', 'd1', '', _label('d1', 'dog', later));
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      expect(c.read(cloudSyncProvider).error, isNull, reason: '불일치 기록 실패는 동기화 실패가 아님');
+      expect(bob.local.stored('p1', 'd0')?.label, 'cat', reason: '먼저 올린 값이 남는 규칙은 그대로');
+    });
+    expect(bucketLabel(backend, 'd1'), 'dog');
+  });
+
   test('검수자도 확정할 수 있고, 공동 작업을 끝내면 불일치 기록도 지운다', () async {
     final (backend, alice, bob) = await setUpShared();
     await alice.session((c) async {

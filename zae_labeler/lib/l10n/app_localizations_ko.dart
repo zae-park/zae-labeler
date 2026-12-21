@@ -1596,7 +1596,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_heroWaiting => '에이전트 앱을 기다리는 중';
 
   @override
-  String get agent_heroWaitingDesc => '아래에서 쓰는 앱에 zae-labeler를 추가하고 앱을 켜 두면 자동으로 연결됩니다.';
+  String get agent_heroWaitingDesc => '아래에서 설정하고 에이전트 앱을 다시 열면 자동으로 연결됩니다.';
 
   @override
   String get agent_heroConnectedDesc => '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
@@ -1611,10 +1611,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_pickApp => '1. 쓰는 에이전트 앱 고르기';
 
   @override
-  String get agent_pickAppHint => '고른 앱에 zae-labeler를 한 번만 추가하면 됩니다.';
+  String get agent_pickAppHint => 'Node.js가 없거나 앱 하나만 추가하고 싶을 때 쓰세요.';
 
   @override
-  String get agent_stepsDesktop => '확장을 받아 파일을 열고, Claude Desktop에서 설치를 누르세요.';
+  String get agent_stepsDesktop => '확장을 받아 파일을 열고, Claude 앱에서 설치를 누르세요.';
 
   @override
   String get agent_stepsTerminal => '터미널에 붙여넣고 실행하세요.';
@@ -2836,4 +2836,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get quality_assignedHint => '항목 배정에서 맡은 항목 중 완료된 수 / 맡은 수';
+
+  @override
+  String get agent_setupTitle => '1. 한 번에 설정 (추천)';
+
+  @override
+  String get agent_setupDesc => '이 컴퓨터의 터미널에 붙여넣고 실행하세요. 설치된 에이전트 앱(Claude·Claude Code·Cursor·VS Code·Codex)을 찾아 zae-labeler를 한 번에 추가합니다.';
+
+  @override
+  String get agent_setupNote => '끝나면 에이전트 앱을 완전히 종료했다가 다시 여세요. 웹페이지는 보안상 컴퓨터에 설치된 앱을 볼 수 없어서, 이 명령이 대신 찾아 줍니다.';
+
+  @override
+  String get agent_manualTitle => '앱별로 직접 설정';
+
+  @override
+  String get agent_claudeDesktopPart => 'Claude 데스크톱 앱';
+
+  @override
+  String get agent_claudeCodePart => 'Claude Code (터미널·데스크톱 앱의 Code 탭)';
+
+  @override
+  String get agent_copilotDesc => 'VS Code에서는 GitHub Copilot 채팅의 에이전트 모드가 이 도구를 씁니다.';
+
+  @override
+  String get agent_troubleTitle => '연결이 안 되면';
+
+  @override
+  String get agent_trouble1 => '에이전트 앱을 완전히 종료(트레이·메뉴 막대 포함)했다가 다시 여세요. 도우미는 앱과 함께 켜집니다.';
+
+  @override
+  String get agent_trouble2 => 'Claude에서는 새 대화를 열고 도구(커넥터) 메뉴에서 zae-labeler가 켜져 있는지 확인하세요.';
+
+  @override
+  String get sync_permissionDenied => '접근 권한이 바뀐 공동 작업이 있어 일부를 동기화하지 못했어요. 라벨은 이 기기에 그대로 있습니다.';
 }

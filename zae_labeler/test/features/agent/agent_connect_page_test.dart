@@ -66,7 +66,7 @@ void main() {
           locale: const Locale('en'),
           localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const AgentConnectPage(),
+          home: const Scaffold(body: AgentConnectView()),
         ),
       ),
     );
@@ -94,27 +94,63 @@ void main() {
     expect(find.byKey(const ValueKey('agent-turn-on')), findsOneWidget);
   });
 
-  testWidgets('앱을 고르면 그 앱의 방법만 보이고, 고른 앱을 기억한다', (tester) async {
-    final (c, _) = await pump(tester, prefs: {AgentBridgeController.prefKey: false});
+  testWidgets('한 번에 설정 명령이 맨 위에 있고, 직접 설정은 펼치면 앱별로 보인다', (tester) async {
+    final (c, _) = await pump(tester, prefs: {AgentBridgeController.prefKey: false, AgentConnectView.appPrefKey: 'claudeCode'});
     const install = AgentInstall(packageUrl: 'https://example.test/agent/zae-labeler-agent.tgz', mcpbUrl: '');
+    expect(find.text(install.setupCommand), findsOneWidget);
+    expect(install.setupCommand, 'npx -y https://example.test/agent/zae-labeler-agent.tgz --setup https://example.test/agent/zae-labeler-agent.tgz');
+    expect(find.byKey(const ValueKey('agent-primary')), findsNothing, reason: '직접 설정은 접혀 있음');
 
-    // 기본은 Claude Desktop: 확장 받기 버튼 하나
-    expect(find.descendant(of: find.byKey(const ValueKey('agent-primary')), matching: find.text('Download extension')), findsOneWidget);
-    expect(find.text(install.codexCommand), findsNothing);
-
-    await tester.tap(find.byKey(const ValueKey('agent-app-claudeCode')));
+    await tester.tap(find.byKey(const ValueKey('agent-manual')));
     await tester.pumpAndSettle();
-    // MCP 등록과 지침 설치를 한 줄로
+    // 예전 값(claudeCode)은 Claude 하나로: 데스크톱 확장과 Claude Code 명령을 함께
+    expect(find.descendant(of: find.byKey(const ValueKey('agent-primary')), matching: find.text('Download extension')), findsOneWidget);
     expect(find.text(install.claudeCodeFullCommand), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('agent-with-skill')));
     await tester.tap(find.byKey(const ValueKey('agent-with-skill')));
     await tester.pumpAndSettle();
     expect(find.text(install.claudeCodeCommand), findsOneWidget);
-    expect(c.read(sharedPreferencesProvider).getString(AgentConnectPage.appPrefKey), 'claudeCode');
+    expect(find.byKey(const ValueKey('agent-app-claudeDesktop')), findsNothing);
+    expect(find.text('GitHub Copilot (VS Code)'), findsOneWidget);
 
+    await tester.ensureVisible(find.byKey(const ValueKey('agent-app-codex')));
     await tester.tap(find.byKey(const ValueKey('agent-app-codex')));
     await tester.pumpAndSettle();
     expect(find.text(install.codexCommand), findsOneWidget);
     expect(find.text(install.claudeCodeCommand), findsNothing);
+    expect(c.read(sharedPreferencesProvider).getString(AgentConnectView.appPrefKey), 'codex');
+  });
+
+  testWidgets('앱 바 버튼은 창으로 열고 닫는다', (tester) async {
+    SharedPreferences.setMockInitialValues({AgentBridgeController.prefKey: false});
+    final sp = await SharedPreferences.getInstance();
+    final transport = _Transport();
+    tester.view.physicalSize = const Size(1280, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(sp),
+          agentBridgeTransportProvider.overrideWithValue(transport),
+        ],
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(appBar: AppBar(actions: const [AgentConnectButton()])),
+        ),
+      ),
+    );
+    await tester.tap(find.byType(AgentConnectButton));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('agent-dialog')), findsOneWidget);
+    expect(find.byType(Dialog), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('agent-close')));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('agent-dialog')), findsNothing);
   });
 }
 
