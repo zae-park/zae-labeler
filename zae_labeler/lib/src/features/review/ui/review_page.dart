@@ -1,5 +1,6 @@
 // lib/src/features/review/ui/review_page.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
@@ -11,6 +12,7 @@ import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../label/ui/dialogs/export_dialog.dart';
 import '../../label/ui/pages/labeling_page.dart';
+import '../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
 import '../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../project/providers/project_providers.dart';
 import '../logic/project_stats.dart';
@@ -22,6 +24,9 @@ import '../../activity/ui/activity_page.dart';
 
 const double _kWide = 960;
 
+/// 휴대폰 폭: 이보다 좁으면 요약과 항목을 탭으로 나눕니다.
+const double _kPhone = 600;
+
 /// 검수·통계: 진행·검수 요약, 클래스 분포, 거를 수 있는 항목 목록(눌러서 라벨링 화면으로).
 class ReviewPage extends ConsumerStatefulWidget {
   final String projectId;
@@ -31,19 +36,95 @@ class ReviewPage extends ConsumerStatefulWidget {
   ConsumerState<ReviewPage> createState() => _ReviewPageState();
 }
 
-class _ReviewPageState extends ConsumerState<ReviewPage> {
+class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProviderStateMixin {
   StatusFilter _status = StatusFilter.all;
   ReviewFilter _review = ReviewFilter.all;
   String? _class;
   String _query = '';
   final _search = TextEditingController();
 
+  /// 휴대폰 탭: 0 = 항목, 1 = 요약
+  late final _tabs = TabController(length: 2, vsync: this);
+
+  /// 키보드로 고른 항목(지금 보이는 목록 안의 id)
+  String? _cursor;
+  final _rowKeys = <String, GlobalKey>{};
+  final _keysFocus = FocusNode(debugLabel: 'review-keys');
+
+  /// 지금 보이는 목록(키보드 이동에 씁니다)
+  List<ReviewItem> _shown = const [];
+
   String get _id => widget.projectId;
 
   @override
   void dispose() {
     _search.dispose();
+    _tabs.dispose();
+    _keysFocus.dispose();
     super.dispose();
+  }
+
+  /// 휴대폰에서 요약의 숫자를 눌러 거르면 결과가 보이도록 항목 탭으로 옮깁니다.
+  void _showItemsTab() {
+    if (_tabs.index != 0) _tabs.animateTo(0);
+  }
+
+  Future<void> _toggleApprove(Project project, ReviewItem item) {
+    final approved = item.mark?.status == ReviewStatus.approved;
+    return ref.read(projectListProvider.notifier).setReviewMark(project.id, item.id, approved ? null : const ReviewMark.approved());
+  }
+
+  Future<void> _toggleNeedsFix(Project project, ReviewItem item) async {
+    final notifier = ref.read(projectListProvider.notifier);
+    if (item.mark?.status == ReviewStatus.needsFix) {
+      await notifier.setReviewMark(project.id, item.id, null);
+      return;
+    }
+    final note = await showNeedsFixNoteDialog(context);
+    if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
+  }
+
+  /// 데스크톱 키보드: ↑↓/J K 이동, Enter 열기, A 확인, F 수정 필요. 글자를 입력하는 중이면 건드리지 않습니다.
+  KeyEventResult _onKey(Project project, KeyEvent event) {
+    if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
+    final focused = FocusManager.instance.primaryFocus?.context;
+    if (focused != null && (focused.widget is EditableText || focused.findAncestorWidgetOfExactType<EditableText>() != null)) return KeyEventResult.ignored;
+    final kb = HardwareKeyboard.instance;
+    if (kb.isControlPressed || kb.isMetaPressed || kb.isAltPressed) return KeyEventResult.ignored;
+    final items = _shown;
+    if (items.isEmpty) return KeyEventResult.ignored;
+    final at = items.indexWhere((i) => i.id == _cursor);
+    final key = event.logicalKey;
+
+    void moveTo(int i) {
+      final next = items[i.clamp(0, items.length - 1)];
+      setState(() => _cursor = next.id);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        final c = _rowKeys[next.id]?.currentContext;
+        if (c != null && c.mounted) Scrollable.ensureVisible(c, alignment: 0.5, duration: const Duration(milliseconds: 120));
+      });
+    }
+
+    if (key == LogicalKeyboardKey.arrowDown || key == LogicalKeyboardKey.keyJ) {
+      moveTo(at < 0 ? 0 : at + 1);
+      return KeyEventResult.handled;
+    }
+    if (key == LogicalKeyboardKey.arrowUp || key == LogicalKeyboardKey.keyK) {
+      moveTo(at < 0 ? 0 : at - 1);
+      return KeyEventResult.handled;
+    }
+    if (at < 0 || event is KeyRepeatEvent) return KeyEventResult.ignored;
+    final item = items[at];
+    if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
+      _open(project, item);
+    } else if (key == LogicalKeyboardKey.keyA) {
+      _toggleApprove(project, item);
+    } else if (key == LogicalKeyboardKey.keyF) {
+      _toggleNeedsFix(project, item);
+    } else {
+      return KeyEventResult.ignored;
+    }
+    return KeyEventResult.handled;
   }
 
   bool get _filtered => _status != StatusFilter.all || _review != ReviewFilter.all || _class != null || _query.isNotEmpty;
@@ -118,7 +199,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
           if (project != null)
             IconButton(
               key: const Key('review-activity'),
-              icon: const Icon(Icons.timeline),
+              icon: const Icon(Icons.timeline_rounded),
               tooltip: l.activity_title,
               onPressed: () => openActivityPage(context, project.id),
             ),
@@ -139,72 +220,148 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
 
   Widget _body(BuildContext context, Project project, ProjectStats stats) {
     final shown = filterReviewItems(stats.items, status: _status, review: _review, classFilter: _class, query: _query);
-    final summary = [
-      _Overview(
-        stats: stats,
-        onStatus: (s) => setState(() => _status = _status == s ? StatusFilter.all : s),
-        onReview: (r) => setState(() => _review = _review == r ? ReviewFilter.all : r),
-        status: _status,
-        review: _review,
-      ),
-      const SizedBox(height: 16),
-      _ClassDistribution(project: project, stats: stats, selected: _class, onSelect: (c) => setState(() => _class = _class == c ? null : c)),
-      const SizedBox(height: 24),
-      ActivitySummaryCard(project: project),
-    ];
+    _shown = shown;
+    final touch = isTouchPlatform(context);
 
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final wide = constraints.maxWidth >= _kWide;
-        final filters = _filters(context, project, stats, shown);
-        final list = shown.isEmpty
-            ? SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsets.all(32),
-                  child: Center(child: Text(context.l10n.review_noMatch)),
-                ),
-              )
-            : SliverList.builder(
-                itemCount: shown.length,
-                itemBuilder: (context, i) => _ItemTile(key: ValueKey(shown[i].id), item: shown[i], project: project, onOpen: () => _open(project, shown[i])),
-              );
-        if (wide) {
-          return Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              SizedBox(
-                width: 380,
-                child: ListView(padding: const EdgeInsets.all(16), children: summary),
-              ),
-              const VerticalDivider(width: 1),
-              Expanded(
-                child: CustomScrollView(
-                  slivers: [
-                    SliverPadding(
-                      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                      sliver: SliverToBoxAdapter(child: filters),
-                    ),
-                    SliverPadding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 24), sliver: list),
-                  ],
-                ),
-              ),
-            ],
-          );
-        }
-        return CustomScrollView(
-          slivers: [
-            SliverPadding(
-              padding: const EdgeInsets.all(16),
-              sliver: SliverList.list(children: [...summary, const SizedBox(height: 24), filters]),
+    return Focus(
+      focusNode: _keysFocus,
+      autofocus: !touch,
+      onKeyEvent: (_, e) => _onKey(project, e),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final phone = constraints.maxWidth < _kPhone;
+          final wide = constraints.maxWidth >= _kWide;
+          void pick(VoidCallback f) {
+            setState(f);
+            if (phone) _showItemsTab();
+          }
+
+          final summary = [
+            _Overview(
+              stats: stats,
+              onStatus: (s) => pick(() => _status = _status == s ? StatusFilter.all : s),
+              onReview: (r) => pick(() => _review = _review == r ? ReviewFilter.all : r),
+              status: _status,
+              review: _review,
             ),
-            SliverPadding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 24), sliver: list),
-          ],
-        );
-      },
+            const SizedBox(height: 16),
+            _ClassDistribution(project: project, stats: stats, selected: _class, onSelect: (c) => pick(() => _class = _class == c ? null : c)),
+            const SizedBox(height: 24),
+            ActivitySummaryCard(project: project),
+          ];
+          return _layout(context, project, stats, shown, summary, phone: phone, wide: wide, touch: touch);
+        },
+      ),
     );
   }
 
-  Widget _filters(BuildContext context, Project project, ProjectStats stats, List<ReviewItem> shown) {
+  Widget _layout(
+    BuildContext context,
+    Project project,
+    ProjectStats stats,
+    List<ReviewItem> shown,
+    List<Widget> summary, {
+    required bool phone,
+    required bool wide,
+    required bool touch,
+  }) {
+    final filters = _filters(context, project, stats, shown, phone: phone, touch: touch);
+    _rowKeys.removeWhere((id, _) => !shown.any((i) => i.id == id));
+    final list = shown.isEmpty
+        ? SliverToBoxAdapter(
+            child: Padding(
+              padding: const EdgeInsets.all(32),
+              child: Center(child: Text(context.l10n.review_noMatch)),
+            ),
+          )
+        : SliverList.builder(
+            itemCount: shown.length,
+            itemBuilder: (context, i) {
+              final item = shown[i];
+              return _ItemTile(
+                key: _rowKeys.putIfAbsent(item.id, () => GlobalKey(debugLabel: 'review-row')),
+                item: item,
+                project: project,
+                highlighted: !touch && item.id == _cursor,
+                swipeActions: touch || phone,
+                onOpen: () => _open(project, item),
+                onApprove: () => _toggleApprove(project, item),
+                onNeedsFix: () => _toggleNeedsFix(project, item),
+              );
+            },
+          );
+    if (phone) {
+      // 휴대폰: 항목 | 요약 탭. 항목 탭은 거르기와 목록만 보여 줍니다.
+      return Column(
+        children: [
+          TabBar(
+            controller: _tabs,
+            tabs: [
+              Tab(key: const Key('review-tab-items'), text: '${context.l10n.review_items} ${shown.length}'),
+              Tab(key: const Key('review-tab-summary'), text: context.l10n.review_overview),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
+              controller: _tabs,
+              children: [
+                CustomScrollView(
+                  key: const PageStorageKey('review-items'),
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                      sliver: SliverToBoxAdapter(child: filters),
+                    ),
+                    SliverPadding(padding: const EdgeInsets.fromLTRB(0, 0, 0, 24), sliver: list),
+                  ],
+                ),
+                ListView(key: const PageStorageKey('review-summary'), padding: const EdgeInsets.all(16), children: summary),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+    if (wide) {
+      return Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: 380,
+            child: Material(
+              color: Theme.of(context).brightness == Brightness.light
+                  ? Theme.of(context).colorScheme.surfaceContainerLowest
+                  : Theme.of(context).colorScheme.surface,
+              child: ListView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 24), children: summary),
+            ),
+          ),
+          const VerticalDivider(width: 1),
+          Expanded(
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                  sliver: SliverToBoxAdapter(child: filters),
+                ),
+                SliverPadding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 24), sliver: list),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+    return CustomScrollView(
+      slivers: [
+        SliverPadding(
+          padding: const EdgeInsets.all(16),
+          sliver: SliverList.list(children: [...summary, const SizedBox(height: 24), filters]),
+        ),
+        SliverPadding(padding: const EdgeInsets.fromLTRB(8, 0, 8, 24), sliver: list),
+      ],
+    );
+  }
+
+  Widget _filters(BuildContext context, Project project, ProjectStats stats, List<ReviewItem> shown, {required bool phone, required bool touch}) {
     final l = context.l10n;
     final theme = Theme.of(context);
     return Column(
@@ -212,14 +369,25 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
       children: [
         Row(
           children: [
-            Text(l.review_items, style: theme.textTheme.titleMedium),
-            const SizedBox(width: 8),
-            Text('${shown.length} / ${stats.total}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-            const Spacer(),
+            if (!phone) ...[Text(l.review_items, style: theme.textTheme.titleMedium), const SizedBox(width: 8)],
+            Expanded(
+              child: Text(
+                '${shown.length} / ${stats.total}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+            ),
             if (_filtered)
-              TextButton.icon(onPressed: _clearFilters, icon: const Icon(Icons.filter_alt_off_outlined, size: 18), label: Text(l.review_clearFilters)),
+              phone
+                  ? IconButton(tooltip: l.review_clearFilters, onPressed: _clearFilters, icon: const Icon(Icons.filter_alt_off_outlined))
+                  : TextButton.icon(onPressed: _clearFilters, icon: const Icon(Icons.filter_alt_off_outlined, size: 18), label: Text(l.review_clearFilters)),
             const SizedBox(width: 4),
-            OutlinedButton.icon(onPressed: () => _approveShown(shown), icon: const Icon(Icons.done_all, size: 18), label: Text(l.review_approveShown)),
+            OutlinedButton.icon(
+              onPressed: () => _approveShown(shown),
+              icon: const Icon(Icons.done_all_rounded, size: 18),
+              label: Text(l.review_approveShown, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
           ],
         ),
         const SizedBox(height: 12),
@@ -229,10 +397,10 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             SizedBox(
-              width: 240,
+              width: phone ? double.infinity : 240,
               child: TextField(
                 controller: _search,
-                decoration: InputDecoration(prefixIcon: const Icon(Icons.search, size: 20), hintText: l.review_search),
+                decoration: InputDecoration(prefixIcon: const Icon(Icons.search_rounded, size: 20), hintText: l.review_search),
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),
@@ -273,6 +441,15 @@ class _ReviewPageState extends ConsumerState<ReviewPage> {
             ),
           ],
         ),
+        if (shown.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              touch ? l.review_swipeHint : l.review_keyboardHint,
+              key: const Key('review-input-hint'),
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ),
       ],
     );
   }
@@ -304,9 +481,7 @@ class _Overview extends StatelessWidget {
         const SizedBox(height: 12),
         _StackedBar(parts: [(stats.complete, colors.complete), (stats.warning, colors.warning), (stats.incomplete, colors.incomplete)]),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        _ChipRow(
           children: [
             _StatChip(
               label: l.status_complete,
@@ -348,9 +523,7 @@ class _Overview extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
+        _ChipRow(
           children: [
             _StatChip(
               label: l.review_approved,
@@ -386,6 +559,19 @@ class _Overview extends StatelessWidget {
       ],
     );
   }
+}
+
+/// 숫자 칩을 한 줄에 같은 폭으로 나눠 채웁니다(휴대폰에서도 빈 칸 없이).
+class _ChipRow extends StatelessWidget {
+  final List<Widget> children;
+  const _ChipRow({required this.children});
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      for (var i = 0; i < children.length; i++) ...[if (i > 0) const SizedBox(width: 8), Expanded(child: children[i])],
+    ],
+  );
 }
 
 class _StackedBar extends StatelessWidget {
@@ -438,9 +624,9 @@ class _StatChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         onTap: onTap,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 96),
+          constraints: const BoxConstraints(minWidth: 72),
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 8, 14, 8),
+            padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
@@ -452,7 +638,14 @@ class _StatChip extends StatelessWidget {
                   children: [
                     CircleAvatar(backgroundColor: color, radius: 4),
                     const SizedBox(width: 6),
-                    Text(label, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+                    Flexible(
+                      child: Text(
+                        label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                    ),
                   ],
                 ),
               ],
@@ -550,14 +743,32 @@ class _ItemTile extends ConsumerWidget {
   final ReviewItem item;
   final Project project;
   final VoidCallback onOpen;
-  const _ItemTile({super.key, required this.item, required this.project, required this.onOpen});
+  final VoidCallback onApprove;
+  final VoidCallback onNeedsFix;
+
+  /// 키보드로 고른 줄(데스크톱)
+  final bool highlighted;
+
+  /// 좌우로 밀어 확인/수정 필요(터치)
+  final bool swipeActions;
+
+  const _ItemTile({
+    super.key,
+    required this.item,
+    required this.project,
+    required this.onOpen,
+    required this.onApprove,
+    required this.onNeedsFix,
+    this.highlighted = false,
+    this.swipeActions = false,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
+    final notifier = ref.read(projectListProvider.notifier);
     final theme = Theme.of(context);
     final colors = StatusColors.of(context);
-    final notifier = ref.read(projectListProvider.notifier);
     final mark = item.mark;
     final instances = ProjectStats.countsInstances(project.mode);
     final labelText = item.counts.isEmpty ? l.review_noLabel : [for (final e in item.counts.entries) instances ? '${e.key} ×${e.value}' : e.key].join(', ');
@@ -567,8 +778,10 @@ class _ItemTile extends ConsumerWidget {
       LabelStatus.incomplete => colors.incomplete,
     };
 
-    return ListTile(
+    final tile = ListTile(
       onTap: onOpen,
+      selected: highlighted,
+      selectedTileColor: theme.colorScheme.secondaryContainer.withValues(alpha: 0.6),
       leading: SizedBox(
         width: 44,
         child: Row(
@@ -626,27 +839,20 @@ class _ItemTile extends ConsumerWidget {
             tooltip: l.review_approve,
             isSelected: mark?.status == ReviewStatus.approved,
             icon: const Icon(Icons.check_circle_outline),
-            selectedIcon: Icon(Icons.verified, color: Colors.green.shade600),
-            onPressed: () => notifier.setReviewMark(project.id, item.id, mark?.status == ReviewStatus.approved ? null : const ReviewMark.approved()),
+            selectedIcon: Icon(Icons.verified_rounded, color: Colors.green.shade600),
+            onPressed: onApprove,
           ),
           IconButton(
             tooltip: mark?.status == ReviewStatus.needsFix ? l.review_clear : l.review_markNeedsFix,
             isSelected: mark?.status == ReviewStatus.needsFix,
-            icon: const Icon(Icons.outlined_flag),
-            selectedIcon: Icon(Icons.flag, color: theme.colorScheme.error),
-            onPressed: () async {
-              if (mark?.status == ReviewStatus.needsFix) {
-                await notifier.setReviewMark(project.id, item.id, null);
-                return;
-              }
-              final note = await showNeedsFixNoteDialog(context);
-              if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
-            },
+            icon: const Icon(Icons.outlined_flag_rounded),
+            selectedIcon: Icon(Icons.flag_rounded, color: theme.colorScheme.error),
+            onPressed: onNeedsFix,
           ),
           if (mark?.status == ReviewStatus.needsFix)
             IconButton(
               tooltip: l.review_note,
-              icon: const Icon(Icons.edit_note),
+              icon: const Icon(Icons.edit_note_rounded),
               onPressed: () async {
                 final note = await showNeedsFixNoteDialog(context, initial: mark!.note);
                 if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
@@ -654,6 +860,53 @@ class _ItemTile extends ConsumerWidget {
             ),
         ],
       ),
+    );
+    if (!swipeActions) return tile;
+
+    // 터치: 오른쪽으로 밀면 확인(다시 밀면 해제), 왼쪽으로 밀면 수정 필요. 줄은 사라지지 않고 제자리로 돌아옵니다.
+    Widget bg(Alignment align, IconData icon, String text, Color color) => ColoredBox(
+      color: color.withValues(alpha: 0.18),
+      child: Align(
+        alignment: align,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: color),
+              const SizedBox(width: 8),
+              Text(text, style: theme.textTheme.labelLarge?.copyWith(color: color)),
+            ],
+          ),
+        ),
+      ),
+    );
+    final approved = mark?.status == ReviewStatus.approved;
+    final flagged = mark?.status == ReviewStatus.needsFix;
+    return Dismissible(
+      key: ValueKey('swipe-${item.id}'),
+      dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.3},
+      background: bg(
+        Alignment.centerLeft,
+        approved ? Icons.remove_done_rounded : Icons.verified_rounded,
+        approved ? l.review_clear : l.review_approve,
+        Colors.green.shade600,
+      ),
+      secondaryBackground: bg(
+        Alignment.centerRight,
+        flagged ? Icons.outlined_flag_rounded : Icons.flag_rounded,
+        flagged ? l.review_clear : l.review_markNeedsFix,
+        theme.colorScheme.error,
+      ),
+      confirmDismiss: (dir) async {
+        if (dir == DismissDirection.startToEnd) {
+          onApprove();
+        } else {
+          onNeedsFix();
+        }
+        return false;
+      },
+      child: tile,
     );
   }
 }

@@ -243,6 +243,12 @@ abstract class LabelingViewModel extends ChangeNotifier {
     }
   }
 
+  /// 라벨을 통째로 바꿉니다(공동 작업 충돌에서 한쪽을 고를 때). 저장하고, 현재 항목이면 다시 그립니다.
+  Future<void> replaceLabel(String dataId, LabelModel model) async {
+    await commitLabel(dataId, model, dataPath: model.dataPath ?? '');
+    if (dataId == currentItemId) await refreshCurrentItem();
+  }
+
   SaveState get saveState => _saveState;
   Object? get saveError => _saveError;
 
@@ -301,6 +307,9 @@ abstract class LabelingViewModel extends ChangeNotifier {
 
   /// 항목 목록에 보일 이름.
   String itemNameAt(int index) => dataManager.dataInfos[index].fileName;
+
+  /// 항목 id(검수 표시 키). 교차 분류는 쌍 id.
+  String itemIdAt(int index) => dataManager.dataInfos[index].id;
 
   /// 항목 목록 썸네일에 쓸 데이터(이미지가 아니면 null).
   DataInfo? thumbnailInfoAt(int index) {

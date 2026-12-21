@@ -68,7 +68,7 @@ class LabelButton extends StatelessWidget {
         ],
         Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
         if (expand) const Spacer(),
-        if (isSelected) ...[const SizedBox(width: 8), Icon(Icons.check, size: 18, color: fg)],
+        if (isSelected) ...[const SizedBox(width: 8), Icon(Icons.check_rounded, size: 18, color: fg)],
       ],
     );
     const padding = EdgeInsets.symmetric(horizontal: 14, vertical: 12);

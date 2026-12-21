@@ -69,8 +69,8 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
                     ),
                     Row(
                       children: [
-                        if (_currentPage != 0) IconButton(icon: const Icon(Icons.arrow_back), onPressed: _previousPage),
-                        IconButton(icon: Icon((_currentPage != _icons.length - 1) ? Icons.arrow_forward : Icons.check), onPressed: _nextPage),
+                        if (_currentPage != 0) IconButton(icon: const Icon(Icons.arrow_back_rounded), onPressed: _previousPage),
+                        IconButton(icon: Icon((_currentPage != _icons.length - 1) ? Icons.arrow_forward_rounded : Icons.check_rounded), onPressed: _nextPage),
                       ],
                     ),
                   ],

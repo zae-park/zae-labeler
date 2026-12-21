@@ -57,7 +57,7 @@ class MenuChip<T> extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 2),
-                Icon(Icons.expand_more, size: 18, color: active ? fg : scheme.onSurfaceVariant),
+                Icon(Icons.expand_more_rounded, size: 18, color: active ? fg : scheme.onSurfaceVariant),
               ],
             ),
           ),
@@ -67,7 +67,7 @@ class MenuChip<T> extends StatelessWidget {
         for (final e in items.entries)
           MenuItemButton(
             onPressed: () => onChanged(e.key),
-            trailingIcon: e.key == value ? Icon(Icons.check, size: 18, color: scheme.primary) : const SizedBox(width: 18),
+            trailingIcon: e.key == value ? Icon(Icons.check_rounded, size: 18, color: scheme.primary) : const SizedBox(width: 18),
             child: Text(
               e.value,
               style: e.key == value ? TextStyle(color: scheme.primary, fontWeight: FontWeight.w600) : null,

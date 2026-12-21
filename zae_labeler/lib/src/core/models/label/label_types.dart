@@ -38,6 +38,19 @@ enum LabelingMode {
   /// 텍스트 구간(개체명): 텍스트에서 구간을 골라 클래스를 붙임
   textSpan;
 
+  /// 새 프로젝트에서 이 모드를 고를 때 미리 채워 두는 예시 클래스. 사용자가 바로 고쳐 쓰라는 뜻입니다.
+  List<String> get defaultClasses => switch (this) {
+    LabelingMode.singleClassification => const ['cat', 'dog', 'other'],
+    LabelingMode.multiClassification => const ['outdoor', 'night', 'blurry'],
+    LabelingMode.crossClassification => const ['same', 'different'],
+    LabelingMode.singleClassSegmentation => const ['object'],
+    LabelingMode.multiClassSegmentation => const ['road', 'building', 'sky'],
+    LabelingMode.boundingBox => const ['person', 'car'],
+    LabelingMode.polygon => const ['building', 'tree'],
+    LabelingMode.keypoint => const ['nose', 'left_eye', 'right_eye', 'left_shoulder', 'right_shoulder'],
+    LabelingMode.textSpan => const ['PER', 'ORG', 'LOC'],
+  };
+
   String get displayName {
     switch (this) {
       case LabelingMode.singleClassification:

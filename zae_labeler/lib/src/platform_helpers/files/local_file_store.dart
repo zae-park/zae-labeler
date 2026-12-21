@@ -21,6 +21,9 @@ abstract class LocalFileStore {
 
   Future<void> delete(String dataId);
 
+  /// 보관한 원본이 있는지(내용을 읽지 않고 확인할 수 있으면 구현이 덮어씁니다).
+  Future<bool> has(String dataId) async => await get(dataId) != null;
+
   Future<void> deleteAll(Iterable<String> dataIds) async {
     for (final id in dataIds) {
       await delete(id);
@@ -87,6 +90,15 @@ class IdbLocalFileStore extends LocalFileStore {
     if (bytes is List) return Uint8List.fromList(bytes.cast<int>());
     debugPrint('⚠️ [IdbLocalFileStore] unexpected value type for $dataId: ${bytes.runtimeType}');
     return null;
+  }
+
+  @override
+  Future<bool> has(String dataId) async {
+    final db = await _database;
+    final txn = db.transaction(_store, idbModeReadOnly);
+    final key = await txn.objectStore(_store).getKey(dataId);
+    await txn.completed;
+    return key != null;
   }
 
   @override

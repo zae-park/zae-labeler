@@ -52,7 +52,7 @@ class SettingsPage extends ConsumerWidget {
               const SyncSettingsSection(),
               _Section(l.settings_appearance),
               ListTile(
-                leading: const Icon(Icons.language),
+                leading: const Icon(Icons.language_rounded),
                 title: Text(l.settings_language),
                 trailing: SegmentedButton<String>(
                   showSelectedIcon: false,

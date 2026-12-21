@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
+import '../../../../theme/app_theme.dart';
+import '../../../core/di/providers.dart' show sharedPreferencesProvider;
 import '../../project/providers/project_providers.dart';
 import '../logic/agent_install.dart';
 import '../providers/agent_bridge_provider.dart';
@@ -26,85 +28,102 @@ class AgentConnectButton extends ConsumerWidget {
         isLabelVisible: connected,
         smallSize: 8,
         backgroundColor: Colors.green.shade600,
-        child: Icon(connected ? Icons.smart_toy : Icons.smart_toy_outlined),
+        child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined),
       ),
       onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
     );
   }
 }
 
-class AgentConnectPage extends ConsumerWidget {
+/// 연결할 에이전트 앱
+enum AgentApp { claudeDesktop, claudeCode, cursor, vscode, codex, other }
+
+class AgentConnectPage extends ConsumerStatefulWidget {
   const AgentConnectPage({super.key});
 
+  static const appPrefKey = 'agent_app';
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<AgentConnectPage> createState() => _AgentConnectPageState();
+}
+
+class _AgentConnectPageState extends ConsumerState<AgentConnectPage> {
+  AgentApp _app = AgentApp.claudeDesktop;
+  bool _withSkill = true;
+
+  @override
+  void initState() {
+    super.initState();
+    final saved = ref.read(sharedPreferencesProvider).getString(AgentConnectPage.appPrefKey);
+    _app = AgentApp.values.firstWhere((a) => a.name == saved, orElse: () => AgentApp.claudeDesktop);
+    // 이 화면을 연 것 자체가 연결하겠다는 뜻이므로, 한 번도 고른 적 없으면 바로 켭니다.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ref.read(agentBridgeProvider.notifier).enableIfUndecided();
+    });
+  }
+
+  void _pick(AgentApp app) {
+    setState(() => _app = app);
+    ref.read(sharedPreferencesProvider).setString(AgentConnectPage.appPrefKey, app.name);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l = context.l10n;
+    final theme = Theme.of(context);
     final state = ref.watch(agentBridgeProvider);
     final install = AgentInstall.fromAssetUrl(ref.watch(agentBridgeTransportProvider).assetUrl);
     final firstProject = ref.watch(projectListProvider).value?.firstOrNull?.name;
     final prompt = firstProject == null ? l.agent_examplePromptAny : l.agent_examplePrompt(firstProject);
+    final supported = state.status != AgentBridgeStatus.unsupported;
 
     return Scaffold(
       appBar: AppBar(title: Text(l.agent_title)),
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 760),
+          constraints: const BoxConstraints(maxWidth: 720),
           child: ListView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 32),
             children: [
-              Text(l.agent_intro),
-              const SizedBox(height: 16),
-              _ConnectionCard(state: state),
-              if (state.status != AgentBridgeStatus.unsupported) ...[
-                const SizedBox(height: 24),
-                _SectionTitle(l.agent_installTitle, subtitle: l.agent_installOnce),
-                _InstallTile(
-                  icon: Icons.desktop_windows_outlined,
-                  title: 'Claude Desktop',
-                  description: l.agent_claudeDesktopDesc,
-                  actions: [FilledButton.icon(icon: const Icon(Icons.download), label: Text(l.agent_download), onPressed: () => _open(install.mcpbUrl))],
-                ),
-                _InstallTile(
-                  icon: Icons.code,
-                  title: 'Cursor',
-                  description: l.agent_deepLinkDesc,
-                  actions: [
-                    FilledButton.tonal(onPressed: () => _openUri(install.cursorDeepLink), child: Text(l.agent_addTo('Cursor'))),
-                    TextButton(onPressed: () => _open('https://cursor.com/download'), child: Text(l.agent_getApp)),
+              _StatusHero(state: state),
+              if (supported) ...[
+                const SizedBox(height: 28),
+                _SectionTitle(l.agent_pickApp, subtitle: l.agent_pickAppHint),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final app in AgentApp.values)
+                      ChoiceChip(
+                        key: ValueKey('agent-app-${app.name}'),
+                        avatar: Icon(_icon(app), size: 18),
+                        label: Text(_name(context, app)),
+                        selected: _app == app,
+                        onSelected: (_) => _pick(app),
+                      ),
                   ],
                 ),
-                _InstallTile(
-                  icon: Icons.code,
-                  title: 'VS Code',
-                  description: l.agent_deepLinkDesc,
-                  actions: [
-                    FilledButton.tonal(onPressed: () => _openUri(install.vscodeDeepLink), child: Text(l.agent_addTo('VS Code'))),
-                    TextButton(onPressed: () => _open('https://code.visualstudio.com/download'), child: Text(l.agent_getApp)),
-                  ],
-                ),
-                _InstallTile(icon: Icons.terminal, title: 'Claude Code', description: l.agent_runInTerminal, copy: install.claudeCodeCommand),
-                _InstallTile(icon: Icons.menu_book_outlined, title: l.agent_skillTitle, description: l.agent_skillDesc, copy: install.claudeCodeSkillCommand),
-                _InstallTile(icon: Icons.terminal, title: 'Codex', description: l.agent_runInTerminal, copy: install.codexCommand),
-                _InstallTile(icon: Icons.settings_ethernet, title: l.agent_otherApps, description: l.agent_otherAppsDesc, copy: install.jsonConfig),
-                Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.info_outline, size: 16),
-                      const SizedBox(width: 8),
-                      Expanded(child: Text(l.agent_nodeHint, style: Theme.of(context).textTheme.bodySmall)),
-                      TextButton(onPressed: () => _open('https://nodejs.org/'), child: const Text('Node.js')),
-                    ],
+                const SizedBox(height: 12),
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 180),
+                  alignment: Alignment.topCenter,
+                  child: Card.outlined(
+                    key: ValueKey('agent-panel-${_app.name}'),
+                    child: Padding(padding: const EdgeInsets.all(16), child: _panel(context, install)),
                   ),
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 28),
                 _SectionTitle(l.agent_useTitle, subtitle: l.agent_reviewHint),
                 _CopyBox(text: prompt),
                 const SizedBox(height: 8),
-                Text(l.agent_promptsHint, style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 24),
-                _ActivityList(state: state),
+                Text(l.agent_promptsHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                if (state.activity.isNotEmpty) ...[const SizedBox(height: 28), _ActivityList(state: state)],
+                const SizedBox(height: 20),
+                Text(l.agent_intro, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              ] else ...[
+                const SizedBox(height: 16),
+                Text(l.agent_intro, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
               ],
             ],
           ),
@@ -113,63 +132,220 @@ class AgentConnectPage extends ConsumerWidget {
     );
   }
 
+  Widget _panel(BuildContext context, AgentInstall install) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    Widget nodeNote() => Row(
+      children: [
+        Icon(Icons.info_outline_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant),
+        const SizedBox(width: 6),
+        Expanded(child: Text(l.agent_nodeHint, style: note)),
+        TextButton(onPressed: () => _open('https://nodejs.org/'), child: const Text('Node.js')),
+      ],
+    );
+    final children = <Widget>[];
+    switch (_app) {
+      case AgentApp.claudeDesktop:
+        children.addAll([
+          Text(l.agent_stepsDesktop),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                key: const ValueKey('agent-primary'),
+                icon: const Icon(Icons.download_rounded),
+                label: Text(l.agent_download),
+                onPressed: () => _open(install.mcpbUrl),
+              ),
+              TextButton(onPressed: () => _open('https://claude.ai/download'), child: Text(l.agent_getApp)),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(l.agent_noNodeNeeded, style: note),
+        ]);
+      case AgentApp.cursor || AgentApp.vscode:
+        final cursor = _app == AgentApp.cursor;
+        final name = cursor ? 'Cursor' : 'VS Code';
+        children.addAll([
+          Text(l.agent_deepLinkDesc),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.icon(
+                key: const ValueKey('agent-primary'),
+                icon: const Icon(Icons.add_rounded),
+                label: Text(l.agent_addTo(name)),
+                onPressed: () => _openUri(cursor ? install.cursorDeepLink : install.vscodeDeepLink),
+              ),
+              TextButton(
+                onPressed: () => _open(cursor ? 'https://cursor.com/download' : 'https://code.visualstudio.com/download'),
+                child: Text(l.agent_getApp),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          nodeNote(),
+        ]);
+      case AgentApp.claudeCode:
+        children.addAll([
+          Text(l.agent_stepsTerminal),
+          const SizedBox(height: 12),
+          _CopyBox(key: const ValueKey('agent-primary'), text: _withSkill ? install.claudeCodeFullCommand : install.claudeCodeCommand),
+          CheckboxListTile(
+            key: const ValueKey('agent-with-skill'),
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            controlAffinity: ListTileControlAffinity.leading,
+            value: _withSkill,
+            onChanged: (v) => setState(() => _withSkill = v ?? true),
+            title: Text(l.agent_withSkill),
+          ),
+          nodeNote(),
+        ]);
+      case AgentApp.codex:
+        children.addAll([
+          Text(l.agent_stepsTerminal),
+          const SizedBox(height: 12),
+          _CopyBox(key: const ValueKey('agent-primary'), text: install.codexCommand),
+          const SizedBox(height: 4),
+          nodeNote(),
+        ]);
+      case AgentApp.other:
+        children.addAll([
+          Text(l.agent_otherAppsDesc),
+          const SizedBox(height: 12),
+          _CopyBox(key: const ValueKey('agent-primary'), text: install.jsonConfig),
+          const SizedBox(height: 4),
+          nodeNote(),
+        ]);
+    }
+    children.addAll([const Divider(height: 24), Text(l.agent_afterAdd, style: note)]);
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
+  }
+
+  static IconData _icon(AgentApp app) => switch (app) {
+    AgentApp.claudeDesktop => Icons.desktop_windows_outlined,
+    AgentApp.claudeCode || AgentApp.codex => Icons.terminal_rounded,
+    AgentApp.cursor || AgentApp.vscode => Icons.code_rounded,
+    AgentApp.other => Icons.more_horiz_rounded,
+  };
+
+  static String _name(BuildContext context, AgentApp app) => switch (app) {
+    AgentApp.claudeDesktop => 'Claude Desktop',
+    AgentApp.claudeCode => 'Claude Code',
+    AgentApp.cursor => 'Cursor',
+    AgentApp.vscode => 'VS Code',
+    AgentApp.codex => 'Codex',
+    AgentApp.other => context.l10n.agent_otherApps,
+  };
+
   static Future<void> _open(String url) => launchUrl(Uri.parse(url), webOnlyWindowName: '_blank');
 
   /// 앱 딥링크는 같은 창에서 엽니다(브라우저가 "앱 열기"를 묻습니다).
   static Future<void> _openUri(Uri uri) => launchUrl(uri, webOnlyWindowName: '_self');
 }
 
-class _ConnectionCard extends ConsumerWidget {
+/// 맨 위 연결 상태. 켜고 끄기·다시 가져오기도 여기서 합니다.
+class _StatusHero extends ConsumerWidget {
   final AgentBridgeState state;
-  const _ConnectionCard({required this.state});
+  const _StatusHero({required this.state});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final controller = ref.read(agentBridgeProvider.notifier);
-    final (icon, color, text) = switch (state.status) {
-      AgentBridgeStatus.unsupported => (Icons.block, theme.colorScheme.onSurfaceVariant, l.agent_statusUnsupported),
-      AgentBridgeStatus.off => (Icons.power_settings_new, theme.colorScheme.onSurfaceVariant, l.agent_statusOff),
-      AgentBridgeStatus.searching => (Icons.hourglass_empty, theme.colorScheme.tertiary, l.agent_statusSearching),
-      AgentBridgeStatus.connected => (
-        Icons.check_circle,
-        Colors.green.shade600,
-        state.client.isEmpty ? l.agent_statusConnectedUnknown : l.agent_statusConnected(state.client),
+    final ok = StatusColors.of(context).complete;
+    final (Color tint, Widget badge, String title, String desc, Widget? action) = switch (state.status) {
+      AgentBridgeStatus.unsupported => (scheme.onSurfaceVariant, const Icon(Icons.block_rounded), l.agent_statusUnsupported, '', null),
+      AgentBridgeStatus.off => (
+        scheme.onSurfaceVariant,
+        const Icon(Icons.power_settings_new_rounded),
+        l.agent_heroOff,
+        l.agent_heroOffDesc,
+        FilledButton(key: const ValueKey('agent-turn-on'), onPressed: () => controller.setEnabled(true), child: Text(l.agent_turnOn)),
       ),
-      AgentBridgeStatus.replaced => (Icons.tab, theme.colorScheme.tertiary, l.agent_statusReplaced),
+      AgentBridgeStatus.searching => (
+        scheme.primary,
+        SizedBox.square(dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: scheme.primary)),
+        l.agent_heroWaiting,
+        l.agent_heroWaitingDesc,
+        TextButton(onPressed: () => controller.setEnabled(false), child: Text(l.agent_turnOff)),
+      ),
+      AgentBridgeStatus.connected => (
+        ok,
+        const Icon(Icons.check_rounded),
+        state.client.isEmpty ? l.agent_statusConnectedUnknown : l.agent_statusConnected(state.client),
+        l.agent_heroConnectedDesc,
+        TextButton(onPressed: () => controller.setEnabled(false), child: Text(l.agent_turnOff)),
+      ),
+      AgentBridgeStatus.replaced => (
+        scheme.tertiary,
+        const Icon(Icons.tab_rounded),
+        l.agent_statusReplaced,
+        '',
+        FilledButton.tonal(onPressed: controller.reconnect, child: Text(l.agent_takeBack)),
+      ),
     };
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (state.status != AgentBridgeStatus.unsupported)
-              SwitchListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(l.agent_toggle, style: theme.textTheme.titleMedium),
-                value: state.enabled,
-                onChanged: controller.setEnabled,
-              ),
-            Row(
+    final narrow = MediaQuery.sizeOf(context).width < 520;
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          title,
+          key: const ValueKey('agent-status-title'),
+          style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+        ),
+        if (desc.isNotEmpty) ...[const SizedBox(height: 4), Text(desc, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant))],
+        if (state.enabled && state.status == AgentBridgeStatus.searching) ...[
+          const SizedBox(height: 8),
+          Text(l.agent_permissionHint, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+        ],
+      ],
+    );
+    final icon = Container(
+      width: 48,
+      height: 48,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(color: tint.withValues(alpha: 0.12), shape: BoxShape.circle),
+      child: IconTheme(
+        data: IconThemeData(color: tint, size: 24),
+        child: badge,
+      ),
+    );
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Color.alphaBlend(tint.withValues(alpha: 0.06), scheme.surfaceContainerLowest),
+        borderRadius: BorderRadius.circular(AppTheme.radiusXl),
+        border: Border.all(color: Color.alphaBlend(tint.withValues(alpha: 0.25), scheme.outlineVariant)),
+      ),
+      child: narrow
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (state.status == AgentBridgeStatus.searching)
-                  SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2, color: color))
-                else
-                  Icon(icon, size: 18, color: color),
-                const SizedBox(width: 8),
-                Expanded(child: Text(text)),
-                if (state.status == AgentBridgeStatus.replaced) TextButton(onPressed: controller.reconnect, child: Text(l.agent_takeBack)),
+                Row(children: [icon, const Spacer(), if (action != null) action]),
+                const SizedBox(height: 12),
+                text,
+              ],
+            )
+          : Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                icon,
+                const SizedBox(width: 16),
+                Expanded(child: text),
+                if (action != null) ...[const SizedBox(width: 12), action],
               ],
             ),
-            if (state.enabled && state.status != AgentBridgeStatus.connected) ...[
-              const SizedBox(height: 12),
-              Text(l.agent_permissionHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-            ],
-          ],
-        ),
-      ),
     );
   }
 }
@@ -183,11 +359,11 @@ class _SectionTitle extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
+      padding: const EdgeInsets.only(bottom: 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(title, style: theme.textTheme.titleMedium),
+          Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
           const SizedBox(height: 2),
           Text(subtitle, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
         ],
@@ -196,48 +372,9 @@ class _SectionTitle extends StatelessWidget {
   }
 }
 
-class _InstallTile extends StatelessWidget {
-  final IconData icon;
-  final String title;
-  final String description;
-  final List<Widget> actions;
-
-  /// 복사할 명령·설정(있으면 버튼 대신 복사 상자)
-  final String? copy;
-
-  const _InstallTile({required this.icon, required this.title, required this.description, this.actions = const [], this.copy});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Card.outlined(
-      margin: const EdgeInsets.only(bottom: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Icon(icon, size: 20),
-                const SizedBox(width: 8),
-                Text(title, style: theme.textTheme.titleSmall),
-              ],
-            ),
-            const SizedBox(height: 4),
-            Text(description, style: theme.textTheme.bodySmall),
-            if (actions.isNotEmpty) ...[const SizedBox(height: 8), Wrap(spacing: 8, runSpacing: 8, children: actions)],
-            if (copy != null) ...[const SizedBox(height: 8), _CopyBox(text: copy!)],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _CopyBox extends StatelessWidget {
   final String text;
-  const _CopyBox({required this.text});
+  const _CopyBox({super.key, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -253,7 +390,7 @@ class _CopyBox extends StatelessWidget {
           ),
           IconButton(
             tooltip: l.agent_copy,
-            icon: const Icon(Icons.copy, size: 18),
+            icon: const Icon(Icons.copy_rounded, size: 18),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: text));
               if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.agent_copied)));
@@ -292,7 +429,7 @@ class _ActivityList extends ConsumerWidget {
           ListTile(
             dense: true,
             contentPadding: EdgeInsets.zero,
-            leading: Icon(a.ok ? Icons.check : Icons.error_outline, size: 18, color: a.ok ? null : theme.colorScheme.error),
+            leading: Icon(a.ok ? Icons.check_rounded : Icons.error_outline, size: 18, color: a.ok ? null : theme.colorScheme.error),
             title: Text(a.detail.isEmpty ? a.tool : '${a.tool} · ${a.detail}', maxLines: 2, overflow: TextOverflow.ellipsis),
             trailing: Text(loc.formatTimeOfDay(TimeOfDay.fromDateTime(a.at)), style: theme.textTheme.bodySmall),
           ),

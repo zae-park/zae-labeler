@@ -67,7 +67,12 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
             selected: !vm.isErasing && vm.selectedClass == classes[i],
             onSelected: (_) => vm.setSelectedClass(classes[i]),
           ),
-        FilterChip(avatar: const Icon(Icons.auto_fix_normal, size: 18), label: Text(l.segmentation_eraser), selected: vm.isErasing, onSelected: vm.setErasing),
+        FilterChip(
+          avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+          label: Text(l.segmentation_eraser),
+          selected: vm.isErasing,
+          onSelected: vm.setErasing,
+        ),
       ],
     );
 
@@ -76,8 +81,8 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       spacing: 4,
       runSpacing: 4,
       children: [
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
           icon: const Icon(Icons.layers_clear_outlined),
           label: Text(l.segmentation_clear),
@@ -133,8 +138,8 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       style: const ButtonStyle(visualDensity: VisualDensity.compact, padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 6))),
       segments: [
         ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 16), label: oneLine(l.segmentation_toolBrush)),
-        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill, size: 16), label: oneLine(l.segmentation_toolFill)),
-        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture, size: 16), label: oneLine(l.segmentation_toolEdge)),
+        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill_rounded, size: 16), label: oneLine(l.segmentation_toolFill)),
+        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture_rounded, size: 16), label: oneLine(l.segmentation_toolEdge)),
       ],
       selected: {vm.tool},
       onSelectionChanged: (s) => vm.setTool(s.first),
@@ -180,7 +185,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
               children: [
                 FilledButton.tonalIcon(
                   key: const Key('seg-edge-close'),
-                  icon: const Icon(Icons.check, size: 18),
+                  icon: const Icon(Icons.check_rounded, size: 18),
                   label: Text(l.segmentation_edgeClose),
                   onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
                 ),
@@ -266,7 +271,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           ],
           FilterChip(
             visualDensity: VisualDensity.compact,
-            avatar: const Icon(Icons.auto_fix_normal, size: 18),
+            avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
             label: Text(l.segmentation_eraser),
             selected: vm.isErasing,
             onSelected: vm.setErasing,
@@ -280,8 +285,8 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       style: const ButtonStyle(visualDensity: VisualDensity.compact),
       segments: [
         ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 20), tooltip: l.segmentation_toolBrush),
-        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill, size: 20), tooltip: l.segmentation_toolFill),
-        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture, size: 20), tooltip: l.segmentation_toolEdge),
+        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill_rounded, size: 20), tooltip: l.segmentation_toolFill),
+        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture_rounded, size: 20), tooltip: l.segmentation_toolEdge),
       ],
       selected: {vm.tool},
       onSelectionChanged: (sel) => vm.setTool(sel.first),
@@ -296,12 +301,12 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           children: [
             compactTools,
             const Spacer(),
-            IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo), onPressed: vm.canUndo ? vm.undo : null),
-            IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo), onPressed: vm.canRedo ? vm.redo : null),
+            IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
+            IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
             IconButton.filledTonal(
               key: const Key('seg-settings'),
               tooltip: l.segmentation_settings,
-              icon: const Icon(Icons.tune),
+              icon: const Icon(Icons.tune_rounded),
               onPressed: () => _showSettingsSheet(context, vm),
             ),
           ],
@@ -312,7 +317,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
             children: [
               FilledButton.tonalIcon(
                 key: const Key('seg-edge-close'),
-                icon: const Icon(Icons.check, size: 18),
+                icon: const Icon(Icons.check_rounded, size: 18),
                 label: Text(l.segmentation_edgeClose),
                 onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
               ),

@@ -1515,7 +1515,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemBrowser_open => 'Browse items';
 
   @override
-  String get itemBrowser_search => 'File name or number';
+  String get itemBrowser_search => 'File name, number, or note';
 
   @override
   String get itemBrowser_all => 'All';
@@ -1687,4 +1687,1085 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get textSpan_inputHintTouch =>
       'Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.';
+
+  @override
+  String get review_keyboardHint =>
+      '↑↓ / J K: move · Enter: open · A: approve · F: needs fix';
+
+  @override
+  String get review_swipeHint =>
+      'Swipe right to approve, left to mark needs fix';
+
+  @override
+  String get configPage_changeMode => 'Switch to another mode';
+
+  @override
+  String get configPage_hideModes => 'Hide other modes';
+
+  @override
+  String get configPage_submitShortcut => 'Ctrl/⌘+Enter';
+
+  @override
+  String get agent_heroOff => 'Connection is off';
+
+  @override
+  String get agent_heroOffDesc =>
+      'Turn it on to connect this tab to the agent app on this computer.';
+
+  @override
+  String get agent_heroWaiting => 'Waiting for your agent app';
+
+  @override
+  String get agent_heroWaitingDesc =>
+      'Add zae-labeler to your app below and keep the app open. It connects automatically.';
+
+  @override
+  String get agent_heroConnectedDesc =>
+      'Ask your agent to label — results show up in Review as AI suggestions.';
+
+  @override
+  String get agent_turnOn => 'Turn on';
+
+  @override
+  String get agent_turnOff => 'Turn off';
+
+  @override
+  String get agent_pickApp => '1. Pick your agent app';
+
+  @override
+  String get agent_pickAppHint => 'You only add zae-labeler once per app.';
+
+  @override
+  String get agent_stepsDesktop =>
+      'Download the extension, open the file, then click Install in Claude Desktop.';
+
+  @override
+  String get agent_stepsTerminal => 'Paste this into a terminal and run it.';
+
+  @override
+  String get agent_withSkill => 'Also install the labeling guide (skill)';
+
+  @override
+  String get agent_afterAdd =>
+      'After adding, restart the app if needed — the status above turns to \"Connected\".';
+
+  @override
+  String get agent_noNodeNeeded => 'No other install needed.';
+
+  @override
+  String get projectList_searchHint =>
+      'Search names, files, classes, people, notes';
+
+  @override
+  String projectList_matchClass(String names) {
+    return 'Class: $names';
+  }
+
+  @override
+  String projectList_matchFile(int count, String name) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files: $name …',
+      one: 'File: $name',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String projectList_matchActor(String names) {
+    return 'Worked on by $names';
+  }
+
+  @override
+  String get classSuggest_addDataFirst =>
+      'Add data first and we\'ll suggest classes from folder and file names.';
+
+  @override
+  String get classSuggest_fromFolders => 'Classes found in folder names';
+
+  @override
+  String get classSuggest_fromFileNames => 'Classes found in file names';
+
+  @override
+  String get classSuggest_useAll => 'Use all';
+
+  @override
+  String get collab_title => 'Collaboration';
+
+  @override
+  String get collab_roleOwner => 'Owner';
+
+  @override
+  String get collab_roleEditor => 'Edit';
+
+  @override
+  String get collab_roleViewer => 'View';
+
+  @override
+  String collab_failed(String error) {
+    return 'Collaboration failed: $error';
+  }
+
+  @override
+  String get collab_started =>
+      'Collaboration is on. Create an invite link and send it.';
+
+  @override
+  String get collab_linkCopied => 'Invite link copied';
+
+  @override
+  String get collab_linksRevoked => 'All invite links revoked';
+
+  @override
+  String get collab_end => 'End collaboration';
+
+  @override
+  String get collab_endConfirm =>
+      'No member will be able to open this project anymore. The project and labels on this device stay as a personal project.';
+
+  @override
+  String get collab_leave => 'Leave project';
+
+  @override
+  String collab_leaveConfirm(String name) {
+    return 'Leaving \"$name\" also removes it from this device. You\'ll need a new invite to come back.';
+  }
+
+  @override
+  String get collab_remove => 'Remove';
+
+  @override
+  String collab_removeConfirm(String name) {
+    return 'Remove $name from this project?';
+  }
+
+  @override
+  String get collab_needSignIn =>
+      'Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.';
+
+  @override
+  String get collab_signIn => 'Sign in';
+
+  @override
+  String get collab_introTogether =>
+      'Split the labeling of one project across people. Invite links give edit or view access.';
+
+  @override
+  String get collab_introMerge =>
+      'Labels merge on their own. If two people change the same item between syncs, it\'s flagged as a conflict so you can choose which label to keep.';
+
+  @override
+  String get collab_introData =>
+      'Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.';
+
+  @override
+  String get collab_start => 'Start collaborating';
+
+  @override
+  String collab_members(int count) {
+    return '$count members';
+  }
+
+  @override
+  String collab_me(String name) {
+    return '$name (you)';
+  }
+
+  @override
+  String collab_labelCount(int count) {
+    return '$count labels';
+  }
+
+  @override
+  String get collab_invite => 'Invite';
+
+  @override
+  String get collab_inviteHint =>
+      'Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.';
+
+  @override
+  String get collab_createLink => 'Create invite link';
+
+  @override
+  String get collab_copy => 'Copy';
+
+  @override
+  String get collab_linkValid =>
+      'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.';
+
+  @override
+  String get collab_revokeLinks => 'Revoke all invite links';
+
+  @override
+  String get collab_viewerNote =>
+      'You have view access. You can see labels, but changes made on this device aren\'t shared.';
+
+  @override
+  String get collab_joinTitle => 'Join a project';
+
+  @override
+  String get collab_joinNeedSignIn =>
+      'Sign in first to accept the invite. You can continue right after signing in.';
+
+  @override
+  String get collab_joinField => 'Invite link or code';
+
+  @override
+  String get collab_inviteInvalid =>
+      'This invite link is invalid or has been revoked.';
+
+  @override
+  String get collab_inviteExpired =>
+      'This invite link has expired. Ask for a new one.';
+
+  @override
+  String get collab_alreadyMember => 'You\'re already in this project.';
+
+  @override
+  String collab_joinBody(String inviter, String role) {
+    return '$inviter invited you with $role access. Joining downloads the project and its labels.';
+  }
+
+  @override
+  String get collab_join => 'Join';
+
+  @override
+  String collab_joined(String name) {
+    return 'Joined \"$name\"';
+  }
+
+  @override
+  String get collab_menu => 'Collaboration';
+
+  @override
+  String get collab_joinMenu => 'Join with invite';
+
+  @override
+  String collab_badge(int count) {
+    return '$count';
+  }
+
+  @override
+  String get collab_viewOnly => 'View only';
+
+  @override
+  String get collab_deleteShared =>
+      'This deletes the project for every member. To keep it only on this device, use \'End collaboration\'.';
+
+  @override
+  String get data_relink => 'Reconnect same files';
+
+  @override
+  String get data_relinkHint =>
+      'Match files added on another device or by a collaborator with files of the same name on this device.';
+
+  @override
+  String data_relinked(int count) {
+    return 'Reconnected $count files';
+  }
+
+  @override
+  String projectList_matchNote(int count, String note, String item) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count notes: \"$note\" ($item) and more',
+      one: 'Note: \"$note\" ($item)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemBrowser_matchNote(String note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String get collab_signInRequired => 'Sign-in required';
+
+  @override
+  String get collabSetup_title => 'Get ready to collaborate';
+
+  @override
+  String get collabSetup_intro =>
+      'Set up this shared project so you can work on it on this device.';
+
+  @override
+  String get collabSetup_ownerIntro =>
+      'Upload data so members can work on it, and check what\'s available on this device.';
+
+  @override
+  String get collabSetup_stepProject => 'Project received';
+
+  @override
+  String collabSetup_stepLabels(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count labels received',
+      one: '1 label received',
+      zero: 'No labels yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_stepData => 'Connect data';
+
+  @override
+  String collabSetup_dataReady(int ready, int total) {
+    return '$ready of $total ready';
+  }
+
+  @override
+  String get collabSetup_scanning => 'Checking data…';
+
+  @override
+  String collabSetup_srcLocal(int count) {
+    return 'On this device $count';
+  }
+
+  @override
+  String collabSetup_srcUrl(int count) {
+    return 'Web address $count';
+  }
+
+  @override
+  String collabSetup_srcCloud(int count) {
+    return 'Ready to download $count';
+  }
+
+  @override
+  String collabSetup_srcFolder(int count) {
+    return 'Folder not linked $count';
+  }
+
+  @override
+  String collabSetup_srcMissing(int count) {
+    return 'Not shared yet $count';
+  }
+
+  @override
+  String get collabSetup_downloadAll => 'Download all';
+
+  @override
+  String get collabSetup_upload => 'Upload data';
+
+  @override
+  String collabSetup_uploadHint(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items on this device aren\'t uploaded yet.',
+      one: '1 item on this device isn\'t uploaded yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_usage(String used, String limit) {
+    return 'Uploaded $used of $limit';
+  }
+
+  @override
+  String get collabSetup_linkFiles => 'Link same files';
+
+  @override
+  String get collabSetup_linkFolder => 'Link folder';
+
+  @override
+  String get collabSetup_missingHint =>
+      'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.';
+
+  @override
+  String collabSetup_progress(int done, int total) {
+    return '$done / $total';
+  }
+
+  @override
+  String collabSetup_uploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Uploaded $count files',
+      one: 'Uploaded 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed) {
+    return 'Skipped: too large $tooLarge, over limit $overQuota, unreadable $failed';
+  }
+
+  @override
+  String collabSetup_downloaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Downloaded $count files',
+      one: 'Downloaded 1 file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_linked(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Linked $count files',
+      one: 'Linked 1 file',
+      zero: 'No matching files',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_storageFailed =>
+      'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.';
+
+  @override
+  String get collabSetup_stepImport => 'Bring previous work (optional)';
+
+  @override
+  String get collabSetup_importHint =>
+      'If you labeled the same data in a project of your own, bring over labels for items with the same file name. Only newer labels overwrite.';
+
+  @override
+  String get collabSetup_importFrom => 'From project';
+
+  @override
+  String get collabSetup_import => 'Import';
+
+  @override
+  String collabSetup_imported(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Imported $count labels',
+      one: 'Imported 1 label',
+      zero: 'Nothing to import',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_noCandidates => 'No personal project of the same type';
+
+  @override
+  String get collabSetup_viewerImport =>
+      'View-only members can\'t bring labels in.';
+
+  @override
+  String get collabSetup_done => 'Done';
+
+  @override
+  String get collabSetup_later => 'Later';
+
+  @override
+  String get collabSetup_resume => 'Finish setup';
+
+  @override
+  String get collabSetup_open => 'Data & setup';
+
+  @override
+  String conflict_body(String name) {
+    return '$name labeled this item differently.';
+  }
+
+  @override
+  String get conflict_someone => 'Another member';
+
+  @override
+  String get conflict_showingMine => 'Showing your label';
+
+  @override
+  String get conflict_showingTheirs => 'Showing their label';
+
+  @override
+  String conflict_values(String mine, String theirs) {
+    return 'Yours: $mine · Theirs: $theirs';
+  }
+
+  @override
+  String get conflict_keepMine => 'Keep mine';
+
+  @override
+  String get conflict_takeTheirs => 'Use theirs';
+
+  @override
+  String get conflict_resolved => 'Conflict resolved';
+
+  @override
+  String get itemBrowser_conflict => 'Conflicts';
+
+  @override
+  String projectList_conflicts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count conflicts',
+      one: '1 conflict',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collab_introDataSoon =>
+      'Data files aren\'t shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.';
+
+  @override
+  String get collabSetup_dataSoon => 'Sharing data files is coming soon';
+
+  @override
+  String get collabSetup_dataSoonHint =>
+      'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.';
+
+  @override
+  String get featureRequest_button => 'Request this feature';
+
+  @override
+  String get featureRequest_privacy =>
+      'Your name and email go to the operator with the request.';
+
+  @override
+  String get featureRequest_sent => 'Request sent. Thanks!';
+
+  @override
+  String get featureRequest_already => 'Requested';
+
+  @override
+  String get featureRequest_title => 'Feature requests';
+
+  @override
+  String get featureRequest_none => 'No requests yet.';
+
+  @override
+  String get featureRequest_howTo =>
+      'To turn on file sharing: switch to the Blaze plan, deploy the rules, then set collab_data to true in app_config/features.';
+
+  @override
+  String get featureRequest_collabData => 'Data file sharing';
+
+  @override
+  String get featureRequest_copyEmail => 'Copy email';
+
+  @override
+  String get featureRequest_dismiss => 'Mark handled';
+
+  @override
+  String get data_addBucket => 'Cloud storage';
+
+  @override
+  String get data_addBucketHint =>
+      'Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder';
+
+  @override
+  String get data_checkUrls => 'Check URL data';
+
+  @override
+  String get bucket_title => 'Connect cloud storage';
+
+  @override
+  String get bucket_checkTitle => 'Check URL data';
+
+  @override
+  String get bucket_kindS3 => 'Amazon S3';
+
+  @override
+  String get bucket_kindGcs => 'Google Cloud';
+
+  @override
+  String get bucket_kindNas => 'NAS · other';
+
+  @override
+  String get bucket_inputLabel => 'Bucket address or file URLs';
+
+  @override
+  String get bucket_inputHint =>
+      'Paste the address straight from the console. For a private bucket, paste a list of signed URLs.';
+
+  @override
+  String get bucket_nasHint =>
+      'Browsers can\'t open SMB/NFS shares directly. If the NAS folder is mounted on this computer, link it as a folder. Otherwise turn on the NAS\'s S3-compatible service and enter its address.';
+
+  @override
+  String get bucket_paste => 'Paste & check';
+
+  @override
+  String get bucket_check => 'Check';
+
+  @override
+  String get bucket_recheck => 'Check again';
+
+  @override
+  String bucket_import(int count) {
+    return 'Import $count';
+  }
+
+  @override
+  String bucket_progress(int done, int total) {
+    return '$done of $total checks passed';
+  }
+
+  @override
+  String get bucket_step_address => 'Address';
+
+  @override
+  String get bucket_step_list => 'File list';
+
+  @override
+  String get bucket_step_files => 'File types';
+
+  @override
+  String get bucket_step_download => 'Download in browser';
+
+  @override
+  String get bucket_step_expiry => 'Link expiry';
+
+  @override
+  String get bucket_waiting => 'Checked after the previous step';
+
+  @override
+  String get bucket_running => 'Checking…';
+
+  @override
+  String bucket_ok_urls(int count) {
+    return '$count file URLs';
+  }
+
+  @override
+  String bucket_ok_list(int count) {
+    return 'Found $count files';
+  }
+
+  @override
+  String bucket_ok_files(int count) {
+    return '$count files can be imported';
+  }
+
+  @override
+  String get bucket_ok_download => 'This browser can read the files';
+
+  @override
+  String bucket_ok_expiry(String date) {
+    return 'Usable until $date';
+  }
+
+  @override
+  String get bucket_skip_list => 'Skipped: you entered file URLs';
+
+  @override
+  String get bucket_skip_expiry => 'No expiry (public URLs)';
+
+  @override
+  String get bucket_p_badAddress =>
+      'Can\'t read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.';
+
+  @override
+  String get bucket_p_blocked =>
+      'The server answered, but the browser isn\'t allowed to read it. CORS for this app is missing, or the bucket name is wrong.';
+
+  @override
+  String get bucket_p_unreachable =>
+      'Can\'t reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.';
+
+  @override
+  String get bucket_p_denied =>
+      'No permission (private bucket). Make it public or create signed URLs.';
+
+  @override
+  String get bucket_p_notFound => 'Bucket or file not found. Check the name.';
+
+  @override
+  String get bucket_p_wrongRegion =>
+      'The bucket is in another region. Pick its region.';
+
+  @override
+  String bucket_p_httpError(int status) {
+    return 'Server error (HTTP $status)';
+  }
+
+  @override
+  String get bucket_p_badResponse =>
+      'Couldn\'t read the list. Check that this is S3-compatible storage.';
+
+  @override
+  String bucket_p_noFiles(int count) {
+    return 'No supported files (images, CSV, JSON, text) among $count.';
+  }
+
+  @override
+  String bucket_p_unsupported(int count, int skipped) {
+    return '$count files can be imported · $skipped unsupported files skipped';
+  }
+
+  @override
+  String bucket_p_truncated(int count) {
+    return 'Too many files: only the first $count are imported. Narrow the folder.';
+  }
+
+  @override
+  String get bucket_p_expired =>
+      'The links have expired. Create new signed URLs.';
+
+  @override
+  String bucket_p_expiresSoon(String date) {
+    return 'Expires $date. To keep using it, make the folder public or create longer links.';
+  }
+
+  @override
+  String get bucket_fix_publicWarn =>
+      'Anyone with a link can then view the files in this bucket (folder).';
+
+  @override
+  String get bucket_fix_signedHint =>
+      'Copy the whole output, then press “Paste & check”. Links last up to 7 days.';
+
+  @override
+  String get bucket_fix_gcsSignedHint =>
+      'GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.';
+
+  @override
+  String get bucket_fix_corsHint =>
+      'Replaces the bucket\'s existing CORS settings.';
+
+  @override
+  String get bucket_fix_region => 'Region';
+
+  @override
+  String get bucket_fix_folder => 'Link a mounted folder';
+
+  @override
+  String get bucket_fix_console => 'Open permissions in console';
+
+  @override
+  String get bucket_fix_showCommand => 'Show command';
+
+  @override
+  String get bucket_copied =>
+      'Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.';
+
+  @override
+  String get bucket_copiedNas =>
+      'Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.';
+
+  @override
+  String get bucket_emptyClipboard => 'The clipboard is empty.';
+
+  @override
+  String get bucket_fixName_cors => 'CORS';
+
+  @override
+  String get bucket_fixName_public => 'Public read';
+
+  @override
+  String get bucket_fixName_signed => 'Signed URL';
+
+  @override
+  String bucket_fix_copyShell(String name) {
+    return 'Copy $name command & open terminal';
+  }
+
+  @override
+  String bucket_fix_copy(String name) {
+    return 'Copy $name command';
+  }
+
+  @override
+  String get bucket_importNone => 'Import';
+
+  @override
+  String get bucket_regionAuto => 'Region: auto-detect';
+
+  @override
+  String get bucket_guideToggle => 'Where do I find this?';
+
+  @override
+  String get bucket_guideConsoleS3 => 'Open S3 console';
+
+  @override
+  String get bucket_guideConsoleGcs => 'Open Cloud Storage console';
+
+  @override
+  String get bucket_guideS3_1 =>
+      'In the AWS console, open S3 → General purpose buckets.';
+
+  @override
+  String get bucket_guideS3_2 =>
+      'Click the bucket, then open the folder you want to import (optional).';
+
+  @override
+  String get bucket_guideS3_3 =>
+      'Select the folder and press “Copy S3 URI”, or copy the browser\'s address bar as is, and paste it here.';
+
+  @override
+  String get bucket_guideS3_4 =>
+      'The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.';
+
+  @override
+  String get bucket_guideGcs_1 =>
+      'In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.';
+
+  @override
+  String get bucket_guideGcs_2 =>
+      'Click the bucket name and open the folder you want to import.';
+
+  @override
+  String get bucket_guideGcs_3 =>
+      'Use the copy button next to the folder path (gs://…), or copy the browser\'s address bar as is, and paste it here.';
+
+  @override
+  String get bucket_guideNas_1 =>
+      'In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).';
+
+  @override
+  String get bucket_guideNas_2 =>
+      'In that service\'s settings, find its address (https://host:port) and the bucket name.';
+
+  @override
+  String get bucket_guideNas_3 =>
+      'Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.';
+
+  @override
+  String get bucket_regionTip =>
+      'Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.';
+
+  @override
+  String get data_addDrive => 'Google Drive';
+
+  @override
+  String get data_addDriveHint => 'Import files you pick from Google Drive';
+
+  @override
+  String get drive_title => 'Import from Google Drive';
+
+  @override
+  String get drive_intro =>
+      'This app can read only the files you pick (drive.file). To take a whole folder, open it and select the files together (Shift or Ctrl+A).';
+
+  @override
+  String get drive_pick => 'Pick files from Google Drive';
+
+  @override
+  String get drive_pickAgain => 'Pick again';
+
+  @override
+  String drive_import(int count) {
+    return 'Import $count';
+  }
+
+  @override
+  String get drive_step_config => 'Setup';
+
+  @override
+  String get drive_step_load => 'Load Google components';
+
+  @override
+  String get drive_step_auth => 'Google permission';
+
+  @override
+  String get drive_step_pick => 'Pick files';
+
+  @override
+  String get drive_step_download => 'Download';
+
+  @override
+  String get drive_ok_config => 'Ready';
+
+  @override
+  String get drive_ok_load => 'Loaded';
+
+  @override
+  String get drive_ok_auth => 'Allowed to read the files you pick';
+
+  @override
+  String drive_ok_pick(int count) {
+    return 'Picked $count';
+  }
+
+  @override
+  String drive_ok_download(int count) {
+    return 'Downloaded $count';
+  }
+
+  @override
+  String drive_downloading(int done, int total) {
+    return 'Downloading $done/$total';
+  }
+
+  @override
+  String drive_skipped(int count) {
+    return '$count skipped (unsupported type or too large)';
+  }
+
+  @override
+  String drive_failedSome(int count) {
+    return '$count couldn\'t be downloaded';
+  }
+
+  @override
+  String get drive_p_notConfigured =>
+      'Needs operator setup: the Google OAuth client ID isn\'t set yet.';
+
+  @override
+  String get drive_p_unsupported =>
+      'Google Drive import works in a web browser only.';
+
+  @override
+  String get drive_p_scriptFailed =>
+      'Couldn\'t load Google components. Check your connection and ad blocker.';
+
+  @override
+  String get drive_p_popupBlocked =>
+      'The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.';
+
+  @override
+  String get drive_p_popupClosed =>
+      'The sign-in window was closed. Press “Pick again”.';
+
+  @override
+  String get drive_p_consentDenied =>
+      'Permission wasn\'t granted. On the permission screen, check the Google Drive item.';
+
+  @override
+  String get drive_p_cancelled => 'No files were picked.';
+
+  @override
+  String get drive_p_apiDisabled =>
+      'Google Drive API is off for this app. Please tell the operator.';
+
+  @override
+  String get drive_p_noPermission =>
+      'No permission, or it expired. Grant it again.';
+
+  @override
+  String get drive_p_notFound => 'File not found.';
+
+  @override
+  String get drive_p_network => 'A network error occurred while downloading.';
+
+  @override
+  String drive_p_noUsable(int count) {
+    return 'None of the $count picked files can be imported (images, CSV, JSON, text up to 100 MB).';
+  }
+
+  @override
+  String get drive_fix_retry => 'Load again';
+
+  @override
+  String get drive_fix_consent => 'Grant permission again';
+
+  @override
+  String get drive_fix_enableApi => 'Turn on Drive API (operator)';
+
+  @override
+  String get drive_fix_enablePicker => 'Turn on Picker API (operator)';
+
+  @override
+  String get drive_adminHint =>
+      'Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.';
+
+  @override
+  String get admin_title => 'Operator console';
+
+  @override
+  String get admin_menu => 'Operator console';
+
+  @override
+  String get admin_refresh => 'Refresh';
+
+  @override
+  String get admin_summary => 'Summary';
+
+  @override
+  String get admin_requests => 'Feature requests';
+
+  @override
+  String get admin_shared => 'Shared projects';
+
+  @override
+  String admin_sharedActive(int count) {
+    return '$count active in 7 days';
+  }
+
+  @override
+  String get admin_invites => 'Active invites';
+
+  @override
+  String get admin_users => 'Users';
+
+  @override
+  String get admin_usersHint => 'See the console or the daily digest';
+
+  @override
+  String get admin_statsDenied =>
+      'Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules';
+
+  @override
+  String admin_statsFailed(String error) {
+    return 'Couldn\'t load counts: $error';
+  }
+
+  @override
+  String get admin_switches => 'Feature switches';
+
+  @override
+  String get admin_switchesHint =>
+      'Change them in Firestore app_config/features.';
+
+  @override
+  String get admin_switchCollab => 'Collaboration data sharing (collab_data)';
+
+  @override
+  String get admin_on => 'On';
+
+  @override
+  String get admin_off => 'Off';
+
+  @override
+  String get admin_edit => 'Edit';
+
+  @override
+  String admin_admins(int count) {
+    return '$count operators';
+  }
+
+  @override
+  String get admin_links => 'Shortcuts';
+
+  @override
+  String get admin_linkUsers => 'Users (Firebase Authentication)';
+
+  @override
+  String get admin_linkFirestore => 'Data (Firestore)';
+
+  @override
+  String get admin_linkApis => 'Enabled APIs (Google Cloud)';
+
+  @override
+  String get admin_linkOauth => 'OAuth client · API keys';
+
+  @override
+  String get admin_linkUsage => 'Usage and billing';
+
+  @override
+  String get admin_linkDigest => 'Daily digest issues (GitHub)';
+
+  @override
+  String get admin_linkActions => 'Workflow runs (GitHub Actions)';
+
+  @override
+  String get drive_p_rateLimited =>
+      'Google is limiting requests right now. Wait a minute and pick again.';
+
+  @override
+  String drive_overBudget(int count, String limit) {
+    return '$count skipped to stay under $limit per import. Import the rest in another round.';
+  }
+
+  @override
+  String get drive_fix_pickAgain => 'Pick again';
 }

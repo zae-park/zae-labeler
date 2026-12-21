@@ -4,6 +4,7 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zae_labeler/src/features/collab/collab_providers.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
@@ -69,6 +70,7 @@ void main() {
         switchableStorageProvider.overrideWithValue(SwitchableStorageHelper(local)),
         sharedPreferencesProvider.overrideWithValue(prefs),
         cloudSyncRemoteProvider.overrideWith((ref) => ref.watch(authProvider).isSignedIn ? remote : null),
+        sharedRemoteProvider.overrideWithValue(null),
       ],
     );
   });

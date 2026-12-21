@@ -2,16 +2,18 @@
 //
 // 실행: cd zae_labeler/rules_test && npm install && npm test
 // (firebase emulators:exec가 에뮬레이터를 띄운 뒤 node --test로 이 파일을 실행합니다)
+import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { deleteDoc, doc, getDoc, getDocs, collection, setDoc } from 'firebase/firestore';
+import { arrayRemove, arrayUnion, collection, getCountFromServer, deleteDoc, deleteField, doc, getDoc, getDocs, query, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { deleteObject, getBytes, ref, uploadBytes } from 'firebase/storage';
 
 const PROJECT_ID = 'demo-zae-labeler';
 const ALICE = 'alice';
 const BOB = 'bob';
+const CAROL = 'carol';
 
 let env;
 
@@ -34,6 +36,7 @@ beforeEach(async () => {
 
 const asAlice = () => env.authenticatedContext(ALICE);
 const asBob = () => env.authenticatedContext(BOB);
+const asCarol = () => env.authenticatedContext(CAROL);
 const anon = () => env.unauthenticatedContext();
 
 // 앱(CloudStorageHelper)이 실제로 쓰는 경로
@@ -80,10 +83,190 @@ describe('Firestore', () => {
   });
 });
 
+// 공동 작업: shared_projects/{pid}, invites/{code}
+const CODE = 'abcdefghijklmnop1234';
+const shared = (ctx, pid = 'sp1') => doc(ctx.firestore(), `shared_projects/${pid}`);
+const bucket = (ctx, pid = 'sp1') => doc(ctx.firestore(), `shared_projects/${pid}/label_buckets/0`);
+const invite = (ctx, code = CODE) => doc(ctx.firestore(), `invites/${code}`);
+const inDays = (d) => Timestamp.fromMillis(Date.now() + d * 86400000);
+
+const newShared = (uid = ALICE) => ({
+  owner: uid,
+  member_ids: [uid],
+  roles: { [uid]: 'owner' },
+  names: { [uid]: 'Alice' },
+  project: { id: 'sp1', name: 'P' },
+  label_layout: 'buckets_v1',
+  label_buckets: 1,
+});
+
+// 앨리스 소유, 밥은 편집자
+async function seedShared({ bobRole = 'editor', withInvite = null } = {}) {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const d = newShared();
+    if (bobRole) {
+      d.member_ids.push(BOB);
+      d.roles[BOB] = bobRole;
+      d.names[BOB] = 'Bob';
+    }
+    await setDoc(shared(ctx), d);
+    await setDoc(bucket(ctx), { labels: {} });
+    if (withInvite) await setDoc(invite(ctx), { project: 'sp1', project_name: 'P', created_by: ALICE, ...withInvite });
+  });
+}
+
+const joinAs = (ctx, uid, role, code = CODE) =>
+  updateDoc(shared(ctx), { member_ids: arrayUnion(uid), [`roles.${uid}`]: role, [`names.${uid}`]: uid, join_code: code });
+
+describe('공동 작업 프로젝트', () => {
+  test('만든 사람이 유일한 소유자일 때만 만들 수 있다', async () => {
+    await assertSucceeds(setDoc(shared(asAlice()), newShared()));
+    await assertFails(setDoc(shared(asBob(), 'sp2'), { ...newShared(BOB), member_ids: [BOB, ALICE], roles: { [BOB]: 'owner', [ALICE]: 'editor' } }));
+    await assertFails(setDoc(shared(asBob(), 'sp3'), newShared(ALICE)));
+  });
+
+  test('멤버만 읽고, 내 공유 프로젝트 목록을 조회할 수 있다', async () => {
+    await seedShared();
+    await assertSucceeds(getDoc(shared(asBob())));
+    await assertSucceeds(getDoc(bucket(asBob())));
+    await assertSucceeds(getDocs(query(collection(asBob().firestore(), 'shared_projects'), where('member_ids', 'array-contains', BOB))));
+    await assertFails(getDoc(shared(asCarol())));
+    await assertFails(getDoc(bucket(asCarol())));
+    await assertFails(getDocs(collection(asCarol().firestore(), 'shared_projects')));
+    await assertFails(getDoc(shared(anon())));
+  });
+
+  test('편집자는 내용·라벨을 쓰지만 멤버·권한은 못 바꾼다', async () => {
+    await seedShared();
+    const bob = asBob();
+    await assertSucceeds(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P2' }, label_buckets: 2 }));
+    await assertSucceeds(setDoc(bucket(bob), { labels: { d1: { data_id: 'd1' } } }));
+    await assertSucceeds(updateDoc(shared(bob), { 'data_files.d1': 1024 }));
+    await assertFails(updateDoc(shared(bob), { [`roles.${BOB}`]: 'owner' }));
+    await assertFails(updateDoc(shared(bob), { member_ids: arrayUnion(CAROL), [`roles.${CAROL}`]: 'editor' }));
+    await assertFails(deleteDoc(shared(bob)));
+  });
+
+  test('보기 권한은 읽기만 한다', async () => {
+    await seedShared({ bobRole: 'viewer' });
+    const bob = asBob();
+    await assertSucceeds(getDoc(bucket(bob)));
+    await assertFails(setDoc(bucket(bob), { labels: {} }));
+    await assertFails(updateDoc(shared(bob), { project: { id: 'sp1', name: 'X' } }));
+    await assertFails(updateDoc(shared(bob), { 'data_files.d1': 1 }));
+    await assertSucceeds(updateDoc(shared(bob), { [`names.${BOB}`]: 'Bobby' }));
+    await assertFails(updateDoc(shared(bob), { [`names.${ALICE}`]: 'x' }));
+  });
+
+  test('소유자는 권한을 바꾸고 멤버를 내보내고 프로젝트를 지울 수 있다(소유자 넘기기는 불가)', async () => {
+    await seedShared();
+    const alice = asAlice();
+    await assertSucceeds(updateDoc(shared(alice), { [`roles.${BOB}`]: 'viewer' }));
+    await assertFails(updateDoc(shared(alice), { owner: BOB, [`roles.${BOB}`]: 'owner', [`roles.${ALICE}`]: 'editor' }));
+    await assertFails(updateDoc(shared(alice), { [`roles.${BOB}`]: 'admin' }));
+    await assertFails(updateDoc(shared(alice), { member_ids: arrayRemove(BOB) }), '권한 표와 멤버 목록이 어긋나면 거부');
+    await assertSucceeds(updateDoc(shared(alice), { member_ids: arrayRemove(BOB), [`roles.${BOB}`]: deleteField(), [`names.${BOB}`]: deleteField() }));
+    const b = writeBatch(alice.firestore());
+    b.delete(bucket(alice));
+    b.delete(shared(alice));
+    await assertSucceeds(b.commit());
+  });
+
+  test('편집자는 스스로 나갈 수 있고, 소유자는 나갈 수 없다', async () => {
+    await seedShared();
+    await assertSucceeds(updateDoc(shared(asBob()), { member_ids: arrayRemove(BOB), [`roles.${BOB}`]: deleteField(), [`names.${BOB}`]: deleteField() }));
+    await assertFails(updateDoc(shared(asAlice()), { member_ids: arrayRemove(ALICE), [`roles.${ALICE}`]: deleteField() }));
+  });
+});
+
+describe('초대', () => {
+  test('소유자만 초대를 만들고, 코드를 아는 사람은 읽을 수 있다(목록은 만든 사람만)', async () => {
+    await seedShared();
+    const data = { project: 'sp1', project_name: 'P', role: 'editor', created_by: ALICE, expires_at: inDays(7) };
+    await assertSucceeds(setDoc(invite(asAlice()), data));
+    await assertFails(setDoc(invite(asBob(), 'bbbbbbbbbbbbbbbbbbbb'), { ...data, created_by: BOB }), '편집자는 초대 불가');
+    await assertFails(setDoc(invite(asAlice(), 'short'), data), '짧은 코드');
+    await assertFails(setDoc(invite(asAlice(), 'cccccccccccccccccccc'), { ...data, role: 'owner' }));
+    await assertFails(setDoc(invite(asAlice(), 'dddddddddddddddddddd'), { ...data, expires_at: inDays(90) }));
+    await assertSucceeds(getDoc(invite(asCarol())));
+    await assertFails(getDoc(invite(anon())));
+    await assertFails(getDocs(collection(asCarol().firestore(), 'invites')));
+    await assertSucceeds(getDocs(query(collection(asAlice().firestore(), 'invites'), where('created_by', '==', ALICE))));
+    await assertFails(deleteDoc(invite(asCarol())));
+    await assertSucceeds(deleteDoc(invite(asAlice())));
+  });
+
+  test('초대 코드로 적힌 권한 그대로 자기 자신만 참여한다', async () => {
+    await seedShared({ bobRole: null, withInvite: { role: 'viewer', expires_at: inDays(7) } });
+    const carol = asCarol();
+    await assertFails(joinAs(carol, CAROL, 'editor'), '권한을 올려서 참여 불가');
+    await assertFails(joinAs(carol, CAROL, 'viewer', 'wrongcodewrongcode00'), '없는 코드');
+    await assertFails(
+      updateDoc(shared(carol), { member_ids: arrayUnion(CAROL, BOB), [`roles.${CAROL}`]: 'viewer', [`roles.${BOB}`]: 'viewer', join_code: CODE }),
+      '다른 사람까지 넣기 불가',
+    );
+    await assertFails(updateDoc(shared(carol), { member_ids: arrayUnion(CAROL), [`roles.${CAROL}`]: 'viewer', join_code: CODE, project: {} }));
+    await assertSucceeds(joinAs(carol, CAROL, 'viewer'));
+    await assertSucceeds(getDoc(shared(carol)));
+    await assertFails(joinAs(carol, CAROL, 'editor'), '이미 멤버면 다시 참여해 권한을 바꿀 수 없음');
+  });
+
+  test('만료된 초대·다른 프로젝트의 초대로는 참여할 수 없다', async () => {
+    await seedShared({ bobRole: null, withInvite: { role: 'editor', expires_at: inDays(-1) } });
+    await assertFails(joinAs(asCarol(), CAROL, 'editor'));
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(invite(ctx, 'otherprojectcode0000'), { project: 'sp9', role: 'editor', created_by: ALICE, expires_at: inDays(7) });
+    });
+    await assertFails(joinAs(asCarol(), CAROL, 'editor', 'otherprojectcode0000'));
+  });
+});
+
 // 앱이 실제로 쓰는 Storage 경로
 const dataObj = (ctx, uid = ALICE) => ref(ctx.storage(), `users/${uid}/projects/p1/data/1700000000000_a.png`);
 const labelsJson = (ctx, uid = ALICE) => ref(ctx.storage(), `users/${uid}/projects/p1/labels/latest.json`);
 const bytes = (n) => new Uint8Array(n);
+
+describe('기능 스위치·기능 요청', () => {
+  const req = (ctx, uid = BOB, feature = 'collab_data') => doc(ctx.firestore(), `feature_requests/${feature}_${uid}`);
+  const body = (uid = BOB, extra = {}) => ({ feature: 'collab_data', uid, name: 'Bob', email: 'b@x.com', requested_at: Timestamp.now(), ...extra });
+
+  test('누구나 기능 스위치를 읽지만 쓸 수 없다', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { collab_data: false, admins: [ALICE] }));
+    await assertSucceeds(getDoc(doc(anon().firestore(), 'app_config/features')));
+    await assertFails(setDoc(doc(asAlice().firestore(), 'app_config/features'), { collab_data: true }));
+  });
+
+  test('본인 이름으로만 요청하고, 본인과 운영자만 읽는다', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [ALICE] }));
+    await assertSucceeds(setDoc(req(asBob()), body()));
+    await assertSucceeds(setDoc(req(asBob()), body(BOB, { note: '영상 데이터도 필요해요' })), '다시 요청하면 덮어씀');
+    await assertFails(setDoc(req(asBob(), CAROL), body(CAROL)), '남의 이름으로');
+    await assertFails(setDoc(req(asBob(), BOB, 'other'), { ...body(), feature: 'other' }), '모르는 기능');
+    await assertFails(setDoc(req(asBob()), body(BOB, { admin: true })), '모르는 필드');
+    await assertFails(setDoc(req(anon(), BOB), body()));
+    await assertSucceeds(getDoc(req(asBob())));
+    await assertFails(getDoc(req(asCarol())));
+    await assertFails(getDocs(collection(asBob().firestore(), 'feature_requests')));
+    await assertSucceeds(getDocs(collection(asAlice().firestore(), 'feature_requests')));
+    await assertSucceeds(deleteDoc(req(asAlice())));
+  });
+  test('운영자는 공유 프로젝트·초대 개수를 셀 수 있고, 다른 사용자는 전체를 볼 수 없다', async () => {
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [CAROL] });
+      await setDoc(shared(ctx), { owner: ALICE, member_ids: [ALICE], roles: { [ALICE]: 'owner' }, names: {}, updated_at: Timestamp.now() });
+      await setDoc(invite(ctx), { project: 'sp1', role: 'editor', created_by: ALICE, expires_at: Timestamp.fromMillis(Date.now() + 86400000) });
+    });
+    const sharedCol = (ctx) => collection(ctx.firestore(), 'shared_projects');
+    const inviteCol = (ctx) => collection(ctx.firestore(), 'invites');
+    const n = async (q) => (await getCountFromServer(q)).data().count;
+    assert.equal(await n(sharedCol(asCarol())), 1);
+    assert.equal(await n(query(sharedCol(asCarol()), where('updated_at', '>=', Timestamp.fromMillis(Date.now() - 7 * 86400000)))), 1);
+    assert.equal(await n(query(inviteCol(asCarol()), where('expires_at', '>', Timestamp.now()))), 1);
+    await assertFails(getCountFromServer(sharedCol(asBob())), '운영자가 아니면 전체 목록 불가');
+    await assertFails(getCountFromServer(inviteCol(asBob())));
+    await assertFails(getCountFromServer(sharedCol(anon())));
+  });
+});
 
 describe('Storage', () => {
   test('본인은 데이터 파일·라벨 스냅샷을 올리고 읽고 지울 수 있다', async () => {
@@ -114,6 +297,31 @@ describe('Storage', () => {
     const s = asAlice();
     await assertSucceeds(uploadBytes(dataObj(s), bytes(1024 * 1024)));
     await assertFails(uploadBytes(dataObj(s), bytes(100 * 1024 * 1024)));
+  });
+
+  test('공동 작업 데이터: 멤버는 읽고 소유자·편집자만 올린다', async () => {
+    await seedShared({ bobRole: 'viewer' });
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(shared(ctx), { member_ids: arrayUnion(CAROL), [`roles.${CAROL}`]: 'editor' });
+    });
+    const obj = (ctx, id = 'd1') => ref(ctx.storage(), `shared_projects/sp1/data/${id}`);
+    await assertSucceeds(uploadBytes(obj(asAlice()), bytes(16)));
+    await assertSucceeds(uploadBytes(obj(asCarol(), 'd2'), bytes(16)));
+    await assertSucceeds(getBytes(obj(asBob())));
+    await assertFails(uploadBytes(obj(asBob(), 'd3'), bytes(4)), '보기 권한은 못 올림');
+    await assertFails(deleteObject(obj(asBob())));
+    await assertFails(getBytes(obj(anon())));
+    await assertFails(uploadBytes(obj(asAlice(), 'big'), bytes(50 * 1024 * 1024)), '50MB 이상 거부');
+    await assertSucceeds(deleteObject(obj(asCarol())));
+  });
+
+  test('공동 작업 데이터: 멤버가 아니면 읽을 수 없다', async () => {
+    await seedShared();
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await uploadBytes(ref(ctx.storage(), 'shared_projects/sp1/data/d1'), bytes(4));
+    });
+    await assertFails(getBytes(ref(asCarol().storage(), 'shared_projects/sp1/data/d1')));
+    await assertFails(uploadBytes(ref(asCarol().storage(), 'shared_projects/sp1/data/d2'), bytes(4)));
   });
 
   test('users/ 밖의 경로는 막혀 있다', async () => {

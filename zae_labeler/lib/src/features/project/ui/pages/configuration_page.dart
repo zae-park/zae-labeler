@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
@@ -11,10 +12,17 @@ import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
+import '../../../../platform_helpers/drop/file_drop.dart' show DroppedFile, DroppedItems;
 import '../../../../platform_helpers/folder/folder_access.dart';
+import '../../../data/bucket/ui/bucket_connect_dialog.dart';
+import '../../../data/drive/drive_import.dart' show driveConfigProvider;
+import '../../../data/drive/ui/drive_import_dialog.dart';
+import '../../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
 import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
 import '../widgets/file_drop_area.dart';
+import '../widgets/mode_icon.dart';
+import '../../logic/class_suggest.dart';
 
 /// 프로젝트 생성/편집 페이지.
 /// - [project]가 null이면 새 프로젝트: 3단계(이름·모드 → 클래스 → 데이터)로 진행합니다.
@@ -50,9 +58,9 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final state = ref.watch(projectEditorProvider(widget.project));
+    // 데이터를 먼저 넣으면 폴더·파일 이름에서 클래스 후보를 찾아 줍니다.
     final sections = [
       _BasicsSection(state: state, editor: _editor),
-      _ClassesSection(state: state, editor: _editor),
       FileDropArea(
         enabled: !state.isBusy,
         onDrop: (items) async {
@@ -61,14 +69,44 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
         },
         child: _DataSection(state: state, editor: _editor),
       ),
+      _ClassesSection(state: state, editor: _editor),
     ];
-    final titles = [l.configPage_stepBasics, l.labeling_classes, l.configPage_stepData];
+    final titles = [l.configPage_stepBasics, l.configPage_stepData, l.labeling_classes];
+
+    final last = sections.length - 1;
+    // Ctrl/⌘+Enter: 다음 단계 / 만들기 / 저장(입력 칸에 있어도 동작)
+    void submit() {
+      if (state.isBusy) return;
+      if (state.isEditing) {
+        _confirm(false);
+      } else if (_step < last) {
+        setState(() => _step++);
+      } else {
+        _confirm(true);
+      }
+    }
 
     return Scaffold(
       appBar: AppBar(title: Text(state.isEditing ? l.configPage_title_edit : l.configPage_title_create)),
-      body: state.isEditing ? _editLayout(context, state, sections, titles) : _createLayout(context, state, sections, titles),
+      body: CallbackShortcuts(
+        bindings: {const SingleActivator(LogicalKeyboardKey.enter, control: true): submit, const SingleActivator(LogicalKeyboardKey.enter, meta: true): submit},
+        child: FocusScope(
+          autofocus: true,
+          child: state.isEditing ? _editLayout(context, state, sections, titles) : _createLayout(context, state, sections, titles),
+        ),
+      ),
     );
   }
+
+  /// 아래쪽 버튼 줄: 휴대폰 홈 표시줄에 가리지 않게 안전 영역을 둡니다.
+  static Widget _bottomBar(Widget child) => SafeArea(
+    top: false,
+    child: Padding(padding: const EdgeInsets.fromLTRB(16, 12, 16, 12), child: _centered(child)),
+  );
+
+  /// 데스크톱: 주 버튼에 단축키 안내를 붙입니다.
+  Widget _withShortcutTip(BuildContext context, Widget button) =>
+      isTouchPlatform(context) ? button : Tooltip(message: context.l10n.configPage_submitShortcut, child: button);
 
   /// 새 프로젝트: 단계별 진행
   Widget _createLayout(BuildContext context, ProjectEditorState state, List<Widget> sections, List<String> titles) {
@@ -85,28 +123,30 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
           child: _centered(SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), child: sections[_step])),
         ),
         const Divider(height: 1),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: _centered(
-            Row(
-              children: [
-                if (_step > 0) OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left), label: Text(l.common_back)),
-                const Spacer(),
-                if (_step < last)
-                  FilledButton.icon(
-                    onPressed: () => setState(() => _step++),
-                    icon: const Icon(Icons.chevron_right),
-                    iconAlignment: IconAlignment.end,
-                    label: Text(l.navigation_next),
-                  )
-                else
-                  FilledButton.icon(
-                    onPressed: state.isBusy ? null : () => _confirm(true),
-                    icon: const Icon(Icons.check),
-                    label: Text(state.isBusy ? l.configPage_saving : l.configPage_create),
-                  ),
-              ],
-            ),
+        _bottomBar(
+          Row(
+            children: [
+              if (_step > 0)
+                OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left_rounded), label: Text(l.common_back)),
+              const Spacer(),
+              _withShortcutTip(
+                context,
+                _step < last
+                    ? FilledButton.icon(
+                        key: const Key('config-next'),
+                        onPressed: () => setState(() => _step++),
+                        icon: const Icon(Icons.chevron_right_rounded),
+                        iconAlignment: IconAlignment.end,
+                        label: Text(l.navigation_next),
+                      )
+                    : FilledButton.icon(
+                        key: const Key('config-create'),
+                        onPressed: state.isBusy ? null : () => _confirm(true),
+                        icon: const Icon(Icons.check_rounded),
+                        label: Text(state.isBusy ? l.configPage_saving : l.configPage_create),
+                      ),
+              ),
+            ],
           ),
         ),
       ],
@@ -145,14 +185,15 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
           ),
         ),
         const Divider(height: 1),
-        Padding(
-          padding: const EdgeInsets.all(16),
-          child: _centered(
-            Align(
-              alignment: Alignment.centerRight,
-              child: FilledButton.icon(
+        _bottomBar(
+          Align(
+            alignment: Alignment.centerRight,
+            child: _withShortcutTip(
+              context,
+              FilledButton.icon(
+                key: const Key('config-save'),
                 onPressed: state.isBusy ? null : () => _confirm(false),
-                icon: const Icon(Icons.check),
+                icon: const Icon(Icons.check_rounded),
                 label: Text(state.isBusy ? l.configPage_saving : l.configPage_confirm),
               ),
             ),
@@ -201,7 +242,7 @@ class _StepHeader extends StatelessWidget {
                         radius: 13,
                         backgroundColor: i <= current ? scheme.primary : scheme.surfaceContainerHighest,
                         foregroundColor: i <= current ? scheme.onPrimary : scheme.onSurfaceVariant,
-                        child: i < current ? const Icon(Icons.check, size: 16) : Text('${i + 1}', style: const TextStyle(fontSize: 13)),
+                        child: i < current ? const Icon(Icons.check_rounded, size: 16) : Text('${i + 1}', style: const TextStyle(fontSize: 13)),
                       ),
                       const SizedBox(width: 8),
                       Text(titles[i], style: theme.textTheme.labelLarge?.copyWith(fontWeight: i == current ? FontWeight.w700 : null)),
@@ -221,23 +262,22 @@ class _StepHeader extends StatelessWidget {
 // 1. 이름과 모드
 // ─────────────────────────────────────────────────────────────────────────────
 
-class _BasicsSection extends StatelessWidget {
+class _BasicsSection extends StatefulWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
 
   const _BasicsSection({required this.state, required this.editor});
 
-  static const _icons = {
-    LabelingMode.singleClassification: Icons.label_outline,
-    LabelingMode.multiClassification: Icons.new_label_outlined,
-    LabelingMode.crossClassification: Icons.compare_arrows,
-    LabelingMode.singleClassSegmentation: Icons.brush_outlined,
-    LabelingMode.multiClassSegmentation: Icons.palette_outlined,
-    LabelingMode.boundingBox: Icons.crop_free,
-    LabelingMode.polygon: Icons.pentagon_outlined,
-    LabelingMode.keypoint: Icons.scatter_plot_outlined,
-    LabelingMode.textSpan: Icons.text_fields,
-  };
+  @override
+  State<_BasicsSection> createState() => _BasicsSectionState();
+}
+
+class _BasicsSectionState extends State<_BasicsSection> {
+  /// 수정 화면: 모드는 자주 바꾸지 않으므로 고른 것만 보이고, 눌러야 나머지를 펼칩니다.
+  bool _showAllModes = false;
+
+  ProjectEditorState get state => widget.state;
+  ProjectEditorNotifier get editor => widget.editor;
 
   Future<void> _changeMode(BuildContext context, LabelingMode mode) async {
     if (mode == state.project.mode) return;
@@ -262,6 +302,7 @@ class _BasicsSection extends StatelessWidget {
       if (ok != true) return;
     }
     await editor.setLabelingMode(mode);
+    if (mounted) setState(() => _showAllModes = false);
   }
 
   @override
@@ -284,25 +325,37 @@ class _BasicsSection extends StatelessWidget {
           builder: (context, constraints) {
             final columns = constraints.maxWidth >= 600 ? 2 : 1;
             final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
+            final collapsed = state.isEditing && !_showAllModes;
+            final modes = collapsed ? [state.project.mode] : LabelingMode.values;
             return Wrap(
               spacing: 12,
               runSpacing: 12,
               children: [
-                for (final mode in LabelingMode.values)
+                for (final mode in modes)
                   SizedBox(
                     width: width,
                     child: _ModeCard(
-                      icon: _icons[mode]!,
+                      icon: mode.icon,
                       title: mode.label(l),
                       description: mode.description(l),
                       selected: mode == state.project.mode,
-                      onTap: () => _changeMode(context, mode),
+                      onTap: collapsed ? () => setState(() => _showAllModes = true) : () => _changeMode(context, mode),
                     ),
                   ),
               ],
             );
           },
         ),
+        if (state.isEditing)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const Key('mode-toggle'),
+              onPressed: () => setState(() => _showAllModes = !_showAllModes),
+              icon: Icon(_showAllModes ? Icons.expand_less_rounded : Icons.swap_horiz_rounded),
+              label: Text(_showAllModes ? l.configPage_hideModes : l.configPage_changeMode),
+            ),
+          ),
       ],
     );
   }
@@ -350,7 +403,7 @@ class _ModeCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (selected) Icon(Icons.check_circle, color: scheme.primary),
+                if (selected) Icon(Icons.check_circle_rounded, color: scheme.primary),
               ],
             ),
           ),
@@ -418,7 +471,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
             labelText: keypoint ? l.keypoint_nameLabel : l.configPage_className,
             helperText: keypoint ? l.keypoint_nameHint : l.configPage_classHint,
             helperMaxLines: 2,
-            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add), onPressed: _submit),
+            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add_rounded), onPressed: _submit),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -426,6 +479,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
           const SizedBox(height: 8),
           Text(widget.state.error!, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.error)),
         ],
+        if (_suggestable(widget.state.project.mode)) ...[const SizedBox(height: 12), _SuggestionPanel(state: widget.state, editor: widget.editor)],
         const SizedBox(height: 16),
         if (classes.isEmpty)
           Padding(
@@ -447,7 +501,7 @@ class _ClassesSectionState extends State<_ClassesSection> {
               leading: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_indicator)),
+                  ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_indicator_rounded)),
                   const SizedBox(width: 8),
                   _ShortcutBadge(index: i, color: segmentation ? segmentationColorFor(i) : null),
                 ],
@@ -455,13 +509,93 @@ class _ClassesSectionState extends State<_ClassesSection> {
               title: Text(classes[i]),
               trailing: IconButton(
                 tooltip: l.projectTile_delete,
-                icon: Icon(Icons.close, color: theme.colorScheme.error),
+                icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
                 onPressed: () => widget.editor.removeClass(i),
               ),
             ),
           ),
         ],
       ],
+    );
+  }
+}
+
+/// 폴더·파일 이름으로 클래스를 정하기 어려운 모드(쌍 비교, 점 이름, 대상 하나)는 후보를 보이지 않습니다.
+bool _suggestable(LabelingMode mode) =>
+    !const {LabelingMode.crossClassification, LabelingMode.keypoint, LabelingMode.singleClassSegmentation, LabelingMode.textSpan}.contains(mode);
+
+/// 데이터에서 찾은 클래스 후보. 데이터가 없으면 먼저 넣으라고 안내합니다.
+class _SuggestionPanel extends StatelessWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+
+  const _SuggestionPanel({required this.state, required this.editor});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final infos = state.project.dataInfos;
+    final found = suggestClasses(infos);
+    if (found == null) {
+      if (infos.isNotEmpty) return const SizedBox.shrink();
+      return Row(
+        children: [
+          Icon(Icons.tips_and_updates_outlined, size: 18, color: scheme.onSurfaceVariant),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(l.classSuggest_addDataFirst, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+          ),
+        ],
+      );
+    }
+    final have = {for (final c in state.project.classes) c.toLowerCase()};
+    final missing = [
+      for (final n in found.names)
+        if (!have.contains(n.toLowerCase())) n,
+    ];
+    return Container(
+      key: const ValueKey('class-suggestions'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.auto_awesome_rounded, size: 18, color: scheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  found.source == ClassSuggestionSource.folder ? l.classSuggest_fromFolders : l.classSuggest_fromFileNames,
+                  style: theme.textTheme.titleSmall,
+                ),
+              ),
+              if (missing.isNotEmpty)
+                TextButton(
+                  key: const ValueKey('class-suggest-all'),
+                  onPressed: state.isBusy ? null : () => editor.useSuggestedClasses(found.names),
+                  child: Text(l.classSuggest_useAll),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final s in found.items)
+                FilterChip(
+                  key: ValueKey('class-suggest-${s.name}'),
+                  selected: have.contains(s.name.toLowerCase()),
+                  label: Text('${s.name} · ${s.count}'),
+                  onSelected: have.contains(s.name.toLowerCase()) || state.isBusy ? null : (_) => editor.addClasses(s.name),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }
@@ -536,10 +670,46 @@ class _DataSection extends ConsumerWidget {
     if (context.mounted) GlobalAlertManager.show(context, l.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
   }
 
+  Future<void> _connectBucket(BuildContext context, {required bool canLinkFolder}) async {
+    final result = await showBucketConnectDialog(context, canLinkFolder: canLinkFolder);
+    if (result == null || !context.mounted) return;
+    if (result.linkFolder) return _linkFolder(context);
+    if (result.urls.isEmpty) return;
+    final added = await editor.addUrls(result.urls.join('\n'));
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
+  Future<void> _importDrive(BuildContext context) async {
+    final files = await showDriveImportDialog(context);
+    if (files == null || files.isEmpty || !context.mounted) return;
+    final added = await editor.addDropped(
+      DroppedItems(
+        files: [for (final f in files) DroppedFile(name: f.name, bytes: f.bytes, mimeType: f.mimeType)],
+      ),
+    );
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
+  static bool _isUrl(DataInfo d) {
+    final p = d.filePath ?? '';
+    return p.startsWith('http://') || p.startsWith('https://');
+  }
+
+  /// 폴더 연결·URL이 아닌 데이터(파일을 골라 넣은 것)
+  static bool _relinkable(DataInfo d) {
+    final p = d.filePath ?? '';
+    return parseFolderPath(p) == null && !p.startsWith('http://') && !p.startsWith('https://');
+  }
+
+  Future<void> _relink(BuildContext context) async {
+    final n = await editor.relinkFiles();
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_relinked(n), type: n > 0 ? AlertType.success : AlertType.info);
+  }
+
   static IconData _sourceIcon(DataInfo d) {
     if (parseFolderPath(d.filePath) != null) return Icons.folder_outlined;
     final p = d.filePath ?? '';
-    if (p.startsWith('http://') || p.startsWith('https://')) return Icons.link;
+    if (p.startsWith('http://') || p.startsWith('https://')) return Icons.link_rounded;
     return Icons.save_outlined;
   }
 
@@ -547,9 +717,9 @@ class _DataSection extends ConsumerWidget {
 
   static IconData iconOf(FileType t) => switch (t) {
     FileType.image => Icons.image_outlined,
-    FileType.series => Icons.show_chart,
-    FileType.object => Icons.data_object,
-    FileType.text => Icons.notes,
+    FileType.series => Icons.show_chart_rounded,
+    FileType.object => Icons.data_object_rounded,
+    FileType.text => Icons.notes_rounded,
     FileType.unsupported => Icons.insert_drive_file_outlined,
   };
 
@@ -612,7 +782,9 @@ class _DataSection extends ConsumerWidget {
             Tooltip(
               message: kIsWeb ? l.data_filesHint : '',
               child: FilledButton.tonalIcon(
-                icon: state.isBusy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.folder_open),
+                icon: state.isBusy
+                    ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.folder_open_rounded),
                 label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
                 onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
               ),
@@ -620,9 +792,50 @@ class _DataSection extends ConsumerWidget {
             if (kIsWeb)
               OutlinedButton.icon(
                 key: const ValueKey('add-urls'),
-                icon: const Icon(Icons.link),
+                icon: const Icon(Icons.link_rounded),
                 label: Text(l.data_addUrls),
                 onPressed: state.isBusy ? null : () => _addUrls(context),
+              ),
+            if (kIsWeb)
+              Tooltip(
+                message: l.data_addBucketHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('add-bucket'),
+                  icon: const Icon(Icons.cloud_download_outlined),
+                  label: Text(l.data_addBucket),
+                  onPressed: state.isBusy ? null : () => _connectBucket(context, canLinkFolder: folders.supported),
+                ),
+              ),
+            // 운영자가 OAuth 클라이언트 ID를 넣기 전에는 숨깁니다.
+            if (kIsWeb && ref.watch(driveConfigProvider).ready)
+              Tooltip(
+                message: l.data_addDriveHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('add-drive'),
+                  icon: const Icon(Icons.add_to_drive_rounded),
+                  label: Text(l.data_addDrive),
+                  onPressed: state.isBusy ? null : () => _importDrive(context),
+                ),
+              ),
+            if (kIsWeb && infos.any(_isUrl))
+              TextButton.icon(
+                key: const ValueKey('url-doctor'),
+                icon: const Icon(Icons.health_and_safety_outlined),
+                label: Text(l.data_checkUrls),
+                onPressed: () => showUrlDoctorDialog(context, [
+                  for (final d in infos)
+                    if (_isUrl(d)) Uri.parse(d.filePath!),
+                ]),
+              ),
+            if (state.isEditing && infos.any(_relinkable))
+              Tooltip(
+                message: l.data_relinkHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('relink-files'),
+                  icon: const Icon(Icons.link_rounded),
+                  label: Text(l.data_relink),
+                  onPressed: state.isBusy ? null : () => _relink(context),
+                ),
               ),
             if (infos.isNotEmpty)
               TextButton.icon(
@@ -682,7 +895,7 @@ class _DataSection extends ConsumerWidget {
                     Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
                     IconButton(
                       tooltip: l.projectTile_delete,
-                      icon: Icon(Icons.close, color: theme.colorScheme.error),
+                      icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
                       onPressed: () => editor.removeDataInfoAt(i),
                     ),
                   ],

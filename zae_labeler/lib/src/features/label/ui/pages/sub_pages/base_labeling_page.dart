@@ -19,6 +19,7 @@ import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
 import '../../widgets/quick_menu.dart' show isTouchPlatform;
 import '../../widgets/shortcut_help_dialog.dart';
+import '../../widgets/slide_switcher.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/viewers/viewer_builder.dart';
 
@@ -51,6 +52,9 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   /// 이미지 뷰어 확대/이동을 허용할지(그리기 모드는 끕니다).
   bool get zoomable => true;
 
+  /// 항목을 넘길 때 옆으로 밀려 바뀌는 전환을 쓸지(좌우 밀기로 넘기는 분류 화면).
+  bool get animatesNavigation => zoomable;
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -81,7 +85,14 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       builder: (context, constraints) {
         final wide = constraints.maxWidth >= kLabelingWideLayout;
         final compact = constraints.maxWidth < kLabelingCompactLayout;
-        final viewer = ClipRect(child: buildViewer(context, vm));
+        final scheme = Theme.of(context).colorScheme;
+        final light = Theme.of(context).brightness == Brightness.light;
+        // 뷰어는 옅은 회색 바탕 위에 두어 이미지 가장자리가 드러나게 합니다.
+        final viewer = ColoredBox(
+          color: light ? scheme.surfaceContainer : scheme.surfaceContainerLowest,
+          child: animatesNavigation ? SlideSwitcher(index: vm.currentIndex, child: buildViewer(context, vm)) : ClipRect(child: buildViewer(context, vm)),
+        );
+        final panelColor = light ? scheme.surfaceContainerLowest : scheme.surface;
         final panel = _buildPanel(context, vm, wide: wide);
         return Column(
           children: [
@@ -95,7 +106,10 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                         const VerticalDivider(width: 1),
                         SizedBox(
                           width: 300,
-                          child: SingleChildScrollView(padding: const EdgeInsets.all(16), child: panel),
+                          child: Material(
+                            color: panelColor,
+                            child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(20, 20, 20, 16), child: panel),
+                          ),
                         ),
                       ],
                     )
@@ -104,35 +118,43 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                         Expanded(child: viewer),
                         const Divider(height: 1),
                         ConstrainedBox(
-                          constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.4),
-                          child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: panel),
+                          constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.4, minWidth: double.infinity),
+                          child: Material(
+                            color: panelColor,
+                            child: SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 12, 16, 4), child: panel),
+                          ),
                         ),
                       ],
                     ),
             ),
             const Divider(height: 1),
             if (compact)
-              buildNavigator(context, vm, compact: true)
-            else ...[
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  const SizedBox(width: 8),
-                  IconButton(
-                    key: const Key('item-browser-button'),
-                    visualDensity: VisualDensity.compact,
-                    tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
-                    icon: const Icon(Icons.manage_search),
-                    onPressed: () => showItemBrowserDialog(context, vm),
-                  ),
-                  Expanded(
-                    child: LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
-                  ),
-                ],
+              Material(color: panelColor, child: buildNavigator(context, vm, compact: true))
+            else
+              Material(
+                color: panelColor,
+                child: Column(
+                  children: [
+                    const SizedBox(height: 10),
+                    Row(
+                      children: [
+                        const SizedBox(width: 8),
+                        IconButton(
+                          key: const Key('item-browser-button'),
+                          visualDensity: VisualDensity.compact,
+                          tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
+                          icon: const Icon(Icons.manage_search_rounded),
+                          onPressed: () => showItemBrowserDialog(context, vm),
+                        ),
+                        Expanded(
+                          child: LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
+                        ),
+                      ],
+                    ),
+                    buildNavigator(context, vm),
+                  ],
+                ),
               ),
-              buildProgressBar(context, vm),
-              buildNavigator(context, vm),
-            ],
           ],
         );
       },
@@ -226,7 +248,9 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     hasPrevious: vm.hasPrevious,
     hasNext: vm.hasNext,
     compact: compact,
-    center: compact ? _CompactProgress(vm: vm, onTap: () => _showItemSheet(context, vm)) : null,
+    center: compact
+        ? _CompactProgress(vm: vm, onTap: () => _showItemSheet(context, vm))
+        : ConstrainedBox(constraints: const BoxConstraints(maxWidth: 460), child: buildProgressBar(context, vm)),
   );
 
   /// 휴대폰: 항목 찾기(검색·필터·썸네일)와 진행률을 아래 시트로 보여 줍니다.
@@ -251,50 +275,92 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     );
   }
 
-  /// 진행률 바 + 요약
+  /// 진행률 바 + 색 점 범례(완료·경고·미완료)
   Widget buildProgressBar(BuildContext context, T vm) {
     final loc = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final colors = StatusColors.of(context);
     final total = vm.totalCount;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: SizedBox(
-              height: 6,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+    final percent = total == 0 ? 0 : (vm.completeCount * 100 / total).floor();
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    Widget legend(Color color, String label, int n) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 8,
+          height: 8,
+          decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+        ),
+        const SizedBox(width: 5),
+        Text('$label $n', style: muted),
+      ],
+    );
+    // 이동 버튼 사이가 좁으면 범례는 빼고 막대와 %만 보여 줍니다.
+    return LayoutBuilder(
+      builder: (context, box) {
+        if (box.maxWidth < 140) return const SizedBox.shrink();
+        final roomy = box.maxWidth >= 300;
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Row(
                 children: [
-                  if (vm.completeCount > 0)
-                    Expanded(
-                      flex: vm.completeCount,
-                      child: ColoredBox(color: colors.complete),
+                  Expanded(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(4),
+                      child: SizedBox(
+                        height: 8,
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            if (vm.completeCount > 0)
+                              Expanded(
+                                flex: vm.completeCount,
+                                child: ColoredBox(color: colors.complete),
+                              ),
+                            if (vm.warningCount > 0)
+                              Expanded(
+                                flex: vm.warningCount,
+                                child: ColoredBox(color: colors.warning),
+                              ),
+                            if (total - vm.completeCount - vm.warningCount > 0)
+                              Expanded(
+                                flex: total - vm.completeCount - vm.warningCount,
+                                child: ColoredBox(color: colors.incomplete),
+                              ),
+                          ],
+                        ),
+                      ),
                     ),
-                  if (vm.warningCount > 0)
-                    Expanded(
-                      flex: vm.warningCount,
-                      child: ColoredBox(color: colors.warning),
-                    ),
-                  if (total - vm.completeCount - vm.warningCount > 0)
-                    Expanded(
-                      flex: total - vm.completeCount - vm.warningCount,
-                      child: ColoredBox(color: colors.incomplete),
-                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Text('$percent%', style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
                 ],
               ),
-            ),
+              if (roomy) const SizedBox(height: 6),
+              if (roomy)
+                Semantics(
+                  label: loc.labeling_status_summary(vm.completeCount, vm.warningCount, vm.incompleteCount),
+                  child: Wrap(
+                    spacing: 14,
+                    runSpacing: 4,
+                    children: [
+                      legend(colors.complete, loc.status_complete, vm.completeCount),
+                      legend(colors.warning, loc.status_warning, vm.warningCount),
+                      legend(colors.incomplete, loc.status_incomplete, vm.incompleteCount),
+                    ],
+                  ),
+                ),
+            ],
           ),
-          const SizedBox(height: 4),
-          Text(loc.labeling_status_summary(vm.completeCount, vm.warningCount, vm.incompleteCount), style: Theme.of(context).textTheme.bodySmall),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  /// 모드별 라벨 입력 UI. [wide]이면 옆 패널(세로 배치), 아니면 아래쪽(가로 배치)입니다.
   Widget buildModeSpecificUI(BuildContext context, T vm, {required bool wide});
 
   /// 숫자 키(1~9 → index 0~8) 입력 처리

@@ -32,7 +32,12 @@ class _Index {
   DateTime? lastAt;
   ActivityActor? lastActor;
 
-  _Index({Set<String>? months, Map<String, ProgressPoint>? daily, this.lastAt, this.lastActor}) : months = months ?? {}, daily = daily ?? {};
+  /// 이 프로젝트에서 작업한 사람(id → 이름). 검색에 씁니다. null이면 예전 형식이라 아직 모읍니다.
+  Map<String, String>? actors;
+
+  _Index({Set<String>? months, Map<String, ProgressPoint>? daily, this.lastAt, this.lastActor, this.actors}) : months = months ?? {}, daily = daily ?? {};
+
+  void addActor(ActivityActor a) => (actors ??= {})[a.id] = a.name.isNotEmpty ? a.name : (actors?[a.id] ?? '');
 
   Map<String, dynamic> toJson() => {
     'v': 1,
@@ -40,6 +45,7 @@ class _Index {
     'daily': {for (final e in daily.entries) e.key: e.value.toJson()},
     if (lastAt != null) 'lastAt': lastAt!.toUtc().toIso8601String(),
     if (lastActor != null) 'lastActor': lastActor!.toJson(),
+    if (actors != null) 'actors': actors,
   };
 
   factory _Index.fromJson(Map<String, dynamic> j) => _Index(
@@ -50,6 +56,7 @@ class _Index {
     },
     lastAt: DateTime.tryParse('${j['lastAt']}')?.toLocal(),
     lastActor: j['lastActor'] is Map ? ActivityActor.fromJson(Map<String, dynamic>.from(j['lastActor'] as Map)) : null,
+    actors: j['actors'] is Map ? {for (final e in (j['actors'] as Map).entries) '${e.key}': '${e.value}'} : null,
   );
 }
 
@@ -96,7 +103,7 @@ class ActivityLog extends ChangeNotifier {
     _Index index;
     try {
       final bytes = await store.get(indexKey(projectId));
-      index = bytes == null ? _Index() : _Index.fromJson(jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>);
+      index = bytes == null ? _Index(actors: {}) : _Index.fromJson(jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>);
     } catch (e) {
       debugPrint('[ActivityLog] index read failed ($projectId): $e');
       index = _Index();
@@ -156,6 +163,7 @@ class ActivityLog extends ChangeNotifier {
     index.months.add(month);
     index.lastAt = event.at;
     index.lastActor = event.actor;
+    if (index.actors != null) index.addActor(event.actor);
     log.dirtyMonths.add(month);
     log.dirtyIndex = true;
     _scheduleFlush();
@@ -197,6 +205,24 @@ class ActivityLog extends ChangeNotifier {
     return at == null ? null : (at, index.lastActor);
   });
 
+  /// 이 프로젝트에서 작업한 사람들. 예전 형식 이력이면 한 번 전체를 읽어 모아 둡니다.
+  Future<List<ActivityActor>> actors(String projectId) => _serial(projectId, (log) async {
+    final index = await _ensureIndex(projectId, log);
+    if (index.actors == null) {
+      index.actors = {};
+      for (final m in index.months) {
+        for (final e in await _ensureMonth(projectId, log, m)) {
+          index.addActor(e.actor);
+        }
+      }
+      if (index.months.isNotEmpty) {
+        log.dirtyIndex = true;
+        _scheduleFlush();
+      }
+    }
+    return [for (final e in index.actors!.entries) ActivityActor(id: e.key, name: e.value)];
+  });
+
   void _scheduleFlush() {
     if (_disposed) return;
     _timer?.cancel();
@@ -236,7 +262,7 @@ class ActivityLog extends ChangeNotifier {
     final index = await _ensureIndex(projectId, log);
     await store.deleteAll([for (final m in index.months) monthStoreKey(projectId, m), indexKey(projectId)]);
     log
-      ..index = _Index()
+      ..index = _Index(actors: {})
       ..months.clear()
       ..dirtyMonths.clear()
       ..dirtyIndex = false;

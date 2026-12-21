@@ -774,7 +774,7 @@
     "shortcut_quickMenu": "Quick tool menu (touch: long-press)",
     "itemBrowser_title": "Items",
     "itemBrowser_open": "Browse items",
-    "itemBrowser_search": "File name or number",
+    "itemBrowser_search": "File name, number, or note",
     "itemBrowser_all": "All",
     "itemBrowser_empty": "No matching items.",
     "itemBrowser_list": "List",
@@ -943,5 +943,725 @@
             }
         }
     },
-    "textSpan_inputHintTouch": "Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it."
+    "textSpan_inputHintTouch": "Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.",
+    "review_keyboardHint": "↑↓ / J K: move · Enter: open · A: approve · F: needs fix",
+    "review_swipeHint": "Swipe right to approve, left to mark needs fix",
+    "configPage_changeMode": "Switch to another mode",
+    "configPage_hideModes": "Hide other modes",
+    "configPage_submitShortcut": "Ctrl/⌘+Enter",
+    "agent_heroOff": "Connection is off",
+    "agent_heroOffDesc": "Turn it on to connect this tab to the agent app on this computer.",
+    "agent_heroWaiting": "Waiting for your agent app",
+    "agent_heroWaitingDesc": "Add zae-labeler to your app below and keep the app open. It connects automatically.",
+    "agent_heroConnectedDesc": "Ask your agent to label — results show up in Review as AI suggestions.",
+    "agent_turnOn": "Turn on",
+    "agent_turnOff": "Turn off",
+    "agent_pickApp": "1. Pick your agent app",
+    "agent_pickAppHint": "You only add zae-labeler once per app.",
+    "agent_stepsDesktop": "Download the extension, open the file, then click Install in Claude Desktop.",
+    "agent_stepsTerminal": "Paste this into a terminal and run it.",
+    "agent_withSkill": "Also install the labeling guide (skill)",
+    "agent_afterAdd": "After adding, restart the app if needed — the status above turns to \"Connected\".",
+    "agent_noNodeNeeded": "No other install needed.",
+    "projectList_searchHint": "Search names, files, classes, people, notes",
+    "projectList_matchClass": "Class: {names}",
+    "@projectList_matchClass": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "projectList_matchFile": "{count, plural, =1{File: {name}} other{{count} files: {name} …}}",
+    "@projectList_matchFile": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "projectList_matchActor": "Worked on by {names}",
+    "@projectList_matchActor": {
+        "placeholders": {
+            "names": {
+                "type": "String"
+            }
+        }
+    },
+    "classSuggest_addDataFirst": "Add data first and we'll suggest classes from folder and file names.",
+    "classSuggest_fromFolders": "Classes found in folder names",
+    "classSuggest_fromFileNames": "Classes found in file names",
+    "classSuggest_useAll": "Use all",
+    "collab_title": "Collaboration",
+    "collab_roleOwner": "Owner",
+    "collab_roleEditor": "Edit",
+    "collab_roleViewer": "View",
+    "collab_failed": "Collaboration failed: {error}",
+    "@collab_failed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_started": "Collaboration is on. Create an invite link and send it.",
+    "collab_linkCopied": "Invite link copied",
+    "collab_linksRevoked": "All invite links revoked",
+    "collab_end": "End collaboration",
+    "collab_endConfirm": "No member will be able to open this project anymore. The project and labels on this device stay as a personal project.",
+    "collab_leave": "Leave project",
+    "collab_leaveConfirm": "Leaving \"{name}\" also removes it from this device. You'll need a new invite to come back.",
+    "@collab_leaveConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_remove": "Remove",
+    "collab_removeConfirm": "Remove {name} from this project?",
+    "@collab_removeConfirm": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_needSignIn": "Sign in to collaborate. Labels are stored in the same cloud you sign in with, no extra server needed.",
+    "collab_signIn": "Sign in",
+    "collab_introTogether": "Split the labeling of one project across people. Invite links give edit or view access.",
+    "collab_introMerge": "Labels merge on their own. If two people change the same item between syncs, it's flagged as a conflict so you can choose which label to keep.",
+    "collab_introData": "Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.",
+    "collab_start": "Start collaborating",
+    "collab_members": "{count} members",
+    "@collab_members": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collab_me": "{name} (you)",
+    "@collab_me": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_labelCount": "{count} labels",
+    "@collab_labelCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collab_invite": "Invite",
+    "collab_inviteHint": "Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.",
+    "collab_createLink": "Create invite link",
+    "collab_copy": "Copy",
+    "collab_linkValid": "Valid for 7 days · anyone with the link can join, so send it only to the people who need it.",
+    "collab_revokeLinks": "Revoke all invite links",
+    "collab_viewerNote": "You have view access. You can see labels, but changes made on this device aren't shared.",
+    "collab_joinTitle": "Join a project",
+    "collab_joinNeedSignIn": "Sign in first to accept the invite. You can continue right after signing in.",
+    "collab_joinField": "Invite link or code",
+    "collab_inviteInvalid": "This invite link is invalid or has been revoked.",
+    "collab_inviteExpired": "This invite link has expired. Ask for a new one.",
+    "collab_alreadyMember": "You're already in this project.",
+    "collab_joinBody": "{inviter} invited you with {role} access. Joining downloads the project and its labels.",
+    "@collab_joinBody": {
+        "placeholders": {
+            "inviter": {
+                "type": "String"
+            },
+            "role": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_join": "Join",
+    "collab_joined": "Joined \"{name}\"",
+    "@collab_joined": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_menu": "Collaboration",
+    "collab_joinMenu": "Join with invite",
+    "collab_badge": "{count}",
+    "@collab_badge": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collab_viewOnly": "View only",
+    "collab_deleteShared": "This deletes the project for every member. To keep it only on this device, use 'End collaboration'.",
+    "data_relink": "Reconnect same files",
+    "data_relinkHint": "Match files added on another device or by a collaborator with files of the same name on this device.",
+    "data_relinked": "Reconnected {count} files",
+    "@data_relinked": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectList_matchNote": "{count, plural, =1{Note: \"{note}\" ({item})} other{{count} notes: \"{note}\" ({item}) and more}}",
+    "itemBrowser_matchNote": "Note: {note}",
+    "@projectList_matchNote": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "note": {
+                "type": "String"
+            },
+            "item": {
+                "type": "String"
+            }
+        }
+    },
+    "@itemBrowser_matchNote": {
+        "placeholders": {
+            "note": {
+                "type": "String"
+            }
+        }
+    },
+    "collab_signInRequired": "Sign-in required",
+    "collabSetup_title": "Get ready to collaborate",
+    "collabSetup_intro": "Set up this shared project so you can work on it on this device.",
+    "collabSetup_ownerIntro": "Upload data so members can work on it, and check what's available on this device.",
+    "collabSetup_stepProject": "Project received",
+    "collabSetup_stepLabels": "{count, plural, =0{No labels yet} =1{1 label received} other{{count} labels received}}",
+    "@collabSetup_stepLabels": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_stepData": "Connect data",
+    "collabSetup_dataReady": "{ready} of {total} ready",
+    "@collabSetup_dataReady": {
+        "placeholders": {
+            "ready": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_scanning": "Checking data…",
+    "collabSetup_srcLocal": "On this device {count}",
+    "@collabSetup_srcLocal": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcUrl": "Web address {count}",
+    "@collabSetup_srcUrl": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcCloud": "Ready to download {count}",
+    "@collabSetup_srcCloud": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcFolder": "Folder not linked {count}",
+    "@collabSetup_srcFolder": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_srcMissing": "Not shared yet {count}",
+    "@collabSetup_srcMissing": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_downloadAll": "Download all",
+    "collabSetup_upload": "Upload data",
+    "collabSetup_uploadHint": "{count, plural, =1{1 item on this device isn't uploaded yet.} other{{count} items on this device aren't uploaded yet.}}",
+    "@collabSetup_uploadHint": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_usage": "Uploaded {used} of {limit}",
+    "@collabSetup_usage": {
+        "placeholders": {
+            "used": {
+                "type": "String"
+            },
+            "limit": {
+                "type": "String"
+            }
+        }
+    },
+    "collabSetup_linkFiles": "Link same files",
+    "collabSetup_linkFolder": "Link folder",
+    "collabSetup_missingHint": "These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.",
+    "collabSetup_progress": "{done} / {total}",
+    "@collabSetup_progress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_uploaded": "{count, plural, =1{Uploaded 1 file} other{Uploaded {count} files}}",
+    "@collabSetup_uploaded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_uploadSkipped": "Skipped: too large {tooLarge}, over limit {overQuota}, unreadable {failed}",
+    "@collabSetup_uploadSkipped": {
+        "placeholders": {
+            "tooLarge": {
+                "type": "int"
+            },
+            "overQuota": {
+                "type": "int"
+            },
+            "failed": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_downloaded": "{count, plural, =1{Downloaded 1 file} other{Downloaded {count} files}}",
+    "@collabSetup_downloaded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_linked": "{count, plural, =0{No matching files} =1{Linked 1 file} other{Linked {count} files}}",
+    "@collabSetup_linked": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_storageFailed": "Couldn't reach shared storage. The project owner may need to enable Firebase Storage.",
+    "collabSetup_stepImport": "Bring previous work (optional)",
+    "collabSetup_importHint": "If you labeled the same data in a project of your own, bring over labels for items with the same file name. Only newer labels overwrite.",
+    "collabSetup_importFrom": "From project",
+    "collabSetup_import": "Import",
+    "collabSetup_imported": "{count, plural, =0{Nothing to import} =1{Imported 1 label} other{Imported {count} labels}}",
+    "@collabSetup_imported": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_noCandidates": "No personal project of the same type",
+    "collabSetup_viewerImport": "View-only members can't bring labels in.",
+    "collabSetup_done": "Done",
+    "collabSetup_later": "Later",
+    "collabSetup_resume": "Finish setup",
+    "collabSetup_open": "Data & setup",
+    "conflict_body": "{name} labeled this item differently.",
+    "@conflict_body": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "conflict_someone": "Another member",
+    "conflict_showingMine": "Showing your label",
+    "conflict_showingTheirs": "Showing their label",
+    "conflict_values": "Yours: {mine} · Theirs: {theirs}",
+    "@conflict_values": {
+        "placeholders": {
+            "mine": {
+                "type": "String"
+            },
+            "theirs": {
+                "type": "String"
+            }
+        }
+    },
+    "conflict_keepMine": "Keep mine",
+    "conflict_takeTheirs": "Use theirs",
+    "conflict_resolved": "Conflict resolved",
+    "itemBrowser_conflict": "Conflicts",
+    "projectList_conflicts": "{count, plural, =1{1 conflict} other{{count} conflicts}}",
+    "@projectList_conflicts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collab_introDataSoon": "Data files aren't shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.",
+    "collabSetup_dataSoon": "Sharing data files is coming soon",
+    "collabSetup_dataSoonHint": "For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.",
+    "featureRequest_button": "Request this feature",
+    "featureRequest_privacy": "Your name and email go to the operator with the request.",
+    "featureRequest_sent": "Request sent. Thanks!",
+    "featureRequest_already": "Requested",
+    "featureRequest_title": "Feature requests",
+    "featureRequest_none": "No requests yet.",
+    "featureRequest_howTo": "To turn on file sharing: switch to the Blaze plan, deploy the rules, then set collab_data to true in app_config/features.",
+    "featureRequest_collabData": "Data file sharing",
+    "featureRequest_copyEmail": "Copy email",
+    "featureRequest_dismiss": "Mark handled",
+    "data_addBucket": "Cloud storage",
+    "data_addBucketHint": "Connect Amazon S3, Google Cloud Storage or a NAS (S3-compatible) folder",
+    "data_checkUrls": "Check URL data",
+    "bucket_title": "Connect cloud storage",
+    "bucket_checkTitle": "Check URL data",
+    "bucket_kindS3": "Amazon S3",
+    "bucket_kindGcs": "Google Cloud",
+    "bucket_kindNas": "NAS · other",
+    "bucket_inputLabel": "Bucket address or file URLs",
+    "bucket_inputHint": "Paste the address straight from the console. For a private bucket, paste a list of signed URLs.",
+    "bucket_nasHint": "Browsers can't open SMB/NFS shares directly. If the NAS folder is mounted on this computer, link it as a folder. Otherwise turn on the NAS's S3-compatible service and enter its address.",
+    "bucket_paste": "Paste & check",
+    "bucket_check": "Check",
+    "bucket_recheck": "Check again",
+    "bucket_import": "Import {count}",
+    "@bucket_import": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_progress": "{done} of {total} checks passed",
+    "@bucket_progress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_step_address": "Address",
+    "bucket_step_list": "File list",
+    "bucket_step_files": "File types",
+    "bucket_step_download": "Download in browser",
+    "bucket_step_expiry": "Link expiry",
+    "bucket_waiting": "Checked after the previous step",
+    "bucket_running": "Checking…",
+    "bucket_ok_urls": "{count} file URLs",
+    "@bucket_ok_urls": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_ok_list": "Found {count} files",
+    "@bucket_ok_list": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_ok_files": "{count} files can be imported",
+    "@bucket_ok_files": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_ok_download": "This browser can read the files",
+    "bucket_ok_expiry": "Usable until {date}",
+    "@bucket_ok_expiry": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_skip_list": "Skipped: you entered file URLs",
+    "bucket_skip_expiry": "No expiry (public URLs)",
+    "bucket_p_badAddress": "Can't read this address. Enter s3://bucket/folder, gs://bucket/folder, a console address or file URLs.",
+    "bucket_p_blocked": "The server answered, but the browser isn't allowed to read it. CORS for this app is missing, or the bucket name is wrong.",
+    "bucket_p_unreachable": "Can't reach the server. Check the address and your connection. A NAS must be reachable over HTTPS.",
+    "bucket_p_denied": "No permission (private bucket). Make it public or create signed URLs.",
+    "bucket_p_notFound": "Bucket or file not found. Check the name.",
+    "bucket_p_wrongRegion": "The bucket is in another region. Pick its region.",
+    "bucket_p_httpError": "Server error (HTTP {status})",
+    "@bucket_p_httpError": {
+        "placeholders": {
+            "status": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_badResponse": "Couldn't read the list. Check that this is S3-compatible storage.",
+    "bucket_p_noFiles": "No supported files (images, CSV, JSON, text) among {count}.",
+    "@bucket_p_noFiles": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_unsupported": "{count} files can be imported · {skipped} unsupported files skipped",
+    "@bucket_p_unsupported": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "skipped": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_truncated": "Too many files: only the first {count} are imported. Narrow the folder.",
+    "@bucket_p_truncated": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bucket_p_expired": "The links have expired. Create new signed URLs.",
+    "bucket_p_expiresSoon": "Expires {date}. To keep using it, make the folder public or create longer links.",
+    "@bucket_p_expiresSoon": {
+        "placeholders": {
+            "date": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_fix_publicWarn": "Anyone with a link can then view the files in this bucket (folder).",
+    "bucket_fix_signedHint": "Copy the whole output, then press “Paste & check”. Links last up to 7 days.",
+    "bucket_fix_gcsSignedHint": "GCS needs a service account: replace SERVICE_ACCOUNT_EMAIL in the command.",
+    "bucket_fix_corsHint": "Replaces the bucket's existing CORS settings.",
+    "bucket_fix_region": "Region",
+    "bucket_fix_folder": "Link a mounted folder",
+    "bucket_fix_console": "Open permissions in console",
+    "bucket_fix_showCommand": "Show command",
+    "bucket_copied": "Copied. Paste it into the terminal that opened (CloudShell), press Enter, then press “Check again”.",
+    "bucket_copiedNas": "Copied. Run it where the aws CLI can reach your NAS, then press “Check again”.",
+    "bucket_emptyClipboard": "The clipboard is empty.",
+    "bucket_fixName_cors": "CORS",
+    "bucket_fixName_public": "Public read",
+    "bucket_fixName_signed": "Signed URL",
+    "bucket_fix_copyShell": "Copy {name} command & open terminal",
+    "@bucket_fix_copyShell": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_fix_copy": "Copy {name} command",
+    "@bucket_fix_copy": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "bucket_importNone": "Import",
+    "bucket_regionAuto": "Region: auto-detect",
+    "bucket_guideToggle": "Where do I find this?",
+    "bucket_guideConsoleS3": "Open S3 console",
+    "bucket_guideConsoleGcs": "Open Cloud Storage console",
+    "bucket_guideS3_1": "In the AWS console, open S3 → General purpose buckets.",
+    "bucket_guideS3_2": "Click the bucket, then open the folder you want to import (optional).",
+    "bucket_guideS3_3": "Select the folder and press “Copy S3 URI”, or copy the browser's address bar as is, and paste it here.",
+    "bucket_guideS3_4": "The region is in the “AWS Region” column of the bucket list. Pasting a console address fills it in.",
+    "bucket_guideGcs_1": "In the Google Cloud console, open Cloud Storage → Buckets. Check the project at the top.",
+    "bucket_guideGcs_2": "Click the bucket name and open the folder you want to import.",
+    "bucket_guideGcs_3": "Use the copy button next to the folder path (gs://…), or copy the browser's address bar as is, and paste it here.",
+    "bucket_guideNas_1": "In the NAS admin page, turn on an S3-compatible service (e.g. MinIO, QNAP QuObjects).",
+    "bucket_guideNas_2": "In that service's settings, find its address (https://host:port) and the bucket name.",
+    "bucket_guideNas_3": "Enter https://host:port/bucket/folder. It must open over HTTPS from this browser.",
+    "bucket_regionTip": "Shown in the “AWS Region” column of the S3 bucket list. Leave it on auto if unsure.",
+    "data_addDrive": "Google Drive",
+    "data_addDriveHint": "Import files you pick from Google Drive",
+    "drive_title": "Import from Google Drive",
+    "drive_intro": "This app can read only the files you pick (drive.file). To take a whole folder, open it and select the files together (Shift or Ctrl+A).",
+    "drive_pick": "Pick files from Google Drive",
+    "drive_pickAgain": "Pick again",
+    "drive_import": "Import {count}",
+    "@drive_import": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_step_config": "Setup",
+    "drive_step_load": "Load Google components",
+    "drive_step_auth": "Google permission",
+    "drive_step_pick": "Pick files",
+    "drive_step_download": "Download",
+    "drive_ok_config": "Ready",
+    "drive_ok_load": "Loaded",
+    "drive_ok_auth": "Allowed to read the files you pick",
+    "drive_ok_pick": "Picked {count}",
+    "@drive_ok_pick": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_ok_download": "Downloaded {count}",
+    "@drive_ok_download": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_downloading": "Downloading {done}/{total}",
+    "@drive_downloading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_skipped": "{count} skipped (unsupported type or too large)",
+    "@drive_skipped": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_failedSome": "{count} couldn't be downloaded",
+    "@drive_failedSome": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_p_notConfigured": "Needs operator setup: the Google OAuth client ID isn't set yet.",
+    "drive_p_unsupported": "Google Drive import works in a web browser only.",
+    "drive_p_scriptFailed": "Couldn't load Google components. Check your connection and ad blocker.",
+    "drive_p_popupBlocked": "The sign-in pop-up was blocked. Allow pop-ups from the icon at the right of the address bar, then pick again.",
+    "drive_p_popupClosed": "The sign-in window was closed. Press “Pick again”.",
+    "drive_p_consentDenied": "Permission wasn't granted. On the permission screen, check the Google Drive item.",
+    "drive_p_cancelled": "No files were picked.",
+    "drive_p_apiDisabled": "Google Drive API is off for this app. Please tell the operator.",
+    "drive_p_noPermission": "No permission, or it expired. Grant it again.",
+    "drive_p_notFound": "File not found.",
+    "drive_p_network": "A network error occurred while downloading.",
+    "drive_p_noUsable": "None of the {count} picked files can be imported (images, CSV, JSON, text up to 100 MB).",
+    "@drive_p_noUsable": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "drive_fix_retry": "Load again",
+    "drive_fix_consent": "Grant permission again",
+    "drive_fix_enableApi": "Turn on Drive API (operator)",
+    "drive_fix_enablePicker": "Turn on Picker API (operator)",
+    "drive_adminHint": "Operator: in Google Cloud console, turn on Google Drive API and Google Picker API, and make sure the browser API key allows both.",
+    "admin_title": "Operator console",
+    "admin_menu": "Operator console",
+    "admin_refresh": "Refresh",
+    "admin_summary": "Summary",
+    "admin_requests": "Feature requests",
+    "admin_shared": "Shared projects",
+    "admin_sharedActive": "{count} active in 7 days",
+    "@admin_sharedActive": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "admin_invites": "Active invites",
+    "admin_users": "Users",
+    "admin_usersHint": "See the console or the daily digest",
+    "admin_statsDenied": "Counts need the latest Firestore rules. Deploy them: firebase deploy --only firestore:rules",
+    "admin_statsFailed": "Couldn't load counts: {error}",
+    "@admin_statsFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "admin_switches": "Feature switches",
+    "admin_switchesHint": "Change them in Firestore app_config/features.",
+    "admin_switchCollab": "Collaboration data sharing (collab_data)",
+    "admin_on": "On",
+    "admin_off": "Off",
+    "admin_edit": "Edit",
+    "admin_admins": "{count} operators",
+    "@admin_admins": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "admin_links": "Shortcuts",
+    "admin_linkUsers": "Users (Firebase Authentication)",
+    "admin_linkFirestore": "Data (Firestore)",
+    "admin_linkApis": "Enabled APIs (Google Cloud)",
+    "admin_linkOauth": "OAuth client · API keys",
+    "admin_linkUsage": "Usage and billing",
+    "admin_linkDigest": "Daily digest issues (GitHub)",
+    "admin_linkActions": "Workflow runs (GitHub Actions)",
+    "drive_p_rateLimited": "Google is limiting requests right now. Wait a minute and pick again.",
+    "drive_overBudget": "{count} skipped to stay under {limit} per import. Import the rest in another round.",
+    "@drive_overBudget": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "limit": {
+                "type": "String"
+            }
+        }
+    },
+    "drive_fix_pickAgain": "Pick again"
 }

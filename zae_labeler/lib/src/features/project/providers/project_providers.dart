@@ -15,6 +15,7 @@ import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
 import '../../../core/models/project/project_review.dart';
 import '../../activity/activity_event.dart';
+import '../../data/services/unified_data_decoder.dart' show inlineBytesOf;
 import '../../activity/activity_providers.dart';
 import '../../label/use_cases/label_use_cases.dart' show LabelingSummary;
 import '../logic/project_validator.dart';
@@ -205,7 +206,9 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       unawaited(editor.rename(_latest, name).then(list.syncLocal, onError: (Object e) => debugPrint('❌ rename on dispose failed: $e')));
     });
 
-    _latest = initial ?? Project(id: const Uuid().v4(), name: 'New Project', mode: LabelingMode.singleClassification, classes: const ['True', 'False']);
+    _latest =
+        initial ??
+        Project(id: const Uuid().v4(), name: 'New Project', mode: LabelingMode.singleClassification, classes: LabelingMode.singleClassification.defaultClasses);
     return ProjectEditorState(project: _latest, isEditing: initial != null);
   }
 
@@ -256,7 +259,12 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   /// 모드를 바꾸면 기존 라벨은 삭제됩니다(EditProjectUseCase 기본 정책).
   Future<bool> setLabelingMode(LabelingMode mode) async {
     if (state.project.mode == mode) return true;
-    return _apply((p) => _editor.changeMode(p, mode));
+    // 새 프로젝트에서 클래스를 아직 손대지 않았다면 새 모드의 예시 클래스로 바꿉니다.
+    final untouched = !state.isEditing && listEquals(state.project.classes, state.project.mode.defaultClasses);
+    return _apply((p) async {
+      final changed = await _editor.changeMode(p, mode);
+      return untouched ? _editor.setClasses(changed, mode.defaultClasses) : changed;
+    });
   }
 
   Future<bool> addClass(String className) async {
@@ -280,6 +288,14 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     }
     if (added.isEmpty) return true;
     return _apply((p) => _editor.setClasses(p, [...p.classes, ...added]));
+  }
+
+  /// 데이터에서 찾은 클래스 후보를 씁니다. 클래스를 아직 손대지 않았으면(모드 예시 그대로이거나 비어 있음) 바꾸고, 아니면 없는 것만 뒤에 붙입니다.
+  Future<bool> useSuggestedClasses(List<String> names) async {
+    final current = state.project.classes;
+    final untouched = current.isEmpty || listEquals(current, state.project.mode.defaultClasses);
+    if (untouched) return _apply((p) => _editor.setClasses(p, names));
+    return addClasses(names.join('\n'));
   }
 
   /// 클래스 순서 변경. [newIndex]는 [ReorderableListView.onReorder] 규칙(제거 전 기준)을 따릅니다.
@@ -413,6 +429,49 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       }
     }
     return ok;
+  }
+
+  /// 이 기기에 내용이 없을 수 있는 데이터(다른 기기·공동 작업 멤버가 고른 파일)를 이 기기의 같은 이름 파일과 연결합니다.
+  /// 폴더 연결·URL 데이터는 대상이 아닙니다. 연결한 개수를 돌려줍니다.
+  Future<int> relinkFiles() async {
+    state = state.copyWith(isBusy: true);
+    try {
+      final picked = await ref.read(dataInfoPickerProvider).pick();
+      if (picked.isEmpty) return 0;
+      String key(String name) => name.split(RegExp(r'[\\/]')).last.toLowerCase();
+      final byName = <String, DataInfo>{};
+      for (final d in state.project.dataInfos) {
+        final path = d.filePath ?? '';
+        if (parseFolderPath(path) != null || path.startsWith('http://') || path.startsWith('https://')) continue;
+        byName.putIfAbsent(key(d.fileName), () => d);
+      }
+      final files = ref.read(localFileStoreProvider);
+      final replaced = <String, DataInfo>{};
+      var stored = 0;
+      for (final p in picked) {
+        final target = byName.remove(key(p.fileName));
+        if (target == null) continue;
+        final bytes = inlineBytesOf(p);
+        if (bytes != null) {
+          // 웹: 이 브라우저에 같은 id로 보관
+          await files.put(target.id, bytes, mimeType: p.mimeType);
+          stored++;
+        } else if (p.filePath != null) {
+          // 데스크톱: 이 기기의 경로로 바꿈
+          replaced[target.id] = target.copyWith(filePath: p.filePath, mimeType: p.mimeType ?? target.mimeType);
+        }
+      }
+      if (replaced.isNotEmpty) {
+        final next = [for (final d in state.project.dataInfos) replaced[d.id] ?? d];
+        if (!await _apply((p) => _editor.setDataInfos(p, next))) return stored;
+      }
+      return stored + replaced.length;
+    } catch (e, st) {
+      debugPrint('❌ relinkFiles error: $e\n$st');
+      return 0;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
   }
 
   /// 파일 선택기로 데이터를 고르고 추가합니다. 진행 중에는 [ProjectEditorState.isBusy].

@@ -156,6 +156,9 @@ class CrossClassificationLabelingViewModel extends LabelingViewModel {
   int get warningCount => _pairs.where((p) => _pairStatus(p) == LabelStatus.warning).length;
 
   @override
+  String itemIdAt(int index) => _pairs[index].pairId;
+
+  @override
   String itemNameAt(int index) {
     final p = _pairs[index];
     return '${dataManager.infoFor(p.sourceId).fileName} ↔ ${dataManager.infoFor(p.targetId).fileName}';

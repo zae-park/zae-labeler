@@ -1,0 +1,100 @@
+// test/features/collab/collab_sheet_test.dart
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:zae_labeler/src/features/collab/collab_providers.dart';
+import 'package:zae_labeler/src/features/collab/shared_project.dart';
+import 'package:zae_labeler/src/features/collab/ui/collab_sheet.dart';
+import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
+import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/platform_helpers/storage/switchable_storage_helper.dart';
+
+import '../../support/fake_auth.dart';
+import '../../support/in_memory_storage_helper.dart';
+import '../../support/memory_shared_remote.dart';
+
+void main() {
+  const project = Project(id: 'p1', name: 'Pets', mode: LabelingMode.singleClassification, classes: ['cat']);
+
+  Future<(ProviderContainer, MemorySharedBackend)> pump(WidgetTester tester, {String uid = 'alice', String name = 'Alice'}) async {
+    SharedPreferences.setMockInitialValues({});
+    final sp = await SharedPreferences.getInstance();
+    final backend = MemorySharedBackend();
+    final local = InMemoryStorageHelper()..projects = [project];
+    final c = ProviderContainer(
+      overrides: [
+        sharedPreferencesProvider.overrideWithValue(sp),
+        switchableStorageProvider.overrideWithValue(SwitchableStorageHelper(local)),
+        localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+        authProvider.overrideWith(() => FakeAuth(FakeUser(uid: uid, displayName: name))),
+        cloudSyncRemoteProvider.overrideWithValue(null),
+        sharedRemoteProvider.overrideWith((ref) => MemorySharedRemote(backend, uid: uid, userName: name)),
+      ],
+    );
+    addTearDown(c.dispose);
+    tester.view.physicalSize = const Size(900, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: c,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: const Scaffold(body: CollabSheet(project: project)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    return (c, backend);
+  }
+
+  testWidgets('시작 → 멤버 목록 → 초대 링크 만들기(보기 권한)', (tester) async {
+    final (c, backend) = await pump(tester);
+    expect(find.text('Start collaborating'), findsOneWidget);
+    await tester.tap(find.byKey(const Key('collab-start')));
+    await tester.pumpAndSettle();
+    expect(backend.docs.keys, ['p1']);
+    expect(find.text('Alice (you)'), findsOneWidget);
+    expect(find.text('1 members'), findsOneWidget);
+
+    await tester.tap(find.text('View'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('collab-create-link')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('collab-link')), findsOneWidget);
+    expect(backend.invites.values.single['role'], 'viewer');
+    expect(find.byKey(const Key('collab-end')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+  });
+
+  testWidgets('소유자는 멤버 권한을 바꾸고, 멤버에게는 나가기만 보인다', (tester) async {
+    final (c, backend) = await pump(tester);
+    backend.docs['p1'] = {
+      'owner': 'alice',
+      'roles': {'alice': 'owner', 'bob': 'editor'},
+      'names': {'alice': 'Alice', 'bob': 'Bob'},
+      'project': project.toJson(includeLabels: false),
+      'label_buckets': 1,
+    };
+    await c.read(sharedRegistryProvider.notifier).put(SharedProjectMeta.fromDoc('p1', backend.docs['p1']!)!);
+    await tester.pumpAndSettle();
+    expect(find.text('Bob'), findsOneWidget);
+    expect(find.text('Edit · 0 labels'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('collab-member-menu-bob')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View').last);
+    await tester.pumpAndSettle();
+    expect((backend.docs['p1']!['roles'] as Map)['bob'], 'viewer');
+    expect(find.text('View · 0 labels'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+  });
+}

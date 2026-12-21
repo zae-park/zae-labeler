@@ -43,7 +43,7 @@ class _NotFoundPageState extends State<NotFoundPage> {
           children: [
             Text(context.l10n.notFound_message, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 24),
-            FilledButton.icon(icon: const Icon(Icons.home), label: Text(context.l10n.notFound_goHome), onPressed: _redirectToHome),
+            FilledButton.icon(icon: const Icon(Icons.home_rounded), label: Text(context.l10n.notFound_goHome), onPressed: _redirectToHome),
           ],
         ),
       ),

@@ -196,7 +196,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(l.common_cancel)),
         FilledButton.icon(
           onPressed: _busy || _selected.isEmpty ? null : _export,
-          icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.download),
+          icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.download_rounded),
           label: Text(_busy ? l.export_running : (_selected.isEmpty ? l.export_noFormat : l.export_run)),
         ),
       ],

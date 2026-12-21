@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 // test/features/review/review_test.dart
 //
 // 검수·통계: 검수 표시 저장 형식, 통계 계산, 필터, 화면 동작.
@@ -205,8 +207,8 @@ void main() {
     late ProviderContainer c;
     late InMemoryStorageHelper storage;
 
-    Future<void> pump(WidgetTester tester, Widget home) async {
-      tester.view.physicalSize = const Size(1400, 900);
+    Future<void> pump(WidgetTester tester, Widget home, {Size size = const Size(1400, 900)}) async {
+      tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues({'labeling_tip_seen': true});
@@ -249,7 +251,7 @@ void main() {
 
       // img_1에 수정 필요(메모) 표시
       final row = find.ancestor(of: find.text('img_1.png'), matching: find.byType(ListTile));
-      await tester.tap(find.descendant(of: row, matching: find.byIcon(Icons.outlined_flag)));
+      await tester.tap(find.descendant(of: row, matching: find.byIcon(Icons.outlined_flag_rounded)));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).last, 'person box too loose');
       await tester.tap(find.widgetWithText(FilledButton, 'OK'));
@@ -278,6 +280,72 @@ void main() {
       expect(review['d3'], isNull, reason: '라벨 없는 항목은 확인하지 않음');
     });
 
+    testWidgets('데스크톱 키보드: J/K·↑↓로 줄을 고르고 A로 확인, F로 수정 필요 메모 창', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        await pump(tester, const ReviewPage(projectId: 'p'));
+        expect(find.byKey(const Key('review-input-hint')), findsOneWidget);
+        expect(find.text('↑↓ / J K: move · Enter: open · A: approve · F: needs fix'), findsOneWidget);
+        ListTile tileOf(String name) => tester.widget<ListTile>(find.ancestor(of: find.text(name), matching: find.byType(ListTile)));
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
+        await tester.pumpAndSettle();
+        expect(tileOf('img_0.png').selected, isTrue);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
+        await tester.pumpAndSettle();
+        expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
+
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+        await tester.pumpAndSettle();
+        expect(tileOf('img_1.png').selected, isTrue);
+        expect(tileOf('img_0.png').selected, isFalse);
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+        await tester.pumpAndSettle();
+        expect(find.widgetWithText(FilledButton, 'OK'), findsOneWidget, reason: '수정 필요 메모 창');
+        await tester.tap(find.widgetWithText(FilledButton, 'OK'));
+        await tester.pumpAndSettle();
+        expect((await storage.loadProjectList()).single.review['d1']?.status, ReviewStatus.needsFix);
+
+        // 검색 칸에 글자를 칠 때는 단축키로 처리하지 않음
+        await tester.tap(find.byType(TextField).first);
+        await tester.pump();
+        await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
+        await tester.pumpAndSettle();
+        expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved, reason: '그대로(토글되지 않음)');
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('휴대폰: 항목 | 요약 탭, 요약 숫자를 누르면 항목 탭으로, 줄을 밀어 확인·수정 필요', (tester) async {
+      await pump(tester, const ReviewPage(projectId: 'p'), size: const Size(390, 844));
+      expect(find.byKey(const Key('review-tab-items')), findsOneWidget);
+      expect(find.text('img_0.png'), findsOneWidget, reason: '항목 탭이 먼저');
+      expect(find.text('Swipe right to approve, left to mark needs fix'), findsOneWidget);
+
+      // 오른쪽으로 밀면 확인, 줄은 그대로 남음
+      await tester.drag(find.text('img_0.png'), const Offset(300, 0));
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
+      expect(find.text('img_0.png'), findsOneWidget);
+
+      // 왼쪽으로 밀면 수정 필요 메모 창
+      await tester.drag(find.text('img_2.png'), const Offset(-300, 0));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'OK'));
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.needsFix);
+
+      // 요약 탭에서 '확인됨' 숫자 → 걸러진 항목 탭
+      await tester.tap(find.byKey(const Key('review-tab-summary')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Approved').first);
+      await tester.pumpAndSettle();
+      expect(find.text('img_0.png'), findsOneWidget);
+      expect(find.text('img_1.png'), findsNothing);
+      expect(find.text('img_2.png'), findsNothing);
+    });
+
     testWidgets('라벨링 화면: 지정한 위치로 열고, A/F 키로 검수 표시를 토글한다', (tester) async {
       await pump(tester, LabelingPage(project: _bboxProject(), initialIndex: 2));
       await tester.pumpAndSettle();
@@ -286,7 +354,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
       await tester.pumpAndSettle();
       expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.approved);
-      expect(find.byIcon(Icons.verified), findsOneWidget);
+      expect(find.byIcon(Icons.verified_rounded), findsOneWidget);
 
       await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
       await tester.pumpAndSettle();

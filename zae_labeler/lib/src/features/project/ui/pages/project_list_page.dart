@@ -14,7 +14,12 @@ import '../../../../views/dialogs/onboarding_dialog.dart';
 import '../../../agent/ui/agent_connect_page.dart';
 import '../../../auth/ui/account_actions.dart';
 import '../../../settings/ui/settings_page.dart';
+import '../../../sync/cloud_sync_provider.dart';
 import '../../../sync/sync_ui.dart';
+import '../../../activity/activity_providers.dart';
+import '../../../collab/collab_providers.dart';
+import '../../../collab/ui/collab_sheet.dart';
+import '../../logic/project_search.dart';
 import '../../providers/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
@@ -51,6 +56,8 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   }
 
   Future<void> _refresh() async {
+    // 공동 작업 프로젝트가 있으면 다른 사람의 변경도 받아 옵니다.
+    if (ref.read(cloudSyncProvider).visible) await ref.read(cloudSyncProvider.notifier).syncAll();
     await ref.read(projectListProvider.notifier).reload();
     ref.invalidate(projectSummaryProvider);
   }
@@ -80,12 +87,23 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     }
   }
 
-  List<Project> _visible(List<Project> all) {
-    final q = _search.text.trim().toLowerCase();
-    final list = q.isEmpty ? [...all] : all.where((p) => p.name.toLowerCase().contains(q)).toList();
-    if (_sort == ProjectSort.name) list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+  /// 검색어가 있으면 이름·파일 이름·클래스·작업자 이름 중 하나라도 맞는 프로젝트만, 맞은 곳과 함께.
+  List<(Project, ProjectMatch)> _visible(List<Project> all) {
+    final q = _search.text.trim();
+    final list = <(Project, ProjectMatch)>[];
+    for (final p in all) {
+      // 작업자 이름은 검색할 때만 이력에서 읽습니다.
+      final actors = q.isEmpty
+          ? const <String>[]
+          : {...?ref.watch(projectActorNamesProvider(p.id)).value, ...?ref.watch(sharedMetaProvider(p.id))?.memberNames}.toList();
+      final m = matchProject(p, q, actors: actors);
+      if (m != null) list.add((p, m));
+    }
+    if (_sort == ProjectSort.name) list.sort((a, b) => a.$1.name.toLowerCase().compareTo(b.$1.name.toLowerCase()));
     return list;
   }
+
+  Widget _tile((Project, ProjectMatch) e) => ProjectTile(key: ValueKey(e.$1.id), project: e.$1, match: _search.text.trim().isEmpty ? null : e.$2);
 
   PreferredSizeWidget _appBar(BuildContext context) {
     final l = context.l10n;
@@ -96,14 +114,23 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           ? TextField(
               controller: _search,
               autofocus: true,
-              decoration: InputDecoration(hintText: l.projectList_search, border: InputBorder.none),
+              decoration: InputDecoration(hintText: l.projectList_searchHint, border: InputBorder.none),
               onChanged: (_) => setState(() {}),
             )
-          : Text(l.projectList_title),
+          : Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset('assets/zaevicon.png', width: 28, height: 28, filterQuality: FilterQuality.medium),
+                ),
+                const SizedBox(width: 10),
+                Flexible(child: Text(l.projectList_title, overflow: TextOverflow.ellipsis)),
+              ],
+            ),
       actions: [
         IconButton(
           tooltip: l.projectList_search,
-          icon: Icon(_searching ? Icons.close : Icons.search),
+          icon: Icon(_searching ? Icons.close_rounded : Icons.search_rounded),
           onPressed: () => setState(() {
             _searching = !_searching;
             if (!_searching) _search.clear();
@@ -113,7 +140,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         if (!compact) ...[
           PopupMenuButton<ProjectSort>(
             tooltip: l.projectList_sort,
-            icon: const Icon(Icons.sort),
+            icon: const Icon(Icons.sort_rounded),
             initialValue: _sort,
             onSelected: (s) => setState(() => _sort = s),
             itemBuilder: (_) => [
@@ -122,8 +149,15 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             ],
           ),
           const AgentConnectButton(),
-          IconButton(tooltip: l.appbar_refresh, icon: const Icon(Icons.refresh), onPressed: _refresh),
-          IconButton(tooltip: l.appbar_project_import, icon: const Icon(Icons.file_upload_outlined), onPressed: _importProject),
+          _OverflowMenu(
+            sort: _sort,
+            onSort: (s) => setState(() => _sort = s),
+            onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
+            onRefresh: _refresh,
+            onImport: _importProject,
+            onJoin: () => showJoinDialog(context, ref),
+            full: false,
+          ),
         ] else
           _OverflowMenu(
             sort: _sort,
@@ -131,6 +165,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             onAgent: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AgentConnectPage())),
             onRefresh: _refresh,
             onImport: _importProject,
+            onJoin: () => showJoinDialog(context, ref),
           ),
         AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding, compact: compact),
         const SizedBox(width: 8),
@@ -138,17 +173,34 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     );
   }
 
+  bool _inviteOpen = false;
+
+  /// 초대 링크로 열었으면(로그인 뒤에도) 참여 창을 띄웁니다.
+  void _handleInvite() {
+    final code = ref.read(pendingInviteProvider);
+    if (code == null || _inviteOpen) return;
+    _inviteOpen = true;
+    ref.read(pendingInviteProvider.notifier).set(null);
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (mounted) await showJoinDialog(context, ref, code: code);
+      _inviteOpen = false;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final projects = ref.watch(projectListProvider);
+    ref.watch(pendingInviteProvider);
+    ref.watch(currentUidProvider);
+    _handleInvite();
 
     return Scaffold(
       appBar: _appBar(context),
       // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
       floatingActionButton: (projects.value?.isEmpty ?? true)
           ? null
-          : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
+          : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
       body: projects.when(
         data: (all) {
           if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
@@ -164,7 +216,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                     padding: padding,
                     itemCount: list.length,
                     separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (_, i) => ProjectTile(key: ValueKey(list[i].id), project: list[i]),
+                    itemBuilder: (_, i) => _tile(list[i]),
                   );
                 }
                 // 넓은 화면: 한 줄에 여러 카드. 카드 높이는 내용에 맞추고 같은 줄끼리 맞춥니다.
@@ -180,11 +232,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                       children: [
                         for (var c = 0; c < columns; c++) ...[
                           if (c > 0) const SizedBox(width: 12),
-                          Expanded(
-                            child: r * columns + c < list.length
-                                ? ProjectTile(key: ValueKey(list[r * columns + c].id), project: list[r * columns + c])
-                                : const SizedBox.shrink(),
-                          ),
+                          Expanded(child: r * columns + c < list.length ? _tile(list[r * columns + c]) : const SizedBox.shrink()),
                         ],
                       ],
                     ),
@@ -201,7 +249,11 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             children: [
               Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
               const SizedBox(height: 12),
-              FilledButton.icon(onPressed: () => ref.read(projectListProvider.notifier).reload(), icon: const Icon(Icons.refresh), label: Text(l.common_retry)),
+              FilledButton.icon(
+                onPressed: () => ref.read(projectListProvider.notifier).reload(),
+                icon: const Icon(Icons.refresh_rounded),
+                label: Text(l.common_retry),
+              ),
             ],
           ),
         ),
@@ -240,7 +292,7 @@ class _EmptyState extends StatelessWidget {
               runSpacing: 12,
               alignment: WrapAlignment.center,
               children: [
-                FilledButton.icon(onPressed: onCreate, icon: const Icon(Icons.add), label: Text(l.projectList_new)),
+                FilledButton.icon(onPressed: onCreate, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
                 OutlinedButton.icon(onPressed: onImport, icon: const Icon(Icons.file_upload_outlined), label: Text(l.appbar_project_import)),
               ],
             ),
@@ -251,7 +303,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-enum _ListAction { sortDefault, sortName, agent, refresh, import }
+enum _ListAction { sortDefault, sortName, agent, refresh, import, join }
 
 /// 좁은 화면의 더보기 메뉴: 정렬·에이전트 연결·새로고침·프로젝트 가져오기
 class _OverflowMenu extends StatelessWidget {
@@ -260,34 +312,55 @@ class _OverflowMenu extends StatelessWidget {
   final VoidCallback onAgent;
   final VoidCallback onRefresh;
   final VoidCallback onImport;
+  final VoidCallback onJoin;
 
-  const _OverflowMenu({required this.sort, required this.onSort, required this.onAgent, required this.onRefresh, required this.onImport});
+  /// false면 넓은 화면용: 정렬·에이전트는 앱 바에 따로 있으므로 빼고 보여 줍니다.
+  final bool full;
+
+  const _OverflowMenu({
+    required this.sort,
+    required this.onSort,
+    required this.onAgent,
+    required this.onRefresh,
+    required this.onImport,
+    required this.onJoin,
+    this.full = true,
+  });
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     PopupMenuItem<_ListAction> item(_ListAction v, IconData icon, String text, {bool checked = false}) => PopupMenuItem(
       value: v,
-      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text), trailing: checked ? const Icon(Icons.check, size: 18) : null),
+      child: ListTile(
+        contentPadding: EdgeInsets.zero,
+        leading: Icon(icon),
+        title: Text(text),
+        trailing: checked ? const Icon(Icons.check_rounded, size: 18) : null,
+      ),
     );
     return PopupMenuButton<_ListAction>(
       key: const Key('project-list-more'),
       tooltip: l.common_more,
-      icon: const Icon(Icons.more_vert),
+      icon: const Icon(Icons.more_horiz_rounded),
       onSelected: (a) => switch (a) {
         _ListAction.sortDefault => onSort(ProjectSort.original),
         _ListAction.sortName => onSort(ProjectSort.name),
         _ListAction.agent => onAgent(),
         _ListAction.refresh => onRefresh(),
         _ListAction.import => onImport(),
+        _ListAction.join => onJoin(),
       },
       itemBuilder: (_) => [
-        item(_ListAction.sortDefault, Icons.sort, l.sort_default, checked: sort == ProjectSort.original),
-        item(_ListAction.sortName, Icons.sort_by_alpha, l.sort_name, checked: sort == ProjectSort.name),
-        const PopupMenuDivider(),
+        if (full) ...[
+          item(_ListAction.sortDefault, Icons.sort_rounded, l.sort_default, checked: sort == ProjectSort.original),
+          item(_ListAction.sortName, Icons.sort_by_alpha_rounded, l.sort_name, checked: sort == ProjectSort.name),
+          const PopupMenuDivider(),
+        ],
         item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
-        item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
-        item(_ListAction.refresh, Icons.refresh, l.appbar_refresh),
+        item(_ListAction.join, Icons.group_add_outlined, l.collab_joinMenu),
+        if (full) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
+        item(_ListAction.refresh, Icons.refresh_rounded, l.appbar_refresh),
       ],
     );
   }
