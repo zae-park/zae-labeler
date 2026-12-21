@@ -2672,4 +2672,45 @@ class AppLocalizationsKo extends AppLocalizations {
   String tags_remove(String name) {
     return '$name 태그 지우기';
   }
+
+  @override
+  String get quality_title => '공동 작업 품질';
+
+  @override
+  String get quality_noConflicts => '이 기기에 기록된 라벨 충돌이 없어요.';
+
+  @override
+  String quality_conflictAgreement(int count, String percent) {
+    return '충돌 $count건 · 평균 일치도 $percent';
+  }
+
+  @override
+  String get quality_member => '멤버';
+
+  @override
+  String get quality_labels => '라벨';
+
+  @override
+  String get quality_approval => '확인 비율';
+
+  @override
+  String get quality_approvalHint => '이 멤버의 라벨 중 검수받은 것에서 확인된 비율';
+
+  @override
+  String get quality_needsFix => '수정 필요';
+
+  @override
+  String get quality_reviews => '검수';
+
+  @override
+  String get quality_conflicts => '충돌';
+
+  @override
+  String get quality_agreementHint => '이 멤버가 낀 충돌 수와 두 라벨이 평균적으로 얼마나 가까웠는지(100% = 같음)';
+
+  @override
+  String get quality_me => '나';
+
+  @override
+  String get quality_unknown => '(알 수 없음)';
 }

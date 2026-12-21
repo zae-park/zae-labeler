@@ -818,5 +818,18 @@
     "tags_sectionTitle": "태그 (선택)",
     "tags_sectionHint": "표시마다 붙이는 추가 속성이에요(예: 가려짐, 잘림, 불확실). 표시마다 클래스는 하나, 태그는 여러 개 붙일 수 있어요.",
     "tags_inputHint": "태그 추가 (쉼표 또는 Enter)",
-    "tags_remove": "{name} 태그 지우기"
+    "tags_remove": "{name} 태그 지우기",
+    "quality_title": "공동 작업 품질",
+    "quality_noConflicts": "이 기기에 기록된 라벨 충돌이 없어요.",
+    "quality_conflictAgreement": "충돌 {count}건 · 평균 일치도 {percent}",
+    "quality_member": "멤버",
+    "quality_labels": "라벨",
+    "quality_approval": "확인 비율",
+    "quality_approvalHint": "이 멤버의 라벨 중 검수받은 것에서 확인된 비율",
+    "quality_needsFix": "수정 필요",
+    "quality_reviews": "검수",
+    "quality_conflicts": "충돌",
+    "quality_agreementHint": "이 멤버가 낀 충돌 수와 두 라벨이 평균적으로 얼마나 가까웠는지(100% = 같음)",
+    "quality_me": "나",
+    "quality_unknown": "(알 수 없음)"
 }

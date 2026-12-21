@@ -2698,4 +2698,45 @@ class AppLocalizationsEn extends AppLocalizations {
   String tags_remove(String name) {
     return 'Remove tag $name';
   }
+
+  @override
+  String get quality_title => 'Collaboration quality';
+
+  @override
+  String get quality_noConflicts => 'No conflicting labels recorded on this device.';
+
+  @override
+  String quality_conflictAgreement(int count, String percent) {
+    return '$count conflicts · average agreement $percent';
+  }
+
+  @override
+  String get quality_member => 'Member';
+
+  @override
+  String get quality_labels => 'Labels';
+
+  @override
+  String get quality_approval => 'Approved';
+
+  @override
+  String get quality_approvalHint => 'Share of this member\'s reviewed labels that were approved';
+
+  @override
+  String get quality_needsFix => 'Needs fix';
+
+  @override
+  String get quality_reviews => 'Reviews';
+
+  @override
+  String get quality_conflicts => 'Conflicts';
+
+  @override
+  String get quality_agreementHint => 'Conflicts this member was part of, and how close the two labels were on average (100% = same)';
+
+  @override
+  String get quality_me => 'Me';
+
+  @override
+  String get quality_unknown => '(unknown)';
 }

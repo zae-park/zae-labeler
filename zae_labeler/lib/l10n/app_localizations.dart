@@ -4897,6 +4897,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove tag {name}'**
   String tags_remove(String name);
+
+  /// No description provided for @quality_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration quality'**
+  String get quality_title;
+
+  /// No description provided for @quality_noConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'No conflicting labels recorded on this device.'**
+  String get quality_noConflicts;
+
+  /// No description provided for @quality_conflictAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} conflicts · average agreement {percent}'**
+  String quality_conflictAgreement(int count, String percent);
+
+  /// No description provided for @quality_member.
+  ///
+  /// In en, this message translates to:
+  /// **'Member'**
+  String get quality_member;
+
+  /// No description provided for @quality_labels.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels'**
+  String get quality_labels;
+
+  /// No description provided for @quality_approval.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get quality_approval;
+
+  /// No description provided for @quality_approvalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of this member\'s reviewed labels that were approved'**
+  String get quality_approvalHint;
+
+  /// No description provided for @quality_needsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fix'**
+  String get quality_needsFix;
+
+  /// No description provided for @quality_reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get quality_reviews;
+
+  /// No description provided for @quality_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts'**
+  String get quality_conflicts;
+
+  /// No description provided for @quality_agreementHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Conflicts this member was part of, and how close the two labels were on average (100% = same)'**
+  String get quality_agreementHint;
+
+  /// No description provided for @quality_me.
+  ///
+  /// In en, this message translates to:
+  /// **'Me'**
+  String get quality_me;
+
+  /// No description provided for @quality_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'(unknown)'**
+  String get quality_unknown;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

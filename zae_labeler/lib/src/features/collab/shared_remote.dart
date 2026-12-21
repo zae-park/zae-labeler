@@ -51,6 +51,9 @@ abstract class SharedProjectsRemote implements CloudSyncRemote {
     return out;
   }
 
+  /// 항목 → 마지막으로 고친 사람(uid). 라벨 묶음을 읽거나 쓴 뒤에만 압니다.
+  Map<String, String>? labelAuthorsOf(String projectId) => _by[projectId] == null ? null : Map.unmodifiable(_by[projectId]!);
+
   /// 이 라벨을 마지막으로 고친 사람(uid). 라벨 묶음을 읽은 뒤에만 압니다.
   String? byOf(String projectId, String dataId) => _by[projectId]?[dataId];
 

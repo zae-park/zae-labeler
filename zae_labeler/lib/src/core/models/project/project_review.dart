@@ -5,6 +5,7 @@
 // 프로젝트 정보에 함께 저장되어 클라우드 동기화도 프로젝트 정보와 같이 됩니다.
 // 프로젝트 문서 크기를 아끼려고 상태별로 묶어 짧게 저장합니다:
 //   { "approved": [id, ...], "needs_fix": { id: "메모", ... }, "ai_suggested": { id: "에이전트", ... } }
+// 로그인한 사람이 확인·수정 필요를 남기면 누가 했는지도 `"reviewed_by": { id: uid }`로 남깁니다(없으면 키를 쓰지 않음).
 
 enum ReviewStatus { approved, needsFix, aiSuggested }
 
@@ -28,7 +29,10 @@ class ReviewMark {
 class ProjectReview {
   final Map<String, ReviewMark> marks;
 
-  const ProjectReview([this.marks = const {}]);
+  /// 항목 → 검수한 사람(uid). 로그인한 사람이 확인·수정 필요를 남긴 항목만.
+  final Map<String, String> reviewers;
+
+  const ProjectReview([this.marks = const {}, this.reviewers = const {}]);
 
   static const empty = ProjectReview();
 
@@ -36,11 +40,13 @@ class ProjectReview {
 
   ReviewMark? operator [](String id) => marks[id];
 
-  /// [mark]가 null이면 표시를 지웁니다.
-  ProjectReview set(String id, ReviewMark? mark) {
+  /// [mark]가 null이면 표시를 지웁니다. [by]는 검수한 사람(uid, AI 제안·로그인 전이면 null).
+  ProjectReview set(String id, ReviewMark? mark, {String? by}) {
     final next = Map<String, ReviewMark>.of(marks);
+    final who = Map<String, String>.of(reviewers);
     mark == null ? next.remove(id) : next[id] = mark;
-    return ProjectReview(Map.unmodifiable(next));
+    mark == null || by == null || mark.status == ReviewStatus.aiSuggested ? who.remove(id) : who[id] = by;
+    return ProjectReview(Map.unmodifiable(next), Map.unmodifiable(who));
   }
 
   int count(ReviewStatus s) => marks.values.where((m) => m.status == s).length;
@@ -64,6 +70,7 @@ class ProjectReview {
       if (approved.isNotEmpty) 'approved': approved,
       if (needsFix.isNotEmpty) 'needs_fix': {for (final k in needsFix.keys.toList()..sort()) k: needsFix[k]},
       if (ai.isNotEmpty) 'ai_suggested': {for (final k in ai.keys.toList()..sort()) k: ai[k]},
+      if (reviewers.isNotEmpty) 'reviewed_by': {for (final k in reviewers.keys.toList()..sort()) k: reviewers[k]},
     };
   }
 
@@ -88,6 +95,12 @@ class ProjectReview {
         marks['${e.key}'] = ReviewMark(ReviewStatus.aiSuggested, e.value is String ? e.value as String : '');
       }
     }
-    return marks.isEmpty ? empty : ProjectReview(Map.unmodifiable(marks));
+    final by = json['reviewed_by'];
+    final reviewers = <String, String>{
+      if (by is Map)
+        for (final e in by.entries)
+          if (e.value is String && marks.containsKey('${e.key}')) '${e.key}': e.value as String,
+    };
+    return marks.isEmpty ? empty : ProjectReview(Map.unmodifiable(marks), Map.unmodifiable(reviewers));
   }
 }
