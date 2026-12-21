@@ -1692,5 +1692,29 @@
     "taxo_classes_multiLabel_hint": "Any number of classes at once (multi-label).",
     "taxo_classes_binary_hint": "One class; mark where it is (binary).",
     "taxo_fixed_attrs": "One class per mark, plus optional tags.",
-    "taxo_fixed": "One class per label."
+    "taxo_fixed": "One class per label.",
+    "mode_timeSeriesSpan": "Time-series ranges",
+    "mode_desc_timeSeriesSpan": "Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.",
+    "timeSpan_notSeries": "This item is not a time series. Time-range labeling works with .csv files.",
+    "timeSpan_hint": "Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.",
+    "timeSpan_inputHintTouch": "Drag across the chart to mark a range. Tap a range to select it.",
+    "timeSpan_delete": "Delete range",
+    "timeSpan_clear": "Clear ranges",
+    "timeSpan_clearConfirm": "Remove every range on this item?",
+    "timeSpan_count": "{count, plural, =0{No ranges yet} =1{1 range} other{{count} ranges}}",
+    "@timeSpan_count": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "timeSpan_samples": "{count} samples",
+    "@timeSpan_samples": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

@@ -37,6 +37,7 @@ String agentLabelFormat(LabelingMode mode) => switch (mode) {
   LabelingMode.textSpan =>
     '{"spans": [{"class": "<class>", "text": "<exact words from the document>"}, ...]} — one entry per mention; "text" must be copied exactly from the document. '
         'If the same words appear more than once, add "occurrence": n (1 = first). You may give "start"/"end" character offsets (end exclusive) instead of "text". Use [] when there is nothing to tag',
+  LabelingMode.timeSeriesSpan => '{"spans": [{"class": "<class>", "start": 0, "end": 10}, ...]} — sample indices of the series (end exclusive, 0 = first value). Use [] when there is nothing to tag',
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => 'not supported through the agent yet',
 };
 
@@ -145,6 +146,19 @@ class LabelCodec {
           spans = putSpan(spans, _span(raw, cls(raw['class'] ?? raw['label'], 'class'), text));
         }
         return TextSpanLabelModel(dataId: itemId, dataPath: path, label: spans, labeledAt: now);
+      case LabelingMode.timeSeriesSpan:
+        final list = j['spans'];
+        if (list is! List) throw const AgentToolError('"spans" must be a list (use [] when there is nothing to tag).');
+        var spans = <TimeSpan>[];
+        for (final raw in list) {
+          if (raw is! Map) throw const AgentToolError('Each span must be an object.');
+          final s = raw['start'], e = raw['end'];
+          if (s is! num || e is! num || s < 0 || e <= s) {
+            throw const AgentToolError('Each span needs "start" ≥ 0 and "end" greater than "start" (sample indices).');
+          }
+          spans = putTimeSpan(spans, TimeSpan(start: s.toInt(), end: e.toInt(), classLabel: cls(raw['class'] ?? raw['label'], 'class')));
+        }
+        return TimeSpanLabelModel(dataId: itemId, dataPath: path, label: spans, labeledAt: now);
       case LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation:
         throw const AgentToolError('Segmentation labels cannot be imported this way yet.');
     }

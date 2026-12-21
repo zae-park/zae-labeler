@@ -265,6 +265,20 @@ class _PlanBuilder {
                 throw const AgentToolError('Each span must be {"class", "start", "end"} or [start, end, class].'),
           ],
         };
+      case LabelingMode.timeSeriesSpan:
+        final list = first(['spans', 'segments', 'intervals', 'events', 'label']);
+        if (list is! List) throw const AgentToolError('"spans" must be a list.');
+        return {
+          'spans': [
+            for (final e in list)
+              if (e is List && e.length >= 3)
+                {'start': e[0], 'end': e[1], 'class': e[2]}
+              else if (e is Map)
+                {'class': e['class'] ?? e['label'] ?? e['type'], 'start': e['start'] ?? e['onset'] ?? e['begin'], 'end': e['end'] ?? e['offset'] ?? e['stop']}
+              else
+                throw const AgentToolError('Each span must be {"class", "start", "end"} or [start, end, class].'),
+          ],
+        };
       case LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation:
         throw const AgentToolError('Segmentation predictions cannot be imported yet.');
     }

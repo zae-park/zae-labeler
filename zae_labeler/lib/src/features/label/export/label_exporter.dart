@@ -60,7 +60,8 @@ extension ExportFormatInfo on ExportFormat {
       mode != LabelingMode.singleClassification &&
           mode != LabelingMode.multiClassification &&
           mode != LabelingMode.crossClassification &&
-          mode != LabelingMode.textSpan,
+          mode != LabelingMode.textSpan &&
+          mode != LabelingMode.timeSeriesSpan,
   };
 
   /// 원본 데이터 파일이 반드시 필요한 형식(폴더에 파일을 넣음).
@@ -82,7 +83,7 @@ ExportFormat defaultExportFormat(LabelingMode mode) => switch (mode) {
   LabelingMode.crossClassification => ExportFormat.pairCsv,
   LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => ExportFormat.maskPng,
   LabelingMode.boundingBox || LabelingMode.polygon || LabelingMode.keypoint => ExportFormat.coco,
-  LabelingMode.textSpan => ExportFormat.jsonl,
+  LabelingMode.textSpan || LabelingMode.timeSeriesSpan => ExportFormat.jsonl,
 };
 
 class ExportOptions {
@@ -265,6 +266,18 @@ class LabelExporter {
         ]),
       };
     }
+    if (project.mode == LabelingMode.timeSeriesSpan) {
+      return {
+        'labels.csv': _csvBytes([
+          ['file_name', 'start', 'end', 'class'],
+          for (final (d, m) in _items(labeledOnly))
+            if (_timeSpansOf(m).isEmpty)
+              [nameOf(d.id), '', '', '']
+            else
+              for (final sp in _timeSpansOf(m)) [nameOf(d.id), '${sp.start}', '${sp.end}', sp.classLabel],
+        ]),
+      };
+    }
     final multi = project.mode == LabelingMode.multiClassification;
     return {
       'labels.csv': _csvBytes([
@@ -275,6 +288,22 @@ class LabelExporter {
   }
 
   static List<EntitySpan> _spansOf(LabelModel? m) => m is TextSpanLabelModel ? m.spans : const [];
+  static List<TimeSpan> _timeSpansOf(LabelModel? m) => m is TimeSpanLabelModel ? m.spans : const [];
+
+  /// 시계열 구간 JSONL: 한 줄에 파일 하나, `label`은 `[start, end, class]`(샘플 번호, end 미포함).
+  Map<String, Uint8List> _timeSpanJsonl(bool labeledOnly) {
+    final lines = [
+      for (final (d, m) in _items(labeledOnly))
+        jsonEncode({
+          'file_name': nameOf(d.id),
+          'label': [
+            for (final sp in _timeSpansOf(m)) [sp.start, sp.end, sp.classLabel],
+          ],
+          'spans': [for (final sp in _timeSpansOf(m)) sp.toJson()],
+        }),
+    ];
+    return {'labels.jsonl': _text(lines.isEmpty ? '' : '${lines.join('\n')}\n')};
+  }
 
   /// 텍스트 구간 JSONL: 한 줄에 문서 하나. 본문을 읽을 수 있으면 `text`도 넣고,
   /// `label`은 doccano 형식(`[start, end, class]`)이라 바로 학습 도구에 넣을 수 있습니다.
@@ -515,7 +544,11 @@ class LabelExporter {
   Future<Map<String, Uint8List>> _filesFor(ExportFormat f, bool labeledOnly) async => switch (f) {
     ExportFormat.appJson => _appJson(labeledOnly),
     ExportFormat.csv => await _csv(labeledOnly),
-    ExportFormat.jsonl => project.mode == LabelingMode.textSpan ? await _spanJsonl(labeledOnly) : _jsonl(labeledOnly),
+    ExportFormat.jsonl => switch (project.mode) {
+      LabelingMode.textSpan => await _spanJsonl(labeledOnly),
+      LabelingMode.timeSeriesSpan => _timeSpanJsonl(labeledOnly),
+      _ => _jsonl(labeledOnly),
+    },
     ExportFormat.oneHotCsv => _oneHotCsv(labeledOnly),
     ExportFormat.classFolders => await _classFolders(),
     ExportFormat.pairCsv => _pairCsv(labeledOnly),
