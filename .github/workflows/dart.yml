@@ -70,6 +70,9 @@ jobs:
       - name: Run daily digest tests
         working-directory: ./zae_labeler/ops/daily_digest
         run: npm test
+      - name: Run site stats tests
+        working-directory: ./zae_labeler/ops/site_stats
+        run: npm test
       - name: Pack (tgz + mcpb)
         working-directory: ./zae_labeler
         run: ./agent_bridge/pack.sh
