@@ -134,6 +134,8 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
                     _total = t;
                   })
                 : null,
+            // 창을 닫으면 남은 파일은 받지 않습니다.
+            cancelled: () => !mounted,
           );
       if (!mounted) return;
       setState(() => _result = result);
@@ -143,7 +145,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
       } else {
         _set(
           DriveStep.download,
-          result.failed > 0 || result.skipped > 0 ? CheckState.warn : CheckState.ok,
+          result.failed > 0 || result.skipped > 0 || result.overBudget > 0 ? CheckState.warn : CheckState.ok,
           problem: result.failed > 0 ? result.problem : null,
           count: result.files.length,
         );
@@ -184,6 +186,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
     DriveProblem.noPermission => l.drive_p_noPermission,
     DriveProblem.notFound => l.drive_p_notFound,
     DriveProblem.network => l.drive_p_network,
+    DriveProblem.rateLimited => l.drive_p_rateLimited,
   };
 
   String _message(AppLocalizations l, DriveStep s, _StepState st) {
@@ -194,6 +197,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
       return [
         '${l.drive_ok_download(r.files.length)} · ${formatBytes(bytes)}',
         if (r.skipped > 0) l.drive_skipped(r.skipped),
+        if (r.overBudget > 0) l.drive_overBudget(r.overBudget, formatBytes(driveMaxTotalBytes)),
         if (r.failed > 0) '${l.drive_failedSome(r.failed)}${st.problem == null ? '' : ' — ${_problem(l, st.problem!, null)}'}',
       ].join('\n');
     }
@@ -221,6 +225,13 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
           icon: const Icon(Icons.refresh_rounded, size: 18),
           label: Text(l.drive_fix_retry),
           onPressed: _prepare,
+        ),
+      if (p == DriveProblem.rateLimited || p == DriveProblem.network)
+        FilledButton.tonalIcon(
+          key: const ValueKey('drive-pick-again'),
+          icon: const Icon(Icons.refresh_rounded, size: 18),
+          label: Text(l.drive_fix_pickAgain),
+          onPressed: _busy ? null : () => _pick(),
         ),
       if (p == DriveProblem.consentDenied || p == DriveProblem.noPermission)
         FilledButton.tonalIcon(

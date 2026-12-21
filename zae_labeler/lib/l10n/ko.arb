@@ -770,5 +770,8 @@
     "admin_linkOauth": "OAuth 클라이언트·API 키",
     "admin_linkUsage": "사용량·요금",
     "admin_linkDigest": "일일 알림 이슈(GitHub)",
-    "admin_linkActions": "워크플로 실행 기록(GitHub Actions)"
+    "admin_linkActions": "워크플로 실행 기록(GitHub Actions)",
+    "drive_p_rateLimited": "지금 Google 요청이 너무 많아요. 1분쯤 뒤 다시 골라 주세요.",
+    "drive_overBudget": "한 번에 {limit}까지만 가져와서 {count}개는 건너뜀. 나머지는 한 번 더 가져오세요.",
+    "drive_fix_pickAgain": "다시 고르기"
 }

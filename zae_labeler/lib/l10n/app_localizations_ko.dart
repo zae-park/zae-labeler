@@ -2647,4 +2647,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get admin_linkActions => '워크플로 실행 기록(GitHub Actions)';
+
+  @override
+  String get drive_p_rateLimited => '지금 Google 요청이 너무 많아요. 1분쯤 뒤 다시 골라 주세요.';
+
+  @override
+  String drive_overBudget(int count, String limit) {
+    return '한 번에 $limit까지만 가져와서 $count개는 건너뜀. 나머지는 한 번 더 가져오세요.';
+  }
+
+  @override
+  String get drive_fix_pickAgain => '다시 고르기';
 }

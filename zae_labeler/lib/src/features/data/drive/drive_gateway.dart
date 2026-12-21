@@ -50,6 +50,9 @@ enum DriveProblem {
   /// 파일을 찾을 수 없음
   notFound,
 
+  /// Google 요청 한도에 걸림(잠시 뒤 다시)
+  rateLimited,
+
   /// 그 밖의 네트워크·서버 오류
   network,
 }

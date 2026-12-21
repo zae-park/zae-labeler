@@ -61,6 +61,12 @@ const driveMimeTypes = [
 /// 파일 하나 크기 한도(브라우저 저장소에 보관하므로)
 const driveMaxFileBytes = 100 * 1024 * 1024;
 
+/// 한 번에 가져올 전체 크기 한도(브라우저 메모리가 넘치지 않도록)
+const driveMaxTotalBytes = 500 * 1024 * 1024;
+
+/// 동시에 내려받을 파일 수
+const driveParallel = 4;
+
 class DriveDownloaded {
   final String name;
   final Uint8List bytes;
@@ -77,9 +83,15 @@ class DriveDownloadResult {
   /// 내려받지 못한 수
   final int failed;
 
+  /// 전체 크기 한도를 넘어 건너뛴 수
+  final int overBudget;
+
   /// 실패가 있었다면 대표 원인
   final DriveProblem? problem;
-  const DriveDownloadResult({this.files = const [], this.skipped = 0, this.failed = 0, this.problem});
+
+  /// 중간에 멈춤(창을 닫음)
+  final bool cancelled;
+  const DriveDownloadResult({this.files = const [], this.skipped = 0, this.failed = 0, this.overBudget = 0, this.problem, this.cancelled = false});
 }
 
 /// 앱이 읽을 수 있는 파일인지
@@ -96,6 +108,7 @@ DriveProblem driveProblemOf(int status, String body) {
     if (reason.isEmpty && err is Map) reason = '${err['status'] ?? ''}';
   } catch (_) {}
   if (status == 401) return DriveProblem.noPermission;
+  if (status == 429 || reason == 'rateLimitExceeded' || reason == 'userRateLimitExceeded' || reason == 'RESOURCE_EXHAUSTED') return DriveProblem.rateLimited;
   if (status == 403) {
     if (reason == 'accessNotConfigured' || reason == 'SERVICE_DISABLED' || body.contains('has not been used in project')) return DriveProblem.apiDisabled;
     return DriveProblem.noPermission;
@@ -106,18 +119,88 @@ DriveProblem driveProblemOf(int status, String body) {
 
 class DriveImporter {
   final http.Client client;
-  DriveImporter({http.Client? client}) : client = client ?? http.Client();
 
-  /// 고른 파일을 차례로 내려받습니다. [onProgress]에 (끝난 수, 전체)를 알려 줍니다.
-  /// 권한·API 문제처럼 모든 파일에 똑같이 실패할 원인이면 바로 멈춥니다.
-  Future<DriveDownloadResult> downloadAll(String token, List<DriveFile> picked, {void Function(int done, int total)? onProgress}) async {
-    final targets = picked.where((f) => driveFileUsable(f) && (f.size == 0 || f.size <= driveMaxFileBytes)).toList();
-    final skipped = picked.length - targets.length;
-    final out = <DriveDownloaded>[];
-    var failed = 0;
+  /// 다시 시도 전 기다리기(테스트에서 바꿈)
+  final Future<void> Function(Duration) sleep;
+  DriveImporter({http.Client? client, Future<void> Function(Duration)? sleep}) : client = client ?? http.Client(), sleep = sleep ?? Future.delayed;
+
+  static const _retryDelays = [Duration(seconds: 1), Duration(seconds: 3), Duration(seconds: 8)];
+
+  /// 고른 파일을 [driveParallel]개씩 동시에 내려받습니다. 결과 순서는 고른 순서를 따릅니다.
+  /// - 요청 한도(429)·서버 오류(5xx)는 잠깐 기다렸다가 다시 시도합니다.
+  /// - 권한·API 문제처럼 모든 파일에 똑같이 실패할 원인이면 나머지는 시도하지 않습니다.
+  /// - 전체 크기가 [driveMaxTotalBytes]를 넘으면 그 뒤 파일은 건너뜁니다.
+  /// - [cancelled]가 true를 돌려주면(창을 닫음) 새 파일을 시작하지 않습니다.
+  /// [onProgress]에 (끝난 수, 전체)를 알려 줍니다.
+  Future<DriveDownloadResult> downloadAll(
+    String token,
+    List<DriveFile> picked, {
+    void Function(int done, int total)? onProgress,
+    bool Function()? cancelled,
+  }) async {
+    final usable = picked.where((f) => driveFileUsable(f) && (f.size == 0 || f.size <= driveMaxFileBytes)).toList();
+    final skipped = picked.length - usable.length;
+    // 크기를 아는 파일은 미리 한도 안에서 고릅니다(모르는 파일은 받은 뒤 확인).
+    var planned = 0, overBudget = 0;
+    final targets = <DriveFile>[];
+    for (final f in usable) {
+      if (f.size > 0 && planned + f.size > driveMaxTotalBytes) {
+        overBudget++;
+        continue;
+      }
+      planned += f.size;
+      targets.add(f);
+    }
+
+    final got = List<DriveDownloaded?>.filled(targets.length, null);
+    var next = 0, done = 0, failed = 0, received = 0;
     DriveProblem? problem;
+    var fatal = false, stopped = false;
     onProgress?.call(0, targets.length);
-    for (final (i, f) in targets.indexed) {
+
+    Future<void> worker() async {
+      while (true) {
+        if (fatal) return;
+        if (cancelled?.call() ?? false) {
+          stopped = true;
+          return;
+        }
+        if (next >= targets.length) return;
+        final i = next++;
+        final f = targets[i];
+        final (file, err) = await _download(token, f);
+        if (file != null) {
+          if (received + file.bytes.length > driveMaxTotalBytes) {
+            overBudget++;
+          } else {
+            received += file.bytes.length;
+            got[i] = file;
+          }
+        } else {
+          failed++;
+          problem = err;
+          if (err == DriveProblem.apiDisabled || err == DriveProblem.noPermission) fatal = true;
+        }
+        done++;
+        onProgress?.call(done, targets.length);
+      }
+    }
+
+    await Future.wait([for (var w = 0; w < driveParallel; w++) worker()]);
+    if (fatal) failed += targets.length - done;
+    return DriveDownloadResult(
+      files: [for (final f in got) ?f],
+      skipped: skipped,
+      failed: failed,
+      overBudget: overBudget,
+      problem: problem,
+      cancelled: stopped && !fatal,
+    );
+  }
+
+  Future<(DriveDownloaded?, DriveProblem?)> _download(String token, DriveFile f) async {
+    for (var attempt = 0; ; attempt++) {
+      DriveProblem p;
       try {
         final resp = await client
             .get(
@@ -125,24 +208,16 @@ class DriveImporter {
               headers: {'Authorization': 'Bearer $token'},
             )
             .timeout(const Duration(minutes: 2));
-        if (resp.statusCode == 200) {
-          out.add(DriveDownloaded(f.name, resp.bodyBytes, f.mimeType.isEmpty ? null : f.mimeType));
-        } else {
-          failed++;
-          problem = driveProblemOf(resp.statusCode, utf8.decode(resp.bodyBytes, allowMalformed: true));
-          if (problem == DriveProblem.apiDisabled || problem == DriveProblem.noPermission) {
-            failed += targets.length - i - 1;
-            onProgress?.call(targets.length, targets.length);
-            break;
-          }
-        }
+        if (resp.statusCode == 200) return (DriveDownloaded(f.name, resp.bodyBytes, f.mimeType.isEmpty ? null : f.mimeType), null);
+        p = driveProblemOf(resp.statusCode, utf8.decode(resp.bodyBytes, allowMalformed: true));
+        final retry = p == DriveProblem.rateLimited || resp.statusCode >= 500;
+        if (!retry || attempt >= _retryDelays.length) return (null, p);
       } catch (_) {
-        failed++;
-        problem ??= DriveProblem.network;
+        p = DriveProblem.network;
+        if (attempt >= 1) return (null, p); // 연결 오류는 한 번만 다시
       }
-      onProgress?.call(i + 1, targets.length);
+      await sleep(_retryDelays[attempt]);
     }
-    return DriveDownloadResult(files: out, skipped: skipped, failed: failed, problem: problem);
   }
 }
 

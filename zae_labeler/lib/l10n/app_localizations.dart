@@ -4619,6 +4619,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Workflow runs (GitHub Actions)'**
   String get admin_linkActions;
+
+  /// No description provided for @drive_p_rateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Google is limiting requests right now. Wait a minute and pick again.'**
+  String get drive_p_rateLimited;
+
+  /// No description provided for @drive_overBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} skipped to stay under {limit} per import. Import the rest in another round.'**
+  String drive_overBudget(int count, String limit);
+
+  /// No description provided for @drive_fix_pickAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick again'**
+  String get drive_fix_pickAgain;
 }
 
 class _AppLocalizationsDelegate

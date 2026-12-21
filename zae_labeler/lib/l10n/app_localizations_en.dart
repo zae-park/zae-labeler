@@ -2756,4 +2756,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get admin_linkActions => 'Workflow runs (GitHub Actions)';
+
+  @override
+  String get drive_p_rateLimited =>
+      'Google is limiting requests right now. Wait a minute and pick again.';
+
+  @override
+  String drive_overBudget(int count, String limit) {
+    return '$count skipped to stay under $limit per import. Import the rest in another round.';
+  }
+
+  @override
+  String get drive_fix_pickAgain => 'Pick again';
 }

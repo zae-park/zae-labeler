@@ -170,6 +170,22 @@ void main() {
     expect(find.byKey(const ValueKey('drive-admin-hint')), findsOneWidget);
   });
 
+  testWidgets('요청 한도에 걸리면 다시 시도한 뒤 다시 고르기 버튼', (tester) async {
+    var calls = 0;
+    final client = MockClient((_) async {
+      calls++;
+      return http.Response('', 429);
+    });
+    await open(tester, FakeGateway(), client: client)();
+    await tester.tap(find.byKey(const ValueKey('drive-pick')));
+    await tester.pump(const Duration(seconds: 30));
+    await tester.pumpAndSettle();
+    expect(calls, 8, reason: '파일 2개 × (처음 + 다시 3번)');
+    expect(find.byKey(const ValueKey('drive-download-fail')), findsOneWidget);
+    expect(find.textContaining('limiting requests'), findsOneWidget);
+    expect(find.byKey(const ValueKey('drive-pick-again')), findsOneWidget);
+  });
+
   testWidgets('고르지 않고 닫으면 경고만, 다시 고를 수 있음', (tester) async {
     final gw = FakeGateway()..picked = null;
     await open(tester, gw)();
