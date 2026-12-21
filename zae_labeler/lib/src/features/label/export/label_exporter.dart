@@ -10,6 +10,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 
 import '../../../core/models/data/data_info.dart';
+import '../../../core/models/label/label_taxonomy.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../data/services/unified_data_decoder.dart' show decodeText;
@@ -241,7 +242,7 @@ class LabelExporter {
       'format': 'zae-labeler',
       'version': 1,
       'exported_at': _now.toIso8601String(),
-      'project': {'id': project.id, 'name': project.name, 'mode': project.mode.name, 'classes': project.classes},
+      'project': {'id': project.id, 'name': project.name, 'mode': project.mode.name, 'task': project.mode.taxonomy.toJson(), 'classes': project.classes},
       'labels': entries,
     };
     return {'labels.json': _text(const JsonEncoder.withIndent('  ').convert(doc))};

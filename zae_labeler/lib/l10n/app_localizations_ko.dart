@@ -49,8 +49,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splashPage_guest_guide => '비회원 모드';
 
   @override
-  String get splashPage_guest_message =>
-      '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
+  String get splashPage_guest_message => '비회원 모드는 개발중인 app(외부링크)로 리다이렉팅됩니다. \n비회원 모드에서는 작업 내용이 브라우저에 저장되며, 작업 내용이 삭제될 수 있습니다. 이동할까요?';
 
   @override
   String get splashPage_guest_cancel => '아뇨';
@@ -134,11 +133,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progressBar_warning => '경고';
 
   @override
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  ) {
+  String labeling_status_summary(Object complete, Object warning, Object incomplete) {
     return '완료: $complete  |  주의: $warning  |  미완료: $incomplete';
   }
 
@@ -200,19 +195,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get theme_dark => '다크';
 
   @override
-  String get mode_singleClassification => '단일 분류';
+  String get mode_singleClassification => '분류 (하나만)';
 
   @override
-  String get mode_multiClassification => '다중 분류';
+  String get mode_multiClassification => '분류 (여러 개)';
 
   @override
   String get mode_crossClassification => '교차 분류';
 
   @override
-  String get mode_singleClassSegmentation => '세그멘테이션 (이진)';
+  String get mode_singleClassSegmentation => '세그멘테이션 (있다/없다)';
 
   @override
-  String get mode_multiClassSegmentation => '세그멘테이션 (다중 클래스)';
+  String get mode_multiClassSegmentation => '세그멘테이션 (여러 클래스)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -415,8 +410,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get segmentation_tolerance => '색 허용 범위';
 
   @override
-  String get segmentation_edgeHint =>
-      '물체 경계를 따라 점을 찍으면 선이 경계에 붙습니다. 첫 점을 누르거나 Enter로 안쪽을 채웁니다. Backspace는 마지막 점 취소, Esc는 전체 취소.';
+  String get segmentation_edgeHint => '물체 경계를 따라 점을 찍으면 선이 경계에 붙습니다. 첫 점을 누르거나 Enter로 안쪽을 채웁니다. Backspace는 마지막 점 취소, Esc는 전체 취소.';
 
   @override
   String get segmentation_edgeClose => '외곽선 채우기';
@@ -484,8 +478,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get account_localOnly => '프로젝트가 이 기기에만 저장됩니다.';
 
   @override
-  String get account_syncInfo =>
-      '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
+  String get account_syncInfo => '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
 
   @override
   String get account_signIn => '로그인';
@@ -539,12 +532,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_create => '프로젝트 만들기';
 
   @override
-  String get configPage_classHint =>
-      '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
+  String get configPage_classHint => '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
 
   @override
-  String get configPage_classOrderHint =>
-      '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
+  String get configPage_classOrderHint => '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
 
   @override
   String get configPage_noClasses => '아직 클래스가 없습니다.';
@@ -572,19 +563,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_modeChange => '모드 변경';
 
   @override
-  String get mode_desc_singleClassification => '항목마다 클래스 하나를 고릅니다.';
+  String get mode_desc_singleClassification => '항목마다 클래스를 하나만 고릅니다(multi-class).';
 
   @override
-  String get mode_desc_multiClassification => '항목마다 여러 클래스를 고를 수 있습니다.';
+  String get mode_desc_multiClassification => '항목마다 클래스를 여러 개 고를 수 있습니다(multi-label).';
 
   @override
   String get mode_desc_crossClassification => '두 항목씩 짝지어 비교하고 관계를 라벨링합니다.';
 
   @override
-  String get mode_desc_singleClassSegmentation => '격자 위에 한 클래스의 영역을 칠합니다.';
+  String get mode_desc_singleClassSegmentation => '한 클래스가 있는 곳을 칠합니다(이진 마스크).';
 
   @override
-  String get mode_desc_multiClassSegmentation => '격자 위에 여러 클래스의 영역을 칠합니다.';
+  String get mode_desc_multiClassSegmentation => '영역을 칠하고, 픽셀마다 여러 클래스 중 하나를 붙입니다.';
 
   @override
   String get fileType_image => '이미지';
@@ -613,8 +604,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip =>
-      '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+  String get labeling_tip => '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
 
   @override
   String get common_gotIt => '확인';
@@ -715,8 +705,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sync_title => '클라우드 동기화';
 
   @override
-  String get sync_desc =>
-      '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
+  String get sync_desc => '작업은 항상 이 브라우저에 먼저 저장됩니다. 동기화를 켜면 \'지금 동기화\'를 누르거나 라벨링 화면을 나갈 때, 탭을 벗어날 때 변경 사항을 올립니다.';
 
   @override
   String get sync_needSignIn => '로그인하면 사용할 수 있습니다.';
@@ -779,15 +768,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get session_clearOnSignOut => '로그아웃할 때 이 기기의 프로젝트 지우기';
 
   @override
-  String get session_clearHint =>
-      '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
+  String get session_clearHint => '먼저 변경 사항을 올린 뒤 지웁니다. 데이터 파일(이미지 등)은 클라우드에 없어 다음에 다시 골라야 합니다.';
 
   @override
   String get session_clearNeedsSync => '데이터를 잃지 않도록 클라우드 동기화를 켜야 쓸 수 있습니다.';
 
   @override
-  String get session_signOutSyncFailed =>
-      '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
+  String get session_signOutSyncFailed => '변경 사항을 올리지 못해 로그아웃하지 않았고 아무것도 지우지 않았습니다.';
 
   @override
   String get session_cleared => '로그아웃하고 이 기기의 프로젝트를 지웠습니다.';
@@ -808,8 +795,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get data_urlsTitle => 'URL로 데이터 추가';
 
   @override
-  String get data_urlsHint =>
-      '한 줄에 http(s) 주소 하나. 서버가 이 사이트의 접근을 허용(CORS)해야 합니다.';
+  String get data_urlsHint => '한 줄에 http(s) 주소 하나. 서버가 이 사이트의 접근을 허용(CORS)해야 합니다.';
 
   @override
   String data_added(int count) {
@@ -820,8 +806,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get folder_gateTitle => '연결한 폴더 접근 허용';
 
   @override
-  String get folder_gateBody =>
-      '이 프로젝트는 컴퓨터의 폴더에서 파일을 바로 읽습니다. 브라우저를 다시 열면 접근 허용을 한 번 더 묻습니다.';
+  String get folder_gateBody => '이 프로젝트는 컴퓨터의 폴더에서 파일을 바로 읽습니다. 브라우저를 다시 열면 접근 허용을 한 번 더 묻습니다.';
 
   @override
   String get folder_allow => '접근 허용';
@@ -830,12 +815,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get folder_relink => '폴더 다시 연결';
 
   @override
-  String get folder_missing =>
-      '이 브라우저에는 이 폴더의 연결 기록이 없습니다(다른 기기에서 만든 프로젝트 등). 같은 폴더를 다시 골라 주세요.';
+  String get folder_missing => '이 브라우저에는 이 폴더의 연결 기록이 없습니다(다른 기기에서 만든 프로젝트 등). 같은 폴더를 다시 골라 주세요.';
 
   @override
-  String get folder_unsupported =>
-      '이 브라우저는 연결한 폴더를 열 수 없습니다. 컴퓨터의 크롬이나 엣지를 사용해 주세요.';
+  String get folder_unsupported => '이 브라우저는 연결한 폴더를 열 수 없습니다. 컴퓨터의 크롬이나 엣지를 사용해 주세요.';
 
   @override
   String get folder_continue => '그대로 계속';
@@ -856,8 +839,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_yolo => 'YOLO';
 
   @override
-  String get fmt_yolo_desc =>
-      '이미지마다 .txt(상자, 다각형은 YOLO-seg, 키포인트는 YOLO-pose)와 classes.txt.';
+  String get fmt_yolo_desc => '이미지마다 .txt(상자, 다각형은 YOLO-seg, 키포인트는 YOLO-pose)와 classes.txt.';
 
   @override
   String get bbox_boxes => '상자';
@@ -1023,8 +1005,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_statusOff => '꺼짐';
 
   @override
-  String get agent_statusSearching =>
-      '에이전트 앱을 기다리는 중입니다. 아래에서 에이전트에 zae-labeler를 추가하고 앱을 켜 두세요.';
+  String get agent_statusSearching => '에이전트 앱을 기다리는 중입니다. 아래에서 에이전트에 zae-labeler를 추가하고 앱을 켜 두세요.';
 
   @override
   String agent_statusConnected(String client) {
@@ -1044,8 +1025,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_takeBack => '이 탭으로 연결';
 
   @override
-  String get agent_permissionHint =>
-      '처음에는 브라우저가 \"로컬 네트워크의 기기 접근\"을 허용할지 물을 수 있습니다. 허용을 누르세요. 이 컴퓨터의 에이전트 도우미와만 통신합니다.';
+  String get agent_permissionHint => '처음에는 브라우저가 \"로컬 네트워크의 기기 접근\"을 허용할지 물을 수 있습니다. 허용을 누르세요. 이 컴퓨터의 에이전트 도우미와만 통신합니다.';
 
   @override
   String get agent_installTitle => '1. 에이전트에 zae-labeler 추가';
@@ -1060,8 +1040,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_download => '확장 받기';
 
   @override
-  String get agent_deepLinkDesc =>
-      '앱이 열리고 zae-labeler를 추가할지 묻습니다. 아무 일도 없으면 앱을 먼저 설치하세요.';
+  String get agent_deepLinkDesc => '앱이 열리고 zae-labeler를 추가할지 묻습니다. 아무 일도 없으면 앱을 먼저 설치하세요.';
 
   @override
   String agent_addTo(String app) {
@@ -1087,8 +1066,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_useTitle => '2. 에이전트에게 부탁하기';
 
   @override
-  String get agent_reviewHint =>
-      '에이전트가 저장한 라벨은 검수 화면에 \"AI 제안\"으로 표시되어 직접 확인할 수 있습니다.';
+  String get agent_reviewHint => '에이전트가 저장한 라벨은 검수 화면에 \"AI 제안\"으로 표시되어 직접 확인할 수 있습니다.';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1096,8 +1074,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get agent_examplePromptAny =>
-      'zae-labeler로 내 프로젝트에서 라벨이 없는 항목을 라벨링해 줘.';
+  String get agent_examplePromptAny => 'zae-labeler로 내 프로젝트에서 라벨이 없는 항목을 라벨링해 줘.';
 
   @override
   String get agent_copy => '복사';
@@ -1124,8 +1101,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get predict_import => '예측 결과 가져오기';
 
   @override
-  String get predict_formats =>
-      '다른 모델이 만든 라벨(JSON, JSONL, CSV, COCO), 파일 이름으로 맞춤';
+  String get predict_formats => '다른 모델이 만든 라벨(JSON, JSONL, CSV, COCO), 파일 이름으로 맞춤';
 
   @override
   String predict_found(int count) {
@@ -1141,8 +1117,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get predict_overwrite => '기존 라벨도 바꾸기';
 
   @override
-  String get predict_approvedKept =>
-      '가져온 라벨은 \"AI 제안\"으로 표시되어 검수할 수 있습니다. 확인한 라벨은 바꾸지 않습니다.';
+  String get predict_approvedKept => '가져온 라벨은 \"AI 제안\"으로 표시되어 검수할 수 있습니다. 확인한 라벨은 바꾸지 않습니다.';
 
   @override
   String predict_unmatched(int count) {
@@ -1182,8 +1157,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ai_keyLabel => 'Anthropic API 키';
 
   @override
-  String get ai_keyHelp =>
-      'platform.claude.com에서 키를 만들 수 있습니다. 키는 이 브라우저에만 보관되고 로그아웃하면 지워집니다. 사용 요금은 키의 계정에 청구됩니다.';
+  String get ai_keyHelp => 'platform.claude.com에서 키를 만들 수 있습니다. 키는 이 브라우저에만 보관되고 로그아웃하면 지워집니다. 사용 요금은 키의 계정에 청구됩니다.';
 
   @override
   String get ai_privacy => '파일은 우리 서버를 거치지 않고 이 기기에서 Anthropic으로 바로 전송됩니다.';
@@ -1252,15 +1226,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mode_keypoint => '키포인트';
 
   @override
-  String get mode_desc_keypoint =>
-      '객체마다 이름 붙은 점(관절·랜드마크 등)을 찍습니다. 클래스가 점 이름입니다.';
+  String get mode_desc_keypoint => '객체마다 이름 붙은 점(관절·랜드마크 등)을 찍습니다. 클래스가 점 이름입니다.';
 
   @override
   String get keypoint_nameLabel => '키포인트 이름';
 
   @override
-  String get keypoint_nameHint =>
-      '점 이름을 순서대로 넣으세요(예: nose, left_eye, right_eye). 객체마다 하나씩 찍습니다.';
+  String get keypoint_nameHint => '점 이름을 순서대로 넣으세요(예: nose, left_eye, right_eye). 객체마다 하나씩 찍습니다.';
 
   @override
   String review_polygonsCount(int count) {
@@ -1271,8 +1243,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get polygon_polygons => '다각형';
 
   @override
-  String get polygon_hint =>
-      '클릭해 점 찍기 · 첫 점을 누르거나 Enter로 닫기 · 도형을 눌러 선택 · 점을 끌어 옮기기';
+  String get polygon_hint => '클릭해 점 찍기 · 첫 점을 누르거나 Enter로 닫기 · 도형을 눌러 선택 · 점을 끌어 옮기기';
 
   @override
   String get polygon_noPolygons => '아직 다각형이 없습니다. 이미지를 클릭해 시작하세요.';
@@ -1301,8 +1272,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shortcut_polygonEsc => '그리던 도형 취소 또는 선택 해제';
 
   @override
-  String get keypoint_hint =>
-      '점 이름을 고르고 이미지를 클릭 · 다음 빈 점이 자동으로 골라집니다 · 점을 끌어 옮기기';
+  String get keypoint_hint => '점 이름을 고르고 이미지를 클릭 · 다음 빈 점이 자동으로 골라집니다 · 점을 끌어 옮기기';
 
   @override
   String keypoint_object(int n) {
@@ -1357,8 +1327,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_skillTitle => 'Claude Code 스킬 (선택)';
 
   @override
-  String get agent_skillDesc =>
-      '라벨링 작업 지침을 Claude Code 스킬(~/.claude/skills/zae-labeler)로 설치해, Claude가 매번 같은 순서와 규칙으로 작업합니다. 터미널에서 실행:';
+  String get agent_skillDesc => '라벨링 작업 지침을 Claude Code 스킬(~/.claude/skills/zae-labeler)로 설치해, Claude가 매번 같은 순서와 규칙으로 작업합니다. 터미널에서 실행:';
 
   @override
   String get agent_promptsHint =>
@@ -1371,16 +1340,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mode_textSpan => '텍스트 구간 (개체명)';
 
   @override
-  String get mode_desc_textSpan =>
-      '.txt / .md 문서에서 단어를 골라 클래스를 붙입니다(개체명, 키워드, 개인정보 등).';
+  String get mode_desc_textSpan => '.txt / .md 문서에서 단어를 골라 클래스를 붙입니다(개체명, 키워드, 개인정보 등).';
 
   @override
-  String get textSpan_notText =>
-      '텍스트 파일이 아닙니다. 텍스트 구간 라벨링은 .txt, .md 파일에서 할 수 있습니다.';
+  String get textSpan_notText => '텍스트 파일이 아닙니다. 텍스트 구간 라벨링은 .txt, .md 파일에서 할 수 있습니다.';
 
   @override
-  String get textSpan_hint =>
-      '본문에서 단어를 끌어 고른 뒤 클래스를 누르세요(숫자 1–9 / Enter). 표시된 구간을 누르면 골라지고, 다른 클래스를 누르면 바뀌며, Delete로 지웁니다.';
+  String get textSpan_hint => '본문에서 단어를 끌어 고른 뒤 클래스를 누르세요(숫자 1–9 / Enter). 표시된 구간을 누르면 골라지고, 다른 클래스를 누르면 바뀌며, Delete로 지웁니다.';
 
   @override
   String get textSpan_delete => '구간 지우기';
@@ -1393,12 +1359,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String textSpan_count(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '구간 $count개',
-      zero: '아직 구간 없음',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '구간 $count개', zero: '아직 구간 없음');
     return '$_temp0';
   }
 
@@ -1415,8 +1376,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get segmentation_settings => '도구 설정';
 
   @override
-  String get segmentation_inputHintDesktop =>
-      '휠: 확대/축소 · Shift+휠: 브러시 크기 · 휠 드래그: 이동 · 오른쪽 클릭/휠 클릭: 빠른 메뉴';
+  String get segmentation_inputHintDesktop => '휠: 확대/축소 · Shift+휠: 브러시 크기 · 휠 드래그: 이동 · 오른쪽 클릭/휠 클릭: 빠른 메뉴';
 
   @override
   String get segmentation_inputHintTouch => '길게 누르기: 빠른 메뉴 · 두 손가락: 확대/이동';
@@ -1586,8 +1546,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get activity_recent => '최근 작업';
 
   @override
-  String get canvas_inputHintDesktop =>
-      '오른쪽 클릭/휠 클릭: 빠른 메뉴 · 휠: 확대/축소 · 휠 드래그: 이동';
+  String get canvas_inputHintDesktop => '오른쪽 클릭/휠 클릭: 빠른 메뉴 · 휠: 확대/축소 · 휠 드래그: 이동';
 
   @override
   String get canvas_inputHintTouch => '길게 누르기: 빠른 메뉴 · 두 손가락: 확대/이동';
@@ -1610,12 +1569,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get textSpan_inputHintTouch =>
-      '단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.';
+  String get textSpan_inputHintTouch => '단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.';
 
   @override
-  String get review_keyboardHint =>
-      '↑↓ / J K: 이동 · Enter: 열기 · A: 확인 · F: 수정 필요';
+  String get review_keyboardHint => '↑↓ / J K: 이동 · Enter: 열기 · A: 확인 · F: 수정 필요';
 
   @override
   String get review_swipeHint => '오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요';
@@ -1639,12 +1596,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_heroWaiting => '에이전트 앱을 기다리는 중';
 
   @override
-  String get agent_heroWaitingDesc =>
-      '아래에서 쓰는 앱에 zae-labeler를 추가하고 앱을 켜 두면 자동으로 연결됩니다.';
+  String get agent_heroWaitingDesc => '아래에서 쓰는 앱에 zae-labeler를 추가하고 앱을 켜 두면 자동으로 연결됩니다.';
 
   @override
-  String get agent_heroConnectedDesc =>
-      '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
+  String get agent_heroConnectedDesc => '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
 
   @override
   String get agent_turnOn => '연결 켜기';
@@ -1683,12 +1638,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String projectList_matchFile(int count, String name) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '파일 $count개: $name 등',
-      one: '파일: $name',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '파일 $count개: $name 등', one: '파일: $name');
     return '$_temp0';
   }
 
@@ -1739,8 +1689,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collab_end => '공동 작업 끝내기';
 
   @override
-  String get collab_endConfirm =>
-      '모든 멤버가 이 프로젝트에 더는 접근할 수 없게 됩니다. 내 기기의 프로젝트와 라벨은 개인 프로젝트로 남아요.';
+  String get collab_endConfirm => '모든 멤버가 이 프로젝트에 더는 접근할 수 없게 됩니다. 내 기기의 프로젝트와 라벨은 개인 프로젝트로 남아요.';
 
   @override
   String get collab_leave => '프로젝트에서 나가기';
@@ -1759,23 +1708,19 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get collab_needSignIn =>
-      '공동 작업은 로그인해야 쓸 수 있어요. 별도 서버 없이, 로그인에 쓰는 클라우드에 라벨이 함께 저장돼요.';
+  String get collab_needSignIn => '공동 작업은 로그인해야 쓸 수 있어요. 별도 서버 없이, 로그인에 쓰는 클라우드에 라벨이 함께 저장돼요.';
 
   @override
   String get collab_signIn => '로그인';
 
   @override
-  String get collab_introTogether =>
-      '같은 프로젝트를 여러 사람이 나눠서 라벨링해요. 초대 링크로 편집 또는 보기 권한을 줄 수 있어요.';
+  String get collab_introTogether => '같은 프로젝트를 여러 사람이 나눠서 라벨링해요. 초대 링크로 편집 또는 보기 권한을 줄 수 있어요.';
 
   @override
-  String get collab_introMerge =>
-      '라벨은 저절로 합쳐져요. 두 사람이 같은 항목을 서로 다르게 고치면 충돌로 표시되고, 어느 라벨을 남길지 고를 수 있어요.';
+  String get collab_introMerge => '라벨은 저절로 합쳐져요. 두 사람이 같은 항목을 서로 다르게 고치면 충돌로 표시되고, 어느 라벨을 남길지 고를 수 있어요.';
 
   @override
-  String get collab_introData =>
-      '소유자·편집자가 데이터 파일을 공동 작업 공간에 올리면 멤버가 받을 수 있어요(무료 범위: 파일당 50MB, 프로젝트당 1GB). URL 데이터는 그대로 보여요.';
+  String get collab_introData => '소유자·편집자가 데이터 파일을 공동 작업 공간에 올리면 멤버가 받을 수 있어요(무료 범위: 파일당 50MB, 프로젝트당 1GB). URL 데이터는 그대로 보여요.';
 
   @override
   String get collab_start => '공동 작업 시작';
@@ -1799,8 +1744,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collab_invite => '초대';
 
   @override
-  String get collab_inviteHint =>
-      '링크를 받은 사람이 로그인하고 열면 고른 권한으로 참여해요. 링크는 7일 동안 쓸 수 있어요.';
+  String get collab_inviteHint => '링크를 받은 사람이 로그인하고 열면 고른 권한으로 참여해요. 링크는 7일 동안 쓸 수 있어요.';
 
   @override
   String get collab_createLink => '초대 링크 만들기';
@@ -1809,22 +1753,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collab_copy => '복사';
 
   @override
-  String get collab_linkValid =>
-      '7일 동안 유효 · 받은 사람은 누구나 참여할 수 있으니 필요한 사람에게만 보내세요.';
+  String get collab_linkValid => '7일 동안 유효 · 받은 사람은 누구나 참여할 수 있으니 필요한 사람에게만 보내세요.';
 
   @override
   String get collab_revokeLinks => '초대 링크 모두 끊기';
 
   @override
-  String get collab_viewerNote =>
-      '보기 권한이에요. 라벨을 볼 수는 있지만 이 기기에서 고친 라벨은 공유되지 않아요.';
+  String get collab_viewerNote => '보기 권한이에요. 라벨을 볼 수는 있지만 이 기기에서 고친 라벨은 공유되지 않아요.';
 
   @override
   String get collab_joinTitle => '공동 작업 참여';
 
   @override
-  String get collab_joinNeedSignIn =>
-      '초대를 받으려면 먼저 로그인해야 해요. 로그인하면 이어서 참여할 수 있어요.';
+  String get collab_joinNeedSignIn => '초대를 받으려면 먼저 로그인해야 해요. 로그인하면 이어서 참여할 수 있어요.';
 
   @override
   String get collab_joinField => '초대 링크 또는 코드';
@@ -1866,8 +1807,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collab_viewOnly => '보기 전용';
 
   @override
-  String get collab_deleteShared =>
-      '모든 멤버에게서 프로젝트가 지워집니다. 공동 작업을 끝내고 내 기기에만 남기려면 \'공동 작업 끝내기\'를 쓰세요.';
+  String get collab_deleteShared => '모든 멤버에게서 프로젝트가 지워집니다. 공동 작업을 끝내고 내 기기에만 남기려면 \'공동 작업 끝내기\'를 쓰세요.';
 
   @override
   String get data_relink => '같은 파일 다시 연결';
@@ -1882,12 +1822,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String projectList_matchNote(int count, String note, String item) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '메모 $count개: \"$note\" ($item) 등',
-      one: '메모: \"$note\" ($item)',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '메모 $count개: \"$note\" ($item) 등', one: '메모: \"$note\" ($item)');
     return '$_temp0';
   }
 
@@ -1906,20 +1841,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collabSetup_intro => '받은 프로젝트를 이 기기에서 작업할 수 있게 준비해요.';
 
   @override
-  String get collabSetup_ownerIntro =>
-      '멤버가 작업할 수 있게 데이터를 올리고, 이 기기에서 쓸 수 있는 데이터를 확인해요.';
+  String get collabSetup_ownerIntro => '멤버가 작업할 수 있게 데이터를 올리고, 이 기기에서 쓸 수 있는 데이터를 확인해요.';
 
   @override
   String get collabSetup_stepProject => '프로젝트 받음';
 
   @override
   String collabSetup_stepLabels(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '라벨 $count개 받음',
-      zero: '아직 라벨 없음',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '라벨 $count개 받음', zero: '아직 라벨 없음');
     return '$_temp0';
   }
 
@@ -1967,11 +1896,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String collabSetup_uploadHint(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '이 기기에 있는 $count개를 아직 올리지 않았어요.',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '이 기기에 있는 $count개를 아직 올리지 않았어요.');
     return '$_temp0';
   }
 
@@ -1987,8 +1912,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get collabSetup_linkFolder => '폴더 연결';
 
   @override
-  String get collabSetup_missingHint =>
-      '소유자나 편집자가 올리면 받을 수 있어요. 같은 파일을 가지고 있다면 직접 연결하세요.';
+  String get collabSetup_missingHint => '소유자나 편집자가 올리면 받을 수 있어요. 같은 파일을 가지고 있다면 직접 연결하세요.';
 
   @override
   String collabSetup_progress(int done, int total) {
@@ -1997,11 +1921,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String collabSetup_uploaded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count개를 올렸어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count개를 올렸어요');
     return '$_temp0';
   }
 
@@ -2012,35 +1932,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String collabSetup_downloaded(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count개를 받았어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count개를 받았어요');
     return '$_temp0';
   }
 
   @override
   String collabSetup_linked(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count개를 연결했어요',
-      zero: '이름이 같은 파일이 없어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '$count개를 연결했어요', zero: '이름이 같은 파일이 없어요');
     return '$_temp0';
   }
 
   @override
-  String get collabSetup_storageFailed =>
-      '공동 작업 저장소에 연결하지 못했어요. 프로젝트 소유자가 Firebase Storage를 켜야 할 수 있어요.';
+  String get collabSetup_storageFailed => '공동 작업 저장소에 연결하지 못했어요. 프로젝트 소유자가 Firebase Storage를 켜야 할 수 있어요.';
 
   @override
   String get collabSetup_stepImport => '이전 작업 가져오기 (선택)';
 
   @override
-  String get collabSetup_importHint =>
-      '같은 데이터로 혼자 하던 프로젝트가 있다면, 파일 이름이 같은 항목의 라벨을 가져와요. 더 새로운 라벨만 덮어써요.';
+  String get collabSetup_importHint => '같은 데이터로 혼자 하던 프로젝트가 있다면, 파일 이름이 같은 항목의 라벨을 가져와요. 더 새로운 라벨만 덮어써요.';
 
   @override
   String get collabSetup_importFrom => '가져올 프로젝트';
@@ -2050,12 +1959,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String collabSetup_imported(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '라벨 $count개를 가져왔어요',
-      zero: '가져올 라벨이 없어요',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '라벨 $count개를 가져왔어요', zero: '가져올 라벨이 없어요');
     return '$_temp0';
   }
 
@@ -2110,24 +2014,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String projectList_conflicts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '충돌 $count',
-    );
+    String _temp0 = intl.Intl.pluralLogic(count, locale: localeName, other: '충돌 $count');
     return '$_temp0';
   }
 
   @override
-  String get collab_introDataSoon =>
-      '데이터 파일 공유는 아직 준비 중이에요. URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요. 시작 준비 화면에서 파일 공유를 요청할 수 있어요.';
+  String get collab_introDataSoon => '데이터 파일 공유는 아직 준비 중이에요. URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요. 시작 준비 화면에서 파일 공유를 요청할 수 있어요.';
 
   @override
   String get collabSetup_dataSoon => '데이터 파일 공유는 준비 중이에요';
 
   @override
-  String get collabSetup_dataSoonHint =>
-      '지금은 URL 데이터를 쓰거나, 멤버가 각자 같은 파일을 연결해 주세요. 파일 공유가 필요하면 알려 주세요.';
+  String get collabSetup_dataSoonHint => '지금은 URL 데이터를 쓰거나, 멤버가 각자 같은 파일을 연결해 주세요. 파일 공유가 필요하면 알려 주세요.';
 
   @override
   String get featureRequest_button => '이 기능 요청하기';
@@ -2148,8 +2046,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get featureRequest_none => '아직 요청이 없어요.';
 
   @override
-  String get featureRequest_howTo =>
-      '파일 공유를 켜려면: Blaze 요금제 전환 → 규칙 배포 → app_config/features의 collab_data를 true로.';
+  String get featureRequest_howTo => '파일 공유를 켜려면: Blaze 요금제 전환 → 규칙 배포 → app_config/features의 collab_data를 true로.';
 
   @override
   String get featureRequest_collabData => '데이터 파일 공유';
@@ -2164,8 +2061,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get data_addBucket => '클라우드 저장소';
 
   @override
-  String get data_addBucketHint =>
-      'Amazon S3·Google Cloud Storage·NAS(S3 호환) 폴더를 연결해요';
+  String get data_addBucketHint => 'Amazon S3·Google Cloud Storage·NAS(S3 호환) 폴더를 연결해요';
 
   @override
   String get data_checkUrls => 'URL 데이터 점검';
@@ -2189,12 +2085,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bucket_inputLabel => '버킷 주소 또는 파일 주소 목록';
 
   @override
-  String get bucket_inputHint =>
-      '콘솔 주소를 그대로 붙여 넣어도 돼요. 비공개 버킷은 서명된 주소 목록을 붙여 넣으세요.';
+  String get bucket_inputHint => '콘솔 주소를 그대로 붙여 넣어도 돼요. 비공개 버킷은 서명된 주소 목록을 붙여 넣으세요.';
 
   @override
-  String get bucket_nasHint =>
-      '브라우저는 SMB·NFS 공유 폴더를 직접 열 수 없어요. NAS 폴더가 이 컴퓨터에 연결돼 있다면 폴더로 연결하세요. 아니면 NAS의 S3 호환 기능을 켜고 그 주소를 넣으세요.';
+  String get bucket_nasHint => '브라우저는 SMB·NFS 공유 폴더를 직접 열 수 없어요. NAS 폴더가 이 컴퓨터에 연결돼 있다면 폴더로 연결하세요. 아니면 NAS의 S3 호환 기능을 켜고 그 주소를 넣으세요.';
 
   @override
   String get bucket_paste => '붙여넣고 점검';
@@ -2266,16 +2160,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bucket_skip_expiry => '만료 없음(공개 주소)';
 
   @override
-  String get bucket_p_badAddress =>
-      '주소를 알아볼 수 없어요. s3://버킷/폴더, gs://버킷/폴더, 콘솔 주소 또는 파일 주소를 넣어 주세요.';
+  String get bucket_p_badAddress => '주소를 알아볼 수 없어요. s3://버킷/폴더, gs://버킷/폴더, 콘솔 주소 또는 파일 주소를 넣어 주세요.';
 
   @override
-  String get bucket_p_blocked =>
-      '서버는 응답했지만 브라우저가 읽지 못했어요. 이 앱 주소에 대한 CORS 허용이 없거나 버킷 이름이 틀렸어요.';
+  String get bucket_p_blocked => '서버는 응답했지만 브라우저가 읽지 못했어요. 이 앱 주소에 대한 CORS 허용이 없거나 버킷 이름이 틀렸어요.';
 
   @override
-  String get bucket_p_unreachable =>
-      '서버에 닿지 않아요. 주소와 인터넷 연결을 확인하세요. NAS라면 HTTPS로 접속할 수 있어야 해요.';
+  String get bucket_p_unreachable => '서버에 닿지 않아요. 주소와 인터넷 연결을 확인하세요. NAS라면 HTTPS로 접속할 수 있어야 해요.';
 
   @override
   String get bucket_p_denied => '권한이 없어요(비공개 버킷). 공개로 열거나 서명된 주소를 만들어 주세요.';
@@ -2321,12 +2212,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bucket_fix_publicWarn => '이 버킷(폴더)의 파일을 주소를 아는 누구나 볼 수 있게 돼요.';
 
   @override
-  String get bucket_fix_signedHint =>
-      '실행 결과를 모두 복사한 뒤 \'붙여넣고 점검\'을 누르세요. 최대 7일 동안 쓸 수 있어요.';
+  String get bucket_fix_signedHint => '실행 결과를 모두 복사한 뒤 \'붙여넣고 점검\'을 누르세요. 최대 7일 동안 쓸 수 있어요.';
 
   @override
-  String get bucket_fix_gcsSignedHint =>
-      'GCS는 서비스 계정이 필요해요. 명령의 SERVICE_ACCOUNT_EMAIL을 바꿔 실행하세요.';
+  String get bucket_fix_gcsSignedHint => 'GCS는 서비스 계정이 필요해요. 명령의 SERVICE_ACCOUNT_EMAIL을 바꿔 실행하세요.';
 
   @override
   String get bucket_fix_corsHint => '버킷의 기존 CORS 설정을 덮어써요.';
@@ -2344,12 +2233,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bucket_fix_showCommand => '명령 보기';
 
   @override
-  String get bucket_copied =>
-      '복사했어요. 열린 터미널(CloudShell)에 붙여 넣고 Enter를 누른 뒤 \'다시 점검\'을 누르세요.';
+  String get bucket_copied => '복사했어요. 열린 터미널(CloudShell)에 붙여 넣고 Enter를 누른 뒤 \'다시 점검\'을 누르세요.';
 
   @override
-  String get bucket_copiedNas =>
-      '복사했어요. NAS에 접속되는 터미널(aws CLI)에서 실행한 뒤 \'다시 점검\'을 누르세요.';
+  String get bucket_copiedNas => '복사했어요. NAS에 접속되는 터미널(aws CLI)에서 실행한 뒤 \'다시 점검\'을 누르세요.';
 
   @override
   String get bucket_emptyClipboard => '클립보드가 비어 있어요.';
@@ -2395,35 +2282,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bucket_guideS3_2 => '가져올 버킷 이름을 누르고, 필요하면 폴더까지 들어갑니다.';
 
   @override
-  String get bucket_guideS3_3 =>
-      '폴더를 선택하고 \'S3 URI 복사\'를 누르거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
+  String get bucket_guideS3_3 => '폴더를 선택하고 \'S3 URI 복사\'를 누르거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
 
   @override
-  String get bucket_guideS3_4 =>
-      '리전은 버킷 목록의 \'AWS 리전\' 열에 있어요. 콘솔 주소를 붙여 넣으면 자동으로 채워져요.';
+  String get bucket_guideS3_4 => '리전은 버킷 목록의 \'AWS 리전\' 열에 있어요. 콘솔 주소를 붙여 넣으면 자동으로 채워져요.';
 
   @override
-  String get bucket_guideGcs_1 =>
-      'Google Cloud 콘솔에서 Cloud Storage → 버킷을 엽니다. 위쪽에서 프로젝트가 맞는지 확인하세요.';
+  String get bucket_guideGcs_1 => 'Google Cloud 콘솔에서 Cloud Storage → 버킷을 엽니다. 위쪽에서 프로젝트가 맞는지 확인하세요.';
 
   @override
   String get bucket_guideGcs_2 => '버킷 이름을 누르고 가져올 폴더까지 들어갑니다.';
 
   @override
-  String get bucket_guideGcs_3 =>
-      '폴더 경로 옆 복사 버튼으로 gs:// 경로를 복사하거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
+  String get bucket_guideGcs_3 => '폴더 경로 옆 복사 버튼으로 gs:// 경로를 복사하거나, 브라우저 주소창의 주소를 그대로 복사해 여기에 붙여 넣습니다.';
 
   @override
-  String get bucket_guideNas_1 =>
-      'NAS 관리 화면에서 S3 호환 서비스를 켭니다(예: MinIO, QNAP QuObjects).';
+  String get bucket_guideNas_1 => 'NAS 관리 화면에서 S3 호환 서비스를 켭니다(예: MinIO, QNAP QuObjects).';
 
   @override
-  String get bucket_guideNas_2 =>
-      '그 서비스 설정에서 접속 주소(https://호스트:포트)와 버킷 이름을 확인합니다.';
+  String get bucket_guideNas_2 => '그 서비스 설정에서 접속 주소(https://호스트:포트)와 버킷 이름을 확인합니다.';
 
   @override
-  String get bucket_guideNas_3 =>
-      'https://호스트:포트/버킷/폴더 형태로 넣습니다. 이 브라우저에서 HTTPS로 열려야 해요.';
+  String get bucket_guideNas_3 => 'https://호스트:포트/버킷/폴더 형태로 넣습니다. 이 브라우저에서 HTTPS로 열려야 해요.';
 
   @override
   String get bucket_regionTip => 'S3 버킷 목록의 \'AWS 리전\' 열에 있어요. 모르면 자동으로 두세요.';
@@ -2438,8 +2318,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get drive_title => 'Google Drive에서 가져오기';
 
   @override
-  String get drive_intro =>
-      '이 앱은 고른 파일만 읽을 수 있어요(drive.file 권한). 폴더째 가져오려면 폴더를 열고 파일을 함께 선택하세요(Shift·Ctrl+A).';
+  String get drive_intro => '이 앱은 고른 파일만 읽을 수 있어요(drive.file 권한). 폴더째 가져오려면 폴더를 열고 파일을 함께 선택하세요(Shift·Ctrl+A).';
 
   @override
   String get drive_pick => 'Google Drive에서 파일 고르기';
@@ -2502,33 +2381,28 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get drive_p_notConfigured =>
-      '운영자 설정이 필요해요: Google OAuth 클라이언트 ID가 아직 없어요.';
+  String get drive_p_notConfigured => '운영자 설정이 필요해요: Google OAuth 클라이언트 ID가 아직 없어요.';
 
   @override
   String get drive_p_unsupported => 'Google Drive 가져오기는 웹 브라우저에서만 쓸 수 있어요.';
 
   @override
-  String get drive_p_scriptFailed =>
-      'Google 구성 요소를 불러오지 못했어요. 인터넷 연결과 광고 차단기를 확인하세요.';
+  String get drive_p_scriptFailed => 'Google 구성 요소를 불러오지 못했어요. 인터넷 연결과 광고 차단기를 확인하세요.';
 
   @override
-  String get drive_p_popupBlocked =>
-      '로그인 팝업이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용한 뒤 다시 고르세요.';
+  String get drive_p_popupBlocked => '로그인 팝업이 막혔어요. 주소창 오른쪽의 팝업 차단 아이콘에서 허용한 뒤 다시 고르세요.';
 
   @override
   String get drive_p_popupClosed => '로그인 창이 닫혔어요. \'다시 고르기\'를 누르세요.';
 
   @override
-  String get drive_p_consentDenied =>
-      '파일 읽기 권한을 받지 못했어요. 권한 화면에서 Google Drive 항목을 체크해 주세요.';
+  String get drive_p_consentDenied => '파일 읽기 권한을 받지 못했어요. 권한 화면에서 Google Drive 항목을 체크해 주세요.';
 
   @override
   String get drive_p_cancelled => '파일을 고르지 않았어요.';
 
   @override
-  String get drive_p_apiDisabled =>
-      '이 앱의 Google Drive API가 꺼져 있어요. 운영자에게 알려 주세요.';
+  String get drive_p_apiDisabled => '이 앱의 Google Drive API가 꺼져 있어요. 운영자에게 알려 주세요.';
 
   @override
   String get drive_p_noPermission => '권한이 없거나 만료됐어요. 권한을 다시 받아 주세요.';
@@ -2557,8 +2431,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get drive_fix_enablePicker => 'Picker API 켜기(운영자)';
 
   @override
-  String get drive_adminHint =>
-      '운영자: Google Cloud 콘솔에서 Google Drive API와 Google Picker API를 켜고, 브라우저 API 키가 두 API를 허용하는지 확인하세요.';
+  String get drive_adminHint => '운영자: Google Cloud 콘솔에서 Google Drive API와 Google Picker API를 켜고, 브라우저 API 키가 두 API를 허용하는지 확인하세요.';
 
   @override
   String get admin_title => '운영자 화면';
@@ -2593,8 +2466,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get admin_usersHint => '콘솔·일일 알림에서 확인';
 
   @override
-  String get admin_statsDenied =>
-      '개수를 보려면 최신 Firestore 규칙이 필요해요. 배포: firebase deploy --only firestore:rules';
+  String get admin_statsDenied => '개수를 보려면 최신 Firestore 규칙이 필요해요. 배포: firebase deploy --only firestore:rules';
 
   @override
   String admin_statsFailed(String error) {
@@ -2658,4 +2530,91 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get drive_fix_pickAgain => '다시 고르기';
+
+  @override
+  String get taxo_kindTitle => '무엇에 라벨을 붙이나요?';
+
+  @override
+  String get taxo_classesTitle => '라벨 하나에 클래스';
+
+  @override
+  String get taxo_group_item => '데이터 전체';
+
+  @override
+  String get taxo_group_region => '이미지 안의 영역';
+
+  @override
+  String get taxo_group_span => '구간';
+
+  @override
+  String get taxo_kind_item => '항목 분류';
+
+  @override
+  String get taxo_kind_item_desc => '파일(이미지·텍스트·시계열)마다 클래스를 붙여요.';
+
+  @override
+  String get taxo_kind_pair => '두 항목 비교';
+
+  @override
+  String get taxo_kind_pair_desc => '두 항목의 관계를 라벨링해요.';
+
+  @override
+  String get taxo_kind_mask => '영역 칠하기';
+
+  @override
+  String get taxo_kind_mask_desc => '격자 위에 픽셀을 칠해요(세그멘테이션).';
+
+  @override
+  String get taxo_kind_box => '박스';
+
+  @override
+  String get taxo_kind_box_desc => '객체에 사각형을 그려요(객체 탐지).';
+
+  @override
+  String get taxo_kind_polygon => '다각형';
+
+  @override
+  String get taxo_kind_polygon_desc => '객체 윤곽을 따요(인스턴스 세그멘테이션).';
+
+  @override
+  String get taxo_kind_point => '키포인트';
+
+  @override
+  String get taxo_kind_point_desc => '관절처럼 이름 붙은 점을 찍어요.';
+
+  @override
+  String get taxo_kind_textSpan => '텍스트 구간';
+
+  @override
+  String get taxo_kind_textSpan_desc => '문서에서 단어를 골라요(개체명, 개인정보 등).';
+
+  @override
+  String get taxo_kind_timeSpan => '시계열 구간';
+
+  @override
+  String get taxo_kind_timeSpan_desc => '시계열에서 시작~끝 구간을 골라요(이벤트, 이상 구간).';
+
+  @override
+  String get taxo_classes_exclusive => '하나만';
+
+  @override
+  String get taxo_classes_multiLabel => '여러 개';
+
+  @override
+  String get taxo_classes_binary => '있다/없다';
+
+  @override
+  String get taxo_classes_exclusive_hint => '라벨마다 클래스를 하나만(multi-class).';
+
+  @override
+  String get taxo_classes_multiLabel_hint => '여러 클래스를 동시에(multi-label).';
+
+  @override
+  String get taxo_classes_binary_hint => '클래스 하나가 있는 곳만 표시(binary).';
+
+  @override
+  String get taxo_fixed_attrs => '표시마다 클래스 하나, 태그는 여러 개 붙일 수 있어요.';
+
+  @override
+  String get taxo_fixed => '라벨마다 클래스 하나.';
 }
