@@ -62,8 +62,7 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ko'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
 
   /// No description provided for @app_title.
   ///
@@ -348,11 +342,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  );
+  String labeling_status_summary(Object complete, Object warning, Object incomplete);
 
   /// No description provided for @navigation_prev.
   ///
@@ -3015,7 +3005,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_heroWaitingDesc.
   ///
   /// In en, this message translates to:
-  /// **'Add zae-labeler to your app below and keep the app open. It connects automatically.'**
+  /// **'Set up below, then reopen the agent app. It connects automatically.'**
   String get agent_heroWaitingDesc;
 
   /// No description provided for @agent_heroConnectedDesc.
@@ -3045,13 +3035,13 @@ abstract class AppLocalizations {
   /// No description provided for @agent_pickAppHint.
   ///
   /// In en, this message translates to:
-  /// **'You only add zae-labeler once per app.'**
+  /// **'Use this if you don\'t have Node.js or want to add just one app.'**
   String get agent_pickAppHint;
 
   /// No description provided for @agent_stepsDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Download the extension, open the file, then click Install in Claude Desktop.'**
+  /// **'Download the extension, open the file, and choose Install in the Claude app.'**
   String get agent_stepsDesktop;
 
   /// No description provided for @agent_stepsTerminal.
@@ -5153,10 +5143,117 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'κ (Cohen\'s kappa) is agreement beyond chance: 1 = perfect, 0 = no better than chance. Shown for single-choice classification.'**
   String get quality_kappaHint;
+
+  /// No description provided for @collab_assign.
+  ///
+  /// In en, this message translates to:
+  /// **'Item assignment'**
+  String get collab_assign;
+
+  /// No description provided for @collab_assignHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Split items among the chosen members. Double-check samples go to the next member too. Assignment is a guide; anyone who can edit may still label any item.'**
+  String get collab_assignHint;
+
+  /// No description provided for @collab_assignOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Items are assigned. Use the \"Mine\" filter in the item list to see yours.'**
+  String get collab_assignOn;
+
+  /// No description provided for @collab_assignedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} assigned'**
+  String collab_assignedCount(int count);
+
+  /// No description provided for @itemBrowser_mine.
+  ///
+  /// In en, this message translates to:
+  /// **'Mine'**
+  String get itemBrowser_mine;
+
+  /// No description provided for @quality_assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get quality_assigned;
+
+  /// No description provided for @quality_assignedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed / assigned items under item assignment'**
+  String get quality_assignedHint;
+
+  /// No description provided for @agent_setupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Set up in one step (recommended)'**
+  String get agent_setupTitle;
+
+  /// No description provided for @agent_setupDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste this into a terminal on this computer. It finds the agent apps you have (Claude, Claude Code, Cursor, VS Code, Codex) and adds zae-labeler to all of them.'**
+  String get agent_setupDesc;
+
+  /// No description provided for @agent_setupNote.
+  ///
+  /// In en, this message translates to:
+  /// **'When it finishes, quit and reopen the agent app. A browser page can\'t look at the apps on your computer, so this one command does the scan.'**
+  String get agent_setupNote;
+
+  /// No description provided for @agent_manualTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up one app yourself'**
+  String get agent_manualTitle;
+
+  /// No description provided for @agent_claudeDesktopPart.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude desktop app'**
+  String get agent_claudeDesktopPart;
+
+  /// No description provided for @agent_claudeCodePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude Code (terminal · desktop app\'s Code tab)'**
+  String get agent_claudeCodePart;
+
+  /// No description provided for @agent_copilotDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'In VS Code, the GitHub Copilot chat in Agent mode uses these tools.'**
+  String get agent_copilotDesc;
+
+  /// No description provided for @agent_troubleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connecting?'**
+  String get agent_troubleTitle;
+
+  /// No description provided for @agent_trouble1.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit the agent app completely (also from the tray/menu bar) and reopen it. The helper starts with the app.'**
+  String get agent_trouble1;
+
+  /// No description provided for @agent_trouble2.
+  ///
+  /// In en, this message translates to:
+  /// **'In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.'**
+  String get agent_trouble2;
+
+  /// No description provided for @sync_permissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Some shared projects couldn\'t be synced because access changed. Your labels are safe on this device.'**
+  String get sync_permissionDenied;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -5165,8 +5262,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

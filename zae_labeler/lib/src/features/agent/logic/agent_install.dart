@@ -37,6 +37,9 @@ class AgentInstall {
   /// MCP 등록 + 작업 지침(스킬) 설치를 한 줄로
   String get claudeCodeFullCommand => '$claudeCodeCommand && $claudeCodeSkillCommand';
 
+  /// 이 PC의 에이전트 앱(Claude 데스크톱·Claude Code·Cursor·VS Code·Codex)을 찾아 한 번에 등록
+  String get setupCommand => 'npx -y $packageUrl --setup $packageUrl';
+
   String get codexCommand => 'codex mcp add $agentServerName -- npx -y $packageUrl';
 
   /// Cursor 설치 딥링크

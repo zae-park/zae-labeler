@@ -25,6 +25,9 @@ class MemberQuality {
   final int conflicts;
   final double? meanAgreement;
 
+  /// 항목 배정에서 맡은 항목 수와 그중 완료된 수(배정하지 않으면 0)
+  final int assigned, assignedDone;
+
   const MemberQuality({
     required this.uid,
     this.labels = 0,
@@ -33,7 +36,12 @@ class MemberQuality {
     this.reviewsGiven = 0,
     this.conflicts = 0,
     this.meanAgreement,
+    this.assigned = 0,
+    this.assignedDone = 0,
   });
+
+  /// 맡은 항목 중 완료 비율. 맡은 항목이 없으면 null.
+  double? get assignedRate => assigned == 0 ? null : assignedDone / assigned;
 
   /// 검수받은 라벨 중 확인 비율. 검수받은 라벨이 없으면 null.
   double? get approvalRate => approved + needsFix == 0 ? null : approved / (approved + needsFix);
@@ -65,7 +73,13 @@ class QualityReport {
 }
 
 /// [labelBy]: 항목 id → 마지막으로 고친 사람. [disputes]: 항목 id → 의견 불일치(검수 대기·확정 모두).
-QualityReport computeQuality({required Project project, required Map<String, String> labelBy, Map<String, LabelDispute> disputes = const {}}) {
+/// [progress]: 항목 id → 완료 여부(항목 배정 진행을 셀 때). 비어 있으면 배정 진행은 세지 않습니다.
+QualityReport computeQuality({
+  required Project project,
+  required Map<String, String> labelBy,
+  Map<String, LabelDispute> disputes = const {},
+  Map<String, bool> progress = const {},
+}) {
   final labels = <String, int>{}, approved = <String, int>{}, needsFix = <String, int>{}, reviews = <String, int>{};
   final conflictN = <String, int>{};
   final agreementSum = <String, double>{};
@@ -133,7 +147,17 @@ QualityReport computeQuality({required Project project, required Map<String, Str
     });
   }
 
-  final uids = {...labels.keys, ...reviews.keys, ...conflictN.keys};
+  final assigned = <String, int>{}, assignedDone = <String, int>{};
+  if (project.assignees.isNotEmpty) {
+    for (final e in progress.entries) {
+      for (final who in project.assigneesOf(e.key)) {
+        inc(assigned, who);
+        if (e.value) inc(assignedDone, who);
+      }
+    }
+  }
+
+  final uids = {...labels.keys, ...reviews.keys, ...conflictN.keys, ...assigned.keys};
   final members = [
     for (final u in uids)
       MemberQuality(
@@ -144,6 +168,8 @@ QualityReport computeQuality({required Project project, required Map<String, Str
         reviewsGiven: reviews[u] ?? 0,
         conflicts: conflictN[u] ?? 0,
         meanAgreement: conflictN[u] == null ? null : agreementSum[u]! / conflictN[u]!,
+        assigned: assigned[u] ?? 0,
+        assignedDone: assignedDone[u] ?? 0,
       ),
   ]..sort((a, b) => b.labels != a.labels ? b.labels.compareTo(a.labels) : a.uid.compareTo(b.uid));
   return QualityReport(

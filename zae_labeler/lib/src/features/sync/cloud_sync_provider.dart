@@ -9,6 +9,7 @@ import '../../core/di/providers.dart';
 import '../auth/providers/auth_provider.dart';
 import '../collab/collab_providers.dart';
 import '../collab/dispute_service.dart';
+import '../collab/label_dispute.dart';
 import '../collab/label_disputes.dart';
 import '../collab/shared_remote.dart';
 import 'cloud_sync_engine.dart';
@@ -103,9 +104,22 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
       readOnly: (id) => (remote.metas[id] ?? ref.read(sharedRegistryProvider)[id])?.roleOf(remote.uid)?.canEdit == false,
       authorOf: remote.byOf,
       me: remote.uid,
-      onConflicts: (pid, list) => ref.read(disputeServiceProvider).record(remote, pid, list),
+      // 의견 불일치 기록은 부가 기능이라, 실패해도(권한·네트워크) 라벨 동기화는 계속합니다.
+      onConflicts: (pid, list) async {
+        try {
+          await ref.read(disputeServiceProvider).record(remote, pid, list);
+        } catch (e) {
+          debugPrint('⚠️ [CloudSync] 의견 불일치 기록 실패($pid): $e');
+        }
+      },
       heldOf: (pid) async {
-        final all = await ref.read(disputeServiceProvider).refresh(remote, pid);
+        Map<String, LabelDispute> all;
+        try {
+          all = await ref.read(disputeServiceProvider).refresh(remote, pid);
+        } catch (e) {
+          debugPrint('⚠️ [CloudSync] 의견 불일치 읽기 실패($pid): $e');
+          all = ref.read(projectDisputesProvider(pid));
+        }
         return (
           open: {
             for (final d in all.values)
