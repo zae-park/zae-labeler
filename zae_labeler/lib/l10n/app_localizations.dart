@@ -5173,6 +5173,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mine'**
   String get itemBrowser_mine;
+
+  /// No description provided for @quality_assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Assigned'**
+  String get quality_assigned;
+
+  /// No description provided for @quality_assignedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed / assigned items under item assignment'**
+  String get quality_assignedHint;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

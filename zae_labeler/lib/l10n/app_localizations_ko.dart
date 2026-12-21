@@ -2830,4 +2830,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get itemBrowser_mine => '내 담당';
+
+  @override
+  String get quality_assigned => '담당 진행';
+
+  @override
+  String get quality_assignedHint => '항목 배정에서 맡은 항목 중 완료된 수 / 맡은 수';
 }
