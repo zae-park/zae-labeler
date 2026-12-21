@@ -28,6 +28,22 @@ Future<void> _loadScript(String src) async {
 
 final _loaded = <String>{};
 
+// Google Picker 창은 최소 566×350으로 그려져 휴대폰에서는 화면 밖으로 넘칩니다.
+// 좁은 화면에서는 창을 화면 전체로 펼칩니다(한 번만 넣음).
+const _narrowCss = '''
+@media (max-width: 600px), (max-height: 480px) {
+  .picker-dialog { left: 0 !important; top: 0 !important; width: 100vw !important; height: 100dvh !important; }
+  .picker-dialog-content, .picker-dialog-content iframe { width: 100vw !important; height: 100dvh !important; }
+}''';
+var _styled = false;
+
+void _fitPickerToScreen() {
+  if (_styled) return;
+  _styled = true;
+  final style = web.HTMLStyleElement()..textContent = _narrowCss;
+  web.document.head!.append(style);
+}
+
 int _size(JSAny? v) {
   if (v == null) return 0;
   if (v.typeofEquals('number')) return (v as JSNumber).toDartDouble.round();
@@ -133,6 +149,9 @@ class _WebDriveGateway implements DriveGateway {
     builder.callMethod('setAppId'.toJS, appId.toJS);
     builder.callMethod('setMaxItems'.toJS, 500.toJS);
     if (locale != null) builder.callMethod('setLocale'.toJS, locale.toJS);
+    // 화면 크기에 맞춤(Picker가 최소·최대 크기 안으로 맞춰 줌)
+    builder.callMethod('setSize'.toJS, (web.window.innerWidth - 16).toJS, (web.window.innerHeight - 16).toJS);
+    _fitPickerToScreen();
     builder.callMethod(
       'setCallback'.toJS,
       ((JSObject data) {

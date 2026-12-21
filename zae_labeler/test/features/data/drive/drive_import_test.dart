@@ -17,6 +17,8 @@ void main() {
     expect(driveProblemOf(401, ''), DriveProblem.noPermission);
     expect(driveProblemOf(404, ''), DriveProblem.notFound);
     expect(driveProblemOf(500, 'x'), DriveProblem.network);
+    expect(driveProblemOf(429, ''), DriveProblem.rateLimited);
+    expect(driveProblemOf(403, '{"error":{"errors":[{"reason":"userRateLimitExceeded"}]}}'), DriveProblem.rateLimited);
   });
 
   test('설정: 기본 클라이언트 ID로 준비됨, 키·프로젝트 번호는 Firebase 설정에서', () {
@@ -56,15 +58,72 @@ void main() {
       calls++;
       return http.Response('{"error":{"errors":[{"reason":"accessNotConfigured"}]}}', 403);
     });
-    final r = await DriveImporter(client: client)
-        .downloadAll('T', const [DriveFile(id: 'a', name: 'a.png'), DriveFile(id: 'b', name: 'b.png'), DriveFile(id: 'c', name: 'c.png')]);
-    expect(calls, 1);
-    expect((r.files.length, r.failed, r.problem), (0, 3, DriveProblem.apiDisabled));
+    final r = await DriveImporter(client: client).downloadAll('T', [for (var i = 0; i < 10; i++) DriveFile(id: '$i', name: '$i.png')]);
+    expect(calls, lessThanOrEqualTo(driveParallel), reason: '이미 시작한 것만');
+    expect((r.files.length, r.failed, r.problem, r.cancelled), (0, 10, DriveProblem.apiDisabled, false));
   });
 
   test('일부만 실패하면 받은 것은 남김', () async {
     final client = MockClient((req) async => req.url.path.endsWith('/b') ? http.Response('', 404) : http.Response('ok', 200));
     final r = await DriveImporter(client: client).downloadAll('T', const [DriveFile(id: 'a', name: 'a.txt'), DriveFile(id: 'b', name: 'b.txt')]);
     expect((r.files.length, r.failed, r.problem), (1, 1, DriveProblem.notFound));
+  });
+
+  test('동시에 내려받아도 결과는 고른 순서', () async {
+    var running = 0, peak = 0;
+    final client = MockClient((req) async {
+      running++;
+      peak = running > peak ? running : peak;
+      final id = int.parse(req.url.pathSegments.last);
+      await Future<void>.delayed(Duration(milliseconds: 20 - id));
+      running--;
+      return http.Response('$id', 200);
+    });
+    final r = await DriveImporter(client: client).downloadAll('T', [for (var i = 0; i < 10; i++) DriveFile(id: '$i', name: '$i.txt')]);
+    expect(r.files.map((f) => f.name), [for (var i = 0; i < 10; i++) '$i.txt']);
+    expect(peak, driveParallel);
+  });
+
+  test('요청 한도·서버 오류는 기다렸다 다시 시도', () async {
+    final tries = <String, int>{};
+    final waits = <Duration>[];
+    final client = MockClient((req) async {
+      final id = req.url.pathSegments.last;
+      final n = tries[id] = (tries[id] ?? 0) + 1;
+      if (id == 'a' && n <= 2) return http.Response('', 429);
+      if (id == 'b' && n == 1) return http.Response('', 503);
+      if (id == 'c') return http.Response('', 429);
+      return http.Response('ok', 200);
+    });
+    final r = await DriveImporter(
+      client: client,
+      sleep: (d) async => waits.add(d),
+    ).downloadAll('T', const [DriveFile(id: 'a', name: 'a.txt'), DriveFile(id: 'b', name: 'b.txt'), DriveFile(id: 'c', name: 'c.txt')]);
+    expect(r.files.map((f) => f.name), ['a.txt', 'b.txt']);
+    expect((tries['a'], tries['b'], tries['c']), (3, 2, 4));
+    expect((r.failed, r.problem), (1, DriveProblem.rateLimited));
+    expect(waits, isNotEmpty);
+  });
+
+  test('한 번에 가져오는 전체 크기 한도를 넘는 파일은 건너뜀', () async {
+    const big = 90 * 1024 * 1024; // 6개면 540MB > 500MB
+    final client = MockClient((_) async => http.Response('ok', 200));
+    final r = await DriveImporter(client: client)
+        .downloadAll('T', [for (var i = 0; i < 6; i++) DriveFile(id: '$i', name: '$i.png', size: big), const DriveFile(id: 'c', name: 'c.png', size: 10)]);
+    expect(r.files.map((f) => f.name), ['0.png', '1.png', '2.png', '3.png', '4.png', 'c.png']);
+    expect((r.overBudget, r.skipped, r.failed), (1, 0, 0));
+  });
+
+  test('창을 닫으면 새 파일은 시작하지 않음', () async {
+    var calls = 0;
+    var closed = false;
+    final client = MockClient((_) async {
+      calls++;
+      closed = true;
+      return http.Response('ok', 200);
+    });
+    final r = await DriveImporter(client: client).downloadAll('T', [for (var i = 0; i < 20; i++) DriveFile(id: '$i', name: '$i.txt')], cancelled: () => closed);
+    expect(calls, lessThanOrEqualTo(driveParallel));
+    expect(r.cancelled, isTrue);
   });
 }

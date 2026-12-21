@@ -1650,5 +1650,18 @@
     "admin_linkOauth": "OAuth client · API keys",
     "admin_linkUsage": "Usage and billing",
     "admin_linkDigest": "Daily digest issues (GitHub)",
-    "admin_linkActions": "Workflow runs (GitHub Actions)"
+    "admin_linkActions": "Workflow runs (GitHub Actions)",
+    "drive_p_rateLimited": "Google is limiting requests right now. Wait a minute and pick again.",
+    "drive_overBudget": "{count} skipped to stay under {limit} per import. Import the rest in another round.",
+    "@drive_overBudget": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "limit": {
+                "type": "String"
+            }
+        }
+    },
+    "drive_fix_pickAgain": "Pick again"
 }
