@@ -2918,4 +2918,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_manualDesc => 'For terminal tools, or to add every app on this computer at once.';
+
+  @override
+  String get agent_desktopTitle => 'Connect with one click';
+
+  @override
+  String get agent_desktopDesc =>
+      'Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.';
+
+  @override
+  String get agent_desktopButton => 'Find and connect agent apps';
+
+  @override
+  String get agent_desktopScanning => 'Looking for apps…';
+
+  @override
+  String get agent_desktopNoNode =>
+      'Node.js isn\'t installed, so only the Claude extension below works. Install Node.js 18 or later and try again to connect the other apps.';
+
+  @override
+  String get agent_desktopNone => 'No agent apps found on this computer. Install one and try again.';
+
+  @override
+  String get agent_desktopRestart => 'Quit and reopen the apps above to finish connecting.';
+
+  @override
+  String get agent_resultAdded => 'Added';
+
+  @override
+  String get agent_resultUpdated => 'Updated (was already added)';
+
+  @override
+  String get agent_resultFailed => 'Couldn\'t change its settings file';
+
+  @override
+  String get agent_addEachTitle => 'Or add to one app';
 }

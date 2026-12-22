@@ -1,7 +1,7 @@
 // lib/src/features/agent/ui/agent_connect_page.dart
 //
 // AI 에이전트 연결 화면: 연결 켜기 → 에이전트 앱에 한 번 추가 → 에이전트에게 부탁하기.
-import 'package:flutter/services.dart' show Clipboard, ClipboardData;
+import 'package:flutter/services.dart' show Clipboard, ClipboardData, rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -11,6 +11,7 @@ import '../../../../theme/app_theme.dart';
 import '../../project/providers/project_providers.dart';
 import '../logic/agent_install.dart';
 import '../providers/agent_bridge_provider.dart';
+import '../setup/agent_setup.dart';
 
 /// 앱 바에 두는 버튼(연결되면 점 표시).
 class AgentConnectButton extends ConsumerWidget {
@@ -92,6 +93,37 @@ class AgentConnectView extends ConsumerStatefulWidget {
 class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
   bool _withSkill = true;
 
+  // 데스크톱 앱: 버튼 한 번으로 이 PC의 앱에 등록
+  bool _busy = false;
+  bool? _hasNode;
+  List<AgentSetupResult>? _results;
+
+  Future<void> _runSetup(AgentSetup setup, AgentInstall install) async {
+    setState(() => _busy = true);
+    try {
+      final node = await setup.hasNode();
+      List<AgentSetupResult>? results;
+      if (node) {
+        final skill = await rootBundle.loadString('agent_bridge/skill/zae-labeler/SKILL.md');
+        results = await setup.run(packageUrl: install.packageUrl, skillMarkdown: skill);
+      }
+      if (mounted) {
+        setState(() {
+          _hasNode = node;
+          _results = results;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  Future<void> _addClaude(AgentSetup? setup, AgentInstall install) async {
+    if (setup == null) return _open(install.mcpbUrl);
+    final ok = await setup.openClaudeExtension(install.mcpbUrl);
+    if (!ok) await _open(install.mcpbUrl); // 열지 못하면 브라우저로 받기
+  }
+
   @override
   void initState() {
     super.initState();
@@ -111,6 +143,7 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
     final prompt = firstProject == null ? l.agent_examplePromptAny : l.agent_examplePrompt(firstProject);
     final supported = state.status != AgentBridgeStatus.unsupported;
     final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final setup = ref.watch(agentSetupProvider);
 
     Widget appButton({
       required String id,
@@ -140,9 +173,24 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
         _StatusHero(state: state),
+        if (supported && setup != null) ...[
+          const SizedBox(height: 24),
+          _SectionTitle(l.agent_desktopTitle, subtitle: l.agent_desktopDesc),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: FilledButton.icon(
+              key: const ValueKey('agent-desktop-setup'),
+              icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.travel_explore_rounded),
+              label: Text(_busy ? l.agent_desktopScanning : l.agent_desktopButton),
+              onPressed: _busy ? null : () => _runSetup(setup, install),
+            ),
+          ),
+          if (_hasNode == false) ...[const SizedBox(height: 8), Text(l.agent_desktopNoNode, key: const ValueKey('agent-desktop-no-node'), style: note)],
+          if (_results != null) _SetupResults(results: _results!),
+        ],
         if (supported) ...[
           const SizedBox(height: 24),
-          _SectionTitle(l.agent_addTitle, subtitle: l.agent_addDesc),
+          _SectionTitle(setup == null ? l.agent_addTitle : l.agent_addEachTitle, subtitle: l.agent_addDesc),
           Wrap(
             spacing: 12,
             runSpacing: 12,
@@ -151,7 +199,7 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
                 id: 'claude',
                 icon: Icons.auto_awesome_outlined,
                 label: l.agent_addTo('Claude'),
-                onPressed: () => _open(install.mcpbUrl),
+                onPressed: () => _addClaude(setup, install),
                 hint: l.agent_addClaudeHint,
                 primary: true,
               ),
@@ -248,6 +296,45 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
 
   /// 앱 딥링크는 같은 창에서 엽니다(브라우저가 "앱 열기"를 묻습니다).
   static Future<void> _openUri(Uri uri) => launchUrl(uri, webOnlyWindowName: '_self');
+}
+
+/// 데스크톱 자동 등록 결과(앱마다 한 줄).
+class _SetupResults extends StatelessWidget {
+  final List<AgentSetupResult> results;
+  const _SetupResults({required this.results});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final found = results.where((r) => r.status != AgentSetupStatus.notFound).toList();
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (found.isEmpty) Text(l.agent_desktopNone, style: theme.textTheme.bodyMedium),
+          for (final r in found)
+            ListTile(
+              key: ValueKey('agent-result-${r.id}'),
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(r.ok ? Icons.check_circle_rounded : Icons.error_outline_rounded, color: r.ok ? theme.colorScheme.primary : theme.colorScheme.error),
+              title: Text(r.name),
+              subtitle: Text(switch (r.status) {
+                AgentSetupStatus.added => l.agent_resultAdded,
+                AgentSetupStatus.updated => l.agent_resultUpdated,
+                _ => l.agent_resultFailed,
+              }),
+            ),
+          if (found.any((r) => r.ok)) ...[
+            const SizedBox(height: 4),
+            Text(l.agent_desktopRestart, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 /// 맨 위 연결 상태. 켜고 끄기·다시 가져오기도 여기서 합니다.

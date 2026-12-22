@@ -1870,5 +1870,16 @@
     "agent_addClaudeHint": "Open the downloaded file and choose Install. No other setup needed.",
     "agent_addAppHint": "Cursor opens and asks to add it.",
     "agent_addCopilotHint": "For GitHub Copilot agent mode in VS Code.",
-    "agent_manualDesc": "For terminal tools, or to add every app on this computer at once."
+    "agent_manualDesc": "For terminal tools, or to add every app on this computer at once.",
+    "agent_desktopTitle": "Connect with one click",
+    "agent_desktopDesc": "Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.",
+    "agent_desktopButton": "Find and connect agent apps",
+    "agent_desktopScanning": "Looking for apps…",
+    "agent_desktopNoNode": "Node.js isn't installed, so only the Claude extension below works. Install Node.js 18 or later and try again to connect the other apps.",
+    "agent_desktopNone": "No agent apps found on this computer. Install one and try again.",
+    "agent_desktopRestart": "Quit and reopen the apps above to finish connecting.",
+    "agent_resultAdded": "Added",
+    "agent_resultUpdated": "Updated (was already added)",
+    "agent_resultFailed": "Couldn't change its settings file",
+    "agent_addEachTitle": "Or add to one app"
 }

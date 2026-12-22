@@ -2887,4 +2887,37 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_manualDesc => '터미널 도구를 쓰거나, 이 컴퓨터의 모든 앱에 한 번에 추가할 때 쓰세요.';
+
+  @override
+  String get agent_desktopTitle => '버튼 한 번으로 연결';
+
+  @override
+  String get agent_desktopDesc => '이 PC의 Claude·Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.';
+
+  @override
+  String get agent_desktopButton => '에이전트 앱 찾아서 연결';
+
+  @override
+  String get agent_desktopScanning => '앱을 찾는 중…';
+
+  @override
+  String get agent_desktopNoNode => 'Node.js가 없어 아래 Claude 확장만 쓸 수 있어요. 다른 앱도 연결하려면 Node.js 18 이상을 설치하고 다시 눌러 주세요.';
+
+  @override
+  String get agent_desktopNone => '이 PC에서 에이전트 앱을 찾지 못했어요. 앱을 설치한 뒤 다시 눌러 주세요.';
+
+  @override
+  String get agent_desktopRestart => '위 앱을 완전히 종료했다가 다시 열면 연결됩니다.';
+
+  @override
+  String get agent_resultAdded => '추가함';
+
+  @override
+  String get agent_resultUpdated => '갱신함(이미 추가돼 있었음)';
+
+  @override
+  String get agent_resultFailed => '설정 파일을 고치지 못했어요';
+
+  @override
+  String get agent_addEachTitle => '또는 앱 하나씩 추가';
 }

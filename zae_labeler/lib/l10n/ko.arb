@@ -883,5 +883,16 @@
     "agent_addClaudeHint": "받은 파일을 열고 설치를 누르세요. 다른 설치는 필요 없어요.",
     "agent_addAppHint": "Cursor가 열리고 추가할지 묻습니다.",
     "agent_addCopilotHint": "VS Code의 GitHub Copilot 에이전트 모드용이에요.",
-    "agent_manualDesc": "터미널 도구를 쓰거나, 이 컴퓨터의 모든 앱에 한 번에 추가할 때 쓰세요."
+    "agent_manualDesc": "터미널 도구를 쓰거나, 이 컴퓨터의 모든 앱에 한 번에 추가할 때 쓰세요.",
+    "agent_desktopTitle": "버튼 한 번으로 연결",
+    "agent_desktopDesc": "이 PC의 Claude·Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.",
+    "agent_desktopButton": "에이전트 앱 찾아서 연결",
+    "agent_desktopScanning": "앱을 찾는 중…",
+    "agent_desktopNoNode": "Node.js가 없어 아래 Claude 확장만 쓸 수 있어요. 다른 앱도 연결하려면 Node.js 18 이상을 설치하고 다시 눌러 주세요.",
+    "agent_desktopNone": "이 PC에서 에이전트 앱을 찾지 못했어요. 앱을 설치한 뒤 다시 눌러 주세요.",
+    "agent_desktopRestart": "위 앱을 완전히 종료했다가 다시 열면 연결됩니다.",
+    "agent_resultAdded": "추가함",
+    "agent_resultUpdated": "갱신함(이미 추가돼 있었음)",
+    "agent_resultFailed": "설정 파일을 고치지 못했어요",
+    "agent_addEachTitle": "또는 앱 하나씩 추가"
 }

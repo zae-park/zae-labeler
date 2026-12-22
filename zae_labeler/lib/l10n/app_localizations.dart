@@ -5287,6 +5287,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'For terminal tools, or to add every app on this computer at once.'**
   String get agent_manualDesc;
+
+  /// No description provided for @agent_desktopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with one click'**
+  String get agent_desktopTitle;
+
+  /// No description provided for @agent_desktopDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.'**
+  String get agent_desktopDesc;
+
+  /// No description provided for @agent_desktopButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and connect agent apps'**
+  String get agent_desktopButton;
+
+  /// No description provided for @agent_desktopScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for apps…'**
+  String get agent_desktopScanning;
+
+  /// No description provided for @agent_desktopNoNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Node.js isn\'t installed, so only the Claude extension below works. Install Node.js 18 or later and try again to connect the other apps.'**
+  String get agent_desktopNoNode;
+
+  /// No description provided for @agent_desktopNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No agent apps found on this computer. Install one and try again.'**
+  String get agent_desktopNone;
+
+  /// No description provided for @agent_desktopRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit and reopen the apps above to finish connecting.'**
+  String get agent_desktopRestart;
+
+  /// No description provided for @agent_resultAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get agent_resultAdded;
+
+  /// No description provided for @agent_resultUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated (was already added)'**
+  String get agent_resultUpdated;
+
+  /// No description provided for @agent_resultFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change its settings file'**
+  String get agent_resultFailed;
+
+  /// No description provided for @agent_addEachTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Or add to one app'**
+  String get agent_addEachTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

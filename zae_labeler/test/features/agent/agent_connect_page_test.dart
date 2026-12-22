@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +16,7 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/features/agent/bridge/agent_bridge_transport.dart';
 import 'package:zae_labeler/src/features/agent/logic/agent_install.dart';
 import 'package:zae_labeler/src/features/agent/providers/agent_bridge_provider.dart';
+import 'package:zae_labeler/src/features/agent/setup/agent_setup.dart';
 import 'package:zae_labeler/src/features/agent/ui/agent_connect_page.dart';
 import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
 
@@ -40,10 +42,35 @@ class _Transport implements AgentBridgeTransport {
   Future<(Uint8List, String)> downscaleImage(Uint8List bytes, String mimeType, {int maxSide = 1568}) async => (bytes, mimeType);
 }
 
+class _Setup implements AgentSetup {
+  bool node = true;
+  int runs = 0;
+  String? opened;
+  String? skill;
+  @override
+  Future<bool> hasNode() async => node;
+  @override
+  Future<List<AgentSetupResult>> run({required String packageUrl, required String skillMarkdown}) async {
+    runs++;
+    skill = skillMarkdown;
+    return const [
+      AgentSetupResult(id: 'claude-desktop', name: 'Claude', status: AgentSetupStatus.added),
+      AgentSetupResult(id: 'cursor', name: 'Cursor', status: AgentSetupStatus.updated),
+      AgentSetupResult(id: 'vscode', name: 'VS Code (GitHub Copilot)', status: AgentSetupStatus.notFound),
+    ];
+  }
+
+  @override
+  Future<bool> openClaudeExtension(String mcpbUrl) async {
+    opened = mcpbUrl;
+    return true;
+  }
+}
+
 void main() {
   setUp(() => AgentBridgeController.retryInterval = const Duration(milliseconds: 10));
 
-  Future<(ProviderContainer, _Transport)> pump(WidgetTester tester, {Map<String, Object> prefs = const {}}) async {
+  Future<(ProviderContainer, _Transport)> pump(WidgetTester tester, {Map<String, Object> prefs = const {}, AgentSetup? setup}) async {
     SharedPreferences.setMockInitialValues(prefs);
     final sp = await SharedPreferences.getInstance();
     final transport = _Transport();
@@ -53,6 +80,7 @@ void main() {
         localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
         sharedPreferencesProvider.overrideWithValue(sp),
         agentBridgeTransportProvider.overrideWithValue(transport),
+        agentSetupProvider.overrideWithValue(setup),
       ],
     );
     addTearDown(c.dispose);
@@ -114,6 +142,37 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('agent-with-skill')));
     await tester.pumpAndSettle();
     expect(find.text(install.claudeCodeCommand), findsOneWidget);
+  });
+
+  testWidgets('웹에서는 자동 연결 버튼이 없다', (tester) async {
+    await pump(tester, prefs: {AgentBridgeController.prefKey: false});
+    expect(find.byKey(const ValueKey('agent-desktop-setup')), findsNothing);
+  });
+
+  testWidgets('데스크톱: 버튼 한 번으로 찾은 앱에 등록하고 결과를 보여 준다', (tester) async {
+    final setup = _Setup();
+    await pump(tester, prefs: {AgentBridgeController.prefKey: false}, setup: setup);
+    await tester.tap(find.byKey(const ValueKey('agent-desktop-setup')));
+    await tester.pumpAndSettle();
+    expect(setup.runs, 1);
+    expect(setup.skill, contains('name: zae-labeler'));
+    expect(find.byKey(const ValueKey('agent-result-claude-desktop')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-result-cursor')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-result-vscode')), findsNothing, reason: '설치 안 된 앱은 숨김');
+    expect(find.text('Quit and reopen the apps above to finish connecting.'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('agent-add-claude')));
+    await tester.pumpAndSettle();
+    expect(setup.opened, 'https://example.test/agent/zae-labeler.mcpb', reason: '앱이 직접 받아서 연다');
+  }, skip: kIsWeb); // 데스크톱 전용(지침 파일을 앱 자산에서 읽음)
+
+  testWidgets('데스크톱: Node.js가 없으면 등록하지 않고 안내한다', (tester) async {
+    final setup = _Setup()..node = false;
+    await pump(tester, prefs: {AgentBridgeController.prefKey: false}, setup: setup);
+    await tester.tap(find.byKey(const ValueKey('agent-desktop-setup')));
+    await tester.pumpAndSettle();
+    expect(setup.runs, 0);
+    expect(find.byKey(const ValueKey('agent-desktop-no-node')), findsOneWidget);
   });
 
   testWidgets('앱 바 버튼은 창으로 열고 닫는다', (tester) async {

@@ -6,11 +6,14 @@
 //   GET  /hello   브릿지가 떠 있는지 확인(포트 47821~47830 중 첫 번째)
 //   GET  /events  SSE. 에이전트가 도구를 부르면 `call` 이벤트로 받습니다.
 //   POST /respond 도구 결과를 돌려줍니다.
-// 웹이 아닌 플랫폼은 아직 지원하지 않습니다(스텁).
+// 데스크톱 앱은 dart:io로 같은 주소에 붙습니다(모바일은 지원 안 함).
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'agent_bridge_transport_stub.dart' if (dart.library.js_interop) 'agent_bridge_transport_web.dart' as impl;
+import 'agent_bridge_transport_stub.dart'
+    if (dart.library.js_interop) 'agent_bridge_transport_web.dart'
+    if (dart.library.io) 'agent_bridge_transport_io.dart'
+    as impl;
 
 /// 브릿지가 쓰는 포트 범위(브릿지 쪽과 같아야 함).
 const int bridgeFirstPort = 47821;
