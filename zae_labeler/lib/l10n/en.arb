@@ -1917,18 +1917,18 @@
     "agent_stepAskDone": "Your agent is working",
     "agent_allDone": "All set",
     "agent_stepPermissionAsk": "Press Allow when the browser asks",
-    "splash_featClassify": "Classification",
-    "splash_featBox": "Bounding boxes",
-    "splash_featSeg": "Segmentation",
-    "splash_featAgent": "AI agents",
+    "splash_featClassify": "Tag images",
+    "splash_featBox": "Draw boxes around objects",
+    "splash_featSeg": "Paint regions",
+    "splash_featAgent": "AI auto-labeling",
     "splash_or": "or",
     "splash_subline": "Images, time series and JSON — your data stays on your device.",
-    "splash_featPolygon": "Polygons",
-    "splash_featKeypoint": "Keypoints",
-    "splash_featTimeseries": "Time-series ranges",
-    "splash_featCollab": "Collaboration",
-    "splash_featReview": "Review & agreement",
-    "splash_featExport": "COCO·YOLO export",
+    "splash_featPolygon": "Outline shapes",
+    "splash_featKeypoint": "Mark points (landmarks)",
+    "splash_featTimeseries": "Mark ranges on graphs",
+    "splash_featCollab": "Label together",
+    "splash_featReview": "Review & compare",
+    "splash_featExport": "COCO/YOLO format support",
     "common_clear": "Clear",
     "projectList_statProjects": "projects",
     "projectList_statActive": "in progress",
@@ -1937,6 +1937,62 @@
         "placeholders": {
             "percent": {
                 "type": "int"
+            }
+        }
+    },
+    "data_acceptsTitle": "Data {kind} can open",
+    "@data_acceptsTitle": {
+        "placeholders": {
+            "kind": {
+                "type": "String"
+            }
+        }
+    },
+    "data_skippedByFormat": "Skipped {count} files that {kind} can't open.",
+    "@data_skippedByFormat": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "kind": {
+                "type": "String"
+            }
+        }
+    },
+    "data_incompatible": "{count} items can't be opened in {kind}.",
+    "@data_incompatible": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "kind": {
+                "type": "String"
+            }
+        }
+    },
+    "data_removeIncompatible": "Remove them",
+    "data_removedIncompatible": "Removed {count} items.",
+    "@data_removedIncompatible": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "data_incompatibleRow": "Can't be opened in this labeling type",
+    "labeling_incompatibleTitle": "{kind} can't open this file",
+    "@labeling_incompatibleTitle": {
+        "placeholders": {
+            "kind": {
+                "type": "String"
+            }
+        }
+    },
+    "labeling_incompatibleBody": "{type} files can't be labeled here. Remove them in project settings, or skip to the next item.",
+    "@labeling_incompatibleBody": {
+        "placeholders": {
+            "type": {
+                "type": "String"
             }
         }
     }

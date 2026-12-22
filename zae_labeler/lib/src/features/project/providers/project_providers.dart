@@ -11,6 +11,7 @@ import '../../../platform_helpers/drop/file_drop.dart';
 import '../../../platform_helpers/folder/folder_access.dart';
 import '../../../core/models/data/file_type.dart';
 import '../../../core/models/data/data_info.dart';
+import '../../../core/models/label/data_compatibility.dart';
 import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
 import '../../../core/models/project/project_review.dart';
@@ -171,13 +172,23 @@ class ProjectEditorState {
   /// 마지막 편집이 검증/저장에 실패한 이유(성공하면 null).
   final String? error;
 
-  const ProjectEditorState({required this.project, required this.isEditing, this.isBusy = false, this.error});
+  /// 마지막으로 데이터를 넣을 때 이 라벨링 종류에 맞지 않아 건너뛴 파일 수.
+  final int skippedByFormat;
 
-  ProjectEditorState copyWith({Project? project, bool? isBusy, String? error, bool clearError = false}) => ProjectEditorState(
+  const ProjectEditorState({required this.project, required this.isEditing, this.isBusy = false, this.error, this.skippedByFormat = 0});
+
+  /// 지금 들어 있는 데이터 중 이 라벨링 종류에서 열 수 없는 것.
+  List<DataInfo> get incompatibleData => [
+    for (final d in project.dataInfos)
+      if (!project.mode.accepts(d)) d,
+  ];
+
+  ProjectEditorState copyWith({Project? project, bool? isBusy, String? error, bool clearError = false, int? skippedByFormat}) => ProjectEditorState(
     project: project ?? this.project,
     isEditing: isEditing,
     isBusy: isBusy ?? this.isBusy,
     error: clearError ? null : (error ?? this.error),
+    skippedByFormat: skippedByFormat ?? this.skippedByFormat,
   );
 }
 
@@ -342,9 +353,36 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     }
   }
 
-  Future<bool> addDataInfos(List<DataInfo> infos) async {
-    if (infos.isEmpty) return true;
-    return _apply((p) => _editor.addDataInfos(p, infos));
+  /// 데이터를 추가합니다. 이 라벨링 종류에서 열 수 없는 형식은 건너뛰고 그 수를 [ProjectEditorState.skippedByFormat]에 남깁니다.
+  Future<bool> addDataInfos(List<DataInfo> infos) async => await _addAccepted(infos) >= 0;
+
+  /// 추가한 개수(저장 실패면 -1).
+  Future<int> _addAccepted(List<DataInfo> infos) async {
+    final mode = state.project.mode;
+    final ok = [
+      for (final d in infos)
+        if (mode.accepts(d)) d,
+    ];
+    state = state.copyWith(skippedByFormat: infos.length - ok.length);
+    if (ok.isEmpty) return 0;
+    return await _apply((p) => _editor.addDataInfos(p, ok)) ? ok.length : -1;
+  }
+
+  /// 이 라벨링 종류에서 열 수 없는 데이터를 모두 뺍니다. 뺀 개수.
+  Future<int> removeIncompatibleData() async {
+    final bad = {for (final d in state.incompatibleData) d.id};
+    if (bad.isEmpty) return 0;
+    final next = [
+      for (final d in state.project.dataInfos)
+        if (!bad.contains(d.id)) d,
+    ];
+    if (!await _apply((p) => _editor.setDataInfos(p, next))) return 0;
+    try {
+      await ref.read(localFileStoreProvider).deleteAll(bad.toList());
+    } catch (e) {
+      debugPrint('⚠️ 로컬 데이터 파일 삭제 실패: $e');
+    }
+    return bad.length;
   }
 
   Future<bool> removeDataInfoAt(int index) async {
@@ -370,7 +408,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       final folder = await ref.read(folderAccessProvider).pickFolder();
       if (folder == null) return 0;
       final infos = _folderInfos(folder, {for (final d in state.project.dataInfos) d.filePath});
-      return await addDataInfos(infos) ? infos.length : 0;
+      return (await _addAccepted(infos)).clamp(0, infos.length);
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
     }
@@ -401,7 +439,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
         if (folder != null) infos.addAll(_folderInfos(folder, existing));
       }
       if (infos.isEmpty) return 0;
-      return await addDataInfos(infos) ? infos.length : 0;
+      return (await _addAccepted(infos)).clamp(0, infos.length);
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
     }
@@ -420,7 +458,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       final name = last ?? uri.host; // pathSegments는 이미 디코딩된 값
       infos.add(DataInfo.create(fileName: name, filePath: url, mimeType: _mimeOf(name)));
     }
-    return await addDataInfos(infos) ? infos.length : 0;
+    return (await _addAccepted(infos)).clamp(0, infos.length);
   }
 
   static String? _mimeOf(String name) {
@@ -502,7 +540,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   Future<void> pickAndAddDataInfos() async {
     state = state.copyWith(isBusy: true);
     try {
-      final infos = await ref.read(dataInfoPickerProvider).pick();
+      final infos = await ref.read(dataInfoPickerProvider).pick(extensions: state.project.mode.acceptedExtensions);
       if (infos.isEmpty) {
         debugPrint('⚠️ picker returned empty. check factory wiring / upload / permissions');
         return;

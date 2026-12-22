@@ -7,6 +7,11 @@ import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
+import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart';
+
+import '../../../../project/ui/widgets/mode_icon.dart';
 
 import '../../../../review/ui/review_mark_button.dart';
 import '../../../../settings/providers/labeling_prefs_provider.dart';
@@ -88,9 +93,58 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         final scheme = Theme.of(context).colorScheme;
         final light = Theme.of(context).brightness == Brightness.light;
         // 뷰어는 옅은 회색 바탕 위에 두어 이미지 가장자리가 드러나게 합니다.
+        final incompatible = _isIncompatible(vm);
+        final inner = incompatible
+            ? _IncompatibleItem(vm: vm)
+            : animatesNavigation
+            ? SlideSwitcher(index: vm.currentIndex, child: buildViewer(context, vm))
+            : ClipRect(child: buildViewer(context, vm));
+        final showHint = !incompatible && zoomable && vm.currentData.fileType == FileType.image;
+        final loc = AppLocalizations.of(context)!;
         final viewer = ColoredBox(
           color: light ? scheme.surfaceContainer : scheme.surfaceContainerLowest,
-          child: animatesNavigation ? SlideSwitcher(index: vm.currentIndex, child: buildViewer(context, vm)) : ClipRect(child: buildViewer(context, vm)),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: Padding(
+                  padding: EdgeInsets.all(compact ? 6 : 14),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: light ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest,
+                      borderRadius: BorderRadius.circular(16),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: light ? 0.06 : 0.3),
+                          blurRadius: 18,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: ClipRRect(borderRadius: BorderRadius.circular(16), child: inner),
+                  ),
+                ),
+              ),
+              if (showHint)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  bottom: compact ? 14 : 24,
+                  child: IgnorePointer(
+                    child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(999)),
+                        child: Text(
+                          isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
+                          key: const Key('viewer-input-hint'),
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         );
         final panelColor = light ? scheme.surfaceContainerLowest : scheme.surface;
         final panel = _buildPanel(context, vm, wide: wide);
@@ -168,18 +222,13 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (wide) ...[Text(loc.labeling_classes, style: theme.textTheme.titleSmall), const SizedBox(height: 12)],
+        if (wide) ...[
+          _TaskHeader(vm: vm),
+          const SizedBox(height: 18),
+          Text(panelTitle(loc), style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          const SizedBox(height: 10),
+        ],
         buildModeSpecificUI(context, vm, wide: wide),
-        if (zoomable && vm.currentData.fileType == FileType.image)
-          Padding(
-            padding: const EdgeInsets.only(top: 8),
-            child: Text(
-              isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
-              key: const Key('viewer-input-hint'),
-              textAlign: wide ? TextAlign.start : TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
-          ),
         if (supportsAutoAdvance)
           Consumer(
             builder: (context, ref, _) => SwitchListTile(
@@ -235,6 +284,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       key: ValueKey('zoom-${vm.currentIndex}'),
       maxScale: 8,
       dragToPan: true,
+      showControls: !isTouchPlatform(context),
       onSwipe: (d) => d > 0 ? vm.moveNext() : vm.movePrevious(),
       child: SizedBox.expand(child: viewer),
     );
@@ -363,6 +413,18 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
 
   Widget buildModeSpecificUI(BuildContext context, T vm, {required bool wide});
 
+  /// 넓은 화면 패널에서 모드별 UI 위에 붙는 제목.
+  String panelTitle(AppLocalizations loc) => loc.labeling_classes;
+
+  /// 지금 항목이 이 라벨링 종류에서 열 수 없는 형식인지(예: 키포인트 프로젝트의 .md 파일).
+  bool _isIncompatible(T vm) {
+    if (vm.isRenderPending || vm.totalCount == 0) return false;
+    final mode = vm.project.mode;
+    final t = vm.currentData.fileType;
+    if (t != FileType.unsupported) return !mode.acceptsFileType(t);
+    return !mode.accepts(vm.currentData.dataInfo);
+  }
+
   /// 숫자 키(1~9 → index 0~8) 입력 처리
   void handleNumericKeyInput(T vm, int index);
 
@@ -487,6 +549,127 @@ class _CompactProgress extends StatelessWidget {
               child: LinearProgressIndicator(value: vm.completeCount / total, minHeight: 4, color: colors.complete, backgroundColor: colors.incomplete),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 넓은 화면 패널 맨 위: 무슨 라벨링인지, 어떻게 고르는지, 이 항목의 상태.
+class _TaskHeader extends StatelessWidget {
+  final LabelingViewModel vm;
+  const _TaskHeader({required this.vm});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final mode = vm.project.mode;
+    final t = mode.taxonomy;
+    final hint = switch (t.kind) {
+      LabelKind.item || LabelKind.pair => switch (t.classes) {
+        ClassCardinality.exclusive => l.taxo_classes_exclusive_hint,
+        ClassCardinality.multiLabel => l.taxo_classes_multiLabel_hint,
+        ClassCardinality.binary => l.taxo_classes_binary_hint,
+      },
+      _ => kindDesc(l, t.kind),
+    };
+    final colors = StatusColors.of(context);
+    final status = vm.totalCount == 0 ? LabelStatus.incomplete : vm.statusAt(vm.currentIndex);
+    final (Color c, IconData icon, String text) = switch (status) {
+      LabelStatus.complete => (colors.complete, Icons.check_circle_rounded, l.status_complete),
+      LabelStatus.warning => (colors.warning, Icons.error_outline_rounded, l.status_warning),
+      LabelStatus.incomplete => (scheme.onSurfaceVariant, Icons.radio_button_unchecked_rounded, l.status_incomplete),
+    };
+    return Container(
+      key: const Key('task-header'),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [scheme.primaryContainer.withValues(alpha: 0.7), scheme.primaryContainer.withValues(alpha: 0.25)],
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ModeIconBox(mode: mode, size: 34),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(kindLabel(l, t.kind), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+              ),
+              AnimatedSwitcher(
+                duration: const Duration(milliseconds: 200),
+                child: Container(
+                  key: ValueKey(status),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(icon, size: 14, color: c),
+                      const SizedBox(width: 4),
+                      Text(
+                        text,
+                        style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(hint, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.4)),
+        ],
+      ),
+    );
+  }
+}
+
+/// 이 라벨링 종류에서 열 수 없는 형식의 항목 자리.
+class _IncompatibleItem extends StatelessWidget {
+  final LabelingViewModel vm;
+  const _IncompatibleItem({required this.vm});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final type = vm.currentData.fileType != FileType.unsupported ? vm.currentData.fileType : dataFileTypeOf(vm.currentData.dataInfo);
+    return Center(
+      key: const Key('incompatible-item'),
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 64,
+                height: 64,
+                decoration: BoxDecoration(color: scheme.errorContainer, shape: BoxShape.circle),
+                child: Icon(fileTypeIcon(type), size: 30, color: scheme.onErrorContainer),
+              ),
+              const SizedBox(height: 14),
+              Text(l.labeling_incompatibleTitle(kindLabel(l, vm.project.mode.taxonomy.kind)), textAlign: TextAlign.center, style: theme.textTheme.titleMedium),
+              const SizedBox(height: 6),
+              Text(
+                l.labeling_incompatibleBody(fileTypeName(l, type)),
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 16),
+              if (vm.hasNext) FilledButton.tonalIcon(onPressed: vm.moveNext, icon: const Icon(Icons.skip_next_rounded), label: Text(l.navigation_next)),
+            ],
+          ),
         ),
       ),
     );

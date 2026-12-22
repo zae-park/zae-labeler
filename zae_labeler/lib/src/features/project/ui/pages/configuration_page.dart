@@ -9,6 +9,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/data/file_type.dart';
+import '../../../../core/models/label/data_compatibility.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../../core/di/providers.dart';
@@ -355,8 +356,9 @@ class _BasicsSectionState extends State<_BasicsSection> {
                           child: _ModeCard(
                             key: ValueKey('kind-${kind.name}'),
                             icon: kind == current ? state.project.mode.icon : kind.modes.first.icon,
-                            title: _kindLabel(l, kind),
-                            description: _kindDesc(l, kind),
+                            title: kindLabel(l, kind),
+                            description: kindDesc(l, kind),
+                            formats: kind.modes.first.acceptedFileTypes,
                             selected: kind == current,
                             onTap: collapsed
                                 ? () => setState(() => _showAllModes = true)
@@ -368,6 +370,7 @@ class _BasicsSectionState extends State<_BasicsSection> {
                   const SizedBox(height: 12),
                 ],
                 _CardinalityPicker(mode: state.project.mode, onChanged: (c) => _changeMode(context, modeFor(state.project.mode.taxonomy.kind, c))),
+                IncompatibleDataNotice(state: state, editor: editor),
               ],
             );
           },
@@ -391,28 +394,6 @@ String _groupLabel(AppLocalizations l, LabelTarget t) => switch (t) {
   LabelTarget.item || LabelTarget.pair => l.taxo_group_item,
   LabelTarget.region => l.taxo_group_region,
   LabelTarget.span => l.taxo_group_span,
-};
-
-String _kindLabel(AppLocalizations l, LabelKind k) => switch (k) {
-  LabelKind.item => l.taxo_kind_item,
-  LabelKind.pair => l.taxo_kind_pair,
-  LabelKind.mask => l.taxo_kind_mask,
-  LabelKind.box => l.taxo_kind_box,
-  LabelKind.polygon => l.taxo_kind_polygon,
-  LabelKind.point => l.taxo_kind_point,
-  LabelKind.textSpan => l.taxo_kind_textSpan,
-  LabelKind.timeSpan => l.taxo_kind_timeSpan,
-};
-
-String _kindDesc(AppLocalizations l, LabelKind k) => switch (k) {
-  LabelKind.item => l.taxo_kind_item_desc,
-  LabelKind.pair => l.taxo_kind_pair_desc,
-  LabelKind.mask => l.taxo_kind_mask_desc,
-  LabelKind.box => l.taxo_kind_box_desc,
-  LabelKind.polygon => l.taxo_kind_polygon_desc,
-  LabelKind.point => l.taxo_kind_point_desc,
-  LabelKind.textSpan => l.taxo_kind_textSpan_desc,
-  LabelKind.timeSpan => l.taxo_kind_timeSpan_desc,
 };
 
 String cardinalityLabel(AppLocalizations l, ClassCardinality c) => switch (c) {
@@ -472,10 +453,19 @@ class _ModeCard extends StatelessWidget {
   final IconData icon;
   final String title;
   final String description;
+  final List<FileType> formats;
   final bool selected;
   final VoidCallback onTap;
 
-  const _ModeCard({super.key, required this.icon, required this.title, required this.description, required this.selected, required this.onTap});
+  const _ModeCard({
+    super.key,
+    required this.icon,
+    required this.title,
+    required this.description,
+    required this.formats,
+    required this.selected,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -507,6 +497,25 @@ class _ModeCard extends StatelessWidget {
                       Text(title, style: theme.textTheme.titleSmall?.copyWith(color: selected ? scheme.onPrimaryContainer : null)),
                       const SizedBox(height: 4),
                       Text(description, style: theme.textTheme.bodySmall?.copyWith(color: selected ? scheme.onPrimaryContainer : scheme.onSurfaceVariant)),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 4,
+                        children: [
+                          for (final f in formats)
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(fileTypeIcon(f), size: 14, color: selected ? scheme.onPrimaryContainer : scheme.primary),
+                                const SizedBox(width: 4),
+                                Text(
+                                  fileTypeName(context.l10n, f),
+                                  style: theme.textTheme.labelSmall?.copyWith(color: selected ? scheme.onPrimaryContainer : scheme.onSurfaceVariant),
+                                ),
+                              ],
+                            ),
+                        ],
+                      ),
                     ],
                   ),
                 ),
@@ -895,23 +904,9 @@ class _DataSection extends ConsumerWidget {
     return Icons.save_outlined;
   }
 
-  static FileType typeOf(DataInfo d) => FileTypeX.fromFilename(d.fileName);
-
-  static IconData iconOf(FileType t) => switch (t) {
-    FileType.image => Icons.image_outlined,
-    FileType.series => Icons.show_chart_rounded,
-    FileType.object => Icons.data_object_rounded,
-    FileType.text => Icons.notes_rounded,
-    FileType.unsupported => Icons.insert_drive_file_outlined,
-  };
-
-  static String nameOf(AppLocalizations l, FileType t) => switch (t) {
-    FileType.image => l.fileType_image,
-    FileType.series => l.fileType_series,
-    FileType.object => l.fileType_object,
-    FileType.text => l.fileType_text,
-    FileType.unsupported => l.fileType_other,
-  };
+  static FileType typeOf(DataInfo d) => dataFileTypeOf(d);
+  static IconData iconOf(FileType t) => fileTypeIcon(t);
+  static String nameOf(AppLocalizations l, FileType t) => fileTypeName(l, t);
 
   Future<void> _confirmClear(BuildContext context) async {
     final l = context.l10n;
@@ -1029,6 +1024,15 @@ class _DataSection extends ConsumerWidget {
           ],
         ),
         const SizedBox(height: 16),
+        AcceptedFormats(mode: state.project.mode),
+        if (state.skippedByFormat > 0)
+          _Notice(
+            key: const ValueKey('skipped-notice'),
+            icon: Icons.filter_alt_off_outlined,
+            text: l.data_skippedByFormat(state.skippedByFormat, kindLabel(l, state.project.mode.taxonomy.kind)),
+          ),
+        IncompatibleDataNotice(state: state, editor: editor),
+        const SizedBox(height: 12),
         if (infos.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24),
@@ -1067,26 +1071,147 @@ class _DataSection extends ConsumerWidget {
             child: ListView.builder(
               shrinkWrap: true,
               itemCount: infos.length,
-              itemBuilder: (context, i) => ListTile(
-                dense: true,
-                leading: Icon(iconOf(typeOf(infos[i]))),
-                title: Text(infos[i].fileName, overflow: TextOverflow.ellipsis),
-                trailing: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
-                    IconButton(
-                      tooltip: l.projectTile_delete,
-                      icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
-                      onPressed: () => editor.removeDataInfoAt(i),
-                    ),
-                  ],
-                ),
-              ),
+              itemBuilder: (context, i) {
+                final ok = state.project.mode.accepts(infos[i]);
+                return ListTile(
+                  dense: true,
+                  leading: Icon(iconOf(typeOf(infos[i])), color: ok ? null : theme.colorScheme.error),
+                  title: Text(infos[i].fileName, overflow: TextOverflow.ellipsis),
+                  subtitle: ok ? null : Text(l.data_incompatibleRow, style: TextStyle(color: theme.colorScheme.error)),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
+                      IconButton(
+                        tooltip: l.projectTile_delete,
+                        icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
+                        onPressed: () => editor.removeDataInfoAt(i),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
         ],
       ],
+    );
+  }
+}
+
+/// 이 라벨링 종류에서 쓸 수 있는 데이터 형식과 확장자.
+class AcceptedFormats extends StatelessWidget {
+  final LabelingMode mode;
+  const AcceptedFormats({super.key, required this.mode});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      key: const ValueKey('accepted-formats'),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.data_acceptsTitle(kindLabel(l, mode.taxonomy.kind)), style: theme.textTheme.labelLarge),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              for (final t in mode.acceptedFileTypes)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: scheme.surface,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: scheme.outlineVariant),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(fileTypeIcon(t), size: 16, color: scheme.primary),
+                      const SizedBox(width: 6),
+                      Text(fileTypeName(l, t), style: theme.textTheme.labelMedium),
+                      const SizedBox(width: 6),
+                      Text(
+                        (kExtensionsByType[t] ?? const []).map((e) => e.toUpperCase()).join(' · '),
+                        style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 지금 데이터 중 이 라벨링 종류에서 열 수 없는 것이 있으면 알리고, 한 번에 뺄 수 있게 합니다.
+class IncompatibleDataNotice extends StatelessWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+  const IncompatibleDataNotice({super.key, required this.state, required this.editor});
+
+  @override
+  Widget build(BuildContext context) {
+    final bad = state.incompatibleData;
+    if (bad.isEmpty) return const SizedBox.shrink();
+    final l = context.l10n;
+    return _Notice(
+      key: const ValueKey('incompatible-notice'),
+      icon: Icons.warning_amber_rounded,
+      error: true,
+      text: l.data_incompatible(bad.length, kindLabel(l, state.project.mode.taxonomy.kind)),
+      action: TextButton(
+        key: const ValueKey('remove-incompatible'),
+        onPressed: state.isBusy
+            ? null
+            : () async {
+                final n = await editor.removeIncompatibleData();
+                if (n > 0 && context.mounted) GlobalAlertManager.show(context, l.data_removedIncompatible(n), type: AlertType.success);
+              },
+        child: Text(l.data_removeIncompatible),
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final bool error;
+  final Widget? action;
+  const _Notice({super.key, required this.icon, required this.text, this.error = false, this.action});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final fg = error ? scheme.onErrorContainer : scheme.onSecondaryContainer;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+        decoration: BoxDecoration(
+          color: error ? scheme.errorContainer.withValues(alpha: 0.6) : scheme.secondaryContainer.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: fg),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: fg)),
+            ),
+            ?action,
+          ],
+        ),
+      ),
     );
   }
 }

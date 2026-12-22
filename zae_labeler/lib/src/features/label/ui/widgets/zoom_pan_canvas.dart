@@ -49,7 +49,19 @@ class ZoomPanCanvas extends StatefulWidget {
 
   final double maxScale;
 
-  const ZoomPanCanvas({super.key, required this.child, this.onShiftScroll, this.onMiddleClick, this.dragToPan = false, this.onSwipe, this.maxScale = 12});
+  /// 오른쪽 아래에 확대·축소·맞춤 버튼을 늘 보여 줍니다(없으면 확대했을 때만 배율 표시).
+  final bool showControls;
+
+  const ZoomPanCanvas({
+    super.key,
+    required this.child,
+    this.onShiftScroll,
+    this.onMiddleClick,
+    this.dragToPan = false,
+    this.onSwipe,
+    this.maxScale = 12,
+    this.showControls = false,
+  });
 
   /// 좌우 밀기로 인정하는 최소 가로 이동(픽셀).
   static const swipeDistance = 60.0;
@@ -294,7 +306,9 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                 ),
               ),
             ),
-            if (zoomed)
+            if (widget.showControls)
+              Positioned(right: 12, bottom: 12, child: _zoomControls(context, zoomed))
+            else if (zoomed)
               Positioned(
                 top: 8,
                 right: 8,
@@ -322,6 +336,41 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
           ],
         );
       },
+    );
+  }
+
+  Widget _zoomControls(BuildContext context, bool zoomed) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final center = Offset(_viewport.width / 2, _viewport.height / 2);
+    Widget btn(Key key, IconData icon, String tip, VoidCallback? onTap) =>
+        IconButton(key: key, tooltip: tip, visualDensity: VisualDensity.compact, iconSize: 18, onPressed: onTap, icon: Icon(icon));
+    final l = MaterialLocalizations.of(context);
+    return Material(
+      key: const Key('zoom-controls'),
+      color: scheme.surfaceContainerHighest.withValues(alpha: 0.88),
+      elevation: 2,
+      shadowColor: Colors.black26,
+      shape: const StadiumBorder(),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            btn(const Key('zoom-out'), Icons.remove_rounded, '−', zoomed ? () => zoomBy(1 / 1.25, center) : null),
+            SizedBox(
+              width: 46,
+              child: Text(
+                '${(scale * 100).round()}%',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.labelMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+              ),
+            ),
+            btn(const Key('zoom-in'), Icons.add_rounded, '+', scale < widget.maxScale - 0.01 ? () => zoomBy(1.25, center) : null),
+            if (zoomed) btn(const Key('zoom-reset'), Icons.fit_screen_outlined, l.expandedIconTapHint, reset),
+          ],
+        ),
+      ),
     );
   }
 }

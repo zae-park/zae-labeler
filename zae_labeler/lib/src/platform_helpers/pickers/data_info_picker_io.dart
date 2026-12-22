@@ -9,8 +9,13 @@ class PlatformDataInfoPicker implements DataInfoPicker {
   PlatformDataInfoPicker();
 
   @override
-  Future<List<DataInfo>> pick() async {
-    final res = await FilePicker.platform.pickFiles(allowMultiple: true);
+  Future<List<DataInfo>> pick({List<String>? extensions}) async {
+    final filtered = extensions != null && extensions.isNotEmpty;
+    final res = await FilePicker.platform.pickFiles(
+      allowMultiple: true,
+      type: filtered ? FileType.custom : FileType.any,
+      allowedExtensions: filtered ? extensions : null,
+    );
     if (res == null) return const [];
 
     final out = <DataInfo>[];

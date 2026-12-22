@@ -62,8 +62,7 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,8 +70,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +82,15 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('ko'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
 
   /// No description provided for @app_title.
   ///
@@ -348,11 +342,7 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(
-    Object complete,
-    Object warning,
-    Object incomplete,
-  );
+  String labeling_status_summary(Object complete, Object warning, Object incomplete);
 
   /// No description provided for @navigation_prev.
   ///
@@ -5535,25 +5525,25 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featClassify.
   ///
   /// In en, this message translates to:
-  /// **'Classification'**
+  /// **'Tag images'**
   String get splash_featClassify;
 
   /// No description provided for @splash_featBox.
   ///
   /// In en, this message translates to:
-  /// **'Bounding boxes'**
+  /// **'Draw boxes around objects'**
   String get splash_featBox;
 
   /// No description provided for @splash_featSeg.
   ///
   /// In en, this message translates to:
-  /// **'Segmentation'**
+  /// **'Paint regions'**
   String get splash_featSeg;
 
   /// No description provided for @splash_featAgent.
   ///
   /// In en, this message translates to:
-  /// **'AI agents'**
+  /// **'AI auto-labeling'**
   String get splash_featAgent;
 
   /// No description provided for @splash_or.
@@ -5571,37 +5561,37 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featPolygon.
   ///
   /// In en, this message translates to:
-  /// **'Polygons'**
+  /// **'Outline shapes'**
   String get splash_featPolygon;
 
   /// No description provided for @splash_featKeypoint.
   ///
   /// In en, this message translates to:
-  /// **'Keypoints'**
+  /// **'Mark points (landmarks)'**
   String get splash_featKeypoint;
 
   /// No description provided for @splash_featTimeseries.
   ///
   /// In en, this message translates to:
-  /// **'Time-series ranges'**
+  /// **'Mark ranges on graphs'**
   String get splash_featTimeseries;
 
   /// No description provided for @splash_featCollab.
   ///
   /// In en, this message translates to:
-  /// **'Collaboration'**
+  /// **'Label together'**
   String get splash_featCollab;
 
   /// No description provided for @splash_featReview.
   ///
   /// In en, this message translates to:
-  /// **'Review & agreement'**
+  /// **'Review & compare'**
   String get splash_featReview;
 
   /// No description provided for @splash_featExport.
   ///
   /// In en, this message translates to:
-  /// **'COCO·YOLO export'**
+  /// **'COCO/YOLO format support'**
   String get splash_featExport;
 
   /// No description provided for @common_clear.
@@ -5627,10 +5617,57 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'done ({percent}%)'**
   String projectList_statDone(int percent);
+
+  /// No description provided for @data_acceptsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data {kind} can open'**
+  String data_acceptsTitle(String kind);
+
+  /// No description provided for @data_skippedByFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped {count} files that {kind} can\'t open.'**
+  String data_skippedByFormat(int count, String kind);
+
+  /// No description provided for @data_incompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items can\'t be opened in {kind}.'**
+  String data_incompatible(int count, String kind);
+
+  /// No description provided for @data_removeIncompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove them'**
+  String get data_removeIncompatible;
+
+  /// No description provided for @data_removedIncompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} items.'**
+  String data_removedIncompatible(int count);
+
+  /// No description provided for @data_incompatibleRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be opened in this labeling type'**
+  String get data_incompatibleRow;
+
+  /// No description provided for @labeling_incompatibleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} can\'t open this file'**
+  String labeling_incompatibleTitle(String kind);
+
+  /// No description provided for @labeling_incompatibleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} files can\'t be labeled here. Remove them in project settings, or skip to the next item.'**
+  String labeling_incompatibleBody(String type);
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -5639,8 +5676,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
