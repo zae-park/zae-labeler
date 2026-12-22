@@ -62,7 +62,8 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,15 +84,19 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ko'),
+  ];
 
   /// No description provided for @app_title.
   ///
@@ -191,7 +197,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_title.
   ///
   /// In en, this message translates to:
-  /// **'Project List'**
+  /// **'Projects'**
   String get projectList_title;
 
   /// No description provided for @projectList_empty.
@@ -342,7 +348,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(Object complete, Object warning, Object incomplete);
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  );
 
   /// No description provided for @navigation_prev.
   ///
@@ -467,7 +477,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Classification (multi-label)'**
+  /// **'Classification (multiple)'**
   String get mode_multiClassification;
 
   /// No description provided for @mode_crossClassification.
@@ -485,7 +495,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_multiClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Segmentation (multi-class)'**
+  /// **'Segmentation (several classes)'**
   String get mode_multiClassSegmentation;
 
   /// No description provided for @projectList_loadFailed.
@@ -1145,13 +1155,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_desc_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick exactly one class for each item (multi-class).'**
+  /// **'Pick exactly one class for each item.'**
   String get mode_desc_singleClassification;
 
   /// No description provided for @mode_desc_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick any number of classes for each item (multi-label).'**
+  /// **'Pick any number of classes for each item.'**
   String get mode_desc_multiClassification;
 
   /// No description provided for @mode_desc_crossClassification.
@@ -1199,7 +1209,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_tagline.
   ///
   /// In en, this message translates to:
-  /// **'Label images, time series and JSON right in your browser.'**
+  /// **'Data labeling, right in your browser'**
   String get splash_tagline;
 
   /// No description provided for @splash_continueGuest.
@@ -4727,13 +4737,13 @@ abstract class AppLocalizations {
   /// No description provided for @taxo_classes_exclusive_hint.
   ///
   /// In en, this message translates to:
-  /// **'Exactly one class per label (multi-class).'**
+  /// **'Exactly one class per label.'**
   String get taxo_classes_exclusive_hint;
 
   /// No description provided for @taxo_classes_multiLabel_hint.
   ///
   /// In en, this message translates to:
-  /// **'Any number of classes at once (multi-label).'**
+  /// **'Any number of classes at once.'**
   String get taxo_classes_multiLabel_hint;
 
   /// No description provided for @taxo_classes_binary_hint.
@@ -5525,13 +5535,13 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featClassify.
   ///
   /// In en, this message translates to:
-  /// **'Classify'**
+  /// **'Classification'**
   String get splash_featClassify;
 
   /// No description provided for @splash_featBox.
   ///
   /// In en, this message translates to:
-  /// **'Boxes & polygons'**
+  /// **'Bounding boxes'**
   String get splash_featBox;
 
   /// No description provided for @splash_featSeg.
@@ -5551,9 +5561,76 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'or'**
   String get splash_or;
+
+  /// No description provided for @splash_subline.
+  ///
+  /// In en, this message translates to:
+  /// **'Images, time series and JSON — your data stays on your device.'**
+  String get splash_subline;
+
+  /// No description provided for @splash_featPolygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygons'**
+  String get splash_featPolygon;
+
+  /// No description provided for @splash_featKeypoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Keypoints'**
+  String get splash_featKeypoint;
+
+  /// No description provided for @splash_featTimeseries.
+  ///
+  /// In en, this message translates to:
+  /// **'Time-series ranges'**
+  String get splash_featTimeseries;
+
+  /// No description provided for @splash_featCollab.
+  ///
+  /// In en, this message translates to:
+  /// **'Collaboration'**
+  String get splash_featCollab;
+
+  /// No description provided for @splash_featReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & agreement'**
+  String get splash_featReview;
+
+  /// No description provided for @splash_featExport.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO·YOLO export'**
+  String get splash_featExport;
+
+  /// No description provided for @common_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get common_clear;
+
+  /// No description provided for @projectList_statProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'projects'**
+  String get projectList_statProjects;
+
+  /// No description provided for @projectList_statActive.
+  ///
+  /// In en, this message translates to:
+  /// **'in progress'**
+  String get projectList_statActive;
+
+  /// No description provided for @projectList_statDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done ({percent}%)'**
+  String projectList_statDone(int percent);
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -5562,7 +5639,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
