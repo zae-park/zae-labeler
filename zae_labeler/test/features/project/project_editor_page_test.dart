@@ -115,6 +115,28 @@ void main() {
       expect(infos[1].filePath, '/home/bob/data/y.csv');
     });
 
+    test('라벨링 종류에 맞지 않는 형식은 넣지 않고, 바꾼 뒤 남은 것은 한 번에 뺄 수 있다', () async {
+      final p = _existing().copyWith(mode: LabelingMode.keypoint, dataInfos: const []);
+      final e = editorFor(p);
+      await e.addDataInfos(const [
+        DataInfo(id: 'a', fileName: 'a.png', base64Content: 'data:image/png;base64,AA=='),
+        DataInfo(id: 'b', fileName: 'b.md', base64Content: 'data:text/markdown;base64,AA=='),
+        DataInfo(id: 'c', fileName: 'c.txt', base64Content: 'data:text/plain;base64,AA=='),
+      ]);
+      var st = c.read(projectEditorProvider(p));
+      expect(st.project.dataInfos.map((d) => d.id), ['a']);
+      expect(st.skippedByFormat, 2);
+
+      // 분류 프로젝트(모든 형식)에서 키포인트로 바꾸면 이미지가 아닌 것이 남음
+      final q = _existing();
+      final e2 = editorFor(q);
+      await e2.setLabelingMode(LabelingMode.keypoint);
+      st = c.read(projectEditorProvider(q));
+      expect(st.incompatibleData.map((d) => d.fileName), ['y.csv']);
+      expect(await e2.removeIncompatibleData(), 1);
+      expect(c.read(projectEditorProvider(q)).project.dataInfos.map((d) => d.fileName), ['x.png']);
+    });
+
     test('clearDataInfos: 데이터와 기기 파일을 모두 지움', () async {
       await files.put('d1', Uint8List(1));
       await files.put('d2', Uint8List(1));
@@ -320,5 +342,5 @@ class _Picker implements DataInfoPicker {
   final List<DataInfo> infos;
 
   @override
-  Future<List<DataInfo>> pick() async => infos;
+  Future<List<DataInfo>> pick({List<String>? extensions}) async => infos;
 }

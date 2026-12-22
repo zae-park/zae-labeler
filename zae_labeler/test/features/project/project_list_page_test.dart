@@ -140,7 +140,6 @@ void main() {
           ),
         );
 
-
     // 클래스 'cat'(Animals) + 파일 이름 scene_cat_01.jpg(Street)
     await tester.enterText(find.byKey(const ValueKey('project-search')), 'cat');
     await tester.pumpAndSettle();

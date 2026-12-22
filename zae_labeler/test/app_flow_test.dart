@@ -17,6 +17,7 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/label/ui/pages/sub_pages/classification_labeling_page.dart';
+import 'package:zae_labeler/src/features/label/ui/widgets/classification_label_selector.dart';
 import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
 import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
 import 'package:zae_labeler/src/features/project/ui/pages/project_list_page.dart';
@@ -82,7 +83,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
     await tester.pumpAndSettle();
     expect(find.textContaining('b.png'), findsOneWidget);
-    await tester.tap(find.widgetWithText(OutlinedButton, 'dog'));
+    await tester.tap(find.widgetWithText(LabelButton, 'dog'));
     await tester.pumpAndSettle();
 
     expect(storage.stored('p1', 'd1')?.label, 'cat');

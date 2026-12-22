@@ -170,4 +170,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(vm.isDisposed, isFalse);
   });
+
+  testWidgets('작업 안내 카드: 라벨링 종류·고르는 방법·이 항목 상태', (tester) async {
+    await pumpPage(tester, _project());
+    expect(find.byKey(const Key('task-header')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('task-header')), matching: find.text('Exactly one class per label.')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const Key('task-header')), matching: find.text('Done')), findsOneWidget);
+  });
+
+  testWidgets('키포인트 프로젝트에 섞인 텍스트 파일은 열지 않고 안내한다', (tester) async {
+    final project = Project(
+      id: 'p1',
+      name: 'Proj',
+      mode: LabelingMode.keypoint,
+      classes: const ['nose'],
+      dataInfos: const [
+        DataInfo(id: 'd0', fileName: 'notes.md', base64Content: 'data:text/markdown;base64,aGVsbG8='),
+        DataInfo(id: 'd1', fileName: 'more.md', base64Content: 'data:text/markdown;base64,aGVsbG8='),
+      ],
+    );
+    await pumpPage(tester, project);
+    expect(find.byKey(const Key('incompatible-item')), findsOneWidget);
+    expect(find.text('hello'), findsNothing, reason: '마크다운 내용을 보여 주지 않음');
+  });
 }

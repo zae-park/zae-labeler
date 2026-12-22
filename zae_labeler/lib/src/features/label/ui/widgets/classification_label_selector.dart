@@ -1,6 +1,11 @@
 // lib/src/features/label/ui/widgets/classification_label_selector.dart
 import 'package:material_ui/material_ui.dart';
 
+import 'segmentation_grid.dart' show segmentationColorFor;
+
+/// 클래스 순서에 따른 색(세그멘테이션·박스와 같은 색표)
+Color classColorFor(int index) => segmentationColorFor(index);
+
 /// 클래스 버튼 목록. 선택 여부와 토글 동작은 호출 측 VM이 제공합니다.
 /// 앞쪽 9개 버튼에는 숫자 단축키를 표시합니다. [vertical]이면 세로 목록(넓은 화면의 옆 패널).
 class ClassificationLabelSelector extends StatelessWidget {
@@ -21,6 +26,7 @@ class ClassificationLabelSelector extends StatelessWidget {
           isSelected: isSelected(classes[i]),
           onPressed: () => onToggle(classes[i]),
           expand: vertical,
+          color: classColorFor(i),
         ),
     ];
     if (vertical) {
@@ -33,7 +39,7 @@ class ClassificationLabelSelector extends StatelessWidget {
   }
 }
 
-/// 분류 라벨 버튼. 선택되면 강조(Filled), 아니면 외곽선. 단축키 숫자를 앞에 표시합니다.
+/// 분류 라벨 버튼: 클래스 색 점 · 이름 · 단축키. 고르면 클래스 색으로 채워지고 체크가 붙습니다.
 class LabelButton extends StatelessWidget {
   final String label;
   final String? shortcut;
@@ -41,47 +47,95 @@ class LabelButton extends StatelessWidget {
   final VoidCallback onPressed;
   final bool expand;
 
-  const LabelButton({super.key, required this.label, required this.isSelected, required this.onPressed, this.shortcut, this.expand = false});
+  /// 클래스 색(없으면 기본 강조색)
+  final Color? color;
+
+  const LabelButton({super.key, required this.label, required this.isSelected, required this.onPressed, this.shortcut, this.expand = false, this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = color ?? scheme.primary;
+    final dark = theme.brightness == Brightness.dark;
+    final bg = isSelected ? Color.alphaBlend(accent.withValues(alpha: dark ? 0.28 : 0.14), scheme.surface) : scheme.surface;
+    final border = isSelected ? accent : scheme.outlineVariant;
+    final name = Text(
+      label,
+      overflow: TextOverflow.ellipsis,
+      style: theme.textTheme.labelLarge?.copyWith(fontWeight: isSelected ? FontWeight.w700 : FontWeight.w500),
+    );
+    return Semantics(
+      button: true,
+      selected: isSelected,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 140),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(12),
+          border: Border.all(color: border, width: isSelected ? 1.6 : 1),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: onPressed,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(12, 11, 10, 11),
+              child: Row(
+                mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
+                children: [
+                  AnimatedContainer(
+                    duration: const Duration(milliseconds: 140),
+                    width: 12,
+                    height: 12,
+                    decoration: BoxDecoration(
+                      color: accent,
+                      shape: BoxShape.circle,
+                      boxShadow: isSelected ? [BoxShadow(color: accent.withValues(alpha: 0.45), blurRadius: 6)] : null,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  if (expand) Expanded(child: name) else Flexible(child: name),
+                  const SizedBox(width: 10),
+                  if (isSelected)
+                    Padding(
+                      padding: const EdgeInsets.only(right: 6),
+                      child: Icon(Icons.check_circle_rounded, size: 18, color: accent),
+                    ),
+                  if (shortcut != null) _KeyCap(shortcut!),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 키보드 키 모양 단축키 표시
+class _KeyCap extends StatelessWidget {
+  final String text;
+  const _KeyCap(this.text);
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final fg = isSelected ? scheme.onPrimary : scheme.primary;
-    final child = Row(
-      mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
-      children: [
-        if (shortcut != null) ...[
-          Container(
-            width: 20,
-            height: 20,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              border: Border.all(color: fg.withValues(alpha: 0.6)),
-              borderRadius: BorderRadius.circular(4),
-            ),
-            child: Text(
-              shortcut!,
-              style: TextStyle(fontSize: 11, color: fg, fontWeight: FontWeight.w600),
-            ),
-          ),
-          const SizedBox(width: 10),
-        ],
-        Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
-        if (expand) const Spacer(),
-        if (isSelected) ...[const SizedBox(width: 8), Icon(Icons.check_rounded, size: 18, color: fg)],
-      ],
+    return Container(
+      constraints: const BoxConstraints(minWidth: 20),
+      height: 20,
+      padding: const EdgeInsets.symmetric(horizontal: 5),
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerHigh,
+        borderRadius: BorderRadius.circular(5),
+        border: Border(bottom: BorderSide(color: scheme.outlineVariant, width: 2)),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: scheme.onSurfaceVariant),
+      ),
     );
-    const padding = EdgeInsets.symmetric(horizontal: 14, vertical: 12);
-    return isSelected
-        ? FilledButton(
-            onPressed: onPressed,
-            style: FilledButton.styleFrom(padding: padding),
-            child: child,
-          )
-        : OutlinedButton(
-            onPressed: onPressed,
-            style: OutlinedButton.styleFrom(padding: padding),
-            child: child,
-          );
   }
 }
