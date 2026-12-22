@@ -602,7 +602,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileType_other => '기타';
 
   @override
-  String get splash_tagline => '브라우저에서 바로 이미지·시계열·JSON을 라벨링하세요.';
+  String get splash_tagline => '설치 없이 브라우저에서 이미지·시계열·JSON을 라벨링하세요.';
 
   @override
   String get splash_continueGuest => '로그인 없이 시작';
@@ -3171,4 +3171,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_stepPermissionAsk => '브라우저가 물으면 허용을 누르세요';
+
+  @override
+  String get splash_featClassify => '분류';
+
+  @override
+  String get splash_featBox => '박스·폴리곤';
+
+  @override
+  String get splash_featSeg => '세그멘테이션';
+
+  @override
+  String get splash_featAgent => 'AI 에이전트';
+
+  @override
+  String get splash_or => '또는';
 }

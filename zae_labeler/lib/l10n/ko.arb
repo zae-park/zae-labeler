@@ -192,7 +192,7 @@
     "fileType_series": "시계열",
     "fileType_object": "JSON",
     "fileType_other": "기타",
-    "splash_tagline": "브라우저에서 바로 이미지·시계열·JSON을 라벨링하세요.",
+    "splash_tagline": "설치 없이 브라우저에서 이미지·시계열·JSON을 라벨링하세요.",
     "splash_continueGuest": "로그인 없이 시작",
     "splash_guestInfo": "로그인하지 않으면 프로젝트와 라벨이 이 브라우저에만 저장됩니다.",
     "splash_conflict": "{email}은(는) 다른 로그인 방법으로 가입되어 있습니다. 그 방법으로 먼저 로그인해 주세요.",
@@ -922,5 +922,10 @@
     "agent_stepAskTodo": "아래 문장을 에이전트에게 보내 보세요",
     "agent_stepAskDone": "에이전트가 작업을 시작했어요",
     "agent_allDone": "연결 완료",
-    "agent_stepPermissionAsk": "브라우저가 물으면 허용을 누르세요"
+    "agent_stepPermissionAsk": "브라우저가 물으면 허용을 누르세요",
+    "splash_featClassify": "분류",
+    "splash_featBox": "박스·폴리곤",
+    "splash_featSeg": "세그멘테이션",
+    "splash_featAgent": "AI 에이전트",
+    "splash_or": "또는"
 }

@@ -13,10 +13,10 @@ class AppTheme {
   static const seed = Color(0xFF4F46E5);
 
   /// 모서리 반경
-  static const radiusSm = 8.0;
-  static const radiusMd = 10.0;
-  static const radiusLg = 14.0;
-  static const radiusXl = 20.0;
+  static const radiusSm = 10.0;
+  static const radiusMd = 12.0;
+  static const radiusLg = 18.0;
+  static const radiusXl = 26.0;
 
   /// 앱 글꼴(Pretendard 수정본). 묶음에 없는 글자는 기본 대체 글꼴로 그립니다.
   static const fontFamily = 'ZaeSans';
@@ -35,16 +35,16 @@ class AppTheme {
         onPrimaryContainer: const Color(0xFF2B2785),
         secondaryContainer: const Color(0xFFEDEDF3),
         onSecondaryContainer: const Color(0xFF26262E),
-        surface: const Color(0xFFFAFAFB),
+        surface: const Color(0xFFF9F9FC),
         onSurface: const Color(0xFF17171C),
         onSurfaceVariant: const Color(0xFF5F5F6B),
         surfaceContainerLowest: Colors.white,
-        surfaceContainerLow: const Color(0xFFF6F6F8),
-        surfaceContainer: const Color(0xFFF1F1F4),
-        surfaceContainerHigh: const Color(0xFFEDEDF1),
-        surfaceContainerHighest: const Color(0xFFE6E6EB),
-        outline: const Color(0xFFC6C6CF),
-        outlineVariant: const Color(0xFFE4E4EA),
+        surfaceContainerLow: const Color(0xFFF5F5FA),
+        surfaceContainer: const Color(0xFFF0F0F6),
+        surfaceContainerHigh: const Color(0xFFEBEBF2),
+        surfaceContainerHighest: const Color(0xFFE4E4EC),
+        outline: const Color(0xFFC9C9D4),
+        outlineVariant: const Color(0xFFE8E8EF),
       );
     }
     return base.copyWith(
@@ -73,7 +73,9 @@ class AppTheme {
     final raised = light ? scheme.surfaceContainerLowest : scheme.surfaceContainer; // 카드·메뉴·대화상자 바탕
     RoundedRectangleBorder rounded(double r, {BorderSide side = BorderSide.none}) => RoundedRectangleBorder(borderRadius: BorderRadius.circular(r), side: side);
     final hairline = BorderSide(color: scheme.outlineVariant);
-    final shadow = Colors.black.withValues(alpha: light ? 0.08 : 0.4);
+    final shadow = (light ? const Color(0xFF2B2785) : Colors.black).withValues(alpha: light ? 0.08 : 0.4);
+    // 카드 테두리는 아주 옅게, 그림자로 띄웁니다.
+    final cardEdge = BorderSide(color: scheme.outlineVariant.withValues(alpha: light ? 0.7 : 1));
 
     OutlineInputBorder field([BorderSide side = BorderSide.none]) => OutlineInputBorder(borderRadius: BorderRadius.circular(radiusMd), borderSide: side);
     final inputs = InputDecorationTheme(
@@ -100,8 +102,8 @@ class AppTheme {
       padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 6)),
     );
     final buttonShape = WidgetStatePropertyAll<OutlinedBorder>(rounded(radiusMd));
-    const buttonSize = WidgetStatePropertyAll(Size(0, 40));
-    const buttonPadding = WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 16));
+    const buttonSize = WidgetStatePropertyAll(Size(0, 42));
+    const buttonPadding = WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 18));
     const buttonText = WidgetStatePropertyAll(TextStyle(fontFamily: fontFamily, fontWeight: FontWeight.w600, fontSize: 14, letterSpacing: -0.1));
 
     return ThemeData(
@@ -135,19 +137,21 @@ class AppTheme {
       appBarTheme: AppBarTheme(
         centerTitle: false,
         elevation: 0,
-        scrolledUnderElevation: 0,
+        // 딱딱한 밑줄 대신, 내용이 밑으로 지나갈 때만 옅은 그림자
+        scrolledUnderElevation: 3,
+        shadowColor: shadow,
         backgroundColor: scheme.surface,
         surfaceTintColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
         titleTextStyle: TextStyle(fontFamily: fontFamily, fontSize: 18, fontWeight: FontWeight.w700, color: scheme.onSurface, letterSpacing: -0.3),
-        shape: Border(bottom: hairline),
       ),
       cardTheme: CardThemeData(
-        elevation: 0,
+        elevation: light ? 1.5 : 0,
+        shadowColor: shadow,
         margin: EdgeInsets.zero,
         color: raised,
         surfaceTintColor: Colors.transparent,
-        shape: rounded(radiusLg, side: hairline),
+        shape: rounded(radiusLg, side: cardEdge),
       ),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1, space: 1),
       inputDecorationTheme: inputs,
@@ -176,7 +180,7 @@ class AppTheme {
         showDragHandle: true,
       ),
       chipTheme: ChipThemeData(
-        shape: rounded(radiusSm),
+        shape: const StadiumBorder(),
         side: BorderSide.none,
         backgroundColor: light ? scheme.surfaceContainer : scheme.surfaceContainerHigh,
         selectedColor: scheme.primaryContainer,
@@ -261,7 +265,7 @@ class AppTheme {
         textStyle: TextStyle(color: light ? Colors.white : const Color(0xFF17171C), fontSize: 12),
         waitDuration: const Duration(milliseconds: 400),
       ),
-      snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, shape: rounded(radiusMd)),
+      snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, shape: rounded(radiusLg)),
     );
   }
 }

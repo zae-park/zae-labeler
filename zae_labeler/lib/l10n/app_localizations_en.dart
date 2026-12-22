@@ -3300,4 +3300,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_stepPermissionAsk => 'Press Allow when the browser asks';
+
+  @override
+  String get splash_featClassify => 'Classify';
+
+  @override
+  String get splash_featBox => 'Boxes & polygons';
+
+  @override
+  String get splash_featSeg => 'Segmentation';
+
+  @override
+  String get splash_featAgent => 'AI agents';
+
+  @override
+  String get splash_or => 'or';
 }
