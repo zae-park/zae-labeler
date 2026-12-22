@@ -511,7 +511,7 @@
     },
     "agent_statusConnectedUnknown": "Connected",
     "agent_statusReplaced": "Another zae-labeler tab took over the connection.",
-    "agent_statusUnsupported": "Available in a desktop web browser (Chrome or Edge).",
+    "agent_statusUnsupported": "Use it on a computer: a desktop browser (Chrome, Edge) or the desktop app.",
     "agent_takeBack": "Use this tab",
     "agent_permissionHint": "The first time, the browser may ask to allow access to devices on your local network. Choose Allow — it only talks to the agent helper on this computer.",
     "agent_installTitle": "1. Add zae-labeler to your agent",
@@ -952,7 +952,7 @@
     "agent_heroOff": "Connection is off",
     "agent_heroOffDesc": "Turn it on to connect this tab to the agent app on this computer.",
     "agent_heroWaiting": "Waiting for your agent app",
-    "agent_heroWaitingDesc": "Add it to your agent app below, then reopen the app. It connects automatically.",
+    "agent_heroWaitingDesc": "Add zae-labeler to your agent app below. It connects automatically once the app is running.",
     "agent_heroConnectedDesc": "Ask your agent to label — results show up in Review as AI suggestions.",
     "agent_turnOn": "Turn on",
     "agent_turnOff": "Turn off",
@@ -1863,13 +1863,13 @@
     "agent_copilotDesc": "In VS Code, the GitHub Copilot chat in Agent mode uses these tools.",
     "agent_troubleTitle": "Not connecting?",
     "agent_trouble1": "Quit the agent app completely (also from the tray/menu bar) and reopen it. The helper starts with the app.",
-    "agent_trouble2": "In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.",
+    "agent_trouble2": "In Claude, check Settings → Extensions that zae-labeler is on, then start a new chat.",
     "sync_permissionDenied": "Some shared projects couldn't be synced because access changed. Your labels are safe on this device.",
     "agent_addTitle": "1. Add zae-labeler to your agent app",
-    "agent_addDesc": "Press the button for the app you use. The app asks to confirm once; then quit and reopen it.",
-    "agent_addClaudeHint": "Open the downloaded file and choose Install. No other setup needed.",
-    "agent_addAppHint": "Cursor opens and asks to add it.",
-    "agent_addCopilotHint": "For GitHub Copilot agent mode in VS Code.",
+    "agent_addDesc": "Press the button for the app you use and confirm in the app. If it doesn't connect, quit and reopen the app.",
+    "agent_addClaudeHint": "Open the file, then Install. No Node.js needed.",
+    "agent_addAppHint": "Cursor opens. Press Install.",
+    "agent_addCopilotHint": "For GitHub Copilot. VS Code opens.",
     "agent_manualDesc": "For terminal tools, or to add every app on this computer at once.",
     "agent_desktopTitle": "Connect with one click",
     "agent_desktopDesc": "Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.",
@@ -1881,5 +1881,23 @@
     "agent_resultAdded": "Added",
     "agent_resultUpdated": "Updated (was already added)",
     "agent_resultFailed": "Couldn't change its settings file",
-    "agent_addEachTitle": "Or add to one app"
+    "agent_addEachTitle": "Or add to one app",
+    "agent_otherTitle": "Connect your other apps too",
+    "agent_otherDesc": "Finds Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.",
+    "agent_otherButton": "Find and connect other apps",
+    "agent_setupFailed": "Couldn't reach the helper. Update the agent app's zae-labeler (add it again) and try again.",
+    "agent_useNowTitle": "Ask your agent",
+    "agent_addEachDesc": "Claude extension or Cursor / VS Code buttons.",
+    "agent_addDescWeb": "Press the button for the app you use and confirm in the app. Once one app is connected, you can add the rest here with one button.",
+    "agent_noAgentHint": "No agent app? You can also label with your own API key: Review → AI auto-labeling (✨).",
+    "agent_resultExtension": "Connected through the Claude extension",
+    "agent_trouble3": "Use Chrome or Edge if you can. Cursor, VS Code, Claude Code and Codex also need Node.js 18 or later.",
+    "agent_restartApps": "Quit and reopen {apps} to finish connecting.",
+    "@agent_restartApps": {
+        "placeholders": {
+            "apps": {
+                "type": "String"
+            }
+        }
+    }
 }

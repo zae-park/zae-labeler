@@ -53,7 +53,7 @@ class IoAgentBridgeTransport implements AgentBridgeTransport {
       final j = await _getJson(_uri(port, '/hello'));
       if (j == null) return null;
       if (j['app'] == 'zae-labeler-agent') {
-        return BridgeHello(port: port, version: '${j['version'] ?? ''}', client: '${j['client'] ?? ''}');
+        return BridgeHello(port: port, version: '${j['version'] ?? ''}', client: '${j['client'] ?? ''}', features: BridgeHello.featuresOf(j['features']));
       }
     }
     return null;
@@ -139,6 +139,22 @@ class IoAgentBridgeTransport implements AgentBridgeTransport {
       await (await req.close()).drain<void>();
     } finally {
       client.close();
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>?> setupOtherApps(int port) async {
+    final client = HttpClient();
+    try {
+      final req = await client.postUrl(_uri(port, '/setup'));
+      req.headers.set('origin', _origin);
+      final resp = await req.close().timeout(const Duration(seconds: 60));
+      final j = jsonDecode(await resp.transform(utf8.decoder).join());
+      return j is Map<String, dynamic> ? j : null;
+    } catch (_) {
+      return null;
+    } finally {
+      client.close(force: true);
     }
   }
 

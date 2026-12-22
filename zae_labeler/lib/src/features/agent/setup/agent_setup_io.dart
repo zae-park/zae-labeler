@@ -47,6 +47,14 @@ class IoAgentSetup implements AgentSetup {
     _Target('codex', 'Codex', _join([home, '.codex']), _join([home, '.codex', 'config.toml']), 'toml'),
   ];
 
+  bool get _hasClaudeExtension {
+    try {
+      return Directory(_join([_data, 'Claude', 'Claude Extensions'])).listSync().any((e) => e.path.toLowerCase().contains('zae-labeler'));
+    } catch (_) {
+      return false;
+    }
+  }
+
   @override
   Future<bool> hasNode() async {
     try {
@@ -68,6 +76,19 @@ class IoAgentSetup implements AgentSetup {
       }
       try {
         final file = File(t.file);
+        // Claude 확장으로 이미 연결돼 있으면 설정 파일에 또 넣지 않고, 예전 항목은 지웁니다(같은 도구가 두 번 뜸).
+        if (t.id == 'claude-desktop' && _hasClaudeExtension) {
+          if (file.existsSync()) {
+            final text = file.readAsStringSync().trim();
+            final j = text.isEmpty ? null : jsonDecode(text);
+            final servers = j is Map<String, dynamic> ? j['mcpServers'] : null;
+            if (servers is Map<String, dynamic> && servers.remove(agentSetupServerName) != null) {
+              _write(file, '${const JsonEncoder.withIndent('  ').convert(j)}\n');
+            }
+          }
+          out.add(AgentSetupResult(id: t.id, name: t.name, status: AgentSetupStatus.extension));
+          continue;
+        }
         final bool existed;
         if (t.kind == 'toml') {
           final text = file.existsSync() ? file.readAsStringSync() : '';

@@ -246,3 +246,70 @@ test('자동 설정: 설치된 앱만 찾아 등록하고, 다시 돌리면 갱�
   assert.strictEqual(fs.readFileSync(path.join(home, '.cursor', 'mcp.json'), 'utf8'), '{ // comment\n}');
   fs.rmSync(home, { recursive: true, force: true });
 });
+
+test('에이전트 앱이 여러 개면: 탭이 없는 브릿지는 탭이 붙은 브릿지에 대신 부탁한다', async (t) => {
+  const port = 48241;
+  const a = startBridge(port);
+  t.after(() => a.child.kill());
+  await a.ready;
+  const b = startBridge(port); // 두 번째 앱(다음 포트)
+  t.after(() => b.child.kill());
+  await b.ready;
+  await a.rpc('initialize', { protocolVersion: '2025-06-18', clientInfo: { name: 'claude-ai' }, capabilities: {} });
+  await b.rpc('initialize', { protocolVersion: '2025-06-18', clientInfo: { name: 'cursor' }, capabilities: {} });
+
+  const calls = [];
+  const tab = await connectTab(port, (call) => {
+    calls.push(call);
+    return { content: [{ type: 'text', text: `ran ${call.tool}` }] };
+  });
+  t.after(() => tab.destroy());
+  const hello = JSON.parse((await request(port, { path: '/hello' })).body);
+  assert.deepStrictEqual(hello.features, ['relay', 'setup']);
+
+  const viaB = await b.rpc('tools/call', { name: 'list_projects', arguments: {} });
+  assert.equal(viaB.result.content[0].text, 'ran list_projects');
+  assert.equal(calls[0].client, 'cursor', '탭에는 실제로 부탁한 앱 이름이 간다');
+
+  // 브라우저 출처에서는 대신 부탁하기를 쓸 수 없다
+  const fromWeb = await request(port, { method: 'POST', path: '/relay', body: JSON.stringify({ tool: 'list_projects' }) });
+  assert.equal(fromWeb.status, 403);
+});
+
+test('자동 설정: Claude 확장이 설치돼 있으면 설정 파일에 넣지 않고, 예전 항목은 지운다', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const { setup } = require('../bin/setup.js');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'zl-ext-'));
+  const env = { home, platform: 'linux' };
+  const claude = path.join(home, '.config', 'Claude');
+  fs.mkdirSync(path.join(claude, 'Claude Extensions', 'local.mcpb.zae-park.zae-labeler'), { recursive: true });
+  fs.writeFileSync(path.join(claude, 'claude_desktop_config.json'), JSON.stringify({ mcpServers: { 'zae-labeler': { command: 'npx' }, other: { command: 'x' } } }));
+  const r = setup({ env });
+  assert.strictEqual(r.find((x) => x.id === 'claude-desktop').status, 'extension');
+  const j = JSON.parse(fs.readFileSync(path.join(claude, 'claude_desktop_config.json'), 'utf8'));
+  assert.deepStrictEqual(j.mcpServers, { other: { command: 'x' } });
+  fs.rmSync(home, { recursive: true, force: true });
+});
+
+test('웹의 "다른 앱에도 연결": /setup이 이 PC의 앱에 등록하고 결과를 돌려준다', async (t) => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'zl-web-setup-'));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(home, '.cursor'));
+  const port = 48251;
+  const child = spawn(process.execPath, [path.join(__dirname, '..', 'bin', 'zae-labeler-agent.js')], {
+    env: { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), ZAE_LABELER_PORT: String(port) },
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+  t.after(() => child.kill());
+  await new Promise((resolve) => child.stderr.on('data', (d) => String(d).includes('listening') && resolve()));
+  const res = await request(port, { method: 'POST', path: '/setup' });
+  assert.equal(res.status, 200);
+  const body = JSON.parse(res.body);
+  assert.equal(body.node, true);
+  assert.equal(body.results.find((r) => r.id === 'cursor').status, 'added');
+  assert.ok(fs.existsSync(path.join(home, '.cursor', 'mcp.json')));
+  assert.equal((await request(port, { method: 'POST', path: '/setup', origin: 'https://evil.example' })).status, 403);
+});

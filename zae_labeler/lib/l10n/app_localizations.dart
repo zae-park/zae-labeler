@@ -62,7 +62,8 @@ import 'app_localizations_ko.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -70,7 +71,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,15 +84,19 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('ko')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('ko'),
+  ];
 
   /// No description provided for @app_title.
   ///
@@ -342,7 +348,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
-  String labeling_status_summary(Object complete, Object warning, Object incomplete);
+  String labeling_status_summary(
+    Object complete,
+    Object warning,
+    Object incomplete,
+  );
 
   /// No description provided for @navigation_prev.
   ///
@@ -2003,7 +2013,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_statusUnsupported.
   ///
   /// In en, this message translates to:
-  /// **'Available in a desktop web browser (Chrome or Edge).'**
+  /// **'Use it on a computer: a desktop browser (Chrome, Edge) or the desktop app.'**
   String get agent_statusUnsupported;
 
   /// No description provided for @agent_takeBack.
@@ -3005,7 +3015,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_heroWaitingDesc.
   ///
   /// In en, this message translates to:
-  /// **'Add it to your agent app below, then reopen the app. It connects automatically.'**
+  /// **'Add zae-labeler to your agent app below. It connects automatically once the app is running.'**
   String get agent_heroWaitingDesc;
 
   /// No description provided for @agent_heroConnectedDesc.
@@ -5243,7 +5253,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_trouble2.
   ///
   /// In en, this message translates to:
-  /// **'In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.'**
+  /// **'In Claude, check Settings → Extensions that zae-labeler is on, then start a new chat.'**
   String get agent_trouble2;
 
   /// No description provided for @sync_permissionDenied.
@@ -5261,25 +5271,25 @@ abstract class AppLocalizations {
   /// No description provided for @agent_addDesc.
   ///
   /// In en, this message translates to:
-  /// **'Press the button for the app you use. The app asks to confirm once; then quit and reopen it.'**
+  /// **'Press the button for the app you use and confirm in the app. If it doesn\'t connect, quit and reopen the app.'**
   String get agent_addDesc;
 
   /// No description provided for @agent_addClaudeHint.
   ///
   /// In en, this message translates to:
-  /// **'Open the downloaded file and choose Install. No other setup needed.'**
+  /// **'Open the file, then Install. No Node.js needed.'**
   String get agent_addClaudeHint;
 
   /// No description provided for @agent_addAppHint.
   ///
   /// In en, this message translates to:
-  /// **'Cursor opens and asks to add it.'**
+  /// **'Cursor opens. Press Install.'**
   String get agent_addAppHint;
 
   /// No description provided for @agent_addCopilotHint.
   ///
   /// In en, this message translates to:
-  /// **'For GitHub Copilot agent mode in VS Code.'**
+  /// **'For GitHub Copilot. VS Code opens.'**
   String get agent_addCopilotHint;
 
   /// No description provided for @agent_manualDesc.
@@ -5353,9 +5363,76 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or add to one app'**
   String get agent_addEachTitle;
+
+  /// No description provided for @agent_otherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your other apps too'**
+  String get agent_otherTitle;
+
+  /// No description provided for @agent_otherDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.'**
+  String get agent_otherDesc;
+
+  /// No description provided for @agent_otherButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and connect other apps'**
+  String get agent_otherButton;
+
+  /// No description provided for @agent_setupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the helper. Update the agent app\'s zae-labeler (add it again) and try again.'**
+  String get agent_setupFailed;
+
+  /// No description provided for @agent_useNowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agent'**
+  String get agent_useNowTitle;
+
+  /// No description provided for @agent_addEachDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude extension or Cursor / VS Code buttons.'**
+  String get agent_addEachDesc;
+
+  /// No description provided for @agent_addDescWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button for the app you use and confirm in the app. Once one app is connected, you can add the rest here with one button.'**
+  String get agent_addDescWeb;
+
+  /// No description provided for @agent_noAgentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No agent app? You can also label with your own API key: Review → AI auto-labeling (✨).'**
+  String get agent_noAgentHint;
+
+  /// No description provided for @agent_resultExtension.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected through the Claude extension'**
+  String get agent_resultExtension;
+
+  /// No description provided for @agent_trouble3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Chrome or Edge if you can. Cursor, VS Code, Claude Code and Codex also need Node.js 18 or later.'**
+  String get agent_trouble3;
+
+  /// No description provided for @agent_restartApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit and reopen {apps} to finish connecting.'**
+  String agent_restartApps(String apps);
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -5364,7 +5441,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'ko'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'ko'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
