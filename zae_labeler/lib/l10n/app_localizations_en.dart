@@ -1718,7 +1718,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_heroWaitingDesc =>
-      'Add zae-labeler to your agent app below. It connects automatically once the app is running.';
+      'It connects automatically while the agent app is running. If it was already open, quit and reopen it.';
 
   @override
   String get agent_heroConnectedDesc =>
@@ -3247,4 +3247,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String agent_restartApps(String apps) {
     return 'Quit and reopen $apps to finish connecting.';
   }
+
+  @override
+  String get agent_pressedHint =>
+      'Confirm in the app. This turns green once connected.';
+
+  @override
+  String get agent_stepPermission => 'Allow in the browser';
+
+  @override
+  String get agent_stepPermissionDone => 'Allowed';
+
+  @override
+  String get agent_stepPermissionDenied => 'Blocked — allow it to continue';
+
+  @override
+  String get agent_permissionDeniedHow =>
+      'Click the icon left of the address bar → Site settings → set \"Local network access\" to Allow, then come back.';
+
+  @override
+  String get agent_checkAgain => 'Check again';
+
+  @override
+  String get agent_stepAdd => 'Add to your agent app';
+
+  @override
+  String get agent_stepAddTodo => 'Press the button for the app you use';
+
+  @override
+  String get agent_stepAddPressed => 'Waiting for you to confirm in the app';
+
+  @override
+  String get agent_stepAddDone => 'Added';
+
+  @override
+  String get agent_stepConnect => 'Connect to the app';
+
+  @override
+  String get agent_stepConnectWaiting => 'Waiting for the agent app…';
+
+  @override
+  String get agent_stepAsk => 'Ask your agent';
+
+  @override
+  String get agent_stepAskTodo => 'Paste this into your agent';
+
+  @override
+  String get agent_stepAskDone => 'Your agent is working';
+
+  @override
+  String get agent_allDone => 'All set';
+
+  @override
+  String get agent_stepPermissionAsk => 'Press Allow when the browser asks';
 }

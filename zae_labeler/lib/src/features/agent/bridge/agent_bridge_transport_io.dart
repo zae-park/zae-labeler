@@ -158,6 +158,10 @@ class IoAgentBridgeTransport implements AgentBridgeTransport {
     }
   }
 
+  /// 데스크톱 앱은 브라우저 권한이 없습니다.
+  @override
+  Future<String?> localNetworkPermission() async => null;
+
   @override
   String assetUrl(String path) => Uri.parse(agentAssetBase).resolve(path).toString();
 

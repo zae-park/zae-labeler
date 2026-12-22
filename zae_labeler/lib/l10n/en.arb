@@ -952,7 +952,7 @@
     "agent_heroOff": "Connection is off",
     "agent_heroOffDesc": "Turn it on to connect this tab to the agent app on this computer.",
     "agent_heroWaiting": "Waiting for your agent app",
-    "agent_heroWaitingDesc": "Add zae-labeler to your agent app below. It connects automatically once the app is running.",
+    "agent_heroWaitingDesc": "It connects automatically while the agent app is running. If it was already open, quit and reopen it.",
     "agent_heroConnectedDesc": "Ask your agent to label — results show up in Review as AI suggestions.",
     "agent_turnOn": "Turn on",
     "agent_turnOff": "Turn off",
@@ -1899,5 +1899,22 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "agent_pressedHint": "Confirm in the app. This turns green once connected.",
+    "agent_stepPermission": "Allow in the browser",
+    "agent_stepPermissionDone": "Allowed",
+    "agent_stepPermissionDenied": "Blocked — allow it to continue",
+    "agent_permissionDeniedHow": "Click the icon left of the address bar → Site settings → set \"Local network access\" to Allow, then come back.",
+    "agent_checkAgain": "Check again",
+    "agent_stepAdd": "Add to your agent app",
+    "agent_stepAddTodo": "Press the button for the app you use",
+    "agent_stepAddPressed": "Waiting for you to confirm in the app",
+    "agent_stepAddDone": "Added",
+    "agent_stepConnect": "Connect to the app",
+    "agent_stepConnectWaiting": "Waiting for the agent app…",
+    "agent_stepAsk": "Ask your agent",
+    "agent_stepAskTodo": "Paste this into your agent",
+    "agent_stepAskDone": "Your agent is working",
+    "agent_allDone": "All set",
+    "agent_stepPermissionAsk": "Press Allow when the browser asks"
 }

@@ -1645,7 +1645,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_heroWaitingDesc =>
-      '아래에서 쓰는 앱에 zae-labeler를 추가하세요. 앱이 켜져 있으면 자동으로 연결됩니다.';
+      '에이전트 앱이 켜져 있으면 자동으로 연결돼요. 이미 켜져 있었다면 완전히 종료했다가 다시 여세요.';
 
   @override
   String get agent_heroConnectedDesc =>
@@ -3119,4 +3119,56 @@ class AppLocalizationsKo extends AppLocalizations {
   String agent_restartApps(String apps) {
     return '$apps를 완전히 종료했다가 다시 열면 연결됩니다.';
   }
+
+  @override
+  String get agent_pressedHint => '앱에서 확인을 누르세요. 연결되면 초록색으로 바뀌어요';
+
+  @override
+  String get agent_stepPermission => '브라우저에서 허용';
+
+  @override
+  String get agent_stepPermissionDone => '허용됨';
+
+  @override
+  String get agent_stepPermissionDenied => '막혀 있어요. 허용해야 연결돼요';
+
+  @override
+  String get agent_permissionDeniedHow =>
+      '주소창 왼쪽 아이콘 → 사이트 설정 → \"로컬 네트워크 액세스\"를 허용으로 바꾼 뒤 돌아오세요.';
+
+  @override
+  String get agent_checkAgain => '다시 확인';
+
+  @override
+  String get agent_stepAdd => '에이전트 앱에 추가';
+
+  @override
+  String get agent_stepAddTodo => '쓰는 앱의 버튼을 누르세요';
+
+  @override
+  String get agent_stepAddPressed => '앱에서 확인하기를 기다리는 중';
+
+  @override
+  String get agent_stepAddDone => '추가됨';
+
+  @override
+  String get agent_stepConnect => '앱과 연결';
+
+  @override
+  String get agent_stepConnectWaiting => '에이전트 앱을 기다리는 중…';
+
+  @override
+  String get agent_stepAsk => '에이전트에게 부탁하기';
+
+  @override
+  String get agent_stepAskTodo => '아래 문장을 에이전트에게 보내 보세요';
+
+  @override
+  String get agent_stepAskDone => '에이전트가 작업을 시작했어요';
+
+  @override
+  String get agent_allDone => '연결 완료';
+
+  @override
+  String get agent_stepPermissionAsk => '브라우저가 물으면 허용을 누르세요';
 }
