@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/common/common_widgets.dart';
 import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/theme/app_theme.dart';
 
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
@@ -39,7 +40,6 @@ class ProjectListPage extends ConsumerStatefulWidget {
 
 class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   final _search = TextEditingController();
-  bool _searching = false;
   ProjectSort _sort = ProjectSort.original;
 
   @override
@@ -110,44 +110,16 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     // 좁은 화면: 자주 쓰지 않는 버튼은 더보기(⋮)로 모아 제목이 가려지지 않게 합니다.
     final compact = MediaQuery.sizeOf(context).width < 600;
     return AppBar(
-      title: _searching
-          ? TextField(
-              controller: _search,
-              autofocus: true,
-              decoration: InputDecoration(hintText: l.projectList_searchHint, border: InputBorder.none),
-              onChanged: (_) => setState(() {}),
-            )
-          : Row(
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: Image.asset('assets/zaevicon.png', width: 28, height: 28, filterQuality: FilterQuality.medium),
-                ),
-                const SizedBox(width: 10),
-                Flexible(child: Text(l.projectList_title, overflow: TextOverflow.ellipsis)),
-              ],
-            ),
+      title: Row(
+        children: [
+          const _AppMark(),
+          const SizedBox(width: 10),
+          Flexible(child: Text(l.projectList_title, overflow: TextOverflow.ellipsis)),
+        ],
+      ),
       actions: [
-        IconButton(
-          tooltip: l.projectList_search,
-          icon: Icon(_searching ? Icons.close_rounded : Icons.search_rounded),
-          onPressed: () => setState(() {
-            _searching = !_searching;
-            if (!_searching) _search.clear();
-          }),
-        ),
         const SyncStatusButton(),
         if (!compact) ...[
-          PopupMenuButton<ProjectSort>(
-            tooltip: l.projectList_sort,
-            icon: const Icon(Icons.sort_rounded),
-            initialValue: _sort,
-            onSelected: (s) => setState(() => _sort = s),
-            itemBuilder: (_) => [
-              PopupMenuItem(value: ProjectSort.original, child: Text(l.sort_default)),
-              PopupMenuItem(value: ProjectSort.name, child: Text(l.sort_name)),
-            ],
-          ),
           const AgentConnectButton(),
           _OverflowMenu(
             sort: _sort,
@@ -198,45 +170,62 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     return Scaffold(
       appBar: _appBar(context),
       // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
-      floatingActionButton: (projects.value?.isEmpty ?? true)
+      floatingActionButton: (projects.value?.isEmpty ?? true) || MediaQuery.sizeOf(context).width >= 760
           ? null
           : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
       body: projects.when(
         data: (all) {
           if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
           final list = _visible(all);
-          if (list.isEmpty) return Center(child: Text(l.projectList_noMatch(_search.text.trim())));
           return RefreshIndicator(
             onRefresh: _refresh,
             child: LayoutBuilder(
               builder: (context, constraints) {
-                const padding = EdgeInsets.fromLTRB(16, 8, 16, 96);
-                if (constraints.maxWidth < 760) {
+                final wide = constraints.maxWidth >= 760;
+                final header = _ListHeader(
+                  projects: all,
+                  search: _search,
+                  onSearch: () => setState(() {}),
+                  sort: _sort,
+                  onSort: (s) => setState(() => _sort = s),
+                  onCreate: wide ? _createProject : null,
+                );
+                final noMatch = Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 48),
+                  child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
+                );
+                const padding = EdgeInsets.fromLTRB(16, 4, 16, 96);
+                if (!wide) {
                   return ListView.separated(
                     padding: padding,
-                    itemCount: list.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (_, i) => _tile(list[i]),
+                    itemCount: list.length + 1,
+                    separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
+                    itemBuilder: (_, i) => i == 0 ? (list.isEmpty ? Column(children: [header, noMatch]) : header) : _tile(list[i - 1]),
                   );
                 }
-                // 넓은 화면: 한 줄에 여러 카드. 카드 높이는 내용에 맞추고 같은 줄끼리 맞춥니다.
-                final columns = ((constraints.maxWidth - 32) / 400).floor().clamp(2, 4);
-                final rows = (list.length / columns).ceil();
+                // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
+                final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
+                final cells = <Widget>[for (final e in list) _tile(e), if (_search.text.trim().isEmpty) _NewProjectCard(onTap: _createProject)];
+                final rows = (cells.length / columns).ceil();
                 return ListView.separated(
                   padding: padding,
-                  itemCount: rows,
-                  separatorBuilder: (_, __) => const SizedBox(height: 12),
-                  itemBuilder: (_, r) => IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (var c = 0; c < columns; c++) ...[
-                          if (c > 0) const SizedBox(width: 12),
-                          Expanded(child: r * columns + c < list.length ? _tile(list[r * columns + c]) : const SizedBox.shrink()),
+                  itemCount: rows + 1,
+                  separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
+                  itemBuilder: (_, r) {
+                    if (r == 0) return list.isEmpty ? Column(children: [header, noMatch]) : header;
+                    final row = r - 1;
+                    return IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          for (var c = 0; c < columns; c++) ...[
+                            if (c > 0) const SizedBox(width: 12),
+                            Expanded(child: row * columns + c < cells.length ? cells[row * columns + c] : const SizedBox.shrink()),
+                          ],
                         ],
-                      ],
-                    ),
-                  ),
+                      ),
+                    );
+                  },
                 );
               },
             ),
@@ -380,6 +369,218 @@ class _OverflowMenu extends StatelessWidget {
         if (full) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
         item(_ListAction.refresh, Icons.refresh_rounded, l.appbar_refresh),
       ],
+    );
+  }
+}
+
+/// 앱바 왼쪽 표시: 브랜드 그라데이션 타일 안의 아이콘.
+class _AppMark extends StatelessWidget {
+  const _AppMark();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 30,
+    height: 30,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(9),
+      gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF6D5DF6), Color(0xFFE85AAD)]),
+    ),
+    child: const Icon(Icons.folder_copy_rounded, size: 17, color: Colors.white),
+  );
+}
+
+/// 목록 머리말: 전체 진행 요약, 검색, 정렬, (넓은 화면) 새 프로젝트.
+class _ListHeader extends ConsumerWidget {
+  final List<Project> projects;
+  final TextEditingController search;
+  final VoidCallback onSearch;
+  final ProjectSort sort;
+  final ValueChanged<ProjectSort> onSort;
+  final VoidCallback? onCreate;
+  const _ListHeader({required this.projects, required this.search, required this.onSearch, required this.sort, required this.onSort, this.onCreate});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    var done = 0, total = 0, active = 0;
+    for (final p in projects) {
+      final s = ref.watch(projectSummaryProvider(p.id)).value;
+      if (s == null) continue;
+      done += s.complete;
+      total += s.total;
+      if (s.complete > 0 && s.complete < s.total) active++;
+    }
+    final percent = total == 0 ? 0 : (done * 100 / total).floor();
+    final note = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+
+    Widget stat(IconData icon, String value, String label, {Color? color}) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, size: 16, color: color ?? scheme.onSurfaceVariant),
+        const SizedBox(width: 6),
+        Text(
+          value,
+          style: theme.textTheme.labelLarge?.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()]),
+        ),
+        const SizedBox(width: 4),
+        Text(label, style: note),
+      ],
+    );
+
+    final searchField = TextField(
+      key: const ValueKey('project-search'),
+      controller: search,
+      onChanged: (_) => onSearch(),
+      decoration: InputDecoration(
+        hintText: l.projectList_searchHint,
+        prefixIcon: const Icon(Icons.search_rounded, size: 20),
+        suffixIcon: search.text.isEmpty
+            ? null
+            : IconButton(
+                tooltip: l.common_clear,
+                icon: const Icon(Icons.close_rounded, size: 18),
+                onPressed: () {
+                  search.clear();
+                  onSearch();
+                },
+              ),
+      ),
+    );
+    final sortButton = PopupMenuButton<ProjectSort>(
+      tooltip: l.projectList_sort,
+      initialValue: sort,
+      onSelected: onSort,
+      itemBuilder: (_) => [
+        PopupMenuItem(value: ProjectSort.original, child: Text(l.sort_default)),
+        PopupMenuItem(value: ProjectSort.name, child: Text(l.sort_name)),
+      ],
+      child: Container(
+        height: 42,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        decoration: BoxDecoration(color: scheme.surfaceContainer, borderRadius: BorderRadius.circular(12)),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.swap_vert_rounded, size: 18, color: scheme.onSurfaceVariant),
+            const SizedBox(width: 6),
+            Text(sort == ProjectSort.name ? l.sort_name : l.sort_default, style: theme.textTheme.labelLarge),
+          ],
+        ),
+      ),
+    );
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(4, 12, 4, 12),
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final wide = c.maxWidth >= 720;
+          final stats = Wrap(
+            spacing: 16,
+            runSpacing: 6,
+            children: [
+              stat(Icons.folder_outlined, '${projects.length}', l.projectList_statProjects),
+              stat(Icons.pending_actions_rounded, '$active', l.projectList_statActive),
+              stat(Icons.check_circle_outline_rounded, '$done/$total', l.projectList_statDone(percent), color: StatusColors.of(context).complete),
+            ],
+          );
+          final tools = Row(
+            children: [
+              Expanded(child: searchField),
+              const SizedBox(width: 8),
+              sortButton,
+              if (onCreate != null) ...[
+                const SizedBox(width: 8),
+                FilledButton.icon(
+                  key: const ValueKey('project-new'),
+                  style: FilledButton.styleFrom(minimumSize: const Size(0, 42)),
+                  onPressed: onCreate,
+                  icon: const Icon(Icons.add_rounded),
+                  label: Text(l.projectList_new),
+                ),
+              ],
+            ],
+          );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (wide)
+                Row(
+                  children: [
+                    Expanded(child: stats),
+                    const SizedBox(width: 16),
+                    SizedBox(width: 520, child: tools),
+                  ],
+                )
+              else ...[
+                tools,
+                const SizedBox(height: 12),
+                stats,
+              ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
+
+/// 그리드 끝의 새 프로젝트 칸.
+class _NewProjectCard extends StatefulWidget {
+  final VoidCallback onTap;
+  const _NewProjectCard({required this.onTap});
+
+  @override
+  State<_NewProjectCard> createState() => _NewProjectCardState();
+}
+
+class _NewProjectCardState extends State<_NewProjectCard> {
+  bool _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 160),
+        constraints: const BoxConstraints(minHeight: 180),
+        decoration: BoxDecoration(
+          color: _hover ? scheme.primaryContainer.withValues(alpha: 0.35) : Colors.transparent,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: _hover ? scheme.primary.withValues(alpha: 0.5) : scheme.outlineVariant, width: 1.5),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            key: const ValueKey('project-new-card'),
+            borderRadius: BorderRadius.circular(18),
+            onTap: widget.onTap,
+            child: Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  AnimatedScale(
+                    scale: _hover ? 1.08 : 1,
+                    duration: const Duration(milliseconds: 160),
+                    child: Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: scheme.primaryContainer),
+                      child: Icon(Icons.add_rounded, color: scheme.primary),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(context.l10n.projectList_new, style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

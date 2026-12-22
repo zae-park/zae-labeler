@@ -100,13 +100,11 @@ void main() {
     await tester.pumpAndSettle();
     expect(names(), ['apple', 'Mango', 'Zebra']);
 
-    await tester.tap(find.byTooltip('Search projects'));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'an');
+    await tester.enterText(find.byKey(const ValueKey('project-search')), 'an');
     await tester.pumpAndSettle();
     expect(names(), ['Mango']);
 
-    await tester.enterText(find.byType(TextField), 'xyz');
+    await tester.enterText(find.byKey(const ValueKey('project-search')), 'xyz');
     await tester.pumpAndSettle();
     expect(find.text('No projects match "xyz".'), findsOneWidget);
   });
@@ -142,24 +140,22 @@ void main() {
           ),
         );
 
-    await tester.tap(find.byTooltip('Search projects'));
-    await tester.pumpAndSettle();
 
     // 클래스 'cat'(Animals) + 파일 이름 scene_cat_01.jpg(Street)
-    await tester.enterText(find.byType(TextField), 'cat');
+    await tester.enterText(find.byKey(const ValueKey('project-search')), 'cat');
     await tester.pumpAndSettle();
     expect(names(), ['Animals', 'Street']);
     expect(find.text('Class: cat'), findsOneWidget);
     expect(find.text('File: scene_cat_01.jpg'), findsOneWidget);
 
     // 작업자 이름
-    await tester.enterText(find.byType(TextField), 'alice');
+    await tester.enterText(find.byKey(const ValueKey('project-search')), 'alice');
     await tester.pumpAndSettle();
     expect(names(), ['Docs']);
     expect(find.text('Worked on by Alice Kim'), findsOneWidget);
 
     // 이름이 맞으면 따로 알리지 않음
-    await tester.enterText(find.byType(TextField), 'stre');
+    await tester.enterText(find.byKey(const ValueKey('project-search')), 'stre');
     await tester.pumpAndSettle();
     expect(names(), ['Street']);
     expect(find.byKey(const Key('project-match-hint')), findsNothing);
@@ -168,7 +164,7 @@ void main() {
   testWidgets('휴대폰 폭: 제목이 보이고 정렬·가져오기 등은 더보기 메뉴로, 빈 화면에는 떠 있는 버튼 없음', (tester) async {
     await pump(tester, size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsNothing);
-    expect(find.text('Project List'), findsOneWidget);
+    expect(find.text('Projects'), findsOneWidget);
     expect(find.byIcon(Icons.refresh_rounded), findsNothing);
 
     await pump(tester, projects: [_p('p1', 'B'), _p('p2', 'A')], size: const Size(390, 844));

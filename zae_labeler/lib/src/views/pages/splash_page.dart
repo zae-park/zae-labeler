@@ -65,7 +65,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               child: SingleChildScrollView(
                 padding: const EdgeInsets.fromLTRB(20, 32, 20, 24),
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 400),
+                  constraints: const BoxConstraints(maxWidth: 520),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -83,10 +83,20 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       const SizedBox(height: 8),
                       _Rise(
                         order: 2,
-                        child: Text(
-                          l.splash_tagline,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.bodyLarge?.copyWith(color: scheme.onSurfaceVariant),
+                        child: Column(
+                          children: [
+                            Text(
+                              l.splash_tagline,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              l.splash_subline,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+                            ),
+                          ],
                         ),
                       ),
                       const SizedBox(height: 14),
@@ -97,10 +107,19 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                           spacing: 6,
                           runSpacing: 6,
                           children: [
-                            _Pill(order: 0, icon: Icons.label_outline_rounded, text: l.splash_featClassify),
-                            _Pill(order: 1, icon: Icons.crop_free_rounded, text: l.splash_featBox),
-                            _Pill(order: 2, icon: Icons.brush_outlined, text: l.splash_featSeg),
-                            _Pill(order: 3, icon: Icons.smart_toy_outlined, text: l.splash_featAgent),
+                            for (final (i, (icon, text)) in [
+                              (Icons.label_outline_rounded, l.splash_featClassify),
+                              (Icons.crop_free_rounded, l.splash_featBox),
+                              (Icons.pentagon_outlined, l.splash_featPolygon),
+                              (Icons.scatter_plot_outlined, l.splash_featKeypoint),
+                              (Icons.brush_outlined, l.splash_featSeg),
+                              (Icons.show_chart_rounded, l.splash_featTimeseries),
+                              (Icons.group_outlined, l.splash_featCollab),
+                              (Icons.fact_check_outlined, l.splash_featReview),
+                              (Icons.smart_toy_outlined, l.splash_featAgent),
+                              (Icons.ios_share_rounded, l.splash_featExport),
+                            ].indexed)
+                              _Pill(order: i, icon: icon, text: text),
                           ],
                         ),
                       ),
@@ -217,8 +236,8 @@ class _Pill extends StatelessWidget {
     // 하나씩 톡톡 튀어나옵니다.
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: Duration(milliseconds: 900 + order * 120),
-      curve: Interval((350 + order * 120) / (900 + order * 120), 1, curve: Curves.easeOutBack),
+      duration: Duration(milliseconds: 800 + order * 70),
+      curve: Interval((350 + order * 70) / (800 + order * 70), 1, curve: Curves.easeOutBack),
       builder: (_, t, c) => Opacity(
         opacity: t.clamp(0, 1),
         child: Transform.scale(scale: 0.6 + 0.4 * t, child: c),

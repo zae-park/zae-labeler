@@ -190,10 +190,10 @@ void main() {
       expect(find.text('What do you label?'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('kind-item')));
       await tester.pumpAndSettle();
-      expect(find.text('Exactly one class per label (multi-class).'), findsOneWidget);
+      expect(find.text('Exactly one class per label.'), findsOneWidget);
       await tester.tap(find.byKey(const ValueKey('cardinality-multiLabel')));
       await tester.pumpAndSettle();
-      expect(find.text('Any number of classes at once (multi-label).'), findsOneWidget);
+      expect(find.text('Any number of classes at once.'), findsOneWidget);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();
