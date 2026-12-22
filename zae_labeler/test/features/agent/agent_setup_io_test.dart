@@ -27,7 +27,7 @@ void main() {
       ..createSync(recursive: true)
       ..writeAsStringSync('model = "o3"\n\n[mcp_servers.zae-labeler]\ncommand = "old"\n\n[other]\nk = 1\n');
 
-    final setup = IoAgentSetup(home: home.path, platform: 'linux');
+    final setup = IoAgentSetup(home: home.path, platform: 'linux', xdgConfig: '${home.path}/.config');
     final r = {for (final x in await setup.run(packageUrl: 'https://e.test/a.tgz', skillMarkdown: 'SKILL')) x.id: x.status};
 
     expect(r, {
@@ -57,7 +57,7 @@ void main() {
 
   test('VS Code는 servers + type stdio', () async {
     Directory('${home.path}/.config/Code/User').createSync(recursive: true);
-    await IoAgentSetup(home: home.path, platform: 'linux').run(packageUrl: 'u', skillMarkdown: '');
+    await IoAgentSetup(home: home.path, platform: 'linux', xdgConfig: '${home.path}/.config').run(packageUrl: 'u', skillMarkdown: '');
     final j = jsonDecode(f('.config/Code/User/mcp.json').readAsStringSync());
     expect(j['servers']['zae-labeler'], {
       'type': 'stdio',
@@ -70,7 +70,7 @@ void main() {
     f('.cursor/mcp.json')
       ..createSync(recursive: true)
       ..writeAsStringSync('{oops');
-    final r = await IoAgentSetup(home: home.path, platform: 'linux').run(packageUrl: 'u', skillMarkdown: '');
+    final r = await IoAgentSetup(home: home.path, platform: 'linux', xdgConfig: '${home.path}/.config').run(packageUrl: 'u', skillMarkdown: '');
     expect(r.firstWhere((x) => x.id == 'cursor').status, AgentSetupStatus.failed);
     expect(f('.cursor/mcp.json').readAsStringSync(), '{oops');
   });
