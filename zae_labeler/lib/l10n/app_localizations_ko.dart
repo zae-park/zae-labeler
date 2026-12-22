@@ -1060,7 +1060,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_otherAppsDesc => '앱의 MCP 서버 설정에 넣으세요:';
 
   @override
-  String get agent_nodeHint => 'Node.js 18 이상이 필요합니다(Claude Desktop은 필요 없음).';
+  String get agent_nodeHint => 'Cursor·VS Code·터미널 설정은 Node.js 18 이상이 필요해요(Claude는 필요 없음).';
 
   @override
   String get agent_useTitle => '2. 에이전트에게 부탁하기';
@@ -1596,7 +1596,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_heroWaiting => '에이전트 앱을 기다리는 중';
 
   @override
-  String get agent_heroWaitingDesc => '아래에서 설정하고 에이전트 앱을 다시 열면 자동으로 연결됩니다.';
+  String get agent_heroWaitingDesc => '아래에서 쓰는 앱에 추가하고 앱을 다시 열면 자동으로 연결됩니다.';
 
   @override
   String get agent_heroConnectedDesc => '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
@@ -2838,16 +2838,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quality_assignedHint => '항목 배정에서 맡은 항목 중 완료된 수 / 맡은 수';
 
   @override
-  String get agent_setupTitle => '1. 한 번에 설정 (추천)';
+  String get agent_setupTitle => '모든 앱에 한 번에';
 
   @override
-  String get agent_setupDesc => '이 컴퓨터의 터미널에 붙여넣고 실행하세요. 설치된 에이전트 앱(Claude·Claude Code·Cursor·VS Code·Codex)을 찾아 zae-labeler를 한 번에 추가합니다.';
+  String get agent_setupDesc => '이 컴퓨터의 Claude·Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다.';
 
   @override
   String get agent_setupNote => '끝나면 에이전트 앱을 완전히 종료했다가 다시 여세요. 웹페이지는 보안상 컴퓨터에 설치된 앱을 볼 수 없어서, 이 명령이 대신 찾아 줍니다.';
 
   @override
-  String get agent_manualTitle => '앱별로 직접 설정';
+  String get agent_manualTitle => 'Claude Code·Codex·다른 앱 (터미널)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude 데스크톱 앱';
@@ -2869,4 +2869,22 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sync_permissionDenied => '접근 권한이 바뀐 공동 작업이 있어 일부를 동기화하지 못했어요. 라벨은 이 기기에 그대로 있습니다.';
+
+  @override
+  String get agent_addTitle => '1. 쓰는 에이전트 앱에 추가';
+
+  @override
+  String get agent_addDesc => '쓰는 앱의 버튼을 누르세요. 앱이 한 번 확인을 묻습니다. 추가한 뒤 앱을 완전히 종료했다가 다시 여세요.';
+
+  @override
+  String get agent_addClaudeHint => '받은 파일을 열고 설치를 누르세요. 다른 설치는 필요 없어요.';
+
+  @override
+  String get agent_addAppHint => 'Cursor가 열리고 추가할지 묻습니다.';
+
+  @override
+  String get agent_addCopilotHint => 'VS Code의 GitHub Copilot 에이전트 모드용이에요.';
+
+  @override
+  String get agent_manualDesc => '터미널 도구를 쓰거나, 이 컴퓨터의 모든 앱에 한 번에 추가할 때 쓰세요.';
 }

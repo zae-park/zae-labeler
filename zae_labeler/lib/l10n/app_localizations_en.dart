@@ -1068,7 +1068,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_otherAppsDesc => 'Add this to the app\'s MCP server settings:';
 
   @override
-  String get agent_nodeHint => 'Needs Node.js 18 or later (not needed for Claude Desktop).';
+  String get agent_nodeHint => 'Cursor, VS Code and terminal setups need Node.js 18 or later (Claude doesn\'t).';
 
   @override
   String get agent_useTitle => '2. Ask your agent';
@@ -1608,7 +1608,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_heroWaiting => 'Waiting for your agent app';
 
   @override
-  String get agent_heroWaitingDesc => 'Set up below, then reopen the agent app. It connects automatically.';
+  String get agent_heroWaitingDesc => 'Add it to your agent app below, then reopen the app. It connects automatically.';
 
   @override
   String get agent_heroConnectedDesc => 'Ask your agent to label — results show up in Review as AI suggestions.';
@@ -2868,18 +2868,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quality_assignedHint => 'Completed / assigned items under item assignment';
 
   @override
-  String get agent_setupTitle => '1. Set up in one step (recommended)';
+  String get agent_setupTitle => 'All apps at once';
 
   @override
-  String get agent_setupDesc =>
-      'Paste this into a terminal on this computer. It finds the agent apps you have (Claude, Claude Code, Cursor, VS Code, Codex) and adds zae-labeler to all of them.';
+  String get agent_setupDesc => 'Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each.';
 
   @override
   String get agent_setupNote =>
       'When it finishes, quit and reopen the agent app. A browser page can\'t look at the apps on your computer, so this one command does the scan.';
 
   @override
-  String get agent_manualTitle => 'Set up one app yourself';
+  String get agent_manualTitle => 'Claude Code · Codex · other apps (terminal)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude desktop app';
@@ -2901,4 +2900,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sync_permissionDenied => 'Some shared projects couldn\'t be synced because access changed. Your labels are safe on this device.';
+
+  @override
+  String get agent_addTitle => '1. Add zae-labeler to your agent app';
+
+  @override
+  String get agent_addDesc => 'Press the button for the app you use. The app asks to confirm once; then quit and reopen it.';
+
+  @override
+  String get agent_addClaudeHint => 'Open the downloaded file and choose Install. No other setup needed.';
+
+  @override
+  String get agent_addAppHint => 'Cursor opens and asks to add it.';
+
+  @override
+  String get agent_addCopilotHint => 'For GitHub Copilot agent mode in VS Code.';
+
+  @override
+  String get agent_manualDesc => 'For terminal tools, or to add every app on this computer at once.';
 }

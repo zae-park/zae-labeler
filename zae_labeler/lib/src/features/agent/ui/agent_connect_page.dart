@@ -8,7 +8,6 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
 import '../../../../theme/app_theme.dart';
-import '../../../core/di/providers.dart' show sharedPreferencesProvider;
 import '../../project/providers/project_providers.dart';
 import '../logic/agent_install.dart';
 import '../providers/agent_bridge_provider.dart';
@@ -82,41 +81,24 @@ class _AgentDialogFrame extends StatelessWidget {
   }
 }
 
-/// 연결할 에이전트 앱(직접 설정할 때)
-enum AgentApp { claude, cursor, copilot, codex, other }
-
-/// 에이전트 연결 내용: 상태 → 한 번에 설정(추천) → 직접 설정 → 부탁하기.
+/// 에이전트 연결 내용: 상태 → 앱에 추가(버튼) → 터미널로 설정(고급) → 부탁하기.
 class AgentConnectView extends ConsumerStatefulWidget {
   const AgentConnectView({super.key});
-
-  static const appPrefKey = 'agent_app';
 
   @override
   ConsumerState<AgentConnectView> createState() => _AgentConnectViewState();
 }
 
 class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
-  AgentApp _app = AgentApp.claude;
   bool _withSkill = true;
 
   @override
   void initState() {
     super.initState();
-    final saved = ref.read(sharedPreferencesProvider).getString(AgentConnectView.appPrefKey);
-    _app = switch (saved) {
-      'claudeDesktop' || 'claudeCode' => AgentApp.claude, // 예전 값
-      'vscode' => AgentApp.copilot,
-      _ => AgentApp.values.firstWhere((a) => a.name == saved, orElse: () => AgentApp.claude),
-    };
     // 이 화면을 연 것 자체가 연결하겠다는 뜻이므로, 한 번도 고른 적 없으면 바로 켭니다.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ref.read(agentBridgeProvider.notifier).enableIfUndecided();
     });
-  }
-
-  void _pick(AgentApp app) {
-    setState(() => _app = app);
-    ref.read(sharedPreferencesProvider).setString(AgentConnectView.appPrefKey, app.name);
   }
 
   @override
@@ -128,55 +110,107 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
     final firstProject = ref.watch(projectListProvider).value?.firstOrNull?.name;
     final prompt = firstProject == null ? l.agent_examplePromptAny : l.agent_examplePrompt(firstProject);
     final supported = state.status != AgentBridgeStatus.unsupported;
-
     final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+
+    Widget appButton({
+      required String id,
+      required IconData icon,
+      required String label,
+      required VoidCallback onPressed,
+      required String hint,
+      bool primary = false,
+    }) {
+      final button = primary
+          ? FilledButton.icon(key: ValueKey('agent-add-$id'), icon: Icon(icon), label: Text(label), onPressed: onPressed)
+          : FilledButton.tonalIcon(key: ValueKey('agent-add-$id'), icon: Icon(icon), label: Text(label), onPressed: onPressed);
+      return SizedBox(
+        width: 210,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            button,
+            const SizedBox(height: 4),
+            Text(hint, style: note, textAlign: TextAlign.center),
+          ],
+        ),
+      );
+    }
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
         _StatusHero(state: state),
         if (supported) ...[
           const SizedBox(height: 24),
-          _SectionTitle(l.agent_setupTitle, subtitle: l.agent_setupDesc),
-          _CopyBox(key: const ValueKey('agent-setup'), text: install.setupCommand),
-          const SizedBox(height: 4),
-          _nodeNote(context),
-          Text(l.agent_setupNote, style: note),
+          _SectionTitle(l.agent_addTitle, subtitle: l.agent_addDesc),
+          Wrap(
+            spacing: 12,
+            runSpacing: 12,
+            children: [
+              appButton(
+                id: 'claude',
+                icon: Icons.auto_awesome_outlined,
+                label: l.agent_addTo('Claude'),
+                onPressed: () => _open(install.mcpbUrl),
+                hint: l.agent_addClaudeHint,
+                primary: true,
+              ),
+              appButton(
+                id: 'cursor',
+                icon: Icons.code_rounded,
+                label: l.agent_addTo('Cursor'),
+                onPressed: () => _openUri(install.cursorDeepLink),
+                hint: l.agent_addAppHint,
+              ),
+              appButton(
+                id: 'copilot',
+                icon: Icons.code_rounded,
+                label: l.agent_addTo('VS Code'),
+                onPressed: () => _openUri(install.vscodeDeepLink),
+                hint: l.agent_addCopilotHint,
+              ),
+            ],
+          ),
           const SizedBox(height: 8),
+          _nodeNote(context),
           Theme(
             data: theme.copyWith(dividerColor: Colors.transparent),
             child: ExpansionTile(
               key: const ValueKey('agent-manual'),
               tilePadding: EdgeInsets.zero,
               childrenPadding: const EdgeInsets.only(bottom: 8),
+              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
               title: Text(l.agent_manualTitle, style: theme.textTheme.titleSmall),
-              subtitle: Text(l.agent_pickAppHint, style: note),
+              subtitle: Text(l.agent_manualDesc, style: note),
               children: [
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final app in AgentApp.values)
-                        ChoiceChip(
-                          key: ValueKey('agent-app-${app.name}'),
-                          avatar: Icon(_icon(app), size: 18),
-                          label: Text(_name(context, app)),
-                          selected: _app == app,
-                          onSelected: (_) => _pick(app),
-                        ),
-                    ],
-                  ),
+                Text(l.agent_setupTitle, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 4),
+                Text(l.agent_setupDesc, style: note),
+                const SizedBox(height: 8),
+                _CopyBox(key: const ValueKey('agent-setup'), text: install.setupCommand),
+                const SizedBox(height: 16),
+                Text(l.agent_claudeCodePart, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 8),
+                _CopyBox(key: const ValueKey('agent-claude-code'), text: _withSkill ? install.claudeCodeFullCommand : install.claudeCodeCommand),
+                CheckboxListTile(
+                  key: const ValueKey('agent-with-skill'),
+                  contentPadding: EdgeInsets.zero,
+                  dense: true,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: _withSkill,
+                  onChanged: (v) => setState(() => _withSkill = v ?? true),
+                  title: Text(l.agent_withSkill),
                 ),
-                const SizedBox(height: 12),
-                AnimatedSize(
-                  duration: const Duration(milliseconds: 180),
-                  alignment: Alignment.topCenter,
-                  child: Card.outlined(
-                    key: ValueKey('agent-panel-${_app.name}'),
-                    child: Padding(padding: const EdgeInsets.all(16), child: _panel(context, install)),
-                  ),
-                ),
+                const SizedBox(height: 8),
+                Text('Codex', style: theme.textTheme.titleSmall),
+                const SizedBox(height: 8),
+                _CopyBox(key: const ValueKey('agent-codex'), text: install.codexCommand),
+                const SizedBox(height: 16),
+                Text(l.agent_otherApps, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 4),
+                Text(l.agent_otherAppsDesc, style: note),
+                const SizedBox(height: 8),
+                _CopyBox(key: const ValueKey('agent-json'), text: install.jsonConfig),
               ],
             ),
           ),
@@ -209,113 +243,6 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
       ],
     );
   }
-
-  Widget _panel(BuildContext context, AgentInstall install) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    Widget nodeNote() => _nodeNote(context);
-    final children = <Widget>[];
-    switch (_app) {
-      case AgentApp.claude:
-        children.addAll([
-          Text(l.agent_claudeDesktopPart, style: theme.textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Text(l.agent_stepsDesktop),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton.icon(
-                key: const ValueKey('agent-primary'),
-                icon: const Icon(Icons.download_rounded),
-                label: Text(l.agent_download),
-                onPressed: () => _open(install.mcpbUrl),
-              ),
-              TextButton(onPressed: () => _open('https://claude.ai/download'), child: Text(l.agent_getApp)),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Text(l.agent_noNodeNeeded, style: note),
-          const Divider(height: 28),
-          Text(l.agent_claudeCodePart, style: theme.textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Text(l.agent_stepsTerminal),
-          const SizedBox(height: 12),
-          _CopyBox(key: const ValueKey('agent-claude-code'), text: _withSkill ? install.claudeCodeFullCommand : install.claudeCodeCommand),
-          CheckboxListTile(
-            key: const ValueKey('agent-with-skill'),
-            contentPadding: EdgeInsets.zero,
-            dense: true,
-            controlAffinity: ListTileControlAffinity.leading,
-            value: _withSkill,
-            onChanged: (v) => setState(() => _withSkill = v ?? true),
-            title: Text(l.agent_withSkill),
-          ),
-          nodeNote(),
-        ]);
-      case AgentApp.cursor || AgentApp.copilot:
-        final cursor = _app == AgentApp.cursor;
-        final name = cursor ? 'Cursor' : 'VS Code';
-        children.addAll([
-          if (!cursor) ...[Text(l.agent_copilotDesc, style: note), const SizedBox(height: 8)],
-          Text(l.agent_deepLinkDesc),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              FilledButton.icon(
-                key: const ValueKey('agent-primary'),
-                icon: const Icon(Icons.add_rounded),
-                label: Text(l.agent_addTo(name)),
-                onPressed: () => _openUri(cursor ? install.cursorDeepLink : install.vscodeDeepLink),
-              ),
-              TextButton(
-                onPressed: () => _open(cursor ? 'https://cursor.com/download' : 'https://code.visualstudio.com/download'),
-                child: Text(l.agent_getApp),
-              ),
-            ],
-          ),
-          const SizedBox(height: 4),
-          nodeNote(),
-        ]);
-      case AgentApp.codex:
-        children.addAll([
-          Text(l.agent_stepsTerminal),
-          const SizedBox(height: 12),
-          _CopyBox(key: const ValueKey('agent-primary'), text: install.codexCommand),
-          const SizedBox(height: 4),
-          nodeNote(),
-        ]);
-      case AgentApp.other:
-        children.addAll([
-          Text(l.agent_otherAppsDesc),
-          const SizedBox(height: 12),
-          _CopyBox(key: const ValueKey('agent-primary'), text: install.jsonConfig),
-          const SizedBox(height: 4),
-          nodeNote(),
-        ]);
-    }
-    children.addAll([const Divider(height: 24), Text(l.agent_afterAdd, style: note)]);
-    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children);
-  }
-
-  static IconData _icon(AgentApp app) => switch (app) {
-    AgentApp.claude => Icons.auto_awesome_outlined,
-    AgentApp.codex => Icons.terminal_rounded,
-    AgentApp.cursor || AgentApp.copilot => Icons.code_rounded,
-    AgentApp.other => Icons.more_horiz_rounded,
-  };
-
-  static String _name(BuildContext context, AgentApp app) => switch (app) {
-    AgentApp.claude => 'Claude',
-    AgentApp.cursor => 'Cursor',
-    AgentApp.copilot => 'GitHub Copilot (VS Code)',
-    AgentApp.codex => 'Codex',
-    AgentApp.other => context.l10n.agent_otherApps,
-  };
 
   static Future<void> _open(String url) => launchUrl(Uri.parse(url), webOnlyWindowName: '_blank');
 
