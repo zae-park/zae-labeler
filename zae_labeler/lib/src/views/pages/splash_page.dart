@@ -8,6 +8,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/common/i18n.dart';
 
 import '../../core/di/providers.dart';
+import '../widgets/brand_icons.dart';
+import '../widgets/zae_logo.dart';
 import '../../features/auth/providers/auth_provider.dart';
 
 /// 시작 화면(운영 빌드에서 로그인 전): 로고와 로그인 카드를 바로 보여 줍니다.
@@ -68,7 +70,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      const _Rise(order: 0, child: Center(child: _LogoTile())),
+                      const _Rise(order: 0, child: Center(child: ZaeLogo())),
                       const SizedBox(height: 24),
                       _Rise(
                         order: 1,
@@ -95,10 +97,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                           spacing: 6,
                           runSpacing: 6,
                           children: [
-                            _Pill(icon: Icons.label_outline_rounded, text: l.splash_featClassify),
-                            _Pill(icon: Icons.crop_free_rounded, text: l.splash_featBox),
-                            _Pill(icon: Icons.brush_outlined, text: l.splash_featSeg),
-                            _Pill(icon: Icons.smart_toy_outlined, text: l.splash_featAgent),
+                            _Pill(order: 0, icon: Icons.label_outline_rounded, text: l.splash_featClassify),
+                            _Pill(order: 1, icon: Icons.crop_free_rounded, text: l.splash_featBox),
+                            _Pill(order: 2, icon: Icons.brush_outlined, text: l.splash_featSeg),
+                            _Pill(order: 3, icon: Icons.smart_toy_outlined, text: l.splash_featAgent),
                           ],
                         ),
                       ),
@@ -126,17 +128,17 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                                 ),
                                 const SizedBox(height: 16),
                               ],
-                              FilledButton.icon(
-                                style: _big,
-                                icon: const Icon(Icons.g_mobiledata_rounded, size: 28),
-                                label: Text(l.account_google),
+                              _BrandButton(
+                                key: const ValueKey('signin-google'),
+                                brand: _Brand.google,
+                                label: l.account_google,
                                 onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGoogle),
                               ),
                               const SizedBox(height: 10),
-                              OutlinedButton.icon(
-                                style: _big,
-                                icon: const Icon(Icons.code_rounded),
-                                label: Text(l.account_github),
+                              _BrandButton(
+                                key: const ValueKey('signin-github'),
+                                brand: _Brand.github,
+                                label: l.account_github,
                                 onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGitHub),
                               ),
                               AnimatedSize(
@@ -170,7 +172,15 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                                   ],
                                 ),
                               ),
-                              FilledButton.tonal(style: _big, onPressed: _busy ? null : _continueAsGuest, child: Text(l.splash_continueGuest)),
+                              _Springy(
+                                enabled: !_busy,
+                                child: FilledButton.tonalIcon(
+                                  style: _big,
+                                  onPressed: _busy ? null : _continueAsGuest,
+                                  icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+                                  label: Text(l.splash_continueGuest),
+                                ),
+                              ),
                               const SizedBox(height: 10),
                               Text(l.splash_guestInfo, textAlign: TextAlign.center, style: note),
                             ],
@@ -194,50 +204,30 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   );
 }
 
-/// 로고: 붓으로 Z를 그리는 애니메이션. 그림이 진한 색이라 다크 모드에서도 밝은 타일 위에 둡니다.
-class _LogoTile extends StatelessWidget {
-  const _LogoTile();
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return Container(
-      width: 128,
-      height: 128,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(36),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: dark ? const [Color(0xFFF4F3FF), Color(0xFFE6E3FF)] : const [Colors.white, Color(0xFFF1EFFF)],
-        ),
-        border: Border.all(color: Colors.white.withValues(alpha: dark ? 0.2 : 0.9), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: scheme.primary.withValues(alpha: dark ? 0.35 : 0.22),
-            blurRadius: 40,
-            spreadRadius: -4,
-            offset: const Offset(0, 16),
-          ),
-          BoxShadow(color: Colors.black.withValues(alpha: 0.06), blurRadius: 6, offset: const Offset(0, 2)),
-        ],
-      ),
-      alignment: Alignment.center,
-      child: Image.asset('assets/zae-splash2.gif', width: 112, height: 90, fit: BoxFit.contain, gaplessPlayback: true),
-    );
-  }
-}
-
 class _Pill extends StatelessWidget {
+  final int order;
   final IconData icon;
   final String text;
-  const _Pill({required this.icon, required this.text});
+  const _Pill({required this.order, required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    // 하나씩 톡톡 튀어나옵니다.
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 900 + order * 120),
+      curve: Interval((350 + order * 120) / (900 + order * 120), 1, curve: Curves.easeOutBack),
+      builder: (_, t, c) => Opacity(
+        opacity: t.clamp(0, 1),
+        child: Transform.scale(scale: 0.6 + 0.4 * t, child: c),
+      ),
+      child: _pill(theme, scheme),
+    );
+  }
+
+  Widget _pill(ThemeData theme, ColorScheme scheme) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
@@ -375,6 +365,94 @@ class _SoftBackdropState extends State<SoftBackdrop> with SingleTickerProviderSt
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+}
+
+enum _Brand { google, github }
+
+/// 각 회사의 로그인 버튼 안내를 따른 버튼.
+/// - Google: 라이트=흰 바탕·회색 테두리, 다크=#131314 바탕
+/// - GitHub: 라이트=#24292F 바탕·흰 글자, 다크=밝은 바탕·검은 글자
+class _BrandButton extends StatelessWidget {
+  final _Brand brand;
+  final String label;
+  final VoidCallback? onPressed;
+  const _BrandButton({super.key, required this.brand, required this.label, required this.onPressed});
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final (Color bg, Color fg, Color edge) = switch ((brand, dark)) {
+      (_Brand.google, false) => (Colors.white, const Color(0xFF1F1F1F), const Color(0xFFDADCE0)),
+      (_Brand.google, true) => (const Color(0xFF131314), const Color(0xFFE3E3E3), const Color(0xFF8E918F)),
+      (_Brand.github, false) => (const Color(0xFF24292F), Colors.white, const Color(0xFF24292F)),
+      (_Brand.github, true) => (const Color(0xFFF0F3F6), const Color(0xFF1F2328), const Color(0xFFF0F3F6)),
+    };
+    final icon = brand == _Brand.google ? const GoogleLogo(size: 20) : GitHubMark(size: 20, color: fg);
+    return _Springy(
+      enabled: onPressed != null,
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+          backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.disabled) ? bg.withValues(alpha: 0.5) : bg),
+          foregroundColor: WidgetStatePropertyAll(fg),
+          overlayColor: WidgetStatePropertyAll(fg.withValues(alpha: 0.06)),
+          side: WidgetStatePropertyAll(BorderSide(color: edge)),
+          textStyle: const WidgetStatePropertyAll(TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            icon,
+            const SizedBox(width: 10),
+            Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 마우스를 올리면 살짝 떠오르고, 누르면 살짝 눌립니다.
+class _Springy extends StatefulWidget {
+  final Widget child;
+  final bool enabled;
+  const _Springy({required this.child, this.enabled = true});
+
+  @override
+  State<_Springy> createState() => _SpringyState();
+}
+
+class _SpringyState extends State<_Springy> {
+  bool _hover = false;
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final on = widget.enabled;
+    final scale = on && _down ? 0.97 : 1.0;
+    final lift = on && _hover && !_down ? -2.0 : 0.0;
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = _down = false),
+      child: Listener(
+        onPointerDown: (_) => setState(() => _down = true),
+        onPointerUp: (_) => setState(() => _down = false),
+        onPointerCancel: (_) => setState(() => _down = false),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 160),
+          curve: Curves.easeOutCubic,
+          transform: Matrix4.translationValues(0, lift, 0),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(14),
+            boxShadow: [if (on && _hover && !_down) BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 16, offset: const Offset(0, 6))],
+          ),
+          child: AnimatedScale(scale: scale, duration: const Duration(milliseconds: 110), child: widget.child),
         ),
       ),
     );
