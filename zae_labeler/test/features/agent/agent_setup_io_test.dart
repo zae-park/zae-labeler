@@ -1,3 +1,6 @@
+@TestOn('vm')
+library;
+
 // test/features/agent/agent_setup_io_test.dart
 //
 // 데스크톱 자동 등록: 설치된 앱만 고치고, 다른 설정은 그대로 두며, 원본을 .bak으로 남긴다.

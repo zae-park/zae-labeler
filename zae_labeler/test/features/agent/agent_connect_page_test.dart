@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -163,7 +164,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('agent-add-claude')));
     await tester.pumpAndSettle();
     expect(setup.opened, 'https://example.test/agent/zae-labeler.mcpb', reason: '앱이 직접 받아서 연다');
-  });
+  }, skip: kIsWeb); // 데스크톱 전용(지침 파일을 앱 자산에서 읽음)
 
   testWidgets('데스크톱: Node.js가 없으면 등록하지 않고 안내한다', (tester) async {
     final setup = _Setup()..node = false;
