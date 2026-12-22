@@ -5531,6 +5531,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Press Allow when the browser asks'**
   String get agent_stepPermissionAsk;
+
+  /// No description provided for @splash_featClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classify'**
+  String get splash_featClassify;
+
+  /// No description provided for @splash_featBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes & polygons'**
+  String get splash_featBox;
+
+  /// No description provided for @splash_featSeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Segmentation'**
+  String get splash_featSeg;
+
+  /// No description provided for @splash_featAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'AI agents'**
+  String get splash_featAgent;
+
+  /// No description provided for @splash_or.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get splash_or;
 }
 
 class _AppLocalizationsDelegate

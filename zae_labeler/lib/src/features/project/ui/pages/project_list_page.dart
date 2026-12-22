@@ -277,9 +277,27 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.folder_open_outlined, size: 64, color: theme.colorScheme.primary),
-            const SizedBox(height: 16),
-            Text(l.projectList_emptyTitle, style: theme.textTheme.titleLarge),
+            TweenAnimationBuilder<double>(
+              tween: Tween(begin: 0.6, end: 1),
+              duration: const Duration(milliseconds: 700),
+              curve: Curves.elasticOut,
+              builder: (_, s, c) => Transform.scale(scale: s, child: c),
+              child: Container(
+                width: 96,
+                height: 96,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [theme.colorScheme.primaryContainer, theme.colorScheme.primaryContainer.withValues(alpha: 0.35)],
+                  ),
+                ),
+                child: Icon(Icons.auto_awesome_mosaic_rounded, size: 44, color: theme.colorScheme.primary),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(l.projectList_emptyTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
             const SizedBox(height: 8),
             Text(
               l.projectList_emptyBody,

@@ -1916,5 +1916,10 @@
     "agent_stepAskTodo": "Paste this into your agent",
     "agent_stepAskDone": "Your agent is working",
     "agent_allDone": "All set",
-    "agent_stepPermissionAsk": "Press Allow when the browser asks"
+    "agent_stepPermissionAsk": "Press Allow when the browser asks",
+    "splash_featClassify": "Classify",
+    "splash_featBox": "Boxes & polygons",
+    "splash_featSeg": "Segmentation",
+    "splash_featAgent": "AI agents",
+    "splash_or": "or"
 }
