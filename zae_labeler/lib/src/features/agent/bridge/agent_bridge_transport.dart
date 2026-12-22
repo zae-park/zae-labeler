@@ -27,7 +27,12 @@ class BridgeHello {
   /// 연결된 에이전트 앱 이름(MCP clientInfo.name, 예: "claude-ai", "cursor")
   final String client;
 
-  const BridgeHello({required this.port, required this.version, required this.client});
+  /// 브릿지가 할 수 있는 일(예: 'setup' = 다른 앱에도 등록, 1.4.0부터)
+  final List<String> features;
+
+  const BridgeHello({required this.port, required this.version, required this.client, this.features = const []});
+
+  static List<String> featuresOf(Object? raw) => raw is List ? [for (final f in raw) '$f'] : const [];
 }
 
 sealed class BridgeEvent {
@@ -55,7 +60,7 @@ class BridgeClient extends BridgeEvent {
 }
 
 abstract class AgentBridgeTransport {
-  /// 이 플랫폼에서 쓸 수 있는지(웹만).
+  /// 이 플랫폼에서 쓸 수 있는지(PC 웹·데스크톱 앱).
   bool get supported;
 
   /// 포트 범위를 훑어 떠 있는 브릿지를 찾습니다. 없으면 null.
@@ -66,6 +71,10 @@ abstract class AgentBridgeTransport {
 
   /// 도구 결과(MCP CallToolResult)를 돌려줍니다.
   Future<void> respond(int port, String id, Map<String, dynamic> result);
+
+  /// 브릿지에게 이 PC의 다른 에이전트 앱에도 등록해 달라고 합니다(`POST /setup`).
+  /// 반환: `{node: bool, results: [{id, name, status}]}`. 실패하면 null.
+  Future<Map<String, dynamic>?> setupOtherApps(int port);
 
   /// 열린 이벤트 스트림을 닫습니다.
   void close();

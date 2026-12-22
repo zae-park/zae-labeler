@@ -34,6 +34,15 @@ class _Transport implements AgentBridgeTransport {
   Stream<BridgeEvent> listen(int port) => (events = StreamController<BridgeEvent>()).stream;
   @override
   Future<void> respond(int port, String id, Map<String, dynamic> result) async {}
+
+  int setups = 0;
+  Map<String, dynamic>? setupReply;
+  @override
+  Future<Map<String, dynamic>?> setupOtherApps(int port) async {
+    setups++;
+    return setupReply;
+  }
+
   @override
   void close() => events?.close();
   @override
@@ -144,8 +153,53 @@ void main() {
     expect(find.text(install.claudeCodeCommand), findsOneWidget);
   });
 
-  testWidgets('웹에서는 자동 연결 버튼이 없다', (tester) async {
+  testWidgets('웹: 연결 전에는 자동 연결 버튼이 없다', (tester) async {
     await pump(tester, prefs: {AgentBridgeController.prefKey: false});
+    expect(find.byKey(const ValueKey('agent-desktop-setup')), findsNothing);
+    expect(find.byKey(const ValueKey('agent-no-agent')), findsOneWidget, reason: 'API 키 자동 라벨링 안내');
+  });
+
+  testWidgets('웹: 한 앱이 연결되면 부탁하기를 먼저 보여 주고, 다른 앱은 브릿지가 버튼 하나로 등록한다', (tester) async {
+    final (c, transport) = await pump(tester);
+    transport.hello = const BridgeHello(port: 47821, version: '1.4.0', client: 'claude-ai', features: ['relay', 'setup']);
+    await settle(tester);
+    expect(find.text('Connected to Claude'), findsOneWidget, reason: '앱 이름을 사람이 아는 이름으로');
+    final prompt = tester.getTopLeft(find.byKey(const ValueKey('agent-prompt'))).dy;
+    final other = tester.getTopLeft(find.byKey(const ValueKey('agent-desktop-setup'))).dy;
+    expect(prompt, lessThan(other), reason: '연결되면 부탁하기가 먼저');
+    expect(find.byKey(const ValueKey('agent-add-cursor')), findsNothing, reason: '앱별 추가는 접어 둠');
+
+    transport.setupReply = {
+      'node': true,
+      'results': [
+        {'id': 'claude-desktop', 'name': 'Claude (desktop app)', 'status': 'extension'},
+        {'id': 'cursor', 'name': 'Cursor', 'status': 'added'},
+        {'id': 'vscode', 'name': 'VS Code (GitHub Copilot)', 'status': 'skipped'},
+      ],
+    };
+    await tester.tap(find.byKey(const ValueKey('agent-desktop-setup')));
+    await settle(tester);
+    expect(transport.setups, 1);
+    expect(find.text('Connected through the Claude extension'), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-result-cursor')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-result-vscode')), findsNothing);
+    expect(find.text('Quit and reopen Cursor to finish connecting.'), findsOneWidget, reason: '확장으로 이미 연결된 Claude는 빼고 안내');
+    expect(find.byKey(const ValueKey('agent-no-agent')), findsNothing, reason: '연결되면 API 키 안내는 숨김');
+  });
+
+  testWidgets('연결이 안 될 때 도움말은 접어 두었다가 누르면 펼친다', (tester) async {
+    await pump(tester);
+    expect(find.textContaining('Settings → Extensions'), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('agent-trouble')));
+    await settle(tester);
+    expect(find.textContaining('Settings → Extensions'), findsOneWidget);
+  });
+
+  testWidgets('웹: 예전 도우미(1.3)와 연결되면 다른 앱 버튼을 보여 주지 않는다', (tester) async {
+    final (_, transport) = await pump(tester);
+    transport.hello = const BridgeHello(port: 47821, version: '1.3.0', client: 'cursor');
+    await settle(tester);
+    expect(find.text('Connected to Cursor'), findsOneWidget);
     expect(find.byKey(const ValueKey('agent-desktop-setup')), findsNothing);
   });
 
@@ -159,7 +213,7 @@ void main() {
     expect(find.byKey(const ValueKey('agent-result-claude-desktop')), findsOneWidget);
     expect(find.byKey(const ValueKey('agent-result-cursor')), findsOneWidget);
     expect(find.byKey(const ValueKey('agent-result-vscode')), findsNothing, reason: '설치 안 된 앱은 숨김');
-    expect(find.text('Quit and reopen the apps above to finish connecting.'), findsOneWidget);
+    expect(find.text('Quit and reopen Claude, Cursor to finish connecting.'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('agent-add-claude')));
     await tester.pumpAndSettle();

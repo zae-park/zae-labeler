@@ -58,6 +58,16 @@ void main() {
     expect(toml, isNot(contains('"old"')));
   });
 
+  test('Claude 확장이 있으면 설정 파일에 넣지 않고 예전 항목을 지운다', () async {
+    Directory('${home.path}/.config/Claude/Claude Extensions/local.mcpb.zae-park.zae-labeler').createSync(recursive: true);
+    f('.config/Claude/claude_desktop_config.json').writeAsStringSync('{"mcpServers":{"zae-labeler":{"command":"npx"},"other":{"command":"x"}}}');
+    final r = await IoAgentSetup(home: home.path, platform: 'linux', xdgConfig: '${home.path}/.config').run(packageUrl: 'u', skillMarkdown: '');
+    expect(r.firstWhere((x) => x.id == 'claude-desktop').status, AgentSetupStatus.extension);
+    expect(jsonDecode(f('.config/Claude/claude_desktop_config.json').readAsStringSync())['mcpServers'], {
+      'other': {'command': 'x'},
+    });
+  });
+
   test('VS Code는 servers + type stdio', () async {
     Directory('${home.path}/.config/Code/User').createSync(recursive: true);
     await IoAgentSetup(home: home.path, platform: 'linux', xdgConfig: '${home.path}/.config').run(packageUrl: 'u', skillMarkdown: '');

@@ -41,7 +41,10 @@ class AgentActivity {
   /// 오류 문장 또는 짧은 요약
   final String detail;
 
-  const AgentActivity({required this.at, required this.tool, required this.ok, this.detail = ''});
+  /// 부탁한 에이전트 앱(MCP clientInfo.name). 앱을 여러 개 연결하면 누가 했는지 보여 줍니다.
+  final String agent;
+
+  const AgentActivity({required this.at, required this.tool, required this.ok, this.detail = '', this.agent = ''});
 }
 
 class AgentBridgeState {
@@ -52,10 +55,22 @@ class AgentBridgeState {
   final String client;
   final List<AgentActivity> activity;
 
-  const AgentBridgeState({required this.enabled, required this.status, this.client = '', this.activity = const []});
+  /// 연결된 브릿지가 할 수 있는 일(BridgeHello.features)
+  final List<String> features;
 
-  AgentBridgeState copyWith({bool? enabled, AgentBridgeStatus? status, String? client, List<AgentActivity>? activity}) =>
-      AgentBridgeState(enabled: enabled ?? this.enabled, status: status ?? this.status, client: client ?? this.client, activity: activity ?? this.activity);
+  const AgentBridgeState({required this.enabled, required this.status, this.client = '', this.activity = const [], this.features = const []});
+
+  /// 연결된 브릿지에게 다른 앱 등록을 부탁할 수 있는지
+  bool get canSetupOtherApps => status == AgentBridgeStatus.connected && features.contains('setup');
+
+  AgentBridgeState copyWith({bool? enabled, AgentBridgeStatus? status, String? client, List<AgentActivity>? activity, List<String>? features}) =>
+      AgentBridgeState(
+        enabled: enabled ?? this.enabled,
+        status: status ?? this.status,
+        client: client ?? this.client,
+        activity: activity ?? this.activity,
+        features: features ?? this.features,
+      );
 }
 
 final agentBridgeTransportProvider = Provider<AgentBridgeTransport>((ref) => createAgentBridgeTransport());
@@ -132,6 +147,13 @@ class AgentBridgeController extends Notifier<AgentBridgeState> {
 
   void clearActivity() => state = state.copyWith(activity: const []);
 
+  /// 연결된 브릿지에게 이 PC의 다른 에이전트 앱에도 등록해 달라고 합니다. 실패하면 null.
+  Future<Map<String, dynamic>?> setupOtherApps() async {
+    final port = _port;
+    if (port == null || !state.canSetupOtherApps) return null;
+    return _transport.setupOtherApps(port);
+  }
+
   void _start() {
     _stop();
     final gen = ++_generation;
@@ -159,7 +181,7 @@ class AgentBridgeController extends Notifier<AgentBridgeState> {
       return;
     }
     _port = hello.port;
-    state = state.copyWith(status: AgentBridgeStatus.connected, client: hello.client);
+    state = state.copyWith(status: AgentBridgeStatus.connected, client: hello.client, features: hello.features);
     _sub = _transport.listen(hello.port).listen((e) => _onEvent(gen, e), onDone: () => _onDone(gen));
   }
 
@@ -185,9 +207,10 @@ class AgentBridgeController extends Notifier<AgentBridgeState> {
 
   Future<void> _handle(BridgeCall call) async {
     final port = _port;
-    final result = await ref.read(agentToolHandlerProvider).call(call.tool, call.args, agentName: call.client.isNotEmpty ? call.client : state.client);
+    final agent = call.client.isNotEmpty ? call.client : state.client;
+    final result = await ref.read(agentToolHandlerProvider).call(call.tool, call.args, agentName: agent);
     final isError = result['isError'] == true;
-    _log(AgentActivity(at: DateTime.now(), tool: call.tool, ok: !isError, detail: isError ? _firstText(result) : _summary(call)));
+    _log(AgentActivity(at: DateTime.now(), tool: call.tool, ok: !isError, detail: isError ? _firstText(result) : _summary(call), agent: agent));
     if (port == null) return;
     try {
       await _transport.respond(port, call.id, result);

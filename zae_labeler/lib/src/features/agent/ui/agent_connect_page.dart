@@ -13,6 +13,17 @@ import '../logic/agent_install.dart';
 import '../providers/agent_bridge_provider.dart';
 import '../setup/agent_setup.dart';
 
+/// MCP clientInfo.name을 사람이 아는 앱 이름으로(모르는 이름은 그대로).
+String agentAppName(String client) {
+  final c = client.toLowerCase();
+  if (c.contains('claude-code') || c.contains('claude code')) return 'Claude Code';
+  if (c.startsWith('claude')) return 'Claude';
+  if (c.contains('cursor')) return 'Cursor';
+  if (c.contains('visual studio code') || c.contains('vscode') || c.contains('copilot')) return 'VS Code';
+  if (c.contains('codex')) return 'Codex';
+  return client;
+}
+
 /// 앱 바에 두는 버튼(연결되면 점 표시).
 class AgentConnectButton extends ConsumerWidget {
   const AgentConnectButton({super.key});
@@ -98,14 +109,31 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
   bool? _hasNode;
   List<AgentSetupResult>? _results;
 
-  Future<void> _runSetup(AgentSetup setup, AgentInstall install) async {
+  /// 데스크톱: 앱이 직접 등록. 웹: 연결된 브릿지에게 부탁.
+  Future<void> _runSetup(AgentSetup? setup, AgentInstall install) async {
     setState(() => _busy = true);
     try {
-      final node = await setup.hasNode();
+      bool node;
       List<AgentSetupResult>? results;
-      if (node) {
-        final skill = await rootBundle.loadString('agent_bridge/skill/zae-labeler/SKILL.md');
-        results = await setup.run(packageUrl: install.packageUrl, skillMarkdown: skill);
+      if (setup != null) {
+        node = await setup.hasNode();
+        if (node) {
+          final skill = await rootBundle.loadString('agent_bridge/skill/zae-labeler/SKILL.md');
+          results = await setup.run(packageUrl: install.packageUrl, skillMarkdown: skill);
+        }
+      } else {
+        final j = await ref.read(agentBridgeProvider.notifier).setupOtherApps();
+        node = j?['node'] != false;
+        final raw = j?['results'];
+        results = j == null
+            ? null
+            : [
+                for (final r in raw is List ? raw : const [])
+                  if (r is Map<String, dynamic>) AgentSetupResult.fromBridge(r),
+              ];
+        if (j == null && mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l10n.agent_setupFailed)));
+        }
       }
       if (mounted) {
         setState(() {
@@ -169,106 +197,137 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
       );
     }
 
+    final connected = state.status == AgentBridgeStatus.connected;
+    // 버튼 한 번으로 이 PC의 앱 전부: 데스크톱은 항상, 웹은 한 앱이 연결된 뒤(브릿지가 대신 등록)
+    final canSetupAll = setup != null || state.canSetupOtherApps;
+
+    final setupAll = <Widget>[
+      const SizedBox(height: 24),
+      _SectionTitle(connected ? l.agent_otherTitle : l.agent_desktopTitle, subtitle: connected ? l.agent_otherDesc : l.agent_desktopDesc),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: FilledButton.icon(
+          key: const ValueKey('agent-desktop-setup'),
+          icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.travel_explore_rounded),
+          label: Text(_busy ? l.agent_desktopScanning : (connected ? l.agent_otherButton : l.agent_desktopButton)),
+          onPressed: _busy ? null : () => _runSetup(setup, install),
+        ),
+      ),
+      if (_hasNode == false) ...[const SizedBox(height: 8), Text(l.agent_desktopNoNode, key: const ValueKey('agent-desktop-no-node'), style: note)],
+      if (_results != null) _SetupResults(results: _results!),
+    ];
+
+    final addButtons = <Widget>[
+      Wrap(
+        spacing: 12,
+        runSpacing: 12,
+        children: [
+          appButton(
+            id: 'claude',
+            icon: Icons.auto_awesome_outlined,
+            label: l.agent_addTo('Claude'),
+            onPressed: () => _addClaude(setup, install),
+            hint: l.agent_addClaudeHint,
+            primary: !connected,
+          ),
+          appButton(
+            id: 'cursor',
+            icon: Icons.code_rounded,
+            label: l.agent_addTo('Cursor'),
+            onPressed: () => _openUri(install.cursorDeepLink),
+            hint: l.agent_addAppHint,
+          ),
+          appButton(
+            id: 'copilot',
+            icon: Icons.code_rounded,
+            label: l.agent_addTo('VS Code'),
+            onPressed: () => _openUri(install.vscodeDeepLink),
+            hint: l.agent_addCopilotHint,
+          ),
+        ],
+      ),
+      const SizedBox(height: 8),
+      _nodeNote(context),
+    ];
+
+    Widget expander({required String id, required String title, required String subtitle, required List<Widget> children}) => Theme(
+      data: theme.copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        key: ValueKey(id),
+        tilePadding: EdgeInsets.zero,
+        childrenPadding: const EdgeInsets.only(bottom: 8),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        title: Text(title, style: theme.textTheme.titleSmall),
+        subtitle: Text(subtitle, style: note),
+        children: children,
+      ),
+    );
+
+    final terminal = expander(
+      id: 'agent-manual',
+      title: l.agent_manualTitle,
+      subtitle: l.agent_manualDesc,
+      children: [
+        Text(l.agent_setupTitle, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        Text(l.agent_setupDesc, style: note),
+        const SizedBox(height: 8),
+        _CopyBox(key: const ValueKey('agent-setup'), text: install.setupCommand),
+        const SizedBox(height: 16),
+        Text(l.agent_claudeCodePart, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        _CopyBox(key: const ValueKey('agent-claude-code'), text: _withSkill ? install.claudeCodeFullCommand : install.claudeCodeCommand),
+        CheckboxListTile(
+          key: const ValueKey('agent-with-skill'),
+          contentPadding: EdgeInsets.zero,
+          dense: true,
+          controlAffinity: ListTileControlAffinity.leading,
+          value: _withSkill,
+          onChanged: (v) => setState(() => _withSkill = v ?? true),
+          title: Text(l.agent_withSkill),
+        ),
+        const SizedBox(height: 8),
+        Text('Codex', style: theme.textTheme.titleSmall),
+        const SizedBox(height: 8),
+        _CopyBox(key: const ValueKey('agent-codex'), text: install.codexCommand),
+        const SizedBox(height: 16),
+        Text(l.agent_otherApps, style: theme.textTheme.titleSmall),
+        const SizedBox(height: 4),
+        Text(l.agent_otherAppsDesc, style: note),
+        const SizedBox(height: 8),
+        _CopyBox(key: const ValueKey('agent-json'), text: install.jsonConfig),
+        const SizedBox(height: 16),
+        Text(l.agent_promptsHint, style: note),
+      ],
+    );
+
+    final use = <Widget>[
+      const SizedBox(height: 24),
+      _SectionTitle(connected ? l.agent_useNowTitle : l.agent_useTitle, subtitle: l.agent_reviewHint),
+      _CopyBox(key: const ValueKey('agent-prompt'), text: prompt),
+    ];
+
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 28),
       children: [
         _StatusHero(state: state),
-        if (supported && setup != null) ...[
-          const SizedBox(height: 24),
-          _SectionTitle(l.agent_desktopTitle, subtitle: l.agent_desktopDesc),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: FilledButton.icon(
-              key: const ValueKey('agent-desktop-setup'),
-              icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.travel_explore_rounded),
-              label: Text(_busy ? l.agent_desktopScanning : l.agent_desktopButton),
-              onPressed: _busy ? null : () => _runSetup(setup, install),
-            ),
-          ),
-          if (_hasNode == false) ...[const SizedBox(height: 8), Text(l.agent_desktopNoNode, key: const ValueKey('agent-desktop-no-node'), style: note)],
-          if (_results != null) _SetupResults(results: _results!),
-        ],
         if (supported) ...[
-          const SizedBox(height: 24),
-          _SectionTitle(setup == null ? l.agent_addTitle : l.agent_addEachTitle, subtitle: l.agent_addDesc),
-          Wrap(
-            spacing: 12,
-            runSpacing: 12,
-            children: [
-              appButton(
-                id: 'claude',
-                icon: Icons.auto_awesome_outlined,
-                label: l.agent_addTo('Claude'),
-                onPressed: () => _addClaude(setup, install),
-                hint: l.agent_addClaudeHint,
-                primary: true,
-              ),
-              appButton(
-                id: 'cursor',
-                icon: Icons.code_rounded,
-                label: l.agent_addTo('Cursor'),
-                onPressed: () => _openUri(install.cursorDeepLink),
-                hint: l.agent_addAppHint,
-              ),
-              appButton(
-                id: 'copilot',
-                icon: Icons.code_rounded,
-                label: l.agent_addTo('VS Code'),
-                onPressed: () => _openUri(install.vscodeDeepLink),
-                hint: l.agent_addCopilotHint,
-              ),
-            ],
-          ),
-          const SizedBox(height: 8),
-          _nodeNote(context),
-          Theme(
-            data: theme.copyWith(dividerColor: Colors.transparent),
-            child: ExpansionTile(
-              key: const ValueKey('agent-manual'),
-              tilePadding: EdgeInsets.zero,
-              childrenPadding: const EdgeInsets.only(bottom: 8),
-              expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-              title: Text(l.agent_manualTitle, style: theme.textTheme.titleSmall),
-              subtitle: Text(l.agent_manualDesc, style: note),
-              children: [
-                Text(l.agent_setupTitle, style: theme.textTheme.titleSmall),
-                const SizedBox(height: 4),
-                Text(l.agent_setupDesc, style: note),
-                const SizedBox(height: 8),
-                _CopyBox(key: const ValueKey('agent-setup'), text: install.setupCommand),
-                const SizedBox(height: 16),
-                Text(l.agent_claudeCodePart, style: theme.textTheme.titleSmall),
-                const SizedBox(height: 8),
-                _CopyBox(key: const ValueKey('agent-claude-code'), text: _withSkill ? install.claudeCodeFullCommand : install.claudeCodeCommand),
-                CheckboxListTile(
-                  key: const ValueKey('agent-with-skill'),
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  controlAffinity: ListTileControlAffinity.leading,
-                  value: _withSkill,
-                  onChanged: (v) => setState(() => _withSkill = v ?? true),
-                  title: Text(l.agent_withSkill),
-                ),
-                const SizedBox(height: 8),
-                Text('Codex', style: theme.textTheme.titleSmall),
-                const SizedBox(height: 8),
-                _CopyBox(key: const ValueKey('agent-codex'), text: install.codexCommand),
-                const SizedBox(height: 16),
-                Text(l.agent_otherApps, style: theme.textTheme.titleSmall),
-                const SizedBox(height: 4),
-                Text(l.agent_otherAppsDesc, style: note),
-                const SizedBox(height: 8),
-                _CopyBox(key: const ValueKey('agent-json'), text: install.jsonConfig),
-              ],
-            ),
-          ),
-          const SizedBox(height: 20),
-          _SectionTitle(l.agent_useTitle, subtitle: l.agent_reviewHint),
-          _CopyBox(text: prompt),
-          const SizedBox(height: 8),
-          Text(l.agent_promptsHint, style: note),
+          // 연결되면 할 일(부탁하기)을 먼저, 설치는 접어 둡니다.
+          if (connected) ...use,
+          if (canSetupAll) ...setupAll,
+          if (connected) ...[
+            const SizedBox(height: 12),
+            expander(id: 'agent-add-each', title: l.agent_addEachTitle, subtitle: l.agent_addEachDesc, children: addButtons),
+          ] else ...[
+            const SizedBox(height: 24),
+            _SectionTitle(setup == null ? l.agent_addTitle : l.agent_addEachTitle, subtitle: setup == null ? l.agent_addDescWeb : l.agent_addDesc),
+            ...addButtons,
+          ],
+          terminal,
+          if (!connected) ...use,
           if (state.activity.isNotEmpty) ...[const SizedBox(height: 28), _ActivityList(state: state)],
           const SizedBox(height: 20),
+          if (!connected) ...[Text(l.agent_noAgentHint, key: const ValueKey('agent-no-agent'), style: note), const SizedBox(height: 8)],
           Text(l.agent_intro, style: note),
         ] else ...[
           const SizedBox(height: 16),
@@ -308,6 +367,10 @@ class _SetupResults extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final found = results.where((r) => r.status != AgentSetupStatus.notFound).toList();
+    final changed = [
+      for (final r in found)
+        if (r.status == AgentSetupStatus.added || r.status == AgentSetupStatus.updated) _appLabel(r),
+    ];
     return Padding(
       padding: const EdgeInsets.only(top: 12),
       child: Column(
@@ -320,16 +383,21 @@ class _SetupResults extends StatelessWidget {
               dense: true,
               contentPadding: EdgeInsets.zero,
               leading: Icon(r.ok ? Icons.check_circle_rounded : Icons.error_outline_rounded, color: r.ok ? theme.colorScheme.primary : theme.colorScheme.error),
-              title: Text(r.name),
+              title: Text(_appLabel(r)),
               subtitle: Text(switch (r.status) {
                 AgentSetupStatus.added => l.agent_resultAdded,
                 AgentSetupStatus.updated => l.agent_resultUpdated,
+                AgentSetupStatus.extension => l.agent_resultExtension,
                 _ => l.agent_resultFailed,
               }),
             ),
-          if (found.any((r) => r.ok)) ...[
+          if (changed.isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text(l.agent_desktopRestart, style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600)),
+            Text(
+              l.agent_restartApps(changed.join(', ')),
+              key: const ValueKey('agent-restart'),
+              style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+            ),
           ],
         ],
       ),
@@ -337,13 +405,30 @@ class _SetupResults extends StatelessWidget {
   }
 }
 
+String _appLabel(AgentSetupResult r) => switch (r.id) {
+  'claude-desktop' => 'Claude',
+  'claude-code' => 'Claude Code',
+  'cursor' => 'Cursor',
+  'vscode' => 'VS Code (GitHub Copilot)',
+  'codex' => 'Codex',
+  _ => r.name,
+};
+
 /// 맨 위 연결 상태. 켜고 끄기·다시 가져오기도 여기서 합니다.
-class _StatusHero extends ConsumerWidget {
+class _StatusHero extends ConsumerStatefulWidget {
   final AgentBridgeState state;
   const _StatusHero({required this.state});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_StatusHero> createState() => _StatusHeroState();
+}
+
+class _StatusHeroState extends ConsumerState<_StatusHero> {
+  bool _help = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final state = widget.state;
     final l = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
@@ -368,7 +453,7 @@ class _StatusHero extends ConsumerWidget {
       AgentBridgeStatus.connected => (
         ok,
         const Icon(Icons.check_rounded),
-        state.client.isEmpty ? l.agent_statusConnectedUnknown : l.agent_statusConnected(state.client),
+        state.client.isEmpty ? l.agent_statusConnectedUnknown : l.agent_statusConnected(agentAppName(state.client)),
         l.agent_heroConnectedDesc,
         TextButton(onPressed: () => controller.setEnabled(false), child: Text(l.agent_turnOff)),
       ),
@@ -391,15 +476,22 @@ class _StatusHero extends ConsumerWidget {
           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
         ),
         if (desc.isNotEmpty) ...[const SizedBox(height: 4), Text(desc, style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant))],
+        // 처음엔 접어 두고, 필요할 때 펼쳐 봅니다.
         if (state.enabled && state.status == AgentBridgeStatus.searching) ...[
-          const SizedBox(height: 8),
-          Text(l.agent_troubleTitle, style: theme.textTheme.labelLarge),
-          const SizedBox(height: 2),
-          for (final t in [l.agent_trouble1, l.agent_trouble2, l.agent_permissionHint])
-            Padding(
-              padding: const EdgeInsets.only(top: 2),
-              child: Text('• $t', style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
-            ),
+          const SizedBox(height: 4),
+          TextButton.icon(
+            key: const ValueKey('agent-trouble'),
+            style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
+            onPressed: () => setState(() => _help = !_help),
+            icon: Icon(_help ? Icons.expand_less_rounded : Icons.help_outline_rounded, size: 18),
+            label: Text(l.agent_troubleTitle),
+          ),
+          if (_help)
+            for (final t in [l.agent_trouble1, l.agent_trouble2, l.agent_permissionHint, l.agent_trouble3])
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text('• $t', style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+              ),
         ],
       ],
     );
@@ -524,6 +616,7 @@ class _ActivityList extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: Icon(a.ok ? Icons.check_rounded : Icons.error_outline, size: 18, color: a.ok ? null : theme.colorScheme.error),
             title: Text(a.detail.isEmpty ? a.tool : '${a.tool} · ${a.detail}', maxLines: 2, overflow: TextOverflow.ellipsis),
+            subtitle: a.agent.isEmpty ? null : Text(agentAppName(a.agent), style: theme.textTheme.bodySmall),
             trailing: Text(loc.formatTimeOfDay(TimeOfDay.fromDateTime(a.at)), style: theme.textTheme.bodySmall),
           ),
       ],

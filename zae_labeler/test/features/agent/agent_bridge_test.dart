@@ -60,6 +60,9 @@ class FakeTransport implements AgentBridgeTransport {
   Future<void> respond(int port, String id, Map<String, dynamic> result) async => responses[id] = result;
 
   @override
+  Future<Map<String, dynamic>?> setupOtherApps(int port) async => null;
+
+  @override
   void close() {
     final e = events;
     events = null;

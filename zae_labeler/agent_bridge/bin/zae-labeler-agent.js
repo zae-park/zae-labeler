@@ -16,7 +16,9 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.3.0';
+const VERSION = '1.4.0';
+/** 이 브릿지가 할 수 있는 일(탭이 보고 버튼을 보여 줌) */
+const FEATURES = ['relay', 'setup'];
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
 const PORT_COUNT = 10;
 const TOOL_TIMEOUT_MS = Number(process.env.ZAE_LABELER_TIMEOUT_MS || 120000);
@@ -296,22 +298,79 @@ function sendToTab(event, data) {
   return true;
 }
 
-/** 탭에서 도구를 실행하고 MCP CallToolResult를 돌려받습니다. */
+let ownPort = 0;
+
+/** 같은 PC의 다른 브릿지(다른 에이전트 앱이 띄운 것) 중 탭이 붙어 있는 포트. */
+async function siblingWithTab() {
+  for (let p = PORT_FIRST; p < PORT_FIRST + PORT_COUNT; p++) {
+    if (p === ownPort) continue;
+    const j = await localJson(p, 'GET', '/hello').catch(() => null);
+    if (j && j.app === 'zae-labeler-agent' && j.connected && (j.features || []).includes('relay')) return p;
+  }
+  return 0;
+}
+
+/** 다른 브릿지에 로컬 요청(출처는 127.0.0.1). */
+function localJson(port, method, p, body, timeoutMs = 1500) {
+  return new Promise((resolve, reject) => {
+    const req = http.request({ host: '127.0.0.1', port, method, path: p, headers: { origin: 'http://127.0.0.1', 'content-type': 'application/json' } }, (res) => {
+      let data = '';
+      res.on('data', (c) => (data += c));
+      res.on('end', () => {
+        try {
+          resolve(JSON.parse(data));
+        } catch (e) {
+          reject(e);
+        }
+      });
+    });
+    req.setTimeout(timeoutMs, () => req.destroy(new Error('timeout')));
+    req.on('error', reject);
+    if (body) req.write(JSON.stringify(body));
+    req.end();
+  });
+}
+
+/**
+ * 탭에서 도구를 실행하고 MCP CallToolResult를 돌려받습니다.
+ * 에이전트 앱을 여러 개 켜면 브릿지도 여러 개 뜨는데, 탭은 그중 하나에만 붙습니다.
+ * 이 브릿지에 탭이 없으면 탭이 붙은 다른 브릿지에 대신 부탁합니다.
+ */
 async function callInTab(tool, args) {
-  // 탭이 잠깐 끊겼을 수 있으니(다시 연결 중) 몇 초 기다립니다.
-  if (!(await waitForTab(Number(process.env.ZAE_LABELER_TAB_WAIT_MS || 5000)))) {
-    return {
+  const deadline = Date.now() + Number(process.env.ZAE_LABELER_TAB_WAIT_MS || 5000);
+  for (;;) {
+    if (tab) return callInOwnTab(tool, args);
+    const sibling = await siblingWithTab();
+    if (sibling) {
+      try {
+        return await localJson(sibling, 'POST', '/relay', { tool, args: args || {}, client: clientName }, TOOL_TIMEOUT_MS + 5000);
+      } catch (e) {
+        log(`relay to ${sibling} failed: ${e.message}`);
+      }
+    }
+    // 탭이 잠깐 끊겼을 수 있으니(다시 연결 중) 몇 초 기다립니다.
+    const left = deadline - Date.now();
+    if (left <= 0) break;
+    await waitForTab(Math.min(left, 500));
+  }
+  return notConnected();
+}
+
+function notConnected() {
+  return {
       isError: true,
       content: [
         {
           type: 'text',
           text:
             'The zae-labeler browser tab is not connected. Ask the user to open zae-labeler in Chrome or Edge, ' +
-            'turn on "Connect this tab" on the "Connect an AI agent" page and allow local network access, then try again.',
-        },
-      ],
-    };
-  }
+            'open "Connect an AI agent" (robot icon) so the tab connects, allow local network access if asked, then try again.',
+      },
+    ],
+  };
+}
+
+function callInOwnTab(tool, args, client = clientName) {
   const id = crypto.randomUUID();
   return new Promise((resolve) => {
     const timer = setTimeout(() => {
@@ -319,7 +378,7 @@ async function callInTab(tool, args) {
       resolve({ isError: true, content: [{ type: 'text', text: 'The zae-labeler tab did not answer in time. Is the tab still open?' }] });
     }, TOOL_TIMEOUT_MS);
     pending.set(id, { resolve, timer });
-    sendToTab('call', { id, tool, args: args || {}, client: clientName });
+    sendToTab('call', { id, tool, args: args || {}, client });
   });
 }
 
@@ -368,7 +427,7 @@ function handleHttp(req, res) {
   }
   if (req.method === 'GET' && url.pathname === '/hello') {
     res.writeHead(200, { ...cors, 'content-type': 'application/json' });
-    res.end(JSON.stringify({ app: 'zae-labeler-agent', version: VERSION, client: clientName, connected: !!tab }));
+    res.end(JSON.stringify({ app: 'zae-labeler-agent', version: VERSION, client: clientName, connected: !!tab, features: FEATURES }));
     return;
   }
   if (req.method === 'GET' && url.pathname === '/events') {
@@ -409,6 +468,40 @@ function handleHttp(req, res) {
         res.writeHead(400, { ...cors, 'content-type': 'text/plain' });
         res.end(String(e.message || e));
       });
+    return;
+  }
+  if (req.method === 'POST' && url.pathname === '/relay') {
+    // 다른 브릿지가 대신 부탁한 도구 호출(같은 PC에서만)
+    if (!/^http:\/\/127\.0\.0\.1(:\d+)?$/.test(origin)) {
+      res.writeHead(403, cors);
+      res.end();
+      return;
+    }
+    readBody(req)
+      .then(async (text) => {
+        const msg = JSON.parse(text);
+        const result = tab ? await callInOwnTab(String(msg.tool), msg.args || {}, String(msg.client || 'agent')) : notConnected();
+        res.writeHead(200, { ...cors, 'content-type': 'application/json' });
+        res.end(JSON.stringify(result));
+      })
+      .catch((e) => {
+        res.writeHead(400, { ...cors, 'content-type': 'text/plain' });
+        res.end(String(e.message || e));
+      });
+    return;
+  }
+  if (req.method === 'POST' && url.pathname === '/setup') {
+    // 웹의 "다른 앱에도 연결" 버튼: 이 PC의 다른 에이전트 앱에 등록(주소는 고정, 요청 내용은 쓰지 않음)
+    const { setup, hasNpx } = require('./setup.js');
+    let body;
+    try {
+      const node = hasNpx();
+      body = { node, results: node ? setup({ installSkill }) : [] };
+    } catch (e) {
+      body = { node: true, results: [], error: String(e.message || e) };
+    }
+    res.writeHead(200, { ...cors, 'content-type': 'application/json' });
+    res.end(JSON.stringify(body));
     return;
   }
   res.writeHead(404, cors);
@@ -530,7 +623,8 @@ async function main() {
     log(`could not open a local port ${PORT_FIRST}-${PORT_FIRST + PORT_COUNT - 1}: ${e.message}`);
     process.exit(1);
   }
-  log(`listening on http://127.0.0.1:${server.address().port} (v${VERSION})`);
+  ownPort = server.address().port;
+  log(`listening on http://127.0.0.1:${ownPort} (v${VERSION})`);
 
   const rl = readline.createInterface({ input: process.stdin });
   rl.on('line', (line) => {

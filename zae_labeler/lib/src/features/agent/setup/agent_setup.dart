@@ -6,7 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'agent_setup_stub.dart' if (dart.library.io) 'agent_setup_io.dart' as impl;
 
-enum AgentSetupStatus { added, updated, notFound, failed }
+enum AgentSetupStatus {
+  added,
+  updated,
+
+  /// Claude 확장으로 이미 연결돼 있음(설정 파일에는 넣지 않음)
+  extension,
+  notFound,
+  failed,
+}
 
 class AgentSetupResult {
   final String id;
@@ -15,7 +23,21 @@ class AgentSetupResult {
   final String? error;
   const AgentSetupResult({required this.id, required this.name, required this.status, this.error});
 
-  bool get ok => status == AgentSetupStatus.added || status == AgentSetupStatus.updated;
+  bool get ok => status == AgentSetupStatus.added || status == AgentSetupStatus.updated || status == AgentSetupStatus.extension;
+
+  /// 브릿지 `/setup` 응답 한 줄(`status`: added·updated·extension·skipped·failed).
+  factory AgentSetupResult.fromBridge(Map<String, dynamic> j) => AgentSetupResult(
+    id: '${j['id'] ?? ''}',
+    name: '${j['name'] ?? ''}',
+    status: switch (j['status']) {
+      'added' => AgentSetupStatus.added,
+      'updated' => AgentSetupStatus.updated,
+      'extension' => AgentSetupStatus.extension,
+      'skipped' => AgentSetupStatus.notFound,
+      _ => AgentSetupStatus.failed,
+    },
+    error: j['error'] as String?,
+  );
 }
 
 abstract class AgentSetup {
