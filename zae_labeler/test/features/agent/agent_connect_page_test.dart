@@ -94,31 +94,26 @@ void main() {
     expect(find.byKey(const ValueKey('agent-turn-on')), findsOneWidget);
   });
 
-  testWidgets('한 번에 설정 명령이 맨 위에 있고, 직접 설정은 펼치면 앱별로 보인다', (tester) async {
-    final (c, _) = await pump(tester, prefs: {AgentBridgeController.prefKey: false, AgentConnectView.appPrefKey: 'claudeCode'});
+  testWidgets('앱별 추가 버튼이 먼저 보이고, 터미널 명령은 펼쳐야 보인다', (tester) async {
+    await pump(tester, prefs: {AgentBridgeController.prefKey: false});
     const install = AgentInstall(packageUrl: 'https://example.test/agent/zae-labeler-agent.tgz', mcpbUrl: '');
-    expect(find.text(install.setupCommand), findsOneWidget);
-    expect(install.setupCommand, 'npx -y https://example.test/agent/zae-labeler-agent.tgz --setup https://example.test/agent/zae-labeler-agent.tgz');
-    expect(find.byKey(const ValueKey('agent-primary')), findsNothing, reason: '직접 설정은 접혀 있음');
+    for (final id in ['claude', 'cursor', 'copilot']) {
+      expect(find.byKey(ValueKey('agent-add-$id')), findsOneWidget);
+    }
+    expect(find.text('Add to Claude'), findsOneWidget);
+    expect(find.text(install.setupCommand), findsNothing, reason: '명령어는 고급 옵션');
 
+    await tester.ensureVisible(find.byKey(const ValueKey('agent-manual')));
     await tester.tap(find.byKey(const ValueKey('agent-manual')));
     await tester.pumpAndSettle();
-    // 예전 값(claudeCode)은 Claude 하나로: 데스크톱 확장과 Claude Code 명령을 함께
-    expect(find.descendant(of: find.byKey(const ValueKey('agent-primary')), matching: find.text('Download extension')), findsOneWidget);
+    expect(find.text(install.setupCommand), findsOneWidget);
+    expect(install.setupCommand, 'npx -y https://example.test/agent/zae-labeler-agent.tgz --setup https://example.test/agent/zae-labeler-agent.tgz');
     expect(find.text(install.claudeCodeFullCommand), findsOneWidget);
+    expect(find.text(install.codexCommand), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('agent-with-skill')));
     await tester.tap(find.byKey(const ValueKey('agent-with-skill')));
     await tester.pumpAndSettle();
     expect(find.text(install.claudeCodeCommand), findsOneWidget);
-    expect(find.byKey(const ValueKey('agent-app-claudeDesktop')), findsNothing);
-    expect(find.text('GitHub Copilot (VS Code)'), findsOneWidget);
-
-    await tester.ensureVisible(find.byKey(const ValueKey('agent-app-codex')));
-    await tester.tap(find.byKey(const ValueKey('agent-app-codex')));
-    await tester.pumpAndSettle();
-    expect(find.text(install.codexCommand), findsOneWidget);
-    expect(find.text(install.claudeCodeCommand), findsNothing);
-    expect(c.read(sharedPreferencesProvider).getString(AgentConnectView.appPrefKey), 'codex');
   });
 
   testWidgets('앱 바 버튼은 창으로 열고 닫는다', (tester) async {
