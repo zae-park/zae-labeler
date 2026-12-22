@@ -116,6 +116,18 @@ class _WebTransport implements AgentBridgeTransport {
     }
   }
 
+  @override
+  Future<String?> localNetworkPermission() async {
+    // 크롬·엣지 142+만 이 권한 이름을 압니다. 모르는 브라우저는 오류 → null.
+    for (final name in const ['local-network-access', 'loopback-network']) {
+      try {
+        final status = await web.window.navigator.permissions.query({'name': name}.jsify() as JSObject).toDart;
+        return status.state;
+      } catch (_) {}
+    }
+    return null;
+  }
+
   /// `<base href>` 기준(GitHub Pages 개발판은 /zae-labeler/ 아래)
   @override
   String assetUrl(String path) => Uri.parse(web.document.baseURI).resolve(path).toString();

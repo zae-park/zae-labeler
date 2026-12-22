@@ -38,6 +38,10 @@ class _Transport implements AgentBridgeTransport {
   int setups = 0;
   Map<String, dynamic>? setupReply;
   @override
+  Future<String?> localNetworkPermission() async => permission;
+  String? permission;
+
+  @override
   Future<Map<String, dynamic>?> setupOtherApps(int port) async {
     setups++;
     return setupReply;
@@ -79,10 +83,10 @@ class _Setup implements AgentSetup {
 void main() {
   setUp(() => AgentBridgeController.retryInterval = const Duration(milliseconds: 10));
 
-  Future<(ProviderContainer, _Transport)> pump(WidgetTester tester, {Map<String, Object> prefs = const {}, AgentSetup? setup}) async {
+  Future<(ProviderContainer, _Transport)> pump(WidgetTester tester, {Map<String, Object> prefs = const {}, AgentSetup? setup, String? permission}) async {
     SharedPreferences.setMockInitialValues(prefs);
     final sp = await SharedPreferences.getInstance();
-    final transport = _Transport();
+    final transport = _Transport()..permission = permission;
     final c = ProviderContainer(
       overrides: [
         storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
@@ -114,11 +118,17 @@ void main() {
   testWidgets('처음 열면 연결을 켜고 기다리다가, 브릿지가 뜨면 연결됨으로 바뀐다', (tester) async {
     final (c, transport) = await pump(tester);
     expect(c.read(agentBridgeProvider).enabled, isTrue);
-    expect(find.text('Waiting for your agent app'), findsOneWidget);
+    expect(find.text('Waiting for the agent app…'), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-step-add-active')), findsOneWidget, reason: '지금 단계: 앱에 추가');
+    expect(find.text('0/3'), findsOneWidget, reason: '권한을 알 수 없는 브라우저는 3단계');
 
     transport.hello = const BridgeHello(port: 47821, version: '1', client: 'Claude Code');
     await settle(tester);
     expect(find.text('Connected to Claude Code'), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-step-add-done')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-step-connect-done')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-step-ask-active')), findsOneWidget);
+    expect(find.text('2/3'), findsOneWidget);
 
     await c.read(agentBridgeProvider.notifier).setEnabled(false);
     await settle(tester);
@@ -142,14 +152,14 @@ void main() {
 
     await tester.ensureVisible(find.byKey(const ValueKey('agent-manual')));
     await tester.tap(find.byKey(const ValueKey('agent-manual')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text(install.setupCommand), findsOneWidget);
     expect(install.setupCommand, 'npx -y https://example.test/agent/zae-labeler-agent.tgz --setup https://example.test/agent/zae-labeler-agent.tgz');
     expect(find.text(install.claudeCodeFullCommand), findsOneWidget);
     expect(find.text(install.codexCommand), findsOneWidget);
     await tester.ensureVisible(find.byKey(const ValueKey('agent-with-skill')));
     await tester.tap(find.byKey(const ValueKey('agent-with-skill')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(find.text(install.claudeCodeCommand), findsOneWidget);
   });
 
@@ -187,6 +197,55 @@ void main() {
     expect(find.byKey(const ValueKey('agent-no-agent')), findsNothing, reason: '연결되면 API 키 안내는 숨김');
   });
 
+  testWidgets('첫 부탁이 오면 모든 단계를 마친다', (tester) async {
+    final (c, transport) = await pump(tester);
+    transport.hello = const BridgeHello(port: 47821, version: '1', client: 'cursor');
+    await settle(tester);
+    transport.events!.add(const BridgeCall(id: 'c1', tool: 'list_projects', args: {}, client: 'cursor'));
+    await settle(tester);
+    expect(find.byKey(const ValueKey('agent-step-ask-done')), findsOneWidget);
+    expect(find.text('3/3'), findsOneWidget);
+    expect(find.text('All set'), findsOneWidget);
+  });
+
+  testWidgets('크롬: 브라우저 권한을 첫 단계로 보여 주고, 막혀 있으면 고치는 방법을 안내한다', (tester) async {
+    AgentConnectView.permissionPoll = const Duration(milliseconds: 20);
+    addTearDown(() => AgentConnectView.permissionPoll = const Duration(seconds: 2));
+    final (_, transport) = await pump(tester, permission: 'denied');
+    expect(find.text('0/4'), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-step-permission-error')), findsOneWidget);
+    expect(find.textContaining('Site settings'), findsOneWidget);
+
+    transport.permission = 'granted';
+    await settle(tester);
+    expect(find.byKey(const ValueKey('agent-step-permission-done')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-step-add-active')), findsOneWidget);
+  });
+
+  testWidgets('크롬: 아직 묻기 전이면 앱 추가를 막지 않고, 물으면 허용하라고만 알려 준다', (tester) async {
+    await pump(tester, permission: 'prompt');
+    expect(find.byKey(const ValueKey('agent-step-add-active')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-step-permission-todo')), findsOneWidget);
+    expect(find.text('Press Allow when the browser asks'), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-add-claude')), findsOneWidget);
+  });
+
+  testWidgets('앱 버튼을 누르면 앱에서 확인하기를 기다린다고 알려 준다', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const ValueKey('agent-add-cursor')));
+    await settle(tester);
+    expect(find.text('Waiting for you to confirm in the app'), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-waiting')), findsOneWidget);
+  });
+
+  testWidgets('오래 기다리면 도움말이 저절로 펼쳐진다', (tester) async {
+    AgentConnectView.helpAfter = const Duration(milliseconds: 50);
+    addTearDown(() => AgentConnectView.helpAfter = const Duration(seconds: 20));
+    await pump(tester);
+    await settle(tester);
+    expect(find.textContaining('Settings → Extensions'), findsOneWidget);
+  });
+
   testWidgets('연결이 안 될 때 도움말은 접어 두었다가 누르면 펼친다', (tester) async {
     await pump(tester);
     expect(find.textContaining('Settings → Extensions'), findsNothing);
@@ -207,7 +266,7 @@ void main() {
     final setup = _Setup();
     await pump(tester, prefs: {AgentBridgeController.prefKey: false}, setup: setup);
     await tester.tap(find.byKey(const ValueKey('agent-desktop-setup')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(setup.runs, 1);
     expect(setup.skill, contains('name: zae-labeler'));
     expect(find.byKey(const ValueKey('agent-result-claude-desktop')), findsOneWidget);
@@ -216,7 +275,7 @@ void main() {
     expect(find.text('Quit and reopen Claude, Cursor to finish connecting.'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('agent-add-claude')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(setup.opened, 'https://example.test/agent/zae-labeler.mcpb', reason: '앱이 직접 받아서 연다');
   }, skip: kIsWeb); // 데스크톱 전용(지침 파일을 앱 자산에서 읽음)
 
@@ -224,7 +283,7 @@ void main() {
     final setup = _Setup()..node = false;
     await pump(tester, prefs: {AgentBridgeController.prefKey: false}, setup: setup);
     await tester.tap(find.byKey(const ValueKey('agent-desktop-setup')));
-    await tester.pumpAndSettle();
+    await settle(tester);
     expect(setup.runs, 0);
     expect(find.byKey(const ValueKey('agent-desktop-no-node')), findsOneWidget);
   });

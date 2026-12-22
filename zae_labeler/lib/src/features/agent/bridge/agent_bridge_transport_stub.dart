@@ -22,6 +22,9 @@ class _Unsupported implements AgentBridgeTransport {
   Future<Map<String, dynamic>?> setupOtherApps(int port) async => null;
 
   @override
+  Future<String?> localNetworkPermission() async => null;
+
+  @override
   void close() {}
 
   /// 웹이 아니면 정식 사이트 주소를 씁니다.

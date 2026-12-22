@@ -76,6 +76,9 @@ abstract class AgentBridgeTransport {
   /// 반환: `{node: bool, results: [{id, name, status}]}`. 실패하면 null.
   Future<Map<String, dynamic>?> setupOtherApps(int port);
 
+  /// 브라우저의 "로컬 네트워크 접근" 권한: 'granted' | 'prompt' | 'denied'. 알 수 없으면(다른 브라우저·데스크톱) null.
+  Future<String?> localNetworkPermission();
+
   /// 열린 이벤트 스트림을 닫습니다.
   void close();
 

@@ -3015,7 +3015,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_heroWaitingDesc.
   ///
   /// In en, this message translates to:
-  /// **'Add zae-labeler to your agent app below. It connects automatically once the app is running.'**
+  /// **'It connects automatically while the agent app is running. If it was already open, quit and reopen it.'**
   String get agent_heroWaitingDesc;
 
   /// No description provided for @agent_heroConnectedDesc.
@@ -5429,6 +5429,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Quit and reopen {apps} to finish connecting.'**
   String agent_restartApps(String apps);
+
+  /// No description provided for @agent_pressedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm in the app. This turns green once connected.'**
+  String get agent_pressedHint;
+
+  /// No description provided for @agent_stepPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow in the browser'**
+  String get agent_stepPermission;
+
+  /// No description provided for @agent_stepPermissionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get agent_stepPermissionDone;
+
+  /// No description provided for @agent_stepPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked — allow it to continue'**
+  String get agent_stepPermissionDenied;
+
+  /// No description provided for @agent_permissionDeniedHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the icon left of the address bar → Site settings → set \"Local network access\" to Allow, then come back.'**
+  String get agent_permissionDeniedHow;
+
+  /// No description provided for @agent_checkAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get agent_checkAgain;
+
+  /// No description provided for @agent_stepAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your agent app'**
+  String get agent_stepAdd;
+
+  /// No description provided for @agent_stepAddTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button for the app you use'**
+  String get agent_stepAddTodo;
+
+  /// No description provided for @agent_stepAddPressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you to confirm in the app'**
+  String get agent_stepAddPressed;
+
+  /// No description provided for @agent_stepAddDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get agent_stepAddDone;
+
+  /// No description provided for @agent_stepConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the app'**
+  String get agent_stepConnect;
+
+  /// No description provided for @agent_stepConnectWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the agent app…'**
+  String get agent_stepConnectWaiting;
+
+  /// No description provided for @agent_stepAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agent'**
+  String get agent_stepAsk;
+
+  /// No description provided for @agent_stepAskTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste this into your agent'**
+  String get agent_stepAskTodo;
+
+  /// No description provided for @agent_stepAskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent is working'**
+  String get agent_stepAskDone;
+
+  /// No description provided for @agent_allDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All set'**
+  String get agent_allDone;
+
+  /// No description provided for @agent_stepPermissionAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Allow when the browser asks'**
+  String get agent_stepPermissionAsk;
 }
 
 class _AppLocalizationsDelegate
