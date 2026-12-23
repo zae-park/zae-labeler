@@ -274,12 +274,28 @@ abstract class LabelingViewModel extends ChangeNotifier {
   /// 탐색 단위(데이터, 교차 분류는 쌍) [index]번째 항목의 상태.
   LabelStatus statusAt(int index) => statusOf(dataManager.dataInfos[index].id);
 
-  /// 현재 다음부터 한 바퀴 돌며 완료되지 않은 첫 항목의 위치. 모두 완료면 null.
+  /// AI가 초벌했고 사람이 아직 확인하지 않은 항목인지(검수 표시 기준). 앱에서는 provider가 채웁니다.
+  bool Function(String itemId) isAiDraft = _never;
+  static bool _never(String _) => false;
+
+  /// 라벨이 있고 AI 초벌 확인을 기다리는 항목
+  bool isAiDraftAt(int index) => statusAt(index) != LabelStatus.incomplete && isAiDraft(itemIdAt(index));
+
+  /// 완료 상태 중 AI 초벌 확인을 기다리는 항목 수
+  int get aiDraftCount {
+    var n = 0;
+    for (var i = 0; i < totalCount; i++) {
+      if (statusAt(i) == LabelStatus.complete && isAiDraft(itemIdAt(i))) n++;
+    }
+    return n;
+  }
+
+  /// 현재 다음부터 한 바퀴 돌며 손볼 첫 항목(완료되지 않았거나 AI 초벌 확인 대기)의 위치. 없으면 null.
   int? nextIncompleteIndex() {
     final n = totalCount;
     for (var step = 1; step <= n; step++) {
       final i = (currentIndex + step) % n;
-      if (statusAt(i) != LabelStatus.complete) return i;
+      if (statusAt(i) != LabelStatus.complete || isAiDraft(itemIdAt(i))) return i;
     }
     return null;
   }

@@ -5687,6 +5687,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tools'**
   String get segmentation_toolsTitle;
+
+  /// No description provided for @status_aiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft'**
+  String get status_aiDraft;
+
+  /// No description provided for @labeling_aiDraftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafted by {agent}'**
+  String labeling_aiDraftTitle(String agent);
+
+  /// No description provided for @labeling_aiDraftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it. If it\'s right, confirm; if not, fix it and then confirm.'**
+  String get labeling_aiDraftBody;
+
+  /// No description provided for @labeling_aiDraftEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get labeling_aiDraftEdited;
+
+  /// No description provided for @labeling_aiConfirmNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm & next'**
+  String get labeling_aiConfirmNext;
 }
 
 class _AppLocalizationsDelegate

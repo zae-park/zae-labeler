@@ -120,16 +120,22 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       actions: [
         const SyncStatusButton(),
         if (!compact) ...[
-          const AgentConnectButton(),
-          _OverflowMenu(
-            sort: _sort,
-            onSort: (s) => setState(() => _sort = s),
-            onAgent: () => showAgentConnectDialog(context),
-            onRefresh: _refresh,
-            onImport: _importProject,
-            onJoin: () => showJoinDialog(context, ref),
-            full: false,
+          // 넓은 화면은 여백이 넉넉하므로 더보기 메뉴 없이 바로 보이는 버튼으로
+          IconButton(key: const Key('project-refresh'), tooltip: context.l10n.appbar_refresh, icon: const Icon(Icons.refresh_rounded), onPressed: _refresh),
+          TextButton.icon(
+            key: const Key('project-import'),
+            onPressed: _importProject,
+            icon: const Icon(Icons.file_upload_outlined, size: 18),
+            label: Text(context.l10n.appbar_project_import),
           ),
+          TextButton.icon(
+            key: const Key('project-join'),
+            onPressed: () => showJoinDialog(context, ref),
+            icon: const Icon(Icons.group_add_outlined, size: 18),
+            label: Text(context.l10n.collab_joinMenu),
+          ),
+          const SizedBox(width: 4),
+          const AgentConnectButton(),
         ] else
           _OverflowMenu(
             sort: _sort,
@@ -321,18 +327,7 @@ class _OverflowMenu extends StatelessWidget {
   final VoidCallback onImport;
   final VoidCallback onJoin;
 
-  /// false면 넓은 화면용: 정렬·에이전트는 앱 바에 따로 있으므로 빼고 보여 줍니다.
-  final bool full;
-
-  const _OverflowMenu({
-    required this.sort,
-    required this.onSort,
-    required this.onAgent,
-    required this.onRefresh,
-    required this.onImport,
-    required this.onJoin,
-    this.full = true,
-  });
+  const _OverflowMenu({required this.sort, required this.onSort, required this.onAgent, required this.onRefresh, required this.onImport, required this.onJoin});
 
   @override
   Widget build(BuildContext context) {
@@ -359,14 +354,12 @@ class _OverflowMenu extends StatelessWidget {
         _ListAction.join => onJoin(),
       },
       itemBuilder: (_) => [
-        if (full) ...[
-          item(_ListAction.sortDefault, Icons.sort_rounded, l.sort_default, checked: sort == ProjectSort.original),
-          item(_ListAction.sortName, Icons.sort_by_alpha_rounded, l.sort_name, checked: sort == ProjectSort.name),
-          const PopupMenuDivider(),
-        ],
+        item(_ListAction.sortDefault, Icons.sort_rounded, l.sort_default, checked: sort == ProjectSort.original),
+        item(_ListAction.sortName, Icons.sort_by_alpha_rounded, l.sort_name, checked: sort == ProjectSort.name),
+        const PopupMenuDivider(),
         item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
         item(_ListAction.join, Icons.group_add_outlined, l.collab_joinMenu),
-        if (full) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
+        item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
         item(_ListAction.refresh, Icons.refresh_rounded, l.appbar_refresh),
       ],
     );

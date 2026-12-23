@@ -289,6 +289,9 @@ void main() {
         'ai_suggested': {'d0': 'cursor'},
       });
       expect(ProjectReview.fromJson(review.toJson())['d0'], const ReviewMark(ReviewStatus.aiSuggested, 'cursor'));
+      final edited = review.set('d0', const ReviewMark(ReviewStatus.aiSuggested, 'cursor').asEdited());
+      expect(edited.toJson()['ai_edited'], ['d0']);
+      expect(ProjectReview.fromJson(edited.toJson())['d0'], const ReviewMark(ReviewStatus.aiSuggested, 'cursor', true));
 
       final p = _project(LabelingMode.singleClassification, review: review);
       final stats = computeProjectStats(p, [

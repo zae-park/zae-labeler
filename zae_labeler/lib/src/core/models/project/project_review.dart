@@ -4,7 +4,8 @@
 // AI 제안: 연결한 에이전트가 저장한 라벨. 사람이 확인하거나 고치기 전까지의 상태입니다.
 // 프로젝트 정보에 함께 저장되어 클라우드 동기화도 프로젝트 정보와 같이 됩니다.
 // 프로젝트 문서 크기를 아끼려고 상태별로 묶어 짧게 저장합니다:
-//   { "approved": [id, ...], "needs_fix": { id: "메모", ... }, "ai_suggested": { id: "에이전트", ... } }
+//   { "approved": [id, ...], "needs_fix": { id: "메모", ... }, "ai_suggested": { id: "에이전트", ... }, "ai_edited": [id, ...] }
+// ai_edited: AI 초벌을 사람이 고쳤지만 아직 확인하지 않은 항목.
 // 로그인한 사람이 확인·수정 필요를 남기면 누가 했는지도 `"reviewed_by": { id: uid }`로 남깁니다(없으면 키를 쓰지 않음).
 
 enum ReviewStatus { approved, needsFix, aiSuggested }
@@ -15,15 +16,21 @@ class ReviewMark {
   /// 수정 필요 메모, AI 제안이면 저장한 에이전트 이름(확인 표시에는 없음)
   final String note;
 
-  const ReviewMark(this.status, [this.note = '']);
+  /// AI 제안을 사람이 고쳤는지(확인 전). AI 제안에서만 씁니다.
+  final bool edited;
+
+  const ReviewMark(this.status, [this.note = '', this.edited = false]);
 
   const ReviewMark.approved() : this(ReviewStatus.approved);
 
-  @override
-  bool operator ==(Object other) => other is ReviewMark && other.status == status && other.note == note;
+  /// 사람이 고친 AI 제안
+  ReviewMark asEdited() => ReviewMark(status, note, true);
 
   @override
-  int get hashCode => Object.hash(status, note);
+  bool operator ==(Object other) => other is ReviewMark && other.status == status && other.note == note && other.edited == edited;
+
+  @override
+  int get hashCode => Object.hash(status, note, edited);
 }
 
 class ProjectReview {
@@ -55,6 +62,7 @@ class ProjectReview {
     final approved = <String>[];
     final needsFix = <String, String>{};
     final ai = <String, String>{};
+    final edited = <String>[];
     for (final e in marks.entries) {
       switch (e.value.status) {
         case ReviewStatus.approved:
@@ -63,13 +71,16 @@ class ProjectReview {
           needsFix[e.key] = e.value.note;
         case ReviewStatus.aiSuggested:
           ai[e.key] = e.value.note;
+          if (e.value.edited) edited.add(e.key);
       }
     }
     approved.sort();
+    edited.sort();
     return {
       if (approved.isNotEmpty) 'approved': approved,
       if (needsFix.isNotEmpty) 'needs_fix': {for (final k in needsFix.keys.toList()..sort()) k: needsFix[k]},
       if (ai.isNotEmpty) 'ai_suggested': {for (final k in ai.keys.toList()..sort()) k: ai[k]},
+      if (edited.isNotEmpty) 'ai_edited': edited,
       if (reviewers.isNotEmpty) 'reviewed_by': {for (final k in reviewers.keys.toList()..sort()) k: reviewers[k]},
     };
   }
@@ -90,9 +101,14 @@ class ProjectReview {
       }
     }
     final ai = json['ai_suggested'];
+    final editedRaw = json['ai_edited'];
+    final edited = {
+      if (editedRaw is List)
+        for (final id in editedRaw) '$id',
+    };
     if (ai is Map) {
       for (final e in ai.entries) {
-        marks['${e.key}'] = ReviewMark(ReviewStatus.aiSuggested, e.value is String ? e.value as String : '');
+        marks['${e.key}'] = ReviewMark(ReviewStatus.aiSuggested, e.value is String ? e.value as String : '', edited.contains('${e.key}'));
       }
     }
     final by = json['reviewed_by'];
