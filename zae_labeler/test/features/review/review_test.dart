@@ -163,6 +163,19 @@ void main() {
       expect([for (final i in filterReviewItems(s.items, review: ReviewFilter.aiEdited)) i.id], ['d1', 'd2']);
     });
 
+    test('reviewItemOf는 전체 통계의 항목과 같다', () {
+      final review = ProjectReview.empty.set('d1', const ReviewMark(ReviewStatus.needsFix, 'x'));
+      final p = _bboxProject(review: review);
+      final labels = _bboxLabels();
+      final byId = {for (final m in labels) m.dataId: m};
+      final units = reviewUnitsOf(p);
+      for (final it in computeProjectStats(p, labels).items) {
+        final one = reviewItemOf(p, it.index, it.id, units[it.index].$2, byId[it.id]);
+        expect((one.id, one.name, one.status, one.mark), (it.id, it.name, it.status, it.mark));
+        expect(one.counts, it.counts);
+      }
+    });
+
     test('필터: 상태·검수·클래스·이름', () {
       final review = ProjectReview.empty.set('d1', const ReviewMark(ReviewStatus.needsFix));
       final items = computeProjectStats(_bboxProject(review: review), _bboxLabels()).items;

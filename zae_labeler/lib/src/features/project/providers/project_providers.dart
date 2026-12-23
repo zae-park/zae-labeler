@@ -52,9 +52,16 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
 
   /// 추가 또는 갱신 후 목록 전체를 저장합니다.
   Future<void> upsert(Project project) async {
+    await _save(project);
+    ref.invalidate(projectSummaryProvider(project.id));
+  }
+
+  /// 검수 표시만 바뀐 경우: 진행률(라벨만으로 계산)은 그대로라 라벨을 다시 읽지 않습니다.
+  Future<void> _saveReview(Project project) => _save(project);
+
+  Future<void> _save(Project project) async {
     syncLocal(project);
     await ref.read(projectUseCasesProvider).saveAll(_current);
-    ref.invalidate(projectSummaryProvider(project.id));
   }
 
   /// 검수 표시를 바꿉니다([mark]가 null이면 지움). 프로젝트 정보로 저장·동기화됩니다.
@@ -62,7 +69,7 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     final p = _current.where((p) => p.id == projectId).firstOrNull;
     if (p == null || p.review[itemId] == mark) return;
     _recordReview(p, {itemId: mark});
-    await upsert(p.copyWith(review: p.review.set(itemId, mark, by: _reviewer)));
+    await _saveReview(p.copyWith(review: p.review.set(itemId, mark, by: _reviewer)));
   }
 
   /// 검수한 사람(로그인했으면 uid, 아니면 null)
@@ -108,7 +115,7 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     for (final e in marks.entries) {
       review = review.set(e.key, e.value, by: _reviewer);
     }
-    await upsert(p.copyWith(review: review));
+    await _saveReview(p.copyWith(review: review));
   }
 
   /// 프로젝트와 라벨, 기기에 보관된 데이터 파일을 모두 삭제합니다.
