@@ -946,5 +946,7 @@
     "data_removedIncompatible": "데이터 {count}개를 뺐어요.",
     "data_incompatibleRow": "이 라벨링에서 열 수 없는 형식",
     "labeling_incompatibleTitle": "{kind}에서 열 수 없는 파일이에요",
-    "labeling_incompatibleBody": "{type} 파일은 여기서 라벨링할 수 없어요. 프로젝트 편집에서 빼거나 다음 항목으로 넘어가세요."
+    "labeling_incompatibleBody": "{type} 파일은 여기서 라벨링할 수 없어요. 프로젝트 편집에서 빼거나 다음 항목으로 넘어가세요.",
+    "keypoint_pointsTitle": "점 이름",
+    "segmentation_toolsTitle": "도구"
 }

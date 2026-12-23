@@ -1995,5 +1995,7 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "keypoint_pointsTitle": "Points",
+    "segmentation_toolsTitle": "Tools"
 }

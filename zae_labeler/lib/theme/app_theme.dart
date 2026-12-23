@@ -73,6 +73,8 @@ class AppTheme {
     final raised = light ? scheme.surfaceContainerLowest : scheme.surfaceContainer; // 카드·메뉴·대화상자 바탕
     RoundedRectangleBorder rounded(double r, {BorderSide side = BorderSide.none}) => RoundedRectangleBorder(borderRadius: BorderRadius.circular(r), side: side);
     final hairline = BorderSide(color: scheme.outlineVariant);
+    // 머리말·하단 막대처럼 화면 틀을 나누는 선: 카드 테두리보다 한 단계 진하게
+    final chromeEdge = BorderSide(color: light ? const Color(0xFFDDDDE7) : const Color(0xFF33333C));
     final shadow = (light ? const Color(0xFF2B2785) : Colors.black).withValues(alpha: light ? 0.08 : 0.4);
     // 카드 테두리는 아주 옅게, 그림자로 띄웁니다.
     final cardEdge = BorderSide(color: scheme.outlineVariant.withValues(alpha: light ? 0.7 : 1));
@@ -140,7 +142,9 @@ class AppTheme {
         // 딱딱한 밑줄 대신, 내용이 밑으로 지나갈 때만 옅은 그림자
         scrolledUnderElevation: 3,
         shadowColor: shadow,
-        backgroundColor: scheme.surface,
+        // 본문(옅은 회색)과 구분되게 머리말은 한 단계 밝은 바탕 + 아래 선
+        backgroundColor: raised,
+        shape: Border(bottom: chromeEdge),
         surfaceTintColor: Colors.transparent,
         foregroundColor: scheme.onSurface,
         titleTextStyle: TextStyle(fontFamily: fontFamily, fontSize: 18, fontWeight: FontWeight.w700, color: scheme.onSurface, letterSpacing: -0.3),
@@ -153,7 +157,7 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: rounded(radiusLg, side: cardEdge),
       ),
-      dividerTheme: DividerThemeData(color: scheme.outlineVariant, thickness: 1, space: 1),
+      dividerTheme: DividerThemeData(color: chromeEdge.color, thickness: 1, space: 1),
       inputDecorationTheme: inputs,
       dropdownMenuTheme: DropdownMenuThemeData(inputDecorationTheme: inputs, menuStyle: menuStyle),
       menuTheme: MenuThemeData(style: menuStyle),
@@ -178,6 +182,11 @@ class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(radiusXl))),
         showDragHandle: true,
+        dragHandleColor: scheme.outline,
+        // 시트 뒤 화면을 확실히 어둡게 해 시트가 떠 보이게
+        modalBarrierColor: Colors.black.withValues(alpha: light ? 0.32 : 0.55),
+        modalElevation: 8,
+        shadowColor: shadow,
       ),
       chipTheme: ChipThemeData(
         shape: const StadiumBorder(),

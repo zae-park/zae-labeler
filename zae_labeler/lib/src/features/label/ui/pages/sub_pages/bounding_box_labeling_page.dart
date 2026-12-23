@@ -7,6 +7,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/bounding_box_labeling_view_model.dart';
 import '../../widgets/mark_tag_strip.dart';
+import '../../widgets/panel_kit.dart';
 import '../../widgets/bounding_box_canvas.dart';
 import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
@@ -66,30 +67,16 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
   @override
   Widget buildModeSpecificUI(BuildContext context, BoundingBoxLabelingViewModel vm, {required bool wide}) {
     final l = context.l10n;
-    final theme = Theme.of(context);
     final classes = vm.project.classes;
-    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-
-    final compact = MediaQuery.sizeOf(context).width < kLabelingCompactLayout;
-    final classChips = ChipStrip(
-      wrap: !compact,
-      children: [
-        for (var i = 0; i < classes.length; i++)
-          ChoiceChip(
-            avatar: CircleAvatar(backgroundColor: segmentationColorFor(i)),
-            label: Text(i < 9 ? '${i + 1}. ${classes[i]}' : classes[i]),
-            selected: vm.selectedClass == classes[i],
-            onSelected: (_) => vm.setSelectedClass(classes[i]),
-          ),
-      ],
-    );
-
     final boxes = vm.boxes;
-    final tools = Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      alignment: WrapAlignment.center,
-      spacing: 4,
-      children: [
+    final picker = ClassPickList(
+      classes: classes,
+      wide: wide,
+      isSelected: (i) => vm.selectedClass == classes[i],
+      onSelect: (i) => vm.setSelectedClass(classes[i]),
+    );
+    final toolbar = PanelToolbar(
+      tools: [
         if (!wide)
           ObjectListButton(
             label: l.bbox_boxes,
@@ -98,26 +85,37 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
           ),
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.delete_sweep_outlined),
-          label: Text(l.bbox_clear),
-          onPressed: boxes.isEmpty ? null : () => _confirmClear(context, vm),
-          style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-        ),
       ],
+      trailing: DangerTextButton(icon: Icons.delete_sweep_outlined, label: l.bbox_clear, onPressed: boxes.isEmpty ? null : () => _confirmClear(context, vm)),
     );
+    final hint = PanelHint([l.bbox_hint, canvasInputHint(context)], center: !wide);
 
+    if (!wide) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          picker,
+          MarkTagStrip(vm: vm, wide: wide),
+          const SizedBox(height: 8),
+          toolbar,
+          const SizedBox(height: 6),
+          hint,
+        ],
+      );
+    }
     return Column(
-      crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        classChips,
+        picker,
         MarkTagStrip(vm: vm, wide: wide),
-        const SizedBox(height: 8),
-        Text('${l.bbox_hint}\n${canvasInputHint(context)}', style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
-        if (wide) ...[const SizedBox(height: 16), Text('${l.bbox_boxes} (${boxes.length})', style: theme.textTheme.titleSmall), _boxList(context, vm)],
-        const SizedBox(height: 8),
-        tools,
+        const SizedBox(height: 10),
+        toolbar,
+        PanelSectionTitle(l.bbox_boxes, count: boxes.length),
+        _boxList(context, vm),
+        const SizedBox(height: 16),
+        hint,
       ],
     );
   }
@@ -125,36 +123,30 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
   Widget _boxList(BuildContext context, BoundingBoxLabelingViewModel vm) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final boxes = vm.boxes;
-    return boxes.isEmpty
-        ? Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(l.bbox_noBoxes, style: muted),
-          )
-        : Column(
-            children: [
-              for (var i = 0; i < boxes.length; i++)
-                ListTile(
-                  key: ValueKey('box-$i'),
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  selected: vm.selectedBox == i,
-                  leading: CircleAvatar(
-                    radius: 8,
-                    backgroundColor: vm.classIndexOf(boxes[i].classLabel) < 0 ? Colors.grey : segmentationColorFor(vm.classIndexOf(boxes[i].classLabel)),
-                  ),
-                  title: Text(boxes[i].classLabel),
-                  subtitle: Text('${(boxes[i].w * 100).round()}% × ${(boxes[i].h * 100).round()}%'),
-                  onTap: () => vm.selectBox(i),
-                  trailing: IconButton(
-                    tooltip: l.projectTile_delete,
-                    icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
-                    onPressed: () => vm.deleteBox(i),
-                  ),
-                ),
-            ],
-          );
+    if (boxes.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(l.bbox_noBoxes, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+      );
+    }
+    return PanelCard(
+      child: Column(
+        children: [
+          for (var i = 0; i < boxes.length; i++)
+            ObjectRow(
+              key: ValueKey('box-$i'),
+              color: vm.classIndexOf(boxes[i].classLabel) < 0 ? Colors.grey : segmentationColorFor(vm.classIndexOf(boxes[i].classLabel)),
+              title: '${i + 1}. ${boxes[i].classLabel}',
+              subtitle: '${(boxes[i].w * 100).round()}% × ${(boxes[i].h * 100).round()}%',
+              selected: vm.selectedBox == i,
+              onTap: () => vm.selectBox(i),
+              onDelete: () => vm.deleteBox(i),
+              deleteTooltip: l.projectTile_delete,
+            ),
+        ],
+      ),
+    );
   }
 
   Future<void> _confirmClear(BuildContext context, BoundingBoxLabelingViewModel vm) async {
