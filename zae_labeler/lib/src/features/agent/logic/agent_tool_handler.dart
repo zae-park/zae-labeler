@@ -5,6 +5,8 @@
 //
 // 에이전트가 저장한 라벨은 검수 표시를 "AI 제안"으로 남겨 사람이 확인하도록 합니다.
 // 사람이 "확인"한 항목은 에이전트가 덮어쓰지 않습니다.
+// 사람이 직접 만들었거나 고친 라벨은 overwrite: true일 때만 바꿉니다(수정 필요 표시가 있으면 그냥 고칠 수 있음).
+// 사람이 고친 AI 초벌은 list_items(filter: "corrected")로 볼 수 있어, 에이전트가 다음 초벌에 참고합니다.
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -54,8 +56,8 @@ class AgentToolHandler {
         'get_project' => _text(await _getProject(args)),
         'list_items' => _text(await _listItems(args)),
         'get_item' => await _getItem(args),
-        'set_label' => _text(await _setLabels(args, [args], agentName)),
-        'set_labels' => _text(await _setLabels(args, _list(args['labels'], 'labels'), agentName)),
+        'set_label' => _text(await _setLabels(args, [args], agentName, overwrite: args['overwrite'] == true)),
+        'set_labels' => _text(await _setLabels(args, _list(args['labels'], 'labels'), agentName, overwrite: args['overwrite'] == true)),
         _ => throw AgentToolError('Unknown tool: $tool'),
       };
     } on AgentToolError catch (e) {
@@ -112,6 +114,14 @@ class AgentToolHandler {
       'labeled': stats.complete + stats.warning,
       'unlabeled': stats.incomplete,
       'review': {'approved': stats.approved, 'needs_fix': stats.needsFix, 'ai_suggested': stats.aiSuggested},
+      if (stats.hasAiDrafts)
+        'ai_drafts': {
+          'confirmed_as_is': stats.aiAsIs,
+          'confirmed_after_correction': stats.aiEdited,
+          'corrected_by_person': stats.aiEditedAll,
+          'waiting_for_review': stats.aiSuggested,
+          if (stats.aiEditedAll > 0) 'tip': 'See what people corrected with list_items filter "corrected" before labeling more.',
+        },
       if (p.mode == LabelingMode.crossClassification) 'note': 'Each item is a pair of files (item_id = pair id).',
     };
   }
@@ -129,7 +139,8 @@ class AgentToolHandler {
             'unlabeled' => i.status == LabelStatus.incomplete,
             'needs_fix' => i.mark?.status == ReviewStatus.needsFix,
             'ai_suggested' => i.mark?.status == ReviewStatus.aiSuggested,
-            _ => throw AgentToolError('Unknown filter "$filter". Use unlabeled, all, needs_fix or ai_suggested.'),
+            'corrected' => i.aiDraft?.edited ?? false,
+            _ => throw AgentToolError('Unknown filter "$filter". Use unlabeled, all, needs_fix, ai_suggested or corrected.'),
           },
         )
         .toList();
@@ -171,7 +182,7 @@ class AgentToolHandler {
     return {'content': content};
   }
 
-  Future<Map<String, dynamic>> _setLabels(Map<String, dynamic> args, List<Object?> entries, String agentName) async {
+  Future<Map<String, dynamic>> _setLabels(Map<String, dynamic> args, List<Object?> entries, String agentName, {bool overwrite = false}) async {
     final p = await _project(args);
     if (!agentSupportsMode(p.mode)) throw AgentToolError('${p.mode.name} projects cannot be labeled through the agent yet.');
     if (entries.isEmpty) throw const AgentToolError('No labels given.');
@@ -179,6 +190,7 @@ class AgentToolHandler {
 
     final infos = {for (final d in p.dataInfos) d.id: d};
     final codec = LabelCodec(p);
+    final existing = {for (final m in await labels.loadAll(p.id)) m.dataId: m};
 
     final saved = <String>[];
     final failed = <Map<String, String>>[];
@@ -189,6 +201,11 @@ class AgentToolHandler {
         if (itemId is! String || itemId.isEmpty) throw const AgentToolError('item_id is required.');
         if (p.review[itemId]?.status == ReviewStatus.approved) {
           throw const AgentToolError('A person already approved this label; it was not changed.');
+        }
+        if (!overwrite && _personMade(p, itemId, existing[itemId])) {
+          throw const AgentToolError(
+            'A person made or corrected this label; it was not changed. Pass "overwrite": true only if the user asked you to replace labels people made.',
+          );
         }
         final label = entry['label'];
         if (label is! Map) throw const AgentToolError('label must be an object.');
@@ -219,6 +236,14 @@ class AgentToolHandler {
 
   // ── 도우미 ────────────────────────────────────────────────────────────────
 
+  /// 사람이 만든(검수 표시 없이 라벨이 있음) 라벨이거나, 사람이 고친 AI 초벌인지. 수정 필요 표시가 있으면 고쳐도 됩니다.
+  static bool _personMade(Project p, String itemId, LabelModel? label) {
+    if (label == null || !label.isLabeled) return false;
+    final mark = p.review[itemId];
+    if (mark == null) return true;
+    return mark.status == ReviewStatus.aiSuggested && mark.edited;
+  }
+
   Map<String, dynamic> _itemJson(ReviewItem i, LabelModel? label) => {
     'item_id': i.id,
     'name': i.name,
@@ -235,6 +260,7 @@ class AgentToolHandler {
         ReviewStatus.aiSuggested => 'ai_suggested',
       },
     if (i.mark case ReviewMark(status: ReviewStatus.needsFix, :final note) when note.isNotEmpty) 'reviewer_note': note,
+    if (i.aiDraft case final d?) 'ai_draft': {'by': d.by, 'corrected_by_person': d.edited, 'confirmed': !d.pending && i.mark?.status == ReviewStatus.approved},
   };
 
   List<DataInfo> _filesOf(Project p, String itemId) {

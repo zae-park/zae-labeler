@@ -2009,5 +2009,21 @@
     },
     "labeling_aiDraftBody": "Check it. If it's right, confirm; if not, fix it and then confirm.",
     "labeling_aiDraftEdited": "Edited",
-    "labeling_aiConfirmNext": "Confirm & next"
+    "labeling_aiConfirmNext": "Confirm & next",
+    "review_aiAccuracy": "AI draft accuracy",
+    "review_aiAcceptRate": "{percent}% kept as is ({count} confirmed)",
+    "@review_aiAcceptRate": {
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_aiNoneConfirmed": "None confirmed yet",
+    "review_aiAsIs": "Kept as is",
+    "review_aiEdited": "Edited by a person",
+    "review_aiPending": "Waiting"
 }

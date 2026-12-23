@@ -953,5 +953,11 @@
     "labeling_aiDraftTitle": "{agent}의 초벌",
     "labeling_aiDraftBody": "맞으면 확인을 누르고, 틀리면 고친 뒤 확인하세요.",
     "labeling_aiDraftEdited": "고침",
-    "labeling_aiConfirmNext": "확인하고 다음"
+    "labeling_aiConfirmNext": "확인하고 다음",
+    "review_aiAccuracy": "AI 초벌 정확도",
+    "review_aiAcceptRate": "{count}개 확인 중 {percent}% 그대로",
+    "review_aiNoneConfirmed": "아직 확인한 초벌 없음",
+    "review_aiAsIs": "그대로 확인",
+    "review_aiEdited": "사람이 고침",
+    "review_aiPending": "확인 대기"
 }

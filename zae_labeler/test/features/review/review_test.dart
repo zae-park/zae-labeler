@@ -150,6 +150,19 @@ void main() {
       expect(s.complete, 1);
     });
 
+    test('AI 초벌 정확도: 그대로 확인 / 고친 뒤 확인 / 대기, 고친 초벌 필터', () {
+      final review = ProjectReview.empty
+          .set('d0', const ReviewMark(ReviewStatus.aiSuggested, 'claude'))
+          .set('d1', const ReviewMark(ReviewStatus.aiSuggested, 'claude', true))
+          .set('d2', const ReviewMark(ReviewStatus.aiSuggested, 'claude', true))
+          .set('d0', const ReviewMark.approved())
+          .set('d1', const ReviewMark.approved());
+      final s = computeProjectStats(_bboxProject(review: review), _bboxLabels());
+      expect((s.aiAsIs, s.aiEdited, s.aiSuggested, s.aiEditedAll), (1, 1, 1, 2));
+      expect(s.aiAcceptRate, 0.5);
+      expect([for (final i in filterReviewItems(s.items, review: ReviewFilter.aiEdited)) i.id], ['d1', 'd2']);
+    });
+
     test('필터: 상태·검수·클래스·이름', () {
       final review = ProjectReview.empty.set('d1', const ReviewMark(ReviewStatus.needsFix));
       final items = computeProjectStats(_bboxProject(review: review), _bboxLabels()).items;
