@@ -437,6 +437,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                 ReviewFilter.approved: l.review_approved,
                 ReviewFilter.needsFix: l.review_needsFix,
                 ReviewFilter.aiSuggested: l.review_aiSuggested,
+                if (stats.aiEditedAll > 0) ReviewFilter.aiEdited: l.review_aiEdited,
                 if (ref.watch(openDisputesProvider(_id)).isNotEmpty) ReviewFilter.disputed: l.review_disputed,
               },
               onChanged: (v) => setState(() => _review = v),
@@ -569,6 +570,54 @@ class _Overview extends StatelessWidget {
             ),
           ],
         ),
+        if (stats.hasAiDrafts) ...[
+          const SizedBox(height: 20),
+          Row(
+            key: const Key('review-ai-accuracy'),
+            children: [
+              Icon(Icons.smart_toy_outlined, size: 18, color: theme.colorScheme.tertiary),
+              const SizedBox(width: 6),
+              Expanded(child: Text(l.review_aiAccuracy, style: theme.textTheme.titleSmall)),
+              Text(
+                stats.aiAcceptRate == null
+                    ? l.review_aiNoneConfirmed
+                    : l.review_aiAcceptRate((stats.aiAcceptRate! * 100).round(), stats.aiAsIs + stats.aiEdited),
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          _StackedBar(
+            parts: [(stats.aiAsIs, Colors.green.shade600), (stats.aiEdited, Colors.orange.shade600), (stats.aiSuggested, theme.colorScheme.tertiary)],
+          ),
+          const SizedBox(height: 8),
+          _ChipRow(
+            children: [
+              _StatChip(
+                label: l.review_aiAsIs,
+                value: stats.aiAsIs,
+                color: Colors.green.shade600,
+                selected: false,
+                onTap: () => onReview(ReviewFilter.approved),
+              ),
+              _StatChip(
+                key: const Key('review-ai-edited-chip'),
+                label: l.review_aiEdited,
+                value: stats.aiEditedAll,
+                color: Colors.orange.shade600,
+                selected: review == ReviewFilter.aiEdited,
+                onTap: () => onReview(ReviewFilter.aiEdited),
+              ),
+              _StatChip(
+                label: l.review_aiPending,
+                value: stats.aiSuggested,
+                color: theme.colorScheme.tertiary,
+                selected: review == ReviewFilter.aiSuggested,
+                onTap: () => onReview(ReviewFilter.aiSuggested),
+              ),
+            ],
+          ),
+        ],
         if (disputed > 0) ...[
           const SizedBox(height: 8),
           _ChipRow(

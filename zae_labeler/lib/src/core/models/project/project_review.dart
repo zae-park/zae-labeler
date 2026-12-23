@@ -5,7 +5,8 @@
 // 프로젝트 정보에 함께 저장되어 클라우드 동기화도 프로젝트 정보와 같이 됩니다.
 // 프로젝트 문서 크기를 아끼려고 상태별로 묶어 짧게 저장합니다:
 //   { "approved": [id, ...], "needs_fix": { id: "메모", ... }, "ai_suggested": { id: "에이전트", ... }, "ai_edited": [id, ...] }
-// ai_edited: AI 초벌을 사람이 고쳤지만 아직 확인하지 않은 항목.
+// ai_edited: 사람이 고친 AI 초벌(확인 전이든 후든).
+// ai_history: { id: "에이전트" } AI 초벌이었다가 사람이 확인·수정 필요로 바꾼 항목. AI 초벌 정확도(그대로 확인 / 고친 뒤 확인)에 씁니다.
 // 로그인한 사람이 확인·수정 필요를 남기면 누가 했는지도 `"reviewed_by": { id: uid }`로 남깁니다(없으면 키를 쓰지 않음).
 
 enum ReviewStatus { approved, needsFix, aiSuggested }
@@ -33,27 +34,69 @@ class ReviewMark {
   int get hashCode => Object.hash(status, note, edited);
 }
 
+/// 한 항목의 AI 초벌 기록: 누가 초벌했는지, 사람이 고쳤는지, 아직 확인 전인지.
+class AiDraft {
+  final String by;
+  final bool edited;
+  final bool pending;
+  const AiDraft(this.by, {this.edited = false, this.pending = false});
+
+  @override
+  bool operator ==(Object other) => other is AiDraft && other.by == by && other.edited == edited && other.pending == pending;
+
+  @override
+  int get hashCode => Object.hash(by, edited, pending);
+}
+
 class ProjectReview {
   final Map<String, ReviewMark> marks;
 
   /// 항목 → 검수한 사람(uid). 로그인한 사람이 확인·수정 필요를 남긴 항목만.
   final Map<String, String> reviewers;
 
-  const ProjectReview([this.marks = const {}, this.reviewers = const {}]);
+  /// AI 초벌이었다가 사람이 검수한 항목의 초벌 기록(확인 전 초벌은 [marks]에 있음)
+  final Map<String, AiDraft> aiHistory;
+
+  const ProjectReview([this.marks = const {}, this.reviewers = const {}, this.aiHistory = const {}]);
 
   static const empty = ProjectReview();
 
-  bool get isEmpty => marks.isEmpty;
+  bool get isEmpty => marks.isEmpty && aiHistory.isEmpty;
 
   ReviewMark? operator [](String id) => marks[id];
 
+  /// 이 항목의 AI 초벌 기록(확인 전이면 pending). AI가 손대지 않았으면 null.
+  AiDraft? aiDraftOf(String id) {
+    final m = marks[id];
+    if (m != null && m.status == ReviewStatus.aiSuggested) return AiDraft(m.note, edited: m.edited, pending: true);
+    return aiHistory[id];
+  }
+
   /// [mark]가 null이면 표시를 지웁니다. [by]는 검수한 사람(uid, AI 제안·로그인 전이면 null).
+  /// AI 제안을 다른 표시로 바꾸면 초벌 기록([aiHistory])을 남기고, 새 AI 제안이 오면 기록을 지웁니다.
   ProjectReview set(String id, ReviewMark? mark, {String? by}) {
     final next = Map<String, ReviewMark>.of(marks);
     final who = Map<String, String>.of(reviewers);
+    final history = Map<String, AiDraft>.of(aiHistory);
+    final prev = marks[id];
+    if (mark?.status == ReviewStatus.aiSuggested) {
+      history.remove(id);
+    } else if (prev != null && prev.status == ReviewStatus.aiSuggested) {
+      history[id] = AiDraft(prev.note, edited: prev.edited);
+    }
     mark == null ? next.remove(id) : next[id] = mark;
     mark == null || by == null || mark.status == ReviewStatus.aiSuggested ? who.remove(id) : who[id] = by;
-    return ProjectReview(Map.unmodifiable(next), Map.unmodifiable(who));
+    return ProjectReview(Map.unmodifiable(next), Map.unmodifiable(who), Map.unmodifiable(history));
+  }
+
+  /// 확인을 마친 AI 초벌(검수 표시가 "확인")만: 그대로 확인 / 고친 뒤 확인
+  ({int asIs, int edited}) get aiConfirmed {
+    var asIs = 0, edited = 0;
+    for (final e in aiHistory.entries) {
+      if (marks[e.key]?.status != ReviewStatus.approved) continue;
+      e.value.edited ? edited++ : asIs++;
+    }
+    return (asIs: asIs, edited: edited);
   }
 
   int count(ReviewStatus s) => marks.values.where((m) => m.status == s).length;
@@ -74,6 +117,9 @@ class ProjectReview {
           if (e.value.edited) edited.add(e.key);
       }
     }
+    for (final e in aiHistory.entries) {
+      if (e.value.edited) edited.add(e.key);
+    }
     approved.sort();
     edited.sort();
     return {
@@ -81,6 +127,7 @@ class ProjectReview {
       if (needsFix.isNotEmpty) 'needs_fix': {for (final k in needsFix.keys.toList()..sort()) k: needsFix[k]},
       if (ai.isNotEmpty) 'ai_suggested': {for (final k in ai.keys.toList()..sort()) k: ai[k]},
       if (edited.isNotEmpty) 'ai_edited': edited,
+      if (aiHistory.isNotEmpty) 'ai_history': {for (final k in aiHistory.keys.toList()..sort()) k: aiHistory[k]!.by},
       if (reviewers.isNotEmpty) 'reviewed_by': {for (final k in reviewers.keys.toList()..sort()) k: reviewers[k]},
     };
   }
@@ -111,12 +158,19 @@ class ProjectReview {
         marks['${e.key}'] = ReviewMark(ReviewStatus.aiSuggested, e.value is String ? e.value as String : '', edited.contains('${e.key}'));
       }
     }
+    final hist = json['ai_history'];
+    final aiHistory = <String, AiDraft>{
+      if (hist is Map)
+        for (final e in hist.entries)
+          if (marks['${e.key}']?.status != ReviewStatus.aiSuggested)
+            '${e.key}': AiDraft(e.value is String ? e.value as String : '', edited: edited.contains('${e.key}')),
+    };
     final by = json['reviewed_by'];
     final reviewers = <String, String>{
       if (by is Map)
         for (final e in by.entries)
           if (e.value is String && marks.containsKey('${e.key}')) '${e.key}': e.value as String,
     };
-    return marks.isEmpty ? empty : ProjectReview(Map.unmodifiable(marks), Map.unmodifiable(reviewers));
+    return marks.isEmpty && aiHistory.isEmpty ? empty : ProjectReview(Map.unmodifiable(marks), Map.unmodifiable(reviewers), Map.unmodifiable(aiHistory));
   }
 }

@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.4.0';
+const VERSION = '1.5.0';
 /** 이 브릿지가 할 수 있는 일(탭이 보고 버튼을 보여 줌) */
 const FEATURES = ['relay', 'setup'];
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
@@ -88,12 +88,13 @@ const TOOLS = [
     title: 'List items',
     description:
       'List items (data files; pairs for cross classification) of a project with their current label and review state. ' +
-      'filter: "unlabeled" (default), "all", "needs_fix" (marked for fixing by a reviewer, with a note) or "ai_suggested".',
+      'filter: "unlabeled" (default), "all", "needs_fix" (marked for fixing by a reviewer, with a note), "ai_suggested" (your labels waiting for review) ' +
+      'or "corrected" (AI labels a person corrected — compare them with what you would have labeled to avoid repeating mistakes).',
     inputSchema: {
       type: 'object',
       properties: {
         project_id: { type: 'string' },
-        filter: { type: 'string', enum: ['unlabeled', 'all', 'needs_fix', 'ai_suggested'] },
+        filter: { type: 'string', enum: ['unlabeled', 'all', 'needs_fix', 'ai_suggested', 'corrected'] },
         offset: { type: 'integer', minimum: 0 },
         limit: { type: 'integer', minimum: 1, maximum: 200 },
       },
@@ -119,13 +120,17 @@ const TOOLS = [
   {
     name: 'set_label',
     title: 'Set label',
-    description: 'Save a label for one item. It is saved as an AI suggestion that a person reviews in zae-labeler. ' + LABEL_FORMATS,
+    description:
+      'Save a label for one item. It is saved as an AI suggestion that a person reviews in zae-labeler. ' +
+      'Labels a person made or corrected are kept unless overwrite is true; approved labels are never changed. ' +
+      LABEL_FORMATS,
     inputSchema: {
       type: 'object',
       properties: {
         project_id: { type: 'string' },
         item_id: { type: 'string' },
         label: { type: 'object', description: 'Mode-specific label object.' },
+        overwrite: { type: 'boolean', description: 'Replace a label a person made or corrected. Only when the user asked for it.' },
       },
       required: ['project_id', 'item_id', 'label'],
       additionalProperties: false,
@@ -150,6 +155,7 @@ const TOOLS = [
             additionalProperties: false,
           },
         },
+        overwrite: { type: 'boolean', description: 'Replace labels a person made or corrected. Only when the user asked for it.' },
       },
       required: ['project_id', 'labels'],
       additionalProperties: false,
@@ -196,7 +202,7 @@ zae-labeler is a data labeling app that runs in the user's browser. The zae-labe
 
 - Use only the project's classes. If an item fits none of them, or you are unsure between two, skip it and note why.
 - Never change an item whose review state is "approved"; a person already confirmed it (the tool refuses anyway).
-- Do not overwrite an existing label unless the user asked you to, or the item is flagged "needs_fix".
+- Do not overwrite an existing label unless the user asked you to, or the item is flagged "needs_fix". Labels a person made or corrected are refused unless you pass \`"overwrite": true\`; only do that when the user asked.
 - Be consistent: the same kind of object gets the same class every time.
 - Coordinates are fractions (0-1) of the image width and height, measured from the top-left corner, even though the image you see may be downscaled.
 
@@ -210,6 +216,10 @@ zae-labeler is a data labeling app that runs in the user's browser. The zae-labe
 - keypoint: the classes are point names. Make one instance per object; leave out points you cannot place, and set \`"visible": false\` for a point that is hidden but whose position you can infer.
 - textSpan: the item is a text document. Tag every mention that belongs to a class; copy each mention's words exactly from the text (same spelling, spacing and case). If the same words appear more than once, say which one with \`"occurrence"\` (1 = first). Do not tag overlapping spans; a document with nothing to tag gets \`{"spans": []}\`.
 - Segmentation projects cannot be labeled through these tools; tell the user.
+
+## Learning from corrections
+
+If \`get_project\` shows \`ai_drafts.corrected_by_person\` above 0, first call \`list_items\` with \`filter: "corrected"\`. Those are AI labels a person changed; the \`label\` field is the corrected version. Look at a few of them, notice what was changed (a class you confused, boxes too loose, missed objects) and avoid the same mistakes in the labels you save next.
 
 ## Fixing flagged items
 
