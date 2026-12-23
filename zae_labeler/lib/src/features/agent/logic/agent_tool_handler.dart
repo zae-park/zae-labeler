@@ -158,10 +158,13 @@ class AgentToolHandler {
   Future<Map<String, dynamic>> _getItem(Map<String, dynamic> args) async {
     final p = await _project(args);
     final itemId = _str(args, 'item_id');
-    final all = await labels.loadAll(p.id);
-    final stats = computeProjectStats(p, all);
-    final item = stats.items.where((i) => i.id == itemId).firstOrNull ?? (throw AgentToolError('No item "$itemId" in this project.'));
-    final current = all.where((m) => m.dataId == itemId).firstOrNull;
+    // 한 항목만 보므로 그 라벨 하나만 읽습니다(전체 라벨·통계를 다시 계산하지 않음).
+    final units = reviewUnitsOf(p);
+    final index = units.indexWhere((u) => u.$1 == itemId);
+    if (index < 0) throw AgentToolError('No item "$itemId" in this project.');
+    final loaded = await labels.loadOrCreate(projectId: p.id, dataId: itemId, mode: p.mode);
+    final current = loaded.isLabeled ? loaded : null;
+    final item = reviewItemOf(p, index, itemId, units[index].$2, current);
 
     final files = _filesOf(p, itemId);
     final content = <Map<String, dynamic>>[

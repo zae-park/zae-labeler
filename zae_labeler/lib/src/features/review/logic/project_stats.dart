@@ -166,15 +166,33 @@ Map<String, int> classCountsOf(LabelModel? m) {
   return const {};
 }
 
+/// 진행 단위(id, 이름) 목록. 교차 분류는 데이터 쌍, 나머지는 데이터 1건.
+List<(String, String)> reviewUnitsOf(Project project) {
+  if (project.mode != LabelingMode.crossClassification) return [for (final d in project.dataInfos) (d.id, d.fileName)];
+  final names = {for (final d in project.dataInfos) d.id: d.fileName};
+  return [
+    for (final p in generateCrossPairs([for (final d in project.dataInfos) d.id])) (p.pairId, '${names[p.sourceId]} ↔ ${names[p.targetId]}'),
+  ];
+}
+
+/// 한 항목의 상태·클래스·검수 표시. 라벨 하나만 있으면 되므로 전체 통계 없이 한 항목을 볼 때 씁니다.
+ReviewItem reviewItemOf(Project project, int index, String id, String name, LabelModel? label) {
+  final counts = classCountsOf(label);
+  return ReviewItem(
+    index: index,
+    id: id,
+    name: name,
+    status: LabelValidator.getStatus(project, label),
+    classes: counts.keys.toSet(),
+    counts: counts,
+    mark: project.review[id],
+    aiDraft: project.review.aiDraftOf(id),
+  );
+}
+
 ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
   final byId = {for (final m in labels) m.dataId: m};
-  final names = {for (final d in project.dataInfos) d.id: d.fileName};
-
-  final units = project.mode == LabelingMode.crossClassification
-      ? [
-          for (final p in generateCrossPairs([for (final d in project.dataInfos) d.id])) (p.pairId, '${names[p.sourceId]} ↔ ${names[p.targetId]}'),
-        ]
-      : [for (final d in project.dataInfos) (d.id, d.fileName)];
+  final units = reviewUnitsOf(project);
 
   final items = <ReviewItem>[];
   final classItems = <String, int>{};
@@ -183,16 +201,13 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
 
   for (var i = 0; i < units.length; i++) {
     final (id, name) = units[i];
-    final label = byId[id];
-    final status = LabelValidator.getStatus(project, label);
-    final counts = classCountsOf(label);
-    final mark = project.review[id];
+    final item = reviewItemOf(project, i, id, name, byId[id]);
+    final ReviewItem(:status, :counts, :mark, aiDraft: draft) = item;
     if (status == LabelStatus.complete) complete++;
     if (status == LabelStatus.warning) warning++;
     if (mark?.status == ReviewStatus.approved) approved++;
     if (mark?.status == ReviewStatus.needsFix) needsFix++;
     if (mark?.status == ReviewStatus.aiSuggested) aiSuggested++;
-    final draft = project.review.aiDraftOf(id);
     if (draft != null) {
       if (draft.edited) aiEditedAll++;
       if (mark?.status == ReviewStatus.approved) draft.edited ? aiEdited++ : aiAsIs++;
@@ -201,7 +216,7 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
       classItems[e.key] = (classItems[e.key] ?? 0) + 1;
       classInstances[e.key] = (classInstances[e.key] ?? 0) + e.value;
     }
-    items.add(ReviewItem(index: i, id: id, name: name, status: status, classes: counts.keys.toSet(), counts: counts, mark: mark, aiDraft: draft));
+    items.add(item);
   }
 
   final known = project.classes.toSet();
