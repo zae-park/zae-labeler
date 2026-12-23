@@ -59,7 +59,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splashPage_guest_confirm => 'Yes';
 
   @override
-  String get projectList_title => 'Project List';
+  String get projectList_title => 'Projects';
 
   @override
   String get projectList_empty => 'No projects available. Please create a project.';
@@ -199,7 +199,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mode_singleClassification => 'Classification (pick one)';
 
   @override
-  String get mode_multiClassification => 'Classification (multi-label)';
+  String get mode_multiClassification => 'Classification (multiple)';
 
   @override
   String get mode_crossClassification => 'Cross classification';
@@ -208,7 +208,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mode_singleClassSegmentation => 'Segmentation (binary)';
 
   @override
-  String get mode_multiClassSegmentation => 'Segmentation (multi-class)';
+  String get mode_multiClassSegmentation => 'Segmentation (several classes)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -565,10 +565,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configPage_modeChange => 'Change mode';
 
   @override
-  String get mode_desc_singleClassification => 'Pick exactly one class for each item (multi-class).';
+  String get mode_desc_singleClassification => 'Pick exactly one class for each item.';
 
   @override
-  String get mode_desc_multiClassification => 'Pick any number of classes for each item (multi-label).';
+  String get mode_desc_multiClassification => 'Pick any number of classes for each item.';
 
   @override
   String get mode_desc_crossClassification => 'Compare two items at a time and label how they relate.';
@@ -592,7 +592,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileType_other => 'Other';
 
   @override
-  String get splash_tagline => 'Label images, time series and JSON right in your browser.';
+  String get splash_tagline => 'Data labeling, right in your browser';
 
   @override
   String get splash_continueGuest => 'Continue without signing in';
@@ -1026,7 +1026,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_statusReplaced => 'Another zae-labeler tab took over the connection.';
 
   @override
-  String get agent_statusUnsupported => 'Available in a desktop web browser (Chrome or Edge).';
+  String get agent_statusUnsupported => 'Use it on a computer: a desktop browser (Chrome, Edge) or the desktop app.';
 
   @override
   String get agent_takeBack => 'Use this tab';
@@ -1068,7 +1068,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_otherAppsDesc => 'Add this to the app\'s MCP server settings:';
 
   @override
-  String get agent_nodeHint => 'Needs Node.js 18 or later (not needed for Claude Desktop).';
+  String get agent_nodeHint => 'Cursor, VS Code and terminal setups need Node.js 18 or later (Claude doesn\'t).';
 
   @override
   String get agent_useTitle => '2. Ask your agent';
@@ -1608,7 +1608,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_heroWaiting => 'Waiting for your agent app';
 
   @override
-  String get agent_heroWaitingDesc => 'Set up below, then reopen the agent app. It connects automatically.';
+  String get agent_heroWaitingDesc => 'It connects automatically while the agent app is running. If it was already open, quit and reopen it.';
 
   @override
   String get agent_heroConnectedDesc => 'Ask your agent to label — results show up in Review as AI suggestions.';
@@ -2601,10 +2601,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxo_classes_binary => 'Present / absent';
 
   @override
-  String get taxo_classes_exclusive_hint => 'Exactly one class per label (multi-class).';
+  String get taxo_classes_exclusive_hint => 'Exactly one class per label.';
 
   @override
-  String get taxo_classes_multiLabel_hint => 'Any number of classes at once (multi-label).';
+  String get taxo_classes_multiLabel_hint => 'Any number of classes at once.';
 
   @override
   String get taxo_classes_binary_hint => 'One class; mark where it is (binary).';
@@ -2868,18 +2868,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get quality_assignedHint => 'Completed / assigned items under item assignment';
 
   @override
-  String get agent_setupTitle => '1. Set up in one step (recommended)';
+  String get agent_setupTitle => 'All apps at once';
 
   @override
-  String get agent_setupDesc =>
-      'Paste this into a terminal on this computer. It finds the agent apps you have (Claude, Claude Code, Cursor, VS Code, Codex) and adds zae-labeler to all of them.';
+  String get agent_setupDesc => 'Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each.';
 
   @override
   String get agent_setupNote =>
       'When it finishes, quit and reopen the agent app. A browser page can\'t look at the apps on your computer, so this one command does the scan.';
 
   @override
-  String get agent_manualTitle => 'Set up one app yourself';
+  String get agent_manualTitle => 'Claude Code · Codex · other apps (terminal)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude desktop app';
@@ -2897,8 +2896,278 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_trouble1 => 'Quit the agent app completely (also from the tray/menu bar) and reopen it. The helper starts with the app.';
 
   @override
-  String get agent_trouble2 => 'In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.';
+  String get agent_trouble2 => 'In Claude, check Settings → Extensions that zae-labeler is on, then start a new chat.';
 
   @override
   String get sync_permissionDenied => 'Some shared projects couldn\'t be synced because access changed. Your labels are safe on this device.';
+
+  @override
+  String get agent_addTitle => '1. Add zae-labeler to your agent app';
+
+  @override
+  String get agent_addDesc => 'Press the button for the app you use and confirm in the app. If it doesn\'t connect, quit and reopen the app.';
+
+  @override
+  String get agent_addClaudeHint => 'Open the file, then Install. No Node.js needed.';
+
+  @override
+  String get agent_addAppHint => 'Cursor opens. Press Install.';
+
+  @override
+  String get agent_addCopilotHint => 'For GitHub Copilot. VS Code opens.';
+
+  @override
+  String get agent_manualDesc => 'For terminal tools, or to add every app on this computer at once.';
+
+  @override
+  String get agent_desktopTitle => 'Connect with one click';
+
+  @override
+  String get agent_desktopDesc =>
+      'Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.';
+
+  @override
+  String get agent_desktopButton => 'Find and connect agent apps';
+
+  @override
+  String get agent_desktopScanning => 'Looking for apps…';
+
+  @override
+  String get agent_desktopNoNode =>
+      'Node.js isn\'t installed, so only the Claude extension below works. Install Node.js 18 or later and try again to connect the other apps.';
+
+  @override
+  String get agent_desktopNone => 'No agent apps found on this computer. Install one and try again.';
+
+  @override
+  String get agent_desktopRestart => 'Quit and reopen the apps above to finish connecting.';
+
+  @override
+  String get agent_resultAdded => 'Added';
+
+  @override
+  String get agent_resultUpdated => 'Updated (was already added)';
+
+  @override
+  String get agent_resultFailed => 'Couldn\'t change its settings file';
+
+  @override
+  String get agent_addEachTitle => 'Or add to one app';
+
+  @override
+  String get agent_otherTitle => 'Connect your other apps too';
+
+  @override
+  String get agent_otherDesc =>
+      'Finds Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.';
+
+  @override
+  String get agent_otherButton => 'Find and connect other apps';
+
+  @override
+  String get agent_setupFailed => 'Couldn\'t reach the helper. Update the agent app\'s zae-labeler (add it again) and try again.';
+
+  @override
+  String get agent_useNowTitle => 'Ask your agent';
+
+  @override
+  String get agent_addEachDesc => 'Claude extension or Cursor / VS Code buttons.';
+
+  @override
+  String get agent_addDescWeb =>
+      'Press the button for the app you use and confirm in the app. Once one app is connected, you can add the rest here with one button.';
+
+  @override
+  String get agent_noAgentHint => 'No agent app? You can also label with your own API key: Review → AI auto-labeling (✨).';
+
+  @override
+  String get agent_resultExtension => 'Connected through the Claude extension';
+
+  @override
+  String get agent_trouble3 => 'Use Chrome or Edge if you can. Cursor, VS Code, Claude Code and Codex also need Node.js 18 or later.';
+
+  @override
+  String agent_restartApps(String apps) {
+    return 'Quit and reopen $apps to finish connecting.';
+  }
+
+  @override
+  String get agent_pressedHint => 'Confirm in the app. This turns green once connected.';
+
+  @override
+  String get agent_stepPermission => 'Allow in the browser';
+
+  @override
+  String get agent_stepPermissionDone => 'Allowed';
+
+  @override
+  String get agent_stepPermissionDenied => 'Blocked — allow it to continue';
+
+  @override
+  String get agent_permissionDeniedHow => 'Click the icon left of the address bar → Site settings → set \"Local network access\" to Allow, then come back.';
+
+  @override
+  String get agent_checkAgain => 'Check again';
+
+  @override
+  String get agent_stepAdd => 'Add to your agent app';
+
+  @override
+  String get agent_stepAddTodo => 'Press the button for the app you use';
+
+  @override
+  String get agent_stepAddPressed => 'Waiting for you to confirm in the app';
+
+  @override
+  String get agent_stepAddDone => 'Added';
+
+  @override
+  String get agent_stepConnect => 'Connect to the app';
+
+  @override
+  String get agent_stepConnectWaiting => 'Waiting for the agent app…';
+
+  @override
+  String get agent_stepAsk => 'Ask your agent';
+
+  @override
+  String get agent_stepAskTodo => 'Paste this into your agent';
+
+  @override
+  String get agent_stepAskDone => 'Your agent is working';
+
+  @override
+  String get agent_allDone => 'All set';
+
+  @override
+  String get agent_stepPermissionAsk => 'Press Allow when the browser asks';
+
+  @override
+  String get splash_featClassify => 'Tag images';
+
+  @override
+  String get splash_featBox => 'Draw boxes around objects';
+
+  @override
+  String get splash_featSeg => 'Paint regions';
+
+  @override
+  String get splash_featAgent => 'AI auto-labeling';
+
+  @override
+  String get splash_or => 'or';
+
+  @override
+  String get splash_subline => 'Images, time series and JSON — your data stays on your device.';
+
+  @override
+  String get splash_featPolygon => 'Outline shapes';
+
+  @override
+  String get splash_featKeypoint => 'Mark points (landmarks)';
+
+  @override
+  String get splash_featTimeseries => 'Mark ranges on graphs';
+
+  @override
+  String get splash_featCollab => 'Label together';
+
+  @override
+  String get splash_featReview => 'Review & compare';
+
+  @override
+  String get splash_featExport => 'COCO/YOLO format support';
+
+  @override
+  String get common_clear => 'Clear';
+
+  @override
+  String get projectList_statProjects => 'projects';
+
+  @override
+  String get projectList_statActive => 'in progress';
+
+  @override
+  String projectList_statDone(int percent) {
+    return 'done ($percent%)';
+  }
+
+  @override
+  String data_acceptsTitle(String kind) {
+    return 'Data $kind can open';
+  }
+
+  @override
+  String data_skippedByFormat(int count, String kind) {
+    return 'Skipped $count files that $kind can\'t open.';
+  }
+
+  @override
+  String data_incompatible(int count, String kind) {
+    return '$count items can\'t be opened in $kind.';
+  }
+
+  @override
+  String get data_removeIncompatible => 'Remove them';
+
+  @override
+  String data_removedIncompatible(int count) {
+    return 'Removed $count items.';
+  }
+
+  @override
+  String get data_incompatibleRow => 'Can\'t be opened in this labeling type';
+
+  @override
+  String labeling_incompatibleTitle(String kind) {
+    return '$kind can\'t open this file';
+  }
+
+  @override
+  String labeling_incompatibleBody(String type) {
+    return '$type files can\'t be labeled here. Remove them in project settings, or skip to the next item.';
+  }
+
+  @override
+  String get keypoint_pointsTitle => 'Points';
+
+  @override
+  String get segmentation_toolsTitle => 'Tools';
+
+  @override
+  String get status_aiDraft => 'AI draft';
+
+  @override
+  String labeling_aiDraftTitle(String agent) {
+    return 'Drafted by $agent';
+  }
+
+  @override
+  String get labeling_aiDraftBody => 'Check it. If it\'s right, confirm; if not, fix it and then confirm.';
+
+  @override
+  String get labeling_aiDraftEdited => 'Edited';
+
+  @override
+  String get labeling_aiConfirmNext => 'Confirm & next';
+
+  @override
+  String get review_aiAccuracy => 'AI draft accuracy';
+
+  @override
+  String review_aiAcceptRate(int percent, int count) {
+    return '$percent% kept as is ($count confirmed)';
+  }
+
+  @override
+  String get review_aiNoneConfirmed => 'None confirmed yet';
+
+  @override
+  String get review_aiAsIs => 'Kept as is';
+
+  @override
+  String get review_aiEdited => 'Edited by a person';
+
+  @override
+  String get review_aiPending => 'Waiting';
 }

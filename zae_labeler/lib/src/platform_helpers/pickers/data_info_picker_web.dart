@@ -17,35 +17,40 @@ import 'data_info_picker_interface.dart';
 class PlatformDataInfoPicker implements DataInfoPicker {
   PlatformDataInfoPicker();
 
-  static const _allowExts = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'json', 'txt', 'md'];
+  static const _allowExts = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'json', 'txt', 'md', 'csv', 'jsonl', 'ndjson'];
 
   @override
-  Future<List<DataInfo>> pick() async {
+  Future<List<DataInfo>> pick({List<String>? extensions}) async {
+    final allowed = extensions == null || extensions.isEmpty ? _allowExts : extensions;
     final res = await FilePicker.platform.pickFiles(
       allowMultiple: true,
       withData: true,
       withReadStream: true,
       type: FileType.custom,
-      allowedExtensions: _allowExts,
+      allowedExtensions: allowed,
     );
     if (res == null) return const [];
 
     final out = <DataInfo>[];
     for (final f in res.files) {
+      final lower = f.name.toLowerCase();
+      final ext = lower.contains('.') ? lower.split('.').last : '';
+      // 라벨링 종류에 맞지 않는 형식은 편집기가 걸러 내고 몇 개를 건너뛰었는지 알려 줍니다. 여기서는 모르는 형식만 뺍니다.
+      if (!_allowExts.contains(ext)) {
+        debugPrint('⚠️ [Picker.web] unsupported: ${f.name}, skip.');
+        continue;
+      }
       final bytes = await _readBytes(f);
       if (bytes == null) continue;
 
-      final ct = mime.lookupMimeType(f.name, headerBytes: bytes) ?? 'application/octet-stream';
-      final isJson = ct.contains('json') || f.name.toLowerCase().endsWith('.json');
-      final isImage = ct.startsWith('image/');
-      final lower = f.name.toLowerCase();
-      final isText = lower.endsWith('.txt') || lower.endsWith('.md');
-      if (!isJson && !isImage && !isText) {
-        debugPrint('⚠️ [Picker.web] unsupported mime=$ct for ${f.name}, skip.');
-        continue;
-      }
-
-      final mimeType = isJson ? 'application/json' : (isText ? (lower.endsWith('.md') ? 'text/markdown' : 'text/plain') : ct);
+      final mimeType = switch (ext) {
+        'json' => 'application/json',
+        'md' => 'text/markdown',
+        'txt' => 'text/plain',
+        'csv' => 'text/csv',
+        'jsonl' || 'ndjson' => 'application/x-ndjson',
+        _ => mime.lookupMimeType(f.name, headerBytes: bytes) ?? 'application/octet-stream',
+      };
       out.add(DataInfo.create(fileName: f.name, filePath: null, mimeType: mimeType, base64Content: 'data:$mimeType;base64,${base64Encode(bytes)}'));
     }
 

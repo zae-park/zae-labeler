@@ -58,7 +58,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splashPage_guest_confirm => '네';
 
   @override
-  String get projectList_title => '프로젝트 목록';
+  String get projectList_title => '프로젝트';
 
   @override
   String get projectList_empty => '프로젝트가 없습니다. 프로젝트를 생성해주세요.';
@@ -563,10 +563,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_modeChange => '모드 변경';
 
   @override
-  String get mode_desc_singleClassification => '항목마다 클래스를 하나만 고릅니다(multi-class).';
+  String get mode_desc_singleClassification => '항목마다 클래스를 하나만 고릅니다.';
 
   @override
-  String get mode_desc_multiClassification => '항목마다 클래스를 여러 개 고를 수 있습니다(multi-label).';
+  String get mode_desc_multiClassification => '항목마다 클래스를 여러 개 고를 수 있습니다.';
 
   @override
   String get mode_desc_crossClassification => '두 항목씩 짝지어 비교하고 관계를 라벨링합니다.';
@@ -590,7 +590,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileType_other => '기타';
 
   @override
-  String get splash_tagline => '브라우저에서 바로 이미지·시계열·JSON을 라벨링하세요.';
+  String get splash_tagline => '설치 없이 브라우저에서 바로 라벨링';
 
   @override
   String get splash_continueGuest => '로그인 없이 시작';
@@ -1019,7 +1019,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_statusReplaced => '다른 zae-labeler 탭이 연결을 가져갔습니다.';
 
   @override
-  String get agent_statusUnsupported => 'PC 웹 브라우저(크롬·엣지)에서 쓸 수 있습니다.';
+  String get agent_statusUnsupported => '컴퓨터에서 쓸 수 있어요: PC 브라우저(크롬·엣지) 또는 데스크톱 앱';
 
   @override
   String get agent_takeBack => '이 탭으로 연결';
@@ -1060,7 +1060,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_otherAppsDesc => '앱의 MCP 서버 설정에 넣으세요:';
 
   @override
-  String get agent_nodeHint => 'Node.js 18 이상이 필요합니다(Claude Desktop은 필요 없음).';
+  String get agent_nodeHint => 'Cursor·VS Code·터미널 설정은 Node.js 18 이상이 필요해요(Claude는 필요 없음).';
 
   @override
   String get agent_useTitle => '2. 에이전트에게 부탁하기';
@@ -1596,7 +1596,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_heroWaiting => '에이전트 앱을 기다리는 중';
 
   @override
-  String get agent_heroWaitingDesc => '아래에서 설정하고 에이전트 앱을 다시 열면 자동으로 연결됩니다.';
+  String get agent_heroWaitingDesc => '에이전트 앱이 켜져 있으면 자동으로 연결돼요. 이미 켜져 있었다면 완전히 종료했다가 다시 여세요.';
 
   @override
   String get agent_heroConnectedDesc => '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
@@ -2576,10 +2576,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get taxo_classes_binary => '있다/없다';
 
   @override
-  String get taxo_classes_exclusive_hint => '라벨마다 클래스를 하나만(multi-class).';
+  String get taxo_classes_exclusive_hint => '라벨마다 클래스를 하나만 고릅니다.';
 
   @override
-  String get taxo_classes_multiLabel_hint => '여러 클래스를 동시에(multi-label).';
+  String get taxo_classes_multiLabel_hint => '라벨마다 클래스를 여러 개 고를 수 있습니다.';
 
   @override
   String get taxo_classes_binary_hint => '클래스 하나가 있는 곳만 표시(binary).';
@@ -2838,16 +2838,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quality_assignedHint => '항목 배정에서 맡은 항목 중 완료된 수 / 맡은 수';
 
   @override
-  String get agent_setupTitle => '1. 한 번에 설정 (추천)';
+  String get agent_setupTitle => '모든 앱에 한 번에';
 
   @override
-  String get agent_setupDesc => '이 컴퓨터의 터미널에 붙여넣고 실행하세요. 설치된 에이전트 앱(Claude·Claude Code·Cursor·VS Code·Codex)을 찾아 zae-labeler를 한 번에 추가합니다.';
+  String get agent_setupDesc => '이 컴퓨터의 Claude·Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다.';
 
   @override
   String get agent_setupNote => '끝나면 에이전트 앱을 완전히 종료했다가 다시 여세요. 웹페이지는 보안상 컴퓨터에 설치된 앱을 볼 수 없어서, 이 명령이 대신 찾아 줍니다.';
 
   @override
-  String get agent_manualTitle => '앱별로 직접 설정';
+  String get agent_manualTitle => 'Claude Code·Codex·다른 앱 (터미널)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude 데스크톱 앱';
@@ -2859,14 +2859,280 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_copilotDesc => 'VS Code에서는 GitHub Copilot 채팅의 에이전트 모드가 이 도구를 씁니다.';
 
   @override
-  String get agent_troubleTitle => '연결이 안 되면';
+  String get agent_troubleTitle => '연결이 안 되나요?';
 
   @override
   String get agent_trouble1 => '에이전트 앱을 완전히 종료(트레이·메뉴 막대 포함)했다가 다시 여세요. 도우미는 앱과 함께 켜집니다.';
 
   @override
-  String get agent_trouble2 => 'Claude에서는 새 대화를 열고 도구(커넥터) 메뉴에서 zae-labeler가 켜져 있는지 확인하세요.';
+  String get agent_trouble2 => 'Claude에서는 설정 → 확장에서 zae-labeler가 켜져 있는지 확인하고 새 대화를 여세요.';
 
   @override
   String get sync_permissionDenied => '접근 권한이 바뀐 공동 작업이 있어 일부를 동기화하지 못했어요. 라벨은 이 기기에 그대로 있습니다.';
+
+  @override
+  String get agent_addTitle => '1. 쓰는 에이전트 앱에 추가';
+
+  @override
+  String get agent_addDesc => '쓰는 앱의 버튼을 누르고 앱에서 확인을 누르세요. 연결이 안 되면 앱을 완전히 종료했다가 다시 여세요.';
+
+  @override
+  String get agent_addClaudeHint => '받은 파일을 열고 설치를 누르세요. Node.js 필요 없음';
+
+  @override
+  String get agent_addAppHint => 'Cursor가 열리면 설치를 누르세요';
+
+  @override
+  String get agent_addCopilotHint => 'GitHub Copilot용. VS Code가 열려요';
+
+  @override
+  String get agent_manualDesc => '터미널 도구를 쓰거나, 이 컴퓨터의 모든 앱에 한 번에 추가할 때 쓰세요.';
+
+  @override
+  String get agent_desktopTitle => '버튼 한 번으로 연결';
+
+  @override
+  String get agent_desktopDesc => '이 PC의 Claude·Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.';
+
+  @override
+  String get agent_desktopButton => '에이전트 앱 찾아서 연결';
+
+  @override
+  String get agent_desktopScanning => '앱을 찾는 중…';
+
+  @override
+  String get agent_desktopNoNode => 'Node.js가 없어 아래 Claude 확장만 쓸 수 있어요. 다른 앱도 연결하려면 Node.js 18 이상을 설치하고 다시 눌러 주세요.';
+
+  @override
+  String get agent_desktopNone => '이 PC에서 에이전트 앱을 찾지 못했어요. 앱을 설치한 뒤 다시 눌러 주세요.';
+
+  @override
+  String get agent_desktopRestart => '위 앱을 완전히 종료했다가 다시 열면 연결됩니다.';
+
+  @override
+  String get agent_resultAdded => '추가함';
+
+  @override
+  String get agent_resultUpdated => '갱신함(이미 추가돼 있었음)';
+
+  @override
+  String get agent_resultFailed => '설정 파일을 고치지 못했어요';
+
+  @override
+  String get agent_addEachTitle => '또는 앱 하나씩 추가';
+
+  @override
+  String get agent_otherTitle => '이 PC의 다른 앱에도 연결';
+
+  @override
+  String get agent_otherDesc => '이 PC의 Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.';
+
+  @override
+  String get agent_otherButton => '다른 앱 찾아서 연결';
+
+  @override
+  String get agent_setupFailed => '도우미에 연결하지 못했어요. 에이전트 앱의 zae-labeler를 다시 추가(최신으로)한 뒤 다시 눌러 주세요.';
+
+  @override
+  String get agent_useNowTitle => '에이전트에게 부탁하기';
+
+  @override
+  String get agent_addEachDesc => 'Claude 확장 또는 Cursor·VS Code 버튼';
+
+  @override
+  String get agent_addDescWeb => '쓰는 앱의 버튼을 누르고 앱에서 확인을 누르세요. 한 앱이 연결되면 나머지 앱은 여기서 버튼 하나로 추가할 수 있어요.';
+
+  @override
+  String get agent_noAgentHint => '에이전트 앱이 없나요? API 키로도 라벨링할 수 있어요: 검수 화면 → AI 자동 라벨링(✨).';
+
+  @override
+  String get agent_resultExtension => 'Claude 확장으로 연결돼 있음';
+
+  @override
+  String get agent_trouble3 => '가능하면 크롬이나 엣지를 쓰세요. Cursor·VS Code·Claude Code·Codex는 Node.js 18 이상도 필요해요.';
+
+  @override
+  String agent_restartApps(String apps) {
+    return '$apps를 완전히 종료했다가 다시 열면 연결됩니다.';
+  }
+
+  @override
+  String get agent_pressedHint => '앱에서 확인을 누르세요. 연결되면 초록색으로 바뀌어요';
+
+  @override
+  String get agent_stepPermission => '브라우저에서 허용';
+
+  @override
+  String get agent_stepPermissionDone => '허용됨';
+
+  @override
+  String get agent_stepPermissionDenied => '막혀 있어요. 허용해야 연결돼요';
+
+  @override
+  String get agent_permissionDeniedHow => '주소창 왼쪽 아이콘 → 사이트 설정 → \"로컬 네트워크 액세스\"를 허용으로 바꾼 뒤 돌아오세요.';
+
+  @override
+  String get agent_checkAgain => '다시 확인';
+
+  @override
+  String get agent_stepAdd => '에이전트 앱에 추가';
+
+  @override
+  String get agent_stepAddTodo => '쓰는 앱의 버튼을 누르세요';
+
+  @override
+  String get agent_stepAddPressed => '앱에서 확인하기를 기다리는 중';
+
+  @override
+  String get agent_stepAddDone => '추가됨';
+
+  @override
+  String get agent_stepConnect => '앱과 연결';
+
+  @override
+  String get agent_stepConnectWaiting => '에이전트 앱을 기다리는 중…';
+
+  @override
+  String get agent_stepAsk => '에이전트에게 부탁하기';
+
+  @override
+  String get agent_stepAskTodo => '아래 문장을 에이전트에게 보내 보세요';
+
+  @override
+  String get agent_stepAskDone => '에이전트가 작업을 시작했어요';
+
+  @override
+  String get agent_allDone => '연결 완료';
+
+  @override
+  String get agent_stepPermissionAsk => '브라우저가 물으면 허용을 누르세요';
+
+  @override
+  String get splash_featClassify => '이미지 분류';
+
+  @override
+  String get splash_featBox => '사물에 박스 그리기';
+
+  @override
+  String get splash_featSeg => '영역 칠하기';
+
+  @override
+  String get splash_featAgent => 'AI 자동 라벨링';
+
+  @override
+  String get splash_or => '또는';
+
+  @override
+  String get splash_subline => '이미지·시계열·JSON 데이터는 내 기기에만 저장돼요.';
+
+  @override
+  String get splash_featPolygon => '윤곽선 따기';
+
+  @override
+  String get splash_featKeypoint => '점 찍기 (랜드마크)';
+
+  @override
+  String get splash_featTimeseries => '그래프 구간 표시';
+
+  @override
+  String get splash_featCollab => '함께 라벨링';
+
+  @override
+  String get splash_featReview => '검수·결과 비교';
+
+  @override
+  String get splash_featExport => 'COCO/YOLO 포맷 지원';
+
+  @override
+  String get common_clear => '지우기';
+
+  @override
+  String get projectList_statProjects => '프로젝트';
+
+  @override
+  String get projectList_statActive => '진행 중';
+
+  @override
+  String projectList_statDone(int percent) {
+    return '완료 ($percent%)';
+  }
+
+  @override
+  String data_acceptsTitle(String kind) {
+    return '$kind에 쓸 수 있는 데이터';
+  }
+
+  @override
+  String data_skippedByFormat(int count, String kind) {
+    return '$kind에서 열 수 없는 형식이라 파일 $count개를 건너뛰었어요.';
+  }
+
+  @override
+  String data_incompatible(int count, String kind) {
+    return '지금 데이터 중 $count개는 $kind에서 열 수 없는 형식이에요.';
+  }
+
+  @override
+  String get data_removeIncompatible => '맞지 않는 데이터 빼기';
+
+  @override
+  String data_removedIncompatible(int count) {
+    return '데이터 $count개를 뺐어요.';
+  }
+
+  @override
+  String get data_incompatibleRow => '이 라벨링에서 열 수 없는 형식';
+
+  @override
+  String labeling_incompatibleTitle(String kind) {
+    return '$kind에서 열 수 없는 파일이에요';
+  }
+
+  @override
+  String labeling_incompatibleBody(String type) {
+    return '$type 파일은 여기서 라벨링할 수 없어요. 프로젝트 편집에서 빼거나 다음 항목으로 넘어가세요.';
+  }
+
+  @override
+  String get keypoint_pointsTitle => '점 이름';
+
+  @override
+  String get segmentation_toolsTitle => '도구';
+
+  @override
+  String get status_aiDraft => 'AI 초벌';
+
+  @override
+  String labeling_aiDraftTitle(String agent) {
+    return '$agent의 초벌';
+  }
+
+  @override
+  String get labeling_aiDraftBody => '맞으면 확인을 누르고, 틀리면 고친 뒤 확인하세요.';
+
+  @override
+  String get labeling_aiDraftEdited => '고침';
+
+  @override
+  String get labeling_aiConfirmNext => '확인하고 다음';
+
+  @override
+  String get review_aiAccuracy => 'AI 초벌 정확도';
+
+  @override
+  String review_aiAcceptRate(int percent, int count) {
+    return '$count개 확인 중 $percent% 그대로';
+  }
+
+  @override
+  String get review_aiNoneConfirmed => '아직 확인한 초벌 없음';
+
+  @override
+  String get review_aiAsIs => '그대로 확인';
+
+  @override
+  String get review_aiEdited => '사람이 고침';
+
+  @override
+  String get review_aiPending => '확인 대기';
 }

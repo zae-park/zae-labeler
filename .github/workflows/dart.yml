@@ -6,13 +6,19 @@ on:
   pull_request:
     branches: [ "main", "dev" ]
 
+# 같은 브랜치·PR에 새 커밋이 오면 앞 실행은 취소(무료 macOS 러너는 동시에 몇 개만 돌아 줄이 길어짐)
+concurrency:
+  group: dart-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
-        sdk: [3.24, stable]
+        # macOS는 main에 들어갈 때만(PR·dev 푸시는 Linux·Windows). Flutter 버전은 아래에 고정이라 SDK 축은 두지 않음.
+        os: ${{ fromJSON((github.event_name == 'push' && github.ref == 'refs/heads/main') && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
 
     steps:
       - uses: actions/checkout@v4

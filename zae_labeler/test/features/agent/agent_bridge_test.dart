@@ -60,6 +60,13 @@ class FakeTransport implements AgentBridgeTransport {
   Future<void> respond(int port, String id, Map<String, dynamic> result) async => responses[id] = result;
 
   @override
+  Future<String?> localNetworkPermission() async => permission;
+  String? permission;
+
+  @override
+  Future<Map<String, dynamic>?> setupOtherApps(int port) async => null;
+
+  @override
   void close() {
     final e = events;
     events = null;
@@ -190,6 +197,54 @@ void main() {
       expect(await c.read(labelUseCasesProvider).loadAll('p'), isEmpty);
     });
 
+    test('사람이 만들었거나 고친 라벨은 overwrite 없이는 바꾸지 않고, 고친 초벌은 corrected로 보인다', () async {
+      final review = ProjectReview.empty
+          .set('d1', const ReviewMark(ReviewStatus.aiSuggested, 'claude', true))
+          .set('d2', const ReviewMark(ReviewStatus.needsFix, 'wrong class'));
+      await setUpContainer(
+        _project(LabelingMode.singleClassification, review: review),
+        labels: [
+          for (final id in ['d0', 'd1', 'd2']) SingleClassificationLabelModel(dataId: id, label: 'cat', labeledAt: _t),
+        ],
+      );
+      final h = handler();
+      Future<Map<String, dynamic>> set(String id, {bool overwrite = false}) => h.call('set_label', {
+        'project_id': 'p',
+        'item_id': id,
+        'label': {'class': 'dog'},
+        if (overwrite) 'overwrite': true,
+      });
+
+      final human = await set('d0');
+      expect(human['isError'], isTrue);
+      expect(human['content'][0]['text'], contains('overwrite'));
+      expect((await set('d1'))['isError'], isTrue, reason: '사람이 고친 AI 초벌');
+      expect((await set('d2'))['isError'], isNull, reason: '수정 필요는 고칠 수 있음');
+      expect((await set('d0', overwrite: true))['isError'], isNull);
+
+      final corrected = _json(await h.call('list_items', {'project_id': 'p', 'filter': 'corrected'}));
+      expect([for (final i in corrected['items'] as List) i['item_id']], ['d1']);
+      expect(corrected['items'][0]['ai_draft'], {'by': 'claude', 'corrected_by_person': true, 'confirmed': false});
+      final info = _json(await h.call('get_project', {'project_id': 'p'}));
+      expect(info['ai_drafts']['corrected_by_person'], 1);
+    });
+
+    test('AI 초벌 기록: 확인해도 남아 정확도(그대로 / 고친 뒤)를 셀 수 있다', () {
+      var r = ProjectReview.empty
+          .set('a', const ReviewMark(ReviewStatus.aiSuggested, 'claude'))
+          .set('b', const ReviewMark(ReviewStatus.aiSuggested, 'claude', true))
+          .set('c', const ReviewMark(ReviewStatus.aiSuggested, 'claude'));
+      r = r.set('a', const ReviewMark.approved()).set('b', const ReviewMark.approved());
+      expect(r.aiConfirmed, (asIs: 1, edited: 1));
+      expect(r.aiDraftOf('b'), const AiDraft('claude', edited: true));
+      expect(r.aiDraftOf('c'), const AiDraft('claude', pending: true));
+      final back = ProjectReview.fromJson(jsonDecode(jsonEncode(r.toJson())));
+      expect(back.aiConfirmed, (asIs: 1, edited: 1));
+      expect(back.aiDraftOf('c')?.pending, isTrue);
+      // 다시 AI가 초벌하면 예전 기록 대신 새 초벌
+      expect(r.set('a', const ReviewMark(ReviewStatus.aiSuggested, 'cursor')).aiDraftOf('a'), const AiDraft('cursor', pending: true));
+    });
+
     test('set_labels: 일부만 실패하면 나머지는 저장한다', () async {
       await setUpContainer(_project(LabelingMode.multiClassification));
       final r = _json(
@@ -282,6 +337,9 @@ void main() {
         'ai_suggested': {'d0': 'cursor'},
       });
       expect(ProjectReview.fromJson(review.toJson())['d0'], const ReviewMark(ReviewStatus.aiSuggested, 'cursor'));
+      final edited = review.set('d0', const ReviewMark(ReviewStatus.aiSuggested, 'cursor').asEdited());
+      expect(edited.toJson()['ai_edited'], ['d0']);
+      expect(ProjectReview.fromJson(edited.toJson())['d0'], const ReviewMark(ReviewStatus.aiSuggested, 'cursor', true));
 
       final p = _project(LabelingMode.singleClassification, review: review);
       final stats = computeProjectStats(p, [

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'dart:js_interop';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:web/web.dart' as web;
 
 import 'agent_bridge_transport.dart';
@@ -14,8 +15,9 @@ class _WebTransport implements AgentBridgeTransport {
   web.EventSource? _source;
   StreamController<BridgeEvent>? _events;
 
+  /// 휴대폰·태블릿 브라우저에는 에이전트 앱이 없으므로 PC에서만 씁니다.
   @override
-  bool get supported => true;
+  bool get supported => defaultTargetPlatform != TargetPlatform.android && defaultTargetPlatform != TargetPlatform.iOS;
 
   String _base(int port) => 'http://127.0.0.1:$port';
 
@@ -43,7 +45,7 @@ class _WebTransport implements AgentBridgeTransport {
       final j = await _getJson('${_base(port)}/hello');
       if (j == null) return null;
       if (j['app'] == 'zae-labeler-agent') {
-        return BridgeHello(port: port, version: '${j['version'] ?? ''}', client: '${j['client'] ?? ''}');
+        return BridgeHello(port: port, version: '${j['version'] ?? ''}', client: '${j['client'] ?? ''}', features: BridgeHello.featuresOf(j['features']));
       }
     }
     return null;
@@ -101,6 +103,29 @@ class _WebTransport implements AgentBridgeTransport {
           web.RequestInit(method: 'POST', headers: {'content-type': 'application/json'}.jsify() as web.HeadersInit, body: body.toJS),
         )
         .toDart;
+  }
+
+  @override
+  Future<Map<String, dynamic>?> setupOtherApps(int port) async {
+    try {
+      final resp = await web.window.fetch('${_base(port)}/setup'.toJS, web.RequestInit(method: 'POST', signal: web.AbortSignal.timeout(60000))).toDart;
+      final j = jsonDecode((await resp.text().toDart).toDart);
+      return j is Map<String, dynamic> ? j : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Future<String?> localNetworkPermission() async {
+    // 크롬·엣지 142+만 이 권한 이름을 압니다. 모르는 브라우저는 오류 → null.
+    for (final name in const ['local-network-access', 'loopback-network']) {
+      try {
+        final status = await web.window.navigator.permissions.query({'name': name}.jsify() as JSObject).toDart;
+        return status.state;
+      } catch (_) {}
+    }
+    return null;
   }
 
   /// `<base href>` 기준(GitHub Pages 개발판은 /zae-labeler/ 아래)

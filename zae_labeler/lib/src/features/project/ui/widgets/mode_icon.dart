@@ -3,6 +3,10 @@
 // 라벨링 모드마다 쓰는 아이콘(프로젝트 카드·모드 고르기에서 함께 씀).
 import 'package:material_ui/material_ui.dart';
 
+import 'package:zae_labeler/l10n/app_localizations.dart';
+
+import '../../../../core/models/data/file_type.dart';
+import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../../core/models/label/label_types.dart';
 
 extension LabelingModeIcon on LabelingMode {
@@ -37,3 +41,43 @@ class ModeIconBox extends StatelessWidget {
     );
   }
 }
+
+/// 데이터 형식 아이콘
+IconData fileTypeIcon(FileType t) => switch (t) {
+  FileType.image => Icons.image_outlined,
+  FileType.series => Icons.show_chart_rounded,
+  FileType.object => Icons.data_object_rounded,
+  FileType.text => Icons.notes_rounded,
+  FileType.unsupported => Icons.insert_drive_file_outlined,
+};
+
+/// 데이터 형식 이름
+String fileTypeName(AppLocalizations l, FileType t) => switch (t) {
+  FileType.image => l.fileType_image,
+  FileType.series => l.fileType_series,
+  FileType.object => l.fileType_object,
+  FileType.text => l.fileType_text,
+  FileType.unsupported => l.fileType_other,
+};
+
+String kindLabel(AppLocalizations l, LabelKind k) => switch (k) {
+  LabelKind.item => l.taxo_kind_item,
+  LabelKind.pair => l.taxo_kind_pair,
+  LabelKind.mask => l.taxo_kind_mask,
+  LabelKind.box => l.taxo_kind_box,
+  LabelKind.polygon => l.taxo_kind_polygon,
+  LabelKind.point => l.taxo_kind_point,
+  LabelKind.textSpan => l.taxo_kind_textSpan,
+  LabelKind.timeSpan => l.taxo_kind_timeSpan,
+};
+
+String kindDesc(AppLocalizations l, LabelKind k) => switch (k) {
+  LabelKind.item => l.taxo_kind_item_desc,
+  LabelKind.pair => l.taxo_kind_pair_desc,
+  LabelKind.mask => l.taxo_kind_mask_desc,
+  LabelKind.box => l.taxo_kind_box_desc,
+  LabelKind.polygon => l.taxo_kind_polygon_desc,
+  LabelKind.point => l.taxo_kind_point_desc,
+  LabelKind.textSpan => l.taxo_kind_textSpan_desc,
+  LabelKind.timeSpan => l.taxo_kind_timeSpan_desc,
+};
