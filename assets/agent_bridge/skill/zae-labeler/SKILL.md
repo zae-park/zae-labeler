@@ -24,7 +24,7 @@ zae-labeler is a data labeling app that runs in the user's browser. The zae-labe
 
 - Use only the project's classes. If an item fits none of them, or you are unsure between two, skip it and note why.
 - Never change an item whose review state is "approved"; a person already confirmed it (the tool refuses anyway).
-- Do not overwrite an existing label unless the user asked you to, or the item is flagged "needs_fix".
+- Do not overwrite an existing label unless the user asked you to, or the item is flagged "needs_fix". Labels a person made or corrected are refused unless you pass `"overwrite": true`; only do that when the user asked.
 - Be consistent: the same kind of object gets the same class every time.
 - Coordinates are fractions (0-1) of the image width and height, measured from the top-left corner, even though the image you see may be downscaled.
 
@@ -38,6 +38,10 @@ zae-labeler is a data labeling app that runs in the user's browser. The zae-labe
 - keypoint: the classes are point names. Make one instance per object; leave out points you cannot place, and set `"visible": false` for a point that is hidden but whose position you can infer.
 - textSpan: the item is a text document. Tag every mention that belongs to a class; copy each mention's words exactly from the text (same spelling, spacing and case). If the same words appear more than once, say which one with `"occurrence"` (1 = first). Do not tag overlapping spans; a document with nothing to tag gets `{"spans": []}`.
 - Segmentation projects cannot be labeled through these tools; tell the user.
+
+## Learning from corrections
+
+If `get_project` shows `ai_drafts.corrected_by_person` above 0, first call `list_items` with `filter: "corrected"`. Those are AI labels a person changed; the `label` field is the corrected version. Look at a few of them, notice what was changed (a class you confused, boxes too loose, missed objects) and avoid the same mistakes in the labels you save next.
 
 ## Fixing flagged items
 
