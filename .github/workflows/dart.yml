@@ -1,8 +1,9 @@
 name: Dart
 
 on:
+  # dev는 PR에서 이미 검사하므로 머지 푸시 때 다시 돌리지 않음. main 푸시는 macOS까지 검사(운영 배포 전 확인).
   push:
-    branches: [ "main", "dev", "test" ]
+    branches: [ "main", "test" ]
   pull_request:
     branches: [ "main", "dev" ]
 
@@ -27,6 +28,7 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
+          cache: true
 
       - name: Flutter version 확인
         run: flutter --version
@@ -46,12 +48,18 @@ jobs:
       
   test-web:
     runs-on: ubuntu-latest
-    name: Web Tests (Chrome)
+    # 크롬 테스트는 파일마다 웹으로 컴파일해서 오래 걸림 → 3개로 나눠 동시에 실행
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2]
+    name: Web Tests (Chrome ${{ matrix.shard }})
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
+          cache: true
       - name: Enable web
         run: flutter config --enable-web
       - name: Install dependencies
@@ -59,7 +67,11 @@ jobs:
         run: flutter pub get
       - name: Run tests for web (Chrome)
         working-directory: ./zae_labeler
-        run: flutter test --platform=chrome
+        # 브라우저에서는 파일마다 불러오는 시간이 대부분이라 테스트 단위(--total-shards)가 아니라 파일 단위로 나눔
+        run: |
+          files=$(find test -name '*_test.dart' | sort | awk -v s=${{ matrix.shard }} '(NR - 1) % 3 == s')
+          echo "$files" | wc -l
+          flutter test --platform=chrome $files
         
 
   agent-bridge-test:

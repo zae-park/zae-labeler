@@ -13,6 +13,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
+          cache: true
 
       - name: Checkout repository
         uses: actions/checkout@v4
