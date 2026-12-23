@@ -50,7 +50,19 @@ class LabelButton extends StatelessWidget {
   /// 클래스 색(없으면 기본 강조색)
   final Color? color;
 
-  const LabelButton({super.key, required this.label, required this.isSelected, required this.onPressed, this.shortcut, this.expand = false, this.color});
+  /// 끝난 항목(키포인트: 이미 찍은 점) 표시: 색 점 안에 체크
+  final bool done;
+
+  const LabelButton({
+    super.key,
+    required this.label,
+    required this.isSelected,
+    required this.onPressed,
+    this.shortcut,
+    this.expand = false,
+    this.color,
+    this.done = false,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +70,8 @@ class LabelButton extends StatelessWidget {
     final scheme = theme.colorScheme;
     final accent = color ?? scheme.primary;
     final dark = theme.brightness == Brightness.dark;
-    final bg = isSelected ? Color.alphaBlend(accent.withValues(alpha: dark ? 0.28 : 0.14), scheme.surface) : scheme.surface;
+    final base = dark ? scheme.surfaceContainerHigh : scheme.surface;
+    final bg = isSelected ? Color.alphaBlend(accent.withValues(alpha: dark ? 0.28 : 0.14), base) : base;
     final border = isSelected ? accent : scheme.outlineVariant;
     final name = Text(
       label,
@@ -94,6 +107,7 @@ class LabelButton extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: isSelected ? [BoxShadow(color: accent.withValues(alpha: 0.45), blurRadius: 6)] : null,
                     ),
+                    child: done ? const Icon(Icons.check_rounded, size: 10, color: Colors.white) : null,
                   ),
                   const SizedBox(width: 10),
                   if (expand) Expanded(child: name) else Flexible(child: name),

@@ -12,6 +12,7 @@ import '../../widgets/segmentation_grid.dart';
 import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/image_aligned_overlay.dart';
 import '../../widgets/zoom_pan_canvas.dart';
+import '../../widgets/panel_kit.dart';
 import 'base_labeling_page.dart';
 
 class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingViewModel> {
@@ -56,40 +57,33 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     final classes = vm.project.classes;
     final image = vm.isRenderPending ? null : imageProviderFor(vm.currentRenderable(), vm.currentData);
 
-    final classChips = Wrap(
-      spacing: 8,
-      runSpacing: 8,
+    final classChips = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        for (int i = 0; i < classes.length; i++)
-          ChoiceChip(
-            avatar: CircleAvatar(backgroundColor: segmentationColorFor(i)),
-            label: Text(i < 9 ? '${i + 1}. ${classes[i]}' : classes[i]),
-            selected: !vm.isErasing && vm.selectedClass == classes[i],
-            onSelected: (_) => vm.setSelectedClass(classes[i]),
+        ClassPickList(
+          classes: classes,
+          wide: true,
+          isSelected: (i) => !vm.isErasing && vm.selectedClass == classes[i],
+          onSelect: (i) => vm.setSelectedClass(classes[i]),
+        ),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: FilterChip(
+            avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+            label: Text(l.segmentation_eraser),
+            selected: vm.isErasing,
+            onSelected: vm.setErasing,
           ),
-        FilterChip(
-          avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
-          label: Text(l.segmentation_eraser),
-          selected: vm.isErasing,
-          onSelected: vm.setErasing,
         ),
       ],
     );
 
-    final tools = Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: 4,
-      runSpacing: 4,
-      children: [
+    final tools = PanelToolbar(
+      tools: [
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.layers_clear_outlined),
-          label: Text(l.segmentation_clear),
-          onPressed: () => _confirmClear(context, vm),
-          style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-        ),
       ],
+      trailing: DangerTextButton(icon: Icons.layers_clear_outlined, label: l.segmentation_clear, onPressed: () => _confirmClear(context, vm)),
     );
 
     Widget slider(String label, String value, Widget slider) => Column(
@@ -137,9 +131,9 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       showSelectedIcon: false,
       style: const ButtonStyle(visualDensity: VisualDensity.compact, padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 6))),
       segments: [
-        ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 16), label: oneLine(l.segmentation_toolBrush)),
-        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill_rounded, size: 16), label: oneLine(l.segmentation_toolFill)),
-        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture_rounded, size: 16), label: oneLine(l.segmentation_toolEdge)),
+        ButtonSegment(value: SegTool.brush, tooltip: l.segmentation_toolBrush, label: oneLine(l.segmentation_toolBrush)),
+        ButtonSegment(value: SegTool.fill, tooltip: l.segmentation_toolFill, label: oneLine(l.segmentation_toolFill)),
+        ButtonSegment(value: SegTool.edge, tooltip: l.segmentation_toolEdge, label: oneLine(l.segmentation_toolEdge)),
       ],
       selected: {vm.tool},
       onSelectionChanged: (s) => vm.setTool(s.first),
@@ -205,7 +199,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
 
     // 휴대폰·태블릿이거나 좁은 화면이면 터치 조작 안내
     final touch = defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS || !wide;
-    final inputHint = Text(touch ? l.segmentation_inputHintTouch : l.segmentation_inputHintDesktop, style: hintStyle);
+    final inputHint = PanelHint([touch ? l.segmentation_inputHintTouch : l.segmentation_inputHintDesktop], center: !wide);
     final advanced = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -216,13 +210,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
-        children: [
-          toolOptions,
-          const SizedBox(height: 16),
-          advanced,
-          const SizedBox(height: 8),
-          Align(alignment: Alignment.centerLeft, child: tools),
-        ],
+        children: [toolOptions, const SizedBox(height: 16), advanced, const SizedBox(height: 12), tools],
       );
     }
     if (wide) {
@@ -231,13 +219,13 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         mainAxisSize: MainAxisSize.min,
         children: [
           classChips,
-          const SizedBox(height: 16),
+          PanelSectionTitle(l.segmentation_toolsTitle),
           toolPicker,
           const SizedBox(height: 12),
           toolOptions,
-          const SizedBox(height: 8),
-          Align(alignment: Alignment.centerLeft, child: tools),
-          const SizedBox(height: 8),
+          const SizedBox(height: 12),
+          tools,
+          const SizedBox(height: 14),
           inputHint,
           const SizedBox(height: 4),
           Theme(
@@ -262,7 +250,8 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           for (int i = 0; i < classes.length; i++) ...[
             ChoiceChip(
               visualDensity: VisualDensity.compact,
-              avatar: CircleAvatar(backgroundColor: segmentationColorFor(i)),
+              showCheckmark: false,
+              avatar: ColorDot(color: segmentationColorFor(i)),
               label: Text(classes[i]),
               selected: !vm.isErasing && vm.selectedClass == classes[i],
               onSelected: (_) => vm.setSelectedClass(classes[i]),

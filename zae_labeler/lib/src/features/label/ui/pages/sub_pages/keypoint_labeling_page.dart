@@ -11,6 +11,7 @@ import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/image_aligned_overlay.dart';
+import '../../widgets/panel_kit.dart';
 import 'base_labeling_page.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 
@@ -80,38 +81,63 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
   }
 
   @override
+  String panelTitle(AppLocalizations loc) => loc.keypoint_pointsTitle;
+
+  @override
   Widget buildModeSpecificUI(BuildContext context, KeypointLabelingViewModel vm, {required bool wide}) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final names = vm.names;
-    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-    if (names.isEmpty) return Text(l.keypoint_noNames, style: muted);
+    if (names.isEmpty) return Text(l.keypoint_noNames, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant));
 
     final current = vm.current;
-    final compact = MediaQuery.sizeOf(context).width < kLabelingCompactLayout;
-    final nameChips = ChipStrip(
-      wrap: !compact,
-      children: [
-        for (var i = 0; i < names.length; i++)
-          ChoiceChip(
-            avatar: CircleAvatar(
-              backgroundColor: segmentationColorFor(i),
-              child: current[names[i]] == null ? null : const Icon(Icons.check_rounded, size: 12, color: Colors.white),
-            ),
-            label: Text(i < 9 ? '${i + 1}. ${names[i]}' : names[i]),
-            selected: vm.selectedName == names[i],
-            onSelected: (_) => vm.selectName(names[i]),
+    final instances = vm.instances;
+    final creating = vm.activeInstance >= instances.length;
+    final activeTitle = creating ? l.keypoint_addObject : l.keypoint_object(vm.activeInstance + 1);
+
+    // 지금 찍는 객체와 진행(찍은 점 / 전체)
+    final progress = Container(
+      key: const Key('keypoint-progress'),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.person_pin_circle_outlined, size: 18, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(activeTitle, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
+              ),
+              Text(l.keypoint_placed(current.points.length, names.length), style: theme.textTheme.labelMedium),
+            ],
           ),
-      ],
+          const SizedBox(height: 8),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(
+              value: names.isEmpty ? 0 : current.points.length / names.length,
+              minHeight: 6,
+              backgroundColor: theme.colorScheme.surfaceContainerHighest,
+            ),
+          ),
+        ],
+      ),
+    );
+
+    final picker = ClassPickList(
+      classes: names,
+      wide: wide,
+      isSelected: (i) => vm.selectedName == names[i],
+      onSelect: (i) => vm.selectName(names[i]),
+      isDone: (i) => current[names[i]] != null,
     );
 
     final selected = vm.selectedPoint;
-    final pointTools = selected == null || vm.activeInstance >= vm.instances.length
+    final pointTools = selected == null || creating
         ? null
-        : Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
+        : Row(
             children: [
               FilterChip(
                 key: const Key('keypoint-hidden'),
@@ -119,86 +145,101 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
                 selected: !selected.visible,
                 onSelected: (_) => vm.toggleHidden(vm.activeInstance, selected.name),
               ),
-              IconButton(
-                tooltip: l.shortcut_deletePoint,
-                icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
-                onPressed: vm.deleteSelectedPoint,
+              const SizedBox(width: 8),
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: DangerTextButton(icon: Icons.close_rounded, label: l.shortcut_deletePoint, onPressed: vm.deleteSelectedPoint),
+                ),
               ),
             ],
           );
 
-    final instances = vm.instances;
-    final tools = Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      alignment: WrapAlignment.center,
-      spacing: 4,
-      children: [
+    final toolbar = PanelToolbar(
+      tools: [
         if (!wide && instances.isNotEmpty)
           ObjectListButton(
             label: l.canvas_objects,
             count: instances.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.canvas_objects, build: (c) => _objectList(c, vm)),
           ),
-        OutlinedButton.icon(
-          key: const Key('keypoint-new-object'),
-          icon: const Icon(Icons.add_rounded),
-          label: Text(l.keypoint_addObject),
-          onPressed: vm.activeInstance >= instances.length ? null : vm.startNewInstance,
-        ),
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.delete_sweep_outlined),
-          label: Text(l.keypoint_clear),
-          onPressed: instances.isEmpty ? null : () => _confirmClear(context, vm),
-          style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-        ),
       ],
+      trailing: DangerTextButton(
+        icon: Icons.delete_sweep_outlined,
+        label: l.keypoint_clear,
+        onPressed: instances.isEmpty ? null : () => _confirmClear(context, vm),
+      ),
     );
+    final newObject = OutlinedButton.icon(
+      key: const Key('keypoint-new-object'),
+      icon: const Icon(Icons.add_rounded),
+      label: Text(l.keypoint_addObject),
+      onPressed: creating ? null : vm.startNewInstance,
+    );
+    final hint = PanelHint([l.keypoint_hint, canvasInputHint(context)], center: !wide);
 
-    final activeTitle = vm.activeInstance >= instances.length ? l.keypoint_addObject : l.keypoint_object(vm.activeInstance + 1);
-
+    if (!wide) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text('$activeTitle · ${l.keypoint_placed(current.points.length, names.length)}', style: theme.textTheme.labelLarge, textAlign: TextAlign.center),
+          const SizedBox(height: 6),
+          picker,
+          if (pointTools != null) ...[const SizedBox(height: 6), pointTools],
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              Expanded(child: toolbar),
+              const SizedBox(width: 8),
+              newObject,
+            ],
+          ),
+          const SizedBox(height: 6),
+          hint,
+        ],
+      );
+    }
     return Column(
-      crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('$activeTitle · ${l.keypoint_placed(current.points.length, names.length)}', style: theme.textTheme.titleSmall),
-        const SizedBox(height: 8),
-        nameChips,
-        const SizedBox(height: 8),
-        Text('${l.keypoint_hint}\n${canvasInputHint(context)}', style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
-        if (pointTools != null) ...[const SizedBox(height: 8), pointTools],
-        if (wide && instances.isNotEmpty) ...[const SizedBox(height: 16), _objectList(context, vm)],
-        const SizedBox(height: 8),
-        tools,
+        progress,
+        const SizedBox(height: 12),
+        picker,
+        if (pointTools != null) ...[const SizedBox(height: 4), pointTools],
+        const SizedBox(height: 10),
+        toolbar,
+        PanelSectionTitle(l.canvas_objects, count: instances.length, trailing: newObject),
+        if (instances.isNotEmpty) _objectList(context, vm),
+        const SizedBox(height: 16),
+        hint,
       ],
     );
   }
 
   Widget _objectList(BuildContext context, KeypointLabelingViewModel vm) {
     final l = context.l10n;
-    final theme = Theme.of(context);
     final names = vm.names;
     final instances = vm.instances;
-    return Column(
-      children: [
-        for (var i = 0; i < instances.length; i++)
-          ListTile(
-            key: ValueKey('kp-object-$i'),
-            dense: true,
-            contentPadding: EdgeInsets.zero,
-            selected: vm.activeInstance == i,
-            leading: const Icon(Icons.scatter_plot_outlined, size: 18),
-            title: Text(l.keypoint_object(i + 1)),
-            subtitle: Text(l.keypoint_placed(instances[i].points.length, names.length)),
-            onTap: () => vm.selectInstance(i),
-            trailing: IconButton(
-              tooltip: l.keypoint_deleteObject,
-              icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
-              onPressed: () => vm.deleteInstance(i),
+    return PanelCard(
+      child: Column(
+        children: [
+          for (var i = 0; i < instances.length; i++)
+            ObjectRow(
+              key: ValueKey('kp-object-$i'),
+              color: Theme.of(context).colorScheme.primary,
+              title: l.keypoint_object(i + 1),
+              subtitle: l.keypoint_placed(instances[i].points.length, names.length),
+              selected: vm.activeInstance == i,
+              onTap: () => vm.selectInstance(i),
+              onDelete: () => vm.deleteInstance(i),
+              deleteTooltip: l.keypoint_deleteObject,
             ),
-          ),
-      ],
+        ],
+      ),
     );
   }
 

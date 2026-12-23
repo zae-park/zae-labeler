@@ -101,8 +101,9 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
             : ClipRect(child: buildViewer(context, vm));
         final showHint = !incompatible && zoomable && vm.currentData.fileType == FileType.image;
         final loc = AppLocalizations.of(context)!;
+        // 작업 공간은 틀(머리말·패널·하단 막대)보다 한 단계 어둡게 깔아 영역이 갈리게 합니다.
         final viewer = ColoredBox(
-          color: light ? scheme.surfaceContainer : scheme.surfaceContainerLowest,
+          color: light ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest,
           child: Stack(
             children: [
               Positioned.fill(
@@ -110,7 +111,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                   padding: EdgeInsets.all(compact ? 6 : 14),
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      color: light ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest,
+                      color: light ? scheme.surfaceContainerLowest : scheme.surfaceContainerLow,
                       borderRadius: BorderRadius.circular(16),
                       boxShadow: [
                         BoxShadow(
@@ -146,7 +147,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
             ],
           ),
         );
-        final panelColor = light ? scheme.surfaceContainerLowest : scheme.surface;
+        final panelColor = light ? scheme.surfaceContainerLowest : scheme.surfaceContainer;
         final panel = _buildPanel(context, vm, wide: wide);
         return Column(
           children: [
@@ -181,34 +182,46 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                       ],
                     ),
             ),
-            const Divider(height: 1),
-            if (compact)
-              Material(color: panelColor, child: buildNavigator(context, vm, compact: true))
-            else
-              Material(
+            // 하단 이동 막대: 위쪽 선 + 위로 번지는 옅은 그림자로 작업 공간과 갈라 놓습니다.
+            DecoratedBox(
+              decoration: BoxDecoration(
                 color: panelColor,
-                child: Column(
-                  children: [
-                    const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        const SizedBox(width: 8),
-                        IconButton(
-                          key: const Key('item-browser-button'),
-                          visualDensity: VisualDensity.compact,
-                          tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
-                          icon: const Icon(Icons.manage_search_rounded),
-                          onPressed: () => showItemBrowserDialog(context, vm),
-                        ),
-                        Expanded(
-                          child: LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
-                        ),
-                      ],
-                    ),
-                    buildNavigator(context, vm),
-                  ],
-                ),
+                border: Border(top: BorderSide(color: Theme.of(context).dividerTheme.color ?? scheme.outlineVariant)),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: light ? 0.05 : 0.35),
+                    blurRadius: 12,
+                    offset: const Offset(0, -3),
+                  ),
+                ],
               ),
+              child: compact
+                  ? Material(type: MaterialType.transparency, child: buildNavigator(context, vm, compact: true))
+                  : Material(
+                      type: MaterialType.transparency,
+                      child: Column(
+                        children: [
+                          const SizedBox(height: 10),
+                          Row(
+                            children: [
+                              const SizedBox(width: 8),
+                              IconButton(
+                                key: const Key('item-browser-button'),
+                                visualDensity: VisualDensity.compact,
+                                tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
+                                icon: const Icon(Icons.manage_search_rounded),
+                                onPressed: () => showItemBrowserDialog(context, vm),
+                              ),
+                              Expanded(
+                                child: LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
+                              ),
+                            ],
+                          ),
+                          buildNavigator(context, vm),
+                        ],
+                      ),
+                    ),
+            ),
           ],
         );
       },
@@ -503,7 +516,7 @@ class _FirstUseTip extends ConsumerWidget {
     final loc = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
     return Material(
-      color: scheme.secondaryContainer,
+      color: Color.alphaBlend(scheme.primaryContainer.withValues(alpha: 0.6), scheme.surface),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
         child: Row(
