@@ -39,6 +39,22 @@ lib/
 
 테스트에서는 `storageHelperProvider`(또는 `switchableStorageProvider`)만 override하면 하위 그래프가 따라옵니다.
 
+## 라벨링 종류 (Strategy)
+
+종류(`LabelingMode`)마다 다른 규칙은 종류별 객체에 모으고, 고르는 곳은 빠짐없는 `switch` 하나로 둡니다.
+새 종류를 추가하면 아래 `switch`들이 컴파일 오류로 빈 곳을 알려 줍니다. `if (m is ...)` 사슬이나 `_ =>` 기본값으로 종류를 나누지 마세요.
+
+| 규칙 | 위치 | 고르는 곳 |
+|---|---|---|
+| 도메인: 빈 라벨, 저장 형식 읽기, 완료·경고 판단, 클래스 개수, 개수 단위 | `core/modes/label_mode_spec.dart` | `labelModeSpecOf` (`mode.spec`) |
+| 화면: 뷰모델·페이지 | `features/label/modes/labeling_mode_registry.dart` | `labelingModeSpecFor` |
+| 에이전트·예측 결과 형식 ↔ 라벨 | `features/agent/logic/agent_mode_codecs.dart` | `agentCodecOf` |
+| 예측 결과 별칭 맞추기 | `features/review/logic/prediction_import.dart` | `_normalize` |
+| API 키 자동 라벨링 지시·스키마 | `features/autolabel/logic/claude_labeler.dart` | `_task`, `labelSchema` |
+| 내보내기 | `features/label/export/label_exporter.dart` | 형식(`ExportFormat`)별, 3단계에서 나눔 |
+
+`LabelModelFactory`·`LabelModelConverter`·`LabelValidator`·`classCountsOf`는 도메인 Strategy에 맡기는 얇은 진입점입니다.
+
 ## 기능 간 의존
 
 `tool/layer_baseline.txt`는 지금 있는 기능 간 의존 목록입니다. 리팩토링하면서 줄여 나갑니다.
@@ -52,7 +68,7 @@ lib/
 |---|---|---|
 | 0 | 계층 검사기 + 이 문서 | 완료 |
 | 1 | 뼈대 정리: `app`·`shared`·`infra`·`core` 분리, 의존성 연결 나누기 | 완료 |
-| 2 | 라벨링 종류 Strategy: 종류별 검증·MCP 변환·내보내기·예측 가져오기·통계를 `LabelingModeSpec`으로 모으기 | 예정 |
+| 2 | 라벨링 종류 Strategy: 종류별 검증·MCP 변환·내보내기·예측 가져오기·통계를 종류별 객체로 모으기 (위 "라벨링 종류") | 완료 |
 | 3 | 큰 파일 나누기: 프로젝트 설정·검수·에이전트 연결 화면, 내보내기, 라벨링 기본 화면 | 예정 |
 | 4 | 기능 간 순환 끊기: 작업이력은 이벤트로(Observer), 공동작업·동기화를 하나의 클라우드 모듈로, 기능 공개 진입점(Facade) | 예정 |
 | 5 | 기능 폴더 이름 통일: `domain` · `data` · `application` · `presentation` | 예정 |

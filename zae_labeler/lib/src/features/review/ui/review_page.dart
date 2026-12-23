@@ -12,6 +12,7 @@ import '../../label/providers/label_di.dart';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
+import '../../../core/modes/label_mode_spec.dart';
 import '../../label/ui/dialogs/export_dialog.dart';
 import '../../label/ui/pages/labeling_page.dart';
 import '../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
@@ -804,10 +805,11 @@ class _ClassDistribution extends StatelessWidget {
   String _countText(AppLocalizations l, ClassStat c, bool instances) {
     final items = l.review_itemsCount(c.items);
     if (!instances) return items;
-    final n = switch (project.mode) {
-      LabelingMode.boundingBox => l.review_boxesCount(c.instances),
-      LabelingMode.polygon => l.review_polygonsCount(c.instances),
-      _ => l.review_cellsCount(c.instances),
+    final n = switch (project.mode.spec.countUnit) {
+      LabelCountUnit.box => l.review_boxesCount(c.instances),
+      LabelCountUnit.polygon => l.review_polygonsCount(c.instances),
+      LabelCountUnit.cell => l.review_cellsCount(c.instances),
+      LabelCountUnit.item => items,
     };
     return '$items · $n';
   }
