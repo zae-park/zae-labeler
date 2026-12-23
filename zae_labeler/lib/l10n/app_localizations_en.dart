@@ -3390,4 +3390,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_toolsTitle => 'Tools';
+
+  @override
+  String get status_aiDraft => 'AI draft';
+
+  @override
+  String labeling_aiDraftTitle(String agent) {
+    return 'Drafted by $agent';
+  }
+
+  @override
+  String get labeling_aiDraftBody =>
+      'Check it. If it\'s right, confirm; if not, fix it and then confirm.';
+
+  @override
+  String get labeling_aiDraftEdited => 'Edited';
+
+  @override
+  String get labeling_aiConfirmNext => 'Confirm & next';
 }

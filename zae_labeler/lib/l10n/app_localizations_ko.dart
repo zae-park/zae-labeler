@@ -3261,4 +3261,21 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get segmentation_toolsTitle => '도구';
+
+  @override
+  String get status_aiDraft => 'AI 초벌';
+
+  @override
+  String labeling_aiDraftTitle(String agent) {
+    return '$agent의 초벌';
+  }
+
+  @override
+  String get labeling_aiDraftBody => '맞으면 확인을 누르고, 틀리면 고친 뒤 확인하세요.';
+
+  @override
+  String get labeling_aiDraftEdited => '고침';
+
+  @override
+  String get labeling_aiConfirmNext => '확인하고 다음';
 }

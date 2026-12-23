@@ -13,6 +13,8 @@ import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart';
 
 import '../../../../project/ui/widgets/mode_icon.dart';
 
+import '../../../../project/providers/project_providers.dart';
+import '../../../../review/providers/review_providers.dart';
 import '../../../../review/ui/review_mark_button.dart';
 import '../../../../settings/providers/labeling_prefs_provider.dart';
 import '../../../../../core/models/project/project_review.dart';
@@ -70,17 +72,21 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       },
       child: ListenableBuilder(
         listenable: viewModel,
-        builder: (context, _) {
-          final vm = viewModel;
-          return Scaffold(
-            appBar: buildAppBar(context, vm),
-            body: Focus(
-              autofocus: true,
-              onKeyEvent: (_, event) => _handleKeyEvent(context, event, vm),
-              child: vm.totalCount == 0 ? Center(child: Text(AppLocalizations.of(context)!.labeling_noData)) : _buildBody(context, vm),
-            ),
-          );
-        },
+        builder: (context, _) => Consumer(
+          builder: (context, ref, _) {
+            final vm = viewModel;
+            // 검수 표시(AI 초벌·확인)가 바뀌면 번호 칸·진행률·패널을 다시 그립니다.
+            ref.watch(projectByIdProvider(vm.project.id).select((p) => p?.review));
+            return Scaffold(
+              appBar: buildAppBar(context, vm),
+              body: Focus(
+                autofocus: true,
+                onKeyEvent: (_, event) => _handleKeyEvent(context, event, vm),
+                child: vm.totalCount == 0 ? Center(child: Text(AppLocalizations.of(context)!.labeling_noData)) : _buildBody(context, vm),
+              ),
+            );
+          },
+        ),
       ),
     );
   }
@@ -213,7 +219,13 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                                 onPressed: () => showItemBrowserDialog(context, vm),
                               ),
                               Expanded(
-                                child: LabelingStatusStrip(count: vm.totalCount, currentIndex: vm.currentIndex, statusAt: vm.statusAt, onTap: vm.jumpTo),
+                                child: LabelingStatusStrip(
+                                  count: vm.totalCount,
+                                  currentIndex: vm.currentIndex,
+                                  statusAt: vm.statusAt,
+                                  isAiDraft: vm.isAiDraftAt,
+                                  onTap: vm.jumpTo,
+                                ),
                               ),
                             ],
                           ),
@@ -235,6 +247,10 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (vm.isAiDraft(vm.currentItemId) && vm.statusAt(vm.currentIndex) != LabelStatus.incomplete) ...[
+          _AiDraftCard(vm: vm, onConfirm: () => _confirmAiDraft(context, vm)),
+          SizedBox(height: wide ? 14 : 10),
+        ],
         if (wide) ...[
           _TaskHeader(vm: vm),
           const SizedBox(height: 18),
@@ -345,6 +361,8 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     final colors = StatusColors.of(context);
     final total = vm.totalCount;
     final percent = total == 0 ? 0 : (vm.completeCount * 100 / total).floor();
+    final ai = vm.aiDraftCount;
+    final human = vm.completeCount - ai;
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     Widget legend(Color color, String label, int n) => Row(
       mainAxisSize: MainAxisSize.min,
@@ -379,10 +397,15 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (vm.completeCount > 0)
+                            if (human > 0)
                               Expanded(
-                                flex: vm.completeCount,
+                                flex: human,
                                 child: ColoredBox(color: colors.complete),
+                              ),
+                            if (ai > 0)
+                              Expanded(
+                                flex: ai,
+                                child: ColoredBox(color: aiDraftColor(context)),
                               ),
                             if (vm.warningCount > 0)
                               Expanded(
@@ -411,7 +434,8 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                     spacing: 14,
                     runSpacing: 4,
                     children: [
-                      legend(colors.complete, loc.status_complete, vm.completeCount),
+                      legend(colors.complete, loc.status_complete, human),
+                      if (ai > 0) legend(aiDraftColor(context), loc.status_aiDraft, ai),
                       legend(colors.warning, loc.status_warning, vm.warningCount),
                       legend(colors.incomplete, loc.status_incomplete, vm.incompleteCount),
                     ],
@@ -471,6 +495,11 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     } else if (key == LogicalKeyboardKey.keyA || key == LogicalKeyboardKey.keyF) {
       if (HardwareKeyboard.instance.isControlPressed || HardwareKeyboard.instance.isMetaPressed) return KeyEventResult.ignored;
       final status = key == LogicalKeyboardKey.keyA ? ReviewStatus.approved : ReviewStatus.needsFix;
+      // AI 초벌이면 A는 "확인하고 다음"
+      if (status == ReviewStatus.approved && vm.isAiDraft(vm.currentItemId)) {
+        _confirmAiDraft(context, vm);
+        return KeyEventResult.handled;
+      }
       toggleReviewMark(ProviderScope.containerOf(context, listen: false), vm.project.id, vm.currentItemId, status);
     } else if (key == LogicalKeyboardKey.slash || key == LogicalKeyboardKey.question || key == LogicalKeyboardKey.f1) {
       _showShortcuts(context);
@@ -482,6 +511,14 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       return KeyEventResult.ignored;
     }
     return KeyEventResult.handled;
+  }
+
+  /// AI 초벌을 사람이 확인(확정)하고 다음 손볼 항목으로 이동합니다.
+  Future<void> _confirmAiDraft(BuildContext context, T vm) async {
+    final id = vm.currentItemId;
+    if (id.isEmpty) return;
+    await ProviderScope.containerOf(context, listen: false).read(projectListProvider.notifier).setReviewMark(vm.project.id, id, const ReviewMark.approved());
+    if (context.mounted) await _moveToNextIncomplete(context, vm);
   }
 
   Future<void> _moveToNextIncomplete(BuildContext context, T vm) async {
@@ -684,6 +721,71 @@ class _IncompatibleItem extends StatelessWidget {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// AI 초벌(확인 대기) 표시 색
+Color aiDraftColor(BuildContext context) => Theme.of(context).colorScheme.tertiary;
+
+/// 현재 항목이 AI 초벌이면 패널 맨 위에: 누가 초벌했는지, 고쳤는지, 확인하고 다음.
+class _AiDraftCard extends ConsumerWidget {
+  final LabelingViewModel vm;
+  final VoidCallback onConfirm;
+  const _AiDraftCard({required this.vm, required this.onConfirm});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final mark = ref.watch(reviewMarkProvider((vm.project.id, vm.currentItemId)));
+    final agent = (mark?.note.trim().isNotEmpty ?? false) ? mark!.note.trim() : 'AI';
+    final edited = mark?.edited ?? false;
+    return Container(
+      key: const Key('ai-draft-card'),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: Color.alphaBlend(scheme.tertiaryContainer.withValues(alpha: 0.7), scheme.surface),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: scheme.tertiary.withValues(alpha: 0.35)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.smart_toy_outlined, size: 18, color: scheme.onTertiaryContainer),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  l.labeling_aiDraftTitle(agent),
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700, color: scheme.onTertiaryContainer),
+                ),
+              ),
+              if (edited)
+                Container(
+                  key: const Key('ai-draft-edited'),
+                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
+                  decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(999)),
+                  child: Text(l.labeling_aiDraftEdited, style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700)),
+                ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(l.labeling_aiDraftBody, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onTertiaryContainer)),
+          const SizedBox(height: 8),
+          FilledButton.icon(
+            key: const Key('ai-confirm'),
+            style: FilledButton.styleFrom(backgroundColor: scheme.tertiary, foregroundColor: scheme.onTertiary, visualDensity: VisualDensity.compact),
+            onPressed: onConfirm,
+            icon: const Icon(Icons.check_rounded, size: 18),
+            label: Text(isTouchPlatform(context) ? l.labeling_aiConfirmNext : '${l.labeling_aiConfirmNext} (A)'),
+          ),
+        ],
       ),
     );
   }

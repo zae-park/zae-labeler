@@ -1997,5 +1997,17 @@
         }
     },
     "keypoint_pointsTitle": "Points",
-    "segmentation_toolsTitle": "Tools"
+    "segmentation_toolsTitle": "Tools",
+    "status_aiDraft": "AI draft",
+    "labeling_aiDraftTitle": "Drafted by {agent}",
+    "@labeling_aiDraftTitle": {
+        "placeholders": {
+            "agent": {
+                "type": "String"
+            }
+        }
+    },
+    "labeling_aiDraftBody": "Check it. If it's right, confirm; if not, fix it and then confirm.",
+    "labeling_aiDraftEdited": "Edited",
+    "labeling_aiConfirmNext": "Confirm & next"
 }

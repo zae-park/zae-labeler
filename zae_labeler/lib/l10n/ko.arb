@@ -948,5 +948,10 @@
     "labeling_incompatibleTitle": "{kind}에서 열 수 없는 파일이에요",
     "labeling_incompatibleBody": "{type} 파일은 여기서 라벨링할 수 없어요. 프로젝트 편집에서 빼거나 다음 항목으로 넘어가세요.",
     "keypoint_pointsTitle": "점 이름",
-    "segmentation_toolsTitle": "도구"
+    "segmentation_toolsTitle": "도구",
+    "status_aiDraft": "AI 초벌",
+    "labeling_aiDraftTitle": "{agent}의 초벌",
+    "labeling_aiDraftBody": "맞으면 확인을 누르고, 틀리면 고친 뒤 확인하세요.",
+    "labeling_aiDraftEdited": "고침",
+    "labeling_aiConfirmNext": "확인하고 다음"
 }
