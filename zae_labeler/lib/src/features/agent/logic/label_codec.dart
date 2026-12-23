@@ -13,7 +13,7 @@
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../../utils/cross_pairing.dart';
+import '../../../core/logic/cross_pairing.dart';
 
 /// 라벨을 받을 수 없을 때(사람·에이전트에게 그대로 보여 줄 문장).
 class AgentToolError implements Exception {

@@ -11,7 +11,7 @@ import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
 import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
 import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
-import 'package:zae_labeler/src/utils/label_validator.dart';
+import 'package:zae_labeler/src/core/logic/label_validator.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 

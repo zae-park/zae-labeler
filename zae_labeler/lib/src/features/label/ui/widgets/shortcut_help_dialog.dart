@@ -1,7 +1,7 @@
 // lib/src/features/label/ui/widgets/shortcut_help_dialog.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 /// 단축키 한 줄: 키 이름들 + 설명.
 typedef ShortcutEntry = (List<String> keys, String description);

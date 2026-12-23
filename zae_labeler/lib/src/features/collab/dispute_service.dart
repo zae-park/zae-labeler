@@ -5,6 +5,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/di/providers.dart';
+
+import '../../infra/infra_providers.dart';
+
 import '../../core/models/label/label_model.dart';
 import '../../core/models/project/project_model.dart';
 import '../project/providers/project_providers.dart';

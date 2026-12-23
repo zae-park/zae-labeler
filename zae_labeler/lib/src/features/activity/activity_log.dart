@@ -4,7 +4,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import 'activity_event.dart';
 

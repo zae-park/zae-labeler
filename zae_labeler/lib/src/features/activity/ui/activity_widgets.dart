@@ -4,13 +4,13 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
-import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../../utils/cross_pairing.dart';
+import '../../../core/logic/cross_pairing.dart';
 import '../../label/ui/pages/labeling_page.dart';
 import '../../project/providers/project_providers.dart';
 import '../activity_event.dart';

@@ -8,11 +8,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
 import '../../../core/di/providers.dart';
+
+import '../../../infra/infra_providers.dart';
+
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/data/file_type.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../../utils/cross_pairing.dart';
+import '../../../core/logic/cross_pairing.dart';
 import '../../agent/providers/agent_bridge_provider.dart';
 import '../../data/services/unified_data_decoder.dart' show decodeText;
 import '../logic/claude_labeler.dart';

@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
-import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart';

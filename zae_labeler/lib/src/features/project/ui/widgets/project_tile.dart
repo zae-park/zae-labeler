@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
-import 'package:zae_labeler/common/i18n.dart';
-import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../../label/ui/dialogs/export_dialog.dart';

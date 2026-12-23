@@ -9,6 +9,10 @@ import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
+
+import '../../../infra/infra_providers.dart';
+import '../../label/providers/label_di.dart';
+
 import '../../activity/activity_event.dart';
 import '../../activity/activity_providers.dart';
 import '../../project/providers/project_providers.dart';

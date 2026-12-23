@@ -3,7 +3,9 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/src/core/di/providers.dart';
+import '../../../infra/infra_providers.dart';
+import 'label_di.dart';
+
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 

@@ -4,7 +4,7 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/data/services/unified_data_service.dart';
-import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
+import 'package:zae_labeler/src/infra/storage/interface_storage_helper.dart';
 
 /// 프로젝트의 DataInfo들을 실제 콘텐츠가 담긴 UnifiedData로 변환합니다.
 /// - ❌ 라벨/상태 계산 없음 (순수 IO/파싱만)

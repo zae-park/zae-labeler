@@ -16,10 +16,10 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import '../../core/models/data/data_info.dart';
 import '../../core/models/label/label_model.dart';
 import '../../core/models/project/project_model.dart';
-import '../../platform_helpers/storage/interface_storage_helper.dart';
+import '../../infra/storage/interface_storage_helper.dart';
 import 'cloud_sync_remote.dart';
 import 'label_conflict.dart';
-import 'sync_tracker.dart';
+import '../../infra/storage/sync_tracker.dart';
 
 /// 동기화 결과(화면 표시·테스트용).
 class SyncReport {

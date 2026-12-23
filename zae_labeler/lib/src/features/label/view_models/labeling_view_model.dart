@@ -7,8 +7,8 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
-import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/storage/interface_storage_helper.dart';
 
 import '../logic/label_input_mapper.dart';
 import '../use_cases/label_use_cases.dart';

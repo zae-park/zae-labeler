@@ -2,7 +2,7 @@
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
+import 'package:zae_labeler/src/infra/storage/interface_storage_helper.dart';
 
 /// 프로젝트 목록과 라벨 저장/조회를 메모리로 구현한 테스트용 스토리지.
 /// 호출 횟수를 기록해 "저장 1회", "일괄 로드 1회" 같은 계약을 검증할 수 있습니다.

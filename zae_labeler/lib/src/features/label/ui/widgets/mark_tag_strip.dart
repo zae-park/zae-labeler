@@ -1,7 +1,7 @@
 // lib/src/features/label/ui/widgets/mark_tag_strip.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/core/models/label/mark_tags.dart';
 
 /// 고른 표시(상자·다각형·구간)의 태그를 켜고 끄는 칩 줄.

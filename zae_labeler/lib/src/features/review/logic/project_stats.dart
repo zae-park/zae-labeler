@@ -5,8 +5,8 @@ import '../../../core/models/label/classification_label_model.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/label/segmentation_label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../../utils/cross_pairing.dart';
-import '../../../utils/label_validator.dart';
+import '../../../core/logic/cross_pairing.dart';
+import '../../../core/logic/label_validator.dart';
 
 /// 검수 목록의 한 줄(탐색 단위: 데이터 1건, 교차 분류는 데이터 쌍).
 class ReviewItem {

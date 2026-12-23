@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
-import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 /// 항목별 상태를 번호 칸으로 한 줄에 보여 주고, 누르면 그 항목으로 이동합니다.
 /// 현재 항목이 바뀌면 화면 가운데로 스크롤합니다.

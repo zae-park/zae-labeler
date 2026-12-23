@@ -2,7 +2,7 @@
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
-import 'package:zae_labeler/src/utils/cross_pairing.dart';
+import 'package:zae_labeler/src/core/logic/cross_pairing.dart';
 
 import 'labeling_data_manager.dart';
 import 'labeling_view_model.dart';

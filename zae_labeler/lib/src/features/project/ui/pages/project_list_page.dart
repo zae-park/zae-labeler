@@ -5,13 +5,13 @@ import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
-import 'package:zae_labeler/common/i18n.dart';
-import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
-import '../../../../views/dialogs/onboarding_dialog.dart';
+import '../../../onboarding/ui/onboarding_dialog.dart';
 import '../../../agent/ui/agent_connect_page.dart';
 import '../../../auth/ui/account_actions.dart';
 import '../../../settings/ui/settings_page.dart';

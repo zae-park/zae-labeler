@@ -4,7 +4,7 @@ import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 
-import '../../../platform_helpers/files/local_file_store.dart';
+import '../../../infra/files/local_file_store.dart';
 import 'data_loader.dart';
 import 'data_loader_interface.dart';
 

@@ -2,11 +2,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../../../core/di/providers.dart';
+import '../../../../infra/infra_providers.dart';
+
 import '../../../../core/models/project/project_model.dart';
-import '../../../../platform_helpers/folder/folder_access.dart';
+import '../../../../infra/folder/folder_access.dart';
 
 /// 연결한 폴더를 쓰는 프로젝트라면, 라벨링을 시작하기 전에 폴더 접근을 확인합니다.
 /// - 이미 허용됨 → 바로 [child]

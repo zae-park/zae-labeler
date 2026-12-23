@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart' show debugPrint;
 
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store_factory.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store_factory.dart';
 
 import 'data_loader_interface.dart';
 import 'unified_data_decoder.dart';

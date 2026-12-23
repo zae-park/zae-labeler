@@ -3,9 +3,10 @@
 // 검수 화면의 "AI 자동 라벨링": 키·모델 설정 → 범위 고르기 → 진행(멈출 수 있음) → 결과.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../../core/di/providers.dart';
+import '../../label/providers/label_di.dart';
+
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../project/providers/project_providers.dart';

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import 'dart:typed_data';
 import 'dart:convert';

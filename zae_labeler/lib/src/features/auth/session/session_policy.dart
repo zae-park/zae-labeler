@@ -16,6 +16,9 @@ import '../../collab/collab_providers.dart';
 import '../../collab/label_disputes.dart';
 
 import '../../../core/di/providers.dart';
+
+import '../../../infra/infra_providers.dart';
+
 import '../../sync/cloud_sync_provider.dart';
 import '../providers/auth_provider.dart';
 import '../../autolabel/providers/auto_label_provider.dart';

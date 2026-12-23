@@ -3,8 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../../core/models/data/data_info.dart';
@@ -12,10 +12,12 @@ import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/data_compatibility.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
-import '../../../../core/di/providers.dart';
+
+import '../../../../infra/infra_providers.dart';
+
 import '../../../../core/models/project/project_model.dart';
-import '../../../../platform_helpers/drop/file_drop.dart' show DroppedFile, DroppedItems;
-import '../../../../platform_helpers/folder/folder_access.dart';
+import '../../../../infra/drop/file_drop.dart' show DroppedFile, DroppedItems;
+import '../../../../infra/folder/folder_access.dart';
 import '../../../data/bucket/ui/bucket_connect_dialog.dart';
 import '../../../data/drive/drive_import.dart' show driveConfigProvider;
 import '../../../data/drive/ui/drive_import_dialog.dart';
