@@ -13,6 +13,8 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/core/models/label/classification_label_model.dart';
+import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
 import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
 import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
 import 'package:zae_labeler/src/features/label/ui/widgets/classification_label_selector.dart';
@@ -161,13 +163,100 @@ void main() {
     await tester.pump();
     expect(find.byWidgetPredicate((w) => w is FilterChip && w.selected), findsOneWidget);
 
-    await tester.ensureVisible(find.widgetWithText(OutlinedButton, 'Clear labels'));
+    await tester.ensureVisible(find.widgetWithText(TextButton, 'Clear labels'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(OutlinedButton, 'Clear labels'));
+    await tester.tap(find.widgetWithText(TextButton, 'Clear labels'));
     await tester.pumpAndSettle();
     expect(find.text('Clear every label on this item?'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
     expect(vm.isDisposed, isFalse);
+  });
+
+  testWidgets('작업 안내 카드: 라벨링 종류·고르는 방법·이 항목 상태', (tester) async {
+    await pumpPage(tester, _project());
+    expect(find.byKey(const Key('task-header')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('task-header')), matching: find.text('Exactly one class per label.')), findsOneWidget);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const Key('task-header')), matching: find.text('Done')), findsOneWidget);
+  });
+
+  testWidgets('키포인트 프로젝트에 섞인 텍스트 파일은 열지 않고 안내한다', (tester) async {
+    final project = Project(
+      id: 'p1',
+      name: 'Proj',
+      mode: LabelingMode.keypoint,
+      classes: const ['nose'],
+      dataInfos: const [
+        DataInfo(id: 'd0', fileName: 'notes.md', base64Content: 'data:text/markdown;base64,aGVsbG8='),
+        DataInfo(id: 'd1', fileName: 'more.md', base64Content: 'data:text/markdown;base64,aGVsbG8='),
+      ],
+    );
+    await pumpPage(tester, project);
+    expect(find.byKey(const Key('incompatible-item')), findsOneWidget);
+    expect(find.text('hello'), findsNothing, reason: '마크다운 내용을 보여 주지 않음');
+  });
+
+  group('AI 초벌 확인', () {
+    Future<Project> seed() async {
+      final review = ProjectReview.empty
+          .set('d1', const ReviewMark(ReviewStatus.aiSuggested, 'claude'))
+          .set('d2', const ReviewMark(ReviewStatus.aiSuggested, 'claude'));
+      final project = _project().copyWith(review: review);
+      await storage.saveProjectList([project]);
+      for (final id in ['d0', 'd1', 'd2']) {
+        await storage.saveLabelData('p1', id, '', SingleClassificationLabelModel(dataId: id, label: 'cat', labeledAt: DateTime(2026)));
+      }
+      return project;
+    }
+
+    ReviewMark? markOf(String id) => container.read(projectListProvider).value!.single.review[id];
+
+    testWidgets('번호 칸·진행률에 따로 표시되고, N은 AI 초벌로 이동, 확인하면 확정 후 다음으로', (tester) async {
+      final project = await seed();
+      await pumpPage(tester, project);
+      await container.read(projectListProvider.future);
+      await tester.pumpAndSettle();
+      final vm = vmOf(project);
+
+      expect(vm.aiDraftCount, 2);
+      expect(find.text('AI draft 2'), findsOneWidget);
+      expect(find.byKey(const Key('ai-draft-card')), findsNothing, reason: 'd0는 사람이 한 라벨');
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
+      await tester.pumpAndSettle();
+      expect(vm.currentIndex, 1, reason: '완료여도 AI 초벌은 손볼 항목');
+      expect(find.byKey(const Key('ai-draft-card')), findsOneWidget);
+      expect(find.text('Drafted by claude'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('ai-confirm')));
+      await tester.pumpAndSettle();
+      expect(markOf('d1'), const ReviewMark.approved());
+      expect(vm.currentIndex, 2);
+
+      // A 키도 확인하고 다음
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
+      await tester.pumpAndSettle();
+      expect(markOf('d2'), const ReviewMark.approved());
+      expect(vm.currentIndex, 3);
+      expect(vm.aiDraftCount, 0);
+    });
+
+    testWidgets('사람이 AI 초벌을 고치면 "고침"이 남고, 확정은 그대로 기다림', (tester) async {
+      final project = await seed();
+      await pumpPage(tester, project, prefs: const {'labeling_auto_advance': false});
+      await container.read(projectListProvider.future);
+      await tester.tap(find.byKey(const ValueKey('strip-1')));
+      await tester.pumpAndSettle();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+      await tester.pumpAndSettle();
+      expect(storage.stored('p1', 'd1')?.label, 'dog');
+      expect(markOf('d1'), const ReviewMark(ReviewStatus.aiSuggested, 'claude', true));
+      expect(find.byKey(const Key('ai-draft-edited')), findsOneWidget);
+    });
   });
 }

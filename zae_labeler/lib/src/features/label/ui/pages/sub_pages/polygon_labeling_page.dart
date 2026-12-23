@@ -7,6 +7,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../view_models/polygon_labeling_view_model.dart';
 import '../../widgets/mark_tag_strip.dart';
+import '../../widgets/panel_kit.dart';
 import '../../widgets/polygon_canvas.dart';
 import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
@@ -79,47 +80,52 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
     final l = context.l10n;
     final theme = Theme.of(context);
     final classes = vm.project.classes;
-    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
-
-    final compact = MediaQuery.sizeOf(context).width < kLabelingCompactLayout;
-    final classChips = ChipStrip(
-      wrap: !compact,
-      children: [
-        for (var i = 0; i < classes.length; i++)
-          ChoiceChip(
-            avatar: CircleAvatar(backgroundColor: segmentationColorFor(i)),
-            label: Text(i < 9 ? '${i + 1}. ${classes[i]}' : classes[i]),
-            selected: vm.selectedClass == classes[i],
-            onSelected: (_) => vm.setSelectedClass(classes[i]),
-          ),
-      ],
+    final polygons = vm.polygons;
+    final picker = ClassPickList(
+      classes: classes,
+      wide: wide,
+      isSelected: (i) => vm.selectedClass == classes[i],
+      onSelect: (i) => vm.setSelectedClass(classes[i]),
     );
 
+    // 그리는 중: 찍은 점 수 · 완료 · 마지막 점 지우기 · 취소
     final drawing = vm.isDrawing
-        ? Wrap(
-            alignment: WrapAlignment.center,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 8,
-            children: [
-              Text(l.polygon_points(vm.draft.length), style: muted),
-              FilledButton.tonal(key: const Key('polygon-finish'), onPressed: vm.canFinishDraft ? vm.finishDraft : null, child: Text(l.polygon_finish)),
-              IconButton(
-                key: const Key('polygon-remove-last'),
-                tooltip: l.canvas_removeLastPoint,
-                icon: const Icon(Icons.backspace_outlined),
-                onPressed: vm.removeLastDraftPoint,
-              ),
-              TextButton(onPressed: vm.cancelDraft, child: Text(l.polygon_cancel)),
-            ],
+        ? Container(
+            key: const Key('polygon-drawing'),
+            padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+            decoration: BoxDecoration(color: theme.colorScheme.primaryContainer.withValues(alpha: 0.55), borderRadius: BorderRadius.circular(12)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Row(
+                  children: [
+                    Icon(Icons.edit_rounded, size: 16, color: theme.colorScheme.onPrimaryContainer),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l.polygon_points(vm.draft.length), style: theme.textTheme.labelLarge)),
+                    IconButton(
+                      key: const Key('polygon-remove-last'),
+                      tooltip: l.canvas_removeLastPoint,
+                      visualDensity: VisualDensity.compact,
+                      icon: const Icon(Icons.backspace_outlined, size: 18),
+                      onPressed: vm.removeLastDraftPoint,
+                    ),
+                  ],
+                ),
+                Wrap(
+                  alignment: WrapAlignment.end,
+                  spacing: 6,
+                  children: [
+                    TextButton(onPressed: vm.cancelDraft, child: Text(l.polygon_cancel)),
+                    FilledButton(key: const Key('polygon-finish'), onPressed: vm.canFinishDraft ? vm.finishDraft : null, child: Text(l.polygon_finish)),
+                  ],
+                ),
+              ],
+            ),
           )
         : null;
 
-    final polygons = vm.polygons;
-    final tools = Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      alignment: WrapAlignment.center,
-      spacing: 4,
-      children: [
+    final toolbar = PanelToolbar(
+      tools: [
         if (!wide)
           ObjectListButton(
             label: l.polygon_polygons,
@@ -128,31 +134,31 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
           ),
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
-        OutlinedButton.icon(
-          icon: const Icon(Icons.delete_sweep_outlined),
-          label: Text(l.polygon_clear),
-          onPressed: polygons.isEmpty ? null : () => _confirmClear(context, vm),
-          style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
-        ),
       ],
+      trailing: DangerTextButton(
+        icon: Icons.delete_sweep_outlined,
+        label: l.polygon_clear,
+        onPressed: polygons.isEmpty ? null : () => _confirmClear(context, vm),
+      ),
     );
+    final hint = PanelHint([l.polygon_hint, canvasInputHint(context)], center: !wide);
 
     return Column(
-      crossAxisAlignment: wide ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        classChips,
+        picker,
         MarkTagStrip(vm: vm, wide: wide),
-        const SizedBox(height: 8),
-        Text('${l.polygon_hint}\n${canvasInputHint(context)}', style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
-        if (drawing != null) ...[const SizedBox(height: 8), drawing],
+        if (drawing != null) ...[const SizedBox(height: 10), drawing],
+        SizedBox(height: wide ? 10 : 8),
+        toolbar,
         if (wide) ...[
-          const SizedBox(height: 16),
-          Text('${l.polygon_polygons} (${polygons.length})', style: theme.textTheme.titleSmall),
+          PanelSectionTitle(l.polygon_polygons, count: polygons.length),
           _polygonList(context, vm),
-        ],
-        const SizedBox(height: 8),
-        tools,
+          const SizedBox(height: 16),
+        ] else
+          const SizedBox(height: 6),
+        hint,
       ],
     );
   }
@@ -160,36 +166,30 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
   Widget _polygonList(BuildContext context, PolygonLabelingViewModel vm) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final polygons = vm.polygons;
-    return polygons.isEmpty
-        ? Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(l.polygon_noPolygons, style: muted),
-          )
-        : Column(
-            children: [
-              for (var i = 0; i < polygons.length; i++)
-                ListTile(
-                  key: ValueKey('polygon-$i'),
-                  dense: true,
-                  contentPadding: EdgeInsets.zero,
-                  selected: vm.selectedPolygon == i,
-                  leading: CircleAvatar(
-                    radius: 8,
-                    backgroundColor: vm.classIndexOf(polygons[i].classLabel) < 0 ? Colors.grey : segmentationColorFor(vm.classIndexOf(polygons[i].classLabel)),
-                  ),
-                  title: Text(polygons[i].classLabel),
-                  subtitle: Text(l.polygon_points(polygons[i].points.length)),
-                  onTap: () => vm.selectPolygon(i),
-                  trailing: IconButton(
-                    tooltip: l.projectTile_delete,
-                    icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
-                    onPressed: () => vm.deletePolygon(i),
-                  ),
-                ),
-            ],
-          );
+    if (polygons.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(l.polygon_noPolygons, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+      );
+    }
+    return PanelCard(
+      child: Column(
+        children: [
+          for (var i = 0; i < polygons.length; i++)
+            ObjectRow(
+              key: ValueKey('polygon-$i'),
+              color: vm.classIndexOf(polygons[i].classLabel) < 0 ? Colors.grey : segmentationColorFor(vm.classIndexOf(polygons[i].classLabel)),
+              title: '${i + 1}. ${polygons[i].classLabel}',
+              subtitle: l.polygon_points(polygons[i].points.length),
+              selected: vm.selectedPolygon == i,
+              onTap: () => vm.selectPolygon(i),
+              onDelete: () => vm.deletePolygon(i),
+              deleteTooltip: l.projectTile_delete,
+            ),
+        ],
+      ),
+    );
   }
 
   Future<void> _confirmClear(BuildContext context, PolygonLabelingViewModel vm) async {

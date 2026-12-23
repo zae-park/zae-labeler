@@ -32,6 +32,16 @@ function targets(env) {
   ];
 }
 
+/** Claude 데스크톱에 zae-labeler 확장(.mcpb)이 설치돼 있는지(그러면 설정 파일에 따로 넣지 않음). */
+function hasClaudeExtension(env) {
+  const dir = path.join(appDataDir(env), 'Claude', 'Claude Extensions');
+  try {
+    return fs.readdirSync(dir).some((name) => /zae-labeler/i.test(name));
+  } catch (_) {
+    return false;
+  }
+}
+
 function readJson(file) {
   if (!fs.existsSync(file)) return {};
   const text = fs.readFileSync(file, 'utf8').trim();
@@ -68,7 +78,8 @@ function upsertToml(text, args) {
 }
 
 /**
- * 찾은 앱마다 등록합니다. 반환: [{ id, name, status: 'added'|'updated'|'skipped'|'failed', file?, error? }]
+ * 찾은 앱마다 등록합니다. 반환: [{ id, name, status: 'added'|'updated'|'extension'|'skipped'|'failed', file?, error? }]
+ * ('extension' = Claude 확장으로 이미 연결돼 있음)
  * @param {{ packageUrl?: string, env?: object, installSkill?: (dir: string) => void }} opts
  */
 function setup(opts = {}) {
@@ -82,6 +93,18 @@ function setup(opts = {}) {
       continue;
     }
     try {
+      // 확장으로 이미 연결돼 있으면 설정 파일에 또 넣지 않습니다(같은 도구가 두 번 뜨고 서로 엉킴). 예전에 넣은 항목은 지웁니다.
+      if (t.id === 'claude-desktop' && hasClaudeExtension(env)) {
+        if (fs.existsSync(t.file)) {
+          const j = readJson(t.file);
+          if (j.mcpServers && Object.prototype.hasOwnProperty.call(j.mcpServers, SERVER_NAME)) {
+            delete j.mcpServers[SERVER_NAME];
+            writeJson(t.file, j);
+          }
+        }
+        results.push({ id: t.id, name: t.name, status: 'extension' });
+        continue;
+      }
       let existed;
       if (t.kind === 'toml') {
         const text = fs.existsSync(t.file) ? fs.readFileSync(t.file, 'utf8') : '';
@@ -109,10 +132,10 @@ function setup(opts = {}) {
 
 /** 사람이 읽을 결과 */
 function report(results) {
-  const done = results.filter((r) => r.status === 'added' || r.status === 'updated');
+  const done = results.filter((r) => r.status === 'added' || r.status === 'updated' || r.status === 'extension');
   const lines = ['zae-labeler: AI agent setup', ''];
   for (const r of results) {
-    const mark = { added: '✔ added  ', updated: '✔ updated', skipped: '– not found', failed: '✖ failed ' }[r.status];
+    const mark = { added: '✔ added  ', updated: '✔ updated', extension: '✔ extension', skipped: '– not found', failed: '✖ failed ' }[r.status];
     lines.push(`  ${mark}  ${r.name}${r.error ? `  (${r.error})` : ''}`);
   }
   lines.push('');
@@ -126,4 +149,14 @@ function report(results) {
   return `${lines.join('\n')}\n`;
 }
 
-module.exports = { setup, report, upsertToml, targets, DEFAULT_PACKAGE_URL };
+/** 다른 앱이 브릿지를 실행할 `npx`(Node.js)가 이 PC에 있는지. */
+function hasNpx() {
+  try {
+    const r = require('node:child_process').spawnSync('npx', ['--version'], { shell: process.platform === 'win32', timeout: 20000, stdio: 'ignore' });
+    return r.status === 0;
+  } catch (_) {
+    return false;
+  }
+}
+
+module.exports = { setup, report, upsertToml, targets, hasClaudeExtension, hasNpx, DEFAULT_PACKAGE_URL };

@@ -27,6 +27,9 @@ class ReviewItem {
   final Map<String, int> counts;
   final ReviewMark? mark;
 
+  /// AI 초벌 기록(확인 전·후). AI가 손대지 않았으면 null.
+  final AiDraft? aiDraft;
+
   const ReviewItem({
     required this.index,
     required this.id,
@@ -35,6 +38,7 @@ class ReviewItem {
     required this.classes,
     required this.counts,
     required this.mark,
+    this.aiDraft,
   });
 }
 
@@ -60,6 +64,12 @@ class ProjectStats {
   final int complete, warning, incomplete;
   final int approved, needsFix, aiSuggested;
 
+  /// 확인을 마친 AI 초벌: 그대로 확인 / 사람이 고친 뒤 확인
+  final int aiAsIs, aiEdited;
+
+  /// 사람이 고친 AI 초벌(확인 전 포함)
+  final int aiEditedAll;
+
   const ProjectStats({
     required this.items,
     required this.classes,
@@ -69,7 +79,16 @@ class ProjectStats {
     required this.approved,
     required this.needsFix,
     this.aiSuggested = 0,
+    this.aiAsIs = 0,
+    this.aiEdited = 0,
+    this.aiEditedAll = 0,
   });
+
+  /// AI 초벌이 하나라도 있었는지
+  bool get hasAiDrafts => aiSuggested + aiAsIs + aiEdited > 0;
+
+  /// 확인한 AI 초벌 중 고치지 않고 받아들인 비율(0~1). 확인한 게 없으면 null.
+  double? get aiAcceptRate => aiAsIs + aiEdited == 0 ? null : aiAsIs / (aiAsIs + aiEdited);
 
   int get total => items.length;
 
@@ -160,7 +179,7 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
   final items = <ReviewItem>[];
   final classItems = <String, int>{};
   final classInstances = <String, int>{};
-  var complete = 0, warning = 0, approved = 0, needsFix = 0, aiSuggested = 0;
+  var complete = 0, warning = 0, approved = 0, needsFix = 0, aiSuggested = 0, aiAsIs = 0, aiEdited = 0, aiEditedAll = 0;
 
   for (var i = 0; i < units.length; i++) {
     final (id, name) = units[i];
@@ -173,11 +192,16 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
     if (mark?.status == ReviewStatus.approved) approved++;
     if (mark?.status == ReviewStatus.needsFix) needsFix++;
     if (mark?.status == ReviewStatus.aiSuggested) aiSuggested++;
+    final draft = project.review.aiDraftOf(id);
+    if (draft != null) {
+      if (draft.edited) aiEditedAll++;
+      if (mark?.status == ReviewStatus.approved) draft.edited ? aiEdited++ : aiAsIs++;
+    }
     for (final e in counts.entries) {
       classItems[e.key] = (classItems[e.key] ?? 0) + 1;
       classInstances[e.key] = (classInstances[e.key] ?? 0) + e.value;
     }
-    items.add(ReviewItem(index: i, id: id, name: name, status: status, classes: counts.keys.toSet(), counts: counts, mark: mark));
+    items.add(ReviewItem(index: i, id: id, name: name, status: status, classes: counts.keys.toSet(), counts: counts, mark: mark, aiDraft: draft));
   }
 
   final known = project.classes.toSet();
@@ -196,6 +220,9 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
     approved: approved,
     needsFix: needsFix,
     aiSuggested: aiSuggested,
+    aiAsIs: aiAsIs,
+    aiEdited: aiEdited,
+    aiEditedAll: aiEditedAll,
   );
 }
 
@@ -207,6 +234,9 @@ enum ReviewFilter {
   approved,
   needsFix,
   aiSuggested,
+
+  /// 사람이 고친 AI 초벌(확인 전·후)
+  aiEdited,
 
   /// 공동 작업에서 의견이 갈려 검수 대기 중인 항목
   disputed,
@@ -236,6 +266,7 @@ List<ReviewItem> filterReviewItems(
             ReviewFilter.approved => it.mark?.status == ReviewStatus.approved,
             ReviewFilter.needsFix => it.mark?.status == ReviewStatus.needsFix,
             ReviewFilter.aiSuggested => it.mark?.status == ReviewStatus.aiSuggested,
+            ReviewFilter.aiEdited => it.aiDraft?.edited ?? false,
             ReviewFilter.disputed => disputed.contains(it.id),
           } &&
           (classFilter == null || it.classes.contains(classFilter)) &&

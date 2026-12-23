@@ -191,7 +191,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_title.
   ///
   /// In en, this message translates to:
-  /// **'Project List'**
+  /// **'Projects'**
   String get projectList_title;
 
   /// No description provided for @projectList_empty.
@@ -467,7 +467,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Classification (multi-label)'**
+  /// **'Classification (multiple)'**
   String get mode_multiClassification;
 
   /// No description provided for @mode_crossClassification.
@@ -485,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_multiClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Segmentation (multi-class)'**
+  /// **'Segmentation (several classes)'**
   String get mode_multiClassSegmentation;
 
   /// No description provided for @projectList_loadFailed.
@@ -1145,13 +1145,13 @@ abstract class AppLocalizations {
   /// No description provided for @mode_desc_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick exactly one class for each item (multi-class).'**
+  /// **'Pick exactly one class for each item.'**
   String get mode_desc_singleClassification;
 
   /// No description provided for @mode_desc_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Pick any number of classes for each item (multi-label).'**
+  /// **'Pick any number of classes for each item.'**
   String get mode_desc_multiClassification;
 
   /// No description provided for @mode_desc_crossClassification.
@@ -1199,7 +1199,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_tagline.
   ///
   /// In en, this message translates to:
-  /// **'Label images, time series and JSON right in your browser.'**
+  /// **'Data labeling, right in your browser'**
   String get splash_tagline;
 
   /// No description provided for @splash_continueGuest.
@@ -2003,7 +2003,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_statusUnsupported.
   ///
   /// In en, this message translates to:
-  /// **'Available in a desktop web browser (Chrome or Edge).'**
+  /// **'Use it on a computer: a desktop browser (Chrome, Edge) or the desktop app.'**
   String get agent_statusUnsupported;
 
   /// No description provided for @agent_takeBack.
@@ -2081,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_nodeHint.
   ///
   /// In en, this message translates to:
-  /// **'Needs Node.js 18 or later (not needed for Claude Desktop).'**
+  /// **'Cursor, VS Code and terminal setups need Node.js 18 or later (Claude doesn\'t).'**
   String get agent_nodeHint;
 
   /// No description provided for @agent_useTitle.
@@ -3005,7 +3005,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_heroWaitingDesc.
   ///
   /// In en, this message translates to:
-  /// **'Set up below, then reopen the agent app. It connects automatically.'**
+  /// **'It connects automatically while the agent app is running. If it was already open, quit and reopen it.'**
   String get agent_heroWaitingDesc;
 
   /// No description provided for @agent_heroConnectedDesc.
@@ -4727,13 +4727,13 @@ abstract class AppLocalizations {
   /// No description provided for @taxo_classes_exclusive_hint.
   ///
   /// In en, this message translates to:
-  /// **'Exactly one class per label (multi-class).'**
+  /// **'Exactly one class per label.'**
   String get taxo_classes_exclusive_hint;
 
   /// No description provided for @taxo_classes_multiLabel_hint.
   ///
   /// In en, this message translates to:
-  /// **'Any number of classes at once (multi-label).'**
+  /// **'Any number of classes at once.'**
   String get taxo_classes_multiLabel_hint;
 
   /// No description provided for @taxo_classes_binary_hint.
@@ -5189,13 +5189,13 @@ abstract class AppLocalizations {
   /// No description provided for @agent_setupTitle.
   ///
   /// In en, this message translates to:
-  /// **'1. Set up in one step (recommended)'**
+  /// **'All apps at once'**
   String get agent_setupTitle;
 
   /// No description provided for @agent_setupDesc.
   ///
   /// In en, this message translates to:
-  /// **'Paste this into a terminal on this computer. It finds the agent apps you have (Claude, Claude Code, Cursor, VS Code, Codex) and adds zae-labeler to all of them.'**
+  /// **'Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each.'**
   String get agent_setupDesc;
 
   /// No description provided for @agent_setupNote.
@@ -5207,7 +5207,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_manualTitle.
   ///
   /// In en, this message translates to:
-  /// **'Set up one app yourself'**
+  /// **'Claude Code · Codex · other apps (terminal)'**
   String get agent_manualTitle;
 
   /// No description provided for @agent_claudeDesktopPart.
@@ -5243,7 +5243,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_trouble2.
   ///
   /// In en, this message translates to:
-  /// **'In Claude, start a new chat and check that zae-labeler is on in the tools (connectors) menu.'**
+  /// **'In Claude, check Settings → Extensions that zae-labeler is on, then start a new chat.'**
   String get agent_trouble2;
 
   /// No description provided for @sync_permissionDenied.
@@ -5251,6 +5251,498 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some shared projects couldn\'t be synced because access changed. Your labels are safe on this device.'**
   String get sync_permissionDenied;
+
+  /// No description provided for @agent_addTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1. Add zae-labeler to your agent app'**
+  String get agent_addTitle;
+
+  /// No description provided for @agent_addDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button for the app you use and confirm in the app. If it doesn\'t connect, quit and reopen the app.'**
+  String get agent_addDesc;
+
+  /// No description provided for @agent_addClaudeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the file, then Install. No Node.js needed.'**
+  String get agent_addClaudeHint;
+
+  /// No description provided for @agent_addAppHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cursor opens. Press Install.'**
+  String get agent_addAppHint;
+
+  /// No description provided for @agent_addCopilotHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For GitHub Copilot. VS Code opens.'**
+  String get agent_addCopilotHint;
+
+  /// No description provided for @agent_manualDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'For terminal tools, or to add every app on this computer at once.'**
+  String get agent_manualDesc;
+
+  /// No description provided for @agent_desktopTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with one click'**
+  String get agent_desktopTitle;
+
+  /// No description provided for @agent_desktopDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.'**
+  String get agent_desktopDesc;
+
+  /// No description provided for @agent_desktopButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and connect agent apps'**
+  String get agent_desktopButton;
+
+  /// No description provided for @agent_desktopScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for apps…'**
+  String get agent_desktopScanning;
+
+  /// No description provided for @agent_desktopNoNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Node.js isn\'t installed, so only the Claude extension below works. Install Node.js 18 or later and try again to connect the other apps.'**
+  String get agent_desktopNoNode;
+
+  /// No description provided for @agent_desktopNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No agent apps found on this computer. Install one and try again.'**
+  String get agent_desktopNone;
+
+  /// No description provided for @agent_desktopRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit and reopen the apps above to finish connecting.'**
+  String get agent_desktopRestart;
+
+  /// No description provided for @agent_resultAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get agent_resultAdded;
+
+  /// No description provided for @agent_resultUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated (was already added)'**
+  String get agent_resultUpdated;
+
+  /// No description provided for @agent_resultFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t change its settings file'**
+  String get agent_resultFailed;
+
+  /// No description provided for @agent_addEachTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Or add to one app'**
+  String get agent_addEachTitle;
+
+  /// No description provided for @agent_otherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect your other apps too'**
+  String get agent_otherTitle;
+
+  /// No description provided for @agent_otherDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each. Original settings are kept as .bak.'**
+  String get agent_otherDesc;
+
+  /// No description provided for @agent_otherButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Find and connect other apps'**
+  String get agent_otherButton;
+
+  /// No description provided for @agent_setupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the helper. Update the agent app\'s zae-labeler (add it again) and try again.'**
+  String get agent_setupFailed;
+
+  /// No description provided for @agent_useNowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agent'**
+  String get agent_useNowTitle;
+
+  /// No description provided for @agent_addEachDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude extension or Cursor / VS Code buttons.'**
+  String get agent_addEachDesc;
+
+  /// No description provided for @agent_addDescWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button for the app you use and confirm in the app. Once one app is connected, you can add the rest here with one button.'**
+  String get agent_addDescWeb;
+
+  /// No description provided for @agent_noAgentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'No agent app? You can also label with your own API key: Review → AI auto-labeling (✨).'**
+  String get agent_noAgentHint;
+
+  /// No description provided for @agent_resultExtension.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected through the Claude extension'**
+  String get agent_resultExtension;
+
+  /// No description provided for @agent_trouble3.
+  ///
+  /// In en, this message translates to:
+  /// **'Use Chrome or Edge if you can. Cursor, VS Code, Claude Code and Codex also need Node.js 18 or later.'**
+  String get agent_trouble3;
+
+  /// No description provided for @agent_restartApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit and reopen {apps} to finish connecting.'**
+  String agent_restartApps(String apps);
+
+  /// No description provided for @agent_pressedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm in the app. This turns green once connected.'**
+  String get agent_pressedHint;
+
+  /// No description provided for @agent_stepPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow in the browser'**
+  String get agent_stepPermission;
+
+  /// No description provided for @agent_stepPermissionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Allowed'**
+  String get agent_stepPermissionDone;
+
+  /// No description provided for @agent_stepPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked — allow it to continue'**
+  String get agent_stepPermissionDenied;
+
+  /// No description provided for @agent_permissionDeniedHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Click the icon left of the address bar → Site settings → set \"Local network access\" to Allow, then come back.'**
+  String get agent_permissionDeniedHow;
+
+  /// No description provided for @agent_checkAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get agent_checkAgain;
+
+  /// No description provided for @agent_stepAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to your agent app'**
+  String get agent_stepAdd;
+
+  /// No description provided for @agent_stepAddTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Press the button for the app you use'**
+  String get agent_stepAddTodo;
+
+  /// No description provided for @agent_stepAddPressed.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you to confirm in the app'**
+  String get agent_stepAddPressed;
+
+  /// No description provided for @agent_stepAddDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Added'**
+  String get agent_stepAddDone;
+
+  /// No description provided for @agent_stepConnect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect to the app'**
+  String get agent_stepConnect;
+
+  /// No description provided for @agent_stepConnectWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the agent app…'**
+  String get agent_stepConnectWaiting;
+
+  /// No description provided for @agent_stepAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your agent'**
+  String get agent_stepAsk;
+
+  /// No description provided for @agent_stepAskTodo.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste this into your agent'**
+  String get agent_stepAskTodo;
+
+  /// No description provided for @agent_stepAskDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your agent is working'**
+  String get agent_stepAskDone;
+
+  /// No description provided for @agent_allDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All set'**
+  String get agent_allDone;
+
+  /// No description provided for @agent_stepPermissionAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Press Allow when the browser asks'**
+  String get agent_stepPermissionAsk;
+
+  /// No description provided for @splash_featClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Tag images'**
+  String get splash_featClassify;
+
+  /// No description provided for @splash_featBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw boxes around objects'**
+  String get splash_featBox;
+
+  /// No description provided for @splash_featSeg.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint regions'**
+  String get splash_featSeg;
+
+  /// No description provided for @splash_featAgent.
+  ///
+  /// In en, this message translates to:
+  /// **'AI auto-labeling'**
+  String get splash_featAgent;
+
+  /// No description provided for @splash_or.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get splash_or;
+
+  /// No description provided for @splash_subline.
+  ///
+  /// In en, this message translates to:
+  /// **'Images, time series and JSON — your data stays on your device.'**
+  String get splash_subline;
+
+  /// No description provided for @splash_featPolygon.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline shapes'**
+  String get splash_featPolygon;
+
+  /// No description provided for @splash_featKeypoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark points (landmarks)'**
+  String get splash_featKeypoint;
+
+  /// No description provided for @splash_featTimeseries.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark ranges on graphs'**
+  String get splash_featTimeseries;
+
+  /// No description provided for @splash_featCollab.
+  ///
+  /// In en, this message translates to:
+  /// **'Label together'**
+  String get splash_featCollab;
+
+  /// No description provided for @splash_featReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review & compare'**
+  String get splash_featReview;
+
+  /// No description provided for @splash_featExport.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO/YOLO format support'**
+  String get splash_featExport;
+
+  /// No description provided for @common_clear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get common_clear;
+
+  /// No description provided for @projectList_statProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'projects'**
+  String get projectList_statProjects;
+
+  /// No description provided for @projectList_statActive.
+  ///
+  /// In en, this message translates to:
+  /// **'in progress'**
+  String get projectList_statActive;
+
+  /// No description provided for @projectList_statDone.
+  ///
+  /// In en, this message translates to:
+  /// **'done ({percent}%)'**
+  String projectList_statDone(int percent);
+
+  /// No description provided for @data_acceptsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data {kind} can open'**
+  String data_acceptsTitle(String kind);
+
+  /// No description provided for @data_skippedByFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped {count} files that {kind} can\'t open.'**
+  String data_skippedByFormat(int count, String kind);
+
+  /// No description provided for @data_incompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items can\'t be opened in {kind}.'**
+  String data_incompatible(int count, String kind);
+
+  /// No description provided for @data_removeIncompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove them'**
+  String get data_removeIncompatible;
+
+  /// No description provided for @data_removedIncompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {count} items.'**
+  String data_removedIncompatible(int count);
+
+  /// No description provided for @data_incompatibleRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t be opened in this labeling type'**
+  String get data_incompatibleRow;
+
+  /// No description provided for @labeling_incompatibleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} can\'t open this file'**
+  String labeling_incompatibleTitle(String kind);
+
+  /// No description provided for @labeling_incompatibleBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{type} files can\'t be labeled here. Remove them in project settings, or skip to the next item.'**
+  String labeling_incompatibleBody(String type);
+
+  /// No description provided for @keypoint_pointsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get keypoint_pointsTitle;
+
+  /// No description provided for @segmentation_toolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Tools'**
+  String get segmentation_toolsTitle;
+
+  /// No description provided for @status_aiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft'**
+  String get status_aiDraft;
+
+  /// No description provided for @labeling_aiDraftTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drafted by {agent}'**
+  String labeling_aiDraftTitle(String agent);
+
+  /// No description provided for @labeling_aiDraftBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it. If it\'s right, confirm; if not, fix it and then confirm.'**
+  String get labeling_aiDraftBody;
+
+  /// No description provided for @labeling_aiDraftEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited'**
+  String get labeling_aiDraftEdited;
+
+  /// No description provided for @labeling_aiConfirmNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm & next'**
+  String get labeling_aiConfirmNext;
+
+  /// No description provided for @review_aiAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft accuracy'**
+  String get review_aiAccuracy;
+
+  /// No description provided for @review_aiAcceptRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% kept as is ({count} confirmed)'**
+  String review_aiAcceptRate(int percent, int count);
+
+  /// No description provided for @review_aiNoneConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'None confirmed yet'**
+  String get review_aiNoneConfirmed;
+
+  /// No description provided for @review_aiAsIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Kept as is'**
+  String get review_aiAsIs;
+
+  /// No description provided for @review_aiEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited by a person'**
+  String get review_aiEdited;
+
+  /// No description provided for @review_aiPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get review_aiPending;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

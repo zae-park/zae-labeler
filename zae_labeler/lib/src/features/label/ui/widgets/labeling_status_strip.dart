@@ -12,7 +12,10 @@ class LabelingStatusStrip extends StatefulWidget {
   final LabelStatus Function(int index) statusAt;
   final ValueChanged<int> onTap;
 
-  const LabelingStatusStrip({super.key, required this.count, required this.currentIndex, required this.statusAt, required this.onTap});
+  /// AI 초벌(확인 대기) 항목은 따로 색칠합니다.
+  final bool Function(int index)? isAiDraft;
+
+  const LabelingStatusStrip({super.key, required this.count, required this.currentIndex, required this.statusAt, required this.onTap, this.isAiDraft});
 
   static const double tileWidth = 36;
   static const double gap = 4;
@@ -67,11 +70,14 @@ class _LabelingStatusStripState extends State<LabelingStatusStrip> {
         itemBuilder: (context, i) {
           final status = widget.statusAt(i);
           final current = i == widget.currentIndex;
-          final fill = switch (status) {
-            LabelStatus.complete => colors.complete,
-            LabelStatus.warning => colors.warning,
-            LabelStatus.incomplete => colors.incomplete,
-          };
+          final ai = status != LabelStatus.incomplete && (widget.isAiDraft?.call(i) ?? false);
+          final fill = ai
+              ? scheme.tertiary
+              : switch (status) {
+                  LabelStatus.complete => colors.complete,
+                  LabelStatus.warning => colors.warning,
+                  LabelStatus.incomplete => colors.incomplete,
+                };
           final onFill = status == LabelStatus.incomplete ? scheme.onSurfaceVariant : scheme.surface;
           return Semantics(
             button: true,

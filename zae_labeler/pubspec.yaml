@@ -1,7 +1,7 @@
 name: zae_labeler
 description: "ZAE Labeler - A Flutter-based multi-modal data labeling tool supporting classification and segmentation."
 publish_to: 'none'
-version: 1.13.0
+version: 1.14.0
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -63,6 +63,8 @@ flutter:
     # AWS·Google Cloud 공식 서비스 아이콘(원본 그대로). 출처·상표 안내: assets/brand/NOTICE.md
     - assets/brand/amazon_s3.png
     - assets/brand/google_cloud_storage.png
+    # 데스크톱 앱이 Claude Code에 설치하는 작업 지침(브릿지와 같은 파일)
+    - agent_bridge/skill/zae-labeler/SKILL.md
 
   # ZaeSans: Pretendard(SIL OFL 1.1)에서 자주 쓰는 한글 2,350자 + 라틴·기호만 남긴 수정본.
   # 빠진 글자는 기본 대체 글꼴로 그려집니다. 라이선스: assets/fonts/ZaeSans-OFL.txt
