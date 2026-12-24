@@ -16,7 +16,7 @@ import '../../providers/label_di.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../../../infra/files/save_file.dart';
-import '../../../collab/label_disputes.dart';
+import '../../../cloud/collab/label_disputes.dart';
 import '../../../project/providers/project_providers.dart';
 import '../../export/label_exporter.dart';
 

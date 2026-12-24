@@ -6,7 +6,7 @@ import 'dart:async';
 
 import '../../../core/models/project/project_model.dart';
 import '../../label/use_cases/label_use_cases.dart';
-import '../../agent/logic/label_codec.dart';
+import '../../../core/codec/label_codec.dart';
 import 'claude_labeler.dart';
 
 typedef LoadFiles = Future<List<AutoLabelFile>> Function(String itemId);

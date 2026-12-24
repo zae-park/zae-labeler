@@ -6,7 +6,7 @@
 // - 의견 불일치: 같은 항목을 멤버끼리 서로 다르게 라벨링한 기록(공유됨). 후보끼리의 일치도를 함께 봅니다.
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../collab/label_dispute.dart';
+import '../../cloud/collab/label_dispute.dart';
 import 'label_agreement.dart';
 
 class MemberQuality {

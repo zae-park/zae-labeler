@@ -20,12 +20,12 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../activity/activity_providers.dart';
 import '../../../activity/ui/activity_page.dart';
 import '../../../activity/ui/activity_widgets.dart';
-import '../../../collab/collab_providers.dart';
-import '../../../collab/shared_project.dart';
-import '../../../collab/ui/collab_sheet.dart';
-import '../../../collab/collab_data.dart';
-import '../../../collab/label_disputes.dart';
-import '../../../collab/ui/collab_setup_sheet.dart';
+import '../../../cloud/collab/collab_providers.dart';
+import '../../../cloud/collab/shared_project.dart';
+import '../../../cloud/ui/collab_sheet.dart';
+import '../../../cloud/collab/collab_data.dart';
+import '../../../cloud/collab/label_disputes.dart';
+import '../../../cloud/ui/collab_setup_sheet.dart';
 import '../../../auth/providers/auth_provider.dart';
 
 enum _TileAction { edit, collab, review, activity, export, download, share, delete }

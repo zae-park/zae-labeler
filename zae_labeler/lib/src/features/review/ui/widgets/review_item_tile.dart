@@ -12,9 +12,9 @@ import '../../../../core/models/project/project_model.dart';
 import '../../../project/providers/project_providers.dart';
 import '../../logic/project_stats.dart';
 import '../review_mark_button.dart' show showNeedsFixNoteDialog;
-import '../../../collab/label_disputes.dart';
-import '../../../collab/ui/dispute_dialog.dart';
-import '../../../sync/cloud_sync_engine.dart';
+import '../../../cloud/collab/label_disputes.dart';
+import '../../../cloud/ui/dispute_dialog.dart';
+import '../../../cloud/sync/cloud_sync_engine.dart';
 
 class ReviewItemTile extends ConsumerWidget {
   final ReviewItem item;

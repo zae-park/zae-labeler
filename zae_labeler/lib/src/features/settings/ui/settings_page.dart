@@ -12,7 +12,7 @@ import '../../locale/providers/locale_provider.dart';
 import '../../auth/session/session_settings.dart';
 import '../../autolabel/logic/claude_labeler.dart';
 import '../../autolabel/providers/auto_label_provider.dart';
-import '../../sync/sync_ui.dart';
+import '../../cloud/ui/sync_ui.dart';
 import '../providers/labeling_prefs_provider.dart';
 import '../providers/theme_mode_provider.dart';
 

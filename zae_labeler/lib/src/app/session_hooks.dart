@@ -4,8 +4,8 @@
 
 import '../features/auth/session/session_hooks.dart';
 import '../features/autolabel/autolabel_session_hook.dart';
-import '../features/collab/collab_session_hook.dart';
-import '../features/sync/sync_session_hook.dart';
+import '../features/cloud/collab/collab_session_hook.dart';
+import '../features/cloud/sync/sync_session_hook.dart';
 
 /// 순서: 동기화(올리기) → 공동 작업 기록 → 자동 라벨링 키.
 const appSessionHooks = <SessionHook>[SyncSessionHook(), CollabSessionHook(), AutoLabelSessionHook()];

@@ -12,7 +12,7 @@ import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/agent/logic/label_codec.dart';
+import 'package:zae_labeler/src/core/codec/label_codec.dart';
 import 'package:zae_labeler/src/features/autolabel/logic/claude_labeler.dart';
 import 'package:zae_labeler/src/features/label/export/image_codec.dart';
 import 'package:zae_labeler/src/features/label/export/label_exporter.dart';

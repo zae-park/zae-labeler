@@ -22,7 +22,7 @@ import '../features/auth/providers/auth_provider.dart';
 import '../features/locale/providers/locale_provider.dart';
 import '../features/settings/providers/theme_mode_provider.dart';
 import '../features/auth/session/session_policy.dart';
-import '../features/sync/cloud_sync_provider.dart';
+import '../features/cloud/sync/cloud_sync_provider.dart';
 import '../shared/ui/widgets/dev_build_badge.dart';
 import '../shared/ui/theme/app_theme.dart';
 

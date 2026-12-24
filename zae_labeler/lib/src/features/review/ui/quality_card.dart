@@ -5,8 +5,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../core/models/project/project_model.dart';
-import '../../collab/collab_providers.dart';
-import '../../collab/label_disputes.dart';
+import '../../cloud/collab/collab_providers.dart';
+import '../../cloud/collab/label_disputes.dart';
 import '../../../core/models/label/label_model.dart';
 import '../logic/quality_stats.dart';
 import '../providers/review_providers.dart';

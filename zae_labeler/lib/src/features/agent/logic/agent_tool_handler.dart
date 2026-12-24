@@ -18,9 +18,9 @@ import '../../../core/logic/cross_pairing.dart';
 import '../../data/services/unified_data_decoder.dart' show decodeText;
 import '../../label/use_cases/label_use_cases.dart';
 import '../../review/logic/project_stats.dart';
-import 'label_codec.dart';
+import '../../../core/codec/label_codec.dart';
 
-export 'label_codec.dart' show AgentToolError, agentLabelFormat, agentSupportsMode, LabelCodec;
+export '../../../core/codec/label_codec.dart' show AgentToolError, agentLabelFormat, agentSupportsMode, LabelCodec;
 
 typedef ReadBytes = Future<Uint8List> Function(DataInfo info);
 typedef Downscale = Future<(Uint8List, String)> Function(Uint8List bytes, String mimeType);

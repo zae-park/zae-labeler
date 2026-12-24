@@ -8,7 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/features/admin/admin_stats.dart';
 import 'package:zae_labeler/src/features/admin/ui/admin_page.dart';
-import 'package:zae_labeler/src/features/collab/app_features.dart';
+import 'package:zae_labeler/src/features/cloud/app_features.dart';
 
 const _delegates = [
   AppLocalizations.delegate,
