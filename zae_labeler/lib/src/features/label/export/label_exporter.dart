@@ -13,7 +13,7 @@ import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_taxonomy.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../data/services/unified_data_decoder.dart' show decodeText;
+import '../../data/data.dart' show decodeText;
 import 'image_codec.dart';
 
 part 'formats/general_formats.dart';

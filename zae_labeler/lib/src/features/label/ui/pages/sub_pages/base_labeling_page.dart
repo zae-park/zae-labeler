@@ -10,10 +10,9 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 
-import '../../../../project/providers/project_providers.dart';
-import '../../../../review/providers/review_providers.dart';
-import '../../../../review/ui/review_mark_button.dart';
-import '../../../../settings/providers/labeling_prefs_provider.dart';
+import '../../../../project/project.dart';
+import '../../../../review/review.dart';
+import '../../../../settings/settings.dart';
 import '../../../../../core/models/project/project_review.dart';
 import '../../../view_models/labeling_view_model.dart';
 import '../../dialogs/export_dialog.dart';

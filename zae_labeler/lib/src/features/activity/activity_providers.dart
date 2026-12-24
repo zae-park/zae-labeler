@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../infra/infra_providers.dart';
 
-import '../auth/providers/auth_provider.dart';
+import '../auth/auth.dart';
 import 'activity_event.dart';
 import 'activity_log.dart';
 

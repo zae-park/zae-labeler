@@ -6,13 +6,10 @@ import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../core/env.dart';
-import '../../auth/providers/auth_provider.dart';
-import '../../auth/ui/account_actions.dart';
-import '../../locale/providers/locale_provider.dart';
-import '../../auth/session/session_settings.dart';
-import '../../autolabel/logic/claude_labeler.dart';
-import '../../autolabel/providers/auto_label_provider.dart';
-import '../../cloud/ui/sync_ui.dart';
+import '../../auth/auth.dart';
+import '../../locale/locale.dart';
+import '../../autolabel/autolabel.dart';
+import '../../cloud/cloud.dart';
 import '../providers/labeling_prefs_provider.dart';
 import '../providers/theme_mode_provider.dart';
 

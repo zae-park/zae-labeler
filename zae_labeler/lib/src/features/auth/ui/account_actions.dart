@@ -2,8 +2,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../cloud/app_features.dart';
-import '../../admin/ui/admin_page.dart';
+import '../../cloud/cloud.dart';
+import '../../admin/admin.dart';
 
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';

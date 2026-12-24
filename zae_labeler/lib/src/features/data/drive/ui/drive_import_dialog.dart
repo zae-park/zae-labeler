@@ -12,7 +12,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
-import '../../../cloud/ui/collab_setup_sheet.dart' show formatBytes;
+import '../../../cloud/cloud.dart' show formatBytes;
 import '../../bucket/bucket_doctor.dart' show CheckState;
 import '../drive_gateway.dart';
 import '../drive_import.dart';

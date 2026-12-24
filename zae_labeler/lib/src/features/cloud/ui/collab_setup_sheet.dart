@@ -13,10 +13,9 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import '../../../infra/infra_providers.dart';
 
 import '../../../core/models/project/project_model.dart';
-import '../../auth/providers/auth_provider.dart';
-import '../../auth/ui/account_actions.dart';
-import '../../project/providers/project_providers.dart';
-import '../../review/providers/review_providers.dart';
+import '../../auth/auth.dart';
+import '../../project/project.dart';
+import '../../review/review.dart';
 import '../app_features.dart';
 import '../collab/collab_data.dart';
 import '../collab/collab_providers.dart';

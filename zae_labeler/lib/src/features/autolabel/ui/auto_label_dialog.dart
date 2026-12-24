@@ -5,13 +5,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../label/providers/label_di.dart';
+import '../../label/label.dart';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../project/providers/project_providers.dart';
-import '../../review/logic/project_stats.dart';
-import '../../review/providers/review_providers.dart';
+import '../../project/project.dart';
+import '../../review/review.dart';
 import '../logic/auto_label_runner.dart';
 import '../logic/claude_labeler.dart';
 import '../providers/auto_label_provider.dart';

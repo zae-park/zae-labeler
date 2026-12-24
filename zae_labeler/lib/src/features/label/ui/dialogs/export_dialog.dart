@@ -16,8 +16,8 @@ import '../../providers/label_di.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../../../infra/files/save_file.dart';
-import '../../../cloud/collab/label_disputes.dart';
-import '../../../project/providers/project_providers.dart';
+import '../../../cloud/cloud.dart';
+import '../../../project/project.dart';
 import '../../export/label_exporter.dart';
 
 /// 라벨 내보내기: 형식(여러 개)과 옵션을 고르면 파일을 만들어 내려받게 합니다.

@@ -10,9 +10,9 @@ import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart';
 
-import '../../../project/ui/widgets/mode_icon.dart';
-import '../../../review/providers/review_providers.dart';
-import '../../../settings/providers/labeling_prefs_provider.dart';
+import '../../../project/project.dart';
+import '../../../review/review.dart';
+import '../../../settings/settings.dart';
 import '../../view_models/labeling_view_model.dart';
 import 'quick_menu.dart' show isTouchPlatform;
 

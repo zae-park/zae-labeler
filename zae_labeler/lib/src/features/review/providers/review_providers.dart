@@ -3,11 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
 
-import '../../label/providers/label_di.dart';
+import '../../label/label.dart';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../project/providers/project_providers.dart';
+import '../../project/project.dart';
 import '../logic/project_stats.dart';
 
 /// 목록에 있는 최신 프로젝트(검수 표시가 바뀌면 바로 반영).

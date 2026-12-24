@@ -11,12 +11,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/di/providers.dart';
 
 import '../../../infra/infra_providers.dart';
-import '../../label/providers/label_di.dart';
+import '../../label/label.dart';
 
-import '../../activity/activity_event.dart';
-import '../../activity/activity_providers.dart';
-import '../../project/providers/project_providers.dart';
-import '../../review/providers/review_providers.dart';
+import '../../activity/activity.dart';
+import '../../project/project.dart';
+import '../../review/review.dart';
 import '../bridge/agent_bridge_transport.dart';
 import '../logic/agent_tool_handler.dart';
 

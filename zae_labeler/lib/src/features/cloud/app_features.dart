@@ -10,7 +10,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../auth/providers/auth_provider.dart';
+import '../auth/auth.dart';
 
 @immutable
 class AppFeatures {

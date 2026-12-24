@@ -8,13 +8,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../label/providers/label_di.dart';
+import '../../label/label.dart';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../activity/activity_event.dart';
-import '../../activity/activity_providers.dart';
-import '../../project/providers/project_providers.dart';
+import '../../activity/activity.dart';
+import '../../project/project.dart';
 import '../logic/prediction_import.dart';
 import '../providers/review_providers.dart';
 

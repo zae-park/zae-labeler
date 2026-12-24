@@ -8,7 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../project/providers/project_providers.dart';
+import '../../project/project.dart';
 import '../logic/agent_app_names.dart';
 import '../logic/agent_install.dart';
 import '../logic/agent_progress.dart';

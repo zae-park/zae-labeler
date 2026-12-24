@@ -12,9 +12,8 @@ import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.d
 import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
-import '../../../cloud/collab/collab_providers.dart';
-import '../../../cloud/collab/label_disputes.dart';
-import '../../../review/providers/review_providers.dart';
+import '../../../cloud/cloud.dart';
+import '../../../review/review.dart';
 
 /// 항목 찾기 필터
 enum ItemFilter { all, mine, incomplete, warning, complete, conflict }

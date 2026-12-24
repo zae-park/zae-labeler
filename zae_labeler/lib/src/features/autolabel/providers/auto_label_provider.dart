@@ -16,8 +16,8 @@ import '../../../core/models/data/file_type.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../core/logic/cross_pairing.dart';
-import '../../agent/providers/agent_bridge_provider.dart';
-import '../../data/services/unified_data_decoder.dart' show decodeText;
+import '../../agent/agent.dart';
+import '../../data/data.dart' show decodeText;
 import '../logic/claude_labeler.dart';
 
 class AutoLabelSettings {

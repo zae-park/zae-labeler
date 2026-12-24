@@ -10,7 +10,7 @@ import '../../../infra/infra_providers.dart';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../project/providers/project_providers.dart';
+import '../../project/project.dart';
 import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_provider.dart';
 import '../sync/label_conflict.dart';

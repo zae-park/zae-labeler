@@ -6,15 +6,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
-import '../../../label/providers/label_di.dart';
+import '../../../label/label.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/project/project_model.dart';
-import '../../../project/providers/project_providers.dart';
+import '../../../project/project.dart';
 import '../../logic/project_stats.dart';
 import '../review_mark_button.dart' show showNeedsFixNoteDialog;
-import '../../../cloud/collab/label_disputes.dart';
-import '../../../cloud/ui/dispute_dialog.dart';
-import '../../../cloud/sync/cloud_sync_engine.dart';
+import '../../../cloud/cloud.dart';
 
 class ReviewItemTile extends ConsumerWidget {
   final ReviewItem item;

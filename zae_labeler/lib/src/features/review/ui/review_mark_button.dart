@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../core/models/project/project_model.dart';
-import '../../project/providers/project_providers.dart';
+import '../../project/project.dart';
 import '../providers/review_providers.dart';
 
 enum _MarkAction { approve, needsFix, clear }

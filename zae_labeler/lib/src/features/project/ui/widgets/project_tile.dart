@@ -6,10 +6,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../../core/models/project/project_model.dart';
-import '../../../label/ui/dialogs/export_dialog.dart';
-import '../../../label/ui/pages/labeling_page.dart';
-import '../../../label/use_cases/label_use_cases.dart';
-import '../../../review/ui/review_page.dart';
+import '../../../label/label.dart';
+import '../../../review/review.dart';
 import '../../providers/project_providers.dart';
 import '../pages/configuration_page.dart';
 import 'mode_icon.dart';
@@ -17,16 +15,9 @@ import '../../logic/project_search.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
-import '../../../activity/activity_providers.dart';
-import '../../../activity/ui/activity_page.dart';
-import '../../../activity/ui/activity_widgets.dart';
-import '../../../cloud/collab/collab_providers.dart';
-import '../../../cloud/collab/shared_project.dart';
-import '../../../cloud/ui/collab_sheet.dart';
-import '../../../cloud/collab/collab_data.dart';
-import '../../../cloud/collab/label_disputes.dart';
-import '../../../cloud/ui/collab_setup_sheet.dart';
-import '../../../auth/providers/auth_provider.dart';
+import '../../../activity/activity.dart';
+import '../../../cloud/cloud.dart';
+import '../../../auth/auth.dart';
 
 enum _TileAction { edit, collab, review, activity, export, download, share, delete }
 

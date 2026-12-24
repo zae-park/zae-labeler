@@ -5,7 +5,7 @@
 import 'dart:async';
 
 import '../../../core/models/project/project_model.dart';
-import '../../label/use_cases/label_use_cases.dart';
+import '../../label/label.dart';
 import '../../../core/codec/label_codec.dart';
 import 'claude_labeler.dart';
 

@@ -10,7 +10,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../../core/di/providers.dart';
 import '../../../shared/ui/widgets/brand_icons.dart';
 import '../../../shared/ui/widgets/zae_logo.dart';
-import '../../auth/providers/auth_provider.dart';
+import '../../auth/auth.dart';
 
 /// 시작 화면(운영 빌드에서 로그인 전): 로고와 로그인 카드를 바로 보여 줍니다.
 /// - Google / GitHub 로그인 → 프로젝트 목록

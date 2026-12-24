@@ -19,7 +19,7 @@ import '../../../core/models/project/project_model.dart';
 import '../../../infra/files/local_file_store.dart';
 import '../../../infra/files/path_exists.dart';
 import '../../../infra/folder/folder_access.dart';
-import '../../data/services/unified_data_decoder.dart';
+import '../../data/data.dart';
 import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_provider.dart';
 import 'collab_providers.dart';

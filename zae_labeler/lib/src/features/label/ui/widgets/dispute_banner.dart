@@ -9,11 +9,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../../cloud/collab/collab_providers.dart';
-import '../../../cloud/collab/label_dispute.dart';
-import '../../../cloud/collab/label_disputes.dart';
-import '../../../cloud/ui/dispute_dialog.dart';
-import '../../../cloud/sync/cloud_sync_engine.dart';
+import '../../../cloud/cloud.dart';
 import '../../view_models/labeling_view_model.dart';
 
 class DisputeBanner extends ConsumerWidget {

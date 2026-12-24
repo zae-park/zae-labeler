@@ -6,7 +6,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
-import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
+import '../../../label/label.dart' show segmentationColorFor;
 import '../../providers/project_providers.dart';
 import '../../logic/class_suggest.dart';
 

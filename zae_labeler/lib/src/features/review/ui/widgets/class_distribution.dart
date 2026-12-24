@@ -8,7 +8,7 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../../../core/modes/label_mode_spec.dart';
-import '../../../label/ui/widgets/segmentation_grid.dart' show segmentationColorFor;
+import '../../../label/label.dart' show segmentationColorFor;
 import '../../logic/project_stats.dart';
 
 class ClassDistribution extends StatelessWidget {

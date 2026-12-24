@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../core/models/project/project_model.dart';
-import '../../review/providers/review_providers.dart';
+import '../../review/review.dart';
 import '../activity_event.dart';
 import '../activity_log.dart';
 import '../activity_providers.dart';

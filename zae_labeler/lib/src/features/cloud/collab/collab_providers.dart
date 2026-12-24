@@ -9,7 +9,7 @@ import '../../../core/di/providers.dart';
 import '../../../infra/infra_providers.dart';
 
 import '../../../core/models/project/project_model.dart';
-import '../../auth/providers/auth_provider.dart';
+import '../../auth/auth.dart';
 import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_provider.dart';
 import 'collab_data.dart';

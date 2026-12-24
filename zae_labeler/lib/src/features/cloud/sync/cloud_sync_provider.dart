@@ -9,7 +9,7 @@ import '../../../core/di/providers.dart';
 
 import '../../../infra/infra_providers.dart';
 
-import '../../auth/providers/auth_provider.dart';
+import '../../auth/auth.dart';
 import '../collab/collab_providers.dart';
 import '../collab/dispute_service.dart';
 import '../collab/label_dispute.dart';

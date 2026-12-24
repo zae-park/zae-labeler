@@ -12,6 +12,9 @@
 // 기능 사이의 의존은 tool/layer_baseline.txt에 적힌 것만 허용합니다(지금 있는 것을 기록한 목록).
 // 목록에 없는 새 의존이 생기면 실패하고, 없어진 의존은 목록에서 지우라고 알려 줍니다.
 //
+// 기능 공개 진입점(Facade): 다른 기능은 그 기능의 `features/<기능>/<기능>.dart`만 불러옵니다.
+// 내부 파일을 직접 부르면 실패합니다(테스트는 검사하지 않음).
+//
 // 기능 간 순환: 화면(ui/ 폴더)을 뺀 코드(모델·로직·provider·유스케이스)끼리는 순환이 없어야 합니다.
 // 화면은 다른 기능의 화면을 열 수 있으므로(예: 목록 → 라벨링 → 검수) 화면끼리의 순환은 허용합니다.
 import 'dart:io';
@@ -71,6 +74,12 @@ void main(List<String> args) {
         if (from.startsWith('feature:') && to.startsWith('feature:')) {
           final edge = '${from.substring(8)} -> ${to.substring(8)}';
           featureEdges.add(edge);
+          final toFeature = to.substring(8);
+          if (target != 'src/features/$toFeature/$toFeature.dart') {
+            violations
+                .putIfAbsent('공개 진입점이 아닌 내부 파일 사용: ${from.substring(8)} -> $toFeature (features/$toFeature/$toFeature.dart로 바꾸세요)', () => [])
+                .add('$rel → $target');
+          }
           if (!rel.contains('/ui/') && !target.contains('/ui/')) {
             coreEdges.putIfAbsent(from.substring(8), () => {}).putIfAbsent(to.substring(8), () => '$rel → $target');
           }

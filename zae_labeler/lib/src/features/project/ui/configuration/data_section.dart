@@ -16,9 +16,7 @@ import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../../infra/infra_providers.dart';
 import '../../../../infra/drop/file_drop.dart' show DroppedFile, DroppedItems;
 import '../../../../infra/folder/folder_access.dart';
-import '../../../data/bucket/ui/bucket_connect_dialog.dart';
-import '../../../data/drive/drive_import.dart' show driveConfigProvider;
-import '../../../data/drive/ui/drive_import_dialog.dart';
+import '../../../data/data.dart';
 import '../../providers/project_providers.dart';
 import '../widgets/mode_icon.dart';
 

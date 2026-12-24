@@ -11,8 +11,8 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../core/logic/cross_pairing.dart';
-import '../../label/ui/pages/labeling_page.dart';
-import '../../project/providers/project_providers.dart';
+import '../../label/label.dart';
+import '../../project/project.dart';
 import '../activity_event.dart';
 
 /// "방금 / n분 전 / n시간 전 / n일 전 / 날짜"

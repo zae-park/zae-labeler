@@ -6,7 +6,7 @@ import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../core/models/project/project_model.dart';
-import '../../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
+import '../../../label/label.dart' show isTouchPlatform;
 import '../../providers/project_providers.dart';
 import '../widgets/file_drop_area.dart';
 import '../configuration/basics_section.dart';
