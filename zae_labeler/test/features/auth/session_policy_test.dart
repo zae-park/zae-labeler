@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zae_labeler/src/features/cloud/collab/collab_providers.dart';
+import 'package:zae_labeler/src/features/cloud/application/collab_providers.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
@@ -11,11 +11,11 @@ import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:zae_labeler/src/features/auth/application/auth_provider.dart';
 import 'package:zae_labeler/src/app/session_hooks.dart';
-import 'package:zae_labeler/src/features/auth/session/session_policy.dart';
-import 'package:zae_labeler/src/features/cloud/sync/cloud_sync_provider.dart';
-import 'package:zae_labeler/src/features/cloud/sync/cloud_sync_remote.dart';
+import 'package:zae_labeler/src/features/auth/application/session_policy.dart';
+import 'package:zae_labeler/src/features/cloud/application/cloud_sync_provider.dart';
+import 'package:zae_labeler/src/features/cloud/data/cloud_sync_remote.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/infra/storage/switchable_storage_helper.dart';
 

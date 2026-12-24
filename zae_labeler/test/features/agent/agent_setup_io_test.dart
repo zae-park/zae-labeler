@@ -8,8 +8,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zae_labeler/src/features/agent/setup/agent_setup.dart';
-import 'package:zae_labeler/src/features/agent/setup/agent_setup_io.dart';
+import 'package:zae_labeler/src/features/agent/data/agent_setup.dart';
+import 'package:zae_labeler/src/features/agent/data/agent_setup_io.dart';
 
 void main() {
   late Directory home;

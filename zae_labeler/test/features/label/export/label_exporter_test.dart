@@ -8,8 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/label/export/image_codec.dart';
-import 'package:zae_labeler/src/features/label/export/label_exporter.dart';
+import 'package:zae_labeler/src/features/label/application/export/image_codec.dart';
+import 'package:zae_labeler/src/features/label/application/export/label_exporter.dart';
 
 final _t = DateTime(2025, 1, 1);
 

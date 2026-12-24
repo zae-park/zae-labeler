@@ -1,6 +1,5 @@
 // lib/src/infra/pickers/data_info_picker_web.dart
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';

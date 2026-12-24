@@ -2,7 +2,6 @@
 //
 // 바운딩 박스 모드: 모델 직렬화, VM 편집(그리기·이동·클래스 변경·삭제·실행 취소), 상태, 내보내기(COCO·YOLO·CSV), 화면 그리기.
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter/services.dart';
@@ -20,15 +19,15 @@ import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/label/export/image_codec.dart';
-import 'package:zae_labeler/src/features/label/export/label_exporter.dart';
-import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
+import 'package:zae_labeler/src/features/label/application/export/image_codec.dart';
+import 'package:zae_labeler/src/features/label/application/export/label_exporter.dart';
+import 'package:zae_labeler/src/features/label/application/labeling_providers.dart';
 import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
-import 'package:zae_labeler/src/features/label/ui/widgets/bounding_box_canvas.dart';
-import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
-import 'package:zae_labeler/src/features/label/view_models/bounding_box_labeling_view_model.dart';
-import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/label/presentation/widgets/bounding_box_canvas.dart';
+import 'package:zae_labeler/src/features/label/application/label_use_cases.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/bounding_box_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/labeling_data_manager.dart';
 import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 

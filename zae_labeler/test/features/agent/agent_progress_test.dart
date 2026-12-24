@@ -1,6 +1,6 @@
 // test/features/agent/agent_progress_test.dart
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zae_labeler/src/features/agent/logic/agent_progress.dart';
+import 'package:zae_labeler/src/features/agent/domain/agent_progress.dart';
 
 void main() {
   test('권한을 알 수 없으면 3단계, 처음엔 앱에 추가가 지금 단계', () {

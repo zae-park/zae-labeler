@@ -2,7 +2,6 @@
 //
 // 에이전트 연결 화면: 열면 바로 연결을 켜고, 고른 앱에 맞는 방법 하나만 보여 준다.
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
@@ -14,11 +13,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/infra/infra_providers.dart';
-import 'package:zae_labeler/src/features/agent/bridge/agent_bridge_transport.dart';
-import 'package:zae_labeler/src/features/agent/logic/agent_install.dart';
-import 'package:zae_labeler/src/features/agent/providers/agent_bridge_provider.dart';
-import 'package:zae_labeler/src/features/agent/setup/agent_setup.dart';
-import 'package:zae_labeler/src/features/agent/ui/agent_connect_page.dart';
+import 'package:zae_labeler/src/features/agent/data/agent_bridge_transport.dart';
+import 'package:zae_labeler/src/features/agent/domain/agent_install.dart';
+import 'package:zae_labeler/src/features/agent/application/agent_bridge_provider.dart';
+import 'package:zae_labeler/src/features/agent/data/agent_setup.dart';
+import 'package:zae_labeler/src/features/agent/presentation/agent_connect_page.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';

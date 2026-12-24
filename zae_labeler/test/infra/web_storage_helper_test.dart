@@ -1,4 +1,6 @@
 @TestOn('browser') // ← 반드시!  flutter test --platform chrome 로 실행
+library;
+
 import 'dart:convert';
 import 'dart:typed_data';
 

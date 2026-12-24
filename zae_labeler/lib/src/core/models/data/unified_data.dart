@@ -99,13 +99,11 @@ class UnifiedData {
         null => null,
         UnmodifiableListView<double> v => v,
         List<double> v => UnmodifiableListView(v),
-        _ => this.seriesData,
       },
       objectData: switch (nextObject) {
         null => null,
         UnmodifiableMapView<String, dynamic> v => v,
         Map<String, dynamic> v => UnmodifiableMapView(v),
-        _ => this.objectData,
       },
       imageBase64: nextImage,
       textData: nextText,

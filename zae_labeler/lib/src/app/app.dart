@@ -17,12 +17,12 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'app_router.dart';
 import 'bootstrap.dart';
 import '../core/di/providers.dart';
-import '../features/agent/providers/agent_bridge_provider.dart';
-import '../features/auth/providers/auth_provider.dart';
-import '../features/locale/providers/locale_provider.dart';
-import '../features/settings/providers/theme_mode_provider.dart';
-import '../features/auth/session/session_policy.dart';
-import '../features/cloud/sync/cloud_sync_provider.dart';
+import '../features/agent/application/agent_bridge_provider.dart';
+import '../features/auth/application/auth_provider.dart';
+import '../features/locale/application/locale_provider.dart';
+import '../features/settings/application/theme_mode_provider.dart';
+import '../features/auth/application/session_policy.dart';
+import '../features/cloud/application/cloud_sync_provider.dart';
 import '../shared/ui/widgets/dev_build_badge.dart';
 import '../shared/ui/theme/app_theme.dart';
 
