@@ -40,6 +40,9 @@ class AgentInstall {
   /// 이 PC의 에이전트 앱(Claude 데스크톱·Claude Code·Cursor·VS Code·Codex)을 찾아 한 번에 등록
   String get setupCommand => 'npx -y $packageUrl --setup $packageUrl';
 
+  /// 연결 해제: 이 PC의 에이전트 앱에서 등록을 모두 뺌
+  String get removeCommand => 'npx -y $packageUrl --remove';
+
   String get codexCommand => 'codex mcp add $agentServerName -- npx -y $packageUrl';
 
   /// Cursor 설치 딥링크

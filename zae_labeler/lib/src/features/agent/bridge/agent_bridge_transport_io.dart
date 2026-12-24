@@ -143,10 +143,15 @@ class IoAgentBridgeTransport implements AgentBridgeTransport {
   }
 
   @override
-  Future<Map<String, dynamic>?> setupOtherApps(int port) async {
+  Future<Map<String, dynamic>?> setupOtherApps(int port) => _post(port, '/setup');
+
+  @override
+  Future<Map<String, dynamic>?> removeFromApps(int port) => _post(port, '/remove');
+
+  Future<Map<String, dynamic>?> _post(int port, String path) async {
     final client = HttpClient();
     try {
-      final req = await client.postUrl(_uri(port, '/setup'));
+      final req = await client.postUrl(_uri(port, path));
       req.headers.set('origin', _origin);
       final resp = await req.close().timeout(const Duration(seconds: 60));
       final j = jsonDecode(await resp.transform(utf8.decoder).join());

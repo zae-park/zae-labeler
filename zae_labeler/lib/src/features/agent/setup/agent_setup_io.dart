@@ -118,6 +118,53 @@ class IoAgentSetup implements AgentSetup {
   }
 
   @override
+  Future<List<AgentSetupResult>> remove() async {
+    final out = <AgentSetupResult>[];
+    for (final t in _targets) {
+      if (!Directory(t.dir).existsSync() && !File(t.file).existsSync()) {
+        out.add(AgentSetupResult(id: t.id, name: t.name, status: AgentSetupStatus.notFound));
+        continue;
+      }
+      try {
+        final file = File(t.file);
+        var removed = false;
+        if (file.existsSync()) {
+          final text = file.readAsStringSync();
+          if (t.kind == 'toml') {
+            final next = removeCodexToml(text);
+            if (next != null) {
+              _write(file, next);
+              removed = true;
+            }
+          } else if (text.trim().isNotEmpty) {
+            final decoded = jsonDecode(text);
+            if (decoded is! Map<String, dynamic>) throw const FormatException('not a JSON object');
+            final servers = decoded[t.kind];
+            if (servers is Map<String, dynamic> && servers.remove(agentSetupServerName) != null) {
+              _write(file, '${const JsonEncoder.withIndent('  ').convert(decoded)}\n');
+              removed = true;
+            }
+          }
+        }
+        if (t.skill) {
+          final dir = Directory(_join([home, '.claude', 'skills', agentSetupServerName]));
+          if (dir.existsSync()) {
+            dir.deleteSync(recursive: true);
+            removed = true;
+          }
+        }
+        final status = t.id == 'claude-desktop' && _hasClaudeExtension
+            ? AgentSetupStatus.extension
+            : (removed ? AgentSetupStatus.removed : AgentSetupStatus.notRegistered);
+        out.add(AgentSetupResult(id: t.id, name: t.name, status: status));
+      } catch (e) {
+        out.add(AgentSetupResult(id: t.id, name: t.name, status: AgentSetupStatus.failed, error: '$e'));
+      }
+    }
+    return out;
+  }
+
+  @override
   Future<bool> openClaudeExtension(String mcpbUrl) async {
     final client = HttpClient();
     try {
@@ -163,4 +210,15 @@ String upsertCodexToml(String text, List<String> args) {
   final next = RegExp(r'^\[', multiLine: true).firstMatch(rest);
   final end = next == null ? text.length : m.end + next.start;
   return '${text.substring(0, m.start)}$block${next == null ? '' : '\n'}${text.substring(end)}';
+}
+
+/// Codex config.toml에서 [mcp_servers.zae-labeler] 블록을 뺍니다(다른 표는 그대로). 없으면 null.
+String? removeCodexToml(String text) {
+  final m = _tomlHeader.firstMatch(text);
+  if (m == null) return null;
+  final rest = text.substring(m.end);
+  final next = RegExp(r'^\[', multiLine: true).firstMatch(rest);
+  final end = next == null ? text.length : m.end + next.start;
+  final out = '${text.substring(0, m.start)}${text.substring(end)}'.replaceAll(RegExp(r'\n{3,}'), '\n\n');
+  return out.trim().isEmpty ? '' : '${out.trimRight()}\n';
 }

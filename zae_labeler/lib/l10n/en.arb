@@ -2025,5 +2025,25 @@
     "review_aiNoneConfirmed": "None confirmed yet",
     "review_aiAsIs": "Kept as is",
     "review_aiEdited": "Edited by a person",
-    "review_aiPending": "Waiting"
+    "review_aiPending": "Waiting",
+    "agent_disconnectTitle": "Disconnect",
+    "agent_disconnectDesc": "Removes zae-labeler from the agent apps on this computer (Claude, Cursor, VS Code, Codex) and turns off the connection here. Your agent subscriptions are not cancelled.",
+    "agent_disconnectButton": "Disconnect from agent apps",
+    "agent_disconnectConfirmTitle": "Disconnect your agents?",
+    "agent_disconnectConfirmBody": "Agents will no longer be able to read your projects or add labels. Your projects and labels stay, and you can connect again anytime.",
+    "agent_disconnectConfirm": "Disconnect",
+    "agent_disconnectManual": "The browser can't change app settings without the helper. Run this in a terminal, or delete \"zae-labeler\" from each app's MCP settings.",
+    "agent_disconnectFailed": "Couldn't reach the helper. Try the command below.",
+    "agent_disconnectNone": "No agent app on this computer was connected.",
+    "agent_disconnectRestart": "Quit and reopen {apps} to finish disconnecting.",
+    "@agent_disconnectRestart": {
+        "placeholders": {
+            "apps": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_resultRemoved": "Disconnected",
+    "agent_resultNotRegistered": "Was not connected",
+    "agent_resultRemoveExtension": "Remove it in Claude: Settings → Extensions → zae-labeler"
 }

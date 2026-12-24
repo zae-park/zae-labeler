@@ -3428,4 +3428,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get review_aiPending => 'Waiting';
+
+  @override
+  String get agent_disconnectTitle => 'Disconnect';
+
+  @override
+  String get agent_disconnectDesc =>
+      'Removes zae-labeler from the agent apps on this computer (Claude, Cursor, VS Code, Codex) and turns off the connection here. Your agent subscriptions are not cancelled.';
+
+  @override
+  String get agent_disconnectButton => 'Disconnect from agent apps';
+
+  @override
+  String get agent_disconnectConfirmTitle => 'Disconnect your agents?';
+
+  @override
+  String get agent_disconnectConfirmBody =>
+      'Agents will no longer be able to read your projects or add labels. Your projects and labels stay, and you can connect again anytime.';
+
+  @override
+  String get agent_disconnectConfirm => 'Disconnect';
+
+  @override
+  String get agent_disconnectManual =>
+      'The browser can\'t change app settings without the helper. Run this in a terminal, or delete \"zae-labeler\" from each app\'s MCP settings.';
+
+  @override
+  String get agent_disconnectFailed =>
+      'Couldn\'t reach the helper. Try the command below.';
+
+  @override
+  String get agent_disconnectNone =>
+      'No agent app on this computer was connected.';
+
+  @override
+  String agent_disconnectRestart(String apps) {
+    return 'Quit and reopen $apps to finish disconnecting.';
+  }
+
+  @override
+  String get agent_resultRemoved => 'Disconnected';
+
+  @override
+  String get agent_resultNotRegistered => 'Was not connected';
+
+  @override
+  String get agent_resultRemoveExtension =>
+      'Remove it in Claude: Settings → Extensions → zae-labeler';
 }

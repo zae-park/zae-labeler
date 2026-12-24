@@ -106,9 +106,14 @@ class _WebTransport implements AgentBridgeTransport {
   }
 
   @override
-  Future<Map<String, dynamic>?> setupOtherApps(int port) async {
+  Future<Map<String, dynamic>?> setupOtherApps(int port) => _post(port, '/setup');
+
+  @override
+  Future<Map<String, dynamic>?> removeFromApps(int port) => _post(port, '/remove');
+
+  Future<Map<String, dynamic>?> _post(int port, String path) async {
     try {
-      final resp = await web.window.fetch('${_base(port)}/setup'.toJS, web.RequestInit(method: 'POST', signal: web.AbortSignal.timeout(60000))).toDart;
+      final resp = await web.window.fetch('${_base(port)}$path'.toJS, web.RequestInit(method: 'POST', signal: web.AbortSignal.timeout(60000))).toDart;
       final j = jsonDecode((await resp.text().toDart).toDart);
       return j is Map<String, dynamic> ? j : null;
     } catch (_) {

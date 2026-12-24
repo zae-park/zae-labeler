@@ -265,7 +265,7 @@ test('에이전트 앱이 여러 개면: 탭이 없는 브릿지는 탭이 붙�
   });
   t.after(() => tab.destroy());
   const hello = JSON.parse((await request(port, { path: '/hello' })).body);
-  assert.deepStrictEqual(hello.features, ['relay', 'setup']);
+  assert.deepStrictEqual(hello.features, ['relay', 'setup', 'remove']);
 
   const viaB = await b.rpc('tools/call', { name: 'list_projects', arguments: {} });
   assert.equal(viaB.result.content[0].text, 'ran list_projects');
@@ -312,4 +312,72 @@ test('웹의 "다른 앱에도 연결": /setup이 이 PC의 앱에 등록하고 
   assert.equal(body.results.find((r) => r.id === 'cursor').status, 'added');
   assert.ok(fs.existsSync(path.join(home, '.cursor', 'mcp.json')));
   assert.equal((await request(port, { method: 'POST', path: '/setup', origin: 'https://evil.example' })).status, 403);
+});
+
+test('연결 해제: 등록한 앱에서 zae-labeler만 빼고 다른 설정은 그대로 둔다', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const { setup, remove, removeReport } = require('../bin/setup.js');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'zl-remove-'));
+  const env = { home, platform: 'linux' };
+  fs.mkdirSync(path.join(home, '.config', 'Claude'), { recursive: true });
+  fs.writeFileSync(path.join(home, '.config', 'Claude', 'claude_desktop_config.json'), JSON.stringify({ mcpServers: { other: { command: 'x' } }, theme: 'dark' }));
+  fs.mkdirSync(path.join(home, '.claude'));
+  fs.writeFileSync(path.join(home, '.claude.json'), JSON.stringify({ projects: { a: 1 } }));
+  fs.mkdirSync(path.join(home, '.cursor'));
+  fs.mkdirSync(path.join(home, '.codex'));
+  fs.writeFileSync(path.join(home, '.codex', 'config.toml'), 'model = "o4"\n\n[mcp_servers.other]\ncommand = "y"\n');
+  const skillDir = path.join(home, '.claude', 'skills', 'zae-labeler');
+  setup({
+    env,
+    installSkill: (d) => {
+      fs.mkdirSync(d, { recursive: true });
+      fs.writeFileSync(path.join(d, 'SKILL.md'), 'x');
+    },
+  });
+  assert.ok(fs.existsSync(skillDir));
+
+  const r = remove({ env });
+  const by = Object.fromEntries(r.map((x) => [x.id, x.status]));
+  assert.deepStrictEqual(by, { 'claude-desktop': 'removed', 'claude-code': 'removed', cursor: 'removed', vscode: 'skipped', codex: 'removed' });
+  const desktop = JSON.parse(fs.readFileSync(path.join(home, '.config', 'Claude', 'claude_desktop_config.json'), 'utf8'));
+  assert.deepStrictEqual(desktop, { mcpServers: { other: { command: 'x' } }, theme: 'dark' });
+  const code = JSON.parse(fs.readFileSync(path.join(home, '.claude.json'), 'utf8'));
+  assert.deepStrictEqual(code.projects, { a: 1 });
+  assert.deepStrictEqual(code.mcpServers, {});
+  assert.ok(!fs.existsSync(skillDir), '스킬도 지움');
+  assert.strictEqual(fs.readFileSync(path.join(home, '.codex', 'config.toml'), 'utf8'), 'model = "o4"\n\n[mcp_servers.other]\ncommand = "y"\n');
+  assert.match(removeReport(r), /subscriptions are not affected/);
+
+  // 다시 돌리면 등록돼 있지 않음
+  const again = Object.fromEntries(remove({ env }).map((x) => [x.id, x.status]));
+  assert.deepStrictEqual(again, { 'claude-desktop': 'absent', 'claude-code': 'absent', cursor: 'absent', vscode: 'skipped', codex: 'absent' });
+
+  // Claude 확장은 Claude 설정에서 직접 지워야 한다고 알림
+  fs.mkdirSync(path.join(home, '.config', 'Claude', 'Claude Extensions', 'local.mcpb.zae-park.zae-labeler'), { recursive: true });
+  const ext = remove({ env });
+  assert.strictEqual(ext.find((x) => x.id === 'claude-desktop').status, 'extension');
+  assert.match(removeReport(ext), /Settings → Extensions/);
+  fs.rmSync(home, { recursive: true, force: true });
+});
+
+test('웹의 "연결 해제": /remove가 이 PC의 앱에서 등록을 뺀다', async (t) => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const home = fs.mkdtempSync(path.join(os.tmpdir(), 'zl-web-remove-'));
+  t.after(() => fs.rmSync(home, { recursive: true, force: true }));
+  fs.mkdirSync(path.join(home, '.cursor'));
+  fs.writeFileSync(path.join(home, '.cursor', 'mcp.json'), JSON.stringify({ mcpServers: { 'zae-labeler': { command: 'npx' }, other: { command: 'x' } } }));
+  const port = 48261;
+  const child = spawn(process.execPath, [path.join(__dirname, '..', 'bin', 'zae-labeler-agent.js')], {
+    env: { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: path.join(home, '.config'), ZAE_LABELER_PORT: String(port) },
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+  t.after(() => child.kill());
+  await new Promise((resolve) => child.stderr.on('data', (d) => String(d).includes('listening') && resolve()));
+  assert.equal((await request(port, { method: 'POST', path: '/remove', origin: 'https://evil.example' })).status, 403);
+  const res = await request(port, { method: 'POST', path: '/remove' });
+  assert.equal(res.status, 200);
+  assert.equal(JSON.parse(res.body).results.find((r) => r.id === 'cursor').status, 'removed');
+  assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(home, '.cursor', 'mcp.json'), 'utf8')).mcpServers, { other: { command: 'x' } });
 });
