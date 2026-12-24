@@ -1,0 +1,198 @@
+// lib/src/features/review/presentation/widgets/review_item_tile.dart
+//
+// 검수 목록의 항목 한 줄(상태, 검수 표시, 열기).
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
+import '../../../label/label.dart';
+import '../../../../core/models/label/label_model.dart';
+import '../../../../core/models/project/project_model.dart';
+import '../../../project/project.dart';
+import '../../domain/project_stats.dart';
+import '../review_mark_button.dart' show showNeedsFixNoteDialog;
+import '../../../cloud/cloud.dart';
+
+class ReviewItemTile extends ConsumerWidget {
+  final ReviewItem item;
+  final Project project;
+  final VoidCallback onOpen;
+  final VoidCallback onApprove;
+  final VoidCallback onNeedsFix;
+
+  /// 키보드로 고른 줄(데스크톱)
+  final bool highlighted;
+
+  /// 좌우로 밀어 확인/수정 필요(터치)
+  final bool swipeActions;
+
+  const ReviewItemTile({
+    super.key,
+    required this.item,
+    required this.project,
+    required this.onOpen,
+    required this.onApprove,
+    required this.onNeedsFix,
+    this.highlighted = false,
+    this.swipeActions = false,
+  });
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final notifier = ref.read(projectListProvider.notifier);
+    final theme = Theme.of(context);
+    final colors = StatusColors.of(context);
+    final mark = item.mark;
+    final instances = ProjectStats.countsInstances(project.mode);
+    final labelText = item.counts.isEmpty ? l.review_noLabel : [for (final e in item.counts.entries) instances ? '${e.key} ×${e.value}' : e.key].join(', ');
+    final statusColor = switch (item.status) {
+      LabelStatus.complete => colors.complete,
+      LabelStatus.warning => colors.warning,
+      LabelStatus.incomplete => colors.incomplete,
+    };
+
+    final tile = ListTile(
+      onTap: onOpen,
+      selected: highlighted,
+      selectedTileColor: theme.colorScheme.secondaryContainer.withValues(alpha: 0.6),
+      leading: SizedBox(
+        width: 44,
+        child: Row(
+          children: [
+            Container(
+              width: 4,
+              height: 32,
+              decoration: BoxDecoration(color: statusColor, borderRadius: BorderRadius.circular(2)),
+            ),
+            const SizedBox(width: 8),
+            Text('${item.index + 1}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ],
+        ),
+      ),
+      title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(
+            labelText,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: item.counts.isEmpty ? TextStyle(color: theme.colorScheme.onSurfaceVariant, fontStyle: FontStyle.italic) : null,
+          ),
+          if (mark?.status == ReviewStatus.needsFix && mark!.note.isNotEmpty)
+            Text(
+              mark.note,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: theme.colorScheme.error),
+            ),
+          if (mark?.status == ReviewStatus.aiSuggested)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.smart_toy_outlined, size: 14, color: theme.colorScheme.tertiary),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} · ${mark.note}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: theme.colorScheme.tertiary),
+                  ),
+                ),
+              ],
+            ),
+        ],
+      ),
+      trailing: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (ref.watch(openDisputesProvider(project.id))[item.id] case final d?)
+            IconButton(
+              key: ValueKey('review-dispute-${item.id}'),
+              tooltip: l.review_disputed,
+              icon: Icon(Icons.call_split_rounded, color: theme.colorScheme.error),
+              onPressed: () async {
+                final label = await ref.read(labelUseCasesProvider).loadOrCreate(projectId: project.id, dataId: item.id, mode: project.mode);
+                if (!context.mounted) return;
+                await showDisputeDialog(context, project: project, dispute: d, current: CloudSyncEngine.entryOf(label));
+              },
+            ),
+          IconButton(
+            tooltip: l.review_approve,
+            isSelected: mark?.status == ReviewStatus.approved,
+            icon: const Icon(Icons.check_circle_outline),
+            selectedIcon: Icon(Icons.verified_rounded, color: Colors.green.shade600),
+            onPressed: onApprove,
+          ),
+          IconButton(
+            tooltip: mark?.status == ReviewStatus.needsFix ? l.review_clear : l.review_markNeedsFix,
+            isSelected: mark?.status == ReviewStatus.needsFix,
+            icon: const Icon(Icons.outlined_flag_rounded),
+            selectedIcon: Icon(Icons.flag_rounded, color: theme.colorScheme.error),
+            onPressed: onNeedsFix,
+          ),
+          if (mark?.status == ReviewStatus.needsFix)
+            IconButton(
+              tooltip: l.review_note,
+              icon: const Icon(Icons.edit_note_rounded),
+              onPressed: () async {
+                final note = await showNeedsFixNoteDialog(context, initial: mark!.note);
+                if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
+              },
+            ),
+        ],
+      ),
+    );
+    if (!swipeActions) return tile;
+
+    // 터치: 오른쪽으로 밀면 확인(다시 밀면 해제), 왼쪽으로 밀면 수정 필요. 줄은 사라지지 않고 제자리로 돌아옵니다.
+    Widget bg(Alignment align, IconData icon, String text, Color color) => ColoredBox(
+      color: color.withValues(alpha: 0.18),
+      child: Align(
+        alignment: align,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 20),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(icon, color: color),
+              const SizedBox(width: 8),
+              Text(text, style: theme.textTheme.labelLarge?.copyWith(color: color)),
+            ],
+          ),
+        ),
+      ),
+    );
+    final approved = mark?.status == ReviewStatus.approved;
+    final flagged = mark?.status == ReviewStatus.needsFix;
+    return Dismissible(
+      key: ValueKey('swipe-${item.id}'),
+      dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.3},
+      background: bg(
+        Alignment.centerLeft,
+        approved ? Icons.remove_done_rounded : Icons.verified_rounded,
+        approved ? l.review_clear : l.review_approve,
+        Colors.green.shade600,
+      ),
+      secondaryBackground: bg(
+        Alignment.centerRight,
+        flagged ? Icons.outlined_flag_rounded : Icons.flag_rounded,
+        flagged ? l.review_clear : l.review_markNeedsFix,
+        theme.colorScheme.error,
+      ),
+      confirmDismiss: (dir) async {
+        if (dir == DismissDirection.startToEnd) {
+          onApprove();
+        } else {
+          onNeedsFix();
+        }
+        return false;
+      },
+      child: tile,
+    );
+  }
+}

@@ -8,7 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/review/logic/project_stats.dart';
+import 'package:zae_labeler/src/features/review/domain/project_stats.dart';
 
 import '../../../fixtures/legacy_labels_v1_11.dart';
 

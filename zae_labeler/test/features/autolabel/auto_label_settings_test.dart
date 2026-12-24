@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/features/autolabel/providers/auto_label_provider.dart';
+import 'package:zae_labeler/src/features/autolabel/application/auto_label_provider.dart';
 
 void main() {
   Future<ProviderContainer> container([Map<String, Object> values = const {}]) async {

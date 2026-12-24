@@ -6,11 +6,11 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/collab/firestore_shared_remote.dart';
-import 'package:zae_labeler/src/features/collab/label_dispute.dart';
-import 'package:zae_labeler/src/features/collab/shared_project.dart';
-import 'package:zae_labeler/src/features/collab/shared_remote.dart';
-import 'package:zae_labeler/src/features/sync/cloud_sync_remote.dart';
+import 'package:zae_labeler/src/features/cloud/data/firestore_shared_remote.dart';
+import 'package:zae_labeler/src/features/cloud/domain/label_dispute.dart';
+import 'package:zae_labeler/src/features/cloud/domain/shared_project.dart';
+import 'package:zae_labeler/src/features/cloud/data/shared_remote.dart';
+import 'package:zae_labeler/src/features/cloud/data/cloud_sync_remote.dart';
 
 class MemorySharedBackend {
   /// 프로젝트 문서: owner, roles, names, project, label_buckets

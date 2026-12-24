@@ -8,22 +8,24 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/label/modes/labeling_mode_registry.dart';
-import 'package:zae_labeler/src/features/label/providers/labeling_providers.dart';
-import 'package:zae_labeler/src/features/label/repository/label_repository.dart';
-import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/sub_pages/classification_labeling_page.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/sub_pages/cross_classification_labeling_page.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/sub_pages/segmentation_labeling_page.dart';
-import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
-import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
-import 'package:zae_labeler/src/features/label/view_models/segmentation_labeling_view_model.dart';
-import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
+import 'package:zae_labeler/src/features/label/presentation/labeling_mode_registry.dart';
+import 'package:zae_labeler/src/features/label/application/labeling_view_model_factory.dart';
+import 'package:zae_labeler/src/features/label/application/labeling_providers.dart';
+import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
+import 'package:zae_labeler/src/features/label/application/label_use_cases.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/sub_pages/classification_labeling_page.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/sub_pages/cross_classification_labeling_page.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/sub_pages/segmentation_labeling_page.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/classification_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/segmentation_labeling_view_model.dart';
+import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
@@ -45,7 +47,7 @@ void main() {
     prefs = await SharedPreferences.getInstance();
   });
 
-  group('labelingModeSpecFor', () {
+  group('라벨링 종류 → VM·화면', () {
     LabelingDeps deps(LabelingMode m) {
       final s = InMemoryStorageHelper();
       return LabelingDeps(
@@ -56,36 +58,20 @@ void main() {
     }
 
     test('모든 모드가 알맞은 VM 타입을 만든다', () {
-      expect(
-        labelingModeSpecFor(LabelingMode.singleClassification).createViewModel(deps(LabelingMode.singleClassification)),
-        isA<ClassificationLabelingViewModel>(),
-      );
-      expect(
-        labelingModeSpecFor(LabelingMode.multiClassification).createViewModel(deps(LabelingMode.multiClassification)),
-        isA<ClassificationLabelingViewModel>(),
-      );
-      expect(
-        labelingModeSpecFor(LabelingMode.crossClassification).createViewModel(deps(LabelingMode.crossClassification)),
-        isA<CrossClassificationLabelingViewModel>(),
-      );
-      expect(
-        labelingModeSpecFor(LabelingMode.singleClassSegmentation).createViewModel(deps(LabelingMode.singleClassSegmentation)),
-        isA<SegmentationLabelingViewModel>(),
-      );
-      expect(
-        labelingModeSpecFor(LabelingMode.multiClassSegmentation).createViewModel(deps(LabelingMode.multiClassSegmentation)),
-        isA<SegmentationLabelingViewModel>(),
-      );
+      expect(createLabelingViewModel(LabelingMode.singleClassification, deps(LabelingMode.singleClassification)), isA<ClassificationLabelingViewModel>());
+      expect(createLabelingViewModel(LabelingMode.multiClassification, deps(LabelingMode.multiClassification)), isA<ClassificationLabelingViewModel>());
+      expect(createLabelingViewModel(LabelingMode.crossClassification, deps(LabelingMode.crossClassification)), isA<CrossClassificationLabelingViewModel>());
+      expect(createLabelingViewModel(LabelingMode.singleClassSegmentation, deps(LabelingMode.singleClassSegmentation)), isA<SegmentationLabelingViewModel>());
+      expect(createLabelingViewModel(LabelingMode.multiClassSegmentation, deps(LabelingMode.multiClassSegmentation)), isA<SegmentationLabelingViewModel>());
     });
 
-    test('buildPage는 VM 타입에 맞는 페이지를 만든다', () {
+    test('buildLabelingPage는 VM 타입에 맞는 페이지를 만든다', () {
       for (final (mode, pageType) in [
         (LabelingMode.singleClassification, ClassificationLabelingPage),
         (LabelingMode.crossClassification, CrossClassificationLabelingPage),
         (LabelingMode.multiClassSegmentation, SegmentationLabelingPage),
       ]) {
-        final spec = labelingModeSpecFor(mode);
-        expect(spec.buildPage(spec.createViewModel(deps(mode))).runtimeType, pageType);
+        expect(buildLabelingPage(mode, createLabelingViewModel(mode, deps(mode))).runtimeType, pageType);
       }
     });
   });

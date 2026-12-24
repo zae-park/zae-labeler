@@ -9,18 +9,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/features/collab/collab_providers.dart';
-import 'package:zae_labeler/src/features/collab/shared_project.dart';
-import 'package:zae_labeler/src/features/review/ui/quality_card.dart';
+import 'package:zae_labeler/src/features/cloud/application/collab_providers.dart';
+import 'package:zae_labeler/src/features/cloud/domain/shared_project.dart';
+import 'package:zae_labeler/src/features/review/presentation/quality_card.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/review/logic/label_agreement.dart';
-import 'package:zae_labeler/src/features/review/logic/quality_stats.dart';
-import 'package:zae_labeler/src/features/review/logic/project_stats.dart';
-import 'package:zae_labeler/src/features/review/providers/review_providers.dart';
+import 'package:zae_labeler/src/features/review/domain/label_agreement.dart';
+import 'package:zae_labeler/src/features/review/domain/quality_stats.dart';
+import 'package:zae_labeler/src/features/review/domain/project_stats.dart';
+import 'package:zae_labeler/src/features/review/application/review_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
-import 'package:zae_labeler/src/features/collab/label_dispute.dart';
+import 'package:zae_labeler/src/features/cloud/domain/label_dispute.dart';
 
 final _t = DateTime(2026, 1, 1);
 

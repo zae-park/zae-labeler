@@ -130,6 +130,86 @@ function setup(opts = {}) {
   return results;
 }
 
+/** Codex config.toml에서 [mcp_servers.zae-labeler] 블록을 뺍니다(다른 표는 그대로). 없으면 null. */
+function removeToml(text) {
+  const header = new RegExp(`^\\[mcp_servers\\.(?:${SERVER_NAME}|"${SERVER_NAME}")\\]\\s*$`, 'm');
+  const m = header.exec(text);
+  if (!m) return null;
+  const rest = text.slice(m.index + m[0].length);
+  const next = rest.search(/^\[/m);
+  const end = next < 0 ? text.length : m.index + m[0].length + next;
+  const out = `${text.slice(0, m.index)}${text.slice(end)}`.replace(/\n{3,}/g, '\n\n');
+  return out.trim() ? `${out.trimEnd()}\n` : '';
+}
+
+/**
+ * 연결 해제: 찾은 앱마다 zae-labeler 등록을 뺍니다(다른 설정은 그대로, 원본은 `.bak`).
+ * 반환: [{ id, name, status: 'removed'|'absent'|'extension'|'skipped'|'failed', file?, error? }]
+ * ('extension' = Claude 확장은 Claude 설정에서 직접 제거해야 함, 'absent' = 등록돼 있지 않음)
+ * @param {{ env?: object }} opts
+ */
+function remove(opts = {}) {
+  const env = opts.env || { home: os.homedir(), platform: process.platform, appData: process.env.APPDATA, xdgConfig: process.env.XDG_CONFIG_HOME };
+  const results = [];
+  for (const t of targets(env)) {
+    if (!fs.existsSync(t.dir) && !fs.existsSync(t.file)) {
+      results.push({ id: t.id, name: t.name, status: 'skipped' });
+      continue;
+    }
+    try {
+      let removed = false;
+      if (fs.existsSync(t.file)) {
+        if (t.kind === 'toml') {
+          const next = removeToml(fs.readFileSync(t.file, 'utf8'));
+          if (next !== null) {
+            backup(t.file);
+            fs.writeFileSync(t.file, next);
+            removed = true;
+          }
+        } else {
+          const j = readJson(t.file);
+          const servers = j[t.kind];
+          if (servers && typeof servers === 'object' && Object.prototype.hasOwnProperty.call(servers, SERVER_NAME)) {
+            delete servers[SERVER_NAME];
+            writeJson(t.file, j);
+            removed = true;
+          }
+        }
+      }
+      if (t.skill) {
+        const dir = path.join(env.home, '.claude', 'skills', SERVER_NAME);
+        if (fs.existsSync(dir)) {
+          fs.rmSync(dir, { recursive: true, force: true });
+          removed = true;
+        }
+      }
+      const status = t.id === 'claude-desktop' && hasClaudeExtension(env) ? 'extension' : removed ? 'removed' : 'absent';
+      results.push({ id: t.id, name: t.name, status, file: t.file });
+    } catch (e) {
+      results.push({ id: t.id, name: t.name, status: 'failed', file: t.file, error: String(e.message || e) });
+    }
+  }
+  return results;
+}
+
+/** 연결 해제 결과(사람이 읽을 글) */
+function removeReport(results) {
+  const lines = ['zae-labeler: disconnect AI agents', ''];
+  for (const r of results) {
+    const mark = { removed: '✔ removed', absent: '– not registered', extension: '! extension', skipped: '– not found', failed: '✖ failed ' }[r.status];
+    lines.push(`  ${mark}  ${r.name}${r.error ? `  (${r.error})` : ''}`);
+  }
+  lines.push('');
+  if (results.some((r) => r.status === 'extension')) {
+    lines.push('Claude: open Settings → Extensions and remove "zae-labeler".');
+  }
+  if (results.some((r) => r.status === 'removed')) {
+    lines.push('Restart (quit and reopen) the apps above to finish. Your agent subscriptions are not affected.');
+    lines.push('Backups of changed files were saved next to them with a .bak extension.');
+  }
+  return `${lines.join('\n')}\n`;
+}
+
 /** 사람이 읽을 결과 */
 function report(results) {
   const done = results.filter((r) => r.status === 'added' || r.status === 'updated' || r.status === 'extension');
@@ -159,4 +239,4 @@ function hasNpx() {
   }
 }
 
-module.exports = { setup, report, upsertToml, targets, hasClaudeExtension, hasNpx, DEFAULT_PACKAGE_URL };
+module.exports = { setup, report, remove, removeReport, removeToml, upsertToml, targets, hasClaudeExtension, hasNpx, DEFAULT_PACKAGE_URL };

@@ -3,14 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
-import 'package:zae_labeler/src/platform_helpers/share/interface_share_helper.dart';
+import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/infra/share/interface_share_helper.dart';
 
 import '../../support/in_memory_storage_helper.dart';
+
+import 'package:zae_labeler/src/features/project/application/project_editor_provider.dart';
 
 class _FakeShare implements ShareHelperInterface {
   final shared = <String>[];

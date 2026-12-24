@@ -10,16 +10,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
+import 'package:zae_labeler/src/features/label/application/label_di.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/agent/bridge/agent_bridge_transport.dart';
-import 'package:zae_labeler/src/features/agent/logic/agent_install.dart';
-import 'package:zae_labeler/src/features/agent/logic/agent_tool_handler.dart';
-import 'package:zae_labeler/src/features/agent/providers/agent_bridge_provider.dart';
-import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
-import 'package:zae_labeler/src/features/review/logic/project_stats.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/features/agent/data/agent_bridge_transport.dart';
+import 'package:zae_labeler/src/features/agent/domain/agent_install.dart';
+import 'package:zae_labeler/src/features/agent/application/agent_tool_handler.dart';
+import 'package:zae_labeler/src/features/agent/application/agent_bridge_provider.dart';
+import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/features/review/domain/project_stats.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
@@ -65,6 +67,9 @@ class FakeTransport implements AgentBridgeTransport {
 
   @override
   Future<Map<String, dynamic>?> setupOtherApps(int port) async => null;
+
+  @override
+  Future<Map<String, dynamic>?> removeFromApps(int port) async => null;
 
   @override
   void close() {
@@ -152,6 +157,37 @@ void main() {
         'data': base64Encode([1, 2, 3]),
         'mimeType': 'image/jpeg',
       });
+    });
+
+    test('get_item은 그 라벨 하나만 읽는다(전체 라벨을 다시 읽지 않음)', () async {
+      await setUpContainer(
+        _project(LabelingMode.singleClassification),
+        labels: [SingleClassificationLabelModel(dataId: 'd0', label: 'cat', labeledAt: _t)],
+      );
+      final before = storage.loadAllCalls;
+      final labeled = jsonDecode(((await handler().call('get_item', {'project_id': 'p', 'item_id': 'd0'}))['content'] as List)[0]['text'] as String);
+      expect(labeled['label'], {'class': 'cat'});
+      expect(labeled['status'], 'labeled');
+      final empty = jsonDecode(((await handler().call('get_item', {'project_id': 'p', 'item_id': 'd1'}))['content'] as List)[0]['text'] as String);
+      expect(empty.containsKey('label'), isFalse);
+      expect(empty['status'], 'unlabeled');
+      expect(storage.loadAllCalls, before);
+      expect((await handler().call('get_item', {'project_id': 'p', 'item_id': 'nope'}))['isError'], isTrue);
+    });
+
+    test('검수 표시만 바꾸면 진행률을 다시 계산하지 않는다', () async {
+      await setUpContainer(
+        _project(LabelingMode.singleClassification),
+        labels: [SingleClassificationLabelModel(dataId: 'd0', label: 'cat', labeledAt: _t)],
+      );
+      final sub = c.listen(projectSummaryProvider('p'), (_, _) {});
+      addTearDown(sub.close);
+      await c.read(projectSummaryProvider('p').future);
+      final before = storage.loadAllCalls;
+      await c.read(projectListProvider.notifier).setReviewMark('p', 'd0', const ReviewMark.approved());
+      await c.read(projectSummaryProvider('p').future);
+      expect(storage.loadAllCalls, before);
+      expect(c.read(projectListProvider).value!.single.review['d0']?.status, ReviewStatus.approved);
     });
 
     test('set_label은 저장하고 AI 제안으로 표시한다', () async {

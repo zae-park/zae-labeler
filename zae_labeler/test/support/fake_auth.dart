@@ -1,7 +1,7 @@
 // test/support/fake_auth.dart
 import 'package:firebase_auth/firebase_auth.dart';
 
-import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:zae_labeler/src/features/auth/application/auth_provider.dart';
 
 /// Firebase 없이 쓰는 사용자.
 class FakeUser implements User {
