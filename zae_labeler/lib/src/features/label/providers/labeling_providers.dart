@@ -13,7 +13,7 @@ import '../../activity/activity_event.dart';
 import '../../activity/activity_providers.dart';
 import '../../project/providers/project_providers.dart';
 import '../../settings/providers/labeling_prefs_provider.dart';
-import '../../sync/cloud_sync_provider.dart';
+import '../../cloud/sync/cloud_sync_provider.dart';
 import '../modes/labeling_mode_registry.dart';
 import '../view_models/labeling_view_model.dart';
 

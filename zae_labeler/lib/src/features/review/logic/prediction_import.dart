@@ -14,7 +14,7 @@ import 'dart:convert';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../agent/logic/label_codec.dart';
+import '../../../core/codec/label_codec.dart';
 import '../../label/use_cases/label_use_cases.dart';
 
 enum PredictionFormat { json, jsonl, csv, coco }

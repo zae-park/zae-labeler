@@ -4,13 +4,13 @@ import 'dart:async';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zae_labeler/src/features/collab/collab_providers.dart';
+import 'package:zae_labeler/src/features/cloud/collab/collab_providers.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
+import 'package:zae_labeler/src/features/cloud/sync/cloud_sync_provider.dart';
 import 'package:zae_labeler/src/infra/storage/sync_tracker.dart';
 import 'package:zae_labeler/src/infra/storage/switchable_storage_helper.dart';
 

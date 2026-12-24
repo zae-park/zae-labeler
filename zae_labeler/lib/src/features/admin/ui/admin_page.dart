@@ -11,8 +11,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../collab/app_features.dart';
-import '../../collab/ui/feature_requests_dialog.dart';
+import '../../cloud/app_features.dart';
+import '../../cloud/ui/feature_requests_dialog.dart';
 import '../admin_stats.dart';
 
 Future<void> openAdminPage(BuildContext context) => Navigator.push(

@@ -14,7 +14,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
-import '../../../collab/ui/collab_setup_sheet.dart' show formatBytes;
+import '../../../cloud/ui/collab_setup_sheet.dart' show formatBytes;
 import '../bucket_doctor.dart';
 import '../bucket_ref.dart';
 

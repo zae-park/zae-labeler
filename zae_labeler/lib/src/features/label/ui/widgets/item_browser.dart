@@ -12,8 +12,8 @@ import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.d
 import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
-import '../../../collab/collab_providers.dart';
-import '../../../collab/label_disputes.dart';
+import '../../../cloud/collab/collab_providers.dart';
+import '../../../cloud/collab/label_disputes.dart';
 import '../../../review/providers/review_providers.dart';
 
 /// 항목 찾기 필터

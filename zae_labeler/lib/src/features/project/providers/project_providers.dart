@@ -10,7 +10,7 @@ import '../../../core/di/providers.dart';
 
 import '../../../infra/infra_providers.dart';
 import 'project_di.dart';
-import '../../label/providers/label_di.dart';
+import '../../../infra/repositories/repository_providers.dart';
 
 import '../../../infra/drop/file_drop.dart';
 import '../../../infra/folder/folder_access.dart';
@@ -23,7 +23,7 @@ import '../../../core/models/project/project_review.dart';
 import '../../activity/activity_event.dart';
 import '../../data/services/unified_data_decoder.dart' show inlineBytesOf;
 import '../../activity/activity_providers.dart';
-import '../../label/use_cases/label_use_cases.dart' show LabelingSummary;
+import '../../../core/logic/labeling_summary.dart';
 import '../logic/project_validator.dart';
 import '../use_cases/edit_project_use_case.dart';
 
@@ -158,11 +158,12 @@ final projectListProvider = AsyncNotifierProvider<ProjectListNotifier, List<Proj
 /// - 전체 새로고침은 `ref.invalidate(projectSummaryProvider)`.
 final projectSummaryProvider = FutureProvider.family<LabelingSummary, String>((ref, projectId) async {
   ref.watch(storageRevisionProvider);
-  final labels = ref.watch(labelUseCasesProvider);
+  final labels = ref.watch(labelRepositoryProvider);
   try {
     final projects = await ref.read(projectListProvider.future);
-    final project = projects.where((p) => p.id == projectId).firstOrNull;
-    return project == null ? await labels.computeSummary(projectId) : await labels.computeSummaryByProject(project);
+    final project = projects.where((p) => p.id == projectId).firstOrNull ?? await ref.read(projectRepositoryProvider).findById(projectId);
+    if (project == null) return LabelingSummary.empty();
+    return LabelingSummary.of(project, await labels.loadAllLabels(projectId));
   } catch (e) {
     debugPrint('❌ Failed to fetch summary for project $projectId: $e');
     return LabelingSummary.empty();
@@ -359,7 +360,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   Future<int> savedLabelCount() async {
     if (!state.isEditing) return 0;
     try {
-      return (await ref.read(labelUseCasesProvider).loadMap(state.project.id)).length;
+      return (await ref.read(labelRepositoryProvider).loadLabelMap(state.project.id)).length;
     } catch (_) {
       return 0;
     }

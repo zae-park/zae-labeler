@@ -18,7 +18,7 @@ import 'quality_card.dart';
 import 'review_mark_button.dart' show showNeedsFixNoteDialog;
 import '../../autolabel/ui/auto_label_dialog.dart';
 import '../../activity/ui/activity_page.dart';
-import '../../collab/label_disputes.dart';
+import '../../cloud/collab/label_disputes.dart';
 import 'widgets/review_overview.dart';
 import 'widgets/class_distribution.dart';
 import 'widgets/review_item_tile.dart';

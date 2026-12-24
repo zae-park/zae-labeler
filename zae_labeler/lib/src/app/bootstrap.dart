@@ -11,6 +11,8 @@
 
 import 'dart:ui';
 
+import 'session_hooks.dart';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -44,6 +46,7 @@ class BootstrapResult {
     firebaseAuthProvider.overrideWithValue(firebaseAuth),
     switchableStorageProvider.overrideWithValue(storageHelper),
     shareHelperProvider.overrideWithValue(shareHelper),
+    appSessionHooksOverride,
     driveConfigProvider.overrideWithValue(
       DriveConfig.fromEnvironment(
         apiKey: DefaultFirebaseOptions.web.apiKey,

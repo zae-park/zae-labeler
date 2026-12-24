@@ -7,7 +7,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../core/di/providers.dart';
-import '../../sync/cloud_sync_provider.dart';
+import 'session_hooks.dart';
 import 'session_policy.dart';
 
 String sessionLengthLabel(AppLocalizations l, SessionLength v) => switch (v) {
@@ -32,7 +32,7 @@ class _SessionSettingsState extends ConsumerState<SessionSettings> {
     final l = context.l10n;
     final prefs = ref.read(userPreferenceServiceProvider);
     final length = SessionLength.parse(prefs.sessionLength);
-    final canClear = ref.watch(cloudSyncProvider).active;
+    final canClear = ref.watch(canClearOnSignOutProvider);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

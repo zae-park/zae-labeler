@@ -11,17 +11,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../collab/collab_data.dart';
-import '../../collab/collab_providers.dart';
-import '../../collab/label_disputes.dart';
-
 import '../../../core/di/providers.dart';
 
 import '../../../infra/infra_providers.dart';
 
-import '../../sync/cloud_sync_provider.dart';
 import '../providers/auth_provider.dart';
-import '../../autolabel/providers/auto_label_provider.dart';
+import 'session_hooks.dart';
 
 /// 로그인 유지 기간.
 enum SessionLength {
@@ -71,17 +66,21 @@ class SessionController {
   SessionController(this.ref);
   final Ref ref;
 
-  /// 지우기는 클라우드 동기화가 켜져 있을 때만 허용합니다(아니면 클라우드에 사본이 없어 데이터를 잃습니다).
-  bool get canClearOnSignOut => ref.read(cloudSyncProvider).active;
+  List<SessionHook> get _hooks => ref.read(sessionHooksProvider);
+
+  /// 지우기는 클라우드에 올려 둘 수 있을 때(동기화가 켜져 있을 때)만 허용합니다(아니면 사본이 없어 데이터를 잃습니다).
+  bool get canClearOnSignOut => ref.read(canClearOnSignOutProvider);
 
   /// [clearLocal]이면 먼저 올리고, 성공했을 때만 로그아웃 후 이 기기의 프로젝트·라벨·데이터 파일을 지웁니다.
   /// [force]이면(자동 로그아웃) 올리기에 실패해도 로그아웃은 하되 데이터는 지우지 않습니다.
   Future<SignOutResult> signOut({required bool clearLocal, bool force = false}) async {
     var clear = clearLocal && canClearOnSignOut;
     if (clear) {
-      final sync = ref.read(cloudSyncProvider.notifier);
-      await sync.syncAll();
-      final failed = ref.read(cloudSyncProvider).error != null || ref.read(syncTrackerProvider).hasPending;
+      var ok = true;
+      for (final h in _hooks) {
+        ok = await h.backUp(ref) && ok;
+      }
+      final failed = !ok || ref.read(syncTrackerProvider).hasPending;
       if (failed) {
         if (!force) return SignOutResult.syncFailed;
         clear = false;
@@ -92,8 +91,9 @@ class SessionController {
     final prefs = ref.read(userPreferenceServiceProvider);
     await prefs.setGuestMode(false);
     await prefs.setLastActiveAt(null);
-    // 공용 기기에서 남이 쓰지 않도록 자동 라벨링 API 키도 지웁니다.
-    await ref.read(autoLabelSettingsProvider.notifier).forgetKey();
+    for (final h in _hooks) {
+      await h.afterSignOut(ref);
+    }
     if (!clear) return SignOutResult.signedOut;
 
     await clearLocalWorkspace();
@@ -115,10 +115,9 @@ class SessionController {
       }
     }
     await local.saveProjectList(const []);
-    await ref.read(sharedRegistryProvider.notifier).clear();
-    await ref.read(labelDisputesProvider.notifier).clear();
-    await ref.read(seenDisputesProvider.notifier).clear();
-    await ref.read(collabSetupProvider.notifier).clear();
+    for (final h in _hooks) {
+      await h.clearLocal(ref);
+    }
     await ref.read(syncTrackerProvider).clearAll();
     ref.read(storageRevisionProvider.notifier).bump();
   }

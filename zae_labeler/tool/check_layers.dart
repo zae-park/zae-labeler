@@ -11,6 +11,9 @@
 //
 // 기능 사이의 의존은 tool/layer_baseline.txt에 적힌 것만 허용합니다(지금 있는 것을 기록한 목록).
 // 목록에 없는 새 의존이 생기면 실패하고, 없어진 의존은 목록에서 지우라고 알려 줍니다.
+//
+// 기능 간 순환: 화면(ui/ 폴더)을 뺀 코드(모델·로직·provider·유스케이스)끼리는 순환이 없어야 합니다.
+// 화면은 다른 기능의 화면을 열 수 있으므로(예: 목록 → 라벨링 → 검수) 화면끼리의 순환은 허용합니다.
 import 'dart:io';
 
 const _allowed = <String, Set<String>>{
@@ -43,6 +46,8 @@ void main(List<String> args) {
   final conditional = RegExp(r'''['"]([^'"]+\.dart)['"]''');
   final violations = <String, List<String>>{};
   final featureEdges = <String>{};
+  // 화면을 뺀 기능 간 의존: from → to → 예시 파일
+  final coreEdges = <String, Map<String, String>>{};
 
   for (final entity in root.listSync(recursive: true)) {
     if (entity is! File || !entity.path.endsWith('.dart')) continue;
@@ -66,6 +71,9 @@ void main(List<String> args) {
         if (from.startsWith('feature:') && to.startsWith('feature:')) {
           final edge = '${from.substring(8)} -> ${to.substring(8)}';
           featureEdges.add(edge);
+          if (!rel.contains('/ui/') && !target.contains('/ui/')) {
+            coreEdges.putIfAbsent(from.substring(8), () => {}).putIfAbsent(to.substring(8), () => '$rel → $target');
+          }
           if (baseline.contains(edge)) continue;
           violations.putIfAbsent('새 기능 간 의존: $edge', () => []).add(rel);
           continue;
@@ -88,6 +96,12 @@ void main(List<String> args) {
       stdout.writeln(e);
     }
   }
+  for (final cycle in _cycles(coreEdges)) {
+    violations.putIfAbsent('화면 밖 기능 간 순환: ${[...cycle, cycle.first].join(' -> ')}', () => []).addAll([
+      for (var i = 0; i < cycle.length; i++) coreEdges[cycle[i]]![cycle[(i + 1) % cycle.length]]!,
+    ]);
+  }
+
   if (violations.isEmpty) {
     stdout.writeln('계층 규칙 통과 (기능 간 의존 ${featureEdges.length}개는 기준 목록에 있음)');
     return;
@@ -102,4 +116,32 @@ void main(List<String> args) {
   }
   stderr.writeln('\n규칙은 ARCHITECTURE.md를 보세요. 기능 간 의존이 정말 필요하면 tool/layer_baseline.txt에 추가하세요.');
   exitCode = 1;
+}
+
+/// 순환을 하나씩 찾습니다(깊이 우선 탐색, 같은 순환은 한 번만).
+List<List<String>> _cycles(Map<String, Map<String, String>> edges) {
+  final found = <List<String>>[];
+  final seen = <String>{};
+  final state = <String, int>{}; // 1: 탐색 중, 2: 끝
+  final path = <String>[];
+  void visit(String v) {
+    state[v] = 1;
+    path.add(v);
+    for (final w in (edges[v]?.keys.toList() ?? <String>[])..sort()) {
+      if (state[w] == 1) {
+        final cycle = path.sublist(path.indexOf(w));
+        final key = ([...cycle]..sort()).join(',');
+        if (seen.add(key)) found.add(cycle);
+      } else if (state[w] == null) {
+        visit(w);
+      }
+    }
+    path.removeLast();
+    state[v] = 2;
+  }
+
+  for (final v in edges.keys.toList()..sort()) {
+    if (state[v] == null) visit(v);
+  }
+  return found;
 }

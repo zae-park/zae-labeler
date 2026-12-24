@@ -10,11 +10,11 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/data/services/adaptive_unified_data_loader.dart';
 import 'package:zae_labeler/src/features/data/services/unified_data_service.dart';
-import 'package:zae_labeler/src/features/label/repository/label_repository.dart';
+import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
 import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
 import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
-import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
+import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
