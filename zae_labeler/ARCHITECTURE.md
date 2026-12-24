@@ -51,7 +51,7 @@ lib/
 | 에이전트·예측 결과 형식 ↔ 라벨 | `features/agent/logic/agent_mode_codecs.dart` | `agentCodecOf` |
 | 예측 결과 별칭 맞추기 | `features/review/logic/prediction_import.dart` | `_normalize` |
 | API 키 자동 라벨링 지시·스키마 | `features/autolabel/logic/claude_labeler.dart` | `_task`, `labelSchema` |
-| 내보내기 | `features/label/export/label_exporter.dart` | 형식(`ExportFormat`)별, 3단계에서 나눔 |
+| 내보내기 | `features/label/export/label_exporter.dart` (`_filesFor`) | 형식(`ExportFormat`)별. 형식 묶음은 `export/formats/*.dart` |
 
 `LabelModelFactory`·`LabelModelConverter`·`LabelValidator`·`classCountsOf`는 도메인 Strategy에 맡기는 얇은 진입점입니다.
 
@@ -69,6 +69,6 @@ lib/
 | 0 | 계층 검사기 + 이 문서 | 완료 |
 | 1 | 뼈대 정리: `app`·`shared`·`infra`·`core` 분리, 의존성 연결 나누기 | 완료 |
 | 2 | 라벨링 종류 Strategy: 종류별 검증·MCP 변환·내보내기·예측 가져오기·통계를 종류별 객체로 모으기 (위 "라벨링 종류") | 완료 |
-| 3 | 큰 파일 나누기: 프로젝트 설정·검수·에이전트 연결 화면, 내보내기, 라벨링 기본 화면 | 예정 |
+| 3 | 큰 파일 나누기: 프로젝트 설정·검수·에이전트 연결 화면, 내보내기, 라벨링 기본 화면 (모두 620줄 이하) | 완료 |
 | 4 | 기능 간 순환 끊기: 작업이력은 이벤트로(Observer), 공동작업·동기화를 하나의 클라우드 모듈로, 기능 공개 진입점(Facade) | 예정 |
 | 5 | 기능 폴더 이름 통일: `domain` · `data` · `application` · `presentation` | 예정 |

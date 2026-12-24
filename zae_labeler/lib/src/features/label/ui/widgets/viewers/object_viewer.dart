@@ -9,7 +9,7 @@ import 'text_viewer.dart' show TextPage;
 class ObjectViewer extends StatelessWidget {
   final Map<String, dynamic> jsonData;
 
-  const ObjectViewer._internal({super.key, required this.jsonData});
+  const ObjectViewer._internal({required this.jsonData});
 
   factory ObjectViewer.fromString(String jsonString) {
     final decoded = jsonDecode(jsonString);
