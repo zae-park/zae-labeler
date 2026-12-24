@@ -16,12 +16,12 @@ import 'package:zae_labeler/src/features/agent/logic/label_codec.dart';
 import 'package:zae_labeler/src/features/autolabel/logic/claude_labeler.dart';
 import 'package:zae_labeler/src/features/label/export/image_codec.dart';
 import 'package:zae_labeler/src/features/label/export/label_exporter.dart';
-import 'package:zae_labeler/src/features/label/repository/label_repository.dart';
+import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
 import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
 import 'package:zae_labeler/src/features/label/view_models/keypoint_labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
 import 'package:zae_labeler/src/features/label/view_models/polygon_labeling_view_model.dart';
-import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
+import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
 import 'package:zae_labeler/src/features/review/logic/prediction_import.dart';
 
 import '../../support/in_memory_storage_helper.dart';

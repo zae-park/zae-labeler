@@ -10,10 +10,9 @@ agent -> label
 agent -> project
 agent -> review
 auth -> admin
-auth -> autolabel
 auth -> collab
-auth -> sync
 autolabel -> agent
+autolabel -> auth
 autolabel -> data
 autolabel -> label
 autolabel -> project

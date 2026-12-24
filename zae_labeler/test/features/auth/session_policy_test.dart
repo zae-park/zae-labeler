@@ -12,6 +12,7 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:zae_labeler/src/app/session_hooks.dart';
 import 'package:zae_labeler/src/features/auth/session/session_policy.dart';
 import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
 import 'package:zae_labeler/src/features/sync/cloud_sync_remote.dart';
@@ -76,6 +77,7 @@ void main() {
           authProvider.overrideWith(() => auth),
           cloudSyncRemoteProvider.overrideWithValue(remote ?? MemoryCloudSyncRemote()),
           sharedRemoteProvider.overrideWithValue(null),
+          appSessionHooksOverride,
         ],
       );
       addTearDown(c.dispose);

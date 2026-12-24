@@ -7,8 +7,8 @@ import 'package:zae_labeler/src/features/project/logic/project_validator.dart';
 import '../../../core/models/project/project_model.dart';
 
 // 레포지토리 경로는 프로젝트 구조에 맞춰 조정하세요.
-import '../../project/repository/project_repository.dart';
-import '../../label/repository/label_repository.dart';
+import '../../../infra/repositories/project_repository.dart';
+import '../../../infra/repositories/label_repository.dart';
 
 /// 모드 변경 시 기존 라벨을 어떻게 처리할지 선택하는 정책
 enum ModeChangePolicy {

@@ -23,13 +23,13 @@ import 'package:zae_labeler/src/features/activity/activity_event.dart';
 import 'package:zae_labeler/src/features/activity/activity_log.dart';
 import 'package:zae_labeler/src/features/activity/activity_providers.dart';
 import 'package:zae_labeler/src/features/activity/ui/activity_page.dart';
-import 'package:zae_labeler/src/features/label/repository/label_repository.dart';
+import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
 import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
 import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
 import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
-import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
+import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';

@@ -1,30 +1,14 @@
 // lib/src/features/label/use_cases/label_use_cases.dart
 import '../../../core/models/project/project_model.dart';
+
+export 'package:zae_labeler/src/core/logic/labeling_summary.dart' show LabelingSummary;
+
 import '../../../core/models/label/label_model.dart' show LabelModel, LabelingMode, LabelStatus;
-import '../../label/repository/label_repository.dart';
-import '../../project/repository/project_repository.dart';
+import '../../../infra/repositories/label_repository.dart';
+import '../../../infra/repositories/project_repository.dart';
 
-import 'package:zae_labeler/src/core/logic/cross_pairing.dart';
+import 'package:zae_labeler/src/core/logic/labeling_summary.dart';
 import 'package:zae_labeler/src/core/logic/label_validator.dart';
-
-/// ---------------------------------------------------------------------------
-/// 📊 라벨링 요약 DTO
-/// ---------------------------------------------------------------------------
-class LabelingSummary {
-  final int total; // 전체 데이터 개수 (= project.dataInfos.length)
-  final int complete; // 완료 상태 개수
-  final int warning; // 경고 상태 개수(불완전/의심 등)
-  final int incomplete; // 미완료 개수 (= total - complete)
-  final double progress; // 진행률(0.0~1.0) = complete / total
-
-  const LabelingSummary({required this.total, required this.complete, required this.warning, required this.incomplete, required this.progress});
-
-  LabelingSummary.empty() : total = 0, complete = 0, warning = 0, incomplete = 0, progress = 0.0;
-
-  @override
-  String toString() =>
-      'LabelingSummary(total=$total, complete=$complete, warning=$warning, incomplete=$incomplete, progress=${(progress * 100).toStringAsFixed(1)}%)';
-}
 
 /// ---------------------------------------------------------------------------
 /// ✅ LabelUseCases (최종 파사드)
@@ -164,28 +148,7 @@ class LabelUseCases {
   /// 주어진 프로젝트/라벨 컬렉션을 기반으로 진행 요약 계산.
   /// - 경고는 완료와 별도 집계(불완전/의심치가 있는 경우)
   /// - 미완료 = total - complete
-  LabelingSummary computeSummaryFor(Project project, List<LabelModel> labels) {
-    final labelMap = {for (final m in labels) m.dataId: m};
-
-    // 진행 단위: 교차 분류는 데이터 쌍(nC2, dataId = pairId), 나머지는 데이터 1건
-    final unitIds = project.mode == LabelingMode.crossClassification
-        ? [
-            for (final p in generateCrossPairs([for (final d in project.dataInfos) d.id])) p.pairId,
-          ]
-        : [for (final d in project.dataInfos) d.id];
-
-    final total = unitIds.length;
-    int complete = 0, warning = 0;
-    for (final id in unitIds) {
-      final status = LabelValidator.getStatus(project, labelMap[id]);
-      if (status == LabelStatus.complete) complete++;
-      if (status == LabelStatus.warning) warning++;
-    }
-
-    final incomplete = (total - complete).clamp(0, total);
-    final progress = total == 0 ? 0.0 : complete / total;
-    return LabelingSummary(total: total, complete: complete, warning: warning, incomplete: incomplete, progress: progress);
-  }
+  LabelingSummary computeSummaryFor(Project project, List<LabelModel> labels) => LabelingSummary.of(project, labels);
 
   /// (편의) 상태 맵 계산: dataId → LabelStatus
   Map<String, LabelStatus> statusMapFor(Project project, List<LabelModel> labels) {
