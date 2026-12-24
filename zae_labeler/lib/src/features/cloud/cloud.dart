@@ -15,3 +15,4 @@ export 'presentation/collab_sheet.dart' show showCollabSheet, showJoinDialog;
 export 'presentation/dispute_dialog.dart' show disputeMemberName, showDisputeDialog;
 export 'presentation/feature_requests_dialog.dart' show FeatureRequestList;
 export 'presentation/sync_ui.dart' show SyncSettingsSection, SyncStatusButton;
+export 'presentation/drive_backup_sheet.dart' show driveBackupAvailableProvider, showDriveBackupSheet;

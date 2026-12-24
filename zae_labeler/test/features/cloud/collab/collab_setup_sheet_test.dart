@@ -12,9 +12,9 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/cloud/application/app_features.dart';
 import 'package:zae_labeler/src/features/cloud/application/collab_data.dart';
 import 'package:zae_labeler/src/features/cloud/application/collab_providers.dart';
+import 'package:zae_labeler/src/features/cloud/application/cloud_sync_provider.dart';
 import 'package:zae_labeler/src/features/cloud/domain/shared_project.dart';
 import 'package:zae_labeler/src/features/cloud/presentation/collab_setup_sheet.dart';
 
@@ -49,6 +49,7 @@ void main() {
         await c.read(collabControllerProvider).share(project);
         final ctl = c.read(collabDataProvider);
         await ctl.uploadAll(project, await ctl.scan(project));
+        await ctl.setLinkSharing('p1', true);
         return parseInviteCode(await c.read(collabControllerProvider).createInviteLink('p1', 'Pets', SharedRole.editor))!;
       });
       await bob.session((c) async {
@@ -98,14 +99,73 @@ void main() {
     });
   });
 
-  testWidgets('데이터 파일 공유가 꺼져 있으면 올리기·받기 대신 요청 안내를 보여 주고, 요청을 남긴다', (tester) async {
+  testWidgets('소유자: 기다리는 멤버에게 Drive 폴더를 공유하고 링크 공유를 켤 수 있다', (tester) async {
     tester.view.physicalSize = const Size(900, 1400);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     final backend = MemorySharedBackend();
-    final alice = Device('alice', 'Alice', backend, projects: [project], features: AppFeatures.off);
-    final bob = Device('bob', 'Bob', backend, features: AppFeatures.off);
+    final alice = Device('alice', 'Alice', backend, projects: [project]);
+    final bob = Device('bob', 'Bob', backend);
+    await tester.runAsync(() async {
+      await alice.files.put('d0', Uint8List.fromList([1, 2, 3]));
+      final code = await alice.session((c) async {
+        await c.read(collabControllerProvider).share(project);
+        final ctl = c.read(collabDataProvider);
+        await ctl.uploadAll(project, await ctl.scan(project));
+        return parseInviteCode(await c.read(collabControllerProvider).createInviteLink('p1', 'Pets', SharedRole.editor))!;
+      });
+      await bob.session((c) async {
+        final ctl = c.read(collabControllerProvider);
+        await ctl.join((await ctl.lookupInvite(code))!);
+        await c.read(collabDataProvider).downloadAll(project, ['d0']).catchError((_) => 0);
+      });
+    });
+
+    await alice.session((c) async {
+      await tester.runAsync(() => c.read(cloudSyncProvider.notifier).syncAll());
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: c,
+          child: const MaterialApp(
+            locale: Locale('en'),
+            localizationsDelegates: [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(body: CollabSetupSheet(projectId: 'p1')),
+          ),
+        ),
+      );
+      Future<void> settle() async {
+        for (var i = 0; i < 6; i++) {
+          await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 20)));
+          await tester.pump(const Duration(milliseconds: 50));
+        }
+      }
+
+      await settle();
+      expect(find.text('Share with 1 member'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('collab-share-members')));
+      await settle();
+      expect(find.byKey(const Key('collab-share-members')), findsNothing);
+      expect(backend.drive.folders.values.single.readers, {'bob@example.com'});
+
+      await tester.tap(find.byKey(const Key('collab-link-share')));
+      await settle();
+      expect(backend.drive.folders.values.single.public, isTrue);
+      expect(tester.widget<SwitchListTile>(find.byKey(const Key('collab-link-share'))).value, isTrue);
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pumpWidget(const SizedBox());
+    });
+  });
+
+  testWidgets('Drive를 쓸 수 없는 기기에서는 올리기·받기 대신 웹 안내를 보여 준다', (tester) async {
+    tester.view.physicalSize = const Size(900, 1400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    final backend = MemorySharedBackend();
+    final alice = Device('alice', 'Alice', backend, projects: [project], driveAvailable: false);
+    final bob = Device('bob', 'Bob', backend, driveAvailable: false);
     await tester.runAsync(() async {
       final code = await alice.session((c) async {
         await c.read(collabControllerProvider).share(project);
@@ -139,15 +199,8 @@ void main() {
       expect(find.text('Not shared yet 3'), findsOneWidget);
       expect(find.byKey(const Key('collab-download')), findsNothing);
       expect(find.byKey(const Key('collab-upload')), findsNothing);
-      expect(find.byKey(const Key('collab-data-soon')), findsOneWidget);
+      expect(find.textContaining('Google Drive on the web'), findsOneWidget);
       expect(find.byKey(const Key('collab-link-files')), findsOneWidget, reason: '같은 파일 연결은 그대로');
-
-      await tester.tap(find.byKey(const Key('collab-request')));
-      await settle();
-      expect(bob.requests.items.keys, ['collab_data_bob']);
-      expect(bob.requests.items.values.single.projectName, 'Pets');
-      expect(find.byKey(const Key('collab-requested')), findsOneWidget);
-      await tester.pump(const Duration(seconds: 4));
       await tester.pumpWidget(const SizedBox());
     });
   });

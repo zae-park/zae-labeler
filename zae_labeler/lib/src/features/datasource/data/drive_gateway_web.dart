@@ -127,11 +127,19 @@ class _WebDriveGateway implements DriveGateway {
   }
 
   @override
-  Future<List<DriveFile>?> pick({required String token, required String apiKey, required String appId, required List<String> mimeTypes, String? locale}) {
+  Future<List<DriveFile>?> pick({
+    required String token,
+    required String apiKey,
+    required String appId,
+    required List<String> mimeTypes,
+    String? locale,
+    String? parentId,
+  }) {
     final picker = _obj(_obj(globalContext, 'google'), 'picker');
     final viewId = _obj(picker, 'ViewId');
     final view = (picker['DocsView'] as JSFunction).callAsConstructor<JSObject>(viewId['DOCS']);
-    view.callMethod('setMimeTypes'.toJS, mimeTypes.join(',').toJS);
+    if (mimeTypes.isNotEmpty) view.callMethod('setMimeTypes'.toJS, mimeTypes.join(',').toJS);
+    if (parentId != null) view.callMethod('setParent'.toJS, parentId.toJS);
     view.callMethod('setIncludeFolders'.toJS, true.toJS);
     view.callMethod('setSelectFolderEnabled'.toJS, false.toJS);
 

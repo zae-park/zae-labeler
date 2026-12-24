@@ -1027,7 +1027,7 @@
     "collab_signIn": "Sign in",
     "collab_introTogether": "Split the labeling of one project across people. Invite links give edit or view access.",
     "collab_introMerge": "Labels merge on their own. If two people change the same item between syncs, it's flagged as a conflict so you can choose which label to keep.",
-    "collab_introData": "Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.",
+    "collab_introData": "The owner keeps data files in their Google Drive and shares them with members (web). URL data shows up as is.",
     "collab_start": "Start collaborating",
     "collab_members": "{count} members",
     "@collab_members": {
@@ -1206,20 +1206,9 @@
             }
         }
     },
-    "collabSetup_usage": "Uploaded {used} of {limit}",
-    "@collabSetup_usage": {
-        "placeholders": {
-            "used": {
-                "type": "String"
-            },
-            "limit": {
-                "type": "String"
-            }
-        }
-    },
     "collabSetup_linkFiles": "Link same files",
     "collabSetup_linkFolder": "Link folder",
-    "collabSetup_missingHint": "These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.",
+    "collabSetup_missingHint": "These will be available once the owner uploads them. If you have the same files, link them yourself.",
     "collabSetup_progress": "{done} / {total}",
     "@collabSetup_progress": {
         "placeholders": {
@@ -1239,7 +1228,7 @@
             }
         }
     },
-    "collabSetup_uploadSkipped": "Skipped: too large {tooLarge}, over limit {overQuota}, unreadable {failed}",
+    "collabSetup_uploadSkipped": "Skipped: too large {tooLarge}, Drive full {overQuota}, unreadable {failed}",
     "@collabSetup_uploadSkipped": {
         "placeholders": {
             "tooLarge": {
@@ -1269,7 +1258,7 @@
             }
         }
     },
-    "collabSetup_storageFailed": "Couldn't reach shared storage. The project owner may need to enable Firebase Storage.",
+    "collabSetup_storageFailed": "Couldn't reach Google Drive.",
     "collabSetup_stepImport": "Bring previous work (optional)",
     "collabSetup_importHint": "If you labeled the same data in a project of your own, bring over labels for items with the same file name. Only newer labels overwrite.",
     "collabSetup_importFrom": "From project",
@@ -1297,9 +1286,7 @@
             }
         }
     },
-    "collab_introDataSoon": "Data files aren't shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.",
-    "collabSetup_dataSoon": "Sharing data files is coming soon",
-    "collabSetup_dataSoonHint": "For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.",
+    "collab_introDataSoon": "On the web, data files are shared through the owner's Google Drive. Elsewhere, URL data shows up as is, and members link the same files themselves.",
     "featureRequest_button": "Request this feature",
     "featureRequest_privacy": "Your name and email go to the operator with the request.",
     "featureRequest_sent": "Request sent. Thanks!",
@@ -2038,5 +2025,89 @@
     },
     "agent_resultRemoved": "Disconnected",
     "agent_resultNotRegistered": "Was not connected",
-    "agent_resultRemoveExtension": "Remove it in Claude: Settings → Extensions → zae-labeler"
+    "agent_resultRemoveExtension": "Remove it in Claude: Settings → Extensions → zae-labeler",
+    "collabSetup_shareRequested": "Saved your Google account ({email}). You can download once the owner opens the app and shares the folder.",
+    "@collabSetup_shareRequested": {
+        "placeholders": {
+            "email": {
+                "type": "String"
+            }
+        }
+    },
+    "collabSetup_sharedMembers": "{count, plural, =1{Shared the Drive folder with 1 member} other{Shared the Drive folder with {count} members}}",
+    "@collabSetup_sharedMembers": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_shareMembers": "{count, plural, =1{Share with 1 member} other{Share with {count} members}}",
+    "@collabSetup_shareMembers": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "collabSetup_shareMembersHint": "Members who connected Google Drive are waiting. They get view access to your project folder.",
+    "collabSetup_ownerUploads": "The owner uploads data files to their Google Drive and shares them.",
+    "collabSetup_memberDriveHint": "You'll connect your Google account to download. The first time, select all files in the Drive window (the app only reads files you pick).",
+    "collabSetup_driveWebOnly": "Data files are shared through Google Drive on the web. Here, link the same files yourself.",
+    "collabSetup_linkShare": "Anyone with the link can download",
+    "collabSetup_linkShareHint": "Members download without signing in to Google. Anyone who knows the folder link can view the files.",
+    "collabSetup_driveUsage": "{size} stored in the owner's Google Drive",
+    "@collabSetup_driveUsage": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "drive_p_quotaExceeded": "Your Google Drive storage is full.",
+    "driveBackup_title": "Google Drive backup",
+    "driveBackup_intro": "Keep this project's data files in the 'ZAE Labeler' folder of your Google Drive and download them on your other devices.",
+    "driveBackup_connect": "Connect Google Drive",
+    "driveBackup_status": "This device {here} · Drive {drive} · total {total}",
+    "@driveBackup_status": {
+        "placeholders": {
+            "here": {
+                "type": "int"
+            },
+            "drive": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "driveBackup_upload": "Upload to Drive ({count})",
+    "@driveBackup_upload": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveBackup_download": "Download here ({count})",
+    "@driveBackup_download": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveBackup_synced": "Everything is in sync.",
+    "driveBackup_missing": "{count, plural, =1{1 item is neither on this device nor in Drive.} other{{count} items are neither on this device nor in Drive.}}",
+    "@driveBackup_missing": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveBackup_webOnly": "Google Drive backup is available on the web.",
+    "projectTile_drive": "Google Drive backup",
+    "projectTile_driveHint": "Move data files between your devices"
 }

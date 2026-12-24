@@ -14,15 +14,35 @@ import 'package:zae_labeler/src/features/cloud/application/cloud_sync_provider.d
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/infra/storage/switchable_storage_helper.dart';
 
+import 'package:zae_labeler/src/features/cloud/data/data_drive.dart';
+
 import 'fake_auth.dart';
+import 'fake_data_drive.dart';
 import 'in_memory_storage_helper.dart';
 import 'memory_cloud_sync_remote.dart';
 import 'memory_shared_remote.dart';
 
 /// 기기 하나: 자기 로컬 저장소와 설정(SharedPreferences는 테스트에서 전역이라 세션마다 바꿔 끼웁니다).
 class Device {
-  Device(this.uid, this.name, this.backend, {List<Project> projects = const [], this.features = const AppFeatures(collabData: true)})
-    : local = InMemoryStorageHelper()..projects = [...projects];
+  Device(
+    this.uid,
+    this.name,
+    this.backend, {
+    List<Project> projects = const [],
+    this.features = const AppFeatures(collabData: true),
+    String? email,
+    this.driveAvailable = true,
+  }) : local = InMemoryStorageHelper()..projects = [...projects],
+       email = email ?? '$uid@example.com';
+
+  /// 이 사용자의 Google 계정(Drive)
+  final String email;
+
+  /// false면 Drive를 쓸 수 없는 기기(데스크톱 앱 등)
+  final bool driveAvailable;
+
+  /// 마지막 세션의 Drive(연결 횟수 확인용)
+  FakeDataDrive? lastDrive;
 
   /// 운영 기능 스위치(기본: 데이터 파일 공유 켬)
   final AppFeatures features;
@@ -44,6 +64,7 @@ class Device {
     SharedPreferences.setMockInitialValues(_prefs);
     final prefs = await SharedPreferences.getInstance();
     final remote = MemorySharedRemote(backend, uid: uid, userName: name);
+    final drive = lastDrive = FakeDataDrive(backend.drive, email, available: driveAvailable);
     final c = ProviderContainer(
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
@@ -52,6 +73,7 @@ class Device {
         authProvider.overrideWith(() => FakeAuth(FakeUser(uid: uid, displayName: name))),
         cloudSyncRemoteProvider.overrideWithValue(personal),
         sharedRemoteProvider.overrideWithValue(remote),
+        dataDriveProvider.overrideWithValue(drive),
         appFeaturesProvider.overrideWith((ref) async => features),
         featureRequestServiceProvider.overrideWithValue(requests),
       ],

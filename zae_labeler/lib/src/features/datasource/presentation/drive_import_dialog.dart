@@ -174,20 +174,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
     DriveStep.download => l.drive_step_download,
   };
 
-  String _problem(AppLocalizations l, DriveProblem p, int? count) => switch (p) {
-    DriveProblem.notConfigured => l.drive_p_notConfigured,
-    DriveProblem.unsupported => l.drive_p_unsupported,
-    DriveProblem.scriptFailed => l.drive_p_scriptFailed,
-    DriveProblem.popupBlocked => l.drive_p_popupBlocked,
-    DriveProblem.popupClosed => l.drive_p_popupClosed,
-    DriveProblem.consentDenied => l.drive_p_consentDenied,
-    DriveProblem.cancelled => count != null ? l.drive_p_noUsable(count) : l.drive_p_cancelled,
-    DriveProblem.apiDisabled => l.drive_p_apiDisabled,
-    DriveProblem.noPermission => l.drive_p_noPermission,
-    DriveProblem.notFound => l.drive_p_notFound,
-    DriveProblem.network => l.drive_p_network,
-    DriveProblem.rateLimited => l.drive_p_rateLimited,
-  };
+  String _problem(AppLocalizations l, DriveProblem p, int? count) => driveProblemText(l, p, count: count);
 
   String _message(AppLocalizations l, DriveStep s, _StepState st) {
     if (s == DriveStep.download && st.state == CheckState.running) return l.drive_downloading(_done, _total);
@@ -376,3 +363,20 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
     );
   }
 }
+
+/// 드라이브 문제 → 안내 문구(가져오기·Drive 보관에서 함께 씀)
+String driveProblemText(AppLocalizations l, DriveProblem p, {int? count}) => switch (p) {
+  DriveProblem.notConfigured => l.drive_p_notConfigured,
+  DriveProblem.unsupported => l.drive_p_unsupported,
+  DriveProblem.scriptFailed => l.drive_p_scriptFailed,
+  DriveProblem.popupBlocked => l.drive_p_popupBlocked,
+  DriveProblem.popupClosed => l.drive_p_popupClosed,
+  DriveProblem.consentDenied => l.drive_p_consentDenied,
+  DriveProblem.cancelled => count != null ? l.drive_p_noUsable(count) : l.drive_p_cancelled,
+  DriveProblem.apiDisabled => l.drive_p_apiDisabled,
+  DriveProblem.noPermission => l.drive_p_noPermission,
+  DriveProblem.notFound => l.drive_p_notFound,
+  DriveProblem.network => l.drive_p_network,
+  DriveProblem.rateLimited => l.drive_p_rateLimited,
+  DriveProblem.quotaExceeded => l.drive_p_quotaExceeded,
+};
