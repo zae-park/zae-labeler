@@ -135,8 +135,6 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           const AgentConnectButton(),
         ] else
           _OverflowMenu(
-            sort: _sort,
-            onSort: (s) => setState(() => _sort = s),
             onAgent: () => showAgentConnectDialog(context),
             onRefresh: _refresh,
             onImport: _importProject,
@@ -313,47 +311,35 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-enum _ListAction { sortDefault, sortName, agent, refresh, import, join }
+enum _ListAction { agent, refresh, import, join }
 
-/// 좁은 화면의 더보기 메뉴: 정렬·에이전트 연결·새로고침·프로젝트 가져오기
+/// 좁은 화면의 더보기 메뉴: 가져오기·초대로 참여·에이전트 연결·새로고침 (정렬은 목록 머리말에)
 class _OverflowMenu extends StatelessWidget {
-  final ProjectSort sort;
-  final ValueChanged<ProjectSort> onSort;
   final VoidCallback onAgent;
   final VoidCallback onRefresh;
   final VoidCallback onImport;
   final VoidCallback onJoin;
 
-  const _OverflowMenu({required this.sort, required this.onSort, required this.onAgent, required this.onRefresh, required this.onImport, required this.onJoin});
+  const _OverflowMenu({required this.onAgent, required this.onRefresh, required this.onImport, required this.onJoin});
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    PopupMenuItem<_ListAction> item(_ListAction v, IconData icon, String text, {bool checked = false}) => PopupMenuItem(
+    PopupMenuItem<_ListAction> item(_ListAction v, IconData icon, String text) => PopupMenuItem(
       value: v,
-      child: ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: Icon(icon),
-        title: Text(text),
-        trailing: checked ? const Icon(Icons.check_rounded, size: 18) : null,
-      ),
+      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text)),
     );
     return PopupMenuButton<_ListAction>(
       key: const Key('project-list-more'),
       tooltip: l.common_more,
       icon: const Icon(Icons.more_horiz_rounded),
       onSelected: (a) => switch (a) {
-        _ListAction.sortDefault => onSort(ProjectSort.original),
-        _ListAction.sortName => onSort(ProjectSort.name),
         _ListAction.agent => onAgent(),
         _ListAction.refresh => onRefresh(),
         _ListAction.import => onImport(),
         _ListAction.join => onJoin(),
       },
       itemBuilder: (_) => [
-        item(_ListAction.sortDefault, Icons.sort_rounded, l.sort_default, checked: sort == ProjectSort.original),
-        item(_ListAction.sortName, Icons.sort_by_alpha_rounded, l.sort_name, checked: sort == ProjectSort.name),
-        const PopupMenuDivider(),
         item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
         item(_ListAction.join, Icons.group_add_outlined, l.collab_joinMenu),
         item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),

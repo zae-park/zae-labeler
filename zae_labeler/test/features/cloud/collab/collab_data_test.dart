@@ -58,7 +58,7 @@ void main() {
     return (backend, alice, bob);
   }
 
-  test('소유자가 데이터를 올리면 멤버가 받아 이 기기에서 쓸 수 있다', () async {
+  test('소유자가 Drive에 올리고, 멤버가 Drive를 연결하면 이메일로 공유받아 피커로 골라 받는다', () async {
     final (backend, alice, bob) = await setUpShared();
 
     await alice.session((c) async {
@@ -69,38 +69,132 @@ void main() {
       expect(a.uploadable, unorderedEquals(['d0', 'd1']));
       final r = await ctl.uploadAll(project, a);
       expect(r.uploaded, 2);
-      expect(c.read(sharedMetaProvider('p1'))!.dataFiles, {'d0': 10, 'd1': 20});
+      final meta = c.read(sharedMetaProvider('p1'))!;
+      expect(meta.dataFiles, {'d0': 10, 'd1': 20});
+      expect(meta.driveFolder, isNotNull);
       expect((await ctl.scan(project)).uploadable, isEmpty);
     });
-    expect(backend.files.keys, unorderedEquals(['p1/d0', 'p1/d1']));
+    expect(backend.drive.files.values.map((f) => f.name), unorderedEquals(['d0__cat_0.png', 'd1__dog_1.png']));
+    expect(backend.drive.files.values.map((f) => f.owner).toSet(), {'alice@example.com'}, reason: '소유자 Drive에 보관');
 
+    // 밥: 아직 공유받지 않았으면 이메일만 남김
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final ctl = c.read(collabDataProvider);
+      final p = bob.local.projects.single;
+      final a = await ctl.scan(p);
+      expect(a.count(DataSource.cloud), 2);
+      expect(a.ready, 1);
+      await expectLater(ctl.downloadAll(p, a.idsOf(DataSource.cloud)), throwsA(isA<DriveShareNeeded>()));
+    });
+    expect((backend.docs['p1']!['emails'] as Map)['bob'], 'bob@example.com');
+    expect(backend.drive.picks, 0);
+
+    // 앨리스: 기다리는 멤버에게 공유
+    await alice.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      expect(c.read(sharedMetaProvider('p1'))!.unsharedEmails, ['bob@example.com']);
+      expect(await c.read(collabDataProvider).shareWithMembers('p1'), 1);
+      expect(c.read(sharedMetaProvider('p1'))!.unsharedEmails, isEmpty);
+    });
+
+    // 밥: 피커로 골라 받음
     await bob.session((c) async {
       await c.read(cloudSyncProvider.notifier).syncAll();
       final ctl = c.read(collabDataProvider);
       final p = bob.local.projects.single;
       var a = await ctl.scan(p);
-      expect(a.count(DataSource.cloud), 2);
-      expect(a.ready, 1);
-      expect(a.complete, isFalse);
       final progress = <int>[];
       expect(await ctl.downloadAll(p, a.idsOf(DataSource.cloud), onProgress: (d, _) => progress.add(d)), 2);
       expect(progress, [1, 2]);
+      expect(backend.drive.picks, 1);
       expect((await bob.files.get('d1'))!.length, 20);
       a = await ctl.scan(p);
       expect(a.complete, isTrue);
       await c.read(collabSetupProvider.notifier).done('p1');
       expect(c.read(collabSetupProvider), isEmpty);
     });
+
+    // 이미 고른 파일은 다시 고르지 않고 받음
+    await bob.files.delete('d0');
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final p = bob.local.projects.single;
+      expect(await c.read(collabDataProvider).downloadAll(p, ['d0']), 1);
+    });
+    expect(backend.drive.picks, 1);
   });
 
-  test('공동 작업을 끝내면 올린 파일도 지운다', () async {
+  test('링크 공유를 켜면 멤버가 Google 로그인 없이 받는다', () async {
+    final (backend, alice, bob) = await setUpShared();
+    await alice.session((c) async {
+      final ctl = c.read(collabDataProvider);
+      await ctl.uploadAll(project, await ctl.scan(project));
+      await ctl.setLinkSharing('p1', true);
+      expect(c.read(sharedMetaProvider('p1'))!.drivePublic, isTrue);
+    });
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final p = bob.local.projects.single;
+      expect(await c.read(collabDataProvider).downloadAll(p, ['d0', 'd1']), 2);
+    });
+    expect(bob.lastDrive!.connects, 0);
+
+    // 끄면 다시 이메일 공유가 필요
+    await alice.session((c) => c.read(collabDataProvider).setLinkSharing('p1', false));
+    await bob.files.delete('d0');
+    await bob.session((c) async {
+      await c.read(cloudSyncProvider.notifier).syncAll();
+      final p = bob.local.projects.single;
+      await expectLater(c.read(collabDataProvider).downloadAll(p, ['d0']), throwsA(isA<DriveShareNeeded>()));
+    });
+  });
+
+  test('Drive 공간이 가득 차면 건너뛴 수를 알려 준다', () async {
+    final (backend, alice, _) = await setUpShared();
+    backend.drive.quotaFull = true;
+    await alice.session((c) async {
+      final ctl = c.read(collabDataProvider);
+      final r = await ctl.uploadAll(project, await ctl.scan(project));
+      expect(r.uploaded, 0);
+      expect(r.overQuota, 2);
+    });
+  });
+
+  test('공동 작업을 끝내도 소유자 Drive의 파일은 남는다', () async {
     final (backend, alice, _) = await setUpShared();
     await alice.session((c) async {
       final ctl = c.read(collabDataProvider);
       await ctl.uploadAll(project, await ctl.scan(project));
       await c.read(collabControllerProvider).endSharing('p1');
     });
-    expect(backend.files, isEmpty);
+    expect(backend.drive.files, hasLength(2));
+  });
+
+  test('개인 프로젝트: 내 Drive에 올리고 같은 계정의 다른 기기에서 받는다', () async {
+    final backend = MemorySharedBackend();
+    final laptop = Device('me', 'Me', backend, projects: [project]);
+    final phone = Device('me', 'Me', backend, projects: [project]);
+    await laptop.files.put('d0', _bytes(10));
+    await laptop.files.put('d1', _bytes(20));
+
+    await laptop.session((c) async {
+      final ctl = c.read(collabDataProvider);
+      final s = await ctl.driveStatus(project);
+      expect(s.availability.uploadable, unorderedEquals(['d0', 'd1']));
+      expect((await ctl.backupToDrive(project, s)).uploaded, 2);
+      expect((await ctl.driveStatus(project)).availability.uploadable, isEmpty);
+    });
+
+    await phone.session((c) async {
+      final ctl = c.read(collabDataProvider);
+      final s = await ctl.driveStatus(project);
+      expect(s.downloadable, unorderedEquals(['d0', 'd1']));
+      expect(await ctl.restoreFromDrive(project, s), 2);
+      expect((await ctl.driveStatus(project)).availability.complete, isTrue);
+    });
+    expect((await phone.files.get('d1'))!.length, 20);
+    expect(backend.drive.folders, hasLength(1), reason: '같은 계정은 같은 폴더를 씀');
   });
 
   test('혼자 하던 프로젝트의 라벨을 파일 이름으로 가져온다(더 새로운 것만)', () async {

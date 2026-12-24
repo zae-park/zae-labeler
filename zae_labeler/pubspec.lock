@@ -321,30 +321,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.2.0"
-  firebase_storage:
-    dependency: "direct main"
-    description:
-      name: firebase_storage
-      sha256: "1fcf8fb9025221d6180d0984bea67f8967a4126de3854ceaf9707b883335781c"
-      url: "https://pub.dev"
-    source: hosted
-    version: "14.2.0"
-  firebase_storage_platform_interface:
-    dependency: transitive
-    description:
-      name: firebase_storage_platform_interface
-      sha256: b400862e718bf8687bdf17a41a130865eef9c7835591b7680616de7c9ca1e115
-      url: "https://pub.dev"
-    source: hosted
-    version: "6.1.1"
-  firebase_storage_web:
-    dependency: transitive
-    description:
-      name: firebase_storage_web
-      sha256: "08d30e6936e9deffe388a8ede4a163e6dc5e1f19e97c9778b18b8d5a77bfee2b"
-      url: "https://pub.dev"
-    source: hosted
-    version: "3.12.0"
   fixnum:
     dependency: transitive
     description:

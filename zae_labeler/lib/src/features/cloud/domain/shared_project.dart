@@ -41,8 +41,20 @@ class SharedProjectMeta {
   /// uid → 마지막으로 고친 라벨 수
   final Map<String, int> labelCounts;
 
-  /// 공동 작업 저장소에 올린 데이터 파일(dataId → 바이트 수)
+  /// 공동 작업 저장소(소유자 Google Drive)에 올린 데이터 파일(dataId → 바이트 수)
   final Map<String, int> dataFiles;
+
+  /// 데이터 파일을 둔 소유자 Google Drive 폴더 id
+  final String? driveFolder;
+
+  /// 폴더를 "링크가 있는 사람 보기"로 열었는지(멤버가 로그인 없이 받음)
+  final bool drivePublic;
+
+  /// 폴더를 공유한 이메일(소유자가 기록)
+  final Set<String> driveShared;
+
+  /// uid → 이메일(멤버가 자기 것만 적음. Drive 폴더 공유에 씀)
+  final Map<String, String> emails;
 
   const SharedProjectMeta({
     required this.id,
@@ -51,7 +63,17 @@ class SharedProjectMeta {
     this.names = const {},
     this.labelCounts = const {},
     this.dataFiles = const {},
+    this.driveFolder,
+    this.drivePublic = false,
+    this.driveShared = const {},
+    this.emails = const {},
   });
+
+  /// 아직 Drive 폴더를 공유하지 않은 멤버 이메일(소유자 제외)
+  List<String> get unsharedEmails => [
+    for (final e in emails.entries)
+      if (e.key != owner && roles.containsKey(e.key) && e.value.isNotEmpty && !driveShared.contains(e.value.toLowerCase())) e.value,
+  ];
 
   /// 올린 데이터 파일의 전체 크기(바이트)
   int get dataBytes => dataFiles.values.fold(0, (a, b) => a + b);
@@ -72,15 +94,27 @@ class SharedProjectMeta {
       if (m.name.trim().isNotEmpty) m.name,
   ];
 
-  SharedProjectMeta copyWith({Map<String, SharedRole>? roles, Map<String, String>? names, Map<String, int>? labelCounts, Map<String, int>? dataFiles}) =>
-      SharedProjectMeta(
-        id: id,
-        owner: owner,
-        roles: roles ?? this.roles,
-        names: names ?? this.names,
-        labelCounts: labelCounts ?? this.labelCounts,
-        dataFiles: dataFiles ?? this.dataFiles,
-      );
+  SharedProjectMeta copyWith({
+    Map<String, SharedRole>? roles,
+    Map<String, String>? names,
+    Map<String, int>? labelCounts,
+    Map<String, int>? dataFiles,
+    String? driveFolder,
+    bool? drivePublic,
+    Set<String>? driveShared,
+    Map<String, String>? emails,
+  }) => SharedProjectMeta(
+    id: id,
+    owner: owner,
+    roles: roles ?? this.roles,
+    names: names ?? this.names,
+    labelCounts: labelCounts ?? this.labelCounts,
+    dataFiles: dataFiles ?? this.dataFiles,
+    driveFolder: driveFolder ?? this.driveFolder,
+    drivePublic: drivePublic ?? this.drivePublic,
+    driveShared: driveShared ?? this.driveShared,
+    emails: emails ?? this.emails,
+  );
 
   static Map<String, int> _ints(Object? raw) => raw is Map
       ? {
@@ -99,6 +133,8 @@ class SharedProjectMeta {
         if (SharedRole.parse(e.value) case final r?) '${e.key}': r,
     };
     final rawNames = d['names'];
+    final rawEmails = d['emails'];
+    final rawShared = d['drive_shared'];
     return SharedProjectMeta(
       id: id,
       owner: owner,
@@ -106,6 +142,10 @@ class SharedProjectMeta {
       names: rawNames is Map ? {for (final e in rawNames.entries) '${e.key}': '${e.value ?? ''}'} : const {},
       labelCounts: _ints(d['label_counts']),
       dataFiles: _ints(d['data_files']),
+      driveFolder: d['drive_folder'] is String && (d['drive_folder'] as String).isNotEmpty ? d['drive_folder'] as String : null,
+      drivePublic: d['drive_public'] == true,
+      driveShared: rawShared is List ? {for (final e in rawShared) '$e'.toLowerCase()} : const {},
+      emails: rawEmails is Map ? {for (final e in rawEmails.entries) '${e.key}': '${e.value ?? ''}'} : const {},
     );
   }
 
@@ -115,6 +155,10 @@ class SharedProjectMeta {
     'names': names,
     'label_counts': labelCounts,
     'data_files': dataFiles,
+    'drive_folder': ?driveFolder,
+    'drive_public': drivePublic,
+    'drive_shared': driveShared.toList(),
+    'emails': emails,
   };
 }
 

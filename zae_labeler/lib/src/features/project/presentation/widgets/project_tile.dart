@@ -19,9 +19,11 @@ import '../../../activity/activity.dart';
 import '../../../cloud/cloud.dart';
 import '../../../auth/auth.dart';
 
-enum _TileAction { edit, collab, review, activity, export, download, share, delete }
+enum _TileAction { edit, collab, activity, export, download, drive, delete }
 
-/// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작하고, 나머지 작업은 ⋮ 메뉴에 있습니다.
+/// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작합니다.
+/// 아래 줄에 검수·통계와 더 보기 버튼이 있고, 더 보기는 길게 누르기·오른쪽 클릭으로도 열립니다
+/// (좁은 화면은 아래 시트, 넓은 화면은 메뉴).
 class ProjectTile extends ConsumerWidget {
   final Project project;
 
@@ -71,15 +73,6 @@ class ProjectTile extends ConsumerWidget {
     }
   }
 
-  Future<void> _share(BuildContext context, WidgetRef ref) async {
-    try {
-      await ref.read(projectListProvider.notifier).share(project);
-      if (context.mounted) GlobalAlertManager.show(context, context.l10n.projectTile_shareReady, type: AlertType.success);
-    } catch (e) {
-      if (context.mounted) GlobalAlertManager.show(context, context.l10n.projectTile_shareFailed('$e'), type: AlertType.error);
-    }
-  }
-
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref) async {
     final meta = ref.read(sharedMetaProvider(project.id));
     final role = meta?.roleOf(ref.read(currentUidProvider));
@@ -116,51 +109,18 @@ class ProjectTile extends ConsumerWidget {
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final shared = ref.watch(sharedMetaProvider(project.id));
     final myRole = shared?.roleOf(ref.watch(currentUidProvider));
-    final signedIn = ref.watch(authProvider.select((a) => a.isSignedIn));
     final setupPending = shared != null && ref.watch(collabSetupProvider.select((s) => s.contains(project.id)));
     final conflicts = shared == null ? 0 : ref.watch(openDisputesProvider(project.id)).length;
 
-    final menu = PopupMenuButton<_TileAction>(
-      tooltip: l.projectTile_more,
-      icon: const Icon(Icons.more_horiz_rounded),
-      onSelected: (a) => switch (a) {
-        _TileAction.edit => _openEditPage(context),
-        _TileAction.collab => showCollabSheet(context, project),
-        _TileAction.review => _openReviewPage(context, ref),
-        _TileAction.activity => openActivityPage(context, project.id),
-        _TileAction.export => showExportDialog(context, project),
-        _TileAction.download => _download(context, ref),
-        _TileAction.share => _share(context, ref),
-        _TileAction.delete => _confirmDelete(context, ref),
-      },
-      itemBuilder: (_) => [
-        _item(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
-        _item(
-          _TileAction.collab,
-          signedIn ? Icons.group_outlined : Icons.lock_outline_rounded,
-          l.collab_menu,
-          subtitle: signedIn ? null : l.collab_signInRequired,
-        ),
-        _item(_TileAction.review, Icons.insights_outlined, l.review_title),
-        _item(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
-        _item(_TileAction.export, Icons.file_download_outlined, l.export_title),
-        _item(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download),
-        _item(_TileAction.share, Icons.share_outlined, l.projectTile_share),
-        const PopupMenuDivider(),
-        if (shared != null && myRole != SharedRole.owner)
-          _item(_TileAction.delete, Icons.logout_rounded, l.collab_leave, color: theme.colorScheme.error)
-        else
-          _item(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: theme.colorScheme.error),
-      ],
-    );
     final percent = summary == null || summary.total == 0 ? null : (summary.complete * 100 / summary.total).floor();
     final hint = match == null ? null : _matchText(l, match!);
     final started = summary != null && summary.complete + summary.warning > 0;
 
     return _HoverCard(
       onTap: () => _openLabelingPage(context, ref),
+      onMenu: (at) => _showActions(context, ref, at: at),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 16, 8, 16),
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -216,95 +176,118 @@ class ProjectTile extends ConsumerWidget {
                     ],
                   ),
                 ),
-                menu,
               ],
             ),
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (hint != null) ...[
-                    const SizedBox(height: 10),
-                    Row(
-                      key: const Key('project-match-hint'),
-                      children: [
-                        Icon(Icons.search_rounded, size: 14, color: theme.colorScheme.primary),
-                        const SizedBox(width: 6),
-                        Expanded(
-                          child: Text(
-                            hint,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: muted?.copyWith(color: theme.colorScheme.primary),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                  if (setupPending || conflicts > 0) ...[
-                    const SizedBox(height: 10),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: [
-                        if (setupPending)
-                          ActionChip(
-                            key: const Key('project-setup-chip'),
-                            avatar: const Icon(Icons.playlist_add_check_rounded, size: 18),
-                            label: Text(l.collabSetup_resume),
-                            onPressed: () => showCollabSetupSheet(context, project.id),
-                          ),
-                        if (conflicts > 0)
-                          ActionChip(
-                            key: const Key('project-conflict-chip'),
-                            avatar: Icon(Icons.call_split_rounded, size: 18, color: theme.colorScheme.error),
-                            label: Text(l.projectList_conflicts(conflicts)),
-                            onPressed: () => _openLabelingPage(context, ref),
-                          ),
-                      ],
-                    ),
-                  ],
-                  const SizedBox(height: 14),
-                  _ClassPreview(classes: project.classes),
-                  const SizedBox(height: 18),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (hint != null) ...[
+                  const SizedBox(height: 10),
                   Row(
+                    key: const Key('project-match-hint'),
                     children: [
-                      Expanded(child: _ProgressBar(summary: summary)),
-                      const SizedBox(width: 10),
-                      SizedBox(
-                        width: 40,
+                      Icon(Icons.search_rounded, size: 14, color: theme.colorScheme.primary),
+                      const SizedBox(width: 6),
+                      Expanded(
                         child: Text(
-                          percent == null ? '–' : '$percent%',
-                          textAlign: TextAlign.end,
-                          style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                          hint,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: muted?.copyWith(color: theme.colorScheme.primary),
                         ),
                       ),
                     ],
                   ),
+                ],
+                if (setupPending || conflicts > 0) ...[
                   const SizedBox(height: 10),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.end,
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
-                            _LastActivity(projectId: project.id, style: muted),
-                          ],
+                      if (setupPending)
+                        ActionChip(
+                          key: const Key('project-setup-chip'),
+                          avatar: const Icon(Icons.playlist_add_check_rounded, size: 18),
+                          label: Text(l.collabSetup_resume),
+                          onPressed: () => showCollabSetupSheet(context, project.id),
                         ),
+                      if (conflicts > 0)
+                        ActionChip(
+                          key: const Key('project-conflict-chip'),
+                          avatar: Icon(Icons.call_split_rounded, size: 18, color: theme.colorScheme.error),
+                          label: Text(l.projectList_conflicts(conflicts)),
+                          onPressed: () => _openLabelingPage(context, ref),
+                        ),
+                    ],
+                  ),
+                ],
+                const SizedBox(height: 14),
+                _ClassPreview(classes: project.classes),
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    Expanded(child: _ProgressBar(summary: summary)),
+                    const SizedBox(width: 10),
+                    SizedBox(
+                      width: 40,
+                      child: Text(
+                        percent == null ? '–' : '$percent%',
+                        textAlign: TextAlign.end,
+                        style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
                       ),
-                      const SizedBox(width: 12),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
+                          _LastActivity(projectId: project.id, style: muted),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    IconButton(
+                      key: const Key('project-review'),
+                      tooltip: l.review_title,
+                      icon: const Icon(Icons.insights_outlined),
+                      onPressed: () => _openReviewPage(context, ref),
+                    ),
+                    Builder(
+                      builder: (b) => IconButton(
+                        key: const Key('project-more'),
+                        tooltip: l.projectTile_more,
+                        icon: const Icon(Icons.more_horiz_rounded),
+                        onPressed: () {
+                          final box = b.findRenderObject() as RenderBox;
+                          _showActions(context, ref, at: box.localToGlobal(box.size.bottomRight(Offset.zero)));
+                        },
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    // 아주 좁은 휴대폰은 라벨링 버튼을 아이콘만(카드를 눌러도 라벨링이 열림)
+                    if (MediaQuery.sizeOf(context).width < 360)
+                      (started ? IconButton.filled : IconButton.filledTonal)(
+                        key: const Key('project-label-compact'),
+                        tooltip: l.projectTile_label,
+                        onPressed: () => _openLabelingPage(context, ref),
+                        icon: const Icon(Icons.play_arrow_rounded),
+                      )
+                    else
                       (started ? FilledButton.icon : FilledButton.tonalIcon)(
                         onPressed: () => _openLabelingPage(context, ref),
                         icon: const Icon(Icons.play_arrow_rounded, size: 18),
                         label: Text(l.projectTile_label),
                       ),
-                    ],
-                  ),
-                ],
-              ),
+                  ],
+                ),
+              ],
             ),
           ],
         ),
@@ -323,22 +306,158 @@ class ProjectTile extends ConsumerWidget {
     return parts.isEmpty ? null : parts.join(' · ');
   }
 
-  PopupMenuItem<_TileAction> _item(_TileAction value, IconData icon, String label, {Color? color, String? subtitle}) => PopupMenuItem(
-    value: value,
-    child: ListTile(
-      contentPadding: EdgeInsets.zero,
-      leading: Icon(icon, color: color),
-      title: Text(label, style: color == null ? null : TextStyle(color: color)),
-      subtitle: subtitle == null ? null : Text(subtitle),
-    ),
-  );
+  /// 더 보기: 좁은 화면은 아래 시트, 넓은 화면은 [at] 근처 메뉴.
+  Future<void> _showActions(BuildContext context, WidgetRef ref, {Offset? at}) async {
+    final l = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final shared = ref.read(sharedMetaProvider(project.id));
+    final leave = shared != null && shared.roleOf(ref.read(currentUidProvider)) != SharedRole.owner;
+    final signedIn = ref.read(authProvider).isSignedIn;
+    // 묶음: 프로젝트 관리 / 파일 / 지우기
+    final groups = <List<_ActionEntry>>[
+      [
+        _ActionEntry(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
+        _ActionEntry(
+          _TileAction.collab,
+          signedIn ? Icons.group_outlined : Icons.lock_outline_rounded,
+          l.collab_menu,
+          subtitle: signedIn ? null : l.collab_signInRequired,
+        ),
+        _ActionEntry(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
+      ],
+      [
+        _ActionEntry(_TileAction.export, Icons.file_download_outlined, l.export_title, subtitle: l.projectTile_exportHint),
+        _ActionEntry(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download, subtitle: l.projectTile_downloadHint),
+        // 공동 작업 프로젝트는 공동 작업 시작 준비에서 소유자 Drive로 주고받습니다.
+        if (shared == null && ref.read(driveBackupAvailableProvider))
+          _ActionEntry(_TileAction.drive, Icons.add_to_drive_rounded, l.projectTile_drive, subtitle: l.projectTile_driveHint),
+      ],
+      [
+        leave
+            ? _ActionEntry(_TileAction.delete, Icons.logout_rounded, l.collab_leave, color: scheme.error)
+            : _ActionEntry(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: scheme.error),
+      ],
+    ];
+
+    final _TileAction? picked;
+    if (MediaQuery.sizeOf(context).width < 600) {
+      picked = await showModalBottomSheet<_TileAction>(
+        context: context,
+        showDragHandle: true,
+        useSafeArea: true,
+        isScrollControlled: true,
+        builder: (sheet) => _ActionSheet(project: project, groups: groups),
+      );
+    } else {
+      final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
+      final p = at ?? overlay.size.center(Offset.zero);
+      picked = await showMenu<_TileAction>(
+        context: context,
+        position: RelativeRect.fromRect(Rect.fromLTWH(p.dx, p.dy, 0, 0), Offset.zero & overlay.size),
+        items: [
+          for (final (i, g) in groups.indexed) ...[
+            if (i > 0) const PopupMenuDivider(),
+            for (final e in g)
+              PopupMenuItem(
+                value: e.action,
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(e.icon, color: e.color),
+                  title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
+                  subtitle: e.subtitle == null ? null : Text(e.subtitle!),
+                ),
+              ),
+          ],
+        ],
+      );
+    }
+    if (picked == null || !context.mounted) return;
+    switch (picked) {
+      case _TileAction.edit:
+        _openEditPage(context);
+      case _TileAction.collab:
+        await showCollabSheet(context, project);
+      case _TileAction.activity:
+        openActivityPage(context, project.id);
+      case _TileAction.export:
+        await showExportDialog(context, project);
+      case _TileAction.download:
+        await _download(context, ref);
+      case _TileAction.drive:
+        await showDriveBackupSheet(context, project);
+      case _TileAction.delete:
+        await _confirmDelete(context, ref);
+    }
+  }
+}
+
+class _ActionEntry {
+  final _TileAction action;
+  final IconData icon;
+  final String label;
+  final String? subtitle;
+  final Color? color;
+  const _ActionEntry(this.action, this.icon, this.label, {this.subtitle, this.color});
+}
+
+/// 좁은 화면 더 보기 시트: 프로젝트 이름 머리말 + 묶음별 항목.
+class _ActionSheet extends StatelessWidget {
+  final Project project;
+  final List<List<_ActionEntry>> groups;
+  const _ActionSheet({required this.project, required this.groups});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return SingleChildScrollView(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
+            child: Row(
+              children: [
+                ModeIconBox(mode: project.mode),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    project.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          for (final (i, g) in groups.indexed) ...[
+            if (i > 0) const Divider(indent: 20, endIndent: 20),
+            for (final e in g)
+              ListTile(
+                key: ValueKey('project-action-${e.action.name}'),
+                contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+                leading: Icon(e.icon, color: e.color),
+                title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
+                subtitle: e.subtitle == null ? null : Text(e.subtitle!),
+                onTap: () => Navigator.pop(context, e.action),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
 }
 
 /// 마우스를 올리면 테두리가 짙어지고 살짝 떠오르는 카드.
 class _HoverCard extends StatefulWidget {
   final VoidCallback onTap;
+
+  /// 길게 누르기·오른쪽 클릭(누른 위치)
+  final ValueChanged<Offset> onMenu;
   final Widget child;
-  const _HoverCard({required this.onTap, required this.child});
+  const _HoverCard({required this.onTap, required this.onMenu, required this.child});
 
   @override
   State<_HoverCard> createState() => _HoverCardState();
@@ -374,7 +493,18 @@ class _HoverCardState extends State<_HoverCard> {
         ),
         child: Material(
           type: MaterialType.transparency,
-          child: InkWell(borderRadius: radius, onTap: widget.onTap, child: widget.child),
+          child: GestureDetector(
+            onSecondaryTapUp: (d) => widget.onMenu(d.globalPosition),
+            child: InkWell(
+              borderRadius: radius,
+              onTap: widget.onTap,
+              onLongPress: () {
+                final box = context.findRenderObject() as RenderBox;
+                widget.onMenu(box.localToGlobal(box.size.center(Offset.zero)));
+              },
+              child: widget.child,
+            ),
+          ),
         ),
       ),
     );

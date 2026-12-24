@@ -336,9 +336,12 @@ class AcceptedFormats extends StatelessWidget {
                       const SizedBox(width: 6),
                       Text(fileTypeName(l, t), style: theme.textTheme.labelMedium),
                       const SizedBox(width: 6),
-                      Text(
-                        (kExtensionsByType[t] ?? const []).map((e) => e.toUpperCase()).join(' · '),
-                        style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                      // 좁은 화면에서 확장자가 길면 줄바꿈(칩이 화면 밖으로 넘치지 않게)
+                      Flexible(
+                        child: Text(
+                          (kExtensionsByType[t] ?? const []).map((e) => e.toUpperCase()).join(' · '),
+                          style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                        ),
                       ),
                     ],
                   ),

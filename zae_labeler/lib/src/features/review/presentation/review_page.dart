@@ -195,17 +195,22 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
           ],
         ),
         actions: [
-          if (project != null)
-            IconButton(
-              key: const Key('review-activity'),
-              icon: const Icon(Icons.timeline_rounded),
-              tooltip: l.activity_title,
-              onPressed: () => openActivityPage(context, project.id),
-            ),
-          if (project != null) AutoLabelButton(project: project),
-          if (project != null) PredictionImportButton(project: project),
-          if (project != null)
+          if (project != null && MediaQuery.sizeOf(context).width < 600) ...[
             IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
+            _ReviewMoreMenu(project: project),
+          ] else ...[
+            if (project != null)
+              IconButton(
+                key: const Key('review-activity'),
+                icon: const Icon(Icons.timeline_rounded),
+                tooltip: l.activity_title,
+                onPressed: () => openActivityPage(context, project.id),
+              ),
+            if (project != null) AutoLabelButton(project: project),
+            if (project != null) PredictionImportButton(project: project),
+            if (project != null)
+              IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
+          ],
           const SizedBox(width: 4),
         ],
       ),
@@ -455,6 +460,38 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ),
+      ],
+    );
+  }
+}
+
+enum _ReviewAction { activity, autoLabel, importPredictions }
+
+/// 좁은 화면 검수 앱바: 아이콘만으로는 알기 어려운 작업을 이름과 함께 모은 메뉴.
+class _ReviewMoreMenu extends ConsumerWidget {
+  final Project project;
+  const _ReviewMoreMenu({required this.project});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    PopupMenuItem<_ReviewAction> item(_ReviewAction v, IconData icon, String text) => PopupMenuItem(
+      value: v,
+      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text)),
+    );
+    return PopupMenuButton<_ReviewAction>(
+      key: const Key('review-more'),
+      tooltip: l.common_more,
+      icon: const Icon(Icons.more_horiz_rounded),
+      onSelected: (a) => switch (a) {
+        _ReviewAction.activity => openActivityPage(context, project.id),
+        _ReviewAction.autoLabel => showAutoLabelDialog(context, project),
+        _ReviewAction.importPredictions => importPredictions(context, ref, project),
+      },
+      itemBuilder: (_) => [
+        item(_ReviewAction.activity, Icons.timeline_rounded, l.activity_title),
+        if (canAutoLabel(project)) item(_ReviewAction.autoLabel, Icons.auto_awesome_outlined, l.ai_autoLabel),
+        if (canImportPredictions(project)) item(_ReviewAction.importPredictions, Icons.move_to_inbox_outlined, l.predict_import),
       ],
     );
   }

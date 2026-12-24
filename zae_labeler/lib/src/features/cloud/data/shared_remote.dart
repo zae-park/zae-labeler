@@ -5,7 +5,6 @@
 //
 // 라벨마다 마지막으로 고친 사람(uid)을 `by`로 함께 저장합니다. 엔진은 `by`를 모르게 하고(읽을 때 떼고,
 // 쓸 때 붙임), 내용이 바뀐 라벨만 지금 사용자로 바꿉니다. 멤버별 라벨 수는 이 값으로 셉니다.
-import 'dart:typed_data';
 
 import '../../../core/models/project/project_model.dart';
 import '../domain/json_canon.dart';
@@ -131,19 +130,13 @@ abstract class SharedProjectsRemote implements CloudSyncRemote {
   /// 소유자·검수자: 불일치 기록을 지웁니다.
   Future<void> deleteDispute(String projectId, String itemId);
 
-  // ── 데이터 파일(공동 작업 저장소, 멤버만) ──
+  // ── 데이터 파일(소유자 Google Drive 폴더, data_drive.dart) ──
 
-  /// 파일 하나의 최대 크기(storage.rules와 같은 값)
-  static const maxFileBytes = 50 * 1024 * 1024 - 1;
+  /// 소유자: Drive 폴더·링크 공유·공유한 이메일·올린 파일(dataId → 크기)을 기록합니다. 준 값만 바꿉니다.
+  Future<void> setDriveData(String projectId, {String? folder, bool? public, Set<String>? shared, Map<String, int>? files});
 
-  /// 프로젝트 하나에 올릴 수 있는 전체 크기(무료 사용량 안에서 여러 프로젝트를 쓰도록 앱에서 제한)
-  static const maxProjectBytes = 1024 * 1024 * 1024;
-
-  /// 데이터 파일을 올리고 프로젝트 문서의 `data_files`에 기록합니다(소유자·편집자).
-  Future<void> uploadData(String projectId, String dataId, Uint8List bytes, {String? mimeType});
-
-  /// 올린 데이터 파일을 받습니다. 없으면 null.
-  Future<Uint8List?> downloadData(String projectId, String dataId);
+  /// 멤버: 내 Google 계정 이메일을 남깁니다(소유자가 Drive 폴더를 공유할 때 씀).
+  Future<void> setMyEmail(String projectId, String email);
 
   // ── 멤버·초대 ──
 
