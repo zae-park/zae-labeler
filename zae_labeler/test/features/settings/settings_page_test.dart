@@ -8,11 +8,11 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
-import 'package:zae_labeler/src/features/locale/providers/locale_provider.dart';
-import 'package:zae_labeler/src/features/settings/providers/labeling_prefs_provider.dart';
-import 'package:zae_labeler/src/features/settings/providers/theme_mode_provider.dart';
-import 'package:zae_labeler/src/features/settings/ui/settings_page.dart';
+import 'package:zae_labeler/src/features/auth/application/auth_provider.dart';
+import 'package:zae_labeler/src/features/locale/application/locale_provider.dart';
+import 'package:zae_labeler/src/features/settings/application/labeling_prefs_provider.dart';
+import 'package:zae_labeler/src/features/settings/application/theme_mode_provider.dart';
+import 'package:zae_labeler/src/features/settings/presentation/settings_page.dart';
 
 import '../../support/fake_auth.dart';
 

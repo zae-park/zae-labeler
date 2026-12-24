@@ -14,15 +14,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
+import 'package:zae_labeler/src/features/project/application/project_di.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/label/export/label_exporter.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
-import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
-import 'package:zae_labeler/src/features/review/logic/project_stats.dart';
-import 'package:zae_labeler/src/features/review/ui/review_page.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/features/label/application/export/label_exporter.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/features/review/domain/project_stats.dart';
+import 'package:zae_labeler/src/features/review/presentation/review_page.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
@@ -161,6 +163,19 @@ void main() {
       expect((s.aiAsIs, s.aiEdited, s.aiSuggested, s.aiEditedAll), (1, 1, 1, 2));
       expect(s.aiAcceptRate, 0.5);
       expect([for (final i in filterReviewItems(s.items, review: ReviewFilter.aiEdited)) i.id], ['d1', 'd2']);
+    });
+
+    test('reviewItemOf는 전체 통계의 항목과 같다', () {
+      final review = ProjectReview.empty.set('d1', const ReviewMark(ReviewStatus.needsFix, 'x'));
+      final p = _bboxProject(review: review);
+      final labels = _bboxLabels();
+      final byId = {for (final m in labels) m.dataId: m};
+      final units = reviewUnitsOf(p);
+      for (final it in computeProjectStats(p, labels).items) {
+        final one = reviewItemOf(p, it.index, it.id, units[it.index].$2, byId[it.id]);
+        expect((one.id, one.name, one.status, one.mark), (it.id, it.name, it.status, it.mark));
+        expect(one.counts, it.counts);
+      }
     });
 
     test('필터: 상태·검수·클래스·이름', () {

@@ -7,17 +7,19 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/data/services/data_loader_io.dart';
-import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
-import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/features/datasource/data/data_loader_io.dart';
+import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
+
+import 'package:zae_labeler/src/features/project/application/project_editor_provider.dart';
 
 final _bytes = Uint8List.fromList(List.generate(64, (i) => i));
 final _b64 = 'data:image/png;base64,${base64Encode(_bytes)}';

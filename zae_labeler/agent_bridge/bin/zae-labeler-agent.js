@@ -16,9 +16,9 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 /** 이 브릿지가 할 수 있는 일(탭이 보고 버튼을 보여 줌) */
-const FEATURES = ['relay', 'setup'];
+const FEATURES = ['relay', 'setup', 'remove'];
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
 const PORT_COUNT = 10;
 const TOOL_TIMEOUT_MS = Number(process.env.ZAE_LABELER_TIMEOUT_MS || 120000);
@@ -514,6 +514,19 @@ function handleHttp(req, res) {
     res.end(JSON.stringify(body));
     return;
   }
+  if (req.method === 'POST' && url.pathname === '/remove') {
+    // 웹의 "연결 해제" 버튼: 이 PC의 에이전트 앱에서 zae-labeler 등록을 뺌(요청 내용은 쓰지 않음)
+    const { remove } = require('./setup.js');
+    let body;
+    try {
+      body = { results: remove() };
+    } catch (e) {
+      body = { results: [], error: String(e.message || e) };
+    }
+    res.writeHead(200, { ...cors, 'content-type': 'application/json' });
+    res.end(JSON.stringify(body));
+    return;
+  }
   res.writeHead(404, cors);
   res.end();
 }
@@ -598,9 +611,14 @@ function installSkill(dir) {
 
 /**
  * `--print-skill`: SKILL.md 내용을 출력, `--install-skill [폴더]`: Claude Code 스킬로 설치(기본 ~/.claude/skills/zae-labeler).
- * `--setup [패키지 주소]`: 이 PC의 에이전트 앱을 찾아 한 번에 등록.
+ * `--setup [패키지 주소]`: 이 PC의 에이전트 앱을 찾아 한 번에 등록. `--remove`: 등록을 모두 뺌(연결 해제).
  */
 function runCli(argv) {
+  if (argv[0] === '--remove') {
+    const { remove, removeReport } = require('./setup.js');
+    process.stdout.write(removeReport(remove()));
+    return true;
+  }
   if (argv[0] === '--setup') {
     const { setup, report } = require('./setup.js');
     process.stdout.write(report(setup({ packageUrl: argv[1], installSkill })));

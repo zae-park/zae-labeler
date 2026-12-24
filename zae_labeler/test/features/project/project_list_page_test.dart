@@ -9,17 +9,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/activity/activity_event.dart';
-import 'package:zae_labeler/src/features/activity/activity_providers.dart';
-import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
-import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
-import 'package:zae_labeler/src/features/project/ui/pages/project_list_page.dart';
-import 'package:zae_labeler/src/features/project/ui/widgets/project_tile.dart';
-import 'package:zae_labeler/src/features/settings/ui/settings_page.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/features/activity/domain/activity_event.dart';
+import 'package:zae_labeler/src/features/activity/application/activity_providers.dart';
+import 'package:zae_labeler/src/features/auth/application/auth_provider.dart';
+import 'package:zae_labeler/src/features/project/presentation/pages/configuration_page.dart';
+import 'package:zae_labeler/src/features/project/presentation/pages/project_list_page.dart';
+import 'package:zae_labeler/src/features/project/presentation/widgets/project_tile.dart';
+import 'package:zae_labeler/src/features/settings/presentation/settings_page.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/fake_auth.dart';
 import '../../support/in_memory_storage_helper.dart';

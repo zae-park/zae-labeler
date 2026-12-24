@@ -12,24 +12,24 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/core/models/project/project_review.dart';
-import 'package:zae_labeler/src/features/activity/activity_event.dart';
-import 'package:zae_labeler/src/features/activity/activity_log.dart';
-import 'package:zae_labeler/src/features/activity/activity_providers.dart';
-import 'package:zae_labeler/src/features/activity/ui/activity_page.dart';
-import 'package:zae_labeler/src/features/label/repository/label_repository.dart';
-import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
-import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
-import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
-import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
-import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
-import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/features/activity/domain/activity_event.dart';
+import 'package:zae_labeler/src/features/activity/data/activity_log.dart';
+import 'package:zae_labeler/src/features/activity/application/activity_providers.dart';
+import 'package:zae_labeler/src/features/activity/presentation/activity_page.dart';
+import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
+import 'package:zae_labeler/src/features/label/application/label_use_cases.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/classification_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/labeling_data_manager.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/labeling_view_model.dart';
+import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 

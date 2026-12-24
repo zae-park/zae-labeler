@@ -1,7 +1,7 @@
 // test/support/fake_folder_access.dart
 import 'dart:typed_data';
 
-import 'package:zae_labeler/src/platform_helpers/folder/folder_access.dart';
+import 'package:zae_labeler/src/infra/folder/folder_access.dart';
 
 /// 메모리 폴더. 권한 상태를 바꿔 가며 테스트합니다.
 class FakeFolderAccess implements FolderAccess {

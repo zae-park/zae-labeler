@@ -2,7 +2,6 @@
 //
 // 에이전트 연결 화면: 열면 바로 연결을 켜고, 고른 앱에 맞는 방법 하나만 보여 준다.
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';
@@ -13,12 +12,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/features/agent/bridge/agent_bridge_transport.dart';
-import 'package:zae_labeler/src/features/agent/logic/agent_install.dart';
-import 'package:zae_labeler/src/features/agent/providers/agent_bridge_provider.dart';
-import 'package:zae_labeler/src/features/agent/setup/agent_setup.dart';
-import 'package:zae_labeler/src/features/agent/ui/agent_connect_page.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
+import 'package:zae_labeler/src/features/agent/data/agent_bridge_transport.dart';
+import 'package:zae_labeler/src/features/agent/domain/agent_install.dart';
+import 'package:zae_labeler/src/features/agent/application/agent_bridge_provider.dart';
+import 'package:zae_labeler/src/features/agent/data/agent_setup.dart';
+import 'package:zae_labeler/src/features/agent/presentation/agent_connect_page.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
@@ -47,6 +47,14 @@ class _Transport implements AgentBridgeTransport {
     return setupReply;
   }
 
+  int removes = 0;
+  Map<String, dynamic>? removeReply;
+  @override
+  Future<Map<String, dynamic>?> removeFromApps(int port) async {
+    removes++;
+    return removeReply;
+  }
+
   @override
   void close() => events?.close();
   @override
@@ -69,6 +77,18 @@ class _Setup implements AgentSetup {
     return const [
       AgentSetupResult(id: 'claude-desktop', name: 'Claude', status: AgentSetupStatus.added),
       AgentSetupResult(id: 'cursor', name: 'Cursor', status: AgentSetupStatus.updated),
+      AgentSetupResult(id: 'vscode', name: 'VS Code (GitHub Copilot)', status: AgentSetupStatus.notFound),
+    ];
+  }
+
+  int removes = 0;
+  @override
+  Future<List<AgentSetupResult>> remove() async {
+    removes++;
+    return const [
+      AgentSetupResult(id: 'claude-desktop', name: 'Claude', status: AgentSetupStatus.extension),
+      AgentSetupResult(id: 'cursor', name: 'Cursor', status: AgentSetupStatus.removed),
+      AgentSetupResult(id: 'codex', name: 'Codex', status: AgentSetupStatus.notRegistered),
       AgentSetupResult(id: 'vscode', name: 'VS Code (GitHub Copilot)', status: AgentSetupStatus.notFound),
     ];
   }
@@ -286,6 +306,82 @@ void main() {
     await settle(tester);
     expect(setup.runs, 0);
     expect(find.byKey(const ValueKey('agent-desktop-no-node')), findsOneWidget);
+  });
+
+  Future<void> confirmDisconnect(WidgetTester tester) async {
+    await tester.ensureVisible(find.byKey(const ValueKey('agent-disconnect')));
+    await tester.tap(find.byKey(const ValueKey('agent-disconnect')));
+    await settle(tester);
+    expect(find.text('Disconnect your agents?'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('agent-disconnect-confirm')));
+    await settle(tester);
+  }
+
+  testWidgets('데스크톱 연결 해제: 확인하면 앱에서 등록을 빼고 연결을 끄며, Claude 확장은 직접 지우라고 알린다', (tester) async {
+    final setup = _Setup();
+    final (c, transport) = await pump(tester, setup: setup);
+    transport.hello = const BridgeHello(port: 47821, version: '1.6.0', client: 'cursor');
+    await settle(tester);
+
+    // 취소하면 아무것도 하지 않음
+    await tester.ensureVisible(find.byKey(const ValueKey('agent-disconnect')));
+    await tester.tap(find.byKey(const ValueKey('agent-disconnect')));
+    await settle(tester);
+    await tester.tap(find.text('Cancel'));
+    await settle(tester);
+    expect(setup.removes, 0);
+    expect(c.read(agentBridgeProvider).enabled, isTrue);
+
+    await confirmDisconnect(tester);
+    expect(setup.removes, 1);
+    expect(c.read(agentBridgeProvider).enabled, isFalse, reason: '이 앱의 연결도 끔');
+    expect(find.byKey(const ValueKey('agent-remove-cursor')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-remove-codex')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-remove-vscode')), findsNothing, reason: '설치 안 된 앱은 숨김');
+    expect(find.text('Remove it in Claude: Settings → Extensions → zae-labeler'), findsOneWidget);
+    expect(find.text('Quit and reopen Cursor to finish disconnecting.'), findsOneWidget);
+  });
+
+  testWidgets('웹 연결 해제: 새 도우미(1.6)는 버튼으로, 연결 전이나 예전 도우미는 터미널 명령으로', (tester) async {
+    const install = AgentInstall(packageUrl: 'https://example.test/agent/zae-labeler-agent.tgz', mcpbUrl: '');
+    final (c, transport) = await pump(tester);
+    expect(find.byKey(const ValueKey('agent-disconnect')), findsNothing);
+    expect(find.text(install.removeCommand), findsOneWidget);
+    expect(install.removeCommand, 'npx -y https://example.test/agent/zae-labeler-agent.tgz --remove');
+
+    transport.hello = const BridgeHello(port: 47821, version: '1.5.0', client: 'cursor', features: ['relay', 'setup']);
+    await settle(tester);
+    expect(find.byKey(const ValueKey('agent-disconnect')), findsNothing, reason: '예전 도우미는 /remove가 없음');
+
+    transport.hello = const BridgeHello(port: 47821, version: '1.6.0', client: 'cursor', features: ['relay', 'setup', 'remove']);
+    c.read(agentBridgeProvider.notifier).reconnect();
+    await settle(tester);
+    transport.removeReply = {
+      'results': [
+        {'id': 'cursor', 'name': 'Cursor', 'status': 'removed'},
+        {'id': 'vscode', 'name': 'VS Code', 'status': 'skipped'},
+      ],
+    };
+    await confirmDisconnect(tester);
+    expect(transport.removes, 1);
+    expect(c.read(agentBridgeProvider).enabled, isFalse);
+    expect(find.byKey(const ValueKey('agent-remove-cursor')), findsOneWidget);
+    expect(find.text('Disconnected'), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-remove-command')), findsNothing, reason: '방금 해제했으면 명령 안내는 띄우지 않음');
+  });
+
+  testWidgets('웹 연결 해제: 아무 앱에도 연결돼 있지 않았으면 그렇게 알린다', (tester) async {
+    final (_, transport) = await pump(tester);
+    transport.hello = const BridgeHello(port: 47821, version: '1.6.0', client: 'cursor', features: ['relay', 'setup', 'remove']);
+    await settle(tester);
+    transport.removeReply = {
+      'results': [
+        {'id': 'cursor', 'name': 'Cursor', 'status': 'absent'},
+      ],
+    };
+    await confirmDisconnect(tester);
+    expect(find.byKey(const ValueKey('agent-disconnect-none')), findsOneWidget);
+    expect(find.byKey(const ValueKey('agent-remove-cursor')), findsNothing);
   });
 
   testWidgets('앱 바 버튼은 창으로 열고 닫는다', (tester) async {

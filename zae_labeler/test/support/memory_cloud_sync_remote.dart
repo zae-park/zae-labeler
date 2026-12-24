@@ -1,7 +1,7 @@
 // test/support/memory_cloud_sync_remote.dart
 import 'dart:convert';
 
-import 'package:zae_labeler/src/features/sync/cloud_sync_remote.dart';
+import 'package:zae_labeler/src/features/cloud/data/cloud_sync_remote.dart';
 
 /// 메모리 원격 저장소. 문서 쓰기 수를 셉니다(Firestore 과금 단위와 같음).
 class MemoryCloudSyncRemote implements CloudSyncRemote {

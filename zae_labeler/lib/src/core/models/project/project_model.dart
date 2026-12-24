@@ -3,7 +3,6 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
-import 'package:zae_labeler/src/core/models/label/label_model_converter.dart';
 
 // ✅ label_model은 아직 core로 안 옮겼으므로 기존 경로 그대로 유지
 import '../label/label_model.dart';
