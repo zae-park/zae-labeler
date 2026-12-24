@@ -1,0 +1,418 @@
+// lib/src/features/project/ui/configuration/data_section.dart
+//
+// 프로젝트 설정 3단계: 데이터 추가(파일·폴더·URL·버킷·드라이브), 받는 형식, 맞지 않는 데이터 안내.
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/l10n/app_localizations.dart';
+
+import '../../../../core/models/data/data_info.dart';
+import '../../../../core/models/data/file_type.dart';
+import '../../../../core/models/label/data_compatibility.dart';
+import '../../../../core/models/label/label_model.dart';
+import '../../../../core/models/label/label_taxonomy.dart';
+import '../../../../infra/infra_providers.dart';
+import '../../../../infra/drop/file_drop.dart' show DroppedFile, DroppedItems;
+import '../../../../infra/folder/folder_access.dart';
+import '../../../data/bucket/ui/bucket_connect_dialog.dart';
+import '../../../data/drive/drive_import.dart' show driveConfigProvider;
+import '../../../data/drive/ui/drive_import_dialog.dart';
+import '../../providers/project_providers.dart';
+import '../widgets/mode_icon.dart';
+
+class ConfigDataSection extends ConsumerWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+
+  const ConfigDataSection({super.key, required this.state, required this.editor});
+
+  Future<void> _linkFolder(BuildContext context) async {
+    final added = await editor.linkFolder();
+    if (added > 0 && context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: AlertType.success);
+  }
+
+  Future<void> _addUrls(BuildContext context) async {
+    final l = context.l10n;
+    final controller = TextEditingController();
+    final text = await showDialog<String>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(l.data_urlsTitle),
+        content: SizedBox(
+          width: 520,
+          child: TextField(
+            key: const ValueKey('urls-input'),
+            controller: controller,
+            autofocus: true,
+            minLines: 6,
+            maxLines: 12,
+            decoration: InputDecoration(hintText: 'https://example.com/images/0001.png', helperText: l.data_urlsHint, helperMaxLines: 3),
+          ),
+        ),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(l.common_cancel)),
+          FilledButton(onPressed: () => Navigator.pop(c, controller.text), child: Text(l.common_add)),
+        ],
+      ),
+    );
+    if (text == null || text.trim().isEmpty) return;
+    final added = await editor.addUrls(text);
+    if (context.mounted) GlobalAlertManager.show(context, l.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
+  Future<void> _connectBucket(BuildContext context, {required bool canLinkFolder}) async {
+    final result = await showBucketConnectDialog(context, canLinkFolder: canLinkFolder);
+    if (result == null || !context.mounted) return;
+    if (result.linkFolder) return _linkFolder(context);
+    if (result.urls.isEmpty) return;
+    final added = await editor.addUrls(result.urls.join('\n'));
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
+  Future<void> _importDrive(BuildContext context) async {
+    final files = await showDriveImportDialog(context);
+    if (files == null || files.isEmpty || !context.mounted) return;
+    final added = await editor.addDropped(
+      DroppedItems(
+        files: [for (final f in files) DroppedFile(name: f.name, bytes: f.bytes, mimeType: f.mimeType)],
+      ),
+    );
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+  }
+
+  static bool _isUrl(DataInfo d) {
+    final p = d.filePath ?? '';
+    return p.startsWith('http://') || p.startsWith('https://');
+  }
+
+  /// 폴더 연결·URL이 아닌 데이터(파일을 골라 넣은 것)
+  static bool _relinkable(DataInfo d) {
+    final p = d.filePath ?? '';
+    return parseFolderPath(p) == null && !p.startsWith('http://') && !p.startsWith('https://');
+  }
+
+  Future<void> _relink(BuildContext context) async {
+    final n = await editor.relinkFiles();
+    if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_relinked(n), type: n > 0 ? AlertType.success : AlertType.info);
+  }
+
+  static IconData _sourceIcon(DataInfo d) {
+    if (parseFolderPath(d.filePath) != null) return Icons.folder_outlined;
+    final p = d.filePath ?? '';
+    if (p.startsWith('http://') || p.startsWith('https://')) return Icons.link_rounded;
+    return Icons.save_outlined;
+  }
+
+  static FileType typeOf(DataInfo d) => dataFileTypeOf(d);
+  static IconData iconOf(FileType t) => fileTypeIcon(t);
+  static String nameOf(AppLocalizations l, FileType t) => fileTypeName(l, t);
+
+  Future<void> _confirmClear(BuildContext context) async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        content: Text(l.configPage_clearDataConfirm(state.project.dataInfos.length)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(c).colorScheme.error),
+            onPressed: () => Navigator.pop(c, true),
+            child: Text(l.configPage_clearData),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) await editor.clearDataInfos();
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final infos = state.project.dataInfos;
+    final folders = ref.watch(folderAccessProvider);
+    final counts = <FileType, int>{};
+    for (final d in infos) {
+      counts.update(typeOf(d), (n) => n + 1, ifAbsent: () => 1);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            if (kIsWeb && folders.supported)
+              Tooltip(
+                message: l.data_linkFolderHint,
+                child: FilledButton.icon(
+                  key: const ValueKey('link-folder'),
+                  icon: const Icon(Icons.folder_shared_outlined),
+                  label: Text(l.data_linkFolder),
+                  onPressed: state.isBusy ? null : () => _linkFolder(context),
+                ),
+              ),
+            Tooltip(
+              message: kIsWeb ? l.data_filesHint : '',
+              child: FilledButton.tonalIcon(
+                icon: state.isBusy
+                    ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(Icons.folder_open_rounded),
+                label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
+                onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
+              ),
+            ),
+            if (kIsWeb)
+              OutlinedButton.icon(
+                key: const ValueKey('add-urls'),
+                icon: const Icon(Icons.link_rounded),
+                label: Text(l.data_addUrls),
+                onPressed: state.isBusy ? null : () => _addUrls(context),
+              ),
+            if (kIsWeb)
+              Tooltip(
+                message: l.data_addBucketHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('add-bucket'),
+                  icon: const Icon(Icons.cloud_download_outlined),
+                  label: Text(l.data_addBucket),
+                  onPressed: state.isBusy ? null : () => _connectBucket(context, canLinkFolder: folders.supported),
+                ),
+              ),
+            // 운영자가 OAuth 클라이언트 ID를 넣기 전에는 숨깁니다.
+            if (kIsWeb && ref.watch(driveConfigProvider).ready)
+              Tooltip(
+                message: l.data_addDriveHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('add-drive'),
+                  icon: const Icon(Icons.add_to_drive_rounded),
+                  label: Text(l.data_addDrive),
+                  onPressed: state.isBusy ? null : () => _importDrive(context),
+                ),
+              ),
+            if (kIsWeb && infos.any(_isUrl))
+              TextButton.icon(
+                key: const ValueKey('url-doctor'),
+                icon: const Icon(Icons.health_and_safety_outlined),
+                label: Text(l.data_checkUrls),
+                onPressed: () => showUrlDoctorDialog(context, [
+                  for (final d in infos)
+                    if (_isUrl(d)) Uri.parse(d.filePath!),
+                ]),
+              ),
+            if (state.isEditing && infos.any(_relinkable))
+              Tooltip(
+                message: l.data_relinkHint,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('relink-files'),
+                  icon: const Icon(Icons.link_rounded),
+                  label: Text(l.data_relink),
+                  onPressed: state.isBusy ? null : () => _relink(context),
+                ),
+              ),
+            if (infos.isNotEmpty)
+              TextButton.icon(
+                style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+                icon: const Icon(Icons.delete_sweep_outlined),
+                label: Text(l.configPage_clearData),
+                onPressed: () => _confirmClear(context),
+              ),
+          ],
+        ),
+        const SizedBox(height: 16),
+        AcceptedFormats(mode: state.project.mode),
+        if (state.skippedByFormat > 0)
+          _Notice(
+            key: const ValueKey('skipped-notice'),
+            icon: Icons.filter_alt_off_outlined,
+            text: l.data_skippedByFormat(state.skippedByFormat, kindLabel(l, state.project.mode.taxonomy.kind)),
+          ),
+        IncompatibleDataNotice(state: state, editor: editor),
+        const SizedBox(height: 12),
+        if (infos.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 24),
+            child: Column(
+              children: [
+                Icon(Icons.upload_file_outlined, size: 40, color: theme.colorScheme.onSurfaceVariant),
+                const SizedBox(height: 8),
+                Text(l.configPage_noData, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+                if (kIsWeb) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    l.data_dropHint,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ],
+            ),
+          )
+        else ...[
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              Chip(label: Text(l.projectTile_dataCount(infos.length))),
+              for (final e in counts.entries) Chip(avatar: Icon(iconOf(e.key), size: 18), label: Text('${nameOf(l, e.key)} ${e.value}')),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Container(
+            constraints: const BoxConstraints(maxHeight: 360),
+            decoration: BoxDecoration(
+              border: Border.all(color: theme.colorScheme.outlineVariant),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: ListView.builder(
+              shrinkWrap: true,
+              itemCount: infos.length,
+              itemBuilder: (context, i) {
+                final ok = state.project.mode.accepts(infos[i]);
+                return ListTile(
+                  dense: true,
+                  leading: Icon(iconOf(typeOf(infos[i])), color: ok ? null : theme.colorScheme.error),
+                  title: Text(infos[i].fileName, overflow: TextOverflow.ellipsis),
+                  subtitle: ok ? null : Text(l.data_incompatibleRow, style: TextStyle(color: theme.colorScheme.error)),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
+                      IconButton(
+                        tooltip: l.projectTile_delete,
+                        icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
+                        onPressed: () => editor.removeDataInfoAt(i),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+/// 이 라벨링 종류에서 쓸 수 있는 데이터 형식과 확장자.
+class AcceptedFormats extends StatelessWidget {
+  final LabelingMode mode;
+  const AcceptedFormats({super.key, required this.mode});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      key: const ValueKey('accepted-formats'),
+      padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(l.data_acceptsTitle(kindLabel(l, mode.taxonomy.kind)), style: theme.textTheme.labelLarge),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              for (final t in mode.acceptedFileTypes)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: scheme.surface,
+                    borderRadius: BorderRadius.circular(999),
+                    border: Border.all(color: scheme.outlineVariant),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(fileTypeIcon(t), size: 16, color: scheme.primary),
+                      const SizedBox(width: 6),
+                      Text(fileTypeName(l, t), style: theme.textTheme.labelMedium),
+                      const SizedBox(width: 6),
+                      Text(
+                        (kExtensionsByType[t] ?? const []).map((e) => e.toUpperCase()).join(' · '),
+                        style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// 지금 데이터 중 이 라벨링 종류에서 열 수 없는 것이 있으면 알리고, 한 번에 뺄 수 있게 합니다.
+class IncompatibleDataNotice extends StatelessWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+  const IncompatibleDataNotice({super.key, required this.state, required this.editor});
+
+  @override
+  Widget build(BuildContext context) {
+    final bad = state.incompatibleData;
+    if (bad.isEmpty) return const SizedBox.shrink();
+    final l = context.l10n;
+    return _Notice(
+      key: const ValueKey('incompatible-notice'),
+      icon: Icons.warning_amber_rounded,
+      error: true,
+      text: l.data_incompatible(bad.length, kindLabel(l, state.project.mode.taxonomy.kind)),
+      action: TextButton(
+        key: const ValueKey('remove-incompatible'),
+        onPressed: state.isBusy
+            ? null
+            : () async {
+                final n = await editor.removeIncompatibleData();
+                if (n > 0 && context.mounted) GlobalAlertManager.show(context, l.data_removedIncompatible(n), type: AlertType.success);
+              },
+        child: Text(l.data_removeIncompatible),
+      ),
+    );
+  }
+}
+
+class _Notice extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final bool error;
+  final Widget? action;
+  const _Notice({super.key, required this.icon, required this.text, this.error = false, this.action});
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final fg = error ? scheme.onErrorContainer : scheme.onSecondaryContainer;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
+        decoration: BoxDecoration(
+          color: error ? scheme.errorContainer.withValues(alpha: 0.6) : scheme.secondaryContainer.withValues(alpha: 0.6),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: fg),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(text, style: Theme.of(context).textTheme.bodySmall?.copyWith(color: fg)),
+            ),
+            ?action,
+          ],
+        ),
+      ),
+    );
+  }
+}
