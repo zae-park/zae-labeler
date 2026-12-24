@@ -37,7 +37,9 @@ jobs:
         working-directory: ./zae_labeler
         run: flutter pub get
 
+      # 분석 결과는 OS와 상관없이 같아서 Linux에서만
       - name: Analyze project source
+        if: matrix.os == 'ubuntu-latest'
         working-directory: ./zae_labeler
         run: flutter analyze --no-fatal-infos
 
@@ -46,14 +48,24 @@ jobs:
         working-directory: ./zae_labeler
         run: dart run tool/check_layers.dart
 
+      # 위젯·로직 테스트는 OS와 상관없이 결과가 같음(flutter test는 어디서나 같은 가상 환경).
+      # 그래서 PR의 Windows는 파일·경로·플랫폼 입출력을 다루는 테스트만, Linux와 main 푸시(운영 배포 전)는 전부.
       - name: Run tests (excluding web-only)
         working-directory: ./zae_labeler
-        run: flutter test
+        shell: bash
+        run: |
+          if [ "${{ matrix.os }}" = "ubuntu-latest" ] || [ "${{ github.event_name }}" = "push" ]; then
+            flutter test
+          else
+            files=$( { grep -rlE "dart:io|path_provider|Platform\.|File\(|Directory\(" test --include='*_test.dart'; find test/infra test/features/agent test/features/datasource -name '*_test.dart'; } | sort -u)
+            echo "$files" | wc -l
+            flutter test $files
+          fi
 
       
   test-web:
     runs-on: ubuntu-latest
-    # 크롬 테스트는 파일마다 웹으로 컴파일해서 오래 걸림 → 3개로 나눠 동시에 실행
+    # 크롬 테스트는 파일마다 웹으로 따로 컴파일해서 오래 걸림 → 묶음마다 파일 하나로 합쳐 한 번만 컴파일, 3묶음 동시 실행
     strategy:
       fail-fast: false
       matrix:
@@ -72,11 +84,10 @@ jobs:
         run: flutter pub get
       - name: Run tests for web (Chrome)
         working-directory: ./zae_labeler
-        # 브라우저에서는 파일마다 불러오는 시간이 대부분이라 테스트 단위(--total-shards)가 아니라 파일 단위로 나눔
+        # tool/web_test_bundle.dart: 이 묶음의 테스트 파일을 test/web_bundle_test.dart 하나로 합침(@TestOn('vm') 제외)
         run: |
-          files=$(find test -name '*_test.dart' | sort | awk -v s=${{ matrix.shard }} '(NR - 1) % 3 == s')
-          echo "$files" | wc -l
-          flutter test --platform=chrome $files
+          dart run tool/web_test_bundle.dart ${{ matrix.shard }} 3
+          flutter test --platform=chrome test/web_bundle_test.dart
         
 
   agent-bridge-test:

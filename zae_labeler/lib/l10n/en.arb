@@ -27,7 +27,6 @@
     "projectTile_label": "Labeling",
     "projectTile_edit": "Edit",
     "projectTile_download": "Download project file",
-    "projectTile_share": "Share",
     "projectTile_delete": "Delete",
     "projectTile_deleteEnsure": "Are you sure you want to delete the project?",
     "projectTile_deleteMessage": "Project deleted successfully",
@@ -84,15 +83,6 @@
     },
     "projectTile_downloadFailed": "Download failed: {error}",
     "@projectTile_downloadFailed": {
-        "placeholders": {
-            "error": {
-                "type": "String"
-            }
-        }
-    },
-    "projectTile_shareReady": "The project is ready to share.",
-    "projectTile_shareFailed": "Sharing failed: {error}",
-    "@projectTile_shareFailed": {
         "placeholders": {
             "error": {
                 "type": "String"
@@ -226,6 +216,8 @@
         }
     },
     "projectTile_more": "More actions",
+    "projectTile_exportHint": "COCO, YOLO and other training formats",
+    "projectTile_downloadHint": "A project file you can import on another device",
     "projectTile_progress": "{complete} / {total} done",
     "@projectTile_progress": {
         "placeholders": {
@@ -301,6 +293,7 @@
         }
     },
     "labeling_tip": "Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.",
+    "labeling_tipTouch": "Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.",
     "common_gotIt": "Got it",
     "export_title": "Export labels",
     "export_formats": "Formats",

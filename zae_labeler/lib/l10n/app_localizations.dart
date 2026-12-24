@@ -260,12 +260,6 @@ abstract class AppLocalizations {
   /// **'Download project file'**
   String get projectTile_download;
 
-  /// No description provided for @projectTile_share.
-  ///
-  /// In en, this message translates to:
-  /// **'Share'**
-  String get projectTile_share;
-
   /// No description provided for @projectTile_delete.
   ///
   /// In en, this message translates to:
@@ -509,18 +503,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download failed: {error}'**
   String projectTile_downloadFailed(String error);
-
-  /// No description provided for @projectTile_shareReady.
-  ///
-  /// In en, this message translates to:
-  /// **'The project is ready to share.'**
-  String get projectTile_shareReady;
-
-  /// No description provided for @projectTile_shareFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Sharing failed: {error}'**
-  String projectTile_shareFailed(String error);
 
   /// No description provided for @configPage_className.
   ///
@@ -972,6 +954,18 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get projectTile_more;
 
+  /// No description provided for @projectTile_exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO, YOLO and other training formats'**
+  String get projectTile_exportHint;
+
+  /// No description provided for @projectTile_downloadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A project file you can import on another device'**
+  String get projectTile_downloadHint;
+
   /// No description provided for @projectTile_progress.
   ///
   /// In en, this message translates to:
@@ -1235,6 +1229,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.'**
   String get labeling_tip;
+
+  /// No description provided for @labeling_tipTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.'**
+  String get labeling_tipTouch;
 
   /// No description provided for @common_gotIt.
   ///

@@ -48,12 +48,15 @@ class MenuChip<T> extends StatelessWidget {
                     '$label  ',
                     style: theme.textTheme.labelLarge?.copyWith(color: active ? fg : scheme.onSurfaceVariant, fontWeight: FontWeight.w500),
                   ),
-                ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 180),
-                  child: Text(
-                    text,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelLarge?.copyWith(color: fg, fontWeight: FontWeight.w600),
+                // 아주 좁은 화면에서는 값이 줄어들며 말줄임표로
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 180),
+                    child: Text(
+                      text,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.labelLarge?.copyWith(color: fg, fontWeight: FontWeight.w600),
+                    ),
                   ),
                 ),
                 const SizedBox(width: 2),
