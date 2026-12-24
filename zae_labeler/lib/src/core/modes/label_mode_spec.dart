@@ -5,7 +5,7 @@
 //   - 완료/경고 판단(프로젝트 클래스와 맞는지)
 //   - 클래스별 개수(통계·검수)
 //
-// 화면(페이지·뷰모델)은 features/label/modes/labeling_mode_registry.dart의 LabelingModeSpec,
+// 뷰모델은 features/label/application/labeling_view_model_factory.dart, 화면은 features/label/presentation/labeling_mode_registry.dart,
 // 에이전트 변환·내보내기처럼 기능에 딸린 변환은 각 기능에 있습니다.
 // 새 종류를 추가하면 [labelModeSpecOf]의 switch가 빠짐없이 채우도록 컴파일러가 알려 줍니다.
 import '../models/label/label_model.dart';

@@ -12,11 +12,11 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/cloud/app_features.dart';
-import 'package:zae_labeler/src/features/cloud/collab/collab_data.dart';
-import 'package:zae_labeler/src/features/cloud/collab/collab_providers.dart';
-import 'package:zae_labeler/src/features/cloud/collab/shared_project.dart';
-import 'package:zae_labeler/src/features/cloud/ui/collab_setup_sheet.dart';
+import 'package:zae_labeler/src/features/cloud/application/app_features.dart';
+import 'package:zae_labeler/src/features/cloud/application/collab_data.dart';
+import 'package:zae_labeler/src/features/cloud/application/collab_providers.dart';
+import 'package:zae_labeler/src/features/cloud/domain/shared_project.dart';
+import 'package:zae_labeler/src/features/cloud/presentation/collab_setup_sheet.dart';
 
 import '../../../support/collab_device.dart';
 import '../../../support/memory_shared_remote.dart';

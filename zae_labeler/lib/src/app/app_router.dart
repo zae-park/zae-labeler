@@ -15,11 +15,11 @@ import 'package:material_ui/material_ui.dart';
 import '../core/models/project/project_model.dart';
 
 import 'not_found_page.dart';
-import '../features/onboarding/ui/splash_page.dart';
-import '../features/project/ui/pages/project_list_page.dart';
-import '../features/project/ui/pages/configuration_page.dart';
-import '../features/label/ui/pages/labeling_page.dart';
-import '../features/settings/ui/settings_page.dart';
+import '../features/onboarding/presentation/splash_page.dart';
+import '../features/project/presentation/pages/project_list_page.dart';
+import '../features/project/presentation/pages/configuration_page.dart';
+import '../features/label/presentation/pages/labeling_page.dart';
+import '../features/settings/presentation/settings_page.dart';
 
 /// 라우트 이름 상수
 class Routes {

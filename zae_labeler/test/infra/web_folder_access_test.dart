@@ -12,7 +12,7 @@ import 'package:web/web.dart' as web;
 
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
-import 'package:zae_labeler/src/features/data/services/data_loader_web.dart';
+import 'package:zae_labeler/src/features/datasource/data/data_loader_web.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/infra/folder/folder_access.dart';
 import 'package:zae_labeler/src/infra/folder/folder_access_web.dart';

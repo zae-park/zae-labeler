@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/cloud/sync/cloud_sync_engine.dart';
+import 'package:zae_labeler/src/features/cloud/application/cloud_sync_engine.dart';
 import 'package:zae_labeler/src/infra/storage/sync_tracker.dart';
 
 import '../../../support/in_memory_storage_helper.dart';

@@ -13,7 +13,7 @@ import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/label/ui/widgets/folder_permission_gate.dart';
+import 'package:zae_labeler/src/features/label/presentation/widgets/folder_permission_gate.dart';
 import 'package:zae_labeler/src/infra/drop/file_drop.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/infra/folder/folder_access.dart';
@@ -21,7 +21,7 @@ import 'package:zae_labeler/src/infra/folder/folder_access.dart';
 import '../../support/fake_folder_access.dart';
 import '../../support/in_memory_storage_helper.dart';
 
-import 'package:zae_labeler/src/features/project/providers/project_editor_provider.dart';
+import 'package:zae_labeler/src/features/project/application/project_editor_provider.dart';
 
 final _px = Uint8List.fromList([1, 2, 3]);
 

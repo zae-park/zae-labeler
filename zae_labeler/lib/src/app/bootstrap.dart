@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../firebase_options.dart';
-import '../features/data/drive/drive_import.dart' show DriveConfig, driveConfigProvider;
+import '../features/datasource/application/drive_import.dart' show DriveConfig, driveConfigProvider;
 
 import '../core/di/providers.dart';
 

@@ -13,9 +13,9 @@ import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/labeling_page.dart';
-import 'package:zae_labeler/src/features/onboarding/ui/splash_page.dart';
+import 'package:zae_labeler/src/features/auth/application/auth_provider.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/onboarding/presentation/splash_page.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/fake_auth.dart';

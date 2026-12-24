@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
-import 'package:zae_labeler/src/features/project/logic/class_suggest.dart';
+import 'package:zae_labeler/src/features/project/domain/class_suggest.dart';
 
 DataInfo _f(String name, {String? path}) => DataInfo.create(fileName: name, filePath: path);
 

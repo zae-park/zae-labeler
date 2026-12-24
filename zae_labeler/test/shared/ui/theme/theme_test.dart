@@ -6,7 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/dev_build_badge.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/features/settings/providers/theme_mode_provider.dart';
+import 'package:zae_labeler/src/features/settings/application/theme_mode_provider.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 Future<ProviderContainer> _container(Map<String, Object> prefs) async {

@@ -11,12 +11,12 @@ import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
-import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
-import 'package:zae_labeler/src/features/label/logic/mask_tools.dart';
-import 'package:zae_labeler/src/features/label/view_models/classification_labeling_view_model.dart';
-import 'package:zae_labeler/src/features/label/view_models/labeling_data_manager.dart';
-import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
-import 'package:zae_labeler/src/features/label/view_models/segmentation_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/label_use_cases.dart';
+import 'package:zae_labeler/src/features/label/domain/mask_tools.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/classification_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/labeling_data_manager.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/segmentation_labeling_view_model.dart';
 import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
 
 import '../../support/in_memory_storage_helper.dart';

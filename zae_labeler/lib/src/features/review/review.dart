@@ -2,7 +2,7 @@
 //
 // review 기능의 공개 진입점: 검수·통계.
 // 다른 기능은 이 파일만 불러옵니다(내부 파일을 직접 부르면 check_layers가 실패). 밖에 새 이름이 필요하면 여기에 추가하세요.
-export 'logic/project_stats.dart' show ReviewItem, computeProjectStats, reviewItemOf, reviewUnitsOf;
-export 'providers/review_providers.dart' show projectByIdProvider, reviewLabelsProvider, reviewMarkProvider;
-export 'ui/review_mark_button.dart' show ReviewMarkButton, toggleReviewMark;
-export 'ui/review_page.dart' show ReviewPage;
+export 'domain/project_stats.dart' show ReviewItem, computeProjectStats, reviewItemOf, reviewUnitsOf;
+export 'application/review_providers.dart' show projectByIdProvider, reviewLabelsProvider, reviewMarkProvider;
+export 'presentation/review_mark_button.dart' show ReviewMarkButton, toggleReviewMark;
+export 'presentation/review_page.dart' show ReviewPage;

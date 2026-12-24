@@ -12,10 +12,16 @@
 // 기능 사이의 의존은 tool/layer_baseline.txt에 적힌 것만 허용합니다(지금 있는 것을 기록한 목록).
 // 목록에 없는 새 의존이 생기면 실패하고, 없어진 의존은 목록에서 지우라고 알려 줍니다.
 //
+// 기능 안 폴더 (위 → 아래, 아래는 위를 모름)
+//   presentation : 화면·위젯
+//   application  : provider·유스케이스·뷰모델
+//   data         : 저장소·서버·플랫폼 입출력
+//   domain       : 순수 모델·규칙
+//
 // 기능 공개 진입점(Facade): 다른 기능은 그 기능의 `features/<기능>/<기능>.dart`만 불러옵니다.
 // 내부 파일을 직접 부르면 실패합니다(테스트는 검사하지 않음).
 //
-// 기능 간 순환: 화면(ui/ 폴더)을 뺀 코드(모델·로직·provider·유스케이스)끼리는 순환이 없어야 합니다.
+// 기능 간 순환: 화면(presentation/ 폴더)을 뺀 코드(모델·로직·provider·유스케이스)끼리는 순환이 없어야 합니다.
 // 화면은 다른 기능의 화면을 열 수 있으므로(예: 목록 → 라벨링 → 검수) 화면끼리의 순환은 허용합니다.
 import 'dart:io';
 
@@ -36,6 +42,14 @@ String? _layerOf(String path) {
     'app' || 'core' || 'infra' || 'shared' => p[1],
     _ => 'unknown:${p[1]}',
   };
+}
+
+const _subRank = {'domain': 0, 'data': 1, 'application': 2, 'presentation': 3};
+
+/// src/features/<기능>/<폴더>/... 의 폴더(domain·data·application·presentation). 진입점 등 그 밖은 null.
+String? _subLayerOf(String path) {
+  final p = path.split('/');
+  return p.length > 4 && _subRank.containsKey(p[3]) ? p[3] : null;
 }
 
 void main(List<String> args) {
@@ -69,7 +83,15 @@ void main(List<String> args) {
           target = Uri.parse('$dir/').resolve(uri).path.replaceFirst(RegExp(r'^/'), '');
         }
         final to = _layerOf(target)!;
-        if (to == from) continue;
+        if (to == from) {
+          if (from.startsWith('feature:')) {
+            final a = _subLayerOf(rel), b = _subLayerOf(target);
+            if (a != null && b != null && _subRank[b]! > _subRank[a]!) {
+              violations.putIfAbsent('기능 안 폴더 방향 위반: ${from.substring(8)} $a → $b', () => []).add('$rel → $target');
+            }
+          }
+          continue;
+        }
         final fromKind = from.startsWith('feature:') ? 'feature' : from;
         if (from.startsWith('feature:') && to.startsWith('feature:')) {
           final edge = '${from.substring(8)} -> ${to.substring(8)}';
@@ -80,7 +102,7 @@ void main(List<String> args) {
                 .putIfAbsent('공개 진입점이 아닌 내부 파일 사용: ${from.substring(8)} -> $toFeature (features/$toFeature/$toFeature.dart로 바꾸세요)', () => [])
                 .add('$rel → $target');
           }
-          if (!rel.contains('/ui/') && !target.contains('/ui/')) {
+          if (!rel.contains('/presentation/') && !target.contains('/presentation/')) {
             coreEdges.putIfAbsent(from.substring(8), () => {}).putIfAbsent(to.substring(8), () => '$rel → $target');
           }
           if (baseline.contains(edge)) continue;

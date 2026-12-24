@@ -12,21 +12,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/infra/infra_providers.dart';
-import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
+import 'package:zae_labeler/src/features/auth/application/auth_provider.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/label/ui/pages/sub_pages/classification_labeling_page.dart';
-import 'package:zae_labeler/src/features/label/ui/widgets/classification_label_selector.dart';
-import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
-import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
-import 'package:zae_labeler/src/features/project/ui/pages/project_list_page.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/sub_pages/classification_labeling_page.dart';
+import 'package:zae_labeler/src/features/label/presentation/widgets/classification_label_selector.dart';
+import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/features/project/presentation/pages/configuration_page.dart';
+import 'package:zae_labeler/src/features/project/presentation/pages/project_list_page.dart';
 
 import 'support/fake_auth.dart';
 import 'support/in_memory_storage_helper.dart';
 
-import 'package:zae_labeler/src/features/project/providers/project_editor_provider.dart';
+import 'package:zae_labeler/src/features/project/application/project_editor_provider.dart';
 
 /// 유효한 1×1 PNG (웹 테스트는 실제로 이미지를 디코딩합니다)
 const _png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';

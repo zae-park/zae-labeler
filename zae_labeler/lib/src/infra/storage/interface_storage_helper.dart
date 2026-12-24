@@ -1,4 +1,4 @@
-// lib/src/utils/interface_storage_helper.dart
+// lib/src/infra/storage/interface_storage_helper.dart
 import 'dart:typed_data';
 
 import '../../core/models/data/data_info.dart';

@@ -1,5 +1,4 @@
-// test/utils/cross_pair_utils_test.dart
-
+// test/core/logic/cross_pairing_test.dart
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/core/logic/cross_pairing.dart';
 

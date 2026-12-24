@@ -1,7 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zae_labeler/src/features/label/logic/mask_tools.dart';
+import 'package:zae_labeler/src/features/label/domain/mask_tools.dart';
 
 /// n×n 이미지: [inside]가 true인 칸은 검정, 나머지는 흰색.
 GridImage _img(int n, bool Function(int x, int y) inside) {

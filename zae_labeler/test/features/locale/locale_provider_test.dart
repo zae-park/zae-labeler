@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
-import 'package:zae_labeler/src/features/locale/providers/locale_provider.dart';
+import 'package:zae_labeler/src/features/locale/application/locale_provider.dart';
 
 Future<ProviderContainer> _container({Map<String, Object> prefs = const {}, Locale system = const Locale('en')}) async {
   SharedPreferences.setMockInitialValues(prefs);

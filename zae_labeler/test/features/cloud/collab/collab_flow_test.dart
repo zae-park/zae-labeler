@@ -8,9 +8,9 @@ import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/cloud/collab/collab_providers.dart';
-import 'package:zae_labeler/src/features/cloud/collab/shared_project.dart';
-import 'package:zae_labeler/src/features/cloud/sync/cloud_sync_provider.dart';
+import 'package:zae_labeler/src/features/cloud/application/collab_providers.dart';
+import 'package:zae_labeler/src/features/cloud/domain/shared_project.dart';
+import 'package:zae_labeler/src/features/cloud/application/cloud_sync_provider.dart';
 
 import '../../../support/collab_device.dart';
 import '../../../support/memory_shared_remote.dart';

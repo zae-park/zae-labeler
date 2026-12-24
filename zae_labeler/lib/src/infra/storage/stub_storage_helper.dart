@@ -1,4 +1,4 @@
-// lib/src/utils/proxy_storage_helper/storage_stub.dart
+// lib/src/infra/storage/stub_storage_helper.dart
 import 'interface_storage_helper.dart';
 
 class StorageHelperImpl implements StorageHelperInterface {
