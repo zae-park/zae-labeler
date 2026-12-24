@@ -92,9 +92,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_download => '프로젝트 파일 내려받기';
 
   @override
-  String get projectTile_share => '공유';
-
-  @override
   String get projectTile_delete => '삭제';
 
   @override
@@ -222,14 +219,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String projectTile_downloadFailed(String error) {
     return '다운로드에 실패했습니다: $error';
-  }
-
-  @override
-  String get projectTile_shareReady => '프로젝트 공유 준비가 완료되었습니다.';
-
-  @override
-  String projectTile_shareFailed(String error) {
-    return '프로젝트 공유에 실패했습니다: $error';
   }
 
   @override
@@ -473,6 +462,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_more => '더 보기';
 
   @override
+  String get projectTile_exportHint => 'COCO·YOLO 등 학습용 형식으로 받기';
+
+  @override
+  String get projectTile_downloadHint => '다른 기기에서 가져올 수 있는 프로젝트 파일';
+
+  @override
   String projectTile_progress(int complete, int total) {
     return '$complete / $total 완료';
   }
@@ -616,6 +611,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get labeling_tip =>
       '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+
+  @override
+  String get labeling_tipTouch =>
+      '팁: 아래에서 클래스를 고르고 ‘다음’으로 넘어가요. 아래 막대의 번호를 누르면 전체 항목 목록이 열려요.';
 
   @override
   String get common_gotIt => '확인';

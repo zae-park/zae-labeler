@@ -94,9 +94,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_download => 'Download project file';
 
   @override
-  String get projectTile_share => 'Share';
-
-  @override
   String get projectTile_delete => 'Delete';
 
   @override
@@ -225,14 +222,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String projectTile_downloadFailed(String error) {
     return 'Download failed: $error';
-  }
-
-  @override
-  String get projectTile_shareReady => 'The project is ready to share.';
-
-  @override
-  String projectTile_shareFailed(String error) {
-    return 'Sharing failed: $error';
   }
 
   @override
@@ -480,6 +469,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_more => 'More actions';
 
   @override
+  String get projectTile_exportHint => 'COCO, YOLO and other training formats';
+
+  @override
+  String get projectTile_downloadHint =>
+      'A project file you can import on another device';
+
+  @override
   String projectTile_progress(int complete, int total) {
     return '$complete / $total done';
   }
@@ -630,6 +626,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get labeling_tip =>
       'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
+
+  @override
+  String get labeling_tipTouch =>
+      'Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.';
 
   @override
   String get common_gotIt => 'Got it';

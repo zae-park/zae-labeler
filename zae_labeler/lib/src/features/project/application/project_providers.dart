@@ -130,12 +130,6 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
 
   /// 설정 파일을 내보내고 경로/URL을 돌려줍니다.
   Future<String> exportConfig(Project project) => ref.read(projectUseCasesProvider).exportConfig(project);
-
-  /// 설정을 내보낸 뒤 공유 시트를 엽니다.
-  Future<void> share(Project project) async {
-    final pathOrUrl = await exportConfig(project);
-    await ref.read(shareHelperProvider).shareText(pathOrUrl);
-  }
 }
 
 final projectListProvider = AsyncNotifierProvider<ProjectListNotifier, List<Project>>(ProjectListNotifier.new);
