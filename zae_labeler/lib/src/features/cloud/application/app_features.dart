@@ -10,6 +10,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../data/data_drive.dart';
+
 import '../../auth/auth.dart';
 
 @immutable
@@ -48,7 +50,8 @@ final appFeaturesProvider = FutureProvider<AppFeatures>((ref) async {
 });
 
 /// 공동 작업 데이터 공유를 쓸 수 있는지(읽는 중이면 false)
-final collabDataEnabledProvider = Provider<bool>((ref) => ref.watch(appFeaturesProvider).value?.collabData ?? false);
+/// 데이터 파일 주고받기(Google Drive)를 이 기기에서 쓸 수 있는지(웹 + Drive 설정)
+final collabDataEnabledProvider = Provider<bool>((ref) => ref.watch(dataDriveProvider).available);
 
 /// 지금 사용자가 운영자인지
 final isAdminProvider = Provider<bool>((ref) {

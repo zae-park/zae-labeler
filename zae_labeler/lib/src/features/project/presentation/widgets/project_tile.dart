@@ -19,7 +19,7 @@ import '../../../activity/activity.dart';
 import '../../../cloud/cloud.dart';
 import '../../../auth/auth.dart';
 
-enum _TileAction { edit, collab, activity, export, download, delete }
+enum _TileAction { edit, collab, activity, export, download, drive, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작합니다.
 /// 아래 줄에 검수·통계와 더 보기 버튼이 있고, 더 보기는 길게 누르기·오른쪽 클릭으로도 열립니다
@@ -328,6 +328,9 @@ class ProjectTile extends ConsumerWidget {
       [
         _ActionEntry(_TileAction.export, Icons.file_download_outlined, l.export_title, subtitle: l.projectTile_exportHint),
         _ActionEntry(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download, subtitle: l.projectTile_downloadHint),
+        // 공동 작업 프로젝트는 공동 작업 시작 준비에서 소유자 Drive로 주고받습니다.
+        if (shared == null && ref.read(driveBackupAvailableProvider))
+          _ActionEntry(_TileAction.drive, Icons.add_to_drive_rounded, l.projectTile_drive, subtitle: l.projectTile_driveHint),
       ],
       [
         leave
@@ -380,6 +383,8 @@ class ProjectTile extends ConsumerWidget {
         await showExportDialog(context, project);
       case _TileAction.download:
         await _download(context, ref);
+      case _TileAction.drive:
+        await showDriveBackupSheet(context, project);
       case _TileAction.delete:
         await _confirmDelete(context, ref);
     }

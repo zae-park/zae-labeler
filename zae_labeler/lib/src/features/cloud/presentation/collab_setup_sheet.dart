@@ -14,11 +14,13 @@ import '../../../infra/infra_providers.dart';
 
 import '../../../core/models/project/project_model.dart';
 import '../../auth/auth.dart';
+import '../../datasource/datasource.dart';
 import '../../project/project.dart';
 import '../../review/review.dart';
 import '../application/app_features.dart';
 import '../application/collab_data.dart';
 import '../application/collab_providers.dart';
+import '../data/data_drive.dart';
 import '../domain/shared_project.dart';
 import '../data/shared_remote.dart';
 
@@ -68,6 +70,9 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _refresh());
+    // Google 스크립트를 미리 불러 둡니다(버튼을 누를 때 팝업이 막히지 않도록).
+    final drive = ref.read(dataDriveProvider);
+    if (drive.available) drive.prepare().catchError((Object e) => debugPrint('⚠️ [CollabSetup] drive prepare: $e'));
     // 프로젝트 목록을 아직 읽는 중이면, 읽힌 뒤 확인합니다.
     ref.listenManual(projectByIdProvider(widget.projectId), (prev, next) {
       if (prev == null && next != null) _refresh();
@@ -100,7 +105,16 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
     } catch (e) {
       if (mounted) {
         final l = context.l10n;
-        GlobalAlertManager.show(context, e is SharedAccessLost ? l.collab_failed('$e') : '${l.collabSetup_storageFailed}\n$e', type: AlertType.error);
+        if (e is DriveShareNeeded) {
+          GlobalAlertManager.show(context, l.collabSetup_shareRequested(e.email), type: AlertType.info, duration: const Duration(seconds: 6));
+        } else {
+          final msg = switch (e) {
+            SharedAccessLost() => l.collab_failed('$e'),
+            DriveException(:final problem) => '${l.collabSetup_storageFailed}\n${driveProblemText(l, problem)}',
+            _ => '${l.collabSetup_storageFailed}\n$e',
+          };
+          GlobalAlertManager.show(context, msg, type: AlertType.error);
+        }
       }
     } finally {
       if (mounted) setState(() => _task = null);
@@ -113,7 +127,7 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
   }
 
   Future<void> _download(Project p, DataAvailability a) => _run('download', () async {
-    final n = await _ctl.downloadAll(p, a.idsOf(DataSource.cloud), onProgress: _progress);
+    final n = await _ctl.downloadAll(p, a.idsOf(DataSource.cloud), onProgress: _progress, locale: Localizations.localeOf(context).languageCode);
     if (!mounted) return null;
     return context.l10n.collabSetup_downloaded(n);
   });
@@ -126,6 +140,17 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
     return skipped == 0
         ? l.collabSetup_uploaded(r.uploaded)
         : '${l.collabSetup_uploaded(r.uploaded)}\n${l.collabSetup_uploadSkipped(r.tooLarge, r.overQuota, r.failed)}';
+  });
+
+  Future<void> _shareMembers(Project p) => _run('share', () async {
+    final n = await _ctl.shareWithMembers(p.id);
+    if (!mounted) return null;
+    return context.l10n.collabSetup_sharedMembers(n);
+  });
+
+  Future<void> _setLinkSharing(Project p, bool on) => _run('link-share', () async {
+    await _ctl.setLinkSharing(p.id, on);
+    return null;
   });
 
   Future<void> _linkFiles(Project p, DataAvailability a) => _run('link', () async {
@@ -280,13 +305,15 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
   }
 
   Widget _dataBody(AppLocalizations l, ThemeData theme, Project project, SharedProjectMeta meta, DataAvailability a, bool canEdit, bool busy) {
-    // 데이터 파일 공유(Storage)가 꺼져 있으면 올리기·받기 대신 요청 안내를 보여 줍니다.
+    // 데이터 파일은 소유자 Google Drive로 주고받습니다(웹에서만). 다른 플랫폼에서는 안내만 보여 줍니다.
     final enabled = ref.watch(collabDataEnabledProvider);
+    final isOwner = meta.owner == ref.watch(currentUidProvider);
     final cloud = enabled ? a.count(DataSource.cloud) : 0;
     final folder = a.count(DataSource.folder);
     final missing = a.count(DataSource.missing) + (enabled ? 0 : a.count(DataSource.cloud));
-    final uploadable = canEdit && enabled ? a.uploadable.length : 0;
-    final wantsSharing = !enabled && (missing + folder > 0 || (canEdit && a.uploadable.isNotEmpty));
+    final uploadable = isOwner && enabled ? a.uploadable.length : 0;
+    final webOnly = !enabled && (missing + folder > 0 || (isOwner && a.uploadable.isNotEmpty));
+    final unshared = isOwner && enabled && meta.driveFolder != null ? meta.unsharedEmails.length : 0;
     final folders = ref.read(folderAccessProvider);
 
     Widget chip(String text, IconData icon, Color? color) => Chip(
@@ -358,6 +385,13 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
                 label: Text(l.collabSetup_linkFolder),
                 onPressed: busy ? null : () => _linkFolder(project, a),
               ),
+            if (unshared > 0)
+              FilledButton.tonalIcon(
+                key: const Key('collab-share-members'),
+                icon: const Icon(Icons.person_add_alt_1_outlined),
+                label: Text(l.collabSetup_shareMembers(unshared)),
+                onPressed: busy ? null : () => _shareMembers(project),
+              ),
             if (missing + folder + cloud > 0)
               OutlinedButton.icon(
                 key: const Key('collab-link-files'),
@@ -368,10 +402,24 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
           ],
         ),
         if (uploadable > 0) _hint(theme, l.collabSetup_uploadHint(uploadable)),
+        if (!isOwner && enabled && a.uploadable.isNotEmpty) _hint(theme, l.collabSetup_ownerUploads),
         if (missing > 0 && enabled) _hint(theme, l.collabSetup_missingHint),
-        if (wantsSharing) ...[const SizedBox(height: 10), _RequestCard(projectName: project.name)],
-        if (meta.dataFiles.isNotEmpty || uploadable > 0)
-          _hint(theme, l.collabSetup_usage(formatBytes(meta.dataBytes), formatBytes(SharedProjectsRemote.maxProjectBytes))),
+        if (cloud > 0 && !isOwner && !meta.drivePublic) _hint(theme, l.collabSetup_memberDriveHint),
+        if (unshared > 0) _hint(theme, l.collabSetup_shareMembersHint),
+        if (webOnly) _hint(theme, l.collabSetup_driveWebOnly),
+        if (isOwner && enabled && meta.driveFolder != null) ...[
+          const SizedBox(height: 4),
+          SwitchListTile(
+            key: const Key('collab-link-share'),
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            value: meta.drivePublic,
+            title: Text(l.collabSetup_linkShare),
+            subtitle: Text(l.collabSetup_linkShareHint),
+            onChanged: busy ? null : (v) => _setLinkSharing(project, v),
+          ),
+        ],
+        if (meta.dataFiles.isNotEmpty) _hint(theme, l.collabSetup_driveUsage(formatBytes(meta.dataBytes))),
       ],
     );
   }
@@ -380,88 +428,6 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
     padding: const EdgeInsets.only(top: 6),
     child: Text(text, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
   );
-}
-
-/// 데이터 파일 공유가 아직 꺼져 있을 때: 다른 방법 안내 + 기능 요청.
-class _RequestCard extends ConsumerStatefulWidget {
-  final String projectName;
-  const _RequestCard({required this.projectName});
-
-  @override
-  ConsumerState<_RequestCard> createState() => _RequestCardState();
-}
-
-class _RequestCardState extends ConsumerState<_RequestCard> {
-  static const feature = 'collab_data';
-  bool _busy = false;
-
-  Future<void> _request() async {
-    final auth = ref.read(authProvider);
-    final uid = auth.user?.uid;
-    if (uid == null) return;
-    setState(() => _busy = true);
-    try {
-      await ref
-          .read(featureRequestServiceProvider)
-          .request(FeatureRequest(feature: feature, uid: uid, name: auth.userName, email: auth.userEmail, projectName: widget.projectName));
-      ref.invalidate(hasRequestedProvider(feature));
-      if (mounted) GlobalAlertManager.show(context, context.l10n.featureRequest_sent, type: AlertType.success, duration: const Duration(seconds: 3));
-    } catch (e) {
-      if (mounted) GlobalAlertManager.show(context, context.l10n.collab_failed('$e'), type: AlertType.error);
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final l = context.l10n;
-    final theme = Theme.of(context);
-    final requested = ref.watch(hasRequestedProvider(feature)).value ?? false;
-    return Container(
-      key: const Key('collab-data-soon'),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.cloud_off_outlined, size: 18, color: theme.colorScheme.onSurfaceVariant),
-              const SizedBox(width: 8),
-              Expanded(child: Text(l.collabSetup_dataSoon, style: theme.textTheme.titleSmall)),
-            ],
-          ),
-          const SizedBox(height: 4),
-          Text(l.collabSetup_dataSoonHint, style: theme.textTheme.bodySmall),
-          const SizedBox(height: 8),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: requested
-                ? Row(
-                    key: const Key('collab-requested'),
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(Icons.check_circle_outline, size: 18, color: theme.colorScheme.primary),
-                      const SizedBox(width: 6),
-                      Text(l.featureRequest_already, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.primary)),
-                    ],
-                  )
-                : FilledButton.tonalIcon(
-                    key: const Key('collab-request'),
-                    icon: const Icon(Icons.campaign_outlined),
-                    label: Text(l.featureRequest_button),
-                    onPressed: _busy ? null : _request,
-                  ),
-          ),
-          if (!requested) ...[
-            const SizedBox(height: 4),
-            Text(l.featureRequest_privacy, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          ],
-        ],
-      ),
-    );
-  }
 }
 
 /// 진행 단계 한 줄(왼쪽 번호·체크, 오른쪽 내용). 단계 사이를 세로선으로 잇습니다.

@@ -53,6 +53,9 @@ enum DriveProblem {
   /// Google 요청 한도에 걸림(잠시 뒤 다시)
   rateLimited,
 
+  /// Drive 저장 공간이 가득 참
+  quotaExceeded,
+
   /// 그 밖의 네트워크·서버 오류
   network,
 }
@@ -75,8 +78,15 @@ abstract class DriveGateway {
   /// 권한 토큰을 받습니다(팝업). [consent]가 true면 권한 화면을 다시 보여 줍니다.
   Future<String> requestToken({bool consent = false});
 
-  /// 피커를 띄웁니다. 닫으면 null.
-  Future<List<DriveFile>?> pick({required String token, required String apiKey, required String appId, required List<String> mimeTypes, String? locale});
+  /// 피커를 띄웁니다. 닫으면 null. [parentId]를 주면 그 폴더 안을 보여 줍니다(공유받은 폴더의 파일 고르기).
+  Future<List<DriveFile>?> pick({
+    required String token,
+    required String apiKey,
+    required String appId,
+    required List<String> mimeTypes,
+    String? locale,
+    String? parentId,
+  });
 }
 
 DriveGateway createDriveGateway() => impl.createDriveGateway();

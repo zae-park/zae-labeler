@@ -23,6 +23,10 @@ import 'package:zae_labeler/src/features/project/presentation/widgets/project_ti
 import 'package:zae_labeler/src/features/settings/presentation/settings_page.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
+import 'package:zae_labeler/src/features/cloud/data/data_drive.dart';
+import 'package:zae_labeler/src/features/cloud/presentation/drive_backup_sheet.dart';
+
+import '../../support/fake_data_drive.dart';
 import '../../support/fake_auth.dart';
 import '../../support/in_memory_storage_helper.dart';
 
@@ -38,7 +42,7 @@ void main() {
   late InMemoryStorageHelper storage;
   late FakeAuth auth;
 
-  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900)}) async {
+  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900), bool drive = false}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -53,6 +57,7 @@ void main() {
           localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
           sharedPreferencesProvider.overrideWithValue(prefs),
           authProvider.overrideWith(() => auth),
+          dataDriveProvider.overrideWithValue(FakeDataDrive(FakeDriveCloud(), 'me@example.com', available: drive)),
         ],
         child: MaterialApp(
           locale: const Locale('en'),
@@ -195,6 +200,7 @@ void main() {
       expect(find.byKey(ValueKey('project-action-$a')), findsOneWidget, reason: a);
     }
     expect(find.text('Share'), findsNothing, reason: '동작하지 않던 공유 항목은 뺌');
+    expect(find.byKey(const ValueKey('project-action-drive')), findsNothing, reason: 'Drive는 웹에서만');
     expect(find.text('COCO, YOLO and other training formats'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('project-action-edit')));
@@ -206,6 +212,16 @@ void main() {
     await tester.longPress(find.widgetWithText(ProjectTile, 'A'));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsOneWidget);
+  });
+
+  testWidgets('웹(Drive 설정됨)에서는 카드 메뉴에 Google Drive 보관이 있고 보관 시트를 연다', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844), drive: true);
+    await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('project-action-drive')));
+    await tester.pumpAndSettle();
+    expect(find.byType(DriveBackupSheet), findsOneWidget);
+    expect(find.byKey(const Key('drive-backup-connect')), findsOneWidget);
   });
 
   testWidgets('가장 좁은 휴대폰(320px): 목록·수정·검수 화면이 넘치지 않는다', (tester) async {
