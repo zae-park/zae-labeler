@@ -7,11 +7,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/features/collab/collab_providers.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/features/auth/providers/auth_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zae_labeler/src/features/sync/cloud_sync_provider.dart';
-import 'package:zae_labeler/src/features/sync/sync_tracker.dart';
-import 'package:zae_labeler/src/platform_helpers/storage/switchable_storage_helper.dart';
+import 'package:zae_labeler/src/infra/storage/sync_tracker.dart';
+import 'package:zae_labeler/src/infra/storage/switchable_storage_helper.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 import '../../support/memory_cloud_sync_remote.dart';

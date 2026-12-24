@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zae_labeler/firebase_options.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:zae_labeler/src/features/data/drive/drive_gateway.dart';
@@ -22,7 +23,11 @@ void main() {
   });
 
   test('설정: 기본 클라이언트 ID로 준비됨, 키·프로젝트 번호는 Firebase 설정에서', () {
-    final c = DriveConfig.fromEnvironment();
+    final c = DriveConfig.fromEnvironment(
+      apiKey: DefaultFirebaseOptions.web.apiKey,
+      messagingSenderId: DefaultFirebaseOptions.web.messagingSenderId,
+      projectId: DefaultFirebaseOptions.web.projectId,
+    );
     expect(c.clientId, endsWith('.apps.googleusercontent.com'));
     expect(c.clientId, startsWith('481999041784-'));
     expect(c.ready, isTrue);
@@ -30,6 +35,8 @@ void main() {
     expect(c.appId, '481999041784');
     expect(const DriveConfig(clientId: '', apiKey: 'k', appId: '1').ready, isFalse);
     expect(const DriveConfig(clientId: 'c', apiKey: 'k', appId: '1').ready, isTrue);
+    expect(DriveConfig.none.ready, isFalse);
+    expect(c.driveApiUrl.query, 'project=${DefaultFirebaseOptions.web.projectId}');
   });
 
   test('내려받기: 토큰을 붙이고, 지원하지 않는·너무 큰 파일은 건너뜀', () async {

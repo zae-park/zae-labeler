@@ -1,5 +1,5 @@
 // lib/src/features/data/services/data_loader.dart
-import '../../../platform_helpers/files/local_file_store.dart';
+import '../../../infra/files/local_file_store.dart';
 import 'data_loader_interface.dart';
 
 // 웹이면 web 구현, 아니면 io 구현을 끼웁니다.

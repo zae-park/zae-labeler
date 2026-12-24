@@ -1,6 +1,6 @@
 // lib/src/core/models/label/segmentation_data.dart
 
-import '../../../utils/run_length_codec.dart';
+import '../../logic/run_length_codec.dart';
 
 /// ✅ 세그멘테이션 데이터 구조를 저장하는 클래스.
 /// - 여러 개의 `Segment` 객체를 포함하여 이미지 또는 데이터에서 특정 영역을 라벨링하는 데 사용됨.

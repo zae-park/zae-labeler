@@ -5,13 +5,17 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
 import '../../../../core/di/providers.dart';
+
+import '../../../../infra/infra_providers.dart';
+import '../../providers/label_di.dart';
+
 import '../../../../core/models/project/project_model.dart';
-import '../../../../platform_helpers/files/save_file.dart';
+import '../../../../infra/files/save_file.dart';
 import '../../../collab/label_disputes.dart';
 import '../../../project/providers/project_providers.dart';
 import '../../export/label_exporter.dart';

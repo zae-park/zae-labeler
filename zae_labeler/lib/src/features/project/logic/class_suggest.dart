@@ -5,7 +5,7 @@
 // 2) 파일 이름 앞부분: `cat_001.jpg`, `dog-17.png` → cat, dog
 // 흔한 이름(images, train, img, IMG, DSC 등)과 모든 파일에 똑같이 붙은 이름은 뺍니다.
 import '../../../core/models/data/data_info.dart';
-import '../../../platform_helpers/folder/folder_access.dart';
+import '../../../infra/folder/folder_access.dart';
 
 enum ClassSuggestionSource { folder, fileName }
 

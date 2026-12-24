@@ -1,7 +1,7 @@
 // lib/src/features/label/ui/widgets/save_state_indicator.dart
 import 'package:material_ui/material_ui.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../view_models/labeling_view_model.dart';
 

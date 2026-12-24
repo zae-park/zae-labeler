@@ -3,8 +3,8 @@ import 'package:flutter/widgets.dart';
 
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelingMode;
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
-import 'package:zae_labeler/src/platform_helpers/storage/interface_storage_helper.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/storage/interface_storage_helper.dart';
 
 import '../ui/pages/sub_pages/bounding_box_labeling_page.dart';
 import '../ui/pages/sub_pages/classification_labeling_page.dart';

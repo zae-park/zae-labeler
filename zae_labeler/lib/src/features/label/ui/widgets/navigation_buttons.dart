@@ -1,6 +1,6 @@
 // lib/src/features/label/ui/widgets/navigation_buttons.dart
 import 'package:material_ui/material_ui.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 /// 이전 / (가운데 위치 표시) / 다음 미완료 / 다음. 이동이 진행되는 동안 중복 입력을 막습니다.
 class NavigationButtons extends StatefulWidget {

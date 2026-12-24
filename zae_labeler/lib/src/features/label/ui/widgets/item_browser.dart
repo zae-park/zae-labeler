@@ -10,7 +10,7 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/view_models/thumbnail_loader.dart';
-import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../collab/collab_providers.dart';
 import '../../../collab/label_disputes.dart';

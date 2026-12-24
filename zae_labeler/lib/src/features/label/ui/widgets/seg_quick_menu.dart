@@ -5,7 +5,7 @@
 // 도구·클래스·지우개는 고르면 바로 닫히고, 브러시 크기·실행 취소는 열어 둔 채 조절합니다.
 import 'package:material_ui/material_ui.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../view_models/segmentation_labeling_view_model.dart';
 import 'quick_menu.dart' show showNearPoint;

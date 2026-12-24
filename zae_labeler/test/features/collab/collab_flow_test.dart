@@ -4,7 +4,7 @@
 // 공유 시작 → 초대 → 참여 → 서로의 라벨 받기 → 권한 바꾸기(보기) → 나가기 → 끝내기.
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';

@@ -13,12 +13,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/features/agent/bridge/agent_bridge_transport.dart';
 import 'package:zae_labeler/src/features/agent/logic/agent_install.dart';
 import 'package:zae_labeler/src/features/agent/providers/agent_bridge_provider.dart';
 import 'package:zae_labeler/src/features/agent/setup/agent_setup.dart';
 import 'package:zae_labeler/src/features/agent/ui/agent_connect_page.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 

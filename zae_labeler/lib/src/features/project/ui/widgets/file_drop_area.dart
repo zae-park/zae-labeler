@@ -4,9 +4,9 @@
 // 끄는 동안 화면 전체에 "놓으면 추가" 안내를 띄웁니다.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../../../platform_helpers/drop/file_drop.dart';
+import '../../../../infra/drop/file_drop.dart';
 
 final fileDropTargetProvider = Provider<FileDropTarget>((ref) => createFileDropTarget());
 

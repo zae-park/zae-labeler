@@ -4,8 +4,8 @@ import '../../../core/models/label/label_model.dart' show LabelModel, LabelingMo
 import '../../label/repository/label_repository.dart';
 import '../../project/repository/project_repository.dart';
 
-import 'package:zae_labeler/src/utils/cross_pairing.dart';
-import 'package:zae_labeler/src/utils/label_validator.dart';
+import 'package:zae_labeler/src/core/logic/cross_pairing.dart';
+import 'package:zae_labeler/src/core/logic/label_validator.dart';
 
 /// ---------------------------------------------------------------------------
 /// 📊 라벨링 요약 DTO

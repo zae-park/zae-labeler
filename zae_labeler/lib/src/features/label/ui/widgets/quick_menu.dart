@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 /// 터치(손가락·펜)로 누를 때 점·모서리를 잡는 거리. 마우스보다 넉넉하게 둡니다.
 const double kTouchHitRadius = 24;

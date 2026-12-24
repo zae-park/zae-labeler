@@ -7,9 +7,9 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData, rootBundle
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../../../theme/app_theme.dart';
+import '../../../shared/ui/theme/app_theme.dart';
 import '../../project/providers/project_providers.dart';
 import '../logic/agent_install.dart';
 import '../providers/agent_bridge_provider.dart';

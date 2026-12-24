@@ -2,7 +2,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../modes/labeling_mode_registry.dart';

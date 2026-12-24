@@ -2,11 +2,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
-import '../../core/di/providers.dart';
+import '../../infra/infra_providers.dart';
+
 import 'cloud_sync_provider.dart';
 
 /// 서버 권한 거부(공유가 끝났거나 접근이 바뀜). 고장이 아니라 안내로 보여 줍니다.

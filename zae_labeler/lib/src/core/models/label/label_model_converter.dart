@@ -3,13 +3,7 @@ import 'package:flutter/foundation.dart';
 
 import 'label_types.dart';
 import 'base_label_model.dart';
-import 'classification_label_model.dart';
-import 'segmentation_label_model.dart';
-import 'bounding_box_label_model.dart';
-import 'polygon_label_model.dart';
-import 'keypoint_label_model.dart';
-import 'text_span_label_model.dart';
-import 'time_span_label_model.dart';
+import '../../modes/label_mode_spec.dart';
 
 /// ✅ LabelModelConverter
 /// - 모델 ↔ JSON 변환을 담당 (레거시 입력도 안전하게 수용)
@@ -44,36 +38,7 @@ class LabelModelConverter {
     final labeledAt = _readIsoDate(j, 'labeled_at');
     final payload = _reqMap(j, 'label_data');
 
-    switch (mode) {
-      case LabelingMode.singleClassification:
-        return SingleClassificationLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.multiClassification:
-        return MultiClassificationLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.crossClassification:
-        return CrossClassificationLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.singleClassSegmentation:
-        return SingleClassSegmentationLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.multiClassSegmentation:
-        return MultiClassSegmentationLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.boundingBox:
-        return BoundingBoxLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.polygon:
-        return PolygonLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.keypoint:
-        return KeypointLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-
-      case LabelingMode.textSpan:
-        return TextSpanLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-      case LabelingMode.timeSeriesSpan:
-        return TimeSpanLabelModel.fromPayloadJson(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
-    }
+    return mode.spec.fromPayload(dataId: dataId, dataPath: dataPath, labeledAt: labeledAt, payload: payload);
   }
 
   // ───────────────────────────────────────────────────────────────────────────

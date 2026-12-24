@@ -11,16 +11,17 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
 import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
-import 'package:zae_labeler/src/platform_helpers/pickers/data_info_picker_interface.dart';
+import 'package:zae_labeler/src/infra/pickers/data_info_picker_interface.dart';
 
 final _p1 = _build();
 Project _existing() => _p1;

@@ -12,7 +12,7 @@ import 'package:zae_labeler/src/features/label/repository/label_repository.dart'
 import 'package:zae_labeler/src/features/label/use_cases/label_use_cases.dart';
 import 'package:zae_labeler/src/features/project/repository/project_repository.dart';
 import 'package:zae_labeler/src/features/review/logic/prediction_import.dart';
-import 'package:zae_labeler/src/platform_helpers/files/local_file_store.dart';
+import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 

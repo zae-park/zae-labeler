@@ -11,11 +11,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/di/providers.dart';
+
+import '../../infra/infra_providers.dart';
+
 import '../../core/models/data/data_info.dart';
 import '../../core/models/project/project_model.dart';
-import '../../platform_helpers/files/local_file_store.dart';
-import '../../platform_helpers/files/path_exists.dart';
-import '../../platform_helpers/folder/folder_access.dart';
+import '../../infra/files/local_file_store.dart';
+import '../../infra/files/path_exists.dart';
+import '../../infra/folder/folder_access.dart';
 import '../data/services/unified_data_decoder.dart';
 import '../sync/cloud_sync_engine.dart';
 import '../sync/cloud_sync_provider.dart';

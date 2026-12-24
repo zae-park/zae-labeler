@@ -9,7 +9,6 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 
-import '../../../../firebase_options.dart';
 import '../../../core/models/data/file_type.dart';
 import 'drive_gateway.dart';
 
@@ -23,24 +22,28 @@ class DriveConfig {
   final String clientId;
   final String apiKey;
   final String appId;
-  const DriveConfig({required this.clientId, required this.apiKey, required this.appId});
+
+  /// Google Cloud 프로젝트 ID(콘솔 링크용)
+  final String projectId;
+  const DriveConfig({required this.clientId, required this.apiKey, required this.appId, this.projectId = ''});
 
   static const _defaultClientId = '481999041784-j1n0aiuc0isbef0blpihuo4d35oqk8kr.apps.googleusercontent.com';
 
-  factory DriveConfig.fromEnvironment() {
+  /// 클라이언트 ID는 빌드 값(GOOGLE_DRIVE_CLIENT_ID)이나 기본값, 키·프로젝트 번호는 Firebase 웹 설정에서.
+  /// 앱 시작 때(app/bootstrap.dart) Firebase 설정을 넣어 만듭니다.
+  factory DriveConfig.fromEnvironment({required String apiKey, required String messagingSenderId, required String projectId}) {
     const env = String.fromEnvironment('GOOGLE_DRIVE_CLIENT_ID');
-    return DriveConfig(
-      clientId: env.isNotEmpty ? env : _defaultClientId,
-      apiKey: DefaultFirebaseOptions.web.apiKey,
-      appId: DefaultFirebaseOptions.web.messagingSenderId,
-    );
+    return DriveConfig(clientId: env.isNotEmpty ? env : _defaultClientId, apiKey: apiKey, appId: messagingSenderId, projectId: projectId);
   }
+
+  /// 설정이 없음(앱 시작 때 넣지 않은 경우·테스트): 드라이브 가져오기를 숨깁니다.
+  static const none = DriveConfig(clientId: '', apiKey: '', appId: '');
 
   bool get ready => clientId.isNotEmpty && apiKey.isNotEmpty && appId.isNotEmpty;
 
   /// 운영자가 켜야 하는 콘솔 화면
-  Uri get driveApiUrl => Uri.parse('https://console.cloud.google.com/apis/library/drive.googleapis.com?project=${DefaultFirebaseOptions.web.projectId}');
-  Uri get pickerApiUrl => Uri.parse('https://console.cloud.google.com/apis/library/picker.googleapis.com?project=${DefaultFirebaseOptions.web.projectId}');
+  Uri get driveApiUrl => Uri.parse('https://console.cloud.google.com/apis/library/drive.googleapis.com?project=$projectId');
+  Uri get pickerApiUrl => Uri.parse('https://console.cloud.google.com/apis/library/picker.googleapis.com?project=$projectId');
 }
 
 /// 피커에 보여 줄 파일 종류(앱이 읽을 수 있는 것만)
@@ -221,6 +224,7 @@ class DriveImporter {
   }
 }
 
-final driveConfigProvider = Provider<DriveConfig>((ref) => DriveConfig.fromEnvironment());
+/// 앱 시작 때 Firebase 설정으로 override 합니다(app/bootstrap.dart).
+final driveConfigProvider = Provider<DriveConfig>((ref) => DriveConfig.none);
 final driveGatewayProvider = Provider<DriveGateway>((ref) => createDriveGateway());
 final driveImporterProvider = Provider<DriveImporter>((ref) => DriveImporter());

@@ -1,7 +1,8 @@
 // lib/src/features/activity/activity_providers.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../core/di/providers.dart';
+import '../../infra/infra_providers.dart';
+
 import '../auth/providers/auth_provider.dart';
 import 'activity_event.dart';
 import 'activity_log.dart';

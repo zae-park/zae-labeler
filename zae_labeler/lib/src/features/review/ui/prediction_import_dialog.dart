@@ -6,9 +6,10 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart' as fp;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
-import '../../../core/di/providers.dart';
+import '../../label/providers/label_di.dart';
+
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../activity/activity_event.dart';

@@ -14,7 +14,7 @@ import '../../../core/models/data/data_info.dart';
 import '../../../core/models/data/file_type.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../../utils/cross_pairing.dart';
+import '../../../core/logic/cross_pairing.dart';
 import '../../data/services/unified_data_decoder.dart' show decodeText;
 import '../../label/use_cases/label_use_cases.dart';
 import '../../review/logic/project_stats.dart';

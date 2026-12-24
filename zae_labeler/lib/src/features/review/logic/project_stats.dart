@@ -1,12 +1,11 @@
 // lib/src/features/review/logic/project_stats.dart
 //
 // 검수·통계 화면에 필요한 값을 한 번에 계산합니다(순수 함수, 저장소 접근 없음).
-import '../../../core/models/label/classification_label_model.dart';
 import '../../../core/models/label/label_model.dart';
-import '../../../core/models/label/segmentation_label_model.dart';
 import '../../../core/models/project/project_model.dart';
-import '../../../utils/cross_pairing.dart';
-import '../../../utils/label_validator.dart';
+import '../../../core/logic/cross_pairing.dart';
+import '../../../core/logic/label_validator.dart';
+import '../../../core/modes/label_mode_spec.dart';
 
 /// 검수 목록의 한 줄(탐색 단위: 데이터 1건, 교차 분류는 데이터 쌍).
 class ReviewItem {
@@ -104,67 +103,11 @@ class ProjectStats {
   double get progress => total == 0 ? 0 : complete / total;
 
   /// 개수 단위가 분류(항목당 1)와 다른 모드인지 — 상자 수·칠한 칸 수
-  static bool countsInstances(LabelingMode mode) => switch (mode) {
-    LabelingMode.boundingBox || LabelingMode.polygon || LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => true,
-    _ => false,
-  };
+  static bool countsInstances(LabelingMode mode) => mode.spec.countUnit != LabelCountUnit.item;
 }
 
-/// 라벨 하나에서 클래스별 개수를 뽑습니다.
-Map<String, int> classCountsOf(LabelModel? m) {
-  if (m == null || !m.isLabeled) return const {};
-  if (m is SingleClassificationLabelModel) {
-    final l = m.label;
-    return l == null || l.isEmpty ? const {} : {l: 1};
-  }
-  if (m is MultiClassificationLabelModel) return {for (final c in m.label ?? const <String>{}) c: 1};
-  if (m is CrossClassificationLabelModel) {
-    final r = m.label?.relation ?? '';
-    return r.isEmpty ? const {} : {r: 1};
-  }
-  if (m is SegmentationLabelModel) {
-    return {
-      for (final s in m.label?.segments.values ?? const <Segment>[])
-        if (s.indices.isNotEmpty) s.classLabel: s.indices.length,
-    };
-  }
-  if (m is TimeSpanLabelModel) {
-    final out = <String, int>{};
-    for (final s in m.spans) {
-      out[s.classLabel] = (out[s.classLabel] ?? 0) + 1;
-    }
-    return out;
-  }
-  if (m is BoundingBoxLabelModel) {
-    final out = <String, int>{};
-    for (final b in m.boxes) {
-      out[b.classLabel] = (out[b.classLabel] ?? 0) + 1;
-    }
-    return out;
-  }
-  if (m is PolygonLabelModel) {
-    final out = <String, int>{};
-    for (final g in m.polygons.where((g) => g.isValid)) {
-      out[g.classLabel] = (out[g.classLabel] ?? 0) + 1;
-    }
-    return out;
-  }
-  // 텍스트 구간: 클래스마다 구간 수
-  if (m is TextSpanLabelModel) {
-    final counts = <String, int>{};
-    for (final s in m.spans) {
-      counts[s.classLabel] = (counts[s.classLabel] ?? 0) + 1;
-    }
-    return counts;
-  }
-  // 키포인트: 이름마다 그 점이 찍힌 객체 수(항목당 1로 셈 — 객체 수는 행 요약에서)
-  if (m is KeypointLabelModel)
-    return {
-      for (final i in m.instances)
-        for (final k in i.points) k.name: 1,
-    };
-  return const {};
-}
+/// 라벨 하나에서 클래스별 개수를 뽑습니다(종류별 규칙은 LabelModeSpec).
+Map<String, int> classCountsOf(LabelModel? m) => m == null ? const {} : m.spec.classCounts(m);
 
 /// 진행 단위(id, 이름) 목록. 교차 분류는 데이터 쌍, 나머지는 데이터 1건.
 List<(String, String)> reviewUnitsOf(Project project) {

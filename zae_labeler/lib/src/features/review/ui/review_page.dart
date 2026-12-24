@@ -3,14 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:zae_labeler/common/common_widgets.dart';
-import 'package:zae_labeler/common/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
-import 'package:zae_labeler/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
-import '../../../core/di/providers.dart';
+import '../../label/providers/label_di.dart';
+
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
+import '../../../core/modes/label_mode_spec.dart';
 import '../../label/ui/dialogs/export_dialog.dart';
 import '../../label/ui/pages/labeling_page.dart';
 import '../../label/ui/widgets/quick_menu.dart' show isTouchPlatform;
@@ -803,10 +805,11 @@ class _ClassDistribution extends StatelessWidget {
   String _countText(AppLocalizations l, ClassStat c, bool instances) {
     final items = l.review_itemsCount(c.items);
     if (!instances) return items;
-    final n = switch (project.mode) {
-      LabelingMode.boundingBox => l.review_boxesCount(c.instances),
-      LabelingMode.polygon => l.review_polygonsCount(c.instances),
-      _ => l.review_cellsCount(c.instances),
+    final n = switch (project.mode.spec.countUnit) {
+      LabelCountUnit.box => l.review_boxesCount(c.instances),
+      LabelCountUnit.polygon => l.review_polygonsCount(c.instances),
+      LabelCountUnit.cell => l.review_cellsCount(c.instances),
+      LabelCountUnit.item => items,
     };
     return '$items · $n';
   }

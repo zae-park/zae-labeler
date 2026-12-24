@@ -7,8 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../../core/di/providers.dart';
-import '../../../platform_helpers/drop/file_drop.dart';
-import '../../../platform_helpers/folder/folder_access.dart';
+
+import '../../../infra/infra_providers.dart';
+import 'project_di.dart';
+import '../../label/providers/label_di.dart';
+
+import '../../../infra/drop/file_drop.dart';
+import '../../../infra/folder/folder_access.dart';
 import '../../../core/models/data/file_type.dart';
 import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/data_compatibility.dart';
