@@ -130,6 +130,11 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
   String? _permission;
   Timer? _permissionTimer;
 
+  // 연결 해제
+  bool _removing = false;
+  List<AgentSetupResult>? _removeResults;
+  bool _removeFailed = false;
+
   bool _help = false;
   Timer? _helpTimer;
   AgentStep? _helpFor;
@@ -204,6 +209,57 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
       }
     } finally {
       if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// 연결 해제: 확인 후 이 PC의 에이전트 앱에서 등록을 빼고(데스크톱은 직접, 웹은 연결된 도우미가) 연결을 끕니다.
+  Future<void> _disconnect(AgentSetup? setup) async {
+    final l = context.l10n;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(l.agent_disconnectConfirmTitle),
+        content: Text('${l.agent_disconnectConfirmBody}\n\n${l.agent_disconnectDesc}'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.common_cancel)),
+          FilledButton(
+            key: const ValueKey('agent-disconnect-confirm'),
+            style: FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error, foregroundColor: Theme.of(ctx).colorScheme.onError),
+            onPressed: () => Navigator.pop(ctx, true),
+            child: Text(l.agent_disconnectConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final controller = ref.read(agentBridgeProvider.notifier);
+    setState(() => _removing = true);
+    try {
+      List<AgentSetupResult>? results;
+      if (setup != null) {
+        results = await setup.remove();
+      } else {
+        final j = await controller.removeFromApps();
+        final raw = j?['results'];
+        results = j == null
+            ? null
+            : [
+                for (final r in raw is List ? raw : const [])
+                  if (r is Map<String, dynamic>) AgentSetupResult.fromBridge(r),
+              ];
+      }
+      // 등록을 뺀 뒤(웹은 도우미가 필요하므로 그 다음에) 이 앱의 연결을 끕니다.
+      await controller.setEnabled(false);
+      if (mounted) {
+        setState(() {
+          _removeResults = results;
+          _removeFailed = results == null;
+          _results = null;
+          _pressed = null;
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _removing = false);
     }
   }
 
@@ -544,9 +600,51 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
           ),
         ],
         if (state.activity.isNotEmpty) ...[const SizedBox(height: 20), _ActivityList(state: state)],
+        const SizedBox(height: 24),
+        _disconnectSection(setup, state, install),
         const SizedBox(height: 20),
         if (!connected) ...[Text(l.agent_noAgentHint, key: const ValueKey('agent-no-agent'), style: note), const SizedBox(height: 8)],
         Text(l.agent_intro, style: note),
+      ],
+    );
+  }
+
+  /// 연결 해제: 데스크톱은 직접, 웹은 연결된 도우미(1.6.0+)가. 둘 다 안 되면 터미널 명령.
+  Widget _disconnectSection(AgentSetup? setup, AgentBridgeState state, AgentInstall install) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final canRemove = setup != null || state.canRemoveFromApps;
+    final error = theme.colorScheme.error;
+    return Column(
+      key: const ValueKey('agent-disconnect-section'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionTitle(l.agent_disconnectTitle, subtitle: l.agent_disconnectDesc),
+        if (canRemove)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: OutlinedButton.icon(
+              key: const ValueKey('agent-disconnect'),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: error,
+                side: BorderSide(color: error.withValues(alpha: 0.5)),
+              ),
+              icon: _removing
+                  ? SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2, color: error))
+                  : const Icon(Icons.link_off_rounded),
+              label: Text(l.agent_disconnectButton),
+              onPressed: _removing ? null : () => _disconnect(setup),
+            ),
+          ),
+        if (_removeResults != null) _RemoveResults(results: _removeResults!),
+        // 방금 해제했으면 결과만 보여 줍니다(연결이 꺼져 버튼이 사라져도 명령 안내는 띄우지 않음).
+        if ((!canRemove && _removeResults == null) || _removeFailed) ...[
+          if (canRemove) const SizedBox(height: 8),
+          Text(_removeFailed ? l.agent_disconnectFailed : l.agent_disconnectManual, key: const ValueKey('agent-disconnect-manual'), style: note),
+          const SizedBox(height: 8),
+          _CopyBox(key: const ValueKey('agent-remove-command'), text: install.removeCommand),
+        ],
       ],
     );
   }
@@ -860,6 +958,63 @@ class _SetupResults extends StatelessWidget {
             Text(
               l.agent_restartApps(changed.join(', ')),
               key: const ValueKey('agent-restart'),
+              style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// 연결 해제 결과
+class _RemoveResults extends StatelessWidget {
+  final List<AgentSetupResult> results;
+  const _RemoveResults({required this.results});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final found = results.where((r) => r.status != AgentSetupStatus.notFound).toList();
+    final removed = [
+      for (final r in found)
+        if (r.status == AgentSetupStatus.removed) _appLabel(r),
+    ];
+    final anyConnected = found.any((r) => r.status != AgentSetupStatus.notRegistered);
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (!anyConnected) Text(l.agent_disconnectNone, key: const ValueKey('agent-disconnect-none'), style: theme.textTheme.bodyMedium),
+          for (final r in found)
+            if (r.status != AgentSetupStatus.notRegistered || anyConnected)
+              ListTile(
+                key: ValueKey('agent-remove-${r.id}'),
+                dense: true,
+                contentPadding: EdgeInsets.zero,
+                leading: Icon(
+                  r.removedOk
+                      ? Icons.check_circle_rounded
+                      : (r.status == AgentSetupStatus.extension ? Icons.info_outline_rounded : Icons.error_outline_rounded),
+                  color: r.removedOk
+                      ? theme.colorScheme.primary
+                      : (r.status == AgentSetupStatus.extension ? theme.colorScheme.tertiary : theme.colorScheme.error),
+                ),
+                title: Text(_appLabel(r)),
+                subtitle: Text(switch (r.status) {
+                  AgentSetupStatus.removed => l.agent_resultRemoved,
+                  AgentSetupStatus.notRegistered => l.agent_resultNotRegistered,
+                  AgentSetupStatus.extension => l.agent_resultRemoveExtension,
+                  AgentSetupStatus.added || AgentSetupStatus.updated || AgentSetupStatus.notFound || AgentSetupStatus.failed => l.agent_resultFailed,
+                }),
+              ),
+          if (removed.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              l.agent_disconnectRestart(removed.join(', ')),
+              key: const ValueKey('agent-disconnect-restart'),
               style: theme.textTheme.bodySmall?.copyWith(fontWeight: FontWeight.w600),
             ),
           ],

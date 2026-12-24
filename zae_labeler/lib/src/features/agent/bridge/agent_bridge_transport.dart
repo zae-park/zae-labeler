@@ -76,6 +76,10 @@ abstract class AgentBridgeTransport {
   /// 반환: `{node: bool, results: [{id, name, status}]}`. 실패하면 null.
   Future<Map<String, dynamic>?> setupOtherApps(int port);
 
+  /// 연결 해제: 브릿지에게 이 PC의 에이전트 앱에서 zae-labeler 등록을 빼 달라고 합니다(`POST /remove`).
+  /// 반환: `{results: [{id, name, status}]}`. 실패하면 null.
+  Future<Map<String, dynamic>?> removeFromApps(int port);
+
   /// 브라우저의 "로컬 네트워크 접근" 권한: 'granted' | 'prompt' | 'denied'. 알 수 없으면(다른 브라우저·데스크톱) null.
   Future<String?> localNetworkPermission();
 

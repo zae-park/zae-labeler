@@ -67,6 +67,9 @@ class AgentBridgeState {
   /// 연결된 브릿지에게 다른 앱 등록을 부탁할 수 있는지
   bool get canSetupOtherApps => status == AgentBridgeStatus.connected && features.contains('setup');
 
+  /// 연결된 브릿지가 연결 해제(`/remove`, 1.6.0+)를 할 수 있는지
+  bool get canRemoveFromApps => status == AgentBridgeStatus.connected && features.contains('remove');
+
   AgentBridgeState copyWith({bool? enabled, AgentBridgeStatus? status, String? client, List<AgentActivity>? activity, List<String>? features}) =>
       AgentBridgeState(
         enabled: enabled ?? this.enabled,
@@ -156,6 +159,13 @@ class AgentBridgeController extends Notifier<AgentBridgeState> {
     final port = _port;
     if (port == null || !state.canSetupOtherApps) return null;
     return _transport.setupOtherApps(port);
+  }
+
+  /// 연결 해제(웹): 연결된 브릿지에게 이 PC의 에이전트 앱에서 등록을 빼 달라고 합니다. 실패하면 null.
+  Future<Map<String, dynamic>?> removeFromApps() async {
+    final port = _port;
+    if (port == null || !state.canRemoveFromApps) return null;
+    return _transport.removeFromApps(port);
   }
 
   void _start() {

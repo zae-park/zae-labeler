@@ -5753,6 +5753,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting'**
   String get review_aiPending;
+
+  /// No description provided for @agent_disconnectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get agent_disconnectTitle;
+
+  /// No description provided for @agent_disconnectDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes zae-labeler from the agent apps on this computer (Claude, Cursor, VS Code, Codex) and turns off the connection here. Your agent subscriptions are not cancelled.'**
+  String get agent_disconnectDesc;
+
+  /// No description provided for @agent_disconnectButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect from agent apps'**
+  String get agent_disconnectButton;
+
+  /// No description provided for @agent_disconnectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect your agents?'**
+  String get agent_disconnectConfirmTitle;
+
+  /// No description provided for @agent_disconnectConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Agents will no longer be able to read your projects or add labels. Your projects and labels stay, and you can connect again anytime.'**
+  String get agent_disconnectConfirmBody;
+
+  /// No description provided for @agent_disconnectConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnect'**
+  String get agent_disconnectConfirm;
+
+  /// No description provided for @agent_disconnectManual.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser can\'t change app settings without the helper. Run this in a terminal, or delete \"zae-labeler\" from each app\'s MCP settings.'**
+  String get agent_disconnectManual;
+
+  /// No description provided for @agent_disconnectFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reach the helper. Try the command below.'**
+  String get agent_disconnectFailed;
+
+  /// No description provided for @agent_disconnectNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No agent app on this computer was connected.'**
+  String get agent_disconnectNone;
+
+  /// No description provided for @agent_disconnectRestart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quit and reopen {apps} to finish disconnecting.'**
+  String agent_disconnectRestart(String apps);
+
+  /// No description provided for @agent_resultRemoved.
+  ///
+  /// In en, this message translates to:
+  /// **'Disconnected'**
+  String get agent_resultRemoved;
+
+  /// No description provided for @agent_resultNotRegistered.
+  ///
+  /// In en, this message translates to:
+  /// **'Was not connected'**
+  String get agent_resultNotRegistered;
+
+  /// No description provided for @agent_resultRemoveExtension.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove it in Claude: Settings → Extensions → zae-labeler'**
+  String get agent_resultRemoveExtension;
 }
 
 class _AppLocalizationsDelegate
