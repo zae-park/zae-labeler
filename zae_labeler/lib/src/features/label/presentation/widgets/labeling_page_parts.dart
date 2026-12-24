@@ -16,7 +16,7 @@ import '../../../settings/settings.dart';
 import '../../application/view_models/labeling_view_model.dart';
 import 'quick_menu.dart' show isTouchPlatform;
 
-/// 처음 라벨링할 때만 보이는 단축키 팁. 닫으면 다시 보이지 않습니다.
+/// 처음 라벨링할 때만 보이는 팁(키보드는 단축키, 터치는 버튼 안내). 닫으면 다시 보이지 않습니다.
 class LabelingFirstUseTip extends ConsumerWidget {
   const LabelingFirstUseTip({super.key});
 
@@ -34,7 +34,7 @@ class LabelingFirstUseTip extends ConsumerWidget {
             Icon(Icons.lightbulb_outline, color: scheme.onSecondaryContainer),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(loc.labeling_tip, style: TextStyle(color: scheme.onSecondaryContainer)),
+              child: Text(isTouchPlatform(context) ? loc.labeling_tipTouch : loc.labeling_tip, style: TextStyle(color: scheme.onSecondaryContainer)),
             ),
             TextButton(onPressed: () => ref.read(labelingTipSeenProvider.notifier).dismiss(), child: Text(loc.common_gotIt)),
           ],

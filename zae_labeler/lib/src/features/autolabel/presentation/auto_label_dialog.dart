@@ -15,22 +15,28 @@ import '../application/auto_label_runner.dart';
 import '../data/claude_labeler.dart';
 import '../application/auto_label_provider.dart';
 
+/// 이 프로젝트에 AI 자동 라벨링을 쓸 수 있는지(라벨링 종류에 따라).
+bool canAutoLabel(Project project) => autoLabelSupportsMode(project.mode);
+
+/// AI 자동 라벨링 대화상자를 엽니다.
+Future<void> showAutoLabelDialog(BuildContext context, Project project) => showDialog<void>(
+  context: context,
+  barrierDismissible: false,
+  builder: (_) => AutoLabelDialog(project: project),
+);
+
 class AutoLabelButton extends ConsumerWidget {
   final Project project;
   const AutoLabelButton({super.key, required this.project});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (!autoLabelSupportsMode(project.mode)) return const SizedBox.shrink();
+    if (!canAutoLabel(project)) return const SizedBox.shrink();
     return IconButton(
       key: const ValueKey('auto-label'),
       icon: const Icon(Icons.auto_awesome_outlined),
       tooltip: context.l10n.ai_autoLabel,
-      onPressed: () => showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        builder: (_) => AutoLabelDialog(project: project),
-      ),
+      onPressed: () => showAutoLabelDialog(context, project),
     );
   }
 }

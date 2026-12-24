@@ -260,12 +260,6 @@ abstract class AppLocalizations {
   /// **'Download project file'**
   String get projectTile_download;
 
-  /// No description provided for @projectTile_share.
-  ///
-  /// In en, this message translates to:
-  /// **'Share'**
-  String get projectTile_share;
-
   /// No description provided for @projectTile_delete.
   ///
   /// In en, this message translates to:
@@ -509,18 +503,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Download failed: {error}'**
   String projectTile_downloadFailed(String error);
-
-  /// No description provided for @projectTile_shareReady.
-  ///
-  /// In en, this message translates to:
-  /// **'The project is ready to share.'**
-  String get projectTile_shareReady;
-
-  /// No description provided for @projectTile_shareFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Sharing failed: {error}'**
-  String projectTile_shareFailed(String error);
 
   /// No description provided for @configPage_className.
   ///
@@ -972,6 +954,18 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get projectTile_more;
 
+  /// No description provided for @projectTile_exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'COCO, YOLO and other training formats'**
+  String get projectTile_exportHint;
+
+  /// No description provided for @projectTile_downloadHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A project file you can import on another device'**
+  String get projectTile_downloadHint;
+
   /// No description provided for @projectTile_progress.
   ///
   /// In en, this message translates to:
@@ -1235,6 +1229,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.'**
   String get labeling_tip;
+
+  /// No description provided for @labeling_tipTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.'**
+  String get labeling_tipTouch;
 
   /// No description provided for @common_gotIt.
   ///
@@ -3237,7 +3237,7 @@ abstract class AppLocalizations {
   /// No description provided for @collab_introData.
   ///
   /// In en, this message translates to:
-  /// **'Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.'**
+  /// **'The owner keeps data files in their Google Drive and shares them with members (web). URL data shows up as is.'**
   String get collab_introData;
 
   /// No description provided for @collab_start.
@@ -3522,12 +3522,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 item on this device isn\'t uploaded yet.} other{{count} items on this device aren\'t uploaded yet.}}'**
   String collabSetup_uploadHint(int count);
 
-  /// No description provided for @collabSetup_usage.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploaded {used} of {limit}'**
-  String collabSetup_usage(String used, String limit);
-
   /// No description provided for @collabSetup_linkFiles.
   ///
   /// In en, this message translates to:
@@ -3543,7 +3537,7 @@ abstract class AppLocalizations {
   /// No description provided for @collabSetup_missingHint.
   ///
   /// In en, this message translates to:
-  /// **'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.'**
+  /// **'These will be available once the owner uploads them. If you have the same files, link them yourself.'**
   String get collabSetup_missingHint;
 
   /// No description provided for @collabSetup_progress.
@@ -3561,7 +3555,7 @@ abstract class AppLocalizations {
   /// No description provided for @collabSetup_uploadSkipped.
   ///
   /// In en, this message translates to:
-  /// **'Skipped: too large {tooLarge}, over limit {overQuota}, unreadable {failed}'**
+  /// **'Skipped: too large {tooLarge}, Drive full {overQuota}, unreadable {failed}'**
   String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed);
 
   /// No description provided for @collabSetup_downloaded.
@@ -3579,7 +3573,7 @@ abstract class AppLocalizations {
   /// No description provided for @collabSetup_storageFailed.
   ///
   /// In en, this message translates to:
-  /// **'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.'**
+  /// **'Couldn\'t reach Google Drive.'**
   String get collabSetup_storageFailed;
 
   /// No description provided for @collabSetup_stepImport.
@@ -3663,20 +3657,8 @@ abstract class AppLocalizations {
   /// No description provided for @collab_introDataSoon.
   ///
   /// In en, this message translates to:
-  /// **'Data files aren\'t shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.'**
+  /// **'On the web, data files are shared through the owner\'s Google Drive. Elsewhere, URL data shows up as is, and members link the same files themselves.'**
   String get collab_introDataSoon;
-
-  /// No description provided for @collabSetup_dataSoon.
-  ///
-  /// In en, this message translates to:
-  /// **'Sharing data files is coming soon'**
-  String get collabSetup_dataSoon;
-
-  /// No description provided for @collabSetup_dataSoonHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.'**
-  String get collabSetup_dataSoonHint;
 
   /// No description provided for @featureRequest_button.
   ///
@@ -5831,6 +5813,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Remove it in Claude: Settings → Extensions → zae-labeler'**
   String get agent_resultRemoveExtension;
+
+  /// No description provided for @collabSetup_shareRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved your Google account ({email}). You can download once the owner opens the app and shares the folder.'**
+  String collabSetup_shareRequested(String email);
+
+  /// No description provided for @collabSetup_sharedMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Shared the Drive folder with 1 member} other{Shared the Drive folder with {count} members}}'**
+  String collabSetup_sharedMembers(int count);
+
+  /// No description provided for @collabSetup_shareMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Share with 1 member} other{Share with {count} members}}'**
+  String collabSetup_shareMembers(int count);
+
+  /// No description provided for @collabSetup_shareMembersHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Members who connected Google Drive are waiting. They get view access to your project folder.'**
+  String get collabSetup_shareMembersHint;
+
+  /// No description provided for @collabSetup_ownerUploads.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner uploads data files to their Google Drive and shares them.'**
+  String get collabSetup_ownerUploads;
+
+  /// No description provided for @collabSetup_memberDriveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll connect your Google account to download. The first time, select all files in the Drive window (the app only reads files you pick).'**
+  String get collabSetup_memberDriveHint;
+
+  /// No description provided for @collabSetup_driveWebOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Data files are shared through Google Drive on the web. Here, link the same files yourself.'**
+  String get collabSetup_driveWebOnly;
+
+  /// No description provided for @collabSetup_linkShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Anyone with the link can download'**
+  String get collabSetup_linkShare;
+
+  /// No description provided for @collabSetup_linkShareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Members download without signing in to Google. Anyone who knows the folder link can view the files.'**
+  String get collabSetup_linkShareHint;
+
+  /// No description provided for @collabSetup_driveUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} stored in the owner\'s Google Drive'**
+  String collabSetup_driveUsage(String size);
+
+  /// No description provided for @drive_p_quotaExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Google Drive storage is full.'**
+  String get drive_p_quotaExceeded;
+
+  /// No description provided for @driveBackup_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backup'**
+  String get driveBackup_title;
+
+  /// No description provided for @driveBackup_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this project\'s data files in the \'ZAE Labeler\' folder of your Google Drive and download them on your other devices.'**
+  String get driveBackup_intro;
+
+  /// No description provided for @driveBackup_connect.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect Google Drive'**
+  String get driveBackup_connect;
+
+  /// No description provided for @driveBackup_status.
+  ///
+  /// In en, this message translates to:
+  /// **'This device {here} · Drive {drive} · total {total}'**
+  String driveBackup_status(int here, int drive, int total);
+
+  /// No description provided for @driveBackup_upload.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload to Drive ({count})'**
+  String driveBackup_upload(int count);
+
+  /// No description provided for @driveBackup_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download here ({count})'**
+  String driveBackup_download(int count);
+
+  /// No description provided for @driveBackup_synced.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is in sync.'**
+  String get driveBackup_synced;
+
+  /// No description provided for @driveBackup_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item is neither on this device nor in Drive.} other{{count} items are neither on this device nor in Drive.}}'**
+  String driveBackup_missing(int count);
+
+  /// No description provided for @driveBackup_webOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backup is available on the web.'**
+  String get driveBackup_webOnly;
+
+  /// No description provided for @projectTile_drive.
+  ///
+  /// In en, this message translates to:
+  /// **'Google Drive backup'**
+  String get projectTile_drive;
+
+  /// No description provided for @projectTile_driveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move data files between your devices'**
+  String get projectTile_driveHint;
 }
 
 class _AppLocalizationsDelegate

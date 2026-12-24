@@ -92,9 +92,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_download => '프로젝트 파일 내려받기';
 
   @override
-  String get projectTile_share => '공유';
-
-  @override
   String get projectTile_delete => '삭제';
 
   @override
@@ -222,14 +219,6 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String projectTile_downloadFailed(String error) {
     return '다운로드에 실패했습니다: $error';
-  }
-
-  @override
-  String get projectTile_shareReady => '프로젝트 공유 준비가 완료되었습니다.';
-
-  @override
-  String projectTile_shareFailed(String error) {
-    return '프로젝트 공유에 실패했습니다: $error';
   }
 
   @override
@@ -473,6 +462,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_more => '더 보기';
 
   @override
+  String get projectTile_exportHint => 'COCO·YOLO 등 학습용 형식으로 받기';
+
+  @override
+  String get projectTile_downloadHint => '다른 기기에서 가져올 수 있는 프로젝트 파일';
+
+  @override
   String projectTile_progress(int complete, int total) {
     return '$complete / $total 완료';
   }
@@ -616,6 +611,10 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get labeling_tip =>
       '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
+
+  @override
+  String get labeling_tipTouch =>
+      '팁: 아래에서 클래스를 고르고 ‘다음’으로 넘어가요. 아래 막대의 번호를 누르면 전체 항목 목록이 열려요.';
 
   @override
   String get common_gotIt => '확인';
@@ -1778,7 +1777,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get collab_introData =>
-      '소유자·편집자가 데이터 파일을 공동 작업 공간에 올리면 멤버가 받을 수 있어요(무료 범위: 파일당 50MB, 프로젝트당 1GB). URL 데이터는 그대로 보여요.';
+      '소유자가 데이터 파일을 자기 Google Drive에 두고 멤버와 공유해요(웹). URL 데이터는 그대로 보여요.';
 
   @override
   String get collab_start => '공동 작업 시작';
@@ -1979,11 +1978,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String collabSetup_usage(String used, String limit) {
-    return '올린 데이터 $used / $limit';
-  }
-
-  @override
   String get collabSetup_linkFiles => '같은 파일 연결';
 
   @override
@@ -1991,7 +1985,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get collabSetup_missingHint =>
-      '소유자나 편집자가 올리면 받을 수 있어요. 같은 파일을 가지고 있다면 직접 연결하세요.';
+      '소유자가 올리면 받을 수 있어요. 같은 파일을 가지고 있다면 직접 연결하세요.';
 
   @override
   String collabSetup_progress(int done, int total) {
@@ -2010,7 +2004,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed) {
-    return '건너뜀: 너무 큼 $tooLarge, 용량 초과 $overQuota, 읽기 실패 $failed';
+    return '건너뜀: 너무 큼 $tooLarge, Drive 공간 부족 $overQuota, 읽기 실패 $failed';
   }
 
   @override
@@ -2035,8 +2029,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get collabSetup_storageFailed =>
-      '공동 작업 저장소에 연결하지 못했어요. 프로젝트 소유자가 Firebase Storage를 켜야 할 수 있어요.';
+  String get collabSetup_storageFailed => 'Google Drive에 연결하지 못했어요.';
 
   @override
   String get collabSetup_stepImport => '이전 작업 가져오기 (선택)';
@@ -2095,14 +2088,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get collab_introDataSoon =>
-      '데이터 파일 공유는 아직 준비 중이에요. URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요. 시작 준비 화면에서 파일 공유를 요청할 수 있어요.';
-
-  @override
-  String get collabSetup_dataSoon => '데이터 파일 공유는 준비 중이에요';
-
-  @override
-  String get collabSetup_dataSoonHint =>
-      '지금은 URL 데이터를 쓰거나, 멤버가 각자 같은 파일을 연결해 주세요. 파일 공유가 필요하면 알려 주세요.';
+      '웹에서는 소유자 Google Drive로 데이터 파일을 주고받아요. 다른 곳에서는 URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요.';
 
   @override
   String get featureRequest_button => '이 기능 요청하기';
@@ -3343,4 +3329,107 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get agent_resultRemoveExtension =>
       'Claude 설정 → 확장 프로그램에서 zae-labeler를 제거하세요';
+
+  @override
+  String collabSetup_shareRequested(String email) {
+    return 'Google 계정($email)을 남겼어요. 소유자가 앱을 열어 폴더를 공유하면 받을 수 있어요.';
+  }
+
+  @override
+  String collabSetup_sharedMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '멤버 $count명에게 Drive 폴더를 공유했어요',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_shareMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '멤버 $count명에게 공유',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_shareMembersHint =>
+      'Google Drive를 연결한 멤버가 기다리고 있어요. 프로젝트 폴더를 보기 권한으로 공유해요.';
+
+  @override
+  String get collabSetup_ownerUploads =>
+      '데이터 파일은 소유자가 자기 Google Drive에 올려 공유해요.';
+
+  @override
+  String get collabSetup_memberDriveHint =>
+      '받을 때 Google 계정을 연결해요. 처음에는 Drive 창에서 파일을 모두 골라 주세요(앱은 고른 파일만 읽어요).';
+
+  @override
+  String get collabSetup_driveWebOnly =>
+      '데이터 파일은 웹에서 Google Drive로 주고받아요. 여기서는 같은 파일을 직접 연결해 주세요.';
+
+  @override
+  String get collabSetup_linkShare => '링크가 있는 사람 누구나 받기';
+
+  @override
+  String get collabSetup_linkShareHint =>
+      '멤버가 Google 로그인 없이 바로 받아요. 폴더 주소를 아는 사람은 누구나 파일을 볼 수 있어요.';
+
+  @override
+  String collabSetup_driveUsage(String size) {
+    return '소유자 Google Drive에 $size 보관 중';
+  }
+
+  @override
+  String get drive_p_quotaExceeded => 'Google Drive 저장 공간이 가득 찼어요.';
+
+  @override
+  String get driveBackup_title => 'Google Drive 보관';
+
+  @override
+  String get driveBackup_intro =>
+      '이 프로젝트의 데이터 파일을 내 Google Drive ‘ZAE Labeler’ 폴더에 보관하고, 다른 기기에서 받아요.';
+
+  @override
+  String get driveBackup_connect => 'Google Drive 연결';
+
+  @override
+  String driveBackup_status(int here, int drive, int total) {
+    return '이 기기 $here개 · Drive $drive개 · 전체 $total개';
+  }
+
+  @override
+  String driveBackup_upload(int count) {
+    return 'Drive에 올리기 ($count)';
+  }
+
+  @override
+  String driveBackup_download(int count) {
+    return '이 기기로 받기 ($count)';
+  }
+
+  @override
+  String get driveBackup_synced => '모두 맞춰져 있어요.';
+
+  @override
+  String driveBackup_missing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개는 이 기기에도 Drive에도 없어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveBackup_webOnly => 'Google Drive 보관은 웹에서 쓸 수 있어요.';
+
+  @override
+  String get projectTile_drive => 'Google Drive 보관';
+
+  @override
+  String get projectTile_driveHint => '내 다른 기기와 데이터 파일 주고받기';
 }

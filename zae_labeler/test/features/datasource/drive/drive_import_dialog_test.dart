@@ -39,7 +39,14 @@ class FakeGateway implements DriveGateway {
   }
 
   @override
-  Future<List<DriveFile>?> pick({required String token, required String apiKey, required String appId, required List<String> mimeTypes, String? locale}) async {
+  Future<List<DriveFile>?> pick({
+    required String token,
+    required String apiKey,
+    required String appId,
+    required List<String> mimeTypes,
+    String? locale,
+    String? parentId,
+  }) async {
     pickedToken = token;
     return picked;
   }

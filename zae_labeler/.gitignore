@@ -54,3 +54,4 @@ rules_test/node_modules/
 firebase-debug.log
 firestore-debug.log
 /web/agent/
+test/web_bundle_test.dart

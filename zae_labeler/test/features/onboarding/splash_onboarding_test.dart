@@ -2,6 +2,7 @@
 //
 // 5단계: 시작 화면(로그인 / 로그인 없이 시작), 라우터의 게스트 통과, 라벨링 첫 사용 팁.
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -85,18 +86,27 @@ void main() {
     testWidgets('처음에는 보이고, 확인을 누르면 저장되어 다시 보이지 않는다', (tester) async {
       await pump(tester, LabelingPage(project: project));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tip: press 1–9'), findsOneWidget);
+      expect(find.textContaining('Tip: pick a class below'), findsOneWidget);
 
       await tester.tap(find.text('Got it'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tip: press 1–9'), findsNothing);
+      expect(find.textContaining('Tip: pick a class below'), findsNothing);
       expect(prefs.getBool('labeling_tip_seen'), isTrue);
     });
 
     testWidgets('이미 닫았으면 보이지 않는다', (tester) async {
       await pump(tester, LabelingPage(project: project), initialPrefs: {'labeling_tip_seen': true});
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tip: press 1–9'), findsNothing);
+      expect(find.textContaining('Tip: pick a class below'), findsNothing);
+    });
+
+    testWidgets('키보드 환경(넓은 데스크톱)에서는 단축키 팁', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      await pump(tester, LabelingPage(project: project));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Tip: press 1–9'), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
     });
   });
 }

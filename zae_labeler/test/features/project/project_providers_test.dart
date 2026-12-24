@@ -88,12 +88,6 @@ void main() {
       expect((await listNow()).map((p) => p.name), ['Cloud']);
       expect(storage.loadProjectListCalls, 2);
     });
-
-    test('share는 설정을 내보낸 뒤 공유한다', () async {
-      final list = await listNow();
-      await container.read(projectListProvider.notifier).share(list.first);
-      expect(share.shared, ['config://p1']);
-    });
   });
 
   group('projectSummaryProvider', () {

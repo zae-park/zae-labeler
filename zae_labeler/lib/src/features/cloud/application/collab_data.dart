@@ -3,7 +3,10 @@
 // 공동 작업 데이터 파일: 받은 프로젝트의 데이터 연결 상태 확인·공동 작업 저장소로 올리기·받기,
 // 그리고 개인 프로젝트에서 하던 라벨 가져오기(이식).
 //
-// 데이터 파일은 Firebase Storage `shared_projects/{pid}/data/{dataId}`에 둡니다(멤버만 접근, storage.rules).
+// 데이터 파일은 소유자 Google Drive "ZAE Labeler/<프로젝트>" 폴더에 둡니다(data_drive.dart).
+// - 멤버 이메일로만 공유(기본): 멤버가 Drive를 연결하면 이메일을 남기고, 소유자가 폴더를 공유하면 피커로 골라 받습니다.
+// - 링크 공유(소유자가 켬): 멤버가 로그인 없이 바로 받습니다.
+// 개인 프로젝트도 같은 폴더로 내 다른 기기와 주고받습니다(backupToDrive·restoreFromDrive).
 // 받은 파일은 이 기기의 [LocalFileStore]에 같은 dataId로 보관하므로, 라벨링 화면은 원래 방식대로 읽습니다.
 import 'dart:convert';
 
@@ -23,7 +26,9 @@ import '../../datasource/datasource.dart';
 import 'cloud_sync_engine.dart';
 import 'cloud_sync_provider.dart';
 import 'collab_providers.dart';
+import '../data/data_drive.dart';
 import '../data/shared_remote.dart';
+import '../domain/shared_project.dart';
 
 /// 데이터 항목 하나를 이 기기에서 읽을 수 있는 방법.
 enum DataSource {
@@ -77,10 +82,32 @@ class DataAvailability {
 class UploadResult {
   final int uploaded;
   final int tooLarge;
+
+  /// Drive 저장 공간이 가득 차 올리지 못한 수
   final int overQuota;
   final int failed;
 
   const UploadResult({this.uploaded = 0, this.tooLarge = 0, this.overQuota = 0, this.failed = 0});
+}
+
+/// 멤버가 받으려 했지만 소유자가 아직 Drive 폴더를 공유하지 않음(내 이메일은 남겨 둠)
+class DriveShareNeeded implements Exception {
+  final String email;
+  const DriveShareNeeded(this.email);
+  @override
+  String toString() => 'DriveShareNeeded($email)';
+}
+
+/// 개인 프로젝트의 Drive 보관 상태
+@immutable
+class DriveBackupStatus {
+  final String folderId;
+  final Map<String, DriveEntry> entries;
+  final DataAvailability availability;
+  const DriveBackupStatus({required this.folderId, required this.entries, required this.availability});
+
+  /// 이 기기에 없고 Drive에 있어 받을 수 있는 항목
+  List<String> get downloadable => availability.idsOf(DataSource.cloud);
 }
 
 typedef ProgressCallback = void Function(int done, int total);
@@ -96,22 +123,27 @@ class CollabDataController {
 
   SharedProjectsRemote get _remote => ref.read(sharedRemoteProvider) ?? (throw StateError('sign-in required'));
 
-  Map<String, int> _uploadedOf(String projectId) =>
-      ref.read(sharedRemoteProvider)?.metas[projectId]?.dataFiles ?? ref.read(sharedMetaProvider(projectId))?.dataFiles ?? const {};
+  DataDrive get _drive => ref.read(dataDriveProvider);
+
+  SharedProjectMeta? _meta(String projectId) => ref.read(sharedRemoteProvider)?.metas[projectId] ?? ref.read(sharedMetaProvider(projectId));
+
+  Map<String, int> _uploadedOf(String projectId) => _meta(projectId)?.dataFiles ?? const {};
 
   /// 항목마다 이 기기에서 읽을 수 있는지 확인합니다(파일 내용은 읽지 않음).
-  Future<DataAvailability> scan(Project project, {ProgressCallback? onProgress}) async {
+  /// [uploaded]를 주면 그 항목을 "받을 수 있음"으로 봅니다(개인 프로젝트 Drive 보관).
+  Future<DataAvailability> scan(Project project, {ProgressCallback? onProgress, Set<String>? uploaded}) async {
     final files = ref.read(localFileStoreProvider);
     final folders = ref.read(folderAccessProvider);
-    final uploaded = _uploadedOf(project.id).keys.toSet();
+    uploaded ??= _uploadedOf(project.id).keys.toSet();
     final folderOk = <String, bool>{};
     final out = <String, DataSource>{};
     var i = 0;
+    final up = uploaded;
     for (final d in project.dataInfos) {
-      out[d.id] = await _sourceOf(d, files: files, folders: folders, folderOk: folderOk, uploaded: uploaded);
+      out[d.id] = await _sourceOf(d, files: files, folders: folders, folderOk: folderOk, uploaded: up);
       onProgress?.call(++i, project.dataInfos.length);
     }
-    return DataAvailability(sources: out, uploaded: uploaded);
+    return DataAvailability(sources: out, uploaded: up);
   }
 
   Future<DataSource> _sourceOf(
@@ -164,63 +196,182 @@ class CollabDataController {
     await ref.read(sharedRegistryProvider.notifier).put(m.copyWith(labelCounts: prev?.labelCounts));
   }
 
-  /// 이 기기에 있는 데이터를 공동 작업 저장소에 올립니다(소유자·편집자). URL 데이터는 올리지 않습니다.
-  /// 파일 하나 50MB, 프로젝트 전체 1GB까지(무료 사용량 안에서 쓰도록 앱에서 제한).
-  Future<UploadResult> uploadAll(Project project, DataAvailability availability, {ProgressCallback? onProgress}) async {
-    final remote = _remote;
+  /// [targets]를 Drive 폴더에 올립니다. 올린 항목의 크기(dataId → 바이트)를 [sizes]에 더합니다.
+  Future<UploadResult> _push(
+    Project project,
+    String folder,
+    List<String> targets,
+    Map<String, DriveEntry> existing,
+    Map<String, int> sizes, {
+    ProgressCallback? onProgress,
+  }) async {
+    final drive = _drive;
     final byId = {for (final d in project.dataInfos) d.id: d};
-    final targets = availability.uploadable;
-    var used = _uploadedOf(project.id).values.fold<int>(0, (a, b) => a + b);
     var uploaded = 0, tooLarge = 0, overQuota = 0, failed = 0, done = 0;
-    try {
-      for (final id in targets) {
-        final d = byId[id];
-        final bytes = d == null ? null : await _bytesOf(d);
-        if (d == null || bytes == null) {
-          failed++;
-        } else if (bytes.length > SharedProjectsRemote.maxFileBytes) {
-          tooLarge++;
-        } else if (used + bytes.length > SharedProjectsRemote.maxProjectBytes) {
-          overQuota++;
-        } else {
-          try {
-            await remote.uploadData(project.id, id, bytes, mimeType: d.mimeType);
-            used += bytes.length;
-            uploaded++;
-          } on SharedAccessLost {
+    for (final id in targets) {
+      final d = byId[id];
+      final bytes = d == null || overQuota > 0 ? null : await _bytesOf(d);
+      if (overQuota > 0) {
+        overQuota++;
+      } else if (d == null || bytes == null) {
+        failed++;
+      } else if (bytes.length > driveDataMaxFileBytes) {
+        tooLarge++;
+      } else {
+        try {
+          await drive.upload(folder, dataId: id, fileName: d.fileName, bytes: bytes, mimeType: d.mimeType, replaceFileId: existing[id]?.fileId);
+          sizes[id] = bytes.length;
+          uploaded++;
+        } on DriveException catch (e) {
+          debugPrint('⚠️ [CollabData] upload failed for ${d.fileName}: $e');
+          if (e.problem == DriveProblem.quotaExceeded) {
+            overQuota++;
+          } else if (e.problem == DriveProblem.noPermission || e.problem == DriveProblem.apiDisabled) {
             rethrow;
-          } catch (e) {
-            debugPrint('⚠️ [CollabData] upload failed for ${d.fileName}: $e');
+          } else {
             failed++;
           }
         }
-        onProgress?.call(++done, targets.length);
       }
-    } finally {
-      await _refreshMeta(project.id);
+      onProgress?.call(++done, targets.length);
     }
     return UploadResult(uploaded: uploaded, tooLarge: tooLarge, overQuota: overQuota, failed: failed);
   }
 
-  /// 공동 작업 저장소에 있는 데이터를 이 기기로 받습니다. 받은 개수.
-  Future<int> downloadAll(Project project, List<String> ids, {ProgressCallback? onProgress}) async {
+  /// 소유자: 이 기기에 있는 데이터를 내 Google Drive 폴더에 올리고 멤버에게 공유합니다. URL 데이터는 올리지 않습니다.
+  /// 버튼 처리 안에서 바로 불러야 Google 로그인 팝업이 막히지 않습니다.
+  Future<UploadResult> uploadAll(Project project, DataAvailability availability, {ProgressCallback? onProgress}) async {
     final remote = _remote;
+    final drive = _drive;
+    await drive.connect();
+    final meta = _meta(project.id);
+    final folder = meta?.driveFolder ?? await drive.projectFolder(project.id, project.name);
+    final sizes = {...?meta?.dataFiles};
+    final existing = await drive.list(folder);
+    UploadResult result;
+    try {
+      result = await _push(project, folder, availability.uploadable, existing, sizes, onProgress: onProgress);
+    } finally {
+      await remote.setDriveData(project.id, folder: folder, files: sizes);
+      await _refreshMeta(project.id);
+    }
+    await shareWithMembers(project.id);
+    return result;
+  }
+
+  /// 소유자: 아직 공유하지 않은 멤버 이메일에 Drive 폴더를 보기 권한으로 공유합니다. 공유한 수.
+  Future<int> shareWithMembers(String projectId) async {
+    final meta = _meta(projectId);
+    final folder = meta?.driveFolder;
+    if (meta == null || folder == null || meta.unsharedEmails.isEmpty) return 0;
+    final drive = _drive;
+    await drive.connect();
+    final shared = {...meta.driveShared};
+    var n = 0;
+    try {
+      for (final email in meta.unsharedEmails) {
+        await drive.shareWith(folder, email);
+        shared.add(email.toLowerCase());
+        n++;
+      }
+    } finally {
+      if (n > 0) {
+        await _remote.setDriveData(projectId, shared: shared);
+        await _refreshMeta(projectId);
+      }
+    }
+    return n;
+  }
+
+  /// 소유자: "링크가 있는 사람 보기"를 켜거나 끕니다(멤버가 Google 로그인 없이 받음).
+  Future<void> setLinkSharing(String projectId, bool on) async {
+    final meta = _meta(projectId);
+    final folder = meta?.driveFolder;
+    if (folder == null) return;
+    final drive = _drive;
+    await drive.connect();
+    await drive.setPublic(folder, on);
+    await _remote.setDriveData(projectId, public: on);
+    await _refreshMeta(projectId);
+  }
+
+  /// 소유자 Drive에 있는 데이터를 이 기기로 받습니다. 받은 개수.
+  /// 링크 공유면 로그인 없이 받고, 아니면 내 Google 계정으로 받습니다. 아직 공유받지 못했으면
+  /// 내 이메일을 남기고 [DriveShareNeeded]를 던집니다(소유자가 앱을 열면 공유됨).
+  Future<int> downloadAll(Project project, List<String> ids, {ProgressCallback? onProgress, String? locale}) async {
+    final meta = _meta(project.id);
+    final folder = meta?.driveFolder;
+    if (meta == null || folder == null || ids.isEmpty) return 0;
+    final drive = _drive;
+    final Map<String, DriveEntry> found;
+    final public = meta.drivePublic;
+    if (public) {
+      found = await drive.list(folder, public: true);
+    } else {
+      final email = await drive.connect();
+      final uid = ref.read(currentUidProvider);
+      if (meta.owner != uid && !meta.driveShared.contains(email.toLowerCase())) {
+        if (uid != null && meta.emails[uid] != email) {
+          await _remote.setMyEmail(project.id, email);
+          await _refreshMeta(project.id);
+        }
+        throw DriveShareNeeded(email);
+      }
+      found = {...await drive.list(folder)};
+      // `drive.file` 권한: 처음에는 멤버가 피커로 파일을 골라야 앱이 읽을 수 있습니다.
+      if (ids.any((id) => !found.containsKey(id))) {
+        for (final e in await drive.pickFrom(folder, locale: locale) ?? const <DriveEntry>[]) {
+          found[e.dataId] = e;
+        }
+      }
+    }
+    return _pull(project, ids, found, public: public, onProgress: onProgress);
+  }
+
+  Future<int> _pull(Project project, List<String> ids, Map<String, DriveEntry> found, {bool public = false, ProgressCallback? onProgress}) async {
+    final drive = _drive;
     final files = ref.read(localFileStoreProvider);
     final byId = {for (final d in project.dataInfos) d.id: d};
     var got = 0, done = 0;
     for (final id in ids) {
-      try {
-        final bytes = await remote.downloadData(project.id, id);
-        if (bytes != null) {
+      final e = found[id];
+      if (e != null) {
+        try {
+          final bytes = await drive.download(e.fileId, public: public);
           await files.put(id, bytes, mimeType: byId[id]?.mimeType);
           got++;
+        } on DriveException catch (err) {
+          debugPrint('⚠️ [CollabData] download failed for $id: $err');
+          if (err.problem == DriveProblem.apiDisabled) rethrow;
         }
-      } catch (e) {
-        debugPrint('⚠️ [CollabData] download failed for $id: $e');
       }
       onProgress?.call(++done, ids.length);
     }
     return got;
+  }
+
+  // ── 개인 프로젝트: 내 Google Drive로 다른 기기와 주고받기 ──
+
+  /// 내 Drive 폴더의 상태를 확인합니다(필요하면 로그인 팝업). 버튼 처리 안에서 바로 불러야 합니다.
+  Future<DriveBackupStatus> driveStatus(Project project, {ProgressCallback? onProgress}) async {
+    final drive = _drive;
+    await drive.connect();
+    final folder = await drive.projectFolder(project.id, project.name);
+    final entries = await drive.list(folder);
+    final a = await scan(project, onProgress: onProgress, uploaded: entries.keys.toSet());
+    return DriveBackupStatus(folderId: folder, entries: entries, availability: a);
+  }
+
+  /// 이 기기에만 있는 데이터를 내 Drive에 올립니다.
+  Future<UploadResult> backupToDrive(Project project, DriveBackupStatus status, {ProgressCallback? onProgress}) async {
+    await _drive.connect();
+    return _push(project, status.folderId, status.availability.uploadable, status.entries, {}, onProgress: onProgress);
+  }
+
+  /// 이 기기에 없는 데이터를 내 Drive에서 받습니다. 받은 개수.
+  Future<int> restoreFromDrive(Project project, DriveBackupStatus status, {ProgressCallback? onProgress}) async {
+    await _drive.connect();
+    return _pull(project, status.downloadable, status.entries, onProgress: onProgress);
   }
 
   /// 이 기기의 파일을 골라 같은 이름 항목에 연결합니다(이 기기에 보관). 연결한 개수.

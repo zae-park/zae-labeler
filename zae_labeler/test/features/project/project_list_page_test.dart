@@ -2,6 +2,7 @@
 //
 // 홈(프로젝트 목록) 개편: 빈 상태, 검색·정렬, 카드 정보, 계정 메뉴.
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
+import 'package:flutter/gestures.dart' show kSecondaryButton;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +23,10 @@ import 'package:zae_labeler/src/features/project/presentation/widgets/project_ti
 import 'package:zae_labeler/src/features/settings/presentation/settings_page.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
+import 'package:zae_labeler/src/features/cloud/data/data_drive.dart';
+import 'package:zae_labeler/src/features/cloud/presentation/drive_backup_sheet.dart';
+
+import '../../support/fake_data_drive.dart';
 import '../../support/fake_auth.dart';
 import '../../support/in_memory_storage_helper.dart';
 
@@ -37,7 +42,7 @@ void main() {
   late InMemoryStorageHelper storage;
   late FakeAuth auth;
 
-  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900)}) async {
+  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900), bool drive = false}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -52,6 +57,7 @@ void main() {
           localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
           sharedPreferencesProvider.overrideWithValue(prefs),
           authProvider.overrideWith(() => auth),
+          dataDriveProvider.overrideWithValue(FakeDataDrive(FakeDriveCloud(), 'me@example.com', available: drive)),
         ],
         child: MaterialApp(
           locale: const Locale('en'),
@@ -161,7 +167,7 @@ void main() {
     expect(find.byKey(const Key('project-match-hint')), findsNothing);
   });
 
-  testWidgets('휴대폰 폭: 제목이 보이고 정렬·가져오기 등은 더보기 메뉴로, 빈 화면에는 떠 있는 버튼 없음', (tester) async {
+  testWidgets('휴대폰 폭: 제목이 보이고 가져오기 등은 더보기 메뉴로(정렬은 머리말에만), 빈 화면에는 떠 있는 버튼 없음', (tester) async {
     await pump(tester, size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsNothing);
     expect(find.text('Projects'), findsOneWidget);
@@ -171,11 +177,89 @@ void main() {
     expect(find.byType(FloatingActionButton), findsOneWidget);
     await tester.tap(find.byKey(const Key('project-list-more')));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Name'));
+    expect(find.text('Import Project'), findsOneWidget);
+    expect(find.text('Name'), findsNothing, reason: '정렬은 검색 옆 버튼과 중복이라 메뉴에서 뺌');
+    await tester.tapAt(const Offset(5, 800));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip('Sort'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Name').last);
     await tester.pumpAndSettle();
     final a = tester.getTopLeft(find.widgetWithText(ProjectTile, 'A'));
     final b = tester.getTopLeft(find.widgetWithText(ProjectTile, 'B'));
-    expect(a.dy, lessThan(b.dy), reason: '더보기 메뉴의 이름순 정렬');
+    expect(a.dy, lessThan(b.dy), reason: '머리말 정렬 버튼의 이름순');
+  });
+
+  testWidgets('카드 더 보기: 휴대폰은 아래 시트(묶음·설명), 길게 눌러도 열림', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
+    await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+    for (final a in ['edit', 'collab', 'activity', 'export', 'download', 'delete']) {
+      expect(find.byKey(ValueKey('project-action-$a')), findsOneWidget, reason: a);
+    }
+    expect(find.text('Share'), findsNothing, reason: '동작하지 않던 공유 항목은 뺌');
+    expect(find.byKey(const ValueKey('project-action-drive')), findsNothing, reason: 'Drive는 웹에서만');
+    expect(find.text('COCO, YOLO and other training formats'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('project-action-edit')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfigureProjectPage), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.longPress(find.widgetWithText(ProjectTile, 'A'));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget);
+  });
+
+  testWidgets('웹(Drive 설정됨)에서는 카드 메뉴에 Google Drive 보관이 있고 보관 시트를 연다', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844), drive: true);
+    await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('project-action-drive')));
+    await tester.pumpAndSettle();
+    expect(find.byType(DriveBackupSheet), findsOneWidget);
+    expect(find.byKey(const Key('drive-backup-connect')), findsOneWidget);
+  });
+
+  testWidgets('가장 좁은 휴대폰(320px): 목록·수정·검수 화면이 넘치지 않는다', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A long project name for a small phone', data: 3)], size: const Size(320, 640));
+    await tester.tap(find.byKey(const Key('project-review')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('review-more')), findsOneWidget, reason: '좁은 화면 검수 앱바는 이름 있는 메뉴로');
+    await tester.tap(find.byKey(const Key('review-more')));
+    await tester.pumpAndSettle();
+    expect(find.text('Activity'), findsWidgets);
+    await tester.tapAt(const Offset(5, 600));
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('project-action-edit')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfigureProjectPage), findsOneWidget);
+  });
+
+  testWidgets('카드 더 보기: 넓은 화면은 메뉴, 오른쪽 클릭으로도 열림 / 검수 버튼은 카드에 바로', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')]);
+    expect(find.byKey(const Key('project-review')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(find.text('Edit'), findsOneWidget);
+    expect(find.text('Delete'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit'), findsNothing);
+
+    await tester.tap(find.widgetWithText(ProjectTile, 'A'), buttons: kSecondaryButton);
+    await tester.pumpAndSettle();
+    expect(find.text('Edit'), findsOneWidget);
   });
 
   testWidgets('좁은 화면은 한 줄에 하나씩', (tester) async {

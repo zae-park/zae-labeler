@@ -143,6 +143,9 @@ class _PlanDialogState extends State<_PlanDialog> {
   }
 }
 
+/// 예측 결과 가져오기를 쓸 수 있는지(세그멘테이션은 제외).
+bool canImportPredictions(Project project) => project.mode != LabelingMode.singleClassSegmentation && project.mode != LabelingMode.multiClassSegmentation;
+
 /// 검수 화면 앱 바 버튼.
 class PredictionImportButton extends ConsumerWidget {
   final Project project;
@@ -150,7 +153,7 @@ class PredictionImportButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (project.mode == LabelingMode.singleClassSegmentation || project.mode == LabelingMode.multiClassSegmentation) return const SizedBox.shrink();
+    if (!canImportPredictions(project)) return const SizedBox.shrink();
     return IconButton(
       icon: const Icon(Icons.move_to_inbox_outlined),
       tooltip: '${context.l10n.predict_import} — ${context.l10n.predict_formats}',

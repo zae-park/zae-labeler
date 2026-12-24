@@ -3,7 +3,6 @@
 // 공동 작업 저장소 메모리 구현. 여러 사용자가 같은 [MemorySharedBackend]를 쓰면 서로의 변경이 보입니다.
 // 권한 검사는 firestore.rules와 같은 규칙을 간단히 흉내 냅니다(규칙 자체는 rules_test에서 검증).
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/cloud/data/firestore_shared_remote.dart';
@@ -11,6 +10,8 @@ import 'package:zae_labeler/src/features/cloud/domain/label_dispute.dart';
 import 'package:zae_labeler/src/features/cloud/domain/shared_project.dart';
 import 'package:zae_labeler/src/features/cloud/data/shared_remote.dart';
 import 'package:zae_labeler/src/features/cloud/data/cloud_sync_remote.dart';
+
+import 'fake_data_drive.dart';
 
 class MemorySharedBackend {
   /// 프로젝트 문서: owner, roles, names, project, label_buckets
@@ -21,9 +22,10 @@ class MemorySharedBackend {
   /// pid → 항목 id → 불일치 문서(JSON)
   final Map<String, Map<String, Map<String, dynamic>>> disputes = {};
 
-  /// 'pid/dataId' → 파일 내용
-  final Map<String, Uint8List> files = {};
   int writes = 0;
+
+  /// 사용자들의 Google Drive(데이터 파일)
+  final drive = FakeDriveCloud();
 
   /// true면 불일치 읽기·쓰기를 권한 거부로 실패시킴(규칙이 예전 것일 때 흉내)
   bool denyDisputes = false;
@@ -154,18 +156,23 @@ class MemorySharedRemote extends SharedProjectsRemote {
   }
 
   @override
-  Future<void> uploadData(String projectId, String dataId, Uint8List bytes, {String? mimeType}) async {
-    _need(projectId, (r) => r?.canEdit ?? false);
-    backend.files['$projectId/$dataId'] = Uint8List.fromList(bytes);
-    (_doc(projectId).putIfAbsent('data_files', () => <String, dynamic>{}) as Map)[dataId] = bytes.length;
+  Future<void> setDriveData(String projectId, {String? folder, bool? public, Set<String>? shared, Map<String, int>? files}) async {
+    _need(projectId, (r) => r == SharedRole.owner);
+    final d = _doc(projectId);
+    if (folder != null) d['drive_folder'] = folder;
+    if (public != null) d['drive_public'] = public;
+    if (shared != null) d['drive_shared'] = shared.toList();
+    if (files != null) d['data_files'] = {...files};
     backend.writes++;
     _remote(projectId);
   }
 
   @override
-  Future<Uint8List?> downloadData(String projectId, String dataId) async {
+  Future<void> setMyEmail(String projectId, String email) async {
     _need(projectId, (r) => r != null);
-    return backend.files['$projectId/$dataId'];
+    (_doc(projectId).putIfAbsent('emails', () => <String, dynamic>{}) as Map)[uid] = email;
+    backend.writes++;
+    _remote(projectId);
   }
 
   @override
@@ -188,7 +195,6 @@ class MemorySharedRemote extends SharedProjectsRemote {
     backend.docs.remove(projectId);
     backend.buckets.remove(projectId);
     backend.disputes.remove(projectId);
-    backend.files.removeWhere((k, _) => k.startsWith('$projectId/'));
     metas.remove(projectId);
     listed.remove(projectId);
   }

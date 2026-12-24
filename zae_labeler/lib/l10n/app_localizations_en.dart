@@ -94,9 +94,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_download => 'Download project file';
 
   @override
-  String get projectTile_share => 'Share';
-
-  @override
   String get projectTile_delete => 'Delete';
 
   @override
@@ -225,14 +222,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String projectTile_downloadFailed(String error) {
     return 'Download failed: $error';
-  }
-
-  @override
-  String get projectTile_shareReady => 'The project is ready to share.';
-
-  @override
-  String projectTile_shareFailed(String error) {
-    return 'Sharing failed: $error';
   }
 
   @override
@@ -480,6 +469,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_more => 'More actions';
 
   @override
+  String get projectTile_exportHint => 'COCO, YOLO and other training formats';
+
+  @override
+  String get projectTile_downloadHint =>
+      'A project file you can import on another device';
+
+  @override
   String projectTile_progress(int complete, int total) {
     return '$complete / $total done';
   }
@@ -630,6 +626,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get labeling_tip =>
       'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
+
+  @override
+  String get labeling_tipTouch =>
+      'Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.';
 
   @override
   String get common_gotIt => 'Got it';
@@ -1858,7 +1858,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collab_introData =>
-      'Owners and editors can upload data files to the shared space (free tier: 50MB per file, 1GB per project). URL data shows up as is.';
+      'The owner keeps data files in their Google Drive and shares them with members (web). URL data shows up as is.';
 
   @override
   String get collab_start => 'Start collaborating';
@@ -2065,11 +2065,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String collabSetup_usage(String used, String limit) {
-    return 'Uploaded $used of $limit';
-  }
-
-  @override
   String get collabSetup_linkFiles => 'Link same files';
 
   @override
@@ -2077,7 +2072,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collabSetup_missingHint =>
-      'These will be available once the owner or an editor uploads them. If you have the same files, link them yourself.';
+      'These will be available once the owner uploads them. If you have the same files, link them yourself.';
 
   @override
   String collabSetup_progress(int done, int total) {
@@ -2097,7 +2092,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String collabSetup_uploadSkipped(int tooLarge, int overQuota, int failed) {
-    return 'Skipped: too large $tooLarge, over limit $overQuota, unreadable $failed';
+    return 'Skipped: too large $tooLarge, Drive full $overQuota, unreadable $failed';
   }
 
   @override
@@ -2124,8 +2119,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get collabSetup_storageFailed =>
-      'Couldn\'t reach shared storage. The project owner may need to enable Firebase Storage.';
+  String get collabSetup_storageFailed => 'Couldn\'t reach Google Drive.';
 
   @override
   String get collabSetup_stepImport => 'Bring previous work (optional)';
@@ -2187,14 +2181,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collab_introDataSoon =>
-      'Data files aren\'t shared yet. URL data shows up as is; for folder or file data, each member links the same files. You can request file sharing in setup.';
-
-  @override
-  String get collabSetup_dataSoon => 'Sharing data files is coming soon';
-
-  @override
-  String get collabSetup_dataSoonHint =>
-      'For now, use web-address (URL) data or have each member link the same files. Let us know if you need file sharing.';
+      'On the web, data files are shared through the owner\'s Google Drive. Elsewhere, URL data shows up as is, and members link the same files themselves.';
 
   @override
   String get featureRequest_button => 'Request this feature';
@@ -3475,4 +3462,111 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get agent_resultRemoveExtension =>
       'Remove it in Claude: Settings → Extensions → zae-labeler';
+
+  @override
+  String collabSetup_shareRequested(String email) {
+    return 'Saved your Google account ($email). You can download once the owner opens the app and shares the folder.';
+  }
+
+  @override
+  String collabSetup_sharedMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Shared the Drive folder with $count members',
+      one: 'Shared the Drive folder with 1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String collabSetup_shareMembers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Share with $count members',
+      one: 'Share with 1 member',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get collabSetup_shareMembersHint =>
+      'Members who connected Google Drive are waiting. They get view access to your project folder.';
+
+  @override
+  String get collabSetup_ownerUploads =>
+      'The owner uploads data files to their Google Drive and shares them.';
+
+  @override
+  String get collabSetup_memberDriveHint =>
+      'You\'ll connect your Google account to download. The first time, select all files in the Drive window (the app only reads files you pick).';
+
+  @override
+  String get collabSetup_driveWebOnly =>
+      'Data files are shared through Google Drive on the web. Here, link the same files yourself.';
+
+  @override
+  String get collabSetup_linkShare => 'Anyone with the link can download';
+
+  @override
+  String get collabSetup_linkShareHint =>
+      'Members download without signing in to Google. Anyone who knows the folder link can view the files.';
+
+  @override
+  String collabSetup_driveUsage(String size) {
+    return '$size stored in the owner\'s Google Drive';
+  }
+
+  @override
+  String get drive_p_quotaExceeded => 'Your Google Drive storage is full.';
+
+  @override
+  String get driveBackup_title => 'Google Drive backup';
+
+  @override
+  String get driveBackup_intro =>
+      'Keep this project\'s data files in the \'ZAE Labeler\' folder of your Google Drive and download them on your other devices.';
+
+  @override
+  String get driveBackup_connect => 'Connect Google Drive';
+
+  @override
+  String driveBackup_status(int here, int drive, int total) {
+    return 'This device $here · Drive $drive · total $total';
+  }
+
+  @override
+  String driveBackup_upload(int count) {
+    return 'Upload to Drive ($count)';
+  }
+
+  @override
+  String driveBackup_download(int count) {
+    return 'Download here ($count)';
+  }
+
+  @override
+  String get driveBackup_synced => 'Everything is in sync.';
+
+  @override
+  String driveBackup_missing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items are neither on this device nor in Drive.',
+      one: '1 item is neither on this device nor in Drive.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveBackup_webOnly =>
+      'Google Drive backup is available on the web.';
+
+  @override
+  String get projectTile_drive => 'Google Drive backup';
+
+  @override
+  String get projectTile_driveHint => 'Move data files between your devices';
 }

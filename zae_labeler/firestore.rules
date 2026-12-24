@@ -7,7 +7,9 @@ rules_version = '2';
 //
 // 2) 공동 작업 프로젝트: shared_projects/{projectId}
 //     { owner, member_ids: [uid], roles: {uid: 'owner'|'reviewer'|'editor'|'viewer'}, names: {uid: 이름},
-//       project: {프로젝트 JSON}, label_layout, label_buckets, updated_at, join_code? }
+//       project: {프로젝트 JSON}, label_layout, label_buckets, updated_at, join_code?,
+//       data_files: {dataId: 크기}, drive_folder?, drive_public?, drive_shared: [이메일], emails: {uid: Google 이메일} }
+//     데이터 파일은 소유자 Google Drive 폴더에 있고, 여기에는 폴더 id와 공유 상태만 둡니다.
 //     shared_projects/{projectId}/label_buckets/{n}
 //     shared_projects/{projectId}/disputes/{id} — 의견 불일치 { item_id, kind: 'conflict'|'check', status: 'open'|'resolved', entries, … }
 //       (check: 이중 라벨링 표본의 두 라벨. 같으면 chosen 'agree'로 끝남)
@@ -111,21 +113,24 @@ service cloud.firestore {
           && changed().hasOnly(['project', 'label_layout', 'label_buckets', 'data_files', 'updated_at']);
       }
 
-      // 멤버 누구나: 자기 이름만
+      // 멤버 누구나: 자기 이름과 자기 Google 이메일(Drive 폴더 공유에 씀)만
       function renameSelf() {
         return roleIn(before()) != null
-          && changed().hasOnly(['names'])
-          && after().names.diff(before().names).affectedKeys().hasOnly([me()]);
+          && changed().hasOnly(['names', 'emails'])
+          && after().names.diff(before().names).affectedKeys().hasOnly([me()])
+          && after().get('emails', {}).diff(before().get('emails', {})).affectedKeys().hasOnly([me()])
+          && (!(me() in after().get('emails', {})) || (after().emails[me()] is string && after().emails[me()].size() <= 320));
       }
 
       // 스스로 나가기(소유자는 나갈 수 없고 프로젝트를 끝내야 함)
       function leave() {
         return roleIn(before()) in ['reviewer', 'editor', 'viewer']
-          && changed().hasOnly(['member_ids', 'roles', 'names'])
+          && changed().hasOnly(['member_ids', 'roles', 'names', 'emails'])
           && after().member_ids.toSet() == before().member_ids.toSet().difference([me()].toSet())
           && after().roles.diff(before().roles).affectedKeys().hasOnly([me()])
           && !(me() in after().roles)
-          && after().names.diff(before().names).affectedKeys().hasOnly([me()]);
+          && after().names.diff(before().names).affectedKeys().hasOnly([me()])
+          && after().get('emails', {}).diff(before().get('emails', {})).affectedKeys().hasOnly([me()]);
       }
 
       // 초대 코드로 참여: 코드에 적힌 프로젝트·권한으로 자기 자신만 추가
