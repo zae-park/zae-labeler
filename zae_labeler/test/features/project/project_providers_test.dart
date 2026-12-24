@@ -13,6 +13,8 @@ import 'package:zae_labeler/src/infra/share/interface_share_helper.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/features/project/providers/project_editor_provider.dart';
+
 class _FakeShare implements ShareHelperInterface {
   final shared = <String>[];
 

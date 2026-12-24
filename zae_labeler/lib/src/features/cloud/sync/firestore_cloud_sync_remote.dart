@@ -5,7 +5,7 @@ import 'cloud_sync_remote.dart';
 
 /// Firestore 구현. 경로는 [CloudSyncRemote] 설명 참고. 보안 규칙: `users/{uid}/**`는 본인만.
 class FirestoreCloudSyncRemote implements CloudSyncRemote {
-  FirestoreCloudSyncRemote({FirebaseFirestore? firestore, required this.uid}) : _firestore = firestore;
+  FirestoreCloudSyncRemote({this._firestore, required this.uid});
 
   final FirebaseFirestore? _firestore;
 

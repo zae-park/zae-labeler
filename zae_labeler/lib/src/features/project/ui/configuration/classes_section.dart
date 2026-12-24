@@ -7,8 +7,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../label/label.dart' show segmentationColorFor;
-import '../../providers/project_providers.dart';
 import '../../logic/class_suggest.dart';
+import '../../providers/project_editor_provider.dart';
 
 class ConfigClassesSection extends StatefulWidget {
   final ProjectEditorState state;
@@ -88,7 +88,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
             itemCount: classes.length,
-            onReorder: widget.editor.reorderClass,
+            onReorderItem: widget.editor.reorderClass,
             itemBuilder: (context, i) => ListTile(
               key: ValueKey('class-${classes[i]}'),
               contentPadding: const EdgeInsets.symmetric(horizontal: 4),

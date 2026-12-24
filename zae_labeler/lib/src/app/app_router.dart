@@ -8,6 +8,8 @@
 /// MaterialApp.onGenerateRoute 에서
 ///   `onGenerateRoute: (settings) => AppRouter.onGenerateRoute(settings, isSignedIn: ...)`
 /// 로 사용하세요. 로그인 상태는 호출 측(Riverpod ref)에서 주입합니다.
+library;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../core/models/project/project_model.dart';

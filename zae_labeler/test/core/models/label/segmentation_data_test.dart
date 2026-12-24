@@ -104,7 +104,7 @@ void main() {
       // start with empty data
       final data = SegmentationData(segments: {});
       // add duplicates for class 'car'
-      final carData = data.addPixels({(1, 1), (1, 1), (2, 2)}, 'car');
+      final carData = data.addPixels({for (final p in [(1, 1), (1, 1), (2, 2)]) p}, 'car');
       // duplicates should be removed
       expect(carData.segments['car']!.indices.length, equals(2));
       expect(carData.segments['car']!.indices, containsAll({(1, 1), (2, 2)}));

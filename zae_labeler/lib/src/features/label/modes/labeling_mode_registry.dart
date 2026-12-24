@@ -46,7 +46,7 @@ class LabelingModeSpec<T extends LabelingViewModel> {
   final T Function(LabelingDeps deps) _create;
   final Widget Function(T vm) _page;
 
-  const LabelingModeSpec({required T Function(LabelingDeps deps) create, required Widget Function(T vm) page}) : _create = create, _page = page;
+  const LabelingModeSpec({required this._create, required this._page});
 
   LabelingViewModel createViewModel(LabelingDeps deps) => _create(deps);
 

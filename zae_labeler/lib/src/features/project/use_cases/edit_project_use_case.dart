@@ -31,17 +31,14 @@ enum ModeChangePolicy {
 class EditProjectUseCase {
   final ProjectRepository _projects;
   final LabelRepository _labels;
-  final ProjectValidator _validator;
 
   /// {@macro edit_project_use_case}
   ///
   /// - [projectRepository]: 프로젝트 영속화(저장/교체) 책임.
   /// - [labelRepository]: 라벨 정리/일괄 처리 책임.
-  /// - [validator]: 필드 단위 및 전체 프로젝트 유효성 검증 책임.
-  EditProjectUseCase({required ProjectRepository projectRepository, required LabelRepository labelRepository, required ProjectValidator validator})
+  EditProjectUseCase({required ProjectRepository projectRepository, required LabelRepository labelRepository})
     : _projects = projectRepository,
-      _labels = labelRepository,
-      _validator = validator;
+      _labels = labelRepository;
 
   // ---------------------------
   // 공통 유틸

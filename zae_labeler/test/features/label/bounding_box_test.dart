@@ -2,7 +2,6 @@
 //
 // 바운딩 박스 모드: 모델 직렬화, VM 편집(그리기·이동·클래스 변경·삭제·실행 취소), 상태, 내보내기(COCO·YOLO·CSV), 화면 그리기.
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:flutter/services.dart';

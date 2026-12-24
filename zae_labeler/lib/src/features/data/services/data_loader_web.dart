@@ -16,9 +16,8 @@ import 'unified_data_decoder.dart';
 /// 내용을 찾는 순서: ① DataInfo의 base64 ② 연결한 폴더(`folder://`) ③ http(s) 경로 ④ 브라우저에 보관된 원본([LocalFileStore], dataId 기준)
 /// 셋 다 없으면 종류만 유지한 빈 항목을 돌려줍니다.
 class WebDataLoader implements DataLoader {
-  WebDataLoader({LocalFileStore? files, http.Client? client, FolderAccess? folders})
+  WebDataLoader({LocalFileStore? files, this._client, FolderAccess? folders})
     : _files = files ?? defaultLocalFileStore,
-      _client = client,
       _folders = folders ?? defaultFolderAccess;
 
   final LocalFileStore _files;

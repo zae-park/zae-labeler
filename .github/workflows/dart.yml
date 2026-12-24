@@ -39,7 +39,7 @@ jobs:
 
       - name: Analyze project source
         working-directory: ./zae_labeler
-        run: flutter analyze --no-fatal-infos --no-fatal-warnings
+        run: flutter analyze --no-fatal-infos
 
       - name: 계층 규칙 검사 (ARCHITECTURE.md)
         if: matrix.os == 'ubuntu-latest'

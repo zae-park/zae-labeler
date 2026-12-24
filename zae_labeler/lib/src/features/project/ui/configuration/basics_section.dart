@@ -9,9 +9,9 @@ import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/data_compatibility.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
-import '../../providers/project_providers.dart';
 import '../widgets/mode_icon.dart';
 import 'data_section.dart';
+import '../../providers/project_editor_provider.dart';
 
 class ConfigBasicsSection extends StatefulWidget {
   final ProjectEditorState state;

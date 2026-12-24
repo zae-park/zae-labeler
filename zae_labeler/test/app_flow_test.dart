@@ -26,6 +26,8 @@ import 'package:zae_labeler/src/features/project/ui/pages/project_list_page.dart
 import 'support/fake_auth.dart';
 import 'support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/features/project/providers/project_editor_provider.dart';
+
 /// 유효한 1×1 PNG (웹 테스트는 실제로 이미지를 디코딩합니다)
 const _png = 'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=';
 

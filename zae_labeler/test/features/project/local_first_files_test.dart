@@ -19,6 +19,8 @@ import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/features/project/providers/project_editor_provider.dart';
+
 final _bytes = Uint8List.fromList(List.generate(64, (i) => i));
 final _b64 = 'data:image/png;base64,${base64Encode(_bytes)}';
 

@@ -7,11 +7,11 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../../label/label.dart' show isTouchPlatform;
-import '../../providers/project_providers.dart';
 import '../widgets/file_drop_area.dart';
 import '../configuration/basics_section.dart';
 import '../configuration/classes_section.dart';
 import '../configuration/data_section.dart';
+import '../../providers/project_editor_provider.dart';
 
 export '../configuration/basics_section.dart' show cardinalityLabel;
 export '../configuration/data_section.dart' show AcceptedFormats, IncompatibleDataNotice;
@@ -57,7 +57,7 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
         enabled: !state.isBusy,
         onDrop: (items) async {
           final added = await _editor.addDropped(items);
-          if (mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
+          if (context.mounted) GlobalAlertManager.show(context, context.l10n.data_added(added), type: added > 0 ? AlertType.success : AlertType.info);
         },
         child: ConfigDataSection(state: state, editor: _editor),
       ),

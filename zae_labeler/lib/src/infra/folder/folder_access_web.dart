@@ -107,6 +107,8 @@ class WebFolderAccess implements FolderAccess {
 
   @override
   Future<LinkedFolder?> linkDropped(Object handle) async {
+    // 끌어다 놓은 항목은 JS 값으로만 들어오므로 JS 객체인지 런타임에 확인합니다.
+    // ignore: invalid_runtime_check_with_js_interop_types
     if (handle is! JSObject || (handle['kind'] as JSString?)?.toDart != 'directory') return null;
     return linkHandle(handle as web.FileSystemDirectoryHandle);
   }

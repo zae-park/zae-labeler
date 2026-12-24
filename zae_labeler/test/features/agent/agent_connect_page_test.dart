@@ -2,7 +2,6 @@
 //
 // 에이전트 연결 화면: 열면 바로 연결을 켜고, 고른 앱에 맞는 방법 하나만 보여 준다.
 import 'dart:async';
-import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/services.dart';

@@ -4,7 +4,6 @@
 //  휠 확대, Shift+휠 브러시 크기, 오른쪽 클릭 빠른 메뉴 / 터치 길게 누르기 빠른 메뉴, 두 손가락은 칠하지 않음,
 //  터치 채우기는 손을 뗄 때 적용, 휴대폰 폭의 한 줄 이동 막대·설정 시트.
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
@@ -82,7 +81,7 @@ void main() {
     // 이미지 디코딩은 실제 비동기(웹은 브라우저 디코더라 더 느림) → 편집 캔버스가 나올 때까지 기다립니다.
     await waitForCanvas(tester);
     expect(find.byType(ImageAlignedOverlay), findsOneWidget);
-    return container.read(labelingViewModelProvider(project)).requireValue!;
+    return container.read(labelingViewModelProvider(project)).requireValue;
   }
 
   Future<SegmentationLabelingViewModel> pump(WidgetTester tester, {Size size = const Size(1400, 1000)}) async =>

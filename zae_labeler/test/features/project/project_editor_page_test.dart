@@ -15,13 +15,13 @@ import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/project/providers/project_providers.dart';
 import 'package:zae_labeler/src/features/project/ui/pages/configuration_page.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
 import 'package:zae_labeler/src/infra/pickers/data_info_picker_interface.dart';
+import 'package:zae_labeler/src/features/project/providers/project_editor_provider.dart';
 
 final _p1 = _build();
 Project _existing() => _p1;
@@ -76,9 +76,9 @@ void main() {
       expect((await storage.loadProjectList()).single.tags, ['Truncated']);
     });
 
-    test('reorderClass: ReorderableListView 규칙대로 이동하고 저장', () async {
+    test('reorderClass: 최종 위치(onReorderItem 규칙)로 이동하고 저장', () async {
       final e = editorFor(_existing());
-      await e.reorderClass(0, 3); // a를 맨 뒤로
+      await e.reorderClass(0, 2); // a를 맨 뒤로
       expect(c.read(projectEditorProvider(_existing())).project.classes, ['b', 'c', 'a']);
       await e.reorderClass(2, 0);
       expect(c.read(projectEditorProvider(_existing())).project.classes, ['a', 'b', 'c']);

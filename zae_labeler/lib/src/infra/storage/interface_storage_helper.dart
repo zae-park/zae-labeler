@@ -22,7 +22,7 @@ import '../../core/models/project/project_model.dart';
 ///     "data_id": "<데이터 고유 ID>",
 ///     "data_path": "<원본 경로/파일명>",              // optional (web은 주로 null)
 ///     "labeled_at": "YYYY-MM-DDTHH:mm:ss.sssZ",      // ISO-8601
-///     "mode": "<LabelingMode.name>",                 // 예: singleClassification
+///     "mode": "`<LabelingMode.name>`",                 // 예: singleClassification
 ///     "label_data": { ... }                          // = LabelModel.toJson()
 ///   }
 abstract class StorageHelperInterface {

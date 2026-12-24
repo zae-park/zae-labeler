@@ -1,4 +1,6 @@
 @TestOn('vm') // ← 데스크톱/서버 VM에서 실행
+library;
+
 import 'dart:io';
 import 'dart:typed_data';
 

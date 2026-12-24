@@ -15,7 +15,7 @@ import 'unified_data_decoder.dart';
 /// 내용을 찾는 순서: ① 원본 파일 경로 ② DataInfo의 base64 ③ 앱에 보관된 원본([LocalFileStore], dataId 기준)
 /// 셋 다 없으면 종류만 유지한 빈 항목을 돌려줍니다.
 class IoDataLoader implements DataLoader {
-  IoDataLoader({LocalFileStore? files}) : _files = files;
+  IoDataLoader({this._files});
 
   final LocalFileStore? _files;
 

@@ -35,14 +35,11 @@ class LabelModeSpec<M extends LabelModel> {
   const LabelModeSpec({
     required this.mode,
     this.countUnit = LabelCountUnit.item,
-    required M Function(String dataId, DateTime at) empty,
-    required LabelPayloadParser<M> parse,
-    required bool Function(M label, Project project) valid,
-    required Map<String, int> Function(M label) counts,
-  }) : _empty = empty,
-       _parse = parse,
-       _valid = valid,
-       _counts = counts;
+    required this._empty,
+    required this._parse,
+    required this._valid,
+    required this._counts,
+  });
 
   /// 이 종류의 라벨 모델 타입
   Type get modelType => M;

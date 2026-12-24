@@ -1,11 +1,9 @@
 // lib/src/features/label/logic/label_input_mapper.dart
 import '../../../core/models/label/label_model.dart';
-import '../../../core/models/label/classification_label_model.dart';
-import '../../../core/models/label/segmentation_label_model.dart';
 
 /// [labelData] 기대 타입 요약:
 /// - SingleClassification: String? (null 허용)
-/// - MultiClassification: Iterable<String> (List/Set 모두 허용)
+/// - MultiClassification: `Iterable<String>` (List/Set 모두 허용)
 /// - CrossClassification: CrossDataPair
 /// - Segmentation: SegmentationData
 abstract class LabelInputMapper {
@@ -91,7 +89,7 @@ class MultiSegmentationInputMapper extends LabelInputMapper {
   }
 }
 
-/// 바운딩 박스: List<BoundingBox>
+/// 바운딩 박스: `List<BoundingBox>`
 class BoundingBoxInputMapper extends LabelInputMapper {
   @override
   LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
@@ -102,7 +100,7 @@ class BoundingBoxInputMapper extends LabelInputMapper {
   }
 }
 
-/// 폴리곤: List<PolygonShape>
+/// 폴리곤: `List<PolygonShape>`
 class PolygonInputMapper extends LabelInputMapper {
   @override
   LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
@@ -111,7 +109,7 @@ class PolygonInputMapper extends LabelInputMapper {
   }
 }
 
-/// 키포인트: List<KeypointInstance>
+/// 키포인트: `List<KeypointInstance>`
 class KeypointInputMapper extends LabelInputMapper {
   @override
   LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {
@@ -120,7 +118,7 @@ class KeypointInputMapper extends LabelInputMapper {
   }
 }
 
-/// 텍스트 구간: List<EntitySpan>
+/// 텍스트 구간: `List<EntitySpan>`
 class TextSpanInputMapper extends LabelInputMapper {
   @override
   LabelModel map(dynamic labelData, {required String dataId, required String dataPath}) {

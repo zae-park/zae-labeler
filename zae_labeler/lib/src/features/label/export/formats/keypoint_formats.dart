@@ -21,7 +21,7 @@ extension _KeypointFormats on LabelExporter {
       final (w, h) = size == null ? (1.0, 1.0) : (size.$1.toDouble(), size.$2.toDouble());
       final sw = '${size?.$1 ?? ''}', sh = '${size?.$2 ?? ''}';
       final instances = _instancesOf(m);
-      if (instances.isEmpty)
+      if (instances.isEmpty) {
         rows.add([
           nameOf(d.id),
           '',
@@ -29,6 +29,7 @@ extension _KeypointFormats on LabelExporter {
           sw,
           sh,
         ]);
+      }
       for (var i = 0; i < instances.length; i++) {
         rows.add([
           nameOf(d.id),

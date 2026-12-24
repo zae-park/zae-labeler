@@ -17,8 +17,8 @@ import '../../../../infra/infra_providers.dart';
 import '../../../../infra/drop/file_drop.dart' show DroppedFile, DroppedItems;
 import '../../../../infra/folder/folder_access.dart';
 import '../../../data/data.dart';
-import '../../providers/project_providers.dart';
 import '../widgets/mode_icon.dart';
+import '../../providers/project_editor_provider.dart';
 
 class ConfigDataSection extends ConsumerWidget {
   final ProjectEditorState state;

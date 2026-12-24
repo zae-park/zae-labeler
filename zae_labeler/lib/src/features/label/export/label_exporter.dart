@@ -188,13 +188,14 @@ class LabelExporter {
   List<String> _classesOf(LabelModel? m) {
     final v = m?.label;
     if (v is String) return v.isEmpty ? const [] : [v];
-    if (v is Set)
+    if (v is Set) {
       return [
         for (final c in project.classes)
           if (v.contains(c)) c,
         for (final c in v.whereType<String>())
           if (!project.classes.contains(c)) c,
       ];
+    }
     return const [];
   }
 

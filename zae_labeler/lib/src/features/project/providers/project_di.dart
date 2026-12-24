@@ -4,7 +4,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../infra/repositories/repository_providers.dart';
-import '../logic/project_validator.dart';
 import '../use_cases/edit_project_use_case.dart';
 import '../use_cases/project_use_cases.dart';
 
@@ -13,6 +12,6 @@ export '../../../infra/repositories/repository_providers.dart' show projectRepos
 final projectUseCasesProvider = Provider<ProjectUseCases>((ref) {
   final projectRepo = ref.watch(projectRepositoryProvider);
   final labelRepo = ref.watch(labelRepositoryProvider);
-  final editor = EditProjectUseCase(projectRepository: projectRepo, labelRepository: labelRepo, validator: ProjectValidator());
+  final editor = EditProjectUseCase(projectRepository: projectRepo, labelRepository: labelRepo);
   return ProjectUseCases.from(projectRepo, labelRepo: labelRepo, editor: editor);
 });
