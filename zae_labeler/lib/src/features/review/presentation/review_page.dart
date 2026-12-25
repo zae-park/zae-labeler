@@ -21,6 +21,10 @@ import 'widgets/review_overview.dart';
 import 'widgets/class_distribution.dart';
 import 'widgets/review_item_tile.dart';
 
+import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
+
+import 'review_guide.dart' show showReviewGuide;
+
 const double _kWide = 960;
 
 /// 휴대폰 폭: 이보다 좁으면 요약과 항목을 탭으로 나눕니다.
@@ -195,6 +199,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
           ],
         ),
         actions: [
+          GuideButton(onPressed: () => showReviewGuide(context)),
           if (project != null && MediaQuery.sizeOf(context).width < 600) ...[
             IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
             _ReviewMoreMenu(project: project),

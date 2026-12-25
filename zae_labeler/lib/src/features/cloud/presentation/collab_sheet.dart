@@ -21,6 +21,10 @@ import '../application/app_features.dart';
 import 'collab_setup_sheet.dart';
 import '../domain/shared_project.dart';
 
+import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
+
+import 'collab_guide.dart' show showCollabGuide;
+
 String roleLabel(AppLocalizations l, SharedRole r) => switch (r) {
   SharedRole.owner => l.collab_roleOwner,
   SharedRole.reviewer => l.collab_roleReviewer,
@@ -336,7 +340,12 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l.collab_title, style: theme.textTheme.titleLarge),
+            Row(
+              children: [
+                Expanded(child: Text(l.collab_title, style: theme.textTheme.titleLarge)),
+                GuideButton(onPressed: () => showCollabGuide(context)),
+              ],
+            ),
             const SizedBox(height: 2),
             Text(project.name, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             const SizedBox(height: 16),

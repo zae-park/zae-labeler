@@ -3700,7 +3700,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guide_prev => 'Back';
 
   @override
-  String get guide_done => 'Start labeling';
+  String get guide_done => 'Get started';
 
   @override
   String get guide_skip => 'Skip';
@@ -3841,4 +3841,108 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get guide_series2_b =>
       'Tap a marked range to select it. Tap another class to change it, or delete it.';
+
+  @override
+  String get guide_title_project => 'Creating a project';
+
+  @override
+  String get guide_title_review => 'Using the review screen';
+
+  @override
+  String get guide_title_collab => 'Working together';
+
+  @override
+  String get guide_pc1_t => 'Name and labeling type';
+
+  @override
+  String get guide_pc1_b =>
+      'Name the project and pick the task (classification, boxes, outlines, points, painting regions, spans, …). Only data formats that fit the type are accepted.';
+
+  @override
+  String get guide_pc2_t => 'Add data';
+
+  @override
+  String get guide_pc2_bTouch =>
+      'Use “Choose files” or “Choose folder”. ZIPs are unpacked, and you can paste a list of web addresses too. Data stays on this device.';
+
+  @override
+  String get guide_pc2_bDesktop =>
+      'Drag files, folders or ZIPs onto the window, or use the buttons. You can paste a list of web addresses too. Data stays on this device.';
+
+  @override
+  String get guide_pc3_t => 'Set the classes';
+
+  @override
+  String get guide_pc3_b =>
+      'Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.';
+
+  @override
+  String get guide_pc4_t => 'Start labeling';
+
+  @override
+  String get guide_pc4_b =>
+      'Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.';
+
+  @override
+  String get guide_rv1_t => 'See it at a glance';
+
+  @override
+  String get guide_rv1_b =>
+      'Check done / warning / not done and the class mix, then narrow the list with the status, review and class filters.';
+
+  @override
+  String get guide_rv2_t => 'Approve or flag';
+
+  @override
+  String get guide_rv2_bTouch =>
+      'Swipe an item right to approve, left to flag it for fixing. You can leave a note on a flag.';
+
+  @override
+  String get guide_rv2_bDesktop =>
+      'Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.';
+
+  @override
+  String get guide_rv3_t => 'Imported labels and AI drafts';
+
+  @override
+  String get guide_rv3_b =>
+      'Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.';
+
+  @override
+  String get guide_rv4_t => 'Export';
+
+  @override
+  String get guide_rv4_b =>
+      'Pick a format to preview and download it. Pick several and they come bundled in one ZIP.';
+
+  @override
+  String get guide_cb1_t => 'Send an invite link';
+
+  @override
+  String get guide_cb1_b =>
+      'Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.';
+
+  @override
+  String get guide_cb2_t => 'Roles';
+
+  @override
+  String get guide_cb2_b =>
+      'Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.';
+
+  @override
+  String get guide_cb3_t => 'Share the data';
+
+  @override
+  String get guide_cb3_b =>
+      'The owner uploads data to their own Google Drive and members download it. Members who already have the files can link them directly.';
+
+  @override
+  String get guide_cb4_t => 'Settle disagreements';
+
+  @override
+  String get guide_cb4_b =>
+      'When two people label the same item differently it goes to “Awaiting review”. The owner or a reviewer picks which one to keep on the review screen.';
+
+  @override
+  String get guide_sampleProject => 'Road objects';
 }

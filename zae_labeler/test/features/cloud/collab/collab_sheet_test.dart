@@ -59,6 +59,15 @@ void main() {
     return (c, backend);
   }
 
+  testWidgets('사용법(?) 버튼이 공동 작업 안내를 연다', (tester) async {
+    await pump(tester);
+    await tester.tap(find.byKey(const Key('guide-button')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
+    expect(find.text('Send an invite link'), findsOneWidget);
+  });
+
   testWidgets('시작 → 멤버 목록 → 초대 링크 만들기(보기 권한)', (tester) async {
     final (c, backend) = await pump(tester);
     expect(find.text('Start collaborating'), findsOneWidget);

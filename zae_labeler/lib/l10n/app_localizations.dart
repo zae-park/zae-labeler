@@ -6135,7 +6135,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_done.
   ///
   /// In en, this message translates to:
-  /// **'Start labeling'**
+  /// **'Get started'**
   String get guide_done;
 
   /// No description provided for @guide_skip.
@@ -6377,6 +6377,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap a marked range to select it. Tap another class to change it, or delete it.'**
   String get guide_series2_b;
+
+  /// No description provided for @guide_title_project.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating a project'**
+  String get guide_title_project;
+
+  /// No description provided for @guide_title_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Using the review screen'**
+  String get guide_title_review;
+
+  /// No description provided for @guide_title_collab.
+  ///
+  /// In en, this message translates to:
+  /// **'Working together'**
+  String get guide_title_collab;
+
+  /// No description provided for @guide_pc1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and labeling type'**
+  String get guide_pc1_t;
+
+  /// No description provided for @guide_pc1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Name the project and pick the task (classification, boxes, outlines, points, painting regions, spans, …). Only data formats that fit the type are accepted.'**
+  String get guide_pc1_b;
+
+  /// No description provided for @guide_pc2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data'**
+  String get guide_pc2_t;
+
+  /// No description provided for @guide_pc2_bTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “Choose files” or “Choose folder”. ZIPs are unpacked, and you can paste a list of web addresses too. Data stays on this device.'**
+  String get guide_pc2_bTouch;
+
+  /// No description provided for @guide_pc2_bDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag files, folders or ZIPs onto the window, or use the buttons. You can paste a list of web addresses too. Data stays on this device.'**
+  String get guide_pc2_bDesktop;
+
+  /// No description provided for @guide_pc3_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the classes'**
+  String get guide_pc3_t;
+
+  /// No description provided for @guide_pc3_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.'**
+  String get guide_pc3_b;
+
+  /// No description provided for @guide_pc4_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Start labeling'**
+  String get guide_pc4_t;
+
+  /// No description provided for @guide_pc4_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.'**
+  String get guide_pc4_b;
+
+  /// No description provided for @guide_rv1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'See it at a glance'**
+  String get guide_rv1_t;
+
+  /// No description provided for @guide_rv1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Check done / warning / not done and the class mix, then narrow the list with the status, review and class filters.'**
+  String get guide_rv1_b;
+
+  /// No description provided for @guide_rv2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve or flag'**
+  String get guide_rv2_t;
+
+  /// No description provided for @guide_rv2_bTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe an item right to approve, left to flag it for fixing. You can leave a note on a flag.'**
+  String get guide_rv2_bTouch;
+
+  /// No description provided for @guide_rv2_bDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.'**
+  String get guide_rv2_bDesktop;
+
+  /// No description provided for @guide_rv3_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported labels and AI drafts'**
+  String get guide_rv3_t;
+
+  /// No description provided for @guide_rv3_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.'**
+  String get guide_rv3_b;
+
+  /// No description provided for @guide_rv4_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get guide_rv4_t;
+
+  /// No description provided for @guide_rv4_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a format to preview and download it. Pick several and they come bundled in one ZIP.'**
+  String get guide_rv4_b;
+
+  /// No description provided for @guide_cb1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Send an invite link'**
+  String get guide_cb1_t;
+
+  /// No description provided for @guide_cb1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.'**
+  String get guide_cb1_b;
+
+  /// No description provided for @guide_cb2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Roles'**
+  String get guide_cb2_t;
+
+  /// No description provided for @guide_cb2_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.'**
+  String get guide_cb2_b;
+
+  /// No description provided for @guide_cb3_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the data'**
+  String get guide_cb3_t;
+
+  /// No description provided for @guide_cb3_b.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner uploads data to their own Google Drive and members download it. Members who already have the files can link them directly.'**
+  String get guide_cb3_b;
+
+  /// No description provided for @guide_cb4_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle disagreements'**
+  String get guide_cb4_t;
+
+  /// No description provided for @guide_cb4_b.
+  ///
+  /// In en, this message translates to:
+  /// **'When two people label the same item differently it goes to “Awaiting review”. The owner or a reviewer picks which one to keep on the review screen.'**
+  String get guide_cb4_b;
+
+  /// No description provided for @guide_sampleProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Road objects'**
+  String get guide_sampleProject;
 }
 
 class _AppLocalizationsDelegate

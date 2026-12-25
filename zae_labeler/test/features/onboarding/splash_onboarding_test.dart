@@ -105,17 +105,17 @@ void main() {
       await tester.tap(find.byKey(const Key('guide-banner-open')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byKey(const Key('labeling-guide')), findsOneWidget);
+      expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
       expect(prefs.getStringList('labeling_guide_seen'), ['item']);
       // 분류는 "클래스 고르기 → 다음 항목" 두 장
       await tester.tap(find.byKey(const Key('guide-next')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.text('Start labeling'), findsOneWidget);
+      expect(find.text('Get started'), findsOneWidget);
       await tester.tap(find.byKey(const Key('guide-next')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byKey(const Key('labeling-guide')), findsNothing);
+      expect(find.byKey(const Key('guide-dialog')), findsNothing);
       expect(find.byKey(const Key('guide-banner')), findsNothing);
     });
 
@@ -148,7 +148,7 @@ void main() {
       await tester.tap(find.byKey(const Key('guide-button')));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
-      expect(find.byKey(const Key('labeling-guide')), findsOneWidget);
+      expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
       expect(find.text('Pick a class'), findsOneWidget);
     });
   });
