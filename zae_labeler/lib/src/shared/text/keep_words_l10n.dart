@@ -1690,6 +1690,22 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String common_collapse = keepWords(_i.common_collapse);
   @override
+  late final String bbox_classForNew = keepWords(_i.bbox_classForNew);
+  @override
+  late final String bbox_classForSelected = keepWords(_i.bbox_classForSelected);
+  @override
+  late final String bbox_nextBox = keepWords(_i.bbox_nextBox);
+  @override
+  late final String bbox_duplicate = keepWords(_i.bbox_duplicate);
+  @override
+  late final String bbox_zoomToBox = keepWords(_i.bbox_zoomToBox);
+  @override
+  late final String bbox_reviewDone = keepWords(_i.bbox_reviewDone);
+  @override
+  late final String shortcut_nudgeBox = keepWords(_i.shortcut_nudgeBox);
+  @override
+  late final String shortcut_cycleBoxes = keepWords(_i.shortcut_cycleBoxes);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

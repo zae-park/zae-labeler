@@ -895,7 +895,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      'Drag to draw · click a box to select · drag a corner to resize';
+      'Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move';
 
   @override
   String get bbox_noBoxes => 'No boxes yet. Drag on the image to draw one.';
@@ -3664,4 +3664,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectImport_withLabels(String name, int count) {
     return 'Imported $name with $count labels.';
   }
+
+  @override
+  String get bbox_classForNew => 'New box';
+
+  @override
+  String get bbox_classForSelected => 'This box';
+
+  @override
+  String get bbox_nextBox => 'Next box (Tab)';
+
+  @override
+  String get bbox_duplicate => 'Duplicate';
+
+  @override
+  String get bbox_zoomToBox => 'Zoom to box';
+
+  @override
+  String get bbox_reviewDone => 'You have gone through every box';
+
+  @override
+  String get shortcut_nudgeBox =>
+      'Nudge the selected box (Shift: larger steps)';
+
+  @override
+  String get shortcut_cycleBoxes => 'Step through boxes, zoomed in';
 }

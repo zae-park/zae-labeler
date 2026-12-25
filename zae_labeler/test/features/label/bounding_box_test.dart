@@ -96,17 +96,19 @@ void main() {
       await vm.initialize();
     });
 
-    test('그리기 → 저장, 너무 작은 상자는 무시, 새 상자가 선택됨', () async {
+    test('그리기 → 저장, 너무 작은 상자는 무시, 새 상자는 선택하지 않고 꼬리표만', () async {
       expect(vm.selectedClass, 'car');
       expect(await vm.addBox(0.1, 0.1, 0.4, 0.5), isTrue);
       expect(await vm.addBox(0.5, 0.5, 0.501, 0.9), isFalse);
       expect(vm.boxes, hasLength(1));
-      expect(vm.selectedBox, 0);
+      expect(vm.selectedBox, isNull, reason: '클래스 칩이 방금 그린 상자를 바꾸지 않게');
+      expect(vm.lastAddedBox, 0);
       expect((storage.stored('p', 'd0') as BoundingBoxLabelModel).boxes.single.classLabel, 'car');
     });
 
     test('선택한 상자의 클래스 바꾸기·옮기기·지우기·실행 취소', () async {
       await vm.addBox(0.1, 0.1, 0.4, 0.5);
+      vm.selectBox(0);
       await vm.setSelectedClass('person');
       expect(vm.boxes.single.classLabel, 'person', reason: '선택한 상자도 바뀜');
 
@@ -122,6 +124,55 @@ void main() {
       expect(vm.boxes, hasLength(1));
       await vm.redo();
       expect(vm.boxes, isEmpty);
+    });
+
+    test('겹친 상자: 작은 상자부터 고르고, 다음 상자로 차례로 돌며 끝에서 선택을 푼다', () async {
+      await vm.addBox(0.0, 0.0, 0.9, 0.9); // 큰 상자(나중에 그려도)
+      await vm.addBox(0.2, 0.2, 0.4, 0.4); // 안쪽 작은 상자
+      await vm.addBox(0.1, 0.1, 0.5, 0.5); // 중간
+      expect(vm.boxesAt(0.3, 0.3), [1, 2, 0]);
+      expect(vm.boxAt(0.3, 0.3), 1);
+
+      final tick = vm.focusTick;
+      expect(vm.selectNextBox(), isTrue);
+      expect(vm.selectedBox, 0);
+      expect(vm.focusTarget, 0);
+      expect(vm.focusTick, tick + 1, reason: '화면에 확대 요청');
+      vm.selectNextBox();
+      vm.selectNextBox();
+      expect(vm.selectedBox, 2);
+      expect(vm.selectNextBox(), isFalse, reason: '끝을 지나면 선택을 풀고 맞춤으로');
+      expect(vm.selectedBox, isNull);
+      expect(vm.focusTarget, isNull);
+      expect(vm.selectNextBox(backwards: true), isTrue);
+      expect(vm.selectedBox, 2);
+    });
+
+    test('꼬리표로 클래스 바꾸기: 선택 없이 그 상자만, 다음 상자 클래스도 따라감', () async {
+      await vm.addBox(0.1, 0.1, 0.4, 0.5);
+      await vm.setBoxClass(0, 'person');
+      expect(vm.boxes.single.classLabel, 'person');
+      expect(vm.selectedBox, isNull);
+      expect(vm.selectedClass, 'person', reason: '마지막에 쓴 클래스로 다음 상자를 그림');
+      vm.dismissLastAdded();
+      expect(vm.lastAddedBox, isNull);
+      // 선택이 없을 때 칩은 다음에 그릴 클래스만 바꿈
+      await vm.setSelectedClass('car');
+      expect(vm.boxes.single.classLabel, 'person');
+    });
+
+    test('복제·미세 이동', () async {
+      await vm.addBox(0.1, 0.1, 0.3, 0.3);
+      vm.selectBox(0);
+      await vm.duplicateSelected();
+      expect(vm.boxes, hasLength(2));
+      expect(vm.selectedBox, 1);
+      expect(vm.boxes[1].x, closeTo(0.12, 1e-9));
+      await vm.nudgeSelected(0.001, -0.01);
+      expect(vm.boxes[1].x, closeTo(0.121, 1e-6));
+      expect(vm.boxes[1].y, closeTo(0.11, 1e-6));
+      await vm.undo();
+      expect(vm.boxes[1].x, closeTo(0.12, 1e-9));
     });
 
     test('다른 항목으로 가면 선택과 기록이 비워진다', () async {
@@ -233,7 +284,12 @@ void main() {
     expect(vm.boxes.single.x, closeTo(0.1, 0.02));
     expect(vm.boxes.single.w, closeTo(0.4, 0.03));
     expect(find.text('car'), findsWidgets);
+    expect(find.byKey(const Key('box-class-tag')), findsOneWidget, reason: '방금 그린 상자에 클래스 꼬리표');
 
+    // 탭해서 고른 뒤 Delete
+    await tester.tapAt(area.topLeft + Offset(area.width * .3, area.height * .3));
+    await tester.pumpAndSettle();
+    expect(vm.selectedBox, 0);
     await tester.sendKeyEvent(LogicalKeyboardKey.delete);
     await tester.pumpAndSettle();
     expect(vm.boxes, isEmpty);

@@ -863,7 +863,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bbox_boxes => '상자';
 
   @override
-  String get bbox_hint => '끌어서 그리기 · 상자를 눌러 선택 · 모서리를 끌어 크기 조절';
+  String get bbox_hint =>
+      '끌어서 새 상자 · 눌러서 선택(다시 누르면 겹친 상자) · 손잡이·테두리로 크기, 안쪽을 끌어 이동';
 
   @override
   String get bbox_noBoxes => '아직 상자가 없습니다. 이미지 위를 끌어서 그려 보세요.';
@@ -3507,4 +3508,28 @@ class AppLocalizationsKo extends AppLocalizations {
   String projectImport_withLabels(String name, int count) {
     return '$name을(를) 라벨 $count개와 함께 가져왔습니다.';
   }
+
+  @override
+  String get bbox_classForNew => '새 상자';
+
+  @override
+  String get bbox_classForSelected => '이 상자';
+
+  @override
+  String get bbox_nextBox => '다음 상자 (Tab)';
+
+  @override
+  String get bbox_duplicate => '복제';
+
+  @override
+  String get bbox_zoomToBox => '이 상자로 확대';
+
+  @override
+  String get bbox_reviewDone => '상자를 모두 둘러봤어요';
+
+  @override
+  String get shortcut_nudgeBox => '선택한 상자 조금씩 옮기기 (Shift: 크게)';
+
+  @override
+  String get shortcut_cycleBoxes => '상자 하나씩 확대해 보기';
 }

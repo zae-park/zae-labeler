@@ -137,6 +137,8 @@ void main() {
       await vm.initialize();
       expect(vm.selectedMarkTags, isNull);
       await vm.addBox(0.1, 0.1, 0.4, 0.5);
+      expect(vm.selectedMarkTags, isNull, reason: '새 상자는 선택하지 않음');
+      vm.selectBox(0);
       expect(vm.selectedMarkTags, isEmpty);
       await vm.toggleSelectedTag('occluded');
       await vm.toggleSelectedTag('nope');

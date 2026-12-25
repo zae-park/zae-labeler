@@ -1695,7 +1695,7 @@ abstract class AppLocalizations {
   /// No description provided for @bbox_hint.
   ///
   /// In en, this message translates to:
-  /// **'Drag to draw · click a box to select · drag a corner to resize'**
+  /// **'Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move'**
   String get bbox_hint;
 
   /// No description provided for @bbox_noBoxes.
@@ -6065,6 +6065,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Imported {name} with {count} labels.'**
   String projectImport_withLabels(String name, int count);
+
+  /// No description provided for @bbox_classForNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New box'**
+  String get bbox_classForNew;
+
+  /// No description provided for @bbox_classForSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'This box'**
+  String get bbox_classForSelected;
+
+  /// No description provided for @bbox_nextBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Next box (Tab)'**
+  String get bbox_nextBox;
+
+  /// No description provided for @bbox_duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Duplicate'**
+  String get bbox_duplicate;
+
+  /// No description provided for @bbox_zoomToBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom to box'**
+  String get bbox_zoomToBox;
+
+  /// No description provided for @bbox_reviewDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have gone through every box'**
+  String get bbox_reviewDone;
+
+  /// No description provided for @shortcut_nudgeBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Nudge the selected box (Shift: larger steps)'**
+  String get shortcut_nudgeBox;
+
+  /// No description provided for @shortcut_cycleBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Step through boxes, zoomed in'**
+  String get shortcut_cycleBoxes;
 }
 
 class _AppLocalizationsDelegate
