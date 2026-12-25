@@ -9,13 +9,15 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/thumbnail_loader.dart';
 import 'package:zae_labeler/src/features/label/label.dart';
 import 'package:zae_labeler/src/infra/infra_providers.dart';
 
 import '../../../support/in_memory_storage_helper.dart';
 
 void main() {
-  final png = base64Encode(img.encodePng(img.Image(width: 40, height: 20)));
+  final pngBytes = img.encodePng(img.Image(width: 40, height: 20));
+  final png = base64Encode(pngBytes);
   final info = DataInfo(id: 'd0', fileName: 'a.png', base64Content: 'data:image/png;base64,$png');
   final box = BoundingBoxLabelModel(
     dataId: 'd0',
@@ -33,10 +35,14 @@ void main() {
   );
 
   testWidgets('이미지 썸네일 위에 라벨을 겹쳐 그린다', (tester) async {
-    await pump(tester, LabelThumbnail(info: info, label: box, classes: const ['car'], size: 64));
-    // 썸네일은 실제 이미지 디코더로 만들므로 비동기로 기다립니다.
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
-    await tester.pump();
+    // 실제 축소 인코더는 브라우저에서 오래 걸릴 수 있어, 원본을 그대로 돌려주는 로더를 씁니다.
+    final loader = ThumbnailLoader(readBytes: (_) async => pngBytes, encode: (b, _) async => b);
+    addTearDown(loader.dispose);
+    await pump(tester, LabelThumbnail(info: info, label: box, classes: const ['car'], size: 64, loader: loader));
+    for (var i = 0; i < 50 && find.byType(Image).evaluate().isEmpty; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump();
+    }
     expect(find.byType(Image), findsOneWidget);
     expect(find.byWidgetPredicate((w) => w is CustomPaint && w.painter is LabelOverlayPainter), findsOneWidget);
   });
