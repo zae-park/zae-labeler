@@ -2,7 +2,6 @@
 //
 // 5단계: 시작 화면(로그인 / 로그인 없이 시작), 라우터의 게스트 통과, 라벨링 첫 사용 팁.
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
-import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -26,8 +25,8 @@ void main() {
   late SharedPreferences prefs;
   late FakeAuth auth;
 
-  Future<void> pump(WidgetTester tester, Widget home, {Map<String, Object> initialPrefs = const {}}) async {
-    tester.view.physicalSize = const Size(1200, 1000);
+  Future<void> pump(WidgetTester tester, Widget home, {Map<String, Object> initialPrefs = const {}, Size size = const Size(1200, 1000)}) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(initialPrefs);
@@ -65,6 +64,21 @@ void main() {
       expect(find.text('HOME'), findsOneWidget);
     });
 
+    testWidgets('좁은 화면에서는 기능 알약 일부만 보이고 +N으로 펼친다', (tester) async {
+      await pump(tester, const SplashScreen(), size: const Size(390, 1400));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('COCO/YOLO format support'), findsNothing);
+      await tester.tap(find.text('5'));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('COCO/YOLO format support'), findsOneWidget);
+    });
+
+    testWidgets('넓은 화면에서는 기능 알약이 모두 보인다', (tester) async {
+      await pump(tester, const SplashScreen());
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('COCO/YOLO format support'), findsOneWidget);
+    });
+
     testWidgets('로그인 없이 시작: 앱 안에서 목록으로 가고 선택을 기억한다', (tester) async {
       await pump(tester, const SplashScreen());
       await tester.tap(find.text('Continue without signing in'));
@@ -83,30 +97,59 @@ void main() {
       dataInfos: const [DataInfo(id: 'd1', fileName: 'x.json', base64Content: 'data:application/json;base64,e30=')],
     );
 
-    testWidgets('처음에는 보이고, 확인을 누르면 저장되어 다시 보이지 않는다', (tester) async {
+    testWidgets('처음 쓰는 종류에서만 사용법 띠: 사용법 보기를 누르면 안내가 열리고, 다시 보이지 않는다', (tester) async {
       await pump(tester, LabelingPage(project: project));
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tip: pick a class below'), findsOneWidget);
+      expect(find.byKey(const Key('guide-banner')), findsOneWidget);
 
-      await tester.tap(find.text('Got it'));
-      await tester.pumpAndSettle();
-      expect(find.textContaining('Tip: pick a class below'), findsNothing);
-      expect(prefs.getBool('labeling_tip_seen'), isTrue);
+      await tester.tap(find.byKey(const Key('guide-banner-open')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('labeling-guide')), findsOneWidget);
+      expect(prefs.getStringList('labeling_guide_seen'), ['item']);
+      // 분류는 "클래스 고르기 → 다음 항목" 두 장
+      await tester.tap(find.byKey(const Key('guide-next')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.text('Start labeling'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('guide-next')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('labeling-guide')), findsNothing);
+      expect(find.byKey(const Key('guide-banner')), findsNothing);
     });
 
-    testWidgets('이미 닫았으면 보이지 않는다', (tester) async {
-      await pump(tester, LabelingPage(project: project), initialPrefs: {'labeling_tip_seen': true});
+    testWidgets('다른 종류를 이미 봤어도 이 종류는 처음이면 띠가 보이고, 닫으면 사라진다', (tester) async {
+      await pump(
+        tester,
+        LabelingPage(project: project),
+        initialPrefs: {
+          'labeling_guide_seen': const ['box'],
+        },
+      );
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tip: pick a class below'), findsNothing);
+      expect(find.byKey(const Key('guide-banner')), findsOneWidget);
+      await tester.tap(find.descendant(of: find.byKey(const Key('guide-banner')), matching: find.byIcon(Icons.close_rounded)));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('guide-banner')), findsNothing);
+      expect(prefs.getStringList('labeling_guide_seen'), ['box', 'item']);
     });
 
-    testWidgets('키보드 환경(넓은 데스크톱)에서는 단축키 팁', (tester) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
-      addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      await pump(tester, LabelingPage(project: project));
+    testWidgets('머리말의 사용법 버튼은 언제든 안내를 연다', (tester) async {
+      await pump(
+        tester,
+        LabelingPage(project: project),
+        initialPrefs: {
+          'labeling_guide_seen': const ['item'],
+        },
+      );
       await tester.pumpAndSettle();
-      expect(find.textContaining('Tip: press 1–9'), findsOneWidget);
-      debugDefaultTargetPlatformOverride = null;
+      expect(find.byKey(const Key('guide-banner')), findsNothing);
+      await tester.tap(find.byKey(const Key('guide-button')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('labeling-guide')), findsOneWidget);
+      expect(find.text('Pick a class'), findsOneWidget);
     });
   });
 }

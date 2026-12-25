@@ -77,8 +77,14 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       final content = file.bytes != null ? utf8.decode(file.bytes!) : await io.File(file.path!).readAsString();
       final project = Project.fromJson(jsonDecode(content));
 
-      await ref.read(projectListProvider.notifier).upsert(project);
-      if (mounted) GlobalAlertManager.show(context, '${context.l10n.message_import_project_success}: ${project.name}', type: AlertType.success);
+      final labels = await ref.read(projectListProvider.notifier).importProject(project);
+      if (!mounted) return;
+      final l = context.l10n;
+      GlobalAlertManager.show(
+        context,
+        labels > 0 ? l.projectImport_withLabels(project.name, labels) : '${l.message_import_project_success}: ${project.name}',
+        type: AlertType.success,
+      );
     } catch (e) {
       if (mounted) GlobalAlertManager.show(context, '${context.l10n.message_import_project_failed}: $e', type: AlertType.error);
     }

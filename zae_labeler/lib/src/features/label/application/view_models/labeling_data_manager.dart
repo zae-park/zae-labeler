@@ -208,8 +208,8 @@ class LabelingDataManager {
     final cached = _bytesCache[info.id];
     if (cached != null) return cached;
     final b64 = (_loaded[info.id]?.imageBase64 ?? '').isNotEmpty ? _loaded[info.id]!.imageBase64! : (info.base64Content ?? '').trim();
-    if (b64.isNotEmpty) return base64Decode(b64.contains(',') ? b64.split(',').last : b64);
-    return storageHelper.readDataBytes(info);
+    if (b64.isNotEmpty) return displayableImageBytes(base64Decode(b64.contains(',') ? b64.split(',').last : b64));
+    return displayableImageBytes(await storageHelper.readDataBytes(info));
   }
 
   /// 이 항목이 썸네일을 보여 줄 수 있는 이미지인지(파일명·MIME 기준).

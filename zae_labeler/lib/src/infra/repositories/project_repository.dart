@@ -180,7 +180,12 @@ class ProjectRepository {
   /// - Native/Cloud에서는 스토리지 구현에 따라 미지원일 수 있습니다.
   /// @return 생성/다운로드된 파일 경로 또는 설명 문자열.
   Future<String> exportConfig(Project project) async {
-    return await storageHelper.downloadProjectConfig(project);
+    // 다른 기기에서 이어서 작업할 수 있게 라벨도 함께 담습니다.
+    final labels = [
+      for (final l in await storageHelper.loadAllLabelModels(project.id))
+        if (l.isLabeled) l,
+    ];
+    return await storageHelper.downloadProjectConfig(project.copyWith(labels: labels));
   }
 
   // =========================

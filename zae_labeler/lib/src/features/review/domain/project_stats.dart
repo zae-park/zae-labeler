@@ -29,6 +29,9 @@ class ReviewItem {
   /// AI 초벌 기록(확인 전·후). AI가 손대지 않았으면 null.
   final AiDraft? aiDraft;
 
+  /// 저장된 라벨(썸네일 겹침용). 없으면 null.
+  final LabelModel? label;
+
   const ReviewItem({
     required this.index,
     required this.id,
@@ -38,6 +41,7 @@ class ReviewItem {
     required this.counts,
     required this.mark,
     this.aiDraft,
+    this.label,
   });
 }
 
@@ -130,6 +134,7 @@ ReviewItem reviewItemOf(Project project, int index, String id, String name, Labe
     counts: counts,
     mark: project.review[id],
     aiDraft: project.review.aiDraftOf(id),
+    label: label,
   );
 }
 

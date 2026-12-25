@@ -19,6 +19,8 @@ import '../../../../infra/files/save_file.dart';
 import '../../../cloud/cloud.dart';
 import '../../../project/project.dart';
 import '../../application/export/label_exporter.dart';
+import '../../../../core/models/label/label_model.dart';
+import 'export_preview.dart';
 
 /// 라벨 내보내기: 형식(여러 개)과 옵션을 고르면 파일을 만들어 내려받게 합니다.
 /// 고른 형식·옵션은 기억해 두었다가 다음에 그대로 보여 줍니다.
@@ -40,6 +42,10 @@ String exportFormatName(AppLocalizations l, ExportFormat f) => switch (f) {
   ExportFormat.maskPng => l.fmt_maskPng,
   ExportFormat.coco => l.fmt_coco,
   ExportFormat.yolo => l.fmt_yolo,
+  ExportFormat.vocXml => l.fmt_vocXml,
+  ExportFormat.conll => l.fmt_conll,
+  ExportFormat.labelStudio => l.fmt_labelStudio,
+  ExportFormat.huggingFace => l.fmt_huggingFace,
 };
 
 String exportFormatDescription(AppLocalizations l, ExportFormat f) => switch (f) {
@@ -52,6 +58,10 @@ String exportFormatDescription(AppLocalizations l, ExportFormat f) => switch (f)
   ExportFormat.maskPng => l.fmt_maskPng_desc,
   ExportFormat.coco => l.fmt_coco_desc,
   ExportFormat.yolo => l.fmt_yolo_desc,
+  ExportFormat.vocXml => l.fmt_vocXml_desc,
+  ExportFormat.conll => l.fmt_conll_desc,
+  ExportFormat.labelStudio => l.fmt_labelStudio_desc,
+  ExportFormat.huggingFace => l.fmt_huggingFace_desc,
 };
 
 class ExportDialog extends ConsumerStatefulWidget {
@@ -93,7 +103,10 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
     _labeledOnly = prefs.exportLabeledOnly;
   }
 
-  bool get _producesZip => _selected.length > 1 || _includeData || _selected.any((f) => f.embedsData || f == ExportFormat.maskPng || f == ExportFormat.yolo);
+  bool get _producesZip =>
+      _selected.length > 1 ||
+      _includeData ||
+      _selected.any((f) => f.embedsData || f == ExportFormat.maskPng || f == ExportFormat.yolo || f == ExportFormat.vocXml);
 
   Future<void> _export() async {
     final l = context.l10n;
@@ -126,15 +139,143 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
     }
   }
 
+  /// 미리보기용 라벨(한 번만 읽음)
+  late final Future<Map<String, LabelModel>> _labels = ref.read(labelUseCasesProvider).loadMap(widget.project.id);
+  final Map<ExportFormat, Future<ExportPreview>> _previews = {};
+
+  /// 오른쪽(좁으면 아래)에 미리 보여 줄 형식
+  late ExportFormat _focused = _selected.first;
+
+  Future<ExportPreview> _previewOf(ExportFormat f) => _previews[f] ??= () async {
+    final labels = await _labels;
+    return buildExportPreview(_project, labels, f, ref.read(storageHelperProvider).readDataBytes);
+  }();
+
+  void _toggle(ExportFormat f, bool? on) => setState(() {
+    on == true ? _selected.add(f) : _selected.remove(f);
+    _focused = f;
+  });
+
+  Widget _formatList(AppLocalizations l, ThemeData theme) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final f in _available)
+        CheckboxListTile(
+          key: ValueKey('fmt-${f.name}'),
+          contentPadding: const EdgeInsets.only(left: 4, right: 8),
+          dense: true,
+          visualDensity: VisualDensity.compact,
+          controlAffinity: ListTileControlAffinity.leading,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          selected: f == _focused,
+          selectedTileColor: theme.colorScheme.secondaryContainer.withValues(alpha: 0.5),
+          value: _selected.contains(f),
+          onChanged: _busy ? null : (v) => _toggle(f, v),
+          title: Text(exportFormatName(l, f), style: theme.textTheme.bodyMedium?.copyWith(fontWeight: f == _focused ? FontWeight.w600 : null)),
+        ),
+    ],
+  );
+
+  List<Widget> _options(AppLocalizations l, ThemeData theme, TextStyle? muted) => [
+    Text(l.export_options, style: theme.textTheme.titleSmall),
+    SwitchListTile(
+      key: const ValueKey('opt-labeled-only'),
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+      title: Text(l.export_labeledOnly),
+      value: _labeledOnly || _approvedOnly,
+      onChanged: _busy || _approvedOnly ? null : (v) => setState(() => _labeledOnly = v),
+    ),
+    if (_project.review.count(ReviewStatus.approved) > 0)
+      SwitchListTile(
+        key: const ValueKey('opt-approved-only'),
+        contentPadding: EdgeInsets.zero,
+        dense: true,
+        title: Text(l.export_approvedOnly),
+        subtitle: Text(l.export_approvedOnlyHint(_project.review.count(ReviewStatus.approved))),
+        value: _approvedOnly,
+        onChanged: _busy ? null : (v) => setState(() => _approvedOnly = v),
+      ),
+    if (ref.watch(openDisputesProvider(widget.project.id)).isNotEmpty)
+      SwitchListTile(
+        key: const ValueKey('opt-exclude-disputed'),
+        contentPadding: EdgeInsets.zero,
+        dense: true,
+        title: Text(l.export_excludeDisputed(ref.watch(openDisputesProvider(widget.project.id)).length)),
+        subtitle: Text(l.export_excludeDisputedHint),
+        value: _excludeDisputed,
+        onChanged: _busy ? null : (v) => setState(() => _excludeDisputed = v),
+      ),
+    SwitchListTile(
+      key: const ValueKey('opt-include-data'),
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+      title: Text(l.export_includeData),
+      subtitle: Text(l.export_includeDataHint),
+      value: _includeData,
+      onChanged: _busy ? null : (v) => setState(() => _includeData = v),
+    ),
+    const SizedBox(height: 8),
+    _note(theme, _producesZip ? Icons.folder_zip_outlined : Icons.insert_drive_file_outlined, _producesZip ? l.export_resultZip : l.export_resultSingle, muted),
+    if (kIsWeb) ...[const SizedBox(height: 4), _note(theme, Icons.lock_outline, l.export_browserNote, muted)],
+  ];
+
+  Widget _note(ThemeData theme, IconData icon, String text, TextStyle? muted) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Icon(icon, size: 18, color: theme.colorScheme.onSurfaceVariant),
+      const SizedBox(width: 8),
+      Expanded(child: Text(text, style: muted)),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final size = MediaQuery.sizeOf(context);
+    final wide = size.width >= 760;
+    final preview = ExportPreviewPanel(
+      key: ValueKey('preview-${_focused.name}'),
+      title: exportFormatName(l, _focused),
+      description: exportFormatDescription(l, _focused),
+      preview: _previewOf(_focused),
+    );
 
-    return AlertDialog(
-      title: Text(l.export_title),
-      content: SizedBox(
+    final Widget content;
+    if (wide) {
+      content = SizedBox(
+        width: 860,
+        height: (size.height * 0.72).clamp(360.0, 600.0),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SizedBox(
+              width: 290,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(l.export_formats, style: theme.textTheme.titleSmall),
+                    const SizedBox(height: 2),
+                    Text(l.export_formatsHint, style: muted),
+                    const SizedBox(height: 6),
+                    _formatList(l, theme),
+                    const Divider(height: 24),
+                    ..._options(l, theme, muted),
+                  ],
+                ),
+              ),
+            ),
+            const VerticalDivider(width: 32),
+            Expanded(child: preview),
+          ],
+        ),
+      );
+    } else {
+      content = SizedBox(
         width: 480,
         child: SingleChildScrollView(
           child: Column(
@@ -144,78 +285,22 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
               Text(l.export_formats, style: theme.textTheme.titleSmall),
               const SizedBox(height: 2),
               Text(l.export_formatsHint, style: muted),
-              const SizedBox(height: 4),
-              for (final f in _available)
-                CheckboxListTile(
-                  key: ValueKey('fmt-${f.name}'),
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  value: _selected.contains(f),
-                  onChanged: _busy ? null : (v) => setState(() => v == true ? _selected.add(f) : _selected.remove(f)),
-                  title: Text(exportFormatName(l, f)),
-                  subtitle: Text(exportFormatDescription(l, f)),
-                ),
+              const SizedBox(height: 6),
+              _formatList(l, theme),
+              const SizedBox(height: 10),
+              SizedBox(height: 260, child: preview),
               const Divider(height: 24),
-              Text(l.export_options, style: theme.textTheme.titleSmall),
-              SwitchListTile(
-                key: const ValueKey('opt-labeled-only'),
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(l.export_labeledOnly),
-                value: _labeledOnly || _approvedOnly,
-                onChanged: _busy || _approvedOnly ? null : (v) => setState(() => _labeledOnly = v),
-              ),
-              if (_project.review.count(ReviewStatus.approved) > 0)
-                SwitchListTile(
-                  key: const ValueKey('opt-approved-only'),
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  title: Text(l.export_approvedOnly),
-                  subtitle: Text(l.export_approvedOnlyHint(_project.review.count(ReviewStatus.approved))),
-                  value: _approvedOnly,
-                  onChanged: _busy ? null : (v) => setState(() => _approvedOnly = v),
-                ),
-              if (ref.watch(openDisputesProvider(widget.project.id)).isNotEmpty)
-                SwitchListTile(
-                  key: const ValueKey('opt-exclude-disputed'),
-                  contentPadding: EdgeInsets.zero,
-                  dense: true,
-                  title: Text(l.export_excludeDisputed(ref.watch(openDisputesProvider(widget.project.id)).length)),
-                  subtitle: Text(l.export_excludeDisputedHint),
-                  value: _excludeDisputed,
-                  onChanged: _busy ? null : (v) => setState(() => _excludeDisputed = v),
-                ),
-              SwitchListTile(
-                key: const ValueKey('opt-include-data'),
-                contentPadding: EdgeInsets.zero,
-                dense: true,
-                title: Text(l.export_includeData),
-                subtitle: Text(l.export_includeDataHint),
-                value: _includeData,
-                onChanged: _busy ? null : (v) => setState(() => _includeData = v),
-              ),
-              const SizedBox(height: 8),
-              Row(
-                children: [
-                  Icon(_producesZip ? Icons.folder_zip_outlined : Icons.insert_drive_file_outlined, size: 18, color: theme.colorScheme.onSurfaceVariant),
-                  const SizedBox(width: 8),
-                  Expanded(child: Text(_producesZip ? l.export_resultZip : l.export_resultSingle, style: muted)),
-                ],
-              ),
-              if (kIsWeb) ...[
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Icon(Icons.lock_outline, size: 18, color: theme.colorScheme.onSurfaceVariant),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(l.export_browserNote, style: muted)),
-                  ],
-                ),
-              ],
+              ..._options(l, theme, muted),
             ],
           ),
         ),
-      ),
+      );
+    }
+
+    return AlertDialog(
+      title: Text(l.export_title),
+      insetPadding: EdgeInsets.symmetric(horizontal: wide ? 40 : 16, vertical: 24),
+      content: content,
       actions: [
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(l.common_cancel)),
         FilledButton.icon(

@@ -217,7 +217,7 @@
     },
     "projectTile_more": "More actions",
     "projectTile_exportHint": "COCO, YOLO and other training formats",
-    "projectTile_downloadHint": "A project file you can import on another device",
+    "projectTile_downloadHint": "Settings and labels in one file, to import on another device",
     "projectTile_progress": "{complete} / {total} done",
     "@projectTile_progress": {
         "placeholders": {
@@ -292,8 +292,6 @@
             }
         }
     },
-    "labeling_tip": "Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.",
-    "labeling_tipTouch": "Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.",
     "common_gotIt": "Got it",
     "export_title": "Export labels",
     "export_formats": "Formats",
@@ -405,7 +403,7 @@
     "fmt_yolo": "YOLO",
     "fmt_yolo_desc": "One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.",
     "bbox_boxes": "Boxes",
-    "bbox_hint": "Drag to draw · click a box to select · drag a corner to resize",
+    "bbox_hint": "Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move",
     "bbox_noBoxes": "No boxes yet. Drag on the image to draw one.",
     "bbox_clear": "Clear boxes",
     "bbox_clearConfirm": "Remove every box on this item?",
@@ -542,10 +540,10 @@
     "agent_activityEmpty": "Nothing yet.",
     "agent_clear": "Clear",
     "data_dropHere": "Drop to add data",
-    "data_dropHint": "You can also drag files or a folder here.",
-    "predict_import": "Import predictions",
-    "predict_formats": "labels from another model (JSON, JSONL, CSV, COCO), matched by file name",
-    "predict_found": "Predictions that match your data: {count}",
+    "data_dropHint": "You can also drag files, a folder or a ZIP here.",
+    "predict_import": "Import labels",
+    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
+    "predict_found": "Labels that match your data: {count}",
     "@predict_found": {
         "placeholders": {
             "count": {
@@ -2109,5 +2107,124 @@
     },
     "driveBackup_webOnly": "Google Drive backup is available on the web.",
     "projectTile_drive": "Google Drive backup",
-    "projectTile_driveHint": "Move data files between your devices"
+    "projectTile_driveHint": "Move data files between your devices",
+    "fmt_vocXml": "Pascal VOC XML",
+    "fmt_vocXml_desc": "One XML per image in Annotations/ (pixel boxes). Works with TensorFlow, MMDetection and most detection tools.",
+    "fmt_conll": "CoNLL (BIO)",
+    "fmt_conll_desc": "One token per line with a B-/I-/O tag, blank line between sentences. For NER training.",
+    "fmt_labelStudio": "Label Studio JSON",
+    "fmt_labelStudio_desc": "Task list Label Studio can import, to continue in another labeling tool.",
+    "fmt_huggingFace": "Hugging Face dataset",
+    "fmt_huggingFace_desc": "Files + metadata.jsonl for datasets.load_dataset(\"imagefolder\"); tokens and ner_tags for text spans.",
+    "prediction_asConfirmed": "Save as confirmed labels",
+    "predict_newClasses": "{count, plural, =1{1 class is new to this project} other{{count} classes are new to this project}}",
+    "@predict_newClasses": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_addClasses": "Add them to the project classes",
+    "predict_skipNewClass": "{count, plural, =1{1 item using them will be skipped} other{{count} items using them will be skipped}}",
+    "@predict_skipNewClass": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_confirmedKept": "Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.",
+    "export_preview": "Preview",
+    "export_previewEmpty": "No labels yet — this is what an empty export looks like.",
+    "export_previewFailed": "Couldn't build a preview.",
+    "export_previewMoreFiles": "{count, plural, =1{and 1 more file} other{and {count} more files}}",
+    "@export_previewMoreFiles": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "common_showAllCount": "Show all ({count})",
+    "@common_showAllCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "common_collapse": "Show less",
+    "projectImport_withLabels": "Imported {name} with {count} labels.",
+    "@projectImport_withLabels": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "bbox_classForNew": "New box",
+    "bbox_classForSelected": "This box",
+    "bbox_nextBox": "Next box (Tab)",
+    "bbox_duplicate": "Duplicate",
+    "bbox_zoomToBox": "Zoom to box",
+    "bbox_reviewDone": "You have gone through every box",
+    "shortcut_nudgeBox": "Nudge the selected box (Shift: larger steps)",
+    "shortcut_cycleBoxes": "Step through boxes, zoomed in",
+    "guide_title": "How to label",
+    "guide_open": "Show me how",
+    "guide_banner": "New to {kind} labeling? Take the one-minute tour",
+    "guide_next": "Next",
+    "guide_prev": "Back",
+    "guide_done": "Start labeling",
+    "guide_skip": "Skip",
+    "guide_sampleClasses": "car,person,light",
+    "guide_box1_t": "Drag to draw",
+    "guide_box1_b": "Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.",
+    "guide_box2_t": "Fix the class right away",
+    "guide_box2_b": "Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.",
+    "guide_box3_t": "Tap to select, then adjust",
+    "guide_box3_b": "Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.",
+    "guide_box4_t": "Picking overlapping boxes",
+    "guide_box4_b": "Tapping where boxes overlap selects the smallest one first. Tap the same spot again to cycle through them.",
+    "guide_box5_t": "Check them one by one",
+    "guide_box5_b": "“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.",
+    "guide_zoom_t": "Zoom in for precision",
+    "guide_zoom_bTouch": "Pinch with two fingers to zoom and pan. While you draw or resize, a magnifier shows what is under your finger. Long-press for the quick menu.",
+    "guide_zoom_bDesktop": "Scroll to zoom and drag with the wheel pressed to pan (pinch on a trackpad). Right-click for the quick menu.",
+    "guide_nav_t": "On to the next item",
+    "guide_nav_bTouch": "Use “Next” at the bottom. Tap the counter in the middle to open the full item list. Everything saves automatically.",
+    "guide_nav_bDesktop": "Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.",
+    "guide_poly1_t": "Click points to outline",
+    "guide_poly1_b": "Tap along the outline of the object. Tap the first point again to close the shape.",
+    "guide_poly2_t": "Adjust points and shapes",
+    "guide_poly2_b": "Tap a shape to select it, then drag a point to move it, or drag inside to move the whole shape.",
+    "guide_point1_t": "Place named points in order",
+    "guide_point1_b": "Pick a point name and tap the image. The next empty point is picked for you.",
+    "guide_point2_t": "Move a point",
+    "guide_point2_b": "Drag a placed point to move it. Points that are hidden can be marked as occluded.",
+    "guide_mask1_t": "Paint with the brush",
+    "guide_mask1_b": "Pick a class and paint over the object. Use the eraser for any spill.",
+    "guide_mask2_t": "Fill and edge tracing",
+    "guide_mask2_b": "Fill paints the similar region you tap in one go. Edge tracing snaps to the boundary as you place points and fills the inside.",
+    "guide_cls1_t": "Pick a class",
+    "guide_cls1_b": "Tap the matching class and you move on to the next item (you can turn this off in settings).",
+    "guide_text1_t": "Drag across words",
+    "guide_text1_b": "Drag across words in the text, then tap a class.",
+    "guide_text2_t": "Edit a span",
+    "guide_text2_b": "Tap a marked span to select it. Tap another class to change it, or delete it.",
+    "guide_series1_t": "Drag a range on the chart",
+    "guide_series1_b": "Pick a class and drag across the chart to mark a range.",
+    "guide_series2_t": "Edit a range",
+    "guide_series2_b": "Tap a marked range to select it. Tap another class to change it, or delete it.",
+    "@guide_banner": {
+        "placeholders": {
+            "kind": {
+                "type": "String"
+            }
+        }
+    }
 }

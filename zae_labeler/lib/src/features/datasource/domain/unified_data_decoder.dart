@@ -9,12 +9,14 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 
+import 'image_compat.dart';
+
 /// 파일 이름·MIME으로 데이터 종류를 추정합니다.
 FileType inferFileType(DataInfo info) {
   final mime = (info.mimeType ?? '').toLowerCase();
   final ext = p.extension(info.fileName).toLowerCase();
-  if (mime.startsWith('image/') || const ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp'].contains(ext)) return FileType.image;
-  if (mime == 'text/csv' || ext == '.csv') return FileType.series;
+  if (mime.startsWith('image/') || const ['.png', '.jpg', '.jpeg', '.webp', '.gif', '.bmp', '.avif', '.tif', '.tiff'].contains(ext)) return FileType.image;
+  if (mime == 'text/csv' || mime == 'text/tab-separated-values' || ext == '.csv' || ext == '.tsv') return FileType.series;
   if (mime.contains('json') || ext == '.json') return FileType.object;
   if (mime == 'text/plain' || mime == 'text/markdown' || const ['.txt', '.md', '.text'].contains(ext)) return FileType.text;
   return FileType.unsupported;
@@ -42,7 +44,7 @@ Uint8List? inlineBytesOf(DataInfo info) {
 UnifiedData decodeUnifiedData(DataInfo info, Uint8List bytes) {
   switch (inferFileType(info)) {
     case FileType.image:
-      return UnifiedData(dataInfo: info, fileType: FileType.image, imageBase64: base64Encode(bytes));
+      return UnifiedData(dataInfo: info, fileType: FileType.image, imageBase64: base64Encode(displayableImageBytes(bytes)));
     case FileType.series:
       return UnifiedData(dataInfo: info, fileType: FileType.series, seriesData: parseCsvToSeries(utf8.decode(bytes, allowMalformed: true)));
     case FileType.object:
@@ -80,7 +82,7 @@ String decodeText(Uint8List bytes) {
 /// 숫자만 뽑아 한 줄 시계열로 만듭니다(줄바꿈·쉼표 구분).
 List<double> parseCsvToSeries(String text) => text
     .split(RegExp(r'[\r\n]+'))
-    .expand((line) => line.split(','))
+    .expand((line) => line.split(RegExp(r'[,\t]')))
     .map((s) => s.trim())
     .where((s) => s.isNotEmpty)
     .map(double.tryParse)

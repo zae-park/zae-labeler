@@ -25,6 +25,7 @@ import '../features/auth/application/session_policy.dart';
 import '../features/cloud/application/cloud_sync_provider.dart';
 import '../shared/ui/widgets/dev_build_badge.dart';
 import '../shared/ui/theme/app_theme.dart';
+import '../shared/text/keep_words_l10n.dart';
 
 class ZaeLabeler extends StatefulWidget {
   final Locale systemLocale;
@@ -61,7 +62,7 @@ class _ZaeLabelerState extends State<ZaeLabeler> {
             darkTheme: AppTheme.dark(),
             locale: widget.systemLocale,
             supportedLocales: [for (final code in supportedLanguageCodes) Locale(code)],
-            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+            localizationsDelegates: const [KeepWordsLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
             home: _StartFailed(
               error: snap.error!,
               onRetry: () => setState(() => _boot = bootstrap(systemLocale: widget.systemLocale)),
@@ -102,7 +103,7 @@ class _App extends ConsumerWidget {
       locale: locale,
       supportedLocales: [for (final code in supportedLanguageCodes) Locale(code)],
       localizationsDelegates: const [
-        AppLocalizations.delegate,
+        KeepWordsLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
