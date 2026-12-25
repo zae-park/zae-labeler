@@ -24,6 +24,7 @@ import '../features/settings/application/theme_mode_provider.dart';
 import '../features/auth/application/session_policy.dart';
 import '../features/cloud/application/cloud_sync_provider.dart';
 import '../shared/ui/widgets/dev_build_badge.dart';
+import '../shared/ui/widgets/font_warmup.dart';
 import '../shared/ui/theme/app_theme.dart';
 import '../shared/text/keep_words_l10n.dart';
 
@@ -97,7 +98,7 @@ class _App extends ConsumerWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
-      builder: (context, child) => DevBuildBadge(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => FontWarmup(child: DevBuildBadge(child: child ?? const SizedBox.shrink())),
 
       // 🌐 로케일
       locale: locale,

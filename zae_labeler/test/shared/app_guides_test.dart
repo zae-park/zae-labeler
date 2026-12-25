@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart';
 import 'package:zae_labeler/src/features/cloud/presentation/collab_guide.dart';
+import 'package:zae_labeler/src/features/label/presentation/widgets/guide/labeling_guide.dart';
 import 'package:zae_labeler/src/features/project/presentation/widgets/project_guide.dart';
 import 'package:zae_labeler/src/features/review/presentation/review_guide.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
@@ -61,6 +63,31 @@ void main() {
           }
         }
         expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  // 새로 넣은 언어: 글이 길거나(스페인어·힌디어) 글꼴이 달라도(일본어·중국어) 안내 창이 넘치지 않는지.
+  final all = <String, _Steps>{...guides, 'box': (l) => guideStepsFor(LabelKind.box, l), 'mask': (l) => guideStepsFor(LabelKind.mask, l)};
+  for (final lang in const ['ja', 'zh', 'es', 'hi']) {
+    for (final touch in [true, false]) {
+      testWidgets('$lang: 모든 안내가 ${touch ? '휴대폰' : '데스크톱'}에서 넘치지 않는다', (tester) async {
+        final locale = Locale(lang);
+        final l = await AppLocalizations.delegate.load(locale);
+        for (final MapEntry(key: name, value: steps) in all.entries) {
+          await _pump(tester, steps, touch: touch, locale: locale, size: touch ? const Size(360, 640) : const Size(1000, 800));
+          final list = steps(l);
+          for (var i = 0; i < list.length; i++) {
+            expect(find.text(list[i].title), findsOneWidget, reason: '$lang $name ${i + 1}');
+            await tester.pump(const Duration(milliseconds: 600));
+            if (i < list.length - 1) {
+              await tester.tap(find.byKey(const Key('guide-next')));
+              await tester.pump();
+              await tester.pump(const Duration(milliseconds: 400));
+            }
+          }
+          expect(tester.takeException(), isNull, reason: '$lang $name');
+        }
       });
     }
   }
