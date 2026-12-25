@@ -10,3 +10,5 @@ export 'presentation/drive_import_dialog.dart' show driveProblemText, showDriveI
 export 'data/adaptive_unified_data_loader.dart' show AdaptiveUnifiedDataLoader;
 export 'domain/unified_data_decoder.dart' show decodeText, inlineBytesOf;
 export 'data/unified_data_service.dart' show UnifiedDataService;
+export 'domain/image_compat.dart' show displayableImageBytes, isTiff, tiffSizeOf;
+export 'domain/zip_entries.dart' show ZipEntry, expandZip, isZipName;

@@ -4,9 +4,10 @@ import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
+import '../domain/app_language.dart';
 
 /// 앱이 지원하는 언어.
-const supportedLanguageCodes = ['en', 'ko'];
+final supportedLanguageCodes = [for (final l in appLanguages) l.code];
 
 /// 앱 언어 상태.
 /// - 초기값: 저장된 언어 → 시스템 언어(지원하는 경우) → 'en'

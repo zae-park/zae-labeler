@@ -157,7 +157,7 @@ class Project {
     };
 
     if (includeLabels) {
-      map['label'] = labels.map((e) => LabelModelConverter.toJson(e)).toList();
+      map['label'] = labels.map(LabelModelConverter.wrap).toList();
     }
     return map;
   }

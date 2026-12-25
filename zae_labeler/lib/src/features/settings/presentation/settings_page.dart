@@ -17,13 +17,10 @@ import '../application/theme_mode_provider.dart';
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
 
-  static const _languageNames = {'en': 'English', 'ko': '한국어'};
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final auth = ref.watch(authProvider);
-    final locale = ref.watch(localeProvider);
     final themeMode = ref.watch(themeModeProvider);
     final aiSettings = ref.watch(autoLabelSettingsProvider);
 
@@ -48,16 +45,7 @@ class SettingsPage extends ConsumerWidget {
               _Section(l.sync_title),
               const SyncSettingsSection(),
               _Section(l.settings_appearance),
-              ListTile(
-                leading: const Icon(Icons.language_rounded),
-                title: Text(l.settings_language),
-                trailing: SegmentedButton<String>(
-                  showSelectedIcon: false,
-                  segments: [for (final code in supportedLanguageCodes) ButtonSegment(value: code, label: Text(_languageNames[code] ?? code))],
-                  selected: {locale.languageCode},
-                  onSelectionChanged: (s) => ref.read(localeProvider.notifier).changeLocale(s.first),
-                ),
-              ),
+              const LanguageTile(),
               ListTile(
                 leading: const Icon(Icons.brightness_6_outlined),
                 title: Text(l.appbar_theme),

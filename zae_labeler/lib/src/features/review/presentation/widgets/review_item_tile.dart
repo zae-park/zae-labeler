@@ -7,6 +7,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../label/label.dart';
+import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../project/project.dart';
@@ -38,6 +39,13 @@ class ReviewItemTile extends ConsumerWidget {
     this.swipeActions = false,
   });
 
+  /// 썸네일로 보여 줄 데이터(이미지 항목만). 교차 분류처럼 짝을 이룬 항목은 번호만.
+  DataInfo? _dataOf(ReviewItem item) {
+    if (project.mode == LabelingMode.crossClassification) return null;
+    final info = project.dataInfos.where((d) => d.id == item.id).firstOrNull;
+    return info != null && isImageData(info) ? info : null;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
@@ -57,19 +65,26 @@ class ReviewItemTile extends ConsumerWidget {
       onTap: onOpen,
       selected: highlighted,
       selectedTileColor: theme.colorScheme.secondaryContainer.withValues(alpha: 0.6),
-      leading: SizedBox(
-        width: 44,
-        child: Row(
-          children: [
-            Container(
-              width: 4,
-              height: 32,
-              decoration: BoxDecoration(color: statusColor, borderRadius: BorderRadius.circular(2)),
+      leading: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 4,
+            height: 32,
+            decoration: BoxDecoration(color: statusColor, borderRadius: BorderRadius.circular(2)),
+          ),
+          const SizedBox(width: 8),
+          if (_dataOf(item) case final info?)
+            Tooltip(
+              message: '${item.index + 1}',
+              child: LabelThumbnail(key: ValueKey('review-thumb-${item.id}'), info: info, label: item.label, classes: project.classes, size: 48),
+            )
+          else
+            SizedBox(
+              width: 32,
+              child: Text('${item.index + 1}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             ),
-            const SizedBox(width: 8),
-            Text('${item.index + 1}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          ],
-        ),
+        ],
       ),
       title: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis),
       subtitle: Column(

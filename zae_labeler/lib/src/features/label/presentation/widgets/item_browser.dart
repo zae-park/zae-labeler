@@ -14,6 +14,8 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../cloud/cloud.dart';
 import '../../../review/review.dart';
+import '../../application/export/image_codec.dart' show imageSizeOf;
+import 'label_thumbnail.dart' show LabelOverlayPainter;
 
 /// 항목 찾기 필터
 enum ItemFilter { all, mine, incomplete, warning, complete, conflict }
@@ -332,11 +334,16 @@ class _ItemBrowserState extends State<ItemBrowser> {
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
           loader: vm.dataManager.thumbnails,
+          label: _labelAt(i),
+          classes: vm.project.classes,
           onTap: () => widget.onSelect(i),
         );
       },
     );
   }
+
+  /// 썸네일에 겹칠 저장된 라벨(이미지 항목만)
+  LabelModel? _labelAt(int i) => vm.thumbnailInfoAt(i) == null ? null : vm.savedLabelOf(vm.dataManager.dataInfos[i].id);
 
   Widget _buildGrid(List<int> results, int columns, ScrollController controller) {
     return GridView.builder(
@@ -356,6 +363,8 @@ class _ItemBrowserState extends State<ItemBrowser> {
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
           loader: vm.dataManager.thumbnails,
+          label: _labelAt(i),
+          classes: vm.project.classes,
           onTap: () => widget.onSelect(i),
         );
       },
@@ -380,6 +389,8 @@ class _ItemRow extends StatelessWidget {
   final bool current;
   final DataInfo? thumbnail;
   final ThumbnailLoader loader;
+  final LabelModel? label;
+  final List<String> classes;
   final VoidCallback onTap;
 
   const _ItemRow({
@@ -391,6 +402,8 @@ class _ItemRow extends StatelessWidget {
     required this.current,
     required this.thumbnail,
     required this.loader,
+    this.label,
+    this.classes = const [],
     required this.onTap,
   });
 
@@ -420,7 +433,7 @@ class _ItemRow extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6),
                   child: SizedBox.square(
                     dimension: 44,
-                    child: ItemThumbnail(info: thumbnail!, loader: loader),
+                    child: ItemThumbnail(info: thumbnail!, loader: loader, label: label, classes: classes),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -451,6 +464,8 @@ class _ItemTile extends StatelessWidget {
   final bool current;
   final DataInfo? thumbnail;
   final ThumbnailLoader loader;
+  final LabelModel? label;
+  final List<String> classes;
   final VoidCallback onTap;
 
   const _ItemTile({
@@ -462,6 +477,8 @@ class _ItemTile extends StatelessWidget {
     required this.current,
     required this.thumbnail,
     required this.loader,
+    this.label,
+    this.classes = const [],
     required this.onTap,
   });
 
@@ -485,7 +502,10 @@ class _ItemTile extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if (thumbnail != null) ItemThumbnail(info: thumbnail!, loader: loader) else const Icon(Icons.description_outlined),
+                if (thumbnail != null)
+                  ItemThumbnail(info: thumbnail!, loader: loader, label: label, classes: classes)
+                else
+                  const Icon(Icons.description_outlined),
                 Positioned(
                   left: 0,
                   bottom: 0,
@@ -522,7 +542,10 @@ class ItemThumbnail extends StatefulWidget {
   final DataInfo info;
   final ThumbnailLoader loader;
 
-  const ItemThumbnail({super.key, required this.info, required this.loader});
+  final LabelModel? label;
+  final List<String> classes;
+
+  const ItemThumbnail({super.key, required this.info, required this.loader, this.label, this.classes = const []});
 
   @override
   State<ItemThumbnail> createState() => _ItemThumbnailState();
@@ -579,7 +602,28 @@ class _ItemThumbnailState extends State<ItemThumbnail> {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final bytes = _bytes;
-    if (bytes != null) return Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true, filterQuality: FilterQuality.medium);
+    if (bytes != null) {
+      final image = Image.memory(bytes, fit: BoxFit.cover, gaplessPlayback: true, filterQuality: FilterQuality.medium);
+      final label = widget.label;
+      final px = label == null ? null : imageSizeOf(bytes);
+      if (label == null || px == null) return image;
+      // 라벨을 겹칠 때는 그림 픽셀 크기 그대로 겹친 뒤 칸에 맞춰 잘라 좌표가 어긋나지 않게 합니다.
+      return FittedBox(
+        fit: BoxFit.cover,
+        clipBehavior: Clip.hardEdge,
+        child: SizedBox(
+          width: px.$1.toDouble(),
+          height: px.$2.toDouble(),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.memory(bytes, fit: BoxFit.fill, gaplessPlayback: true, filterQuality: FilterQuality.medium),
+              CustomPaint(painter: LabelOverlayPainter(label, widget.classes)),
+            ],
+          ),
+        ),
+      );
+    }
     return ColoredBox(
       color: scheme.surfaceContainerHighest,
       child: Icon(_failed ? Icons.broken_image_outlined : Icons.image_outlined, size: 20, color: scheme.onSurfaceVariant),

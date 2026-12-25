@@ -7,7 +7,7 @@ class UserPreferenceService {
   static const _keyOnboardingSeen = 'has_seen_onboarding';
   static const _keyAutoAdvance = 'labeling_auto_advance';
   static const _keyGuestMode = 'guest_mode';
-  static const _keyLabelingTipSeen = 'labeling_tip_seen';
+  static const _keyLabelingGuideSeen = 'labeling_guide_seen';
 
   final SharedPreferences _prefs;
 
@@ -37,10 +37,10 @@ class UserPreferenceService {
 
   Future<void> setGuestMode(bool enabled) => _prefs.setBool(_keyGuestMode, enabled);
 
-  /// 라벨링 화면의 첫 사용 팁을 닫았는지
-  bool get labelingTipSeen => _prefs.getBool(_keyLabelingTipSeen) ?? false;
+  /// 사용법 안내 띠를 닫은(또는 안내를 본) 라벨링 종류 이름들
+  Set<String> get labelingGuideSeen => {...?_prefs.getStringList(_keyLabelingGuideSeen)};
 
-  Future<void> setLabelingTipSeen() => _prefs.setBool(_keyLabelingTipSeen, true);
+  Future<void> setLabelingGuideSeen(Set<String> kinds) => _prefs.setStringList(_keyLabelingGuideSeen, kinds.toList()..sort());
 
   /// 모드별로 마지막에 고른 내보내기 형식(이름 목록). 없으면 null.
   List<String>? exportFormats(String mode) => _prefs.getStringList('export_formats:$mode');

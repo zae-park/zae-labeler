@@ -204,6 +204,15 @@ void main() {
       return c;
     }
 
+    testWidgets('사용법(?) 버튼이 새 프로젝트 안내를 연다', (tester) async {
+      await pump(tester, null);
+      await tester.tap(find.byKey(const Key('guide-button')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
+      expect(find.text('Name and labeling type'), findsOneWidget);
+    });
+
     testWidgets('새 프로젝트: 이름·모드 → 데이터 → 클래스(Enter·붙여넣기) → 만들기', (tester) async {
       await pump(tester, null);
       expect(find.text('Create New Project'), findsOneWidget);
@@ -323,6 +332,18 @@ void main() {
       expect(find.byType(ConfigureProjectPage), findsNothing);
       expect(storage.projects.single.name, 'Renamed');
       await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('클래스가 많으면 앞의 8개만 보이고 모두 보기로 펼친다', (tester) async {
+      final many = _existing().copyWith(classes: [for (var i = 0; i < 14; i++) 'k$i']);
+      storage.projects = [many];
+      await pump(tester, many);
+      expect(find.byKey(const ValueKey('class-k7')), findsOneWidget);
+      expect(find.byKey(const ValueKey('class-k8')), findsNothing);
+      await tester.ensureVisible(find.byKey(const ValueKey('classes-toggle')));
+      await tester.tap(find.byKey(const ValueKey('classes-toggle')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('class-k13')), findsOneWidget);
     });
 
     testWidgets('기존 프로젝트: 데이터 모두 삭제는 확인 후', (tester) async {

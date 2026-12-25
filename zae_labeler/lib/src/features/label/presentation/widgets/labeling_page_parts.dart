@@ -14,29 +14,41 @@ import '../../../project/project.dart';
 import '../../../review/review.dart';
 import '../../../settings/settings.dart';
 import '../../application/view_models/labeling_view_model.dart';
+import 'guide/labeling_guide.dart' show showLabelingGuide;
 import 'quick_menu.dart' show isTouchPlatform;
 
-/// 처음 라벨링할 때만 보이는 팁(키보드는 단축키, 터치는 버튼 안내). 닫으면 다시 보이지 않습니다.
+/// 그 라벨링 종류를 처음 쓸 때만 보이는 띠: "사용법 보기"로 안내를 열거나 닫습니다. 둘 중 하나를 하면 다시 보이지 않습니다.
 class LabelingFirstUseTip extends ConsumerWidget {
-  const LabelingFirstUseTip({super.key});
+  final LabelKind kind;
+  const LabelingFirstUseTip({super.key, required this.kind});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (ref.watch(labelingTipSeenProvider)) return const SizedBox.shrink();
+    if (ref.watch(labelingGuideSeenProvider).contains(kind.name)) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    void seen() => ref.read(labelingGuideSeenProvider.notifier).markSeen(kind.name);
     return Material(
+      key: const Key('guide-banner'),
       color: Color.alphaBlend(scheme.primaryContainer.withValues(alpha: 0.6), scheme.surface),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
         child: Row(
           children: [
-            Icon(Icons.lightbulb_outline, color: scheme.onSecondaryContainer),
+            Icon(Icons.school_outlined, color: scheme.onSecondaryContainer),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(isTouchPlatform(context) ? loc.labeling_tipTouch : loc.labeling_tip, style: TextStyle(color: scheme.onSecondaryContainer)),
+              child: Text(loc.guide_banner(kindLabel(loc, kind)), style: TextStyle(color: scheme.onSecondaryContainer)),
             ),
-            TextButton(onPressed: () => ref.read(labelingTipSeenProvider.notifier).dismiss(), child: Text(loc.common_gotIt)),
+            FilledButton.tonal(
+              key: const Key('guide-banner-open'),
+              onPressed: () {
+                seen();
+                showLabelingGuide(context, kind);
+              },
+              child: Text(loc.guide_open),
+            ),
+            IconButton(tooltip: loc.common_close, icon: const Icon(Icons.close_rounded), onPressed: seen),
           ],
         ),
       ),
@@ -105,50 +117,49 @@ class LabelingTaskHeader extends StatelessWidget {
       LabelStatus.warning => (colors.warning, Icons.error_outline_rounded, l.status_warning),
       LabelStatus.incomplete => (scheme.onSurfaceVariant, Icons.radio_button_unchecked_rounded, l.status_incomplete),
     };
+    // 한 줄로 짧게: 종류·고르는 법·상태. 항목마다 같은 내용이라 공간을 적게 씁니다.
     return Container(
       key: const Key('task-header'),
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [scheme.primaryContainer.withValues(alpha: 0.7), scheme.primaryContainer.withValues(alpha: 0.25)],
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
+      child: Row(
         children: [
-          Row(
-            children: [
-              ModeIconBox(mode: mode, size: 34),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(kindLabel(l, t.kind), style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
-              ),
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 200),
-                child: Container(
-                  key: ValueKey(status),
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(icon, size: 14, color: c),
-                      const SizedBox(width: 4),
-                      Text(
-                        text,
-                        style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
+          ModeIconBox(mode: mode, size: 28),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(kindLabel(l, t.kind), style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
+                Text(
+                  hint,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
-          const SizedBox(height: 10),
-          Text(hint, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant, height: 1.4)),
+          const SizedBox(width: 6),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: Container(
+              key: ValueKey(status),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 14, color: c),
+                  const SizedBox(width: 4),
+                  Text(
+                    text,
+                    style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );

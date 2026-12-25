@@ -16,7 +16,7 @@ import 'data_info_picker_interface.dart';
 class PlatformDataInfoPicker implements DataInfoPicker {
   PlatformDataInfoPicker();
 
-  static const _allowExts = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'json', 'txt', 'md', 'csv', 'jsonl', 'ndjson'];
+  static const _allowExts = ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'avif', 'tif', 'tiff', 'json', 'txt', 'md', 'csv', 'tsv', 'jsonl', 'ndjson', 'zip'];
 
   @override
   Future<List<DataInfo>> pick({List<String>? extensions}) async {
@@ -47,6 +47,10 @@ class PlatformDataInfoPicker implements DataInfoPicker {
         'md' => 'text/markdown',
         'txt' => 'text/plain',
         'csv' => 'text/csv',
+        'tsv' => 'text/tab-separated-values',
+        'tif' || 'tiff' => 'image/tiff',
+        'avif' => 'image/avif',
+        'zip' => 'application/zip',
         'jsonl' || 'ndjson' => 'application/x-ndjson',
         _ => mime.lookupMimeType(f.name, headerBytes: bytes) ?? 'application/octet-stream',
       };

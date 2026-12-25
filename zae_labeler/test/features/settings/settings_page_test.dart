@@ -65,9 +65,39 @@ void main() {
     await tester.pumpAndSettle();
     expect(container.read(autoAdvanceProvider), isFalse);
 
-    await tester.tap(find.text('한국어'));
+    // 언어 줄: 지금 언어의 국기·국가 코드·이름
+    final tile = find.byKey(const Key('language-tile'));
+    expect(find.descendant(of: tile, matching: find.byKey(const ValueKey('flag-US'))), findsOneWidget);
+    expect(find.descendant(of: tile, matching: find.text('US')), findsOneWidget);
+    expect(find.descendant(of: tile, matching: find.text('English')), findsOneWidget);
+
+    await tester.tap(tile);
     await tester.pumpAndSettle();
-    expect(container.read(localeProvider).languageCode, 'ko');
-    expect(find.text('설정'), findsOneWidget, reason: '화면이 바로 한국어로 바뀜');
+    final picker = find.byKey(const Key('language-picker'));
+    for (final (code, name, country) in const [
+      ('ko', '한국어', 'KR'),
+      ('en', 'English', 'US'),
+      ('ja', '日本語', 'JP'),
+      ('zh', '简体中文', 'CN'),
+      ('es', 'Español', 'ES'),
+      ('hi', 'हिन्दी', 'IN'),
+    ]) {
+      final row = find.descendant(of: picker, matching: find.byKey(Key('language-$code')));
+      expect(find.descendant(of: row, matching: find.text(name)), findsOneWidget);
+      expect(find.descendant(of: row, matching: find.text(country)), findsOneWidget);
+      expect(find.descendant(of: row, matching: find.byKey(ValueKey('flag-$country'))), findsOneWidget);
+    }
+
+    await tester.tap(find.byKey(const Key('language-ja')));
+    await tester.pumpAndSettle();
+    expect(container.read(localeProvider).languageCode, 'ja');
+    expect(prefs.getString('user_locale'), 'ja');
+    expect(find.text('設定'), findsOneWidget, reason: '화면이 바로 일본어로 바뀜');
+
+    await tester.tap(find.byKey(const Key('language-tile')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('language-ko')));
+    await tester.pumpAndSettle();
+    expect(find.text('설정'), findsOneWidget);
   });
 }

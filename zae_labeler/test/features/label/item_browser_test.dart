@@ -128,7 +128,9 @@ void main() {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({'labeling_tip_seen': true});
+      SharedPreferences.setMockInitialValues({
+        'labeling_guide_seen': const ['box', 'item', 'mask', 'pair', 'point', 'polygon', 'textSpan', 'timeSpan'],
+      });
       final prefs = await SharedPreferences.getInstance();
       final png = base64Encode(encodeGrayPng(8, 8, Uint8List(64)));
       project = Project(

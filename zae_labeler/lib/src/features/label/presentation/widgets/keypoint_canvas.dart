@@ -74,17 +74,22 @@ class _KeypointCanvasState extends State<KeypointCanvas> {
   void _onUpdate(Offset local, Size size) {
     if (_dragging == null) return;
     if (ZoomPanScope.isPinching(context)) return _abortDrag();
+    showTouchLoupe(context, _pointer, local);
     setState(() => _dragAt = _norm(local, size));
   }
 
   /// 두 손가락 확대가 시작되면 끌던 것을 저장하지 않고 버립니다.
-  void _abortDrag() => setState(() {
-    _dragging = null;
-    _dragAt = null;
-  });
+  void _abortDrag() {
+    showTouchLoupe(context, _pointer, null);
+    setState(() {
+      _dragging = null;
+      _dragAt = null;
+    });
+  }
 
   Future<void> _onEnd() async {
     final d = _dragging, at = _dragAt;
+    showTouchLoupe(context, _pointer, null);
     setState(() {
       _dragging = null;
       _dragAt = null;
@@ -112,6 +117,7 @@ class _KeypointCanvasState extends State<KeypointCanvas> {
               if (e.kind != _pointer) setState(() => _pointer = e.kind);
             },
             child: GestureDetector(
+              supportedDevices: kDrawingPointerKinds,
               behavior: HitTestBehavior.opaque,
               // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
               dragStartBehavior: DragStartBehavior.down,

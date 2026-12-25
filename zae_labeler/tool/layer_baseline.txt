@@ -41,6 +41,7 @@ project -> settings
 review -> activity
 review -> autolabel
 review -> cloud
+review -> datasource
 review -> label
 review -> project
 settings -> auth
