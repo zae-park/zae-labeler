@@ -2169,7 +2169,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_formats.
   ///
   /// In en, this message translates to:
-  /// **'labels from another model (JSON, JSONL, CSV, COCO), matched by file name'**
+  /// **'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them'**
   String get predict_formats;
 
   /// No description provided for @predict_found.
@@ -5945,6 +5945,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move data files between your devices'**
   String get projectTile_driveHint;
+
+  /// No description provided for @fmt_vocXml.
+  ///
+  /// In en, this message translates to:
+  /// **'Pascal VOC XML'**
+  String get fmt_vocXml;
+
+  /// No description provided for @fmt_vocXml_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'One XML per image in Annotations/ (pixel boxes). Works with TensorFlow, MMDetection and most detection tools.'**
+  String get fmt_vocXml_desc;
+
+  /// No description provided for @fmt_conll.
+  ///
+  /// In en, this message translates to:
+  /// **'CoNLL (BIO)'**
+  String get fmt_conll;
+
+  /// No description provided for @fmt_conll_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'One token per line with a B-/I-/O tag, blank line between sentences. For NER training.'**
+  String get fmt_conll_desc;
+
+  /// No description provided for @fmt_labelStudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Label Studio JSON'**
+  String get fmt_labelStudio;
+
+  /// No description provided for @fmt_labelStudio_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Task list Label Studio can import, to continue in another labeling tool.'**
+  String get fmt_labelStudio_desc;
+
+  /// No description provided for @fmt_huggingFace.
+  ///
+  /// In en, this message translates to:
+  /// **'Hugging Face dataset'**
+  String get fmt_huggingFace;
+
+  /// No description provided for @fmt_huggingFace_desc.
+  ///
+  /// In en, this message translates to:
+  /// **'Files + metadata.jsonl for datasets.load_dataset(\"imagefolder\"); tokens and ner_tags for text spans.'**
+  String get fmt_huggingFace_desc;
+
+  /// No description provided for @prediction_asConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Import as confirmed labels (not AI suggestions)'**
+  String get prediction_asConfirmed;
 }
 
 class _AppLocalizationsDelegate

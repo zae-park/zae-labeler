@@ -10,14 +10,22 @@
 //   JSONL 한 줄에 위 객체 하나
 //   CSV   file,class   /  file,classes("cat;dog")  /  file,class,x,y,w,h (상자 하나에 한 줄)
 //   COCO  {"images", "annotations", "categories"} — 바운딩 박스·폴리곤(segmentation)·키포인트 프로젝트(픽셀 좌표를 이미지 크기로 나눔)
+//   YOLO  이미지마다 .txt(상자·YOLO-seg·YOLO-pose) + classes.txt / obj.names / data.yaml — 여러 파일이나 ZIP으로
+//   VOC   Pascal VOC XML(이미지마다 하나)
+//   Label Studio JSON 내보내기(작업 목록)
+//   ZIP   위 파일들을 묶은 것
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../core/codec/label_codec.dart';
 import '../../label/label.dart';
+import '../../datasource/datasource.dart' show expandZip, isZipName;
 
-enum PredictionFormat { json, jsonl, csv, coco }
+part 'interop_import.dart';
+
+enum PredictionFormat { json, jsonl, csv, coco, yolo, voc, labelStudio }
 
 /// 가져오기 전에 보여 줄 결과.
 class PredictionPlan {
@@ -46,13 +54,22 @@ class PredictionFormatException implements Exception {
 PredictionPlan parsePredictions(Project project, String fileName, String content) {
   if (!agentSupportsMode(project.mode)) throw const PredictionFormatException('Segmentation predictions cannot be imported yet.');
   final text = content.startsWith('\uFEFF') ? content.substring(1) : content;
-  final lower = fileName.toLowerCase();
   final builder = _PlanBuilder(project);
+  _parseInto(builder, fileName, text);
+  return builder.build();
+}
 
+void _parseInto(_PlanBuilder builder, String fileName, String text) {
+  final lower = fileName.toLowerCase();
+  if (lower.endsWith('.xml')) {
+    builder.format = PredictionFormat.voc;
+    _readVoc(builder, text, fileName);
+    return;
+  }
   if (lower.endsWith('.csv') || lower.endsWith('.tsv')) {
     builder.format = PredictionFormat.csv;
     _readCsv(builder, text, delimiter: lower.endsWith('.tsv') ? '\t' : ',');
-    return builder.build();
+    return;
   }
   if (lower.endsWith('.jsonl') || lower.endsWith('.ndjson')) {
     builder.format = PredictionFormat.jsonl;
@@ -69,7 +86,7 @@ PredictionPlan parsePredictions(Project project, String fileName, String content
       }
       builder.addObject(o, 'line $line');
     }
-    return builder.build();
+    return;
   }
 
   final Object? json;
@@ -81,7 +98,12 @@ PredictionPlan parsePredictions(Project project, String fileName, String content
   if (json is Map && json['images'] is List && json['annotations'] is List) {
     builder.format = PredictionFormat.coco;
     _readCoco(builder, json);
-    return builder.build();
+    return;
+  }
+  if (_isLabelStudio(json)) {
+    builder.format = PredictionFormat.labelStudio;
+    _readLabelStudio(builder, json as List);
+    return;
   }
   builder.format = PredictionFormat.json;
   final list = json is List ? json : (json is Map ? (json['predictions'] ?? json['labels'] ?? json['items']) : null);
@@ -97,7 +119,6 @@ PredictionPlan parsePredictions(Project project, String fileName, String content
   } else {
     throw const PredictionFormatException('Expected a list of predictions.');
   }
-  return builder.build();
 }
 
 class _PlanBuilder {
@@ -111,14 +132,27 @@ class _PlanBuilder {
   /// 이름(전체 경로·파일 이름, 소문자) → dataId
   final Map<String, String> _byName = {};
 
+  /// 확장자를 뺀 파일 이름(소문자) → dataId (YOLO·VOC 라벨 파일 이름 맞추기)
+  final Map<String, String> _byStem = {};
+
   _PlanBuilder(this.project) : codec = LabelCodec(project) {
     for (final d in project.dataInfos) {
       _byName[d.fileName.toLowerCase()] = d.id;
       _byName.putIfAbsent(_base(d.fileName), () => d.id);
       final path = d.filePath;
       if (path != null && path.isNotEmpty) _byName.putIfAbsent(_base(path), () => d.id);
+      _byStem.putIfAbsent(_stemOf(d.fileName), () => d.id);
     }
   }
+
+  static String _stemOf(String s) {
+    final b = _base(s);
+    final i = b.lastIndexOf('.');
+    return i > 0 ? b.substring(0, i) : b;
+  }
+
+  /// 확장자를 뺀 이름으로 찾기
+  String? dataIdByStem(String name) => _byStem[_stemOf(name)];
 
   static String _base(String s) => s.split(RegExp(r'[\\/]')).last.split('?').first.toLowerCase();
 
@@ -532,7 +566,7 @@ class PredictionImportResult {
   const PredictionImportResult({required this.imported, required this.skippedExisting, required this.skippedApproved});
 }
 
-/// 계획대로 저장하고 "AI 제안"으로 표시합니다. 사람이 확인한 항목은 바꾸지 않습니다.
+/// 계획대로 저장하고 "AI 제안"으로 표시합니다([asSuggestion]이 false면 확정 라벨로). 사람이 확인한 항목은 바꾸지 않습니다.
 /// [labeledIds]: 이미 라벨이 있는 항목. [overwrite]가 false면 이 항목들은 건너뜁니다.
 Future<PredictionImportResult> applyPredictionPlan({
   required Project project,
@@ -542,6 +576,7 @@ Future<PredictionImportResult> applyPredictionPlan({
   required LabelUseCases labels,
   required Future<void> Function(String projectId, Map<String, ReviewMark?> marks) markReview,
   required String source,
+  bool asSuggestion = true,
 }) async {
   var existing = 0, approved = 0;
   final saved = <String>[];
@@ -558,6 +593,14 @@ Future<PredictionImportResult> applyPredictionPlan({
     await labels.save(projectId: project.id, dataId: e.key, dataPath: path, model: e.value);
     saved.add(e.key);
   }
-  if (saved.isNotEmpty) await markReview(project.id, {for (final id in saved) id: ReviewMark(ReviewStatus.aiSuggested, source)});
+  if (saved.isNotEmpty && asSuggestion) await markReview(project.id, {for (final id in saved) id: ReviewMark(ReviewStatus.aiSuggested, source)});
+  if (!asSuggestion) {
+    // 확정 라벨로 가져오면 예전 "AI 제안" 표시를 지웁니다.
+    final stale = {
+      for (final id in saved)
+        if (project.review[id]?.status == ReviewStatus.aiSuggested) id: null,
+    };
+    if (stale.isNotEmpty) await markReview(project.id, stale);
+  }
   return PredictionImportResult(imported: saved.length, skippedExisting: existing, skippedApproved: approved);
 }

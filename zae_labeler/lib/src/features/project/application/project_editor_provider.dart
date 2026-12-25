@@ -20,7 +20,7 @@ import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/data_compatibility.dart';
 import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
-import '../../datasource/datasource.dart' show inlineBytesOf;
+import '../../datasource/datasource.dart' show expandZip, inlineBytesOf, isZipName;
 import '../domain/project_validator.dart';
 import 'edit_project_use_case.dart';
 
@@ -295,6 +295,10 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       final existing = <String?>{for (final d in state.project.dataInfos) d.filePath};
       final infos = <DataInfo>[];
       for (final f in items.files) {
+        if (isZipName(f.name)) {
+          infos.addAll(_zipInfos(f.bytes));
+          continue;
+        }
         final mime = _mimeOf(f.name) ?? f.mimeType;
         final usable = (mime?.startsWith('image/') ?? false) || FileTypeX.fromFilename(f.name) != FileType.unsupported;
         if (!usable) continue;
@@ -328,6 +332,19 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     return (await _addAccepted(infos)).clamp(0, infos.length);
   }
 
+  /// ZIP 안의 읽을 수 있는 파일(이미지·텍스트·CSV·JSON)을 데이터로 만듭니다. 깨진 ZIP이면 빈 목록.
+  static List<DataInfo> _zipInfos(Uint8List bytes) {
+    try {
+      return [
+        for (final e in expandZip(bytes, accept: (n) => FileTypeX.fromFilename(n) != FileType.unsupported))
+          if (_mimeOf(e.name) case final type?) DataInfo.create(fileName: e.path, mimeType: type, base64Content: 'data:$type;base64,${base64Encode(e.bytes)}'),
+      ];
+    } on FormatException catch (e) {
+      debugPrint('⚠️ ZIP 읽기 실패: $e');
+      return const [];
+    }
+  }
+
   static String? _mimeOf(String name) {
     final ext = name.split('.').last.toLowerCase();
     return switch (ext) {
@@ -336,8 +353,12 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       'gif' => 'image/gif',
       'webp' => 'image/webp',
       'bmp' => 'image/bmp',
+      'avif' => 'image/avif',
+      'tif' || 'tiff' => 'image/tiff',
       'json' => 'application/json',
       'csv' => 'text/csv',
+      'tsv' => 'text/tab-separated-values',
+      'zip' => 'application/zip',
       'txt' => 'text/plain',
       'md' => 'text/markdown',
       'jsonl' || 'ndjson' => 'application/x-ndjson',
@@ -407,7 +428,16 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   Future<void> pickAndAddDataInfos() async {
     state = state.copyWith(isBusy: true);
     try {
-      final infos = await ref.read(dataInfoPickerProvider).pick(extensions: state.project.mode.acceptedExtensions);
+      final picked = await ref.read(dataInfoPickerProvider).pick(extensions: [...state.project.mode.acceptedExtensions, 'zip']);
+      final infos = <DataInfo>[];
+      for (final d in picked) {
+        if (!isZipName(d.fileName)) {
+          infos.add(d);
+          continue;
+        }
+        final bytes = inlineBytesOf(d) ?? await ref.read(switchableStorageProvider).readDataBytes(d);
+        infos.addAll(_zipInfos(bytes));
+      }
       if (infos.isEmpty) {
         debugPrint('⚠️ picker returned empty. check factory wiring / upload / permissions');
         return;

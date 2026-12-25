@@ -544,7 +544,7 @@
     "data_dropHere": "Drop to add data",
     "data_dropHint": "You can also drag files or a folder here.",
     "predict_import": "Import predictions",
-    "predict_formats": "labels from another model (JSON, JSONL, CSV, COCO), matched by file name",
+    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
     "predict_found": "Predictions that match your data: {count}",
     "@predict_found": {
         "placeholders": {
@@ -2109,5 +2109,14 @@
     },
     "driveBackup_webOnly": "Google Drive backup is available on the web.",
     "projectTile_drive": "Google Drive backup",
-    "projectTile_driveHint": "Move data files between your devices"
+    "projectTile_driveHint": "Move data files between your devices",
+    "fmt_vocXml": "Pascal VOC XML",
+    "fmt_vocXml_desc": "One XML per image in Annotations/ (pixel boxes). Works with TensorFlow, MMDetection and most detection tools.",
+    "fmt_conll": "CoNLL (BIO)",
+    "fmt_conll_desc": "One token per line with a B-/I-/O tag, blank line between sentences. For NER training.",
+    "fmt_labelStudio": "Label Studio JSON",
+    "fmt_labelStudio_desc": "Task list Label Studio can import, to continue in another labeling tool.",
+    "fmt_huggingFace": "Hugging Face dataset",
+    "fmt_huggingFace_desc": "Files + metadata.jsonl for datasets.load_dataset(\"imagefolder\"); tokens and ner_tags for text spans.",
+    "prediction_asConfirmed": "Import as confirmed labels (not AI suggestions)"
 }

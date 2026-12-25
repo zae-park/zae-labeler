@@ -40,6 +40,10 @@ String exportFormatName(AppLocalizations l, ExportFormat f) => switch (f) {
   ExportFormat.maskPng => l.fmt_maskPng,
   ExportFormat.coco => l.fmt_coco,
   ExportFormat.yolo => l.fmt_yolo,
+  ExportFormat.vocXml => l.fmt_vocXml,
+  ExportFormat.conll => l.fmt_conll,
+  ExportFormat.labelStudio => l.fmt_labelStudio,
+  ExportFormat.huggingFace => l.fmt_huggingFace,
 };
 
 String exportFormatDescription(AppLocalizations l, ExportFormat f) => switch (f) {
@@ -52,6 +56,10 @@ String exportFormatDescription(AppLocalizations l, ExportFormat f) => switch (f)
   ExportFormat.maskPng => l.fmt_maskPng_desc,
   ExportFormat.coco => l.fmt_coco_desc,
   ExportFormat.yolo => l.fmt_yolo_desc,
+  ExportFormat.vocXml => l.fmt_vocXml_desc,
+  ExportFormat.conll => l.fmt_conll_desc,
+  ExportFormat.labelStudio => l.fmt_labelStudio_desc,
+  ExportFormat.huggingFace => l.fmt_huggingFace_desc,
 };
 
 class ExportDialog extends ConsumerStatefulWidget {
@@ -93,7 +101,10 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
     _labeledOnly = prefs.exportLabeledOnly;
   }
 
-  bool get _producesZip => _selected.length > 1 || _includeData || _selected.any((f) => f.embedsData || f == ExportFormat.maskPng || f == ExportFormat.yolo);
+  bool get _producesZip =>
+      _selected.length > 1 ||
+      _includeData ||
+      _selected.any((f) => f.embedsData || f == ExportFormat.maskPng || f == ExportFormat.yolo || f == ExportFormat.vocXml);
 
   Future<void> _export() async {
     final l = context.l10n;

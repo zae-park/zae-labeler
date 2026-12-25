@@ -1182,7 +1182,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'labels from another model (JSON, JSONL, CSV, COCO), matched by file name';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them';
 
   @override
   String predict_found(int count) {
@@ -3569,4 +3569,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectTile_driveHint => 'Move data files between your devices';
+
+  @override
+  String get fmt_vocXml => 'Pascal VOC XML';
+
+  @override
+  String get fmt_vocXml_desc =>
+      'One XML per image in Annotations/ (pixel boxes). Works with TensorFlow, MMDetection and most detection tools.';
+
+  @override
+  String get fmt_conll => 'CoNLL (BIO)';
+
+  @override
+  String get fmt_conll_desc =>
+      'One token per line with a B-/I-/O tag, blank line between sentences. For NER training.';
+
+  @override
+  String get fmt_labelStudio => 'Label Studio JSON';
+
+  @override
+  String get fmt_labelStudio_desc =>
+      'Task list Label Studio can import, to continue in another labeling tool.';
+
+  @override
+  String get fmt_huggingFace => 'Hugging Face dataset';
+
+  @override
+  String get fmt_huggingFace_desc =>
+      'Files + metadata.jsonl for datasets.load_dataset(\"imagefolder\"); tokens and ner_tags for text spans.';
+
+  @override
+  String get prediction_asConfirmed =>
+      'Import as confirmed labels (not AI suggestions)';
 }

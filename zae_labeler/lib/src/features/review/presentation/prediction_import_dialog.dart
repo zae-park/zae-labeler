@@ -1,8 +1,6 @@
 // lib/src/features/review/presentation/prediction_import_dialog.dart
 //
 // 예측 결과 가져오기: 파일 고르기 → 무엇이 들어오는지 보여 주기 → 저장("AI 제안" 표시).
-import 'dart:convert';
-
 import 'package:file_picker/file_picker.dart' as fp;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,15 +21,20 @@ Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project proj
   final messenger = ScaffoldMessenger.of(context);
   final picked = await fp.FilePicker.platform.pickFiles(
     type: fp.FileType.custom,
-    allowedExtensions: const ['json', 'jsonl', 'ndjson', 'csv', 'tsv'],
+    allowedExtensions: predictionFileExtensions,
+    allowMultiple: true,
     withData: true,
   );
-  final file = picked?.files.singleOrNull;
-  if (file == null || file.bytes == null) return null;
+  final files = [
+    for (final f in picked?.files ?? const <fp.PlatformFile>[])
+      if (f.bytes case final b?) (f.name, b),
+  ];
+  if (files.isEmpty) return null;
+  final source = files.length == 1 ? files.first.$1 : '${files.first.$1} +${files.length - 1}';
 
   final PredictionPlan plan;
   try {
-    plan = parsePredictions(project, file.name, utf8.decode(file.bytes!, allowMalformed: true));
+    plan = parsePredictionFiles(project, files);
   } catch (e) {
     messenger.showSnackBar(SnackBar(content: Text(l.predict_failed('$e'))));
     return null;
@@ -43,22 +46,23 @@ Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project proj
       if (m.isLabeled) m.dataId,
   };
   if (!context.mounted) return null;
-  final overwrite = await showDialog<bool>(
+  final choice = await showDialog<({bool overwrite, bool asSuggestion})>(
     context: context,
-    builder: (_) => _PlanDialog(fileName: file.name, plan: plan, labeledIds: labeledIds),
+    builder: (_) => _PlanDialog(fileName: source, plan: plan, labeledIds: labeledIds),
   );
-  if (overwrite == null) return null;
+  if (choice == null) return null;
 
   final result = await applyPredictionPlan(
     project: project,
     plan: plan,
     labeledIds: labeledIds,
-    overwrite: overwrite,
+    overwrite: choice.overwrite,
+    asSuggestion: choice.asSuggestion,
     labels: ref.read(labelUseCasesProvider),
     markReview: ref.read(projectListProvider.notifier).setReviewMarks,
-    source: file.name,
+    source: source,
   );
-  if (result.imported > 0) ref.recordActivity(project.id, ActivityType.predictionsImported, count: result.imported, detail: file.name);
+  if (result.imported > 0) ref.recordActivity(project.id, ActivityType.predictionsImported, count: result.imported, detail: source);
   ref.invalidate(reviewLabelsProvider(project.id));
   ref.invalidate(projectSummaryProvider(project.id));
   messenger.showSnackBar(SnackBar(content: Text(l.predict_done(result.imported))));
@@ -78,6 +82,7 @@ class _PlanDialog extends StatefulWidget {
 
 class _PlanDialogState extends State<_PlanDialog> {
   bool _overwrite = false;
+  bool _confirmed = false;
 
   @override
   Widget build(BuildContext context) {
@@ -114,6 +119,14 @@ class _PlanDialogState extends State<_PlanDialog> {
                   title: Text(l.predict_overwrite),
                 ),
               ],
+              CheckboxListTile(
+                key: const ValueKey('predict-confirmed'),
+                contentPadding: EdgeInsets.zero,
+                controlAffinity: ListTileControlAffinity.leading,
+                value: _confirmed,
+                onChanged: (v) => setState(() => _confirmed = v ?? false),
+                title: Text(l.prediction_asConfirmed),
+              ),
               const SizedBox(height: 4),
               Text(l.predict_approvedKept, style: theme.textTheme.bodySmall),
             ],
@@ -135,13 +148,16 @@ class _PlanDialogState extends State<_PlanDialog> {
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.common_cancel)),
         FilledButton(
           key: const ValueKey('predict-import'),
-          onPressed: willImport > 0 ? () => Navigator.pop(context, _overwrite) : null,
+          onPressed: willImport > 0 ? () => Navigator.pop(context, (overwrite: _overwrite, asSuggestion: !_confirmed)) : null,
           child: Text(l.predict_importCount(willImport)),
         ),
       ],
     );
   }
 }
+
+/// 가져오기 파일 선택 창에 보여 줄 확장자
+const predictionFileExtensions = ['json', 'jsonl', 'ndjson', 'csv', 'tsv', 'xml', 'txt', 'names', 'yaml', 'yml', 'zip'];
 
 /// 예측 결과 가져오기를 쓸 수 있는지(세그멘테이션은 제외).
 bool canImportPredictions(Project project) => project.mode != LabelingMode.singleClassSegmentation && project.mode != LabelingMode.multiClassSegmentation;

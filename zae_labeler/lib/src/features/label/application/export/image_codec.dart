@@ -7,6 +7,8 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart' show ZLibEncoder, getCrc32;
 
+import '../../../datasource/datasource.dart' show tiffSizeOf;
+
 /// 8비트 그레이스케일 PNG. [pixels]는 행 우선(row-major) `width * height` 바이트.
 Uint8List encodeGrayPng(int width, int height, Uint8List pixels) {
   assert(pixels.length == width * height);
@@ -50,6 +52,8 @@ List<int> _u32(int v) => [(v >> 24) & 0xff, (v >> 16) & 0xff, (v >> 8) & 0xff, v
   }
 
   try {
+    // TIFF
+    if (tiffSizeOf(b) case final s?) return s;
     // PNG: IHDR
     if (at(0, const [0x89, 0x50, 0x4E, 0x47]) && b.length >= 24) return (be32(16), be32(20));
     // GIF

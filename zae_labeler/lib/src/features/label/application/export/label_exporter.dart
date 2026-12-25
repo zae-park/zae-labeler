@@ -10,6 +10,8 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 
 import '../../../../core/models/data/data_info.dart';
+import '../../../../core/models/data/file_type.dart';
+import '../../../../core/models/label/data_compatibility.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/project/project_model.dart';
@@ -22,6 +24,7 @@ part 'formats/segmentation_formats.dart';
 part 'formats/box_formats.dart';
 part 'formats/polygon_formats.dart';
 part 'formats/keypoint_formats.dart';
+part 'formats/interop_formats.dart';
 
 /// 내보내기 형식.
 enum ExportFormat {
@@ -51,6 +54,18 @@ enum ExportFormat {
 
   /// YOLO: 이미지마다 `클래스번호 cx cy w h`(비율) .txt + classes.txt (바운딩 박스)
   yolo,
+
+  /// Pascal VOC XML: 이미지마다 Annotations/<이름>.xml (바운딩 박스, 픽셀 좌표)
+  vocXml,
+
+  /// CoNLL: 토큰마다 `토큰<TAB>BIO 태그` (텍스트 구간)
+  conll,
+
+  /// Label Studio JSON: 다른 라벨링 도구로 옮기기
+  labelStudio,
+
+  /// Hugging Face datasets: 이미지 + metadata.jsonl(분류·박스) / tokens·ner_tags(텍스트 구간)
+  huggingFace,
 }
 
 extension ExportFormatInfo on ExportFormat {
@@ -59,6 +74,20 @@ extension ExportFormatInfo on ExportFormat {
     ExportFormat.appJson => true,
     ExportFormat.csv || ExportFormat.jsonl => mode != LabelingMode.singleClassSegmentation && mode != LabelingMode.multiClassSegmentation,
     ExportFormat.yolo => mode == LabelingMode.boundingBox || mode == LabelingMode.polygon || mode == LabelingMode.keypoint,
+    ExportFormat.vocXml => mode == LabelingMode.boundingBox,
+    ExportFormat.conll => mode == LabelingMode.textSpan,
+    ExportFormat.labelStudio =>
+      mode == LabelingMode.singleClassification ||
+          mode == LabelingMode.multiClassification ||
+          mode == LabelingMode.boundingBox ||
+          mode == LabelingMode.polygon ||
+          mode == LabelingMode.keypoint ||
+          mode == LabelingMode.textSpan,
+    ExportFormat.huggingFace =>
+      mode == LabelingMode.singleClassification ||
+          mode == LabelingMode.multiClassification ||
+          mode == LabelingMode.boundingBox ||
+          mode == LabelingMode.textSpan,
     ExportFormat.oneHotCsv => mode == LabelingMode.singleClassification || mode == LabelingMode.multiClassification,
     ExportFormat.classFolders => mode == LabelingMode.singleClassification,
     ExportFormat.pairCsv => mode == LabelingMode.crossClassification,
@@ -72,10 +101,16 @@ extension ExportFormatInfo on ExportFormat {
   };
 
   /// 원본 데이터 파일이 반드시 필요한 형식(폴더에 파일을 넣음).
-  bool get embedsData => this == ExportFormat.classFolders;
+  bool get embedsData => this == ExportFormat.classFolders || this == ExportFormat.huggingFace;
 
   /// 원본 이미지 크기를 알면 더 정확해지는 형식(없으면 격자 크기로).
-  bool get usesImageSize => this == ExportFormat.maskPng || this == ExportFormat.coco || this == ExportFormat.csv;
+  bool get usesImageSize =>
+      this == ExportFormat.maskPng ||
+      this == ExportFormat.coco ||
+      this == ExportFormat.csv ||
+      this == ExportFormat.vocXml ||
+      this == ExportFormat.labelStudio ||
+      this == ExportFormat.huggingFace;
 }
 
 /// 모드별로 쓸 수 있는 형식(표시 순서).
@@ -265,6 +300,10 @@ class LabelExporter {
     ExportFormat.maskPng => await _maskPng(labeledOnly),
     ExportFormat.coco => await _coco(labeledOnly),
     ExportFormat.yolo => _yolo(labeledOnly),
+    ExportFormat.vocXml => await _vocXml(labeledOnly),
+    ExportFormat.conll => await _conll(labeledOnly),
+    ExportFormat.labelStudio => await _labelStudio(labeledOnly),
+    ExportFormat.huggingFace => await _huggingFace(labeledOnly),
   };
 
   // ───────────────────────────────────────────────────────────────────────────
@@ -419,6 +458,8 @@ String _mimeOf(String name) => switch (name.split('.').last) {
   'jsonl' => 'application/x-ndjson',
   'png' => 'image/png',
   'txt' => 'text/plain',
+  'xml' => 'application/xml',
+  'conll' => 'text/plain',
   _ => 'application/octet-stream',
 };
 

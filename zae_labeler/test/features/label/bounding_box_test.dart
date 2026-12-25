@@ -147,13 +147,16 @@ void main() {
     };
     LabelExporter exporter() => LabelExporter(project: _project(), labels: labels, readData: (d) async => d.id == 'd0' ? png : null);
 
-    test('형식 목록: COCO·YOLO·CSV·JSONL·앱 JSON, 기본은 COCO', () {
+    test('형식 목록: COCO·YOLO·VOC·Label Studio·HF·CSV·JSONL·앱 JSON, 기본은 COCO', () {
       expect(exportFormatsFor(LabelingMode.boundingBox).toSet(), {
         ExportFormat.appJson,
         ExportFormat.csv,
         ExportFormat.jsonl,
         ExportFormat.coco,
         ExportFormat.yolo,
+        ExportFormat.vocXml,
+        ExportFormat.labelStudio,
+        ExportFormat.huggingFace,
       });
       expect(defaultExportFormat(LabelingMode.boundingBox), ExportFormat.coco);
     });

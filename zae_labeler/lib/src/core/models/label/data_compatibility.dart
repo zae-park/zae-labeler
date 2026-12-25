@@ -10,10 +10,10 @@ import 'label_types.dart';
 
 /// 형식별 확장자(파일 선택 창 거름망·안내 문구용)
 const Map<FileType, List<String>> kExtensionsByType = {
-  FileType.image: ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif'],
+  FileType.image: ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'avif', 'tif', 'tiff'],
   FileType.text: ['txt', 'md'],
   FileType.object: ['json'],
-  FileType.series: ['csv', 'jsonl', 'ndjson'],
+  FileType.series: ['csv', 'tsv', 'jsonl', 'ndjson'],
 };
 
 extension LabelingModeData on LabelingMode {

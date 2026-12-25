@@ -1127,7 +1127,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      '다른 모델이 만든 라벨(JSON, JSONL, CSV, COCO), 파일 이름으로 맞춤';
+      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
 
   @override
   String predict_found(int count) {
@@ -3432,4 +3432,35 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get projectTile_driveHint => '내 다른 기기와 데이터 파일 주고받기';
+
+  @override
+  String get fmt_vocXml => 'Pascal VOC XML';
+
+  @override
+  String get fmt_vocXml_desc =>
+      '이미지마다 Annotations/ 폴더에 XML 하나(픽셀 좌표 상자). TensorFlow·MMDetection 등 대부분의 탐지 도구가 읽습니다.';
+
+  @override
+  String get fmt_conll => 'CoNLL (BIO)';
+
+  @override
+  String get fmt_conll_desc =>
+      '한 줄에 토큰 하나와 B-/I-/O 태그, 문장 사이는 빈 줄. 개체명 인식 학습용입니다.';
+
+  @override
+  String get fmt_labelStudio => 'Label Studio JSON';
+
+  @override
+  String get fmt_labelStudio_desc =>
+      'Label Studio로 가져올 수 있는 작업 목록. 다른 라벨링 도구에서 이어서 작업할 때 씁니다.';
+
+  @override
+  String get fmt_huggingFace => 'Hugging Face 데이터셋';
+
+  @override
+  String get fmt_huggingFace_desc =>
+      '파일과 metadata.jsonl — datasets.load_dataset(\"imagefolder\")로 바로 읽습니다. 텍스트 구간은 tokens·ner_tags.';
+
+  @override
+  String get prediction_asConfirmed => 'AI 제안이 아니라 확정 라벨로 가져오기';
 }
