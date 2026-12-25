@@ -40,7 +40,20 @@ class PredictionPlan {
   /// 형식이 틀린 예측 (이름, 이유)
   final List<(String, String)> invalid;
 
-  const PredictionPlan({required this.format, required this.labels, this.unmatched = const [], this.invalid = const []});
+  /// 프로젝트에 없는 클래스(처음 나온 순서). 가져오면서 프로젝트 클래스에 더할 수 있습니다.
+  final List<String> newClasses;
+
+  /// [newClasses]를 쓰는 항목 id(클래스를 더하지 않으면 이 항목들은 건너뜀)
+  final Set<String> usesNewClasses;
+
+  const PredictionPlan({
+    required this.format,
+    required this.labels,
+    this.unmatched = const [],
+    this.invalid = const [],
+    this.newClasses = const [],
+    this.usesNewClasses = const {},
+  });
 }
 
 class PredictionFormatException implements Exception {
@@ -123,7 +136,9 @@ void _parseInto(_PlanBuilder builder, String fileName, String text) {
 
 class _PlanBuilder {
   final Project project;
-  final LabelCodec codec;
+  LabelCodec codec;
+  final newClasses = <String>[];
+  final usesNewClasses = <String>{};
   PredictionFormat format = PredictionFormat.json;
   final labels = <String, LabelModel>{};
   final unmatched = <String>[];
@@ -226,9 +241,44 @@ class _PlanBuilder {
     try {
       final normalized = _normalize(raw, outer);
       if (project.mode == LabelingMode.boundingBox && (normalized['boxes'] as List).isEmpty) return; // 상자 없음 = 예측 없음
+      // 프로젝트에 없는 클래스는 "새 클래스"로 모아 두고, 클래스를 더한 프로젝트 기준으로 검사합니다.
+      final unknown = _classNamesIn(normalized).where((c) => !project.classes.contains(c)).toSet();
+      if (unknown.isNotEmpty) {
+        final fresh = unknown.where((c) => !newClasses.contains(c)).toList();
+        if (fresh.isNotEmpty) {
+          newClasses.addAll(fresh);
+          codec = LabelCodec(project.copyWith(classes: [...project.classes, ...newClasses]));
+        }
+      }
       labels[itemId] = codec.build(itemId, normalized);
+      if (unknown.isNotEmpty) usesNewClasses.add(itemId);
     } on AgentToolError catch (e) {
       invalid.add((shown, e.message));
+    }
+  }
+
+  /// 정리한 라벨에 쓰인 클래스 이름(키포인트는 점 이름)
+  Iterable<String> _classNamesIn(Map<String, dynamic> n) sync* {
+    Iterable<Object?> field(String list, String key) => [
+      for (final e in (n[list] as List?) ?? const [])
+        if (e is Map) e[key],
+    ];
+    final raw = switch (project.mode) {
+      LabelingMode.singleClassification => [n['class']],
+      LabelingMode.multiClassification => (n['classes'] as List?) ?? const [],
+      LabelingMode.crossClassification => [n['relation']],
+      LabelingMode.boundingBox => field('boxes', 'class'),
+      LabelingMode.polygon => field('polygons', 'class'),
+      LabelingMode.keypoint => [
+        for (final inst in (n['instances'] as List?) ?? const [])
+          for (final p in (inst is Map ? inst['points'] as List? : null) ?? const [])
+            if (p is Map) p['name'],
+      ],
+      LabelingMode.textSpan || LabelingMode.timeSeriesSpan => field('spans', 'class'),
+      _ => const <Object?>[],
+    };
+    for (final c in raw) {
+      if (c is String && c.trim().isNotEmpty) yield c;
     }
   }
 
@@ -346,7 +396,8 @@ class _PlanBuilder {
 
   static double? _num(Object? v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v.trim()) : null);
 
-  PredictionPlan build() => PredictionPlan(format: format, labels: labels, unmatched: unmatched, invalid: invalid);
+  PredictionPlan build() =>
+      PredictionPlan(format: format, labels: labels, unmatched: unmatched, invalid: invalid, newClasses: newClasses, usesNewClasses: usesNewClasses);
 }
 
 /// 픽셀 좌표를 이미지 크기로 나눠 0~1로 맞춥니다. 항목 안의 좌표 중 하나라도 1보다 크면 모두 픽셀로 봅니다.
@@ -563,10 +614,14 @@ class PredictionImportResult {
   /// 사람이 확인한 항목이라 건너뜀
   final int skippedApproved;
 
-  const PredictionImportResult({required this.imported, required this.skippedExisting, required this.skippedApproved});
+  /// 새 클래스를 더하지 않아 건너뜀
+  final int skippedNewClass;
+
+  const PredictionImportResult({required this.imported, required this.skippedExisting, required this.skippedApproved, this.skippedNewClass = 0});
 }
 
 /// 계획대로 저장하고 "AI 제안"으로 표시합니다([asSuggestion]이 false면 확정 라벨로). 사람이 확인한 항목은 바꾸지 않습니다.
+/// [addNewClasses]가 true면 [PredictionPlan.newClasses]를 [addClasses]로 프로젝트에 먼저 더하고, 아니면 그 클래스를 쓰는 항목은 건너뜁니다.
 /// [labeledIds]: 이미 라벨이 있는 항목. [overwrite]가 false면 이 항목들은 건너뜁니다.
 Future<PredictionImportResult> applyPredictionPlan({
   required Project project,
@@ -577,10 +632,18 @@ Future<PredictionImportResult> applyPredictionPlan({
   required Future<void> Function(String projectId, Map<String, ReviewMark?> marks) markReview,
   required String source,
   bool asSuggestion = true,
+  bool addNewClasses = true,
+  Future<void> Function(List<String> classes)? addClasses,
 }) async {
-  var existing = 0, approved = 0;
+  var existing = 0, approved = 0, newClass = 0;
   final saved = <String>[];
+  final adding = addNewClasses && plan.newClasses.isNotEmpty && addClasses != null;
+  if (adding) await addClasses(plan.newClasses);
   for (final e in plan.labels.entries) {
+    if (!adding && plan.usesNewClasses.contains(e.key)) {
+      newClass++;
+      continue;
+    }
     if (project.review[e.key]?.status == ReviewStatus.approved) {
       approved++;
       continue;
@@ -602,5 +665,5 @@ Future<PredictionImportResult> applyPredictionPlan({
     };
     if (stale.isNotEmpty) await markReview(project.id, stale);
   }
-  return PredictionImportResult(imported: saved.length, skippedExisting: existing, skippedApproved: approved);
+  return PredictionImportResult(imported: saved.length, skippedExisting: existing, skippedApproved: approved, skippedNewClass: newClass);
 }

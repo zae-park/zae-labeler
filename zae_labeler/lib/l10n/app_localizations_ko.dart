@@ -1120,10 +1120,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get data_dropHere => '놓으면 데이터에 추가합니다';
 
   @override
-  String get data_dropHint => '파일이나 폴더를 여기로 끌어다 놓아도 됩니다.';
+  String get data_dropHint => '파일·폴더·ZIP을 여기로 끌어다 놓아도 됩니다.';
 
   @override
-  String get predict_import => '예측 결과 가져오기';
+  String get predict_import => '라벨 가져오기';
 
   @override
   String get predict_formats =>
@@ -1131,7 +1131,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String predict_found(int count) {
-    return '데이터와 맞는 예측: $count개';
+    return '데이터와 맞는 라벨: $count개';
   }
 
   @override
@@ -3462,5 +3462,22 @@ class AppLocalizationsKo extends AppLocalizations {
       '파일과 metadata.jsonl — datasets.load_dataset(\"imagefolder\")로 바로 읽습니다. 텍스트 구간은 tokens·ner_tags.';
 
   @override
-  String get prediction_asConfirmed => 'AI 제안이 아니라 확정 라벨로 가져오기';
+  String get prediction_asConfirmed => '확정 라벨로 저장';
+
+  @override
+  String predict_newClasses(int count) {
+    return '프로젝트에 없는 클래스 $count개';
+  }
+
+  @override
+  String get predict_addClasses => '프로젝트 클래스에 추가하기';
+
+  @override
+  String predict_skipNewClass(int count) {
+    return '이 클래스를 쓰는 $count개 항목은 건너뜁니다';
+  }
+
+  @override
+  String get predict_confirmedKept =>
+      '\"AI 제안\" 표시 없이 완료된 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다.';
 }

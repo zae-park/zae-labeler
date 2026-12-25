@@ -350,10 +350,10 @@
     "agent_activityEmpty": "아직 없습니다.",
     "agent_clear": "지우기",
     "data_dropHere": "놓으면 데이터에 추가합니다",
-    "data_dropHint": "파일이나 폴더를 여기로 끌어다 놓아도 됩니다.",
-    "predict_import": "예측 결과 가져오기",
+    "data_dropHint": "파일·폴더·ZIP을 여기로 끌어다 놓아도 됩니다.",
+    "predict_import": "라벨 가져오기",
     "predict_formats": "JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP",
-    "predict_found": "데이터와 맞는 예측: {count}개",
+    "predict_found": "데이터와 맞는 라벨: {count}개",
     "predict_existing": "이미 라벨이 있는 항목: {count}개",
     "predict_overwrite": "기존 라벨도 바꾸기",
     "predict_approvedKept": "가져온 라벨은 \"AI 제안\"으로 표시되어 검수할 수 있습니다. 확인한 라벨은 바꾸지 않습니다.",
@@ -1000,5 +1000,9 @@
     "fmt_labelStudio_desc": "Label Studio로 가져올 수 있는 작업 목록. 다른 라벨링 도구에서 이어서 작업할 때 씁니다.",
     "fmt_huggingFace": "Hugging Face 데이터셋",
     "fmt_huggingFace_desc": "파일과 metadata.jsonl — datasets.load_dataset(\"imagefolder\")로 바로 읽습니다. 텍스트 구간은 tokens·ner_tags.",
-    "prediction_asConfirmed": "AI 제안이 아니라 확정 라벨로 가져오기"
+    "prediction_asConfirmed": "확정 라벨로 저장",
+    "predict_newClasses": "프로젝트에 없는 클래스 {count}개",
+    "predict_addClasses": "프로젝트 클래스에 추가하기",
+    "predict_skipNewClass": "이 클래스를 쓰는 {count}개 항목은 건너뜁니다",
+    "predict_confirmedKept": "\"AI 제안\" 표시 없이 완료된 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다."
 }

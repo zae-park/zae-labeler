@@ -46,7 +46,7 @@ Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project proj
       if (m.isLabeled) m.dataId,
   };
   if (!context.mounted) return null;
-  final choice = await showDialog<({bool overwrite, bool asSuggestion})>(
+  final choice = await showDialog<({bool overwrite, bool asSuggestion, bool addClasses})>(
     context: context,
     builder: (_) => _PlanDialog(fileName: source, plan: plan, labeledIds: labeledIds),
   );
@@ -58,6 +58,12 @@ Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project proj
     labeledIds: labeledIds,
     overwrite: choice.overwrite,
     asSuggestion: choice.asSuggestion,
+    addNewClasses: choice.addClasses,
+    addClasses: (classes) async {
+      final list = ref.read(projectListProvider).value ?? const <Project>[];
+      final latest = list.where((p) => p.id == project.id).firstOrNull ?? project;
+      await ref.read(projectListProvider.notifier).upsert(latest.copyWith(classes: [...latest.classes, ...classes.where((c) => !latest.classes.contains(c))]));
+    },
     labels: ref.read(labelUseCasesProvider),
     markReview: ref.read(projectListProvider.notifier).setReviewMarks,
     source: source,
@@ -83,6 +89,7 @@ class _PlanDialog extends StatefulWidget {
 class _PlanDialogState extends State<_PlanDialog> {
   bool _overwrite = false;
   bool _confirmed = false;
+  bool _addClasses = true;
 
   @override
   Widget build(BuildContext context) {
@@ -90,8 +97,9 @@ class _PlanDialogState extends State<_PlanDialog> {
     final theme = Theme.of(context);
     final plan = widget.plan;
     final found = plan.labels.length;
-    final existing = plan.labels.keys.where(widget.labeledIds.contains).length;
-    final willImport = _overwrite ? found : found - existing;
+    final skipNew = _addClasses ? const <String>{} : plan.usesNewClasses;
+    final existing = plan.labels.keys.where((id) => widget.labeledIds.contains(id) && !skipNew.contains(id)).length;
+    final willImport = found - skipNew.length - (_overwrite ? 0 : existing);
     final problems = [for (final n in plan.unmatched.take(5)) '• $n — ${l.predict_notFound}', for (final (n, why) in plan.invalid.take(5)) '• $n — $why'];
 
     return AlertDialog(
@@ -127,8 +135,35 @@ class _PlanDialogState extends State<_PlanDialog> {
                 onChanged: (v) => setState(() => _confirmed = v ?? false),
                 title: Text(l.prediction_asConfirmed),
               ),
+              if (plan.newClasses.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(l.predict_newClasses(plan.newClasses.length), style: theme.textTheme.titleSmall),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final c in plan.newClasses.take(12))
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(999)),
+                        child: Text(c, style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSecondaryContainer)),
+                      ),
+                    if (plan.newClasses.length > 12) Text('+${plan.newClasses.length - 12}', style: theme.textTheme.labelMedium),
+                  ],
+                ),
+                CheckboxListTile(
+                  key: const ValueKey('predict-add-classes'),
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  value: _addClasses,
+                  onChanged: (v) => setState(() => _addClasses = v ?? true),
+                  title: Text(l.predict_addClasses),
+                  subtitle: _addClasses ? null : Text(l.predict_skipNewClass(plan.usesNewClasses.length)),
+                ),
+              ],
               const SizedBox(height: 4),
-              Text(l.predict_approvedKept, style: theme.textTheme.bodySmall),
+              Text(_confirmed ? l.predict_confirmedKept : l.predict_approvedKept, style: theme.textTheme.bodySmall),
             ],
             if (plan.unmatched.isNotEmpty) ...[const SizedBox(height: 12), Text(l.predict_unmatched(plan.unmatched.length))],
             if (plan.invalid.isNotEmpty) ...[const SizedBox(height: 4), Text(l.predict_invalid(plan.invalid.length))],
@@ -148,7 +183,7 @@ class _PlanDialogState extends State<_PlanDialog> {
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.common_cancel)),
         FilledButton(
           key: const ValueKey('predict-import'),
-          onPressed: willImport > 0 ? () => Navigator.pop(context, (overwrite: _overwrite, asSuggestion: !_confirmed)) : null,
+          onPressed: willImport > 0 ? () => Navigator.pop(context, (overwrite: _overwrite, asSuggestion: !_confirmed, addClasses: _addClasses)) : null,
           child: Text(l.predict_importCount(willImport)),
         ),
       ],

@@ -78,10 +78,12 @@ void main() {
       expect(_boxes(inline, 'd0').single.classLabel, 'bus');
       final fallback = parsePredictionFiles(p, [('img0.txt', _b('2 0.5 0.5 0.2 0.2'))]);
       expect(_boxes(fallback, 'd0').single.classLabel, 'truck');
-      // 프로젝트에 없는 클래스는 형식 오류로
+      // 프로젝트에 없는 클래스는 "새 클래스"로 모은다
       final unknown = parsePredictionFiles(p, [('classes.txt', _b('dragon')), ('img0.txt', _b('0 0.5 0.5 0.2 0.2'))]);
-      expect(unknown.labels, isEmpty);
-      expect(unknown.invalid, isNotEmpty);
+      expect(unknown.newClasses, ['dragon']);
+      expect(unknown.usesNewClasses, {'d0'});
+      expect(_boxes(unknown, 'd0').single.classLabel, 'dragon');
+      expect(unknown.invalid, isEmpty);
     });
 
     test('YOLO-seg는 다각형, YOLO-pose는 키포인트로', () {
@@ -333,6 +335,46 @@ void main() {
     );
     expect(r.imported, 1);
     expect(marked, {'d0': null});
+  });
+
+  test('적용: 새 클래스는 먼저 프로젝트에 더하고, 더하지 않으면 그 항목만 건너뛴다', () async {
+    final storage = InMemoryStorageHelper();
+    final labels = LabelUseCases.from(LabelRepository(storageHelper: storage), ProjectRepository(storageHelper: storage, files: MemoryLocalFileStore()));
+    final project = _project(LabelingMode.boundingBox);
+    final plan = parsePredictionFiles(project, [
+      ('classes.txt', _b('car\ntruck\nbus')),
+      ('img0.txt', _b('0 0.5 0.5 0.2 0.2')),
+      ('img1.txt', _b('1 0.5 0.5 0.2 0.2\n2 0.2 0.2 0.1 0.1')),
+    ]);
+    expect(plan.newClasses, ['truck', 'bus']);
+    expect(plan.usesNewClasses, {'d1'});
+
+    Future<PredictionImportResult> run(bool add, List<List<String>> added) => applyPredictionPlan(
+      project: project,
+      plan: plan,
+      labeledIds: const {},
+      overwrite: true,
+      labels: labels,
+      markReview: (_, __) async {},
+      source: 'yolo',
+      addNewClasses: add,
+      addClasses: (c) async => added.add(c),
+    );
+    final none = <List<String>>[];
+    final skip = await run(false, none);
+    expect([skip.imported, skip.skippedNewClass], [1, 1]);
+    expect(none, isEmpty);
+    final added = <List<String>>[];
+    final all = await run(true, added);
+    expect([all.imported, all.skippedNewClass], [2, 0]);
+    expect(added, [
+      ['truck', 'bus'],
+    ]);
+  });
+
+  test('화면용 확장자: 같은 형식의 다른 이름은 뺀다', () {
+    expect(displayExtensionsOf(FileType.image), ['PNG', 'JPG', 'WEBP', 'BMP', 'GIF', 'AVIF', 'TIFF']);
+    expect(displayExtensionsOf(FileType.series), ['CSV', 'TSV', 'JSONL']);
   });
 
   group('확장자', () {

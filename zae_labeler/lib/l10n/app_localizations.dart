@@ -2157,13 +2157,13 @@ abstract class AppLocalizations {
   /// No description provided for @data_dropHint.
   ///
   /// In en, this message translates to:
-  /// **'You can also drag files or a folder here.'**
+  /// **'You can also drag files, a folder or a ZIP here.'**
   String get data_dropHint;
 
   /// No description provided for @predict_import.
   ///
   /// In en, this message translates to:
-  /// **'Import predictions'**
+  /// **'Import labels'**
   String get predict_import;
 
   /// No description provided for @predict_formats.
@@ -2175,7 +2175,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_found.
   ///
   /// In en, this message translates to:
-  /// **'Predictions that match your data: {count}'**
+  /// **'Labels that match your data: {count}'**
   String predict_found(int count);
 
   /// No description provided for @predict_existing.
@@ -5997,8 +5997,32 @@ abstract class AppLocalizations {
   /// No description provided for @prediction_asConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'Import as confirmed labels (not AI suggestions)'**
+  /// **'Save as confirmed labels'**
   String get prediction_asConfirmed;
+
+  /// No description provided for @predict_newClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 class is new to this project} other{{count} classes are new to this project}}'**
+  String predict_newClasses(int count);
+
+  /// No description provided for @predict_addClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Add them to the project classes'**
+  String get predict_addClasses;
+
+  /// No description provided for @predict_skipNewClass.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 item using them will be skipped} other{{count} items using them will be skipped}}'**
+  String predict_skipNewClass(int count);
+
+  /// No description provided for @predict_confirmedKept.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.'**
+  String get predict_confirmedKept;
 }
 
 class _AppLocalizationsDelegate

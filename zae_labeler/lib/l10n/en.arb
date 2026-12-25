@@ -542,10 +542,10 @@
     "agent_activityEmpty": "Nothing yet.",
     "agent_clear": "Clear",
     "data_dropHere": "Drop to add data",
-    "data_dropHint": "You can also drag files or a folder here.",
-    "predict_import": "Import predictions",
+    "data_dropHint": "You can also drag files, a folder or a ZIP here.",
+    "predict_import": "Import labels",
     "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
-    "predict_found": "Predictions that match your data: {count}",
+    "predict_found": "Labels that match your data: {count}",
     "@predict_found": {
         "placeholders": {
             "count": {
@@ -2118,5 +2118,23 @@
     "fmt_labelStudio_desc": "Task list Label Studio can import, to continue in another labeling tool.",
     "fmt_huggingFace": "Hugging Face dataset",
     "fmt_huggingFace_desc": "Files + metadata.jsonl for datasets.load_dataset(\"imagefolder\"); tokens and ner_tags for text spans.",
-    "prediction_asConfirmed": "Import as confirmed labels (not AI suggestions)"
+    "prediction_asConfirmed": "Save as confirmed labels",
+    "predict_newClasses": "{count, plural, =1{1 class is new to this project} other{{count} classes are new to this project}}",
+    "@predict_newClasses": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_addClasses": "Add them to the project classes",
+    "predict_skipNewClass": "{count, plural, =1{1 item using them will be skipped} other{{count} items using them will be skipped}}",
+    "@predict_skipNewClass": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "predict_confirmedKept": "Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed."
 }

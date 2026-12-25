@@ -1175,10 +1175,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get data_dropHere => 'Drop to add data';
 
   @override
-  String get data_dropHint => 'You can also drag files or a folder here.';
+  String get data_dropHint =>
+      'You can also drag files, a folder or a ZIP here.';
 
   @override
-  String get predict_import => 'Import predictions';
+  String get predict_import => 'Import labels';
 
   @override
   String get predict_formats =>
@@ -1186,7 +1187,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String predict_found(int count) {
-    return 'Predictions that match your data: $count';
+    return 'Labels that match your data: $count';
   }
 
   @override
@@ -3599,6 +3600,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'Files + metadata.jsonl for datasets.load_dataset(\"imagefolder\"); tokens and ner_tags for text spans.';
 
   @override
-  String get prediction_asConfirmed =>
-      'Import as confirmed labels (not AI suggestions)';
+  String get prediction_asConfirmed => 'Save as confirmed labels';
+
+  @override
+  String predict_newClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count classes are new to this project',
+      one: '1 class is new to this project',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get predict_addClasses => 'Add them to the project classes';
+
+  @override
+  String predict_skipNewClass(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items using them will be skipped',
+      one: '1 item using them will be skipped',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get predict_confirmedKept =>
+      'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.';
 }

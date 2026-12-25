@@ -338,10 +338,7 @@ class AcceptedFormats extends StatelessWidget {
                       const SizedBox(width: 6),
                       // 좁은 화면에서 확장자가 길면 줄바꿈(칩이 화면 밖으로 넘치지 않게)
                       Flexible(
-                        child: Text(
-                          (kExtensionsByType[t] ?? const []).map((e) => e.toUpperCase()).join(' · '),
-                          style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-                        ),
+                        child: Text(displayExtensionsOf(t).join(' · '), style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
                       ),
                     ],
                   ),

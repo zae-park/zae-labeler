@@ -16,6 +16,12 @@ const Map<FileType, List<String>> kExtensionsByType = {
   FileType.series: ['csv', 'tsv', 'jsonl', 'ndjson'],
 };
 
+/// 화면에 보여 줄 확장자: 같은 형식의 다른 이름(JPEG·TIF·NDJSON)은 빼서 짧게.
+List<String> displayExtensionsOf(FileType t) => [
+  for (final e in kExtensionsByType[t] ?? const <String>[])
+    if (!const {'jpeg', 'tif', 'ndjson'}.contains(e)) e.toUpperCase(),
+];
+
 extension LabelingModeData on LabelingMode {
   /// 이 라벨링에서 열 수 있는 데이터 형식(앞쪽이 주 형식)
   List<FileType> get acceptedFileTypes => switch (taxonomy.kind) {
