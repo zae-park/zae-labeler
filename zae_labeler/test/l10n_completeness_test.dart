@@ -2,6 +2,10 @@
 //
 // 모든 언어 파일이 영어(기준)와 같은 문구를 빠짐없이 갖고, 자리표시자({name} 등)를 그대로 쓰는지 확인합니다.
 // en.arb에 키를 더하면 ko·ja·zh·es·hi.arb에도 번역을 넣어야 이 테스트가 통과합니다.
+// 파일을 읽으므로 VM에서만 돕니다.
+@TestOn('vm')
+library;
+
 import 'dart:convert';
 import 'dart:io';
 
