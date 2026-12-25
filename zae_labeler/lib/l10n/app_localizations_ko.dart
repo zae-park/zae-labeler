@@ -609,14 +609,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip =>
-      '팁: 1~9로 클래스를 고르고, ← →로 이동, N으로 다음 미완료 항목, ?로 전체 단축키를 볼 수 있습니다.';
-
-  @override
-  String get labeling_tipTouch =>
-      '팁: 아래에서 클래스를 고르고 ‘다음’으로 넘어가요. 아래 막대의 번호를 누르면 전체 항목 목록이 열려요.';
-
-  @override
   String get common_gotIt => '확인';
 
   @override
@@ -3532,4 +3524,154 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shortcut_cycleBoxes => '상자 하나씩 확대해 보기';
+
+  @override
+  String get guide_title => '사용법';
+
+  @override
+  String get guide_open => '사용법 보기';
+
+  @override
+  String guide_banner(String kind) {
+    return '$kind 라벨링이 처음이라면 사용법을 먼저 보세요(1분)';
+  }
+
+  @override
+  String get guide_next => '다음';
+
+  @override
+  String get guide_prev => '이전';
+
+  @override
+  String get guide_done => '시작하기';
+
+  @override
+  String get guide_skip => '건너뛰기';
+
+  @override
+  String get guide_sampleClasses => '차,사람,신호등';
+
+  @override
+  String get guide_box1_t => '끌어서 그리기';
+
+  @override
+  String get guide_box1_b =>
+      '아래(넓은 화면은 오른쪽)에서 클래스를 고르고, 물체의 한 모서리에서 반대 모서리까지 끌어요. 다른 상자 안에서 시작해도 새 상자가 생겨요.';
+
+  @override
+  String get guide_box2_t => '클래스 바로 고치기';
+
+  @override
+  String get guide_box2_b =>
+      '방금 그린 상자 위의 꼬리표를 누르면 그 상자의 클래스만 바꿀 수 있어요. 클래스 칩은 늘 \"새 상자\"의 클래스예요.';
+
+  @override
+  String get guide_box3_t => '눌러서 고르고 고치기';
+
+  @override
+  String get guide_box3_b =>
+      '상자를 누르면 손잡이가 생겨요. 손잡이나 테두리를 끌면 크기가, 안쪽을 끌면 위치가 바뀌어요. 이때 칩을 누르면 이 상자의 클래스가 바뀌어요.';
+
+  @override
+  String get guide_box4_t => '겹친 상자 고르기';
+
+  @override
+  String get guide_box4_b =>
+      '겹친 곳을 누르면 작은 상자가 먼저 골라져요. 같은 자리를 다시 누르면 겹친 상자를 차례로 골라요.';
+
+  @override
+  String get guide_box5_t => '하나씩 확인하기';
+
+  @override
+  String get guide_box5_b =>
+      '\"다음 상자\" 버튼을 누르면 상자를 하나씩 확대해서 보여 줘요. AI 초벌이나 남이 그린 상자를 검토할 때 편해요.';
+
+  @override
+  String get guide_zoom_t => '확대해서 정확하게';
+
+  @override
+  String get guide_zoom_bTouch =>
+      '두 손가락으로 확대·이동해요. 그리거나 크기를 바꾸는 동안 손가락 위에 돋보기가 떠요. 길게 누르면 빠른 메뉴가 열려요.';
+
+  @override
+  String get guide_zoom_bDesktop =>
+      '휠로 확대하고, 휠을 누른 채 끌어 이동해요(트랙패드는 핀치). 오른쪽 클릭하면 빠른 메뉴가 열려요.';
+
+  @override
+  String get guide_nav_t => '다음 항목으로';
+
+  @override
+  String get guide_nav_bTouch =>
+      '아래 \"다음\"으로 넘어가요. 가운데 번호를 누르면 전체 항목 목록이 열려요. 저장은 자동이에요.';
+
+  @override
+  String get guide_nav_bDesktop =>
+      '← →로 넘기고, N은 다음 미완료 항목이에요. ?를 누르면 단축키를 모두 볼 수 있어요. 저장은 자동이에요.';
+
+  @override
+  String get guide_poly1_t => '점을 찍어 그리기';
+
+  @override
+  String get guide_poly1_b => '물체의 윤곽을 따라 눌러 점을 찍어요. 첫 점을 다시 누르면 도형이 닫혀요.';
+
+  @override
+  String get guide_poly2_t => '점과 도형 고치기';
+
+  @override
+  String get guide_poly2_b => '도형을 눌러 고른 뒤 점을 끌어 옮기거나, 안쪽을 끌어 통째로 옮겨요.';
+
+  @override
+  String get guide_point1_t => '이름 순서대로 점 찍기';
+
+  @override
+  String get guide_point1_b => '점 이름을 고르고 이미지를 눌러요. 다음 빈 점이 자동으로 골라져요.';
+
+  @override
+  String get guide_point2_t => '점 옮기기';
+
+  @override
+  String get guide_point2_b => '찍은 점을 끌어 옮겨요. 가려진 점은 \"가려짐\"으로 표시할 수 있어요.';
+
+  @override
+  String get guide_mask1_t => '브러시로 칠하기';
+
+  @override
+  String get guide_mask1_b => '클래스를 고르고 물체 위를 문질러 칠해요. 넘친 곳은 지우개로 지워요.';
+
+  @override
+  String get guide_mask2_t => '채우기·엣지 따기';
+
+  @override
+  String get guide_mask2_b =>
+      '채우기는 누른 곳과 비슷한 영역을 한 번에 칠하고, 엣지 따기는 경계를 따라 점을 찍으면 안쪽을 채워요.';
+
+  @override
+  String get guide_cls1_t => '클래스 고르기';
+
+  @override
+  String get guide_cls1_b => '맞는 클래스를 누르면 다음 항목으로 넘어가요(설정에서 끌 수 있어요).';
+
+  @override
+  String get guide_text1_t => '단어 끌어 고르기';
+
+  @override
+  String get guide_text1_b => '본문에서 단어를 끌어 고른 뒤 클래스를 눌러요.';
+
+  @override
+  String get guide_text2_t => '구간 고치기';
+
+  @override
+  String get guide_text2_b => '표시된 구간을 누르면 골라져요. 다른 클래스를 누르면 바뀌고, 지울 수도 있어요.';
+
+  @override
+  String get guide_series1_t => '그래프에서 구간 끌기';
+
+  @override
+  String get guide_series1_b => '클래스를 고르고 그래프를 끌어 구간을 표시해요.';
+
+  @override
+  String get guide_series2_t => '구간 고치기';
+
+  @override
+  String get guide_series2_b => '표시된 구간을 누르면 골라져요. 다른 클래스를 누르면 바뀌고, 지울 수도 있어요.';
 }

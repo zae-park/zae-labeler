@@ -14,29 +14,41 @@ import '../../../project/project.dart';
 import '../../../review/review.dart';
 import '../../../settings/settings.dart';
 import '../../application/view_models/labeling_view_model.dart';
+import 'guide/labeling_guide.dart' show showLabelingGuide;
 import 'quick_menu.dart' show isTouchPlatform;
 
-/// 처음 라벨링할 때만 보이는 팁(키보드는 단축키, 터치는 버튼 안내). 닫으면 다시 보이지 않습니다.
+/// 그 라벨링 종류를 처음 쓸 때만 보이는 띠: "사용법 보기"로 안내를 열거나 닫습니다. 둘 중 하나를 하면 다시 보이지 않습니다.
 class LabelingFirstUseTip extends ConsumerWidget {
-  const LabelingFirstUseTip({super.key});
+  final LabelKind kind;
+  const LabelingFirstUseTip({super.key, required this.kind});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    if (ref.watch(labelingTipSeenProvider)) return const SizedBox.shrink();
+    if (ref.watch(labelingGuideSeenProvider).contains(kind.name)) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
     final scheme = Theme.of(context).colorScheme;
+    void seen() => ref.read(labelingGuideSeenProvider.notifier).markSeen(kind.name);
     return Material(
+      key: const Key('guide-banner'),
       color: Color.alphaBlend(scheme.primaryContainer.withValues(alpha: 0.6), scheme.surface),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+        padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
         child: Row(
           children: [
-            Icon(Icons.lightbulb_outline, color: scheme.onSecondaryContainer),
+            Icon(Icons.school_outlined, color: scheme.onSecondaryContainer),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(isTouchPlatform(context) ? loc.labeling_tipTouch : loc.labeling_tip, style: TextStyle(color: scheme.onSecondaryContainer)),
+              child: Text(loc.guide_banner(kindLabel(loc, kind)), style: TextStyle(color: scheme.onSecondaryContainer)),
             ),
-            TextButton(onPressed: () => ref.read(labelingTipSeenProvider.notifier).dismiss(), child: Text(loc.common_gotIt)),
+            FilledButton.tonal(
+              key: const Key('guide-banner-open'),
+              onPressed: () {
+                seen();
+                showLabelingGuide(context, kind);
+              },
+              child: Text(loc.guide_open),
+            ),
+            IconButton(tooltip: loc.common_close, icon: const Icon(Icons.close_rounded), onPressed: seen),
           ],
         ),
       ),

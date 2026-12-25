@@ -1224,18 +1224,6 @@ abstract class AppLocalizations {
   /// **'{email} is already registered with another sign-in method. Sign in with that method first.'**
   String splash_conflict(String email);
 
-  /// No description provided for @labeling_tip.
-  ///
-  /// In en, this message translates to:
-  /// **'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.'**
-  String get labeling_tip;
-
-  /// No description provided for @labeling_tipTouch.
-  ///
-  /// In en, this message translates to:
-  /// **'Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.'**
-  String get labeling_tipTouch;
-
   /// No description provided for @common_gotIt.
   ///
   /// In en, this message translates to:
@@ -6113,6 +6101,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step through boxes, zoomed in'**
   String get shortcut_cycleBoxes;
+
+  /// No description provided for @guide_title.
+  ///
+  /// In en, this message translates to:
+  /// **'How to label'**
+  String get guide_title;
+
+  /// No description provided for @guide_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me how'**
+  String get guide_open;
+
+  /// No description provided for @guide_banner.
+  ///
+  /// In en, this message translates to:
+  /// **'New to {kind} labeling? Take the one-minute tour'**
+  String guide_banner(String kind);
+
+  /// No description provided for @guide_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get guide_next;
+
+  /// No description provided for @guide_prev.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get guide_prev;
+
+  /// No description provided for @guide_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Start labeling'**
+  String get guide_done;
+
+  /// No description provided for @guide_skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get guide_skip;
+
+  /// No description provided for @guide_sampleClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'car,person,light'**
+  String get guide_sampleClasses;
+
+  /// No description provided for @guide_box1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to draw'**
+  String get guide_box1_t;
+
+  /// No description provided for @guide_box1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.'**
+  String get guide_box1_b;
+
+  /// No description provided for @guide_box2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the class right away'**
+  String get guide_box2_t;
+
+  /// No description provided for @guide_box2_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.'**
+  String get guide_box2_b;
+
+  /// No description provided for @guide_box3_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to select, then adjust'**
+  String get guide_box3_t;
+
+  /// No description provided for @guide_box3_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.'**
+  String get guide_box3_b;
+
+  /// No description provided for @guide_box4_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Picking overlapping boxes'**
+  String get guide_box4_t;
+
+  /// No description provided for @guide_box4_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tapping where boxes overlap selects the smallest one first. Tap the same spot again to cycle through them.'**
+  String get guide_box4_b;
+
+  /// No description provided for @guide_box5_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Check them one by one'**
+  String get guide_box5_t;
+
+  /// No description provided for @guide_box5_b.
+  ///
+  /// In en, this message translates to:
+  /// **'“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.'**
+  String get guide_box5_b;
+
+  /// No description provided for @guide_zoom_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in for precision'**
+  String get guide_zoom_t;
+
+  /// No description provided for @guide_zoom_bTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinch with two fingers to zoom and pan. While you draw or resize, a magnifier shows what is under your finger. Long-press for the quick menu.'**
+  String get guide_zoom_bTouch;
+
+  /// No description provided for @guide_zoom_bDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll to zoom and drag with the wheel pressed to pan (pinch on a trackpad). Right-click for the quick menu.'**
+  String get guide_zoom_bDesktop;
+
+  /// No description provided for @guide_nav_t.
+  ///
+  /// In en, this message translates to:
+  /// **'On to the next item'**
+  String get guide_nav_t;
+
+  /// No description provided for @guide_nav_bTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Use “Next” at the bottom. Tap the counter in the middle to open the full item list. Everything saves automatically.'**
+  String get guide_nav_bTouch;
+
+  /// No description provided for @guide_nav_bDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.'**
+  String get guide_nav_bDesktop;
+
+  /// No description provided for @guide_poly1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Click points to outline'**
+  String get guide_poly1_t;
+
+  /// No description provided for @guide_poly1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap along the outline of the object. Tap the first point again to close the shape.'**
+  String get guide_poly1_b;
+
+  /// No description provided for @guide_poly2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust points and shapes'**
+  String get guide_poly2_t;
+
+  /// No description provided for @guide_poly2_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a shape to select it, then drag a point to move it, or drag inside to move the whole shape.'**
+  String get guide_poly2_b;
+
+  /// No description provided for @guide_point1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Place named points in order'**
+  String get guide_point1_t;
+
+  /// No description provided for @guide_point1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a point name and tap the image. The next empty point is picked for you.'**
+  String get guide_point1_b;
+
+  /// No description provided for @guide_point2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Move a point'**
+  String get guide_point2_t;
+
+  /// No description provided for @guide_point2_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a placed point to move it. Points that are hidden can be marked as occluded.'**
+  String get guide_point2_b;
+
+  /// No description provided for @guide_mask1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint with the brush'**
+  String get guide_mask1_t;
+
+  /// No description provided for @guide_mask1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a class and paint over the object. Use the eraser for any spill.'**
+  String get guide_mask1_b;
+
+  /// No description provided for @guide_mask2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill and edge tracing'**
+  String get guide_mask2_t;
+
+  /// No description provided for @guide_mask2_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill paints the similar region you tap in one go. Edge tracing snaps to the boundary as you place points and fills the inside.'**
+  String get guide_mask2_b;
+
+  /// No description provided for @guide_cls1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a class'**
+  String get guide_cls1_t;
+
+  /// No description provided for @guide_cls1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the matching class and you move on to the next item (you can turn this off in settings).'**
+  String get guide_cls1_b;
+
+  /// No description provided for @guide_text1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across words'**
+  String get guide_text1_t;
+
+  /// No description provided for @guide_text1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag across words in the text, then tap a class.'**
+  String get guide_text1_b;
+
+  /// No description provided for @guide_text2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit a span'**
+  String get guide_text2_t;
+
+  /// No description provided for @guide_text2_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a marked span to select it. Tap another class to change it, or delete it.'**
+  String get guide_text2_b;
+
+  /// No description provided for @guide_series1_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag a range on the chart'**
+  String get guide_series1_t;
+
+  /// No description provided for @guide_series1_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a class and drag across the chart to mark a range.'**
+  String get guide_series1_b;
+
+  /// No description provided for @guide_series2_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit a range'**
+  String get guide_series2_t;
+
+  /// No description provided for @guide_series2_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a marked range to select it. Tap another class to change it, or delete it.'**
+  String get guide_series2_b;
 }
 
 class _AppLocalizationsDelegate

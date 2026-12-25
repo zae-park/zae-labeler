@@ -360,10 +360,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String splash_guestInfo = keepWords(_i.splash_guestInfo);
   @override
-  late final String labeling_tip = keepWords(_i.labeling_tip);
-  @override
-  late final String labeling_tipTouch = keepWords(_i.labeling_tipTouch);
-  @override
   late final String common_gotIt = keepWords(_i.common_gotIt);
   @override
   late final String export_title = keepWords(_i.export_title);
@@ -1706,6 +1702,96 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String shortcut_cycleBoxes = keepWords(_i.shortcut_cycleBoxes);
   @override
+  late final String guide_title = keepWords(_i.guide_title);
+  @override
+  late final String guide_open = keepWords(_i.guide_open);
+  @override
+  late final String guide_next = keepWords(_i.guide_next);
+  @override
+  late final String guide_prev = keepWords(_i.guide_prev);
+  @override
+  late final String guide_done = keepWords(_i.guide_done);
+  @override
+  late final String guide_skip = keepWords(_i.guide_skip);
+  @override
+  late final String guide_sampleClasses = keepWords(_i.guide_sampleClasses);
+  @override
+  late final String guide_box1_t = keepWords(_i.guide_box1_t);
+  @override
+  late final String guide_box1_b = keepWords(_i.guide_box1_b);
+  @override
+  late final String guide_box2_t = keepWords(_i.guide_box2_t);
+  @override
+  late final String guide_box2_b = keepWords(_i.guide_box2_b);
+  @override
+  late final String guide_box3_t = keepWords(_i.guide_box3_t);
+  @override
+  late final String guide_box3_b = keepWords(_i.guide_box3_b);
+  @override
+  late final String guide_box4_t = keepWords(_i.guide_box4_t);
+  @override
+  late final String guide_box4_b = keepWords(_i.guide_box4_b);
+  @override
+  late final String guide_box5_t = keepWords(_i.guide_box5_t);
+  @override
+  late final String guide_box5_b = keepWords(_i.guide_box5_b);
+  @override
+  late final String guide_zoom_t = keepWords(_i.guide_zoom_t);
+  @override
+  late final String guide_zoom_bTouch = keepWords(_i.guide_zoom_bTouch);
+  @override
+  late final String guide_zoom_bDesktop = keepWords(_i.guide_zoom_bDesktop);
+  @override
+  late final String guide_nav_t = keepWords(_i.guide_nav_t);
+  @override
+  late final String guide_nav_bTouch = keepWords(_i.guide_nav_bTouch);
+  @override
+  late final String guide_nav_bDesktop = keepWords(_i.guide_nav_bDesktop);
+  @override
+  late final String guide_poly1_t = keepWords(_i.guide_poly1_t);
+  @override
+  late final String guide_poly1_b = keepWords(_i.guide_poly1_b);
+  @override
+  late final String guide_poly2_t = keepWords(_i.guide_poly2_t);
+  @override
+  late final String guide_poly2_b = keepWords(_i.guide_poly2_b);
+  @override
+  late final String guide_point1_t = keepWords(_i.guide_point1_t);
+  @override
+  late final String guide_point1_b = keepWords(_i.guide_point1_b);
+  @override
+  late final String guide_point2_t = keepWords(_i.guide_point2_t);
+  @override
+  late final String guide_point2_b = keepWords(_i.guide_point2_b);
+  @override
+  late final String guide_mask1_t = keepWords(_i.guide_mask1_t);
+  @override
+  late final String guide_mask1_b = keepWords(_i.guide_mask1_b);
+  @override
+  late final String guide_mask2_t = keepWords(_i.guide_mask2_t);
+  @override
+  late final String guide_mask2_b = keepWords(_i.guide_mask2_b);
+  @override
+  late final String guide_cls1_t = keepWords(_i.guide_cls1_t);
+  @override
+  late final String guide_cls1_b = keepWords(_i.guide_cls1_b);
+  @override
+  late final String guide_text1_t = keepWords(_i.guide_text1_t);
+  @override
+  late final String guide_text1_b = keepWords(_i.guide_text1_b);
+  @override
+  late final String guide_text2_t = keepWords(_i.guide_text2_t);
+  @override
+  late final String guide_text2_b = keepWords(_i.guide_text2_b);
+  @override
+  late final String guide_series1_t = keepWords(_i.guide_series1_t);
+  @override
+  late final String guide_series1_b = keepWords(_i.guide_series1_b);
+  @override
+  late final String guide_series2_t = keepWords(_i.guide_series2_t);
+  @override
+  late final String guide_series2_b = keepWords(_i.guide_series2_b);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2017,6 +2103,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String common_showAllCount(int count) => keepWords(_i.common_showAllCount(count));
   @override
   String projectImport_withLabels(String name, int count) => keepWords(_i.projectImport_withLabels(name, count));
+  @override
+  String guide_banner(String kind) => keepWords(_i.guide_banner(kind));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

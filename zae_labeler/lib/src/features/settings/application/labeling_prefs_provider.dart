@@ -17,15 +17,16 @@ class AutoAdvanceNotifier extends Notifier<bool> {
 
 final autoAdvanceProvider = NotifierProvider<AutoAdvanceNotifier, bool>(AutoAdvanceNotifier.new);
 
-/// 라벨링 화면 첫 사용 팁을 닫았는지. 닫으면 다시 보이지 않습니다.
-class LabelingTipSeenNotifier extends Notifier<bool> {
+/// 라벨링 종류별로 사용법 안내 띠를 닫았는지(종류 이름 집합). 처음 쓰는 종류에서만 띠가 보입니다.
+class LabelingGuideSeenNotifier extends Notifier<Set<String>> {
   @override
-  bool build() => ref.watch(userPreferenceServiceProvider).labelingTipSeen;
+  Set<String> build() => ref.watch(userPreferenceServiceProvider).labelingGuideSeen;
 
-  Future<void> dismiss() async {
-    state = true;
-    await ref.read(userPreferenceServiceProvider).setLabelingTipSeen();
+  Future<void> markSeen(String kind) async {
+    if (state.contains(kind)) return;
+    state = {...state, kind};
+    await ref.read(userPreferenceServiceProvider).setLabelingGuideSeen(state);
   }
 }
 
-final labelingTipSeenProvider = NotifierProvider<LabelingTipSeenNotifier, bool>(LabelingTipSeenNotifier.new);
+final labelingGuideSeenProvider = NotifierProvider<LabelingGuideSeenNotifier, Set<String>>(LabelingGuideSeenNotifier.new);

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart' show LabelingModeTaxonomy;
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
@@ -26,6 +27,7 @@ import '../../widgets/slide_switcher.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/viewers/viewer_builder.dart';
 import '../../widgets/labeling_page_parts.dart';
+import '../../widgets/guide/labeling_guide.dart' show showLabelingGuide;
 
 export '../../widgets/labeling_page_parts.dart' show aiDraftColor;
 
@@ -160,7 +162,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         final panel = _buildPanel(context, vm, wide: wide);
         return Column(
           children: [
-            const LabelingFirstUseTip(),
+            LabelingFirstUseTip(kind: vm.project.mode.taxonomy.kind),
             Expanded(
               child: wide
                   ? Row(
@@ -305,6 +307,12 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
         if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
+        IconButton(
+          key: const Key('guide-button'),
+          icon: const Icon(Icons.help_outline_rounded),
+          tooltip: loc.guide_title,
+          onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind),
+        ),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
           IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),

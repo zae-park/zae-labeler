@@ -624,14 +624,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get labeling_tip =>
-      'Tip: press 1–9 to pick a class, ← → to move, N for the next unlabeled item and ? for every shortcut.';
-
-  @override
-  String get labeling_tipTouch =>
-      'Tip: pick a class below and tap Next to move on. Tap the item number in the bottom bar to see every item.';
-
-  @override
   String get common_gotIt => 'Got it';
 
   @override
@@ -3689,4 +3681,164 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shortcut_cycleBoxes => 'Step through boxes, zoomed in';
+
+  @override
+  String get guide_title => 'How to label';
+
+  @override
+  String get guide_open => 'Show me how';
+
+  @override
+  String guide_banner(String kind) {
+    return 'New to $kind labeling? Take the one-minute tour';
+  }
+
+  @override
+  String get guide_next => 'Next';
+
+  @override
+  String get guide_prev => 'Back';
+
+  @override
+  String get guide_done => 'Start labeling';
+
+  @override
+  String get guide_skip => 'Skip';
+
+  @override
+  String get guide_sampleClasses => 'car,person,light';
+
+  @override
+  String get guide_box1_t => 'Drag to draw';
+
+  @override
+  String get guide_box1_b =>
+      'Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.';
+
+  @override
+  String get guide_box2_t => 'Fix the class right away';
+
+  @override
+  String get guide_box2_b =>
+      'Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.';
+
+  @override
+  String get guide_box3_t => 'Tap to select, then adjust';
+
+  @override
+  String get guide_box3_b =>
+      'Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.';
+
+  @override
+  String get guide_box4_t => 'Picking overlapping boxes';
+
+  @override
+  String get guide_box4_b =>
+      'Tapping where boxes overlap selects the smallest one first. Tap the same spot again to cycle through them.';
+
+  @override
+  String get guide_box5_t => 'Check them one by one';
+
+  @override
+  String get guide_box5_b =>
+      '“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.';
+
+  @override
+  String get guide_zoom_t => 'Zoom in for precision';
+
+  @override
+  String get guide_zoom_bTouch =>
+      'Pinch with two fingers to zoom and pan. While you draw or resize, a magnifier shows what is under your finger. Long-press for the quick menu.';
+
+  @override
+  String get guide_zoom_bDesktop =>
+      'Scroll to zoom and drag with the wheel pressed to pan (pinch on a trackpad). Right-click for the quick menu.';
+
+  @override
+  String get guide_nav_t => 'On to the next item';
+
+  @override
+  String get guide_nav_bTouch =>
+      'Use “Next” at the bottom. Tap the counter in the middle to open the full item list. Everything saves automatically.';
+
+  @override
+  String get guide_nav_bDesktop =>
+      'Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.';
+
+  @override
+  String get guide_poly1_t => 'Click points to outline';
+
+  @override
+  String get guide_poly1_b =>
+      'Tap along the outline of the object. Tap the first point again to close the shape.';
+
+  @override
+  String get guide_poly2_t => 'Adjust points and shapes';
+
+  @override
+  String get guide_poly2_b =>
+      'Tap a shape to select it, then drag a point to move it, or drag inside to move the whole shape.';
+
+  @override
+  String get guide_point1_t => 'Place named points in order';
+
+  @override
+  String get guide_point1_b =>
+      'Pick a point name and tap the image. The next empty point is picked for you.';
+
+  @override
+  String get guide_point2_t => 'Move a point';
+
+  @override
+  String get guide_point2_b =>
+      'Drag a placed point to move it. Points that are hidden can be marked as occluded.';
+
+  @override
+  String get guide_mask1_t => 'Paint with the brush';
+
+  @override
+  String get guide_mask1_b =>
+      'Pick a class and paint over the object. Use the eraser for any spill.';
+
+  @override
+  String get guide_mask2_t => 'Fill and edge tracing';
+
+  @override
+  String get guide_mask2_b =>
+      'Fill paints the similar region you tap in one go. Edge tracing snaps to the boundary as you place points and fills the inside.';
+
+  @override
+  String get guide_cls1_t => 'Pick a class';
+
+  @override
+  String get guide_cls1_b =>
+      'Tap the matching class and you move on to the next item (you can turn this off in settings).';
+
+  @override
+  String get guide_text1_t => 'Drag across words';
+
+  @override
+  String get guide_text1_b =>
+      'Drag across words in the text, then tap a class.';
+
+  @override
+  String get guide_text2_t => 'Edit a span';
+
+  @override
+  String get guide_text2_b =>
+      'Tap a marked span to select it. Tap another class to change it, or delete it.';
+
+  @override
+  String get guide_series1_t => 'Drag a range on the chart';
+
+  @override
+  String get guide_series1_b =>
+      'Pick a class and drag across the chart to mark a range.';
+
+  @override
+  String get guide_series2_t => 'Edit a range';
+
+  @override
+  String get guide_series2_b =>
+      'Tap a marked range to select it. Tap another class to change it, or delete it.';
 }
