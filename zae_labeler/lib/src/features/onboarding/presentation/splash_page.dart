@@ -102,24 +102,18 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                       const SizedBox(height: 14),
                       _Rise(
                         order: 2,
-                        child: Wrap(
-                          alignment: WrapAlignment.center,
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: [
-                            for (final (i, (icon, text)) in [
-                              (Icons.label_outline_rounded, l.splash_featClassify),
-                              (Icons.crop_free_rounded, l.splash_featBox),
-                              (Icons.pentagon_outlined, l.splash_featPolygon),
-                              (Icons.scatter_plot_outlined, l.splash_featKeypoint),
-                              (Icons.brush_outlined, l.splash_featSeg),
-                              (Icons.show_chart_rounded, l.splash_featTimeseries),
-                              (Icons.group_outlined, l.splash_featCollab),
-                              (Icons.fact_check_outlined, l.splash_featReview),
-                              (Icons.smart_toy_outlined, l.splash_featAgent),
-                              (Icons.ios_share_rounded, l.splash_featExport),
-                            ].indexed)
-                              _Pill(order: i, icon: icon, text: text),
+                        child: _FeaturePills(
+                          items: [
+                            (Icons.label_outline_rounded, l.splash_featClassify),
+                            (Icons.crop_free_rounded, l.splash_featBox),
+                            (Icons.pentagon_outlined, l.splash_featPolygon),
+                            (Icons.scatter_plot_outlined, l.splash_featKeypoint),
+                            (Icons.brush_outlined, l.splash_featSeg),
+                            (Icons.show_chart_rounded, l.splash_featTimeseries),
+                            (Icons.group_outlined, l.splash_featCollab),
+                            (Icons.fact_check_outlined, l.splash_featReview),
+                            (Icons.smart_toy_outlined, l.splash_featAgent),
+                            (Icons.ios_share_rounded, l.splash_featExport),
                           ],
                         ),
                       ),
@@ -223,11 +217,50 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
   );
 }
 
+/// 기능 알약 목록. 좁은 화면(모바일)에서는 앞의 몇 개만 보이고 "+N"으로 펼칩니다.
+class _FeaturePills extends StatefulWidget {
+  final List<(IconData, String)> items;
+  const _FeaturePills({required this.items});
+
+  @override
+  State<_FeaturePills> createState() => _FeaturePillsState();
+}
+
+class _FeaturePillsState extends State<_FeaturePills> {
+  static const _collapsedCount = 5;
+  bool _expanded = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final narrow = MediaQuery.sizeOf(context).width < 480;
+    final items = widget.items;
+    final shown = narrow && !_expanded ? items.take(_collapsedCount).toList() : items;
+    final hidden = items.length - shown.length;
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 6,
+        runSpacing: 6,
+        children: [
+          for (final (i, (icon, text)) in shown.indexed) _Pill(order: i, icon: icon, text: text),
+          if (narrow && hidden > 0) _Pill(order: shown.length, icon: Icons.add_rounded, text: '$hidden', onTap: () => setState(() => _expanded = true)),
+          if (narrow && _expanded && items.length > _collapsedCount)
+            _Pill(order: 0, icon: Icons.expand_less_rounded, text: '', onTap: () => setState(() => _expanded = false)),
+        ],
+      ),
+    );
+  }
+}
+
 class _Pill extends StatelessWidget {
   final int order;
   final IconData icon;
   final String text;
-  const _Pill({required this.order, required this.icon, required this.text});
+  final VoidCallback? onTap;
+  const _Pill({required this.order, required this.icon, required this.text, this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -242,7 +275,12 @@ class _Pill extends StatelessWidget {
         opacity: t.clamp(0, 1),
         child: Transform.scale(scale: 0.6 + 0.4 * t, child: c),
       ),
-      child: _pill(theme, scheme),
+      child: onTap == null
+          ? _pill(theme, scheme)
+          : Material(
+              type: MaterialType.transparency,
+              child: InkWell(borderRadius: BorderRadius.circular(999), onTap: onTap, child: _pill(theme, scheme)),
+            ),
     );
   }
 
@@ -258,8 +296,17 @@ class _Pill extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(icon, size: 14, color: scheme.primary),
-          const SizedBox(width: 5),
-          Text(text, style: theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
+          if (text.isNotEmpty) ...[
+            const SizedBox(width: 5),
+            Flexible(
+              child: Text(
+                text,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+            ),
+          ],
         ],
       ),
     );

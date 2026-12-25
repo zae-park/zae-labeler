@@ -1004,5 +1004,11 @@
     "predict_newClasses": "프로젝트에 없는 클래스 {count}개",
     "predict_addClasses": "프로젝트 클래스에 추가하기",
     "predict_skipNewClass": "이 클래스를 쓰는 {count}개 항목은 건너뜁니다",
-    "predict_confirmedKept": "\"AI 제안\" 표시 없이 완료된 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다."
+    "predict_confirmedKept": "\"AI 제안\" 표시 없이 완료된 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다.",
+    "export_preview": "미리보기",
+    "export_previewEmpty": "아직 라벨이 없어 빈 결과로 보여 드려요.",
+    "export_previewFailed": "미리보기를 만들지 못했어요.",
+    "export_previewMoreFiles": "외 {count}개 파일",
+    "common_showAllCount": "모두 보기 ({count}개)",
+    "common_collapse": "접기"
 }

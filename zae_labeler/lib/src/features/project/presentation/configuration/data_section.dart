@@ -323,27 +323,28 @@ class AcceptedFormats extends StatelessWidget {
             children: [
               for (final t in mode.acceptedFileTypes)
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: scheme.surface,
-                    borderRadius: BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: scheme.outlineVariant),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(fileTypeIcon(t), size: 16, color: scheme.primary),
-                      const SizedBox(width: 6),
+                      Icon(fileTypeIcon(t), size: 14, color: scheme.primary),
+                      const SizedBox(width: 4),
                       Text(fileTypeName(l, t), style: theme.textTheme.labelMedium),
-                      const SizedBox(width: 6),
-                      // 좁은 화면에서 확장자가 길면 줄바꿈(칩이 화면 밖으로 넘치지 않게)
-                      Flexible(
-                        child: Text(displayExtensionsOf(t).join(' · '), style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
-                      ),
                     ],
                   ),
                 ),
             ],
+          ),
+          const SizedBox(height: 6),
+          // 확장자는 칩 밖에 작은 글씨로: 좁은 화면에서도 칩이 커지지 않게
+          Text(
+            [for (final t in mode.acceptedFileTypes) displayExtensionsOf(t).join(' · ')].join('  ·  '),
+            style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],
       ),

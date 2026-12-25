@@ -18,9 +18,12 @@ class ClassificationLabelSelector extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 클래스가 많으면(좁은 화면의 가로 배치) 버튼을 작게 하고, 3줄 높이 안에서 스크롤합니다.
+    final many = !vertical && classes.length > 6;
     final buttons = [
       for (var i = 0; i < classes.length; i++)
         LabelButton(
+          dense: many,
           label: classes[i],
           shortcut: i < 9 ? '${i + 1}' : null,
           isSelected: isSelected(classes[i]),
@@ -35,7 +38,15 @@ class ClassificationLabelSelector extends StatelessWidget {
         children: [for (final b in buttons) Padding(padding: const EdgeInsets.only(bottom: 8), child: b)],
       );
     }
-    return Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: buttons);
+    final wrap = Wrap(spacing: many ? 6 : 8, runSpacing: many ? 6 : 8, alignment: WrapAlignment.center, children: buttons);
+    if (!many) return wrap;
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxHeight: 3 * 36 + 2 * 6 + 4),
+      child: Scrollbar(
+        thumbVisibility: true,
+        child: SingleChildScrollView(padding: const EdgeInsets.only(right: 10), child: wrap),
+      ),
+    );
   }
 }
 
@@ -53,6 +64,9 @@ class LabelButton extends StatelessWidget {
   /// 끝난 항목(키포인트: 이미 찍은 점) 표시: 색 점 안에 체크
   final bool done;
 
+  /// 작은 버튼(클래스가 많을 때)
+  final bool dense;
+
   const LabelButton({
     super.key,
     required this.label,
@@ -62,6 +76,7 @@ class LabelButton extends StatelessWidget {
     this.expand = false,
     this.color,
     this.done = false,
+    this.dense = false,
   });
 
   @override
@@ -94,7 +109,7 @@ class LabelButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             onTap: onPressed,
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(12, 11, 10, 11),
+              padding: dense ? const EdgeInsets.fromLTRB(10, 7, 8, 7) : const EdgeInsets.fromLTRB(12, 11, 10, 11),
               child: Row(
                 mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
                 children: [
@@ -109,9 +124,9 @@ class LabelButton extends StatelessWidget {
                     ),
                     child: done ? const Icon(Icons.check_rounded, size: 10, color: Colors.white) : null,
                   ),
-                  const SizedBox(width: 10),
+                  SizedBox(width: dense ? 7 : 10),
                   if (expand) Expanded(child: name) else Flexible(child: name),
-                  const SizedBox(width: 10),
+                  SizedBox(width: dense ? 6 : 10),
                   if (isSelected)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),

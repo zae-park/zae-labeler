@@ -30,8 +30,8 @@ void main() {
   late SharedPreferences prefs;
   late List<(String, int)> saved;
 
-  Future<void> pump(WidgetTester tester, {Map<String, Object> initial = const {}}) async {
-    tester.view.physicalSize = const Size(1000, 1400);
+  Future<void> pump(WidgetTester tester, {Map<String, Object> initial = const {}, Size size = const Size(1000, 1400)}) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(initial);
@@ -92,6 +92,22 @@ void main() {
     expect(prefs.getStringList('export_formats:singleClassification')!.toSet(), {'csv', 'jsonl'});
     expect(prefs.getBool('export_include_data'), isTrue);
     await tester.pump(const Duration(seconds: 3)); // 알림 타이머 정리
+  });
+
+  testWidgets('고른 형식의 결과 예시를 미리 보여 준다', (tester) async {
+    await pump(tester);
+    expect(find.text('Preview'), findsOneWidget);
+    expect(find.text('P_labels.csv'), findsOneWidget, reason: '나올 파일 이름');
+    expect(find.textContaining('a.png'), findsWidgets, reason: '첫 라벨 내용');
+    await tester.tap(find.byKey(const ValueKey('fmt-jsonl')));
+    await tester.pumpAndSettle();
+    expect(find.text('P_labels.jsonl'), findsOneWidget, reason: '누른 형식으로 바뀜');
+  });
+
+  testWidgets('좁은 화면에서도 목록과 미리보기가 넘치지 않는다', (tester) async {
+    await pump(tester, size: const Size(390, 844));
+    expect(tester.takeException(), isNull);
+    expect(find.text('Preview'), findsOneWidget);
   });
 
   testWidgets('형식을 모두 끄면 내보내기 버튼이 비활성', (tester) async {

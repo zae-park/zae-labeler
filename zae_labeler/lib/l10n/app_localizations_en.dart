@@ -3630,4 +3630,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get predict_confirmedKept =>
       'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.';
+
+  @override
+  String get export_preview => 'Preview';
+
+  @override
+  String get export_previewEmpty =>
+      'No labels yet — this is what an empty export looks like.';
+
+  @override
+  String get export_previewFailed => 'Couldn\'t build a preview.';
+
+  @override
+  String export_previewMoreFiles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more files',
+      one: 'and 1 more file',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String common_showAllCount(int count) {
+    return 'Show all ($count)';
+  }
+
+  @override
+  String get common_collapse => 'Show less';
 }

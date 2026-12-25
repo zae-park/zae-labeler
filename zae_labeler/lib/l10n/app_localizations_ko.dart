@@ -3480,4 +3480,26 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get predict_confirmedKept =>
       '\"AI 제안\" 표시 없이 완료된 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다.';
+
+  @override
+  String get export_preview => '미리보기';
+
+  @override
+  String get export_previewEmpty => '아직 라벨이 없어 빈 결과로 보여 드려요.';
+
+  @override
+  String get export_previewFailed => '미리보기를 만들지 못했어요.';
+
+  @override
+  String export_previewMoreFiles(int count) {
+    return '외 $count개 파일';
+  }
+
+  @override
+  String common_showAllCount(int count) {
+    return '모두 보기 ($count개)';
+  }
+
+  @override
+  String get common_collapse => '접기';
 }

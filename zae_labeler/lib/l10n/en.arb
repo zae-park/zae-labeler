@@ -2136,5 +2136,25 @@
             }
         }
     },
-    "predict_confirmedKept": "Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed."
+    "predict_confirmedKept": "Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.",
+    "export_preview": "Preview",
+    "export_previewEmpty": "No labels yet — this is what an empty export looks like.",
+    "export_previewFailed": "Couldn't build a preview.",
+    "export_previewMoreFiles": "{count, plural, =1{and 1 more file} other{and {count} more files}}",
+    "@export_previewMoreFiles": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "common_showAllCount": "Show all ({count})",
+    "@common_showAllCount": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "common_collapse": "Show less"
 }

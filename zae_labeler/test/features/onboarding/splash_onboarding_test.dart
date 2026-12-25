@@ -26,8 +26,8 @@ void main() {
   late SharedPreferences prefs;
   late FakeAuth auth;
 
-  Future<void> pump(WidgetTester tester, Widget home, {Map<String, Object> initialPrefs = const {}}) async {
-    tester.view.physicalSize = const Size(1200, 1000);
+  Future<void> pump(WidgetTester tester, Widget home, {Map<String, Object> initialPrefs = const {}, Size size = const Size(1200, 1000)}) async {
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues(initialPrefs);
@@ -63,6 +63,21 @@ void main() {
       await tester.pumpAndSettle();
       expect(auth.googleCalls, 1);
       expect(find.text('HOME'), findsOneWidget);
+    });
+
+    testWidgets('좁은 화면에서는 기능 알약 일부만 보이고 +N으로 펼친다', (tester) async {
+      await pump(tester, const SplashScreen(), size: const Size(390, 1400));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('COCO/YOLO format support'), findsNothing);
+      await tester.tap(find.text('5'));
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('COCO/YOLO format support'), findsOneWidget);
+    });
+
+    testWidgets('넓은 화면에서는 기능 알약이 모두 보인다', (tester) async {
+      await pump(tester, const SplashScreen());
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.text('COCO/YOLO format support'), findsOneWidget);
     });
 
     testWidgets('로그인 없이 시작: 앱 안에서 목록으로 가고 선택을 기억한다', (tester) async {

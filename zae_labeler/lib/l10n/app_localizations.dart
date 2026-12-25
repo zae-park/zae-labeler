@@ -6023,6 +6023,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.'**
   String get predict_confirmedKept;
+
+  /// No description provided for @export_preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get export_preview;
+
+  /// No description provided for @export_previewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No labels yet — this is what an empty export looks like.'**
+  String get export_previewEmpty;
+
+  /// No description provided for @export_previewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t build a preview.'**
+  String get export_previewFailed;
+
+  /// No description provided for @export_previewMoreFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{and 1 more file} other{and {count} more files}}'**
+  String export_previewMoreFiles(int count);
+
+  /// No description provided for @common_showAllCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all ({count})'**
+  String common_showAllCount(int count);
+
+  /// No description provided for @common_collapse.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get common_collapse;
 }
 
 class _AppLocalizationsDelegate
