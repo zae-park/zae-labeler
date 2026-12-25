@@ -963,7 +963,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectTile_downloadHint.
   ///
   /// In en, this message translates to:
-  /// **'A project file you can import on another device'**
+  /// **'Settings and labels in one file, to import on another device'**
   String get projectTile_downloadHint;
 
   /// No description provided for @projectTile_progress.
@@ -6059,6 +6059,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show less'**
   String get common_collapse;
+
+  /// No description provided for @projectImport_withLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Imported {name} with {count} labels.'**
+  String projectImport_withLabels(String name, int count);
 }
 
 class _AppLocalizationsDelegate

@@ -465,7 +465,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_exportHint => 'COCO·YOLO 등 학습용 형식으로 받기';
 
   @override
-  String get projectTile_downloadHint => '다른 기기에서 가져올 수 있는 프로젝트 파일';
+  String get projectTile_downloadHint => '설정과 라벨을 담은 파일 (다른 기기에서 가져오기)';
 
   @override
   String projectTile_progress(int complete, int total) {
@@ -3502,4 +3502,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get common_collapse => '접기';
+
+  @override
+  String projectImport_withLabels(String name, int count) {
+    return '$name을(를) 라벨 $count개와 함께 가져왔습니다.';
+  }
 }

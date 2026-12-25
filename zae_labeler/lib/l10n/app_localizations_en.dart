@@ -473,7 +473,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectTile_downloadHint =>
-      'A project file you can import on another device';
+      'Settings and labels in one file, to import on another device';
 
   @override
   String projectTile_progress(int complete, int total) {
@@ -3659,4 +3659,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get common_collapse => 'Show less';
+
+  @override
+  String projectImport_withLabels(String name, int count) {
+    return 'Imported $name with $count labels.';
+  }
 }

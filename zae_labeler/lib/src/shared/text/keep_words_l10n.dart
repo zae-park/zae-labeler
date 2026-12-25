@@ -1999,6 +1999,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String export_previewMoreFiles(int count) => keepWords(_i.export_previewMoreFiles(count));
   @override
   String common_showAllCount(int count) => keepWords(_i.common_showAllCount(count));
+  @override
+  String projectImport_withLabels(String name, int count) => keepWords(_i.projectImport_withLabels(name, count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

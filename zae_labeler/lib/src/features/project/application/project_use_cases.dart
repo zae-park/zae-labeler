@@ -134,6 +134,17 @@ class ProjectUseCases {
   /// 단일 프로젝트 구성 다운로드(웹 등)
   Future<String> exportConfig(Project project) => projectRepo.exportConfig(project);
 
+  /// 프로젝트 파일에 담긴 라벨을 라벨 저장소에 넣고, 프로젝트는 라벨 없이 돌려줍니다(목록 저장은 호출자).
+  /// 같은 ID의 라벨은 파일 내용으로 덮어씁니다. 반환: (라벨을 뺀 프로젝트, 넣은 라벨 수)
+  Future<(Project, int)> absorbImportedLabels(Project project) async {
+    final labels = [
+      for (final l in project.labels)
+        if (l.isLabeled) l,
+    ];
+    if (labels.isNotEmpty && labelRepo != null) await labelRepo!.saveAllLabels(project.id, labels);
+    return (project.copyWith(labels: const []), labelRepo == null ? 0 : labels.length);
+  }
+
   // ────────────────────────────────────────────────────────────────────────────
   // 🔄 라이프사이클
   // ────────────────────────────────────────────────────────────────────────────

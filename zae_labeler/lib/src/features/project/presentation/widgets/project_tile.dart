@@ -5,6 +5,7 @@ import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
+import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../label/label.dart';
 import '../../../review/review.dart';
@@ -222,6 +223,7 @@ class ProjectTile extends ConsumerWidget {
                     ],
                   ),
                 ],
+                if (_DataStrip.imagesOf(project).isNotEmpty) ...[const SizedBox(height: 12), _DataStrip(project: project)],
                 const SizedBox(height: 14),
                 _ClassPreview(classes: project.classes),
                 const SizedBox(height: 18),
@@ -601,6 +603,48 @@ class _LastActivity extends ConsumerWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 2),
       child: Text(text, key: const Key('project-last-activity'), style: style, maxLines: 1, overflow: TextOverflow.ellipsis),
+    );
+  }
+}
+
+/// 프로젝트 데이터 앞쪽 몇 장을 작은 썸네일 줄로(여러 프로젝트를 한눈에 구분).
+class _DataStrip extends StatelessWidget {
+  final Project project;
+  const _DataStrip({required this.project});
+
+  static const _max = 6;
+  static const _size = 36.0;
+
+  static List<DataInfo> imagesOf(Project p) => [
+    for (final d in p.dataInfos.take(40))
+      if (isImageData(d)) d,
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    final images = imagesOf(project);
+    final rest = project.dataInfos.length - (images.length.clamp(0, _max));
+    final shown = images.take(rest > 0 ? _max - 1 : _max).toList();
+    final more = project.dataInfos.length - shown.length;
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      key: const Key('project-data-strip'),
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (final d in shown)
+          Padding(
+            padding: const EdgeInsets.only(right: 6),
+            child: LabelThumbnail(info: d, size: _size, cover: true, borderRadius: BorderRadius.circular(6)),
+          ),
+        if (more > 0)
+          Container(
+            width: _size,
+            height: _size,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(6)),
+            child: Text('+$more', style: Theme.of(context).textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant)),
+          ),
+      ],
     );
   }
 }

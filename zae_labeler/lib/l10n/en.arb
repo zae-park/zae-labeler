@@ -217,7 +217,7 @@
     },
     "projectTile_more": "More actions",
     "projectTile_exportHint": "COCO, YOLO and other training formats",
-    "projectTile_downloadHint": "A project file you can import on another device",
+    "projectTile_downloadHint": "Settings and labels in one file, to import on another device",
     "projectTile_progress": "{complete} / {total} done",
     "@projectTile_progress": {
         "placeholders": {
@@ -2156,5 +2156,16 @@
             }
         }
     },
-    "common_collapse": "Show less"
+    "common_collapse": "Show less",
+    "projectImport_withLabels": "Imported {name} with {count} labels.",
+    "@projectImport_withLabels": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            },
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

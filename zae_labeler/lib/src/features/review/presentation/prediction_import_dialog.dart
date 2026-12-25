@@ -48,7 +48,7 @@ Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project proj
   if (!context.mounted) return null;
   final choice = await showDialog<({bool overwrite, bool asSuggestion, bool addClasses})>(
     context: context,
-    builder: (_) => _PlanDialog(fileName: source, plan: plan, labeledIds: labeledIds),
+    builder: (_) => _PlanDialog(fileName: source, plan: plan, labeledIds: labeledIds, project: project),
   );
   if (choice == null) return null;
 
@@ -79,8 +79,9 @@ class _PlanDialog extends StatefulWidget {
   final String fileName;
   final PredictionPlan plan;
   final Set<String> labeledIds;
+  final Project project;
 
-  const _PlanDialog({required this.fileName, required this.plan, required this.labeledIds});
+  const _PlanDialog({required this.fileName, required this.plan, required this.labeledIds, required this.project});
 
   @override
   State<_PlanDialog> createState() => _PlanDialogState();
@@ -90,6 +91,35 @@ class _PlanDialogState extends State<_PlanDialog> {
   bool _overwrite = false;
   bool _confirmed = false;
   bool _addClasses = true;
+
+  /// 가져올 라벨 앞쪽 몇 장을 그림 위에 겹쳐 미리 보여 줍니다(좌표·클래스 순서가 맞는지 눈으로 확인).
+  List<Widget> _samples(PredictionPlan plan) {
+    final byId = {for (final d in widget.project.dataInfos) d.id: d};
+    final classes = [...widget.project.classes, ...plan.newClasses];
+    final picks = [
+      for (final e in plan.labels.entries)
+        if (byId[e.key] case final info? when isImageData(info)) (info, e.value),
+    ].take(3).toList();
+    if (picks.isEmpty) return const [];
+    return [
+      const SizedBox(height: 10),
+      SizedBox(
+        height: 76,
+        child: Row(
+          children: [
+            for (final (info, label) in picks)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Tooltip(
+                  message: info.fileName,
+                  child: LabelThumbnail(key: ValueKey('predict-sample-${info.id}'), info: info, label: label, classes: classes, size: 76),
+                ),
+              ),
+          ],
+        ),
+      ),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -116,6 +146,7 @@ class _PlanDialogState extends State<_PlanDialog> {
               Text(l.predict_nothing)
             else ...[
               Text(l.predict_found(found), style: theme.textTheme.titleSmall),
+              ..._samples(plan),
               if (existing > 0) ...[
                 const SizedBox(height: 4),
                 Text(l.predict_existing(existing)),

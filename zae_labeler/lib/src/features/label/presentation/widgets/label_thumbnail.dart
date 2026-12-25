@@ -1,0 +1,238 @@
+// lib/src/features/label/presentation/widgets/label_thumbnail.dart
+//
+// 라벨을 겹쳐 보여 주는 작은 썸네일. 검수 목록·라벨 가져오기 미리보기·항목 목록·데이터 목록에서 씁니다.
+// - 이미지 항목만 그림을 보여 주고, 그 밖의 항목은 파일 종류 아이콘을 보여 줍니다.
+// - 상자·다각형·키포인트·칠한 영역을 클래스 색으로 겹칩니다(좌표는 모두 이미지 대비 비율).
+import 'dart:convert' show base64Decode;
+import 'dart:typed_data';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:zae_labeler/src/core/models/data/data_info.dart';
+import 'package:zae_labeler/src/core/models/data/file_type.dart';
+import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/infra/infra_providers.dart';
+
+import '../../../datasource/datasource.dart';
+import '../../application/export/image_codec.dart' show imageSizeOf;
+import '../../application/view_models/thumbnail_loader.dart';
+import 'segmentation_grid.dart' show segmentationColorFor;
+
+/// 앱 전체가 함께 쓰는 썸네일 보관소(라벨링 화면 밖: 검수·가져오기·데이터 목록).
+final appThumbnailsProvider = Provider<ThumbnailLoader>((ref) {
+  final storage = ref.watch(storageHelperProvider);
+  final loader = ThumbnailLoader(
+    size: 160,
+    readBytes: (info) async {
+      final b64 = (info.base64Content ?? '').trim();
+      if (b64.isNotEmpty) return displayableImageBytes(base64Decode(b64.contains(',') ? b64.split(',').last : b64));
+      return displayableImageBytes(await storage.readDataBytes(info));
+    },
+  );
+  ref.onDispose(loader.dispose);
+  return loader;
+});
+
+bool isImageData(DataInfo info) {
+  final mime = info.mimeType ?? '';
+  if (mime.isNotEmpty && FileTypeX.fromMime(mime) == FileType.image) return true;
+  return FileTypeX.fromFilename(info.fileName) == FileType.image;
+}
+
+IconData _typeIcon(DataInfo info) => switch (FileTypeX.fromFilename(info.fileName)) {
+  FileType.series => Icons.show_chart_rounded,
+  FileType.object => Icons.data_object_rounded,
+  FileType.text => Icons.notes_rounded,
+  _ => Icons.insert_drive_file_outlined,
+};
+
+/// 라벨을 겹친 썸네일. [label]이 없으면 그림만 보여 줍니다.
+class LabelThumbnail extends ConsumerStatefulWidget {
+  final DataInfo info;
+  final LabelModel? label;
+  final List<String> classes;
+  final double size;
+  final BorderRadius borderRadius;
+
+  /// 지정하지 않으면 앱 공용 보관소를 씁니다(라벨링 화면은 자체 보관소를 넘김).
+  final ThumbnailLoader? loader;
+
+  /// true면 정사각 칸을 꽉 채우고(잘림), false면 그림 전체가 보이게 맞춥니다.
+  final bool cover;
+
+  const LabelThumbnail({
+    super.key,
+    required this.info,
+    this.label,
+    this.classes = const [],
+    this.size = 48,
+    this.borderRadius = const BorderRadius.all(Radius.circular(8)),
+    this.loader,
+    this.cover = false,
+  });
+
+  @override
+  ConsumerState<LabelThumbnail> createState() => _LabelThumbnailState();
+}
+
+class _LabelThumbnailState extends ConsumerState<LabelThumbnail> {
+  Uint8List? _bytes;
+  (int, int)? _px;
+  bool _failed = false;
+  ThumbnailLoader? _loader;
+
+  ThumbnailLoader get _l => widget.loader ?? ref.read(appThumbnailsProvider);
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant LabelThumbnail old) {
+    super.didUpdateWidget(old);
+    if (old.info.id != widget.info.id || old.loader != widget.loader) {
+      _loader?.cancel(old.info.id);
+      _bytes = null;
+      _px = null;
+      _failed = false;
+      _load();
+    }
+  }
+
+  void _set(Uint8List? b) {
+    _bytes = b;
+    _px = b == null ? null : imageSizeOf(b);
+  }
+
+  void _load() {
+    if (!isImageData(widget.info)) return;
+    final loader = _loader = _l;
+    final id = widget.info.id;
+    final hit = loader.cached(id);
+    if (hit != null) return _set(hit);
+    if (loader.hasFailed(id)) {
+      _failed = true;
+      return;
+    }
+    loader.request(widget.info).then((b) {
+      if (!mounted || widget.info.id != id) return;
+      setState(() {
+        _set(b);
+        _failed = b == null && loader.hasFailed(id);
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _loader?.cancel(widget.info.id);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final bytes = _bytes, px = _px;
+    Widget child;
+    if (bytes != null && px != null) {
+      final (w, h) = px;
+      child = FittedBox(
+        fit: widget.cover ? BoxFit.cover : BoxFit.contain,
+        clipBehavior: Clip.hardEdge,
+        child: SizedBox(
+          width: w.toDouble(),
+          height: h.toDouble(),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.memory(bytes, fit: BoxFit.fill, gaplessPlayback: true, filterQuality: FilterQuality.medium),
+              if (widget.label case final label?) CustomPaint(painter: LabelOverlayPainter(label, widget.classes)),
+            ],
+          ),
+        ),
+      );
+    } else {
+      final image = isImageData(widget.info);
+      child = Center(
+        child: Icon(
+          image ? (_failed ? Icons.broken_image_outlined : Icons.image_outlined) : _typeIcon(widget.info),
+          size: widget.size * 0.42,
+          color: scheme.onSurfaceVariant,
+        ),
+      );
+    }
+    return ClipRRect(
+      borderRadius: widget.borderRadius,
+      child: SizedBox.square(
+        dimension: widget.size,
+        child: ColoredBox(color: scheme.surfaceContainerHighest, child: child),
+      ),
+    );
+  }
+}
+
+/// 라벨 겹침 그림. 크기는 그림이 그려진 영역과 같아야 합니다.
+class LabelOverlayPainter extends CustomPainter {
+  final LabelModel label;
+  final List<String> classes;
+  LabelOverlayPainter(this.label, this.classes);
+
+  Color _colorOf(String c) {
+    final i = classes.indexOf(c);
+    return segmentationColorFor(i < 0 ? (c.hashCode & 0x7fffffff) : i);
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    // 썸네일 크기와 상관없이 선 굵기가 비슷하게 보이도록 긴 변 기준으로 잡습니다.
+    final stroke = (size.longestSide / 60).clamp(1.0, 6.0);
+    Paint line(Color c) => Paint()
+      ..color = c
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke;
+    Paint fill(Color c, [double a = 0.28]) => Paint()..color = c.withValues(alpha: a);
+
+    switch (label) {
+      case BoundingBoxLabelModel(:final label?):
+        for (final b in label) {
+          final r = Rect.fromLTWH(b.x * size.width, b.y * size.height, b.w * size.width, b.h * size.height);
+          final c = _colorOf(b.classLabel);
+          canvas.drawRect(r, fill(c, 0.18));
+          canvas.drawRect(r, line(c));
+        }
+      case PolygonLabelModel(:final label?):
+        for (final p in label) {
+          if (p.points.length < 2) continue;
+          final path = Path()..addPolygon([for (final q in p.points) Offset(q.x * size.width, q.y * size.height)], true);
+          final c = _colorOf(p.classLabel);
+          canvas.drawPath(path, fill(c));
+          canvas.drawPath(path, line(c));
+        }
+      case KeypointLabelModel(:final instances):
+        final c = segmentationColorFor(0);
+        for (final inst in instances) {
+          for (final k in inst.points) {
+            if (!k.visible) continue;
+            canvas.drawCircle(Offset(k.x * size.width, k.y * size.height), stroke * 1.6, Paint()..color = c);
+          }
+        }
+      case SegmentationLabelModel(label: final seg?):
+        final g = seg.gridSize;
+        final cw = size.width / g, ch = size.height / g;
+        for (final e in seg.segments.entries) {
+          final p = fill(_colorOf(e.key), 0.5);
+          for (final (x, y) in e.value.indices) {
+            canvas.drawRect(Rect.fromLTWH(x * cw, y * ch, cw + 0.5, ch + 0.5), p);
+          }
+        }
+      default:
+        break;
+    }
+  }
+
+  @override
+  bool shouldRepaint(LabelOverlayPainter old) => old.label != label || old.classes != classes;
+}

@@ -17,6 +17,7 @@ import '../../../../infra/infra_providers.dart';
 import '../../../../infra/drop/file_drop.dart' show DroppedFile, DroppedItems;
 import '../../../../infra/folder/folder_access.dart';
 import '../../../datasource/datasource.dart';
+import '../../../label/label.dart' show LabelThumbnail;
 import '../widgets/mode_icon.dart';
 import '../../application/project_editor_provider.dart';
 
@@ -274,7 +275,9 @@ class ConfigDataSection extends ConsumerWidget {
                 final ok = state.project.mode.accepts(infos[i]);
                 return ListTile(
                   dense: true,
-                  leading: Icon(iconOf(typeOf(infos[i])), color: ok ? null : theme.colorScheme.error),
+                  leading: ok
+                      ? LabelThumbnail(key: ValueKey('data-thumb-${infos[i].id}'), info: infos[i], size: 36, borderRadius: BorderRadius.circular(6))
+                      : Icon(iconOf(typeOf(infos[i])), color: theme.colorScheme.error),
                   title: Text(infos[i].fileName, overflow: TextOverflow.ellipsis),
                   subtitle: ok ? null : Text(l.data_incompatibleRow, style: TextStyle(color: theme.colorScheme.error)),
                   trailing: Row(

@@ -151,7 +151,7 @@
     "projectTile_classCount": "클래스 {count}개",
     "projectTile_more": "더 보기",
     "projectTile_exportHint": "COCO·YOLO 등 학습용 형식으로 받기",
-    "projectTile_downloadHint": "다른 기기에서 가져올 수 있는 프로젝트 파일",
+    "projectTile_downloadHint": "설정과 라벨을 담은 파일 (다른 기기에서 가져오기)",
     "projectTile_progress": "{complete} / {total} 완료",
     "account_signedOut": "로그인하지 않음",
     "account_localOnly": "프로젝트가 이 기기에만 저장됩니다.",
@@ -1010,5 +1010,6 @@
     "export_previewFailed": "미리보기를 만들지 못했어요.",
     "export_previewMoreFiles": "외 {count}개 파일",
     "common_showAllCount": "모두 보기 ({count}개)",
-    "common_collapse": "접기"
+    "common_collapse": "접기",
+    "projectImport_withLabels": "{name}을(를) 라벨 {count}개와 함께 가져왔습니다."
 }
