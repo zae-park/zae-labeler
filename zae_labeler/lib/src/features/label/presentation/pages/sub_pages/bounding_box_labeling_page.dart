@@ -36,12 +36,12 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
       child: ImageAlignedOverlay(
         key: ValueKey('bbox-${vm.currentIndex}'),
         image: image,
-        overlay: BoundingBoxCanvas(viewModel: vm, onQuickMenu: menu),
+        overlay: BoundingBoxCanvas(viewModel: vm, onQuickMenu: menu, onClassTag: (i, g) => _showClassMenu(context, vm, i, g)),
       ),
     );
   }
 
-  /// 오른쪽 클릭·휠 클릭·길게 누르기: 클래스(선택한 상자면 그 상자의 클래스) · 선택 해제 · 지우기 · 실행 취소
+  /// 오른쪽 클릭·휠 클릭·길게 누르기: 클래스(선택한 상자면 그 상자의 클래스) · 확대 · 복제 · 선택 해제 · 지우기 · 실행 취소
   void _showQuickMenu(BuildContext context, BoundingBoxLabelingViewModel vm, Offset globalPosition) {
     final l = context.l10n;
     final classes = vm.project.classes;
@@ -56,6 +56,8 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
           (label: classes[i], color: segmentationColorFor(i), selected: current == classes[i], done: false, onTap: () => vm.setSelectedClass(classes[i])),
       ],
       actions: [
+        if (sel != null) quickAction('zoom-box', Icons.center_focus_strong_rounded, l.bbox_zoomToBox, () => vm.requestFocus(sel)),
+        if (sel != null) quickAction('duplicate', Icons.copy_all_rounded, l.bbox_duplicate, vm.duplicateSelected),
         if (sel != null) quickAction('deselect', Icons.deselect_rounded, l.shortcut_deselect, () => vm.selectBox(null)),
         if (sel != null) quickAction('delete', Icons.delete_outline, l.shortcut_deleteBox, vm.deleteSelected, destructive: true),
         quickAction('undo', Icons.undo_rounded, l.segmentation_undo, vm.canUndo ? vm.undo : null),
@@ -64,30 +66,98 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
     );
   }
 
+  /// 방금 그린 상자의 꼬리표를 눌렀을 때: 그 상자의 클래스만 고르는 작은 메뉴.
+  void _showClassMenu(BuildContext context, BoundingBoxLabelingViewModel vm, int index, Offset globalPosition) {
+    if (index >= vm.boxes.length) return;
+    final classes = vm.project.classes;
+    final current = vm.boxes[index].classLabel;
+    showLabelQuickMenu(
+      context,
+      globalPosition,
+      chips: [
+        for (var i = 0; i < classes.length; i++)
+          (label: classes[i], color: segmentationColorFor(i), selected: current == classes[i], done: false, onTap: () => vm.setBoxClass(index, classes[i])),
+      ],
+      actions: [quickAction('delete', Icons.delete_outline, context.l10n.shortcut_deleteBox, () => vm.deleteBox(index), destructive: true)],
+    );
+  }
+
+  /// 다음(또는 이전) 상자를 골라 확대. 끝을 지나면 맞춤으로 돌아가며 알립니다.
+  void _stepBox(BuildContext context, BoundingBoxLabelingViewModel vm, {bool backwards = false}) {
+    if (vm.selectNextBox(backwards: backwards)) return;
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(context.l10n.bbox_reviewDone), duration: const Duration(seconds: 2)));
+  }
+
   @override
   Widget buildModeSpecificUI(BuildContext context, BoundingBoxLabelingViewModel vm, {required bool wide}) {
     final l = context.l10n;
     final classes = vm.project.classes;
     final boxes = vm.boxes;
+    final sel = vm.selectedBox;
+    // 칩 줄은 늘 무엇을 바꾸는지 밝힙니다: 선택이 없으면 "다음에 그릴 상자", 있으면 "선택한 상자".
+    final current = sel != null ? boxes[sel].classLabel : vm.selectedClass;
     final picker = ClassPickList(
+      key: ValueKey(sel == null ? 'class-pick-new' : 'class-pick-box'),
       classes: classes,
       wide: wide,
-      isSelected: (i) => vm.selectedClass == classes[i],
+      caption: sel == null ? l.bbox_classForNew : '${l.bbox_classForSelected} ${sel + 1}',
+      isSelected: (i) => current == classes[i],
       onSelect: (i) => vm.setSelectedClass(classes[i]),
     );
-    final toolbar = PanelToolbar(
-      tools: [
-        if (!wide)
-          ObjectListButton(
-            label: l.bbox_boxes,
-            count: boxes.length,
-            onPressed: () => showObjectListSheet(context, listenable: vm, title: l.bbox_boxes, build: (c) => _boxList(c, vm)),
-          ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
-      ],
-      trailing: DangerTextButton(icon: Icons.delete_sweep_outlined, label: l.bbox_clear, onPressed: boxes.isEmpty ? null : () => _confirmClear(context, vm)),
+    final next = IconButton(
+      key: const Key('bbox-next'),
+      tooltip: l.bbox_nextBox,
+      icon: const Icon(Icons.skip_next_rounded),
+      onPressed: boxes.isEmpty ? null : () => _stepBox(context, vm),
     );
+    final list = ObjectListButton(
+      label: l.bbox_boxes,
+      count: boxes.length,
+      onPressed: () => showObjectListSheet(context, listenable: vm, title: l.bbox_boxes, build: (c) => _boxList(c, vm)),
+    );
+    // 도구 막대도 상황에 맞게: 선택했으면 그 상자 도구, 아니면 실행 취소·전체 지우기.
+    final toolbar = sel != null
+        ? PanelToolbar(
+            key: const Key('bbox-toolbar-selected'),
+            tools: [
+              if (!wide) list,
+              next,
+              IconButton(
+                key: const Key('bbox-duplicate'),
+                tooltip: l.bbox_duplicate,
+                icon: const Icon(Icons.copy_all_rounded),
+                onPressed: vm.duplicateSelected,
+              ),
+              IconButton(
+                key: const Key('bbox-delete'),
+                tooltip: l.shortcut_deleteBox,
+                icon: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
+                onPressed: vm.deleteSelected,
+              ),
+            ],
+            trailing: IconButton(
+              key: const Key('bbox-deselect'),
+              tooltip: l.shortcut_deselect,
+              icon: const Icon(Icons.close_rounded),
+              onPressed: () => vm.selectBox(null),
+            ),
+          )
+        : PanelToolbar(
+            tools: [
+              if (!wide) list,
+              IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
+              IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+              next,
+            ],
+            trailing: IconButton(
+              key: const Key('bbox-clear'),
+              tooltip: l.bbox_clear,
+              icon: Icon(Icons.delete_sweep_outlined, color: boxes.isEmpty ? null : Theme.of(context).colorScheme.error),
+              onPressed: boxes.isEmpty ? null : () => _confirmClear(context, vm),
+            ),
+          );
     final hint = PanelHint([l.bbox_hint, canvasInputHint(context)], center: !wide);
 
     if (!wide) {
@@ -140,7 +210,10 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
               title: '${i + 1}. ${boxes[i].classLabel}',
               subtitle: '${(boxes[i].w * 100).round()}% × ${(boxes[i].h * 100).round()}%',
               selected: vm.selectedBox == i,
-              onTap: () => vm.selectBox(i),
+              onTap: () {
+                vm.selectBox(i);
+                vm.requestFocus(i);
+              },
               onDelete: () => vm.deleteBox(i),
               deleteTooltip: l.projectTile_delete,
             ),
@@ -195,11 +268,33 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
       vm.selectBox(null);
       return true;
     }
+    // Tab / Shift+Tab: 상자를 하나씩 확대해 보기
+    if (key == LogicalKeyboardKey.tab && !mod) {
+      _stepBox(context, vm, backwards: kb.isShiftPressed);
+      return true;
+    }
+    // Alt(⌥)+방향키: 선택한 상자를 조금씩(Shift를 더하면 크게) 옮기기
+    if (kb.isAltPressed && vm.selectedBox != null) {
+      final step = kb.isShiftPressed ? 0.01 : 0.001;
+      final (dx, dy) = switch (key) {
+        LogicalKeyboardKey.arrowLeft => (-step, 0.0),
+        LogicalKeyboardKey.arrowRight => (step, 0.0),
+        LogicalKeyboardKey.arrowUp => (0.0, -step),
+        LogicalKeyboardKey.arrowDown => (0.0, step),
+        _ => (0.0, 0.0),
+      };
+      if (dx != 0 || dy != 0) {
+        vm.nudgeSelected(dx, dy);
+        return true;
+      }
+    }
     return false;
   }
 
   @override
   List<ShortcutEntry> extraShortcuts(AppLocalizations loc) => [
+    (['Tab', 'Shift+Tab'], loc.shortcut_cycleBoxes),
+    (['Alt+←↑→↓'], loc.shortcut_nudgeBox),
     (['Del'], loc.shortcut_deleteBox),
     (['Esc'], loc.shortcut_deselect),
     (['Ctrl+Z', 'Ctrl+Y'], loc.shortcut_undoRedo),

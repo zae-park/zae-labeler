@@ -10,14 +10,22 @@
 //   JSONL 한 줄에 위 객체 하나
 //   CSV   file,class   /  file,classes("cat;dog")  /  file,class,x,y,w,h (상자 하나에 한 줄)
 //   COCO  {"images", "annotations", "categories"} — 바운딩 박스·폴리곤(segmentation)·키포인트 프로젝트(픽셀 좌표를 이미지 크기로 나눔)
+//   YOLO  이미지마다 .txt(상자·YOLO-seg·YOLO-pose) + classes.txt / obj.names / data.yaml — 여러 파일이나 ZIP으로
+//   VOC   Pascal VOC XML(이미지마다 하나)
+//   Label Studio JSON 내보내기(작업 목록)
+//   ZIP   위 파일들을 묶은 것
 import 'dart:convert';
+import 'dart:typed_data';
 
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../core/codec/label_codec.dart';
 import '../../label/label.dart';
+import '../../datasource/datasource.dart' show expandZip, isZipName;
 
-enum PredictionFormat { json, jsonl, csv, coco }
+part 'interop_import.dart';
+
+enum PredictionFormat { json, jsonl, csv, coco, yolo, voc, labelStudio }
 
 /// 가져오기 전에 보여 줄 결과.
 class PredictionPlan {
@@ -32,7 +40,20 @@ class PredictionPlan {
   /// 형식이 틀린 예측 (이름, 이유)
   final List<(String, String)> invalid;
 
-  const PredictionPlan({required this.format, required this.labels, this.unmatched = const [], this.invalid = const []});
+  /// 프로젝트에 없는 클래스(처음 나온 순서). 가져오면서 프로젝트 클래스에 더할 수 있습니다.
+  final List<String> newClasses;
+
+  /// [newClasses]를 쓰는 항목 id(클래스를 더하지 않으면 이 항목들은 건너뜀)
+  final Set<String> usesNewClasses;
+
+  const PredictionPlan({
+    required this.format,
+    required this.labels,
+    this.unmatched = const [],
+    this.invalid = const [],
+    this.newClasses = const [],
+    this.usesNewClasses = const {},
+  });
 }
 
 class PredictionFormatException implements Exception {
@@ -46,13 +67,22 @@ class PredictionFormatException implements Exception {
 PredictionPlan parsePredictions(Project project, String fileName, String content) {
   if (!agentSupportsMode(project.mode)) throw const PredictionFormatException('Segmentation predictions cannot be imported yet.');
   final text = content.startsWith('\uFEFF') ? content.substring(1) : content;
-  final lower = fileName.toLowerCase();
   final builder = _PlanBuilder(project);
+  _parseInto(builder, fileName, text);
+  return builder.build();
+}
 
+void _parseInto(_PlanBuilder builder, String fileName, String text) {
+  final lower = fileName.toLowerCase();
+  if (lower.endsWith('.xml')) {
+    builder.format = PredictionFormat.voc;
+    _readVoc(builder, text, fileName);
+    return;
+  }
   if (lower.endsWith('.csv') || lower.endsWith('.tsv')) {
     builder.format = PredictionFormat.csv;
     _readCsv(builder, text, delimiter: lower.endsWith('.tsv') ? '\t' : ',');
-    return builder.build();
+    return;
   }
   if (lower.endsWith('.jsonl') || lower.endsWith('.ndjson')) {
     builder.format = PredictionFormat.jsonl;
@@ -69,7 +99,7 @@ PredictionPlan parsePredictions(Project project, String fileName, String content
       }
       builder.addObject(o, 'line $line');
     }
-    return builder.build();
+    return;
   }
 
   final Object? json;
@@ -81,7 +111,12 @@ PredictionPlan parsePredictions(Project project, String fileName, String content
   if (json is Map && json['images'] is List && json['annotations'] is List) {
     builder.format = PredictionFormat.coco;
     _readCoco(builder, json);
-    return builder.build();
+    return;
+  }
+  if (_isLabelStudio(json)) {
+    builder.format = PredictionFormat.labelStudio;
+    _readLabelStudio(builder, json as List);
+    return;
   }
   builder.format = PredictionFormat.json;
   final list = json is List ? json : (json is Map ? (json['predictions'] ?? json['labels'] ?? json['items']) : null);
@@ -97,12 +132,13 @@ PredictionPlan parsePredictions(Project project, String fileName, String content
   } else {
     throw const PredictionFormatException('Expected a list of predictions.');
   }
-  return builder.build();
 }
 
 class _PlanBuilder {
   final Project project;
-  final LabelCodec codec;
+  LabelCodec codec;
+  final newClasses = <String>[];
+  final usesNewClasses = <String>{};
   PredictionFormat format = PredictionFormat.json;
   final labels = <String, LabelModel>{};
   final unmatched = <String>[];
@@ -111,14 +147,27 @@ class _PlanBuilder {
   /// 이름(전체 경로·파일 이름, 소문자) → dataId
   final Map<String, String> _byName = {};
 
+  /// 확장자를 뺀 파일 이름(소문자) → dataId (YOLO·VOC 라벨 파일 이름 맞추기)
+  final Map<String, String> _byStem = {};
+
   _PlanBuilder(this.project) : codec = LabelCodec(project) {
     for (final d in project.dataInfos) {
       _byName[d.fileName.toLowerCase()] = d.id;
       _byName.putIfAbsent(_base(d.fileName), () => d.id);
       final path = d.filePath;
       if (path != null && path.isNotEmpty) _byName.putIfAbsent(_base(path), () => d.id);
+      _byStem.putIfAbsent(_stemOf(d.fileName), () => d.id);
     }
   }
+
+  static String _stemOf(String s) {
+    final b = _base(s);
+    final i = b.lastIndexOf('.');
+    return i > 0 ? b.substring(0, i) : b;
+  }
+
+  /// 확장자를 뺀 이름으로 찾기
+  String? dataIdByStem(String name) => _byStem[_stemOf(name)];
 
   static String _base(String s) => s.split(RegExp(r'[\\/]')).last.split('?').first.toLowerCase();
 
@@ -192,9 +241,44 @@ class _PlanBuilder {
     try {
       final normalized = _normalize(raw, outer);
       if (project.mode == LabelingMode.boundingBox && (normalized['boxes'] as List).isEmpty) return; // 상자 없음 = 예측 없음
+      // 프로젝트에 없는 클래스는 "새 클래스"로 모아 두고, 클래스를 더한 프로젝트 기준으로 검사합니다.
+      final unknown = _classNamesIn(normalized).where((c) => !project.classes.contains(c)).toSet();
+      if (unknown.isNotEmpty) {
+        final fresh = unknown.where((c) => !newClasses.contains(c)).toList();
+        if (fresh.isNotEmpty) {
+          newClasses.addAll(fresh);
+          codec = LabelCodec(project.copyWith(classes: [...project.classes, ...newClasses]));
+        }
+      }
       labels[itemId] = codec.build(itemId, normalized);
+      if (unknown.isNotEmpty) usesNewClasses.add(itemId);
     } on AgentToolError catch (e) {
       invalid.add((shown, e.message));
+    }
+  }
+
+  /// 정리한 라벨에 쓰인 클래스 이름(키포인트는 점 이름)
+  Iterable<String> _classNamesIn(Map<String, dynamic> n) sync* {
+    Iterable<Object?> field(String list, String key) => [
+      for (final e in (n[list] as List?) ?? const [])
+        if (e is Map) e[key],
+    ];
+    final raw = switch (project.mode) {
+      LabelingMode.singleClassification => [n['class']],
+      LabelingMode.multiClassification => (n['classes'] as List?) ?? const [],
+      LabelingMode.crossClassification => [n['relation']],
+      LabelingMode.boundingBox => field('boxes', 'class'),
+      LabelingMode.polygon => field('polygons', 'class'),
+      LabelingMode.keypoint => [
+        for (final inst in (n['instances'] as List?) ?? const [])
+          for (final p in (inst is Map ? inst['points'] as List? : null) ?? const [])
+            if (p is Map) p['name'],
+      ],
+      LabelingMode.textSpan || LabelingMode.timeSeriesSpan => field('spans', 'class'),
+      _ => const <Object?>[],
+    };
+    for (final c in raw) {
+      if (c is String && c.trim().isNotEmpty) yield c;
     }
   }
 
@@ -312,7 +396,8 @@ class _PlanBuilder {
 
   static double? _num(Object? v) => v is num ? v.toDouble() : (v is String ? double.tryParse(v.trim()) : null);
 
-  PredictionPlan build() => PredictionPlan(format: format, labels: labels, unmatched: unmatched, invalid: invalid);
+  PredictionPlan build() =>
+      PredictionPlan(format: format, labels: labels, unmatched: unmatched, invalid: invalid, newClasses: newClasses, usesNewClasses: usesNewClasses);
 }
 
 /// 픽셀 좌표를 이미지 크기로 나눠 0~1로 맞춥니다. 항목 안의 좌표 중 하나라도 1보다 크면 모두 픽셀로 봅니다.
@@ -529,10 +614,14 @@ class PredictionImportResult {
   /// 사람이 확인한 항목이라 건너뜀
   final int skippedApproved;
 
-  const PredictionImportResult({required this.imported, required this.skippedExisting, required this.skippedApproved});
+  /// 새 클래스를 더하지 않아 건너뜀
+  final int skippedNewClass;
+
+  const PredictionImportResult({required this.imported, required this.skippedExisting, required this.skippedApproved, this.skippedNewClass = 0});
 }
 
-/// 계획대로 저장하고 "AI 제안"으로 표시합니다. 사람이 확인한 항목은 바꾸지 않습니다.
+/// 계획대로 저장하고 "AI 제안"으로 표시합니다([asSuggestion]이 false면 확정 라벨로). 사람이 확인한 항목은 바꾸지 않습니다.
+/// [addNewClasses]가 true면 [PredictionPlan.newClasses]를 [addClasses]로 프로젝트에 먼저 더하고, 아니면 그 클래스를 쓰는 항목은 건너뜁니다.
 /// [labeledIds]: 이미 라벨이 있는 항목. [overwrite]가 false면 이 항목들은 건너뜁니다.
 Future<PredictionImportResult> applyPredictionPlan({
   required Project project,
@@ -542,10 +631,19 @@ Future<PredictionImportResult> applyPredictionPlan({
   required LabelUseCases labels,
   required Future<void> Function(String projectId, Map<String, ReviewMark?> marks) markReview,
   required String source,
+  bool asSuggestion = true,
+  bool addNewClasses = true,
+  Future<void> Function(List<String> classes)? addClasses,
 }) async {
-  var existing = 0, approved = 0;
+  var existing = 0, approved = 0, newClass = 0;
   final saved = <String>[];
+  final adding = addNewClasses && plan.newClasses.isNotEmpty && addClasses != null;
+  if (adding) await addClasses(plan.newClasses);
   for (final e in plan.labels.entries) {
+    if (!adding && plan.usesNewClasses.contains(e.key)) {
+      newClass++;
+      continue;
+    }
     if (project.review[e.key]?.status == ReviewStatus.approved) {
       approved++;
       continue;
@@ -558,6 +656,14 @@ Future<PredictionImportResult> applyPredictionPlan({
     await labels.save(projectId: project.id, dataId: e.key, dataPath: path, model: e.value);
     saved.add(e.key);
   }
-  if (saved.isNotEmpty) await markReview(project.id, {for (final id in saved) id: ReviewMark(ReviewStatus.aiSuggested, source)});
-  return PredictionImportResult(imported: saved.length, skippedExisting: existing, skippedApproved: approved);
+  if (saved.isNotEmpty && asSuggestion) await markReview(project.id, {for (final id in saved) id: ReviewMark(ReviewStatus.aiSuggested, source)});
+  if (!asSuggestion) {
+    // 확정 라벨로 가져오면 예전 "AI 제안" 표시를 지웁니다.
+    final stale = {
+      for (final id in saved)
+        if (project.review[id]?.status == ReviewStatus.aiSuggested) id: null,
+    };
+    if (stale.isNotEmpty) await markReview(project.id, stale);
+  }
+  return PredictionImportResult(imported: saved.length, skippedExisting: existing, skippedApproved: approved, skippedNewClass: newClass);
 }

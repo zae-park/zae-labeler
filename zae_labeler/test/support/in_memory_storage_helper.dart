@@ -32,6 +32,14 @@ class InMemoryStorageHelper implements StorageHelperInterface {
   LabelModel? stored(String projectId, String dataId) => _labels[projectId]?[dataId];
 
   @override
+  Future<void> saveAllLabels(String projectId, List<LabelModel> labels) async {
+    final map = _labels.putIfAbsent(projectId, () => {});
+    for (final l in labels) {
+      map[l.dataId] = l;
+    }
+  }
+
+  @override
   Future<void> saveLabelData(String projectId, String dataId, String dataPath, LabelModel labelModel) async {
     saveLabelCalls++;
     if (failSaves) throw StateError('save failed');

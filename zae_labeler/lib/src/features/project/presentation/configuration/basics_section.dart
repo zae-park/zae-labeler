@@ -9,6 +9,7 @@ import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/data_compatibility.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
+import '../widgets/kind_illustration.dart';
 import '../widgets/mode_icon.dart';
 import 'data_section.dart';
 import '../../application/project_editor_provider.dart';
@@ -104,7 +105,7 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
                           width: width,
                           child: _ModeCard(
                             key: ValueKey('kind-${kind.name}'),
-                            icon: kind == current ? state.project.mode.icon : kind.modes.first.icon,
+                            kind: kind,
                             title: kindLabel(l, kind),
                             description: kindDesc(l, kind),
                             formats: kind.modes.first.acceptedFileTypes,
@@ -199,7 +200,7 @@ class _CardinalityPicker extends StatelessWidget {
 }
 
 class _ModeCard extends StatelessWidget {
-  final IconData icon;
+  final LabelKind kind;
   final String title;
   final String description;
   final List<FileType> formats;
@@ -208,7 +209,7 @@ class _ModeCard extends StatelessWidget {
 
   const _ModeCard({
     super.key,
-    required this.icon,
+    required this.kind,
     required this.title,
     required this.description,
     required this.formats,
@@ -237,7 +238,11 @@ class _ModeCard extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(icon, color: selected ? scheme.onPrimaryContainer : scheme.primary),
+                KindIllustration(
+                  kind: kind,
+                  selected: selected,
+                  width: MediaQuery.sizeOf(context).width < 360 ? 44 : (MediaQuery.sizeOf(context).width < 600 ? 56 : 64),
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -257,9 +262,13 @@ class _ModeCard extends StatelessWidget {
                               children: [
                                 Icon(fileTypeIcon(f), size: 14, color: selected ? scheme.onPrimaryContainer : scheme.primary),
                                 const SizedBox(width: 4),
-                                Text(
-                                  fileTypeName(context.l10n, f),
-                                  style: theme.textTheme.labelSmall?.copyWith(color: selected ? scheme.onPrimaryContainer : scheme.onSurfaceVariant),
+                                Flexible(
+                                  child: Text(
+                                    fileTypeName(context.l10n, f),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: theme.textTheme.labelSmall?.copyWith(color: selected ? scheme.onPrimaryContainer : scheme.onSurfaceVariant),
+                                  ),
                                 ),
                               ],
                             ),

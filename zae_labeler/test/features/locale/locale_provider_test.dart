@@ -27,6 +27,13 @@ void main() {
     expect(c.read(localeProvider), const Locale('ko'));
   });
 
+  test('새로 넣은 언어(일본어·중국어·스페인어·힌디어)도 시스템 언어로 고른다', () async {
+    for (final (system, want) in const [(Locale('ja', 'JP'), 'ja'), (Locale('zh', 'CN'), 'zh'), (Locale('es', 'MX'), 'es'), (Locale('hi', 'IN'), 'hi')]) {
+      final c = await _container(system: system);
+      expect(c.read(localeProvider), Locale(want), reason: '$system');
+    }
+  });
+
   test('지원하지 않는 시스템 언어면 영어로 시작한다', () async {
     final c = await _container(system: const Locale('fr'));
     expect(c.read(localeProvider), const Locale('en'));

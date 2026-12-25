@@ -94,8 +94,8 @@ class StorageHelperImpl implements StorageHelperInterface {
 
   @override
   Future<String> downloadProjectConfig(Project project) async {
-    // 라벨 제외 + DataInfo 슬림화
-    final j = project.toJson(includeLabels: false);
+    // 라벨은 넘겨받은 것(있을 때)만 포함 + DataInfo 슬림화
+    final j = project.toJson(includeLabels: project.labels.isNotEmpty);
     j['dataInfos'] = (j['dataInfos'] as List).map((e) => DataInfo.fromJson((e as Map).cast<String, dynamic>()).toSlimJson()).toList();
 
     final file = await _docFile('${project.name}_config.json');

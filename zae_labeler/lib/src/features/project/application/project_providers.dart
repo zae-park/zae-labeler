@@ -48,6 +48,13 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     ref.invalidate(projectSummaryProvider(project.id));
   }
 
+  /// 프로젝트 파일 가져오기: 담긴 라벨도 함께 넣습니다. 반환값은 넣은 라벨 수.
+  Future<int> importProject(Project project) async {
+    final (clean, count) = await ref.read(projectUseCasesProvider).absorbImportedLabels(project);
+    await upsert(clean);
+    return count;
+  }
+
   /// 검수 표시만 바뀐 경우: 진행률(라벨만으로 계산)은 그대로라 라벨을 다시 읽지 않습니다.
   Future<void> _saveReview(Project project) => _save(project);
 

@@ -10,11 +10,17 @@ import 'label_types.dart';
 
 /// 형식별 확장자(파일 선택 창 거름망·안내 문구용)
 const Map<FileType, List<String>> kExtensionsByType = {
-  FileType.image: ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif'],
+  FileType.image: ['png', 'jpg', 'jpeg', 'webp', 'bmp', 'gif', 'avif', 'tif', 'tiff'],
   FileType.text: ['txt', 'md'],
   FileType.object: ['json'],
-  FileType.series: ['csv', 'jsonl', 'ndjson'],
+  FileType.series: ['csv', 'tsv', 'jsonl', 'ndjson'],
 };
+
+/// 화면에 보여 줄 확장자: 같은 형식의 다른 이름(JPEG·TIF·NDJSON)은 빼서 짧게.
+List<String> displayExtensionsOf(FileType t) => [
+  for (final e in kExtensionsByType[t] ?? const <String>[])
+    if (!const {'jpeg', 'tif', 'ndjson'}.contains(e)) e.toUpperCase(),
+];
 
 extension LabelingModeData on LabelingMode {
   /// 이 라벨링에서 열 수 있는 데이터 형식(앞쪽이 주 형식)

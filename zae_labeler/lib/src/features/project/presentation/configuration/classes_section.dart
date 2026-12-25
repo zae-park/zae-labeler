@@ -24,6 +24,10 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
   final _controller = TextEditingController();
   final _focus = FocusNode();
 
+  /// 클래스가 많으면 앞의 몇 개만 보이고 '모두 보기'로 펼칩니다(모바일에서 화면을 다 차지하지 않게).
+  static const _collapsedCount = 8;
+  bool _showAll = false;
+
   @override
   void dispose() {
     _controller.dispose();
@@ -43,6 +47,8 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
     final l = context.l10n;
     final theme = Theme.of(context);
     final classes = widget.state.project.classes;
+    final collapsible = classes.length > _collapsedCount + 2;
+    final shown = collapsible && !_showAll ? _collapsedCount : classes.length;
     // 세그멘테이션·바운딩 박스는 클래스마다 색이 있으므로 함께 보여 줍니다.
     final segmentation = const {
       LabelingMode.singleClassSegmentation,
@@ -87,7 +93,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             buildDefaultDragHandles: false,
-            itemCount: classes.length,
+            itemCount: shown,
             onReorderItem: widget.editor.reorderClass,
             itemBuilder: (context, i) => ListTile(
               key: ValueKey('class-${classes[i]}'),
@@ -108,6 +114,16 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
               ),
             ),
           ),
+          if (collapsible)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                key: const ValueKey('classes-toggle'),
+                onPressed: () => setState(() => _showAll = !_showAll),
+                icon: Icon(_showAll ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+                label: Text(_showAll ? l.common_collapse : l.common_showAllCount(classes.length)),
+              ),
+            ),
         ],
         if (widget.state.project.mode.taxonomy.attributes) ...[const SizedBox(height: 24), _TagsEditor(state: widget.state, editor: widget.editor)],
       ],

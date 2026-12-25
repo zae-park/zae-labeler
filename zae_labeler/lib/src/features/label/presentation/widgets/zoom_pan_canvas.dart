@@ -20,16 +20,26 @@ import 'package:material_ui/material_ui.dart';
 
 /// 안쪽 그리기 위젯이 "지금 두 손가락으로 확대 중인지" 알 수 있게 합니다.
 /// 확대 중에는 끌던 상자·점을 버리면 됩니다([isPinching]).
+/// 또 돋보기([showLoupe])와 특정 영역으로 확대([focusOn])를 안쪽 위젯이 요청할 수 있게 합니다.
 class ZoomPanScope extends InheritedWidget {
   final ValueNotifier<bool> pinching;
+  final ZoomPanCanvasState? controller;
 
-  const ZoomPanScope({super.key, required this.pinching, required super.child});
+  const ZoomPanScope({super.key, required this.pinching, this.controller, required super.child});
+
+  static ZoomPanScope? _of(BuildContext context) => context.getInheritedWidgetOfExactType<ZoomPanScope>();
 
   /// 위에 ZoomPanCanvas가 있고 두 손가락이 닿아 있으면 true.
-  static bool isPinching(BuildContext context) => context.getInheritedWidgetOfExactType<ZoomPanScope>()?.pinching.value ?? false;
+  static bool isPinching(BuildContext context) => _of(context)?.pinching.value ?? false;
+
+  /// 손가락 아래를 크게 보여 주는 돋보기를 [global](전역 좌표) 자리에 띄웁니다. null이면 닫습니다.
+  static void showLoupe(BuildContext context, Offset? global) => _of(context)?.controller?.setLoupe(global);
+
+  /// [box] 안의 [rect](그 위젯의 좌표)가 화면 가운데 오도록 확대합니다. [rect]가 null이면 맞춤으로 되돌립니다.
+  static void focusOn(BuildContext context, RenderBox box, Rect? rect) => _of(context)?.controller?.focusOn(box, rect);
 
   @override
-  bool updateShouldNotify(ZoomPanScope old) => old.pinching != pinching;
+  bool updateShouldNotify(ZoomPanScope old) => old.pinching != pinching || old.controller != controller;
 }
 
 class ZoomPanCanvas extends StatefulWidget {
@@ -73,6 +83,15 @@ class ZoomPanCanvas extends StatefulWidget {
 class ZoomPanCanvasState extends State<ZoomPanCanvas> {
   Matrix4 _m = Matrix4.identity();
   Size _viewport = Size.zero;
+  final _contentKey = GlobalKey();
+  final _stackKey = GlobalKey();
+
+  // 돋보기(전역 좌표)
+  final _loupe = ValueNotifier<Offset?>(null);
+
+  // 트랙패드(맥 앱 등): 핀치 = 확대, 두 손가락 끌기 = 이동
+  Matrix4? _panZoomStart;
+  Offset _panZoomFocal = Offset.zero;
 
   double get scale => _m.getMaxScaleOnAxis();
 
@@ -115,10 +134,50 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
   void dispose() {
     if (kIsWeb) BrowserContextMenu.enableContextMenu();
     _pinching.dispose();
+    _loupe.dispose();
     super.dispose();
   }
 
   void reset() => setState(() => _m = Matrix4.identity());
+
+  void setLoupe(Offset? global) {
+    if (_loupe.value != global) _loupe.value = global;
+  }
+
+  /// [box]의 [rect]를 화면 가운데로 확대합니다(앞뒤로 여유를 둠). null이면 맞춤.
+  void focusOn(RenderBox box, Rect? rect) {
+    if (rect == null) return reset();
+    final content = _contentKey.currentContext?.findRenderObject() as RenderBox?;
+    if (content == null || !box.attached || _viewport.isEmpty) return;
+    final r = Rect.fromPoints(box.localToGlobal(rect.topLeft, ancestor: content), box.localToGlobal(rect.bottomRight, ancestor: content));
+    final w = math.max(r.width, 1.0) * 1.8, h = math.max(r.height, 1.0) * 1.8;
+    final s = math.min(_viewport.width / w, _viewport.height / h).clamp(1.0, math.min(widget.maxScale, 6.0)).toDouble();
+    final c = r.center;
+    final next = Matrix4.identity()
+      ..translateByDouble(_viewport.width / 2 - c.dx * s, _viewport.height / 2 - c.dy * s, 0, 1)
+      ..scaleByDouble(s, s, 1, 1);
+    setState(() => _m = _clamp(next));
+  }
+
+  void _onPanZoomStart(PointerPanZoomStartEvent e) {
+    _panZoomStart = Matrix4.copy(_m);
+    _panZoomFocal = e.localPosition;
+  }
+
+  void _onPanZoomUpdate(PointerPanZoomUpdateEvent e) {
+    final start = _panZoomStart;
+    if (start == null) return;
+    final s0 = start.getMaxScaleOnAxis();
+    final f = (s0 * e.scale).clamp(1.0, widget.maxScale) / s0;
+    final focal = _panZoomFocal;
+    final next = Matrix4.identity()
+      ..translateByDouble(e.pan.dx, e.pan.dy, 0, 1)
+      ..translateByDouble(focal.dx, focal.dy, 0, 1)
+      ..scaleByDouble(f, f, 1, 1)
+      ..translateByDouble(-focal.dx, -focal.dy, 0, 1)
+      ..multiply(start);
+    setState(() => _m = _clamp(next));
+  }
 
   /// [focal](화면 좌표)을 고정한 채 [factor]배 확대합니다.
   void zoomBy(double factor, Offset focal, {Matrix4? from}) {
@@ -284,6 +343,7 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
         _viewport = constraints.biggest;
         final zoomed = scale > 1.01;
         return Stack(
+          key: _stackKey,
           children: [
             Positioned.fill(
               child: Listener(
@@ -293,6 +353,9 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                 onPointerMove: _onMove,
                 onPointerUp: _onUp,
                 onPointerCancel: _onUp,
+                onPointerPanZoomStart: _onPanZoomStart,
+                onPointerPanZoomUpdate: _onPanZoomUpdate,
+                onPointerPanZoomEnd: (_) => _panZoomStart = null,
                 child: ClipRect(
                   child: AnimatedSlide(
                     offset: Offset(_viewport.width > 0 ? _swipeDx / _viewport.width : 0, 0),
@@ -300,11 +363,19 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                     curve: Curves.easeOut,
                     child: Transform(
                       transform: _m,
-                      child: ZoomPanScope(pinching: _pinching, child: widget.child),
+                      child: ZoomPanScope(
+                        pinching: _pinching,
+                        controller: this,
+                        child: KeyedSubtree(key: _contentKey, child: widget.child),
+                      ),
                     ),
                   ),
                 ),
               ),
+            ),
+            ValueListenableBuilder<Offset?>(
+              valueListenable: _loupe,
+              builder: (context, global, _) => global == null ? const SizedBox.shrink() : _loupeAt(global),
             ),
             if (widget.showControls)
               Positioned(right: 12, bottom: 12, child: _zoomControls(context, zoomed))
@@ -336,6 +407,37 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
           ],
         );
       },
+    );
+  }
+
+  static const loupeSize = 112.0;
+
+  /// 손가락 위(화면 위쪽이면 아래)에 띄우는 둥근 돋보기. 가운데 십자선이 정확한 지점입니다.
+  Widget _loupeAt(Offset global) {
+    final stack = _stackKey.currentContext?.findRenderObject() as RenderBox?;
+    if (stack == null || !stack.attached) return const SizedBox.shrink();
+    final p = stack.globalToLocal(global);
+    const d = loupeSize, gap = 36.0;
+    final above = p.dy - gap - d >= 0;
+    final cx = p.dx.clamp(d / 2, math.max(d / 2, _viewport.width - d / 2));
+    final cy = above ? p.dy - gap - d / 2 : p.dy + gap + d / 2;
+    final scheme = Theme.of(context).colorScheme;
+    return Positioned(
+      key: const Key('loupe'),
+      left: cx - d / 2,
+      top: cy - d / 2,
+      child: IgnorePointer(
+        child: RawMagnifier(
+          size: const Size(d, d),
+          magnificationScale: 2.5,
+          focalPointOffset: Offset(p.dx - cx, p.dy - cy),
+          decoration: MagnifierDecoration(
+            shape: CircleBorder(side: BorderSide(color: scheme.surface, width: 3)),
+            shadows: const [BoxShadow(color: Colors.black38, blurRadius: 10, offset: Offset(0, 3))],
+          ),
+          child: CustomPaint(painter: _CrossPainter(scheme.primary)),
+        ),
+      ),
     );
   }
 
@@ -374,3 +476,46 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
     );
   }
 }
+
+/// 돋보기 가운데 십자선
+class _CrossPainter extends CustomPainter {
+  final Color color;
+  _CrossPainter(this.color);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final halo = Paint()
+      ..color = Colors.white
+      ..strokeWidth = 3;
+    final line = Paint()
+      ..color = color
+      ..strokeWidth = 1.2;
+    for (final p in [halo, line]) {
+      canvas.drawLine(c.translate(-10, 0), c.translate(-3, 0), p);
+      canvas.drawLine(c.translate(3, 0), c.translate(10, 0), p);
+      canvas.drawLine(c.translate(0, -10), c.translate(0, -3), p);
+      canvas.drawLine(c.translate(0, 3), c.translate(0, 10), p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CrossPainter old) => old.color != color;
+}
+
+/// 터치(손가락·펜)일 때만 [local](그 위젯 좌표) 자리에 돋보기를 띄웁니다. null이면 닫습니다.
+void showTouchLoupe(BuildContext context, PointerDeviceKind? kind, Offset? local) {
+  final touch = kind == PointerDeviceKind.touch || kind == PointerDeviceKind.stylus || kind == PointerDeviceKind.invertedStylus;
+  if (!touch && local != null) return;
+  final box = context.findRenderObject() as RenderBox?;
+  ZoomPanScope.showLoupe(context, local == null || box == null || !box.attached ? null : box.localToGlobal(local));
+}
+
+/// 그리기 캔버스가 받는 입력 종류: 트랙패드 두 손가락 끌기는 빼고(ZoomPanCanvas가 확대·이동에 씀).
+const Set<PointerDeviceKind> kDrawingPointerKinds = {
+  PointerDeviceKind.touch,
+  PointerDeviceKind.mouse,
+  PointerDeviceKind.stylus,
+  PointerDeviceKind.invertedStylus,
+  PointerDeviceKind.unknown,
+};

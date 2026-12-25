@@ -96,6 +96,7 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
     if (ZoomPanScope.isPinching(context)) return _abortDrag();
     final p = _norm(local, size);
     final g = vm.polygons[sel];
+    if (_kind == _DragKind.vertex) showTouchLoupe(context, _pointer, local);
     setState(() {
       _preview = switch (_kind!) {
         _DragKind.vertex => g.withPoint(_vertex, NormPoint.clamped(p.dx, p.dy)),
@@ -105,14 +106,18 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
   }
 
   /// 두 손가락 확대가 시작되면 끌던 것을 저장하지 않고 버립니다.
-  void _abortDrag() => setState(() {
-    _kind = null;
-    _start = null;
-    _preview = null;
-  });
+  void _abortDrag() {
+    showTouchLoupe(context, _pointer, null);
+    setState(() {
+      _kind = null;
+      _start = null;
+      _preview = null;
+    });
+  }
 
   Future<void> _onEnd() async {
     final preview = _preview, sel = vm.selectedPolygon;
+    showTouchLoupe(context, _pointer, null);
     setState(() {
       _kind = null;
       _start = null;
@@ -153,6 +158,7 @@ class _PolygonCanvasState extends State<PolygonCanvas> {
               if (e.kind != _pointer) setState(() => _pointer = e.kind);
             },
             child: GestureDetector(
+              supportedDevices: kDrawingPointerKinds,
               behavior: HitTestBehavior.opaque,
               // 끌기 시작점 = 누른 곳 (손잡이를 정확히 잡도록)
               dragStartBehavior: DragStartBehavior.down,

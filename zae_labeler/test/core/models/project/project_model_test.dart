@@ -1,4 +1,6 @@
 // test/core/models/project/project_model_test.dart
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
@@ -133,35 +135,17 @@ void main() {
       expect(j['dataInfos'], isA<List>());
     });
 
-    test('includeLabels=true 일 때 각 라벨은 "페이로드만" 직렬화', () {
-      // 라벨 모델 인스턴스를 직접 구성
+    test('includeLabels=true 일 때 각 라벨은 data_id가 있는 래퍼로 직렬화되어 다시 읽힌다', () {
       final s1 = SingleClassificationLabelModel(dataId: 'd1', label: 'cat', labeledAt: DateTime.parse('2024-01-01T00:00:00Z'));
-      final m1 = MultiClassificationLabelModel(dataId: 'd2', label: {'A', 'B'}, labeledAt: DateTime.parse('2024-01-01T00:00:00Z'));
-
-      final p = Project(
-        id: 'p3',
-        name: 'WithLabels',
-        mode: LabelingMode.multiClassification, // 프로젝트 전체 모드
-        classes: const ['A', 'B'],
-        labels: [s1, m1],
-      );
+      final p = Project(id: 'p3', name: 'WithLabels', mode: LabelingMode.singleClassification, classes: const ['cat'], labels: [s1]);
 
       final j = p.toJson(includeLabels: true);
-      expect(j['label'], isA<List>());
+      final w0 = (j['label'] as List).first as Map;
+      expect(w0['data_id'], 'd1');
+      expect(w0['label_data'], {'label': 'cat'});
 
-      // 프로젝트 직렬화에서 라벨은 래퍼 없이 "payload만"
-      final payload0 = (j['label'] as List).first as Map;
-      expect(payload0.containsKey('data_id'), isFalse);
-      expect(payload0, equals({'label': 'cat'}));
-
-      final payload1 = (j['label'] as List)[1] as Map;
-      expect(payload1.containsKey('data_id'), isFalse);
-      expect(
-        payload1,
-        equals({
-          'labels': ['A', 'B'],
-        }),
-      ); // Set -> List 로 직렬화
+      final back = Project.fromJson(jsonDecode(jsonEncode(j)) as Map<String, dynamic>);
+      expect((back.labels.single as SingleClassificationLabelModel).label, 'cat');
     });
   });
 

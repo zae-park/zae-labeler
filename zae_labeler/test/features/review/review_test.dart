@@ -248,7 +248,9 @@ void main() {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({'labeling_tip_seen': true});
+      SharedPreferences.setMockInitialValues({
+        'labeling_guide_seen': const ['box', 'item', 'mask', 'pair', 'point', 'polygon', 'textSpan', 'timeSpan'],
+      });
       final prefs = await SharedPreferences.getInstance();
       storage = InMemoryStorageHelper()
         ..projects = [_bboxProject()]
@@ -277,6 +279,16 @@ void main() {
         await tester.pump();
       }
     }
+
+    testWidgets('사용법(?) 버튼이 검수 안내를 연다', (tester) async {
+      await pump(tester, const ReviewPage(projectId: 'p'));
+      await tester.tap(find.byKey(const Key('guide-button')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
+      expect(find.text('Using the review screen'), findsOneWidget);
+      expect(find.text('See it at a glance'), findsOneWidget);
+    });
 
     testWidgets('요약·클래스 분포·목록을 보여주고, 수정 필요 표시와 필터가 동작한다', (tester) async {
       await pump(tester, const ReviewPage(projectId: 'p'));

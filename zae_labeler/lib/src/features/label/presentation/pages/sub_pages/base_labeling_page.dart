@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart' show LabelingModeTaxonomy;
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
@@ -26,6 +27,9 @@ import '../../widgets/slide_switcher.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/viewers/viewer_builder.dart';
 import '../../widgets/labeling_page_parts.dart';
+import '../../widgets/guide/labeling_guide.dart' show showLabelingGuide;
+
+import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
 
 export '../../widgets/labeling_page_parts.dart' show aiDraftColor;
 
@@ -111,25 +115,29 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
           color: light ? scheme.surfaceContainerHigh : scheme.surfaceContainerLowest,
           child: Stack(
             children: [
-              Positioned.fill(
-                child: Padding(
-                  padding: EdgeInsets.all(compact ? 6 : 14),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: light ? scheme.surfaceContainerLowest : scheme.surfaceContainerLow,
-                      borderRadius: BorderRadius.circular(16),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: light ? 0.06 : 0.3),
-                          blurRadius: 18,
-                          offset: const Offset(0, 4),
-                        ),
-                      ],
+              // 좁은 화면: 흰 카드 없이 작업 공간 바탕에 바로 놓아 이미지 위아래 빈 곳이 큰 흰 상자로 보이지 않게 합니다.
+              if (compact && !incompatible && vm.currentData.fileType == FileType.image)
+                Positioned.fill(child: inner)
+              else
+                Positioned.fill(
+                  child: Padding(
+                    padding: EdgeInsets.all(compact ? 6 : 14),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: light ? scheme.surfaceContainerLowest : scheme.surfaceContainerLow,
+                        borderRadius: BorderRadius.circular(16),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withValues(alpha: light ? 0.06 : 0.3),
+                            blurRadius: 18,
+                            offset: const Offset(0, 4),
+                          ),
+                        ],
+                      ),
+                      child: ClipRRect(borderRadius: BorderRadius.circular(16), child: inner),
                     ),
-                    child: ClipRRect(borderRadius: BorderRadius.circular(16), child: inner),
                   ),
                 ),
-              ),
               if (showHint)
                 Positioned(
                   left: 0,
@@ -156,7 +164,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         final panel = _buildPanel(context, vm, wide: wide);
         return Column(
           children: [
-            const LabelingFirstUseTip(),
+            LabelingFirstUseTip(kind: vm.project.mode.taxonomy.kind),
             Expanded(
               child: wide
                   ? Row(
@@ -282,10 +290,18 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         children: [
           Text(vm.project.name, overflow: TextOverflow.ellipsis),
           if (vm.totalCount > 0)
-            Text(
-              loc.labeling_position(position, vm.currentItemName),
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            Row(
+              children: [
+                // 지금 항목이 완료인지 한눈에(좁은 화면에는 상태를 보여 줄 옆 패널이 없음)
+                _CurrentStatus(status: vm.statusAt(vm.currentIndex)),
+                Flexible(
+                  child: Text(
+                    loc.labeling_position(position, vm.currentItemName),
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ),
+              ],
             ),
         ],
       ),
@@ -293,6 +309,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
         if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
+        GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
           IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
@@ -539,5 +556,43 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       if (zoomable) (['⇕'], loc.shortcut_zoom),
       (['?'], loc.shortcut_help),
     ]);
+  }
+}
+
+/// 머리말 아래 줄 앞의 상태 표시: 완료·경고는 색 글자, 미완료는 회색 점.
+class _CurrentStatus extends StatelessWidget {
+  final LabelStatus status;
+  const _CurrentStatus({required this.status});
+
+  @override
+  Widget build(BuildContext context) {
+    final loc = AppLocalizations.of(context)!;
+    final colors = StatusColors.of(context);
+    final (color, text) = switch (status) {
+      LabelStatus.complete => (colors.complete, loc.status_complete),
+      LabelStatus.warning => (colors.warning, loc.status_warning),
+      LabelStatus.incomplete => (colors.incomplete, loc.status_incomplete),
+    };
+    return Padding(
+      key: ValueKey('current-status-${status.name}'),
+      padding: const EdgeInsets.only(right: 6),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: 8,
+            height: 8,
+            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+          ),
+          if (status != LabelStatus.incomplete) ...[
+            const SizedBox(width: 4),
+            Text(
+              text,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(color: color, fontWeight: FontWeight.w700),
+            ),
+          ],
+        ],
+      ),
+    );
   }
 }

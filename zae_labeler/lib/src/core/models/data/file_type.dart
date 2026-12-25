@@ -37,9 +37,9 @@ extension FileTypeX on FileType {
     if (lower.isEmpty) return FileType.unsupported;
 
     // 일반 케이스
-    if (lower == 'csv') return FileType.series;
+    if (lower == 'csv' || lower == 'tsv') return FileType.series;
     if (lower == 'json') return FileType.object;
-    if (lower == 'png' || lower == 'jpg' || lower == 'jpeg' || lower == 'webp' || lower == 'gif' || lower == 'bmp') return FileType.image;
+    if (const ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'avif', 'tif', 'tiff'].contains(lower)) return FileType.image;
     if (lower == 'txt' || lower == 'md' || lower == 'text') return FileType.text;
 
     // 선택: 변형 포맷 대응

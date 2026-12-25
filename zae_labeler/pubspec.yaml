@@ -1,7 +1,7 @@
 name: zae_labeler
 description: "ZAE Labeler - A Flutter-based multi-modal data labeling tool supporting classification and segmentation."
 publish_to: 'none'
-version: 1.16.0
+version: 1.17.0
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -39,6 +39,7 @@ dependencies:
   material_ui: ^1.11.1
   cupertino_ui: ^1.1.7
   idb_shim: ^2.11.3
+  image: ^4.14.0
 
 dev_dependencies:
   flutter_test:

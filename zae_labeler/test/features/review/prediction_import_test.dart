@@ -31,7 +31,7 @@ Project _project(LabelingMode mode, {ProjectReview review = ProjectReview.empty}
 
 void main() {
   group('형식', () {
-    test('JSON 목록: 파일 이름(경로·대소문자 무시)으로 맞추고, 못 찾은 것·틀린 클래스는 따로 센다', () {
+    test('JSON 목록: 파일 이름(경로·대소문자 무시)으로 맞추고, 못 찾은 것·형식 오류는 따로 세고, 없는 클래스는 새 클래스로 모은다', () {
       final plan = parsePredictions(
         _project(LabelingMode.singleClassification),
         'preds.json',
@@ -44,10 +44,11 @@ void main() {
         ]),
       );
       expect(plan.format, PredictionFormat.json);
-      expect({for (final e in plan.labels.entries) e.key: (e.value as SingleClassificationLabelModel).label}, {'d0': 'cat', 'd1': 'dog'});
+      expect({for (final e in plan.labels.entries) e.key: (e.value as SingleClassificationLabelModel).label}, {'d0': 'cat', 'd1': 'dog', 'd2': 'bird'});
       expect(plan.unmatched, ['missing.jpg']);
-      expect(plan.invalid.map((e) => e.$1), ['mixed.png', '#5']);
-      expect(plan.invalid.first.$2, contains('not a class'));
+      expect(plan.invalid.map((e) => e.$1), ['#5']);
+      expect(plan.newClasses, ['bird']);
+      expect(plan.usesNewClasses, {'d2'});
     });
 
     test('이름 → 라벨 맵과 {"predictions": [...]}', () {
