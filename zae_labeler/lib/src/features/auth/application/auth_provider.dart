@@ -71,7 +71,7 @@ class AuthNotifier extends Notifier<AuthState> {
       final cred = e.credential;
       if (cred is OAuthCredential) _pendingCredential = cred;
       debugPrint('⚠️ 계정 충돌: ${e.email} / attempted=$attemptedProviderId');
-      state = AuthState(user: state.user, conflictingEmail: e.email, conflictingProviderHint: '이전에 사용한 로그인 방법으로 먼저 로그인해 주세요.');
+      state = AuthState(user: state.user, conflictingEmail: e.email);
     } else {
       debugPrint('❌ 로그인 실패: ${e.code} / ${e.message}');
     }

@@ -24,18 +24,18 @@ class ShareHelperImpl implements ShareHelperInterface {
     }
     // 폴백: 클립보드 복사 + 안내
     await web.window.navigator.clipboard.writeText(text).toDart;
-    web.window.alert('공유가 지원되지 않아 텍스트를 클립보드에 복사했습니다.');
+    web.window.alert('Sharing is not supported here, so the text was copied to the clipboard.');
   }
 
   @override
   Future<void> shareFile(String filePath, {String? fileName, String? mimeType}) async {
     // Web에선 로컬 파일 경로 공유가 불가 → 안내 후 종료
-    web.window.alert('이 플랫폼에서는 파일 경로 공유가 지원되지 않습니다. 다운로드를 사용하세요.');
+    web.window.alert('Sharing a file path is not supported here. Use download instead.');
   }
 
   @override
   Future<void> shareFiles(List<String> filePaths, {List<String>? fileNames, String? mimeType}) async {
-    web.window.alert('이 플랫폼에서는 여러 파일 공유가 지원되지 않습니다.');
+    web.window.alert('Sharing several files is not supported here.');
   }
 
   @override

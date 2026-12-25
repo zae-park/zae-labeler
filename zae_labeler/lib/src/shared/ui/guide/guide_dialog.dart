@@ -130,19 +130,23 @@ class _GuideDialogState extends State<GuideDialog> with SingleTickerProviderStat
                     onPressed: _page == 0 ? () => Navigator.pop(context) : () => _go(_page - 1),
                     child: Text(_page == 0 ? l.guide_skip : l.guide_prev),
                   ),
+                  // 버튼 글이 긴 언어(스페인어·힌디어 등)에서는 점을 줄여 넣습니다.
                   Expanded(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        for (var i = 0; i < steps.length; i++)
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            margin: const EdgeInsets.symmetric(horizontal: 3),
-                            width: i == _page ? 18 : 6,
-                            height: 6,
-                            decoration: BoxDecoration(color: i == _page ? scheme.primary : scheme.outlineVariant, borderRadius: BorderRadius.circular(3)),
-                          ),
-                      ],
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (var i = 0; i < steps.length; i++)
+                            AnimatedContainer(
+                              duration: const Duration(milliseconds: 200),
+                              margin: const EdgeInsets.symmetric(horizontal: 3),
+                              width: i == _page ? 18 : 6,
+                              height: 6,
+                              decoration: BoxDecoration(color: i == _page ? scheme.primary : scheme.outlineVariant, borderRadius: BorderRadius.circular(3)),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                   FilledButton(
