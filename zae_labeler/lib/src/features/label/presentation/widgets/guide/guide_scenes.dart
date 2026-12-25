@@ -6,6 +6,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
+
 import '../segmentation_grid.dart' show segmentationColorFor;
 
 /// 안내 장면 종류
@@ -30,40 +32,24 @@ enum GuideScene {
   seriesEdit,
 }
 
-const _stage = Size(320, 180);
-
-/// [t]는 0~1을 되풀이하는 진행도. [touch]면 손가락, 아니면 커서.
-class GuideScenePainter extends CustomPainter {
+/// 라벨링 안내 그림. [t]는 0~1을 되풀이하는 진행도, [touch]면 손가락, 아니면 커서.
+class GuideScenePainter extends GuidePainter {
   final GuideScene scene;
-  final double t;
-  final bool touch;
-  final ColorScheme scheme;
   final List<String> classes;
-  final TextStyle textStyle;
 
-  GuideScenePainter({required this.scene, required this.t, required this.touch, required this.scheme, required this.classes, required this.textStyle});
+  GuideScenePainter({required this.scene, required super.t, required super.touch, required super.scheme, required this.classes, required super.textStyle});
 
-  // ── 시간 도우미 ──
-  /// [a]~[b] 구간에서 0→1 (부드럽게)
-  static double seg(double t, double a, double b) {
-    if (t <= a) return 0;
-    if (t >= b) return 1;
-    final x = (t - a) / (b - a);
-    return x * x * (3 - 2 * x);
-  }
+  @override
+  Object get sceneId => scene;
 
-  static Offset lerp(Offset a, Offset b, double k) => Offset.lerp(a, b, k)!;
+  static double seg(double t, double a, double b) => GuidePainter.seg(t, a, b);
+  static Offset lerp(Offset a, Offset b, double k) => GuidePainter.lerp(a, b, k);
 
   Color cls(int i) => segmentationColorFor(i);
   String name(int i) => i < classes.length ? classes[i] : '${i + 1}';
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final s = math.min(size.width / _stage.width, size.height / _stage.height);
-    canvas.save();
-    canvas.translate((size.width - _stage.width * s) / 2, (size.height - _stage.height * s) / 2);
-    canvas.scale(s);
-    canvas.clipRRect(RRect.fromRectAndRadius(Offset.zero & _stage, const Radius.circular(12)));
+  void paintScene(Canvas canvas) {
     switch (scene) {
       case GuideScene.boxDraw:
         _boxDraw(canvas);
@@ -102,7 +88,6 @@ class GuideScenePainter extends CustomPainter {
       case GuideScene.seriesEdit:
         _series(canvas, edit: true);
     }
-    canvas.restore();
   }
 
   // ── 그리기 도우미 ──
@@ -113,7 +98,7 @@ class GuideScenePainter extends CustomPainter {
     c.translate(focal.dx, focal.dy);
     c.scale(zoom);
     c.translate(-focal.dx + shift.dx, -focal.dy + shift.dy);
-    c.drawRect(Offset.zero & _stage, Paint()..color = const Color(0xFFB9D8EE));
+    c.drawRect(Offset.zero & kGuideStage, Paint()..color = const Color(0xFFB9D8EE));
     c.drawRect(const Rect.fromLTWH(0, 130, 320, 50), Paint()..color = const Color(0xFF9FC79A));
     c.drawCircle(const Offset(95, 100), 34, Paint()..color = const Color(0xFF3F7F86));
     c.drawCircle(const Offset(225, 70), 26, Paint()..color = const Color(0xFF6A4FB0));
@@ -131,7 +116,7 @@ class GuideScenePainter extends CustomPainter {
         ..color = color.withValues(alpha: alpha),
     );
     if (label != null) {
-      final tp = _text0(tag ? '$label ▾' : label, Colors.white, size: tag ? 10 : 9, bold: true);
+      final tp = textPainter(tag ? '$label ▾' : label, Colors.white, size: tag ? 10 : 9, bold: true);
       final h = tp.height + (tag ? 4 : 0);
       final top = r.top - h < 0 ? r.top : r.top - h;
       final bg = Rect.fromLTWH(r.left, top, tp.width + (tag ? 10 : 4), h);
@@ -152,57 +137,6 @@ class GuideScenePainter extends CustomPainter {
         );
       }
     }
-  }
-
-  TextPainter _text0(String s, Color color, {double size = 10, bool bold = false}) => TextPainter(
-    text: TextSpan(
-      text: s,
-      style: textStyle.copyWith(color: color, fontSize: size, fontWeight: bold ? FontWeight.w700 : FontWeight.w500, height: 1.2),
-    ),
-    textDirection: TextDirection.ltr,
-  )..layout();
-
-  /// 손가락 또는 커서. [pressed]면 눌린 모양(손가락은 진하게, 커서는 동그란 물결).
-  void _pointer(Canvas c, Offset p, {bool pressed = false, double ripple = 0}) {
-    if (ripple > 0 && ripple < 1) {
-      c.drawCircle(
-        p,
-        6 + 14 * ripple,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = scheme.primary.withValues(alpha: 1 - ripple),
-      );
-    }
-    if (touch) {
-      c.drawCircle(p, 11, Paint()..color = Colors.black.withValues(alpha: pressed ? 0.32 : 0.18));
-      c.drawCircle(
-        p,
-        11,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2
-          ..color = Colors.white.withValues(alpha: 0.9),
-      );
-      return;
-    }
-    final path = Path()
-      ..moveTo(p.dx, p.dy)
-      ..lineTo(p.dx, p.dy + 15)
-      ..lineTo(p.dx + 4, p.dy + 11)
-      ..lineTo(p.dx + 7, p.dy + 17)
-      ..lineTo(p.dx + 9.5, p.dy + 16)
-      ..lineTo(p.dx + 6.5, p.dy + 10)
-      ..lineTo(p.dx + 11, p.dy + 10)
-      ..close();
-    c.drawPath(path, Paint()..color = Colors.black87);
-    c.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..color = Colors.white,
-    );
   }
 
   /// 터치 돋보기 흉내: 손가락 위 원 안에 십자선
@@ -235,7 +169,7 @@ class GuideScenePainter extends CustomPainter {
   void _chips(Canvas c, {required int selected, double y = 156}) {
     var x = 12.0;
     for (var i = 0; i < 3; i++) {
-      final tp = _text0(name(i), i == selected ? scheme.onPrimaryContainer : Colors.black87, size: 9.5, bold: i == selected);
+      final tp = textPainter(name(i), i == selected ? scheme.onPrimaryContainer : Colors.black87, size: 9.5, bold: i == selected);
       final r = RRect.fromRectAndRadius(Rect.fromLTWH(x, y, tp.width + 26, 18), const Radius.circular(9));
       c.drawRRect(r, Paint()..color = i == selected ? scheme.primaryContainer : Colors.white.withValues(alpha: 0.92));
       c.drawCircle(Offset(x + 9, y + 9), 3.5, Paint()..color = cls(i));
@@ -247,7 +181,7 @@ class GuideScenePainter extends CustomPainter {
   Offset _chipCenter(int i, {double y = 156}) {
     var x = 12.0;
     for (var k = 0; k < i; k++) {
-      x += _text0(name(k), Colors.black, size: 9.5).width + 32;
+      x += textPainter(name(k), Colors.black, size: 9.5).width + 32;
     }
     return Offset(x + 18, y + 9);
   }
@@ -266,7 +200,7 @@ class GuideScenePainter extends CustomPainter {
     _chips(c, selected: 0);
     final p = t < 0.2 ? lerp(const Offset(200, 40), a, seg(t, 0, 0.18)) : cur;
     if (drawing) _loupe(c, p);
-    _pointer(c, p, pressed: drawing);
+    drawPointer(c, p, pressed: drawing);
   }
 
   void _boxTag(Canvas c) {
@@ -286,7 +220,7 @@ class GuideScenePainter extends CustomPainter {
           c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(146, y - 2, 84, 18), const Radius.circular(5)), Paint()..color = scheme.primaryContainer);
         }
         c.drawCircle(Offset(156, y + 7), 3.5, Paint()..color = cls(i));
-        _text0(name(i), Colors.black87, size: 9.5).paint(c, Offset(164, y + 1));
+        textPainter(name(i), Colors.black87, size: 9.5).paint(c, Offset(164, y + 1));
       }
     }
     final menuItem = const Offset(186, 75);
@@ -295,7 +229,7 @@ class GuideScenePainter extends CustomPainter {
         : t < 0.5
         ? tagAt
         : lerp(tagAt, menuItem, seg(t, 0.5, 0.62));
-    _pointer(c, p, ripple: t > 0.3 ? seg(t, 0.3, 0.42) : (t > 0.64 ? seg(t, 0.64, 0.76) : 0), pressed: (t > 0.3 && t < 0.36) || (t > 0.64 && t < 0.7));
+    drawPointer(c, p, ripple: t > 0.3 ? seg(t, 0.3, 0.42) : (t > 0.64 ? seg(t, 0.64, 0.76) : 0), pressed: (t > 0.3 && t < 0.36) || (t > 0.64 && t < 0.7));
   }
 
   void _boxSelect(Canvas c) {
@@ -315,7 +249,7 @@ class GuideScenePainter extends CustomPainter {
         : edge;
     final dragging = t >= 0.45 && t < 0.82;
     if (dragging) _loupe(c, edge);
-    _pointer(c, p, pressed: dragging || (t > 0.2 && t < 0.25), ripple: seg(t, 0.2, 0.32));
+    drawPointer(c, p, pressed: dragging || (t > 0.2 && t < 0.25), ripple: seg(t, 0.2, 0.32));
   }
 
   void _boxOverlap(Canvas c) {
@@ -326,8 +260,8 @@ class GuideScenePainter extends CustomPainter {
     _box(c, small, cls(1), label: name(1), selected: first);
     final at = const Offset(96, 104);
     final p = t < 0.24 ? lerp(const Offset(220, 40), at, seg(t, 0, 0.22)) : at;
-    _pointer(c, p, ripple: t < 0.5 ? seg(t, 0.26, 0.4) : seg(t, 0.58, 0.72), pressed: (t > 0.26 && t < 0.3) || (t > 0.58 && t < 0.62));
-    final tp = _text0(first ? '1' : (second ? '2' : ''), scheme.onPrimary, size: 10, bold: true);
+    drawPointer(c, p, ripple: t < 0.5 ? seg(t, 0.26, 0.4) : seg(t, 0.58, 0.72), pressed: (t > 0.26 && t < 0.3) || (t > 0.58 && t < 0.62));
+    final tp = textPainter(first ? '1' : (second ? '2' : ''), scheme.onPrimary, size: 10, bold: true);
     if (first || second) {
       c.drawCircle(at.translate(16, -16), 8, Paint()..color = scheme.primary);
       tp.paint(c, at.translate(16 - tp.width / 2, -16 - tp.height / 2));
@@ -364,7 +298,7 @@ class GuideScenePainter extends CustomPainter {
     c.drawRect(const Rect.fromLTWH(290, 152, 2.5, 12), icon);
     final at = const Offset(285, 158);
     final press = (t > 0.26 && t < 0.32) || (t > 0.61 && t < 0.67);
-    _pointer(
+    drawPointer(
       c,
       t < 0.24 ? lerp(const Offset(200, 120), at, seg(t, 0.05, 0.24)) : at,
       pressed: press,
@@ -378,10 +312,10 @@ class GuideScenePainter extends CustomPainter {
     if (touch) {
       final d = 18 + 34 * k;
       final dir = const Offset(0.7, -0.7);
-      _pointer(c, const Offset(95, 100) + dir * d, pressed: t > 0.15 && t < 0.75);
-      _pointer(c, const Offset(95, 100) - dir * d, pressed: t > 0.15 && t < 0.75);
+      drawPointer(c, const Offset(95, 100) + dir * d, pressed: t > 0.15 && t < 0.75);
+      drawPointer(c, const Offset(95, 100) - dir * d, pressed: t > 0.15 && t < 0.75);
     } else {
-      _pointer(c, const Offset(95, 100));
+      drawPointer(c, const Offset(95, 100));
       // 휠 표시
       final w = RRect.fromRectAndRadius(const Rect.fromLTWH(112, 108, 14, 22), const Radius.circular(7));
       c.drawRRect(w, Paint()..color = Colors.white);
@@ -401,7 +335,7 @@ class GuideScenePainter extends CustomPainter {
           ..color = scheme.primary,
       );
     }
-    final pct = _text0('${(100 + 120 * k).round()}%', Colors.black87, size: 9, bold: true);
+    final pct = textPainter('${(100 + 120 * k).round()}%', Colors.black87, size: 9, bold: true);
     final bg = RRect.fromRectAndRadius(Rect.fromLTWH(306 - pct.width - 12, 8, pct.width + 12, 16), const Radius.circular(8));
     c.drawRRect(bg, Paint()..color = Colors.white.withValues(alpha: 0.9));
     pct.paint(c, Offset(bg.left + 6, 10));
@@ -418,16 +352,16 @@ class GuideScenePainter extends CustomPainter {
     c.restore();
     // 하단 막대
     c.drawRect(const Rect.fromLTWH(0, 148, 320, 32), Paint()..color = Colors.white);
-    final counter = _text0('${k > 0.5 ? 2 : 1} / 8', Colors.black87, size: 10, bold: true);
+    final counter = textPainter('${k > 0.5 ? 2 : 1} / 8', Colors.black87, size: 10, bold: true);
     counter.paint(c, Offset(160 - counter.width / 2, 152));
     c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(120, 168, 80, 3), const Radius.circular(2)), Paint()..color = Colors.black12);
     c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(120, 168, 10 + 10 * k, 3), const Radius.circular(2)), Paint()..color = scheme.primary);
     final next = RRect.fromRectAndRadius(const Rect.fromLTWH(254, 153, 56, 22), const Radius.circular(8));
     c.drawRRect(next, Paint()..color = scheme.primary);
-    final nt = _text0(touch ? '›' : '→', scheme.onPrimary, size: 13, bold: true);
+    final nt = textPainter(touch ? '›' : '→', scheme.onPrimary, size: 13, bold: true);
     nt.paint(c, Offset(282 - nt.width / 2, 164 - nt.height / 2));
     final at = const Offset(282, 164);
-    _pointer(c, t < 0.3 ? lerp(const Offset(200, 100), at, seg(t, 0.05, 0.3)) : at, pressed: t > 0.34 && t < 0.4, ripple: seg(t, 0.34, 0.48));
+    drawPointer(c, t < 0.3 ? lerp(const Offset(200, 100), at, seg(t, 0.05, 0.3)) : at, pressed: t > 0.34 && t < 0.4, ripple: seg(t, 0.34, 0.48));
   }
 
   static const _poly = [Offset(66, 96), Offset(80, 70), Offset(108, 66), Offset(128, 88), Offset(122, 122), Offset(90, 132)];
@@ -467,7 +401,12 @@ class GuideScenePainter extends CustomPainter {
     final target = n < _poly.length ? _poly[n] : _poly[0];
     final local = (t * 9) - n;
     final prev = n == 0 ? const Offset(200, 40) : _poly[math.min(n - 1, _poly.length - 1)];
-    _pointer(c, closed ? _poly[0] : lerp(prev, target, seg(local, 0, 0.6)), ripple: closed ? 0 : seg(local, 0.62, 0.98), pressed: local > 0.6 && local < 0.75);
+    drawPointer(
+      c,
+      closed ? _poly[0] : lerp(prev, target, seg(local, 0, 0.6)),
+      ripple: closed ? 0 : seg(local, 0.62, 0.98),
+      pressed: local > 0.6 && local < 0.75,
+    );
   }
 
   void _polyEdit(Canvas c) {
@@ -508,7 +447,7 @@ class GuideScenePainter extends CustomPainter {
         : pts[3];
     final dragging = t >= 0.4 && t < 0.8;
     if (dragging) _loupe(c, pts[3]);
-    _pointer(c, p, pressed: dragging || (t > 0.18 && t < 0.22), ripple: seg(t, 0.18, 0.3));
+    drawPointer(c, p, pressed: dragging || (t > 0.18 && t < 0.22), ripple: seg(t, 0.18, 0.3));
   }
 
   void _pointPlace(Canvas c) {
@@ -536,13 +475,18 @@ class GuideScenePainter extends CustomPainter {
         Paint()..color = active ? scheme.primaryContainer : Colors.white.withValues(alpha: 0.9),
       );
       c.drawCircle(Offset(20, y + 9), 3.5, Paint()..color = cls(i));
-      if (i < n) _text0('✓', cls(i), size: 9, bold: true).paint(c, Offset(66, y + 3));
-      _text0(names[i], Colors.black87, size: 9, bold: active).paint(c, Offset(28, y + 3));
+      if (i < n) textPainter('✓', cls(i), size: 9, bold: true).paint(c, Offset(66, y + 3));
+      textPainter(names[i], Colors.black87, size: 9, bold: active).paint(c, Offset(28, y + 3));
     }
     final local = t * 4 - n;
     final target = n < 3 ? pts[n] : pts[2];
     final prev = n == 0 ? const Offset(160, 150) : pts[n - 1];
-    _pointer(c, n >= 3 ? pts[2] : lerp(prev, target, seg(local, 0, 0.55)), ripple: n >= 3 ? 0 : seg(local, 0.58, 0.95), pressed: local > 0.55 && local < 0.7);
+    drawPointer(
+      c,
+      n >= 3 ? pts[2] : lerp(prev, target, seg(local, 0, 0.55)),
+      ripple: n >= 3 ? 0 : seg(local, 0.58, 0.95),
+      pressed: local > 0.55 && local < 0.7,
+    );
   }
 
   void _pointMove(Canvas c) {
@@ -563,7 +507,7 @@ class GuideScenePainter extends CustomPainter {
     );
     final dragging = t >= 0.3 && t < 0.78;
     if (dragging) _loupe(c, p);
-    _pointer(c, t < 0.28 ? lerp(const Offset(150, 140), const Offset(214, 80), seg(t, 0.05, 0.28)) : p, pressed: dragging);
+    drawPointer(c, t < 0.28 ? lerp(const Offset(150, 140), const Offset(214, 80), seg(t, 0.05, 0.28)) : p, pressed: dragging);
   }
 
   void _brush(Canvas c) {
@@ -590,7 +534,7 @@ class GuideScenePainter extends CustomPainter {
         ..color = cls(0).withValues(alpha: 0.5),
     );
     _chips(c, selected: 0);
-    _pointer(c, t < 0.15 ? lerp(const Offset(200, 40), zig[0], seg(t, 0, 0.14)) : cur, pressed: t >= 0.15 && t < 0.82);
+    drawPointer(c, t < 0.15 ? lerp(const Offset(200, 40), zig[0], seg(t, 0, 0.14)) : cur, pressed: t >= 0.15 && t < 0.82);
   }
 
   void _fill(Canvas c) {
@@ -604,7 +548,7 @@ class GuideScenePainter extends CustomPainter {
       c.restore();
     }
     _chips(c, selected: 0);
-    _pointer(c, t < 0.28 ? lerp(const Offset(220, 40), at, seg(t, 0.05, 0.28)) : at, pressed: t > 0.3 && t < 0.36, ripple: seg(t, 0.3, 0.45));
+    drawPointer(c, t < 0.28 ? lerp(const Offset(220, 40), at, seg(t, 0.05, 0.28)) : at, pressed: t > 0.3 && t < 0.36, ripple: seg(t, 0.3, 0.45));
   }
 
   void _classify(Canvas c) {
@@ -618,12 +562,12 @@ class GuideScenePainter extends CustomPainter {
     final chosen = t > 0.4;
     _chips(c, selected: chosen && t < 0.62 ? 1 : -1);
     final at = _chipCenter(1);
-    _pointer(c, t < 0.35 ? lerp(const Offset(220, 40), at, seg(t, 0.05, 0.35)) : at, pressed: t > 0.38 && t < 0.44, ripple: seg(t, 0.38, 0.52));
+    drawPointer(c, t < 0.35 ? lerp(const Offset(220, 40), at, seg(t, 0.05, 0.35)) : at, pressed: t > 0.38 && t < 0.44, ripple: seg(t, 0.38, 0.52));
   }
 
   /// 문장 줄 흉내(둥근 막대)와 그 위의 구간
   void _text(Canvas c, {required bool edit}) {
-    c.drawRect(Offset.zero & _stage, Paint()..color = Colors.white);
+    c.drawRect(Offset.zero & kGuideStage, Paint()..color = Colors.white);
     final line = Paint()..color = const Color(0xFFDDE1E8);
     const rows = [
       [(16.0, 60.0), (82.0, 40.0), (128.0, 70.0), (204.0, 50.0), (260.0, 44.0)],
@@ -664,7 +608,7 @@ class GuideScenePainter extends CustomPainter {
           : t < 0.4
           ? span.center
           : lerp(span.center, chip, seg(t, 0.4, 0.58));
-      _pointer(c, p, pressed: (t > 0.2 && t < 0.25) || (t > 0.58 && t < 0.63), ripple: t < 0.5 ? seg(t, 0.2, 0.32) : seg(t, 0.58, 0.7));
+      drawPointer(c, p, pressed: (t > 0.2 && t < 0.25) || (t > 0.58 && t < 0.63), ripple: t < 0.5 ? seg(t, 0.2, 0.32) : seg(t, 0.58, 0.7));
     } else {
       final chip = _chipCenter(0);
       p = t < 0.15
@@ -672,12 +616,12 @@ class GuideScenePainter extends CustomPainter {
           : t < 0.5
           ? span.centerRight
           : lerp(const Offset(176, 58), chip, seg(t, 0.5, 0.64));
-      _pointer(c, p, pressed: (t >= 0.15 && t < 0.5) || (t > 0.64 && t < 0.68), ripple: seg(t, 0.64, 0.76));
+      drawPointer(c, p, pressed: (t >= 0.15 && t < 0.5) || (t > 0.64 && t < 0.68), ripple: seg(t, 0.64, 0.76));
     }
   }
 
   void _series(Canvas c, {required bool edit}) {
-    c.drawRect(Offset.zero & _stage, Paint()..color = Colors.white);
+    c.drawRect(Offset.zero & kGuideStage, Paint()..color = Colors.white);
     // 축과 선
     final axis = Paint()
       ..color = const Color(0xFFDDE1E8)
@@ -721,13 +665,10 @@ class GuideScenePainter extends CustomPainter {
           : t < 0.4
           ? at
           : lerp(at, chip, seg(t, 0.4, 0.58));
-      _pointer(c, p, pressed: (t > 0.2 && t < 0.25) || (t > 0.58 && t < 0.63), ripple: t < 0.5 ? seg(t, 0.2, 0.32) : seg(t, 0.58, 0.7));
+      drawPointer(c, p, pressed: (t > 0.2 && t < 0.25) || (t > 0.58 && t < 0.63), ripple: t < 0.5 ? seg(t, 0.2, 0.32) : seg(t, 0.58, 0.7));
     } else {
       final p = t < 0.15 ? lerp(const Offset(260, 40), const Offset(130, 80), seg(t, 0, 0.14)) : Offset(region.right, 80);
-      _pointer(c, p, pressed: t >= 0.15 && t < 0.52);
+      drawPointer(c, p, pressed: t >= 0.15 && t < 0.52);
     }
   }
-
-  @override
-  bool shouldRepaint(GuideScenePainter old) => old.t != t || old.scene != scene || old.touch != touch || old.scheme != scheme;
 }

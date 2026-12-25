@@ -3674,4 +3674,107 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_series2_b => '표시된 구간을 누르면 골라져요. 다른 클래스를 누르면 바뀌고, 지울 수도 있어요.';
+
+  @override
+  String get guide_title_project => '새 프로젝트 사용법';
+
+  @override
+  String get guide_title_review => '검수 화면 사용법';
+
+  @override
+  String get guide_title_collab => '공동 작업 사용법';
+
+  @override
+  String get guide_pc1_t => '이름과 라벨링 종류';
+
+  @override
+  String get guide_pc1_b =>
+      '프로젝트 이름을 적고 하려는 작업(분류·상자·윤곽선·점·영역 칠하기·구간 등)을 골라요. 고른 종류에 맞는 데이터 형식만 받아요.';
+
+  @override
+  String get guide_pc2_t => '데이터 넣기';
+
+  @override
+  String get guide_pc2_bTouch =>
+      '\"파일 선택\"이나 \"폴더 선택\"으로 넣어요. ZIP은 풀어서 넣고, 인터넷 주소 목록도 붙여 넣을 수 있어요. 데이터는 이 기기에만 저장돼요.';
+
+  @override
+  String get guide_pc2_bDesktop =>
+      '파일·폴더·ZIP을 창에 끌어다 놓거나 버튼으로 골라요. 인터넷 주소 목록도 붙여 넣을 수 있어요. 데이터는 이 기기에만 저장돼요.';
+
+  @override
+  String get guide_pc3_t => '클래스 정하기';
+
+  @override
+  String get guide_pc3_b =>
+      '데이터를 먼저 넣으면 폴더·파일 이름에서 찾은 후보가 떠요. 눌러서 추가하고 끌어서 순서를 바꿔요. 앞의 9개에는 1~9 단축키가 붙어요.';
+
+  @override
+  String get guide_pc4_t => '라벨링 시작';
+
+  @override
+  String get guide_pc4_b =>
+      '프로젝트 카드의 \"라벨링\"을 누르면 시작해요. 다른 도구로 만든 라벨이 있으면 검수 화면에서 가져와 초벌로 쓸 수 있어요.';
+
+  @override
+  String get guide_rv1_t => '한눈에 보기';
+
+  @override
+  String get guide_rv1_b => '완료·경고·미완료와 클래스 분포를 보고, 상태·검수·클래스 필터로 볼 항목만 추려요.';
+
+  @override
+  String get guide_rv2_t => '확인 / 수정 필요 표시';
+
+  @override
+  String get guide_rv2_bTouch =>
+      '항목을 오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요예요. 수정 필요에는 메모를 남길 수 있어요.';
+
+  @override
+  String get guide_rv2_bDesktop =>
+      '↑↓로 고르고 A는 확인, F는 수정 필요예요. Enter로 그 항목을 열어 바로 고쳐요.';
+
+  @override
+  String get guide_rv3_t => '라벨 가져오기·AI 초벌';
+
+  @override
+  String get guide_rv3_b =>
+      '다른 도구의 라벨(COCO·YOLO 등)이나 AI 초벌을 가져오면 \"AI 제안\"으로 표시돼요. 라벨링 화면에서 확인하고 넘기거나 고쳐요.';
+
+  @override
+  String get guide_rv4_t => '내보내기';
+
+  @override
+  String get guide_rv4_b =>
+      '형식을 고르면 미리보기를 보고 받을 수 있어요. 여러 형식을 고르면 ZIP 하나로 묶어요.';
+
+  @override
+  String get guide_cb1_t => '초대 링크 보내기';
+
+  @override
+  String get guide_cb1_b =>
+      '공동 작업을 시작하고 권한을 골라 초대 링크를 만들어요. 링크는 7일 동안 쓸 수 있고, 받은 사람이 로그인해서 열면 참여해요.';
+
+  @override
+  String get guide_cb2_t => '권한 나누기';
+
+  @override
+  String get guide_cb2_b =>
+      '편집은 라벨링, 검수는 라벨링과 의견이 갈린 항목 확정, 보기는 읽기만 해요. 멤버 목록에서 언제든 바꿀 수 있어요.';
+
+  @override
+  String get guide_cb3_t => '데이터 나누기';
+
+  @override
+  String get guide_cb3_b =>
+      '소유자가 데이터를 자기 Google Drive에 올리면 멤버가 받아요. 같은 파일을 가진 멤버는 직접 연결해도 돼요.';
+
+  @override
+  String get guide_cb4_t => '엇갈린 라벨 확정';
+
+  @override
+  String get guide_cb4_b =>
+      '두 사람이 같은 항목을 다르게 라벨링하면 \"검수 대기\"로 묶여요. 소유자나 검수자가 검수 화면에서 남길 쪽을 골라요.';
+
+  @override
+  String get guide_sampleProject => '도로 객체 탐지';
 }

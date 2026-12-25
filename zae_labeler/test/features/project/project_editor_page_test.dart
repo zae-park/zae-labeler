@@ -204,6 +204,15 @@ void main() {
       return c;
     }
 
+    testWidgets('사용법(?) 버튼이 새 프로젝트 안내를 연다', (tester) async {
+      await pump(tester, null);
+      await tester.tap(find.byKey(const Key('guide-button')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
+      expect(find.text('Name and labeling type'), findsOneWidget);
+    });
+
     testWidgets('새 프로젝트: 이름·모드 → 데이터 → 클래스(Enter·붙여넣기) → 만들기', (tester) async {
       await pump(tester, null);
       expect(find.text('Create New Project'), findsOneWidget);

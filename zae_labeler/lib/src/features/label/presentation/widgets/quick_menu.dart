@@ -3,11 +3,13 @@
 // 라벨링 캔버스 공용 빠른 메뉴: 누른 자리 근처에 뜨는 작은 카드.
 // 데스크톱은 오른쪽 클릭·휠(가운데 버튼) 클릭, 터치는 길게 누르기로 엽니다.
 // 박스·다각형·키포인트 페이지가 상황에 맞는 클래스 칩과 동작을 넘겨 씁니다.
-import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/platform.dart';
+
+export 'package:zae_labeler/src/shared/ui/platform.dart' show isTouchPlatform;
 
 /// 터치(손가락·펜)로 누를 때 점·모서리를 잡는 거리. 마우스보다 넉넉하게 둡니다.
 const double kTouchHitRadius = 24;
@@ -15,10 +17,6 @@ const double kTouchHitRadius = 24;
 /// 포인터 종류에 맞는 잡기 거리.
 double hitRadiusFor(PointerDeviceKind? kind, double mouseRadius) =>
     kind == PointerDeviceKind.touch || kind == PointerDeviceKind.stylus || kind == PointerDeviceKind.invertedStylus ? kTouchHitRadius : mouseRadius;
-
-/// 휴대폰·태블릿처럼 손가락으로 쓰는 환경인지(안내 문구·손잡이 크기에 씁니다).
-bool isTouchPlatform(BuildContext context) =>
-    defaultTargetPlatform == TargetPlatform.android || defaultTargetPlatform == TargetPlatform.iOS || MediaQuery.sizeOf(context).width < 600;
 
 /// [globalPosition] 근처에 [child]를 띄웁니다. 바깥을 누르면 닫힙니다.
 Future<T?> showNearPoint<T>(BuildContext context, Offset globalPosition, Widget child) {

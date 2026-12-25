@@ -29,6 +29,8 @@ import '../../widgets/viewers/viewer_builder.dart';
 import '../../widgets/labeling_page_parts.dart';
 import '../../widgets/guide/labeling_guide.dart' show showLabelingGuide;
 
+import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
+
 export '../../widgets/labeling_page_parts.dart' show aiDraftColor;
 
 /// 넓은 화면 기준 폭: 이 이상이면 뷰어 옆에 패널을 둡니다.
@@ -307,12 +309,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
         if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
-        IconButton(
-          key: const Key('guide-button'),
-          icon: const Icon(Icons.help_outline_rounded),
-          tooltip: loc.guide_title,
-          onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind),
-        ),
+        GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
           IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),

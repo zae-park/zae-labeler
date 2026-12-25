@@ -13,6 +13,10 @@ import '../configuration/classes_section.dart';
 import '../configuration/data_section.dart';
 import '../../application/project_editor_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
+
+import '../widgets/project_guide.dart' show showProjectGuide;
+
 export '../configuration/basics_section.dart' show cardinalityLabel;
 export '../configuration/data_section.dart' show AcceptedFormats, IncompatibleDataNotice;
 
@@ -79,7 +83,13 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: Text(state.isEditing ? l.configPage_title_edit : l.configPage_title_create)),
+      appBar: AppBar(
+        title: Text(state.isEditing ? l.configPage_title_edit : l.configPage_title_create),
+        actions: [
+          GuideButton(onPressed: () => showProjectGuide(context)),
+          const SizedBox(width: 4),
+        ],
+      ),
       body: CallbackShortcuts(
         bindings: {const SingleActivator(LogicalKeyboardKey.enter, control: true): submit, const SingleActivator(LogicalKeyboardKey.enter, meta: true): submit},
         child: FocusScope(

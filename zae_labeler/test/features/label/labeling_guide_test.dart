@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/label/label_taxonomy.dart';
-import 'package:zae_labeler/src/features/label/presentation/widgets/guide/guide_scenes.dart';
 import 'package:zae_labeler/src/features/label/presentation/widgets/guide/labeling_guide.dart';
+import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
 
 Future<void> _pump(WidgetTester tester, LabelKind kind, {required bool touch, Size size = const Size(1000, 800)}) async {
   tester.view.physicalSize = size;
@@ -25,7 +25,9 @@ Future<void> _pump(WidgetTester tester, LabelKind kind, {required bool touch, Si
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
-        body: LabelingGuideDialog(kind: kind, touch: touch),
+        body: Builder(
+          builder: (context) => GuideDialog(steps: guideStepsFor(kind, AppLocalizations.of(context)!), touch: touch),
+        ),
       ),
     ),
   );
@@ -64,7 +66,7 @@ void main() {
 
   testWidgets('확대 단계 설명은 입력 환경에 맞게', (tester) async {
     final l = await AppLocalizations.delegate.load(const Locale('ko'));
-    final zoom = guideStepsFor(LabelKind.box, l).firstWhere((s) => s.scene == GuideScene.zoom);
+    final zoom = guideStepsFor(LabelKind.box, l).firstWhere((s) => s.id == 'zoom');
     expect(zoom.body, l.guide_zoom_bTouch);
     expect(zoom.bodyDesktop, l.guide_zoom_bDesktop);
   });
