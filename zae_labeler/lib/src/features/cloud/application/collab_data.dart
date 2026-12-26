@@ -368,10 +368,10 @@ class CollabDataController {
     return _push(project, status.folderId, status.availability.uploadable, status.entries, {}, onProgress: onProgress);
   }
 
-  /// 이 기기에 없는 데이터를 내 Drive에서 받습니다. 받은 개수.
-  Future<int> restoreFromDrive(Project project, DriveBackupStatus status, {ProgressCallback? onProgress}) async {
+  /// 이 기기에 없는 데이터를 내 Drive에서 받습니다([ids]를 주면 그 순서로 그것만). 받은 개수.
+  Future<int> restoreFromDrive(Project project, DriveBackupStatus status, {ProgressCallback? onProgress, List<String>? ids}) async {
     await _drive.connect();
-    return _pull(project, status.downloadable, status.entries, onProgress: onProgress);
+    return _pull(project, ids ?? status.downloadable, status.entries, onProgress: onProgress);
   }
 
   /// 이 기기의 파일을 골라 같은 이름 항목에 연결합니다(이 기기에 보관). 연결한 개수.

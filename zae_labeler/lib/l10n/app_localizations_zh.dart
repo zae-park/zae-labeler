@@ -3753,6 +3753,137 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_sampleProject => '道路目标检测';
 
   @override
+  String get askAi_title => '问 AI';
+
+  @override
+  String get askAi_intro => '询问这个项目的进度、缺少示例的类别、需要审核的项目和团队质量。';
+
+  @override
+  String get askAi_privacy =>
+      '项目名称、类别、数量、文件名和标签会从本设备发送到 Anthropic。不会发送数据文件。费用由密钥所属账户支付。';
+
+  @override
+  String get askAi_hint => '输入问题';
+
+  @override
+  String get askAi_send => '发送';
+
+  @override
+  String get askAi_new => '新对话';
+
+  @override
+  String get askAi_thinking => '正在思考…';
+
+  @override
+  String askAi_usingTool(String tool) {
+    return '正在查看$tool…';
+  }
+
+  @override
+  String askAi_usedTools(String tools) {
+    return '查看了: $tools';
+  }
+
+  @override
+  String get askAi_toolStatus => '进度';
+
+  @override
+  String get askAi_toolProject => '项目设置';
+
+  @override
+  String get askAi_toolQuality => '团队质量';
+
+  @override
+  String get askAi_toolActivity => '最近工作';
+
+  @override
+  String get askAi_toolItems => '项目列表';
+
+  @override
+  String get askAi_q1 => '项目进展到哪里了，接下来该做什么？';
+
+  @override
+  String get askAi_q2 => '有缺少示例的类别吗？';
+
+  @override
+  String get askAi_q3 => '应该先审核什么？';
+
+  @override
+  String get askAi_q4 => '团队的标注质量怎么样？';
+
+  @override
+  String get askAi_truncated => '回答太长，已被截断。';
+
+  @override
+  String get askAi_keyNeeded => '要问 AI，请输入 Anthropic API 密钥。';
+
+  @override
+  String get askAi_saveKey => '保存密钥';
+
+  @override
+  String get askAi_errorAuth => 'API 密钥被拒绝。请检查密钥。';
+
+  @override
+  String get askAi_errorNetwork => '无法连接 Anthropic。请检查网络连接。';
+
+  @override
+  String get askAi_errorBusy => 'Anthropic 繁忙。请稍后再试。';
+
+  @override
+  String get askAi_errorRefusal => 'Claude 没有回答这个问题。请换一种问法。';
+
+  @override
+  String askAi_error(String error) {
+    return '没有收到回答: $error';
+  }
+
+  @override
+  String get driveAuto_switch => '自动备份';
+
+  @override
+  String get driveAuto_switchHint =>
+      '连接 Drive 时，新文件会立即上传。在其他设备上打开时，会提示下载缺少的文件。';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return '正在上传到 Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return '正在从 Drive 下载 $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive 同步失败。';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本设备缺少 $count 个文件。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => '从 Drive 下载';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还有 $count 个文件未上传到 Drive。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => '连接并上传';
+
+  @override
   String get myPage_title => '我的页面';
 
   @override

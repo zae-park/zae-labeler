@@ -1868,6 +1868,62 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String guide_sampleProject = keepWords(_i.guide_sampleProject);
   @override
+  late final String askAi_title = keepWords(_i.askAi_title);
+  @override
+  late final String askAi_intro = keepWords(_i.askAi_intro);
+  @override
+  late final String askAi_privacy = keepWords(_i.askAi_privacy);
+  @override
+  late final String askAi_hint = keepWords(_i.askAi_hint);
+  @override
+  late final String askAi_send = keepWords(_i.askAi_send);
+  @override
+  late final String askAi_new = keepWords(_i.askAi_new);
+  @override
+  late final String askAi_thinking = keepWords(_i.askAi_thinking);
+  @override
+  late final String askAi_toolStatus = keepWords(_i.askAi_toolStatus);
+  @override
+  late final String askAi_toolProject = keepWords(_i.askAi_toolProject);
+  @override
+  late final String askAi_toolQuality = keepWords(_i.askAi_toolQuality);
+  @override
+  late final String askAi_toolActivity = keepWords(_i.askAi_toolActivity);
+  @override
+  late final String askAi_toolItems = keepWords(_i.askAi_toolItems);
+  @override
+  late final String askAi_q1 = keepWords(_i.askAi_q1);
+  @override
+  late final String askAi_q2 = keepWords(_i.askAi_q2);
+  @override
+  late final String askAi_q3 = keepWords(_i.askAi_q3);
+  @override
+  late final String askAi_q4 = keepWords(_i.askAi_q4);
+  @override
+  late final String askAi_truncated = keepWords(_i.askAi_truncated);
+  @override
+  late final String askAi_keyNeeded = keepWords(_i.askAi_keyNeeded);
+  @override
+  late final String askAi_saveKey = keepWords(_i.askAi_saveKey);
+  @override
+  late final String askAi_errorAuth = keepWords(_i.askAi_errorAuth);
+  @override
+  late final String askAi_errorNetwork = keepWords(_i.askAi_errorNetwork);
+  @override
+  late final String askAi_errorBusy = keepWords(_i.askAi_errorBusy);
+  @override
+  late final String askAi_errorRefusal = keepWords(_i.askAi_errorRefusal);
+  @override
+  late final String driveAuto_switch = keepWords(_i.driveAuto_switch);
+  @override
+  late final String driveAuto_switchHint = keepWords(_i.driveAuto_switchHint);
+  @override
+  late final String driveAuto_failed = keepWords(_i.driveAuto_failed);
+  @override
+  late final String driveAuto_download = keepWords(_i.driveAuto_download);
+  @override
+  late final String driveAuto_connectUpload = keepWords(_i.driveAuto_connectUpload);
+  @override
   late final String myPage_title = keepWords(_i.myPage_title);
   @override
   late final String myPage_work = keepWords(_i.myPage_work);
@@ -2215,6 +2271,20 @@ class KeepWordsLocalizations extends AppLocalizations {
   String projectImport_withLabels(String name, int count) => keepWords(_i.projectImport_withLabels(name, count));
   @override
   String guide_banner(String kind) => keepWords(_i.guide_banner(kind));
+  @override
+  String askAi_usingTool(String tool) => keepWords(_i.askAi_usingTool(tool));
+  @override
+  String askAi_usedTools(String tools) => keepWords(_i.askAi_usedTools(tools));
+  @override
+  String askAi_error(String error) => keepWords(_i.askAi_error(error));
+  @override
+  String driveAuto_uploading(int done, int total) => keepWords(_i.driveAuto_uploading(done, total));
+  @override
+  String driveAuto_downloading(int done, int total) => keepWords(_i.driveAuto_downloading(done, total));
+  @override
+  String driveAuto_missingHere(int count) => keepWords(_i.driveAuto_missingHere(count));
+  @override
+  String driveAuto_notUploaded(int count) => keepWords(_i.driveAuto_notUploaded(count));
   @override
   String myPage_breakdown(int labels, int reviews, int ai) => keepWords(_i.myPage_breakdown(labels, reviews, ai));
   @override

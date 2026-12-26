@@ -267,6 +267,17 @@ class LabelingDataManager {
   // ♻️ Lifecycle
   // ───────────────────────────────────────────
 
+  /// 파일을 새로 받았을 때(Drive에서 받기 등): 읽어 둔 내용을 버려 다음에 다시 읽게 합니다.
+  void forgetLoaded() {
+    for (final u in _urlCache.values) {
+      // ignore: discarded_futures
+      storageHelper.revokeLocalObjectUrl(u);
+    }
+    _urlCache.clear();
+    _bytesCache.clear();
+    _loaded.clear();
+  }
+
   /// 보유 중인 Blob URL을 해제하고 캐시를 비웁니다.
   void dispose() {
     _disposed = true;

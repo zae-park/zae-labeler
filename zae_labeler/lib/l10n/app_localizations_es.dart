@@ -4020,6 +4020,144 @@ class AppLocalizationsEs extends AppLocalizations {
   String get guide_sampleProject => 'Objetos en la vía';
 
   @override
+  String get askAi_title => 'Preguntar a la IA';
+
+  @override
+  String get askAi_intro =>
+      'Pregunta por este proyecto: avance, clases con pocos ejemplos, qué revisar y calidad del equipo.';
+
+  @override
+  String get askAi_privacy =>
+      'El nombre del proyecto, las clases, los recuentos, los nombres de archivo y las etiquetas se envían desde este dispositivo a Anthropic. Tus archivos de datos no se envían. El uso se cobra a la cuenta de la clave.';
+
+  @override
+  String get askAi_hint => 'Escribe una pregunta';
+
+  @override
+  String get askAi_send => 'Enviar';
+
+  @override
+  String get askAi_new => 'Nueva conversación';
+
+  @override
+  String get askAi_thinking => 'Pensando…';
+
+  @override
+  String askAi_usingTool(String tool) {
+    return 'Revisando $tool…';
+  }
+
+  @override
+  String askAi_usedTools(String tools) {
+    return 'Consultado: $tools';
+  }
+
+  @override
+  String get askAi_toolStatus => 'el avance';
+
+  @override
+  String get askAi_toolProject => 'la configuración del proyecto';
+
+  @override
+  String get askAi_toolQuality => 'la calidad del equipo';
+
+  @override
+  String get askAi_toolActivity => 'el trabajo reciente';
+
+  @override
+  String get askAi_toolItems => 'la lista de elementos';
+
+  @override
+  String get askAi_q1 => '¿Cómo va este proyecto y qué debería hacer después?';
+
+  @override
+  String get askAi_q2 => '¿Hay clases con pocos ejemplos?';
+
+  @override
+  String get askAi_q3 => '¿Qué debería revisar primero?';
+
+  @override
+  String get askAi_q4 => '¿Qué tal la calidad de las etiquetas del equipo?';
+
+  @override
+  String get askAi_truncated => 'La respuesta se cortó porque era larga.';
+
+  @override
+  String get askAi_keyNeeded =>
+      'Para preguntar a la IA, añade tu clave de API de Anthropic.';
+
+  @override
+  String get askAi_saveKey => 'Guardar clave';
+
+  @override
+  String get askAi_errorAuth => 'La clave de API fue rechazada. Revísala.';
+
+  @override
+  String get askAi_errorNetwork =>
+      'No se pudo conectar con Anthropic. Revisa tu conexión a internet.';
+
+  @override
+  String get askAi_errorBusy =>
+      'Anthropic está ocupado. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get askAi_errorRefusal =>
+      'Claude no respondió a esta pregunta. Prueba a preguntarlo de otra forma.';
+
+  @override
+  String askAi_error(String error) {
+    return 'Sin respuesta: $error';
+  }
+
+  @override
+  String get driveAuto_switch => 'Copia automática';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Los archivos nuevos se suben a Drive mientras está conectado. En otros dispositivos se ofrece descargar lo que falta.';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Subiendo a Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Descargando de Drive $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Falló la sincronización con Drive.';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faltan $count archivos en este dispositivo.',
+      one: 'Falta 1 archivo en este dispositivo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Descargar de Drive';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count archivos aún no están en Drive.',
+      one: '1 archivo aún no está en Drive.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => 'Conectar y subir';
+
+  @override
   String get myPage_title => 'Mi página';
 
   @override
