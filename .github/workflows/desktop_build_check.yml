@@ -1,0 +1,62 @@
+name: Desktop build check (macOS)
+
+# 운영 배포의 macOS 빌드와 같은 빌드 서버·명령으로 앱을 만들어 보고, 겸용(universal) 앱인지 확인합니다. 올리지는 않습니다.
+# - 배포 워크플로나 macOS 설정을 바꾼 PR에서 자동으로 돌고, Actions에서 손으로도 돌릴 수 있습니다.
+# - 빌드 서버 이름은 firebase_hosting_deploy.yml의 desktop 매트릭스와 같게 맞춥니다.
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/firebase_hosting_deploy.yml
+      - .github/workflows/desktop_build_check.yml
+      - zae_labeler/macos/**
+  workflow_dispatch:
+
+jobs:
+  macos:
+    name: macOS build (macos-15-intel)
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use the newest installed Xcode
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sed -E 's/.*Xcode_([0-9.]+)\.app/\1 &/' | sort -V | tail -1 | cut -d' ' -f2)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          swift --version
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          cache: true
+
+      - name: Enable desktop
+        run: flutter config --enable-macos-desktop
+
+      - name: Ensure macOS platform project
+        working-directory: ./zae_labeler
+        run: flutter create --platforms=macos .
+
+      - name: Pub get
+        working-directory: ./zae_labeler
+        run: flutter pub get
+
+      - name: Build
+        working-directory: ./zae_labeler
+        run: flutter build macos --release --dart-define=FLAVOR=production
+
+      - name: Check universal binary (Apple silicon + Intel)
+        working-directory: ./zae_labeler
+        run: |
+          set -e
+          APP_PATH=$(ls -d build/macos/Build/Products/Release/*.app | head -n1)
+          NAME=$(defaults read "$PWD/$APP_PATH/Contents/Info" CFBundleExecutable)
+          ARCHS=$(lipo -archs "$APP_PATH/Contents/MacOS/$NAME")
+          echo "앱: $APP_PATH, 아키텍처: $ARCHS"
+          case "$ARCHS" in
+            *arm64*x86_64*|*x86_64*arm64*) echo "겸용 앱 확인" ;;
+            *) echo "::error::Apple 칩·Intel 겸용 앱이 아닙니다 ($ARCHS)"; exit 1 ;;
+          esac

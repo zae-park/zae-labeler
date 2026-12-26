@@ -80,6 +80,7 @@ flutter test
 
 - 버전은 `pubspec.yaml`의 `version:`이고, 운영 배포 전에 따로 PR로 올립니다.
 - `main`을 바로 고치지 않습니다. 모든 변경은 `dev`를 거칩니다.
+- macOS 데스크톱 빌드는 Intel 빌드 서버(`macos-15-intel`)에서 Apple 칩·Intel 겸용 앱으로 만듭니다. arm64 서버가 자주 모자라서입니다. 배포 워크플로를 바꾼 PR에서는 `desktop_build_check.yml`이 빌드를 미리 확인합니다(2027년 8월 Intel 이미지 종료 전에 다시 정해야 함).
 - 데스크톱 빌드가 GitHub 빌드 서버를 못 받아 취소되면 `desktop_retry.yml`이 10분 뒤 자동으로 다시 돌립니다. 손으로 돌릴 때는 Actions → Desktop build retry → Run workflow를 누릅니다.
 - Firestore 보안 규칙(`firestore.rules`)은 워크플로에서 자동으로 배포하지 않습니다. 바꿨으면 `rules_test`를 통과시킨 뒤 직접 배포합니다.
 
