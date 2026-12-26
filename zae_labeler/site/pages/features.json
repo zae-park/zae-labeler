@@ -1,0 +1,47 @@
+{
+  "slug": "features",
+  "langs": {
+    "en": {
+      "nav": "Features",
+      "title": "ZAE Labeler features — image, time-series and team labeling",
+      "description": "What ZAE Labeler can label: classification, bounding boxes, polygons, keypoints, segmentation masks, time-series ranges, team review and AI pre-labeling.",
+      "h1": "Features",
+      "lead": "ZAE Labeler is a free labeling tool that runs in your browser. Each page below explains one kind of labeling: how it works, what you can export, and when to use it."
+    },
+    "ko": {
+      "nav": "기능",
+      "title": "ZAE Labeler 기능 — 이미지·시계열·팀 라벨링",
+      "description": "ZAE Labeler로 할 수 있는 라벨링: 분류, 바운딩 박스, 폴리곤, 키포인트, 세그멘테이션 마스크, 시계열 구간, 팀 검수, AI 초벌 라벨.",
+      "h1": "기능",
+      "lead": "ZAE Labeler는 브라우저에서 쓰는 무료 라벨링 도구입니다. 아래 페이지마다 라벨링 종류 하나를 어떻게 하는지, 무엇으로 내보내는지, 언제 쓰면 좋은지 설명합니다."
+    },
+    "ja": {
+      "nav": "機能",
+      "title": "ZAE Labelerの機能 — 画像・時系列・チームラベリング",
+      "description": "ZAE Labelerでできるラベリング: 分類、バウンディングボックス、ポリゴン、キーポイント、セグメンテーションマスク、時系列の範囲、チームレビュー、AI下書き。",
+      "h1": "機能",
+      "lead": "ZAE Labelerはブラウザで使える無料のラベリングツールです。各ページでラベリングの種類ごとに、やり方、書き出し形式、使いどころを説明します。"
+    },
+    "zh": {
+      "nav": "功能",
+      "title": "ZAE Labeler 功能 — 图像、时间序列与团队标注",
+      "description": "ZAE Labeler 能做的标注：分类、边界框、多边形、关键点、分割掩码、时间序列范围、团队审核与 AI 预标注。每页介绍一种标注方式。",
+      "h1": "功能",
+      "lead": "ZAE Labeler 是一款在浏览器中使用的免费标注工具。下面每一页介绍一种标注：怎么做、能导出什么、适合什么场景。"
+    },
+    "es": {
+      "nav": "Funciones",
+      "title": "Funciones de ZAE Labeler: imágenes, series y equipos",
+      "description": "Qué puedes etiquetar con ZAE Labeler: clasificación, cuadros, polígonos, puntos clave, máscaras, series temporales, revisión en equipo y prelabelado con IA.",
+      "h1": "Funciones",
+      "lead": "ZAE Labeler es una herramienta de etiquetado gratuita que se usa en el navegador. Cada página explica un tipo de etiquetado: cómo se hace, qué exporta y cuándo usarlo."
+    },
+    "hi": {
+      "nav": "सुविधाएँ",
+      "title": "ZAE Labeler सुविधाएँ — इमेज, टाइम सीरीज़ और टीम लेबलिंग",
+      "description": "ZAE Labeler से क्या लेबल कर सकते हैं: वर्गीकरण, बॉक्स, पॉलीगॉन, कीपॉइंट, सेगमेंटेशन मास्क, टाइम सीरीज़ दायरे, टीम समीक्षा और AI ऑटो-लेबल।",
+      "h1": "सुविधाएँ",
+      "lead": "ZAE Labeler ब्राउज़र में चलने वाला मुफ़्त लेबलिंग टूल है। हर पेज एक तरह की लेबलिंग बताता है: कैसे करें, क्या निर्यात होता है और कब इस्तेमाल करें।"
+    }
+  }
+}

@@ -1,0 +1,197 @@
+{
+  "slug": "features/time-series",
+  "langs": {
+    "en": {
+      "nav": "Time-series ranges",
+      "title": "Time-series labeling tool for CSV data — ZAE Labeler",
+      "description": "Mark events, anomalies and activities as ranges on time-series CSV charts in your browser. Export ranges as CSV or JSON Lines. Free, no install.",
+      "h1": "Time-series range labeling in the browser",
+      "lead": "ZAE Labeler draws your CSV time series as a chart. Drag across it to mark ranges, such as events, anomalies or activities, and give each range a class.",
+      "steps": {
+        "h2": "How to label ranges in a time series",
+        "list": [
+          "Create a project in ZAE Labeler and choose “Time-series ranges”.",
+          "Add .csv files, one series per file. ZAE Labeler draws each one as a chart.",
+          "Type the class names, for example walking, running and fall, or normal and anomaly.",
+          "Drag across the chart to mark a range with the selected class (number keys 1–9 pick a class). Click a range to change its class, or press Delete to remove it.",
+          "Zoom in for precise edges: scroll the mouse wheel over the chart, pinch on a trackpad, or use two fingers on a touch screen. Move sideways with Shift+wheel or the overview strip under the chart.",
+          "Move to the next file and export when you are done."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Export formats for time-series ranges",
+          "paragraphs": [
+            "ZAE Labeler exports each range with its start, end and class as CSV or JSON Lines, ready to join with your original data for training."
+          ]
+        },
+        {
+          "h2": "What it is used for",
+          "paragraphs": [
+            "Range labels train event detection and anomaly detection models on sensor, wearable, ECG, machine and log data. To give a whole series one label instead, use classification on the same CSV files."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "시계열 구간",
+      "title": "CSV 시계열 데이터 라벨링 도구 — ZAE Labeler",
+      "description": "시계열 CSV 그래프 위에서 사건·이상·활동 구간을 브라우저로 표시하세요. 구간을 CSV나 JSON Lines로 내보냅니다. 무료, 설치 없음.",
+      "h1": "브라우저에서 하는 시계열 구간 라벨링",
+      "lead": "ZAE Labeler는 CSV 시계열을 그래프로 그려 줍니다. 그래프 위를 끌어 사건·이상·활동 같은 구간을 표시하고, 구간마다 클래스를 붙입니다.",
+      "steps": {
+        "h2": "시계열에 구간을 표시하는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 만들고 '시계열 구간'을 고릅니다.",
+          "파일 하나에 시계열 하나인 .csv 파일을 넣습니다. ZAE Labeler가 각각을 그래프로 그립니다.",
+          "걷기·달리기·넘어짐, 정상·이상처럼 클래스 이름을 입력합니다.",
+          "그래프 위를 끌어 고른 클래스로 구간을 표시합니다(숫자 1–9로 클래스 선택). 구간을 눌러 클래스를 바꾸거나 Delete로 지웁니다.",
+          "경계를 정확히 맞추려면 확대하세요. 그래프 위에서 마우스 휠을 굴리거나, 트랙패드를 오므리거나, 터치 화면에서 두 손가락을 씁니다. 좌우 이동은 Shift+휠이나 그래프 아래 전체 그래프 띠로 합니다.",
+          "다음 파일로 넘어가고, 다 끝나면 내보냅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "시계열 구간 내보내기 형식",
+          "paragraphs": [
+            "ZAE Labeler는 구간마다 시작·끝·클래스를 CSV나 JSON Lines로 내보냅니다. 원본 데이터와 바로 합쳐 학습에 쓸 수 있습니다."
+          ]
+        },
+        {
+          "h2": "어디에 쓰나",
+          "paragraphs": [
+            "구간 라벨은 센서, 웨어러블, 심전도, 장비, 로그 데이터로 사건 검출·이상 탐지 모델을 학습하는 데 씁니다. 시계열 전체에 라벨 하나를 붙이려면 같은 CSV 파일로 분류를 쓰세요."
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "nav": "時系列の範囲",
+      "title": "CSV時系列データのラベリングツール — ZAE Labeler",
+      "description": "時系列CSVのグラフ上で、イベント・異常・活動の範囲をブラウザで指定できます。範囲はCSVやJSON Linesで書き出し。無料、インストール不要。",
+      "h1": "ブラウザでできる時系列の範囲ラベリング",
+      "lead": "ZAE LabelerはCSVの時系列をグラフとして描きます。グラフ上をドラッグしてイベント・異常・活動などの範囲を指定し、範囲ごとにクラスを付けます。",
+      "steps": {
+        "h2": "時系列に範囲を付ける方法",
+        "list": [
+          "ZAE Labelerでプロジェクトを作り、「時系列の範囲」を選びます。",
+          "1ファイルに1系列の.csvファイルを追加します。ZAE Labelerがそれぞれをグラフにします。",
+          "歩行・走行・転倒、正常・異常のようにクラス名を入力します。",
+          "グラフ上をドラッグして、選んだクラスで範囲を付けます（数字キー1–9でクラスを選択）。範囲をクリックするとクラスを変えられ、Deleteで消せます。",
+          "境界を正確に合わせるには拡大します。グラフ上でマウスホイールを回す、トラックパッドでピンチする、タッチ画面で2本指を使う、のいずれかです。左右の移動はShift＋ホイールか、グラフ下の全体表示バーで行います。",
+          "次のファイルへ進み、終わったら書き出します。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "時系列の範囲の書き出し形式",
+          "paragraphs": [
+            "ZAE Labelerは範囲ごとに開始・終了・クラスをCSVやJSON Linesで書き出します。元のデータとそのまま結合して学習に使えます。"
+          ]
+        },
+        {
+          "h2": "用途",
+          "paragraphs": [
+            "範囲のラベルは、センサー、ウェアラブル、心電図、機械、ログのデータでイベント検出や異常検知のモデルを学習するのに使います。系列全体に1つのラベルを付けたい場合は、同じCSVファイルで分類を使ってください。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "时间序列范围",
+      "title": "CSV 时间序列数据标注工具 — ZAE Labeler",
+      "description": "在浏览器中的时间序列 CSV 图表上标出事件、异常和活动范围，并将范围导出为 CSV 或 JSON Lines。免费、无需安装。",
+      "h1": "在浏览器中标注时间序列范围",
+      "lead": "ZAE Labeler 会把 CSV 时间序列绘制成图表。在图表上拖动即可标出事件、异常或活动等范围，并为每个范围指定类别。",
+      "steps": {
+        "h2": "如何在时间序列中标注范围",
+        "list": [
+          "在 ZAE Labeler 中创建项目并选择“时间序列范围”。",
+          "添加 .csv 文件，每个文件一条序列。ZAE Labeler 会把每个文件绘制成图表。",
+          "输入类别名称，例如步行、跑步、跌倒，或正常、异常。",
+          "在图表上拖动，用当前选中的类别标出范围（数字键 1–9 选择类别）。点击范围可更改类别，按 Delete 删除。",
+          "要精确对齐边界请放大：在图表上滚动鼠标滚轮、在触控板上双指捏合，或在触摸屏上使用双指。左右移动可用 Shift+滚轮或图表下方的全局缩略条。",
+          "切换到下一个文件，完成后导出。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "时间序列范围的导出格式",
+          "paragraphs": [
+            "ZAE Labeler 会把每个范围的起点、终点和类别导出为 CSV 或 JSON Lines，可直接与原始数据合并用于训练。"
+          ]
+        },
+        {
+          "h2": "用途",
+          "paragraphs": [
+            "范围标注用于在传感器、可穿戴设备、心电图、机器和日志数据上训练事件检测与异常检测模型。如果要给整条序列打一个标注，请对同样的 CSV 文件使用分类。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Rangos de series temporales",
+      "title": "Etiquetado de series temporales en CSV — ZAE Labeler",
+      "description": "Marca rangos de eventos, anomalías y actividades sobre un gráfico de series temporales en CSV en el navegador. Exporta los rangos a CSV o JSON Lines. Gratis.",
+      "h1": "Rangos de series temporales en el navegador",
+      "lead": "ZAE Labeler dibuja una serie temporal en CSV como un gráfico. Arrastra sobre el gráfico para marcar rangos, como eventos, anomalías o actividades, y asigna una clase a cada uno.",
+      "steps": {
+        "h2": "Cómo etiquetar rangos en una serie temporal",
+        "list": [
+          "Crea un proyecto en ZAE Labeler y elige «Rangos de series temporales».",
+          "Añade archivos .csv, una serie por archivo. ZAE Labeler dibuja cada uno como un gráfico.",
+          "Escribe los nombres de las clases, como caminar, correr, caída o normal, anomalía.",
+          "Arrastra sobre el gráfico para marcar un rango con la clase seleccionada (1–9 para elegir clase). Haz clic en un rango para cambiar su clase o pulsa Supr para borrarlo.",
+          "Amplía para ajustar los bordes con precisión: gira la rueda del ratón sobre el gráfico, pellizca en el trackpad o usa dos dedos en una pantalla táctil. Muévete a los lados con Mayús+rueda o con la tira de vista general bajo el gráfico.",
+          "Pasa al siguiente archivo y exporta al terminar."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Formatos de exportación de rangos",
+          "paragraphs": [
+            "ZAE Labeler exporta el inicio, el fin y la clase de cada rango a CSV o JSON Lines, listos para unir con los datos originales y entrenar."
+          ]
+        },
+        {
+          "h2": "Para qué sirve",
+          "paragraphs": [
+            "Las etiquetas de rango entrenan modelos de detección de eventos y de anomalías con datos de sensores, wearables, ECG, máquinas y registros. Si quieres una sola etiqueta para toda la serie, usa la clasificación con los mismos archivos CSV."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "टाइम सीरीज़ दायरे",
+      "title": "CSV टाइम सीरीज़ डेटा लेबलिंग टूल — ZAE Labeler",
+      "description": "ब्राउज़र में टाइम सीरीज़ CSV के चार्ट पर घटनाओं, विसंगतियों और गतिविधियों के दायरे चिह्नित करें। दायरे CSV या JSON Lines में निर्यात करें। मुफ़्त।",
+      "h1": "ब्राउज़र में टाइम सीरीज़ दायरे",
+      "lead": "ZAE Labeler CSV टाइम सीरीज़ को चार्ट के रूप में दिखाता है। चार्ट पर खींचकर घटनाओं, विसंगतियों या गतिविधियों जैसे दायरे चिह्नित करें और हर दायरे को एक क्लास दें।",
+      "steps": {
+        "h2": "टाइम सीरीज़ में दायरे कैसे लेबल करें",
+        "list": [
+          "ZAE Labeler में प्रोजेक्ट बनाएँ और «टाइम सीरीज़ दायरे» चुनें।",
+          ".csv फ़ाइलें जोड़ें, हर फ़ाइल में एक सीरीज़। ZAE Labeler हर फ़ाइल को चार्ट के रूप में दिखाता है।",
+          "क्लास के नाम लिखें, जैसे चलना, दौड़ना, गिरना या सामान्य, विसंगति।",
+          "चुनी हुई क्लास से दायरा चिह्नित करने के लिए चार्ट पर खींचें (क्लास चुनने के लिए 1–9)। क्लास बदलने के लिए दायरे पर क्लिक करें या हटाने के लिए Delete दबाएँ।",
+          "किनारे सटीक मिलाने के लिए ज़ूम करें: चार्ट पर माउस व्हील घुमाएँ, ट्रैकपैड पर पिंच करें या टच स्क्रीन पर दो उँगलियाँ इस्तेमाल करें। दाएँ-बाएँ जाने के लिए Shift+व्हील या चार्ट के नीचे की पूरी झलक वाली पट्टी इस्तेमाल करें।",
+          "अगली फ़ाइल पर जाएँ और काम पूरा होने पर निर्यात करें।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "टाइम सीरीज़ दायरों के निर्यात फ़ॉर्मैट",
+          "paragraphs": [
+            "ZAE Labeler हर दायरे की शुरुआत, अंत और क्लास को CSV या JSON Lines में निर्यात करता है, जिन्हें ट्रेनिंग के लिए सीधे मूल डेटा से जोड़ा जा सकता है।"
+          ]
+        },
+        {
+          "h2": "किस काम आता है",
+          "paragraphs": [
+            "दायरा लेबल सेंसर, पहनने योग्य डिवाइस, ECG, मशीन और लॉग डेटा पर घटना पहचान और विसंगति पहचान मॉडल की ट्रेनिंग में काम आते हैं। पूरी सीरीज़ को एक लेबल देना हो, तो उन्हीं CSV फ़ाइलों के साथ वर्गीकरण इस्तेमाल करें।"
+          ]
+        }
+      ]
+    }
+  }
+}

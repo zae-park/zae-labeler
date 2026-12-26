@@ -1,23 +1,151 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
   <base href="$FLUTTER_BASE_HREF">
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=Edge">
-  <meta name="description" content="ZAE Labeler">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZAE Labeler — Free browser-based data labeling tool</title>
+  <meta name="description" content="Free data labeling tool in your browser: tag images, draw boxes, polygons and keypoints, paint masks, export COCO/YOLO. No install; data stays on your device.">
+  <link rel="canonical" href="https://zae-labeler.web.app/">
+  <!-- 언어별 소개 페이지(tool/gen_site.dart가 배포 때 만듦) -->
+  <link rel="alternate" hreflang="en" href="https://zae-labeler.web.app/">
+  <link rel="alternate" hreflang="ko" href="https://zae-labeler.web.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://zae-labeler.web.app/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zae-labeler.web.app/zh/">
+  <link rel="alternate" hreflang="es" href="https://zae-labeler.web.app/es/">
+  <link rel="alternate" hreflang="hi" href="https://zae-labeler.web.app/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://zae-labeler.web.app/">
+  <meta name="theme-color" content="#4F46E5">
+  <meta name="application-name" content="ZAE Labeler">
+
+  <!-- 공유 미리보기 (Open Graph / X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ZAE Labeler">
+  <meta property="og:url" content="https://zae-labeler.web.app/">
+  <meta property="og:title" content="ZAE Labeler — Free browser-based data labeling tool">
+  <meta property="og:description" content="Label images, time series and JSON in your browser. Boxes, polygons, keypoints, masks, team review, COCO/YOLO export. No install, data stays on your device.">
+  <meta property="og:image" content="https://zae-labeler.web.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ZAE Labeler — data labeling, right in your browser">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- 홈 화면 앱 -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="zae_labeler">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ZAE Labeler">
+  <link rel="icon" href="zaevicon.ico">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <title>zae_labeler</title>
 
-  <!-- ✅ 이것만 있으면 됩니다. flutter.js나 커스텀 스크립트는 넣지 마세요 -->
+  <!-- 검색·AI가 읽는 앱 정보. 검증 안 된 숫자(사용자 수·평점)는 넣지 않습니다. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZAE Labeler",
+    "url": "https://zae-labeler.web.app/",
+    "description": "A free data labeling tool that runs in the browser. Data files stay on the user's device.",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web, Windows, Linux",
+    "browserRequirements": "Requires JavaScript and WebAssembly",
+    "inLanguage": ["en", "ko", "ja", "zh", "es", "hi"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "featureList": [
+      "Image classification and multi-label tagging",
+      "Bounding box annotation",
+      "Polygon annotation",
+      "Keypoint (landmark) annotation",
+      "Pixel segmentation masks with brush, flood fill and edge snapping",
+      "Time-series and text range labeling",
+      "Pairwise comparison labeling",
+      "Team labeling with review, blind double labeling and agreement (Cohen's kappa)",
+      "AI pre-labeling with your own API key or a local agent",
+      "Export to COCO JSON, YOLO, Pascal VOC XML, CSV and JSON",
+      "Import predictions from COCO, YOLO, Pascal VOC, Label Studio, CSV and JSON"
+    ],
+    "author": { "@type": "Person", "name": "zae-park", "url": "https://github.com/zae-park" },
+    "codeRepository": "https://github.com/zae-park/zae-labeler",
+    "sameAs": ["https://github.com/zae-park/zae-labeler"]
+  }
+  </script>
+
+  <style>
+    /* 앱이 뜨기 전에 보이는 소개 화면. 첫 프레임이 그려지면 지웁니다. */
+    #intro { position: fixed; inset: 0; overflow: auto; background: #F7F7FB; color: #1C1B1F;
+      font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; z-index: 0; }
+    #intro main { max-width: 640px; margin: 0 auto; padding: 56px 24px 40px; text-align: center; }
+    #intro img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 8px 24px rgba(79, 70, 229, .18); }
+    #intro h1 { font-size: 30px; margin: 20px 0 6px; letter-spacing: -.01em; }
+    #intro .tag { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+    #intro .sub { color: #5F5C66; margin: 0 0 22px; }
+    #intro ul { list-style: none; padding: 0; margin: 0 0 22px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    #intro li { background: #fff; border: 1px solid #E4E2EA; border-radius: 999px; padding: 5px 12px; font-size: 14px; }
+    #intro .facts { text-align: left; color: #44414B; font-size: 15px; margin: 0 auto 24px; max-width: 520px; }
+    #intro .facts p { margin: 0 0 8px; }
+    #intro .loading { display: inline-flex; align-items: center; gap: 10px; color: #4F46E5; font-weight: 600; }
+    #intro .spin { width: 18px; height: 18px; border: 3px solid #C7C4F6; border-top-color: #4F46E5; border-radius: 50%; animation: s 0.9s linear infinite; }
+    #intro .langs { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    #intro .langs a, #intro .langs span { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 13px; text-decoration: none; border: 1px solid #E4E2EA; }
+    #intro .langs span { font-weight: 700; border-color: #4F46E5; }
+    #intro .langs small { color: #79767F; font-size: 10px; font-weight: 600; }
+    #intro footer { margin-top: 20px; font-size: 13px; color: #79767F; }
+    #intro a { color: #4F46E5; }
+    @keyframes s { to { transform: rotate(360deg); } }
+    @media (prefers-color-scheme: dark) {
+      #intro { background: #141218; color: #E6E1E5; }
+      #intro .sub, #intro .facts { color: #CAC4D0; }
+      #intro li { background: #1D1B20; border-color: #36343B; }
+      #intro footer { color: #938F99; }
+    }
+  </style>
+
+  <!-- GOOGLE_ANALYTICS -->
+
   <script src="flutter_bootstrap.js" async></script>
 </head>
 
-<body></body>
+<body>
+  <!-- 검색·AI 크롤러는 JS를 돌리지 않아도 이 글을 읽습니다. 사람에게는 앱을 불러오는 동안의 화면입니다. -->
+  <div id="intro">
+    <main>
+      <img src="icons/Icon-192.png" alt="ZAE Labeler logo" width="96" height="96">
+      <h1>ZAE Labeler</h1>
+      <p class="tag">Data labeling, right in your browser</p>
+      <p class="sub">Images, time series and JSON — your data stays on your device.</p>
+      <ul aria-label="Features">
+        <li>Tag images</li>
+        <li>Draw boxes around objects</li>
+        <li>Outline shapes</li>
+        <li>Mark points (landmarks)</li>
+        <li>Paint regions</li>
+        <li>Mark ranges on graphs</li>
+        <li>Label together</li>
+        <li>Review &amp; compare</li>
+        <li>AI auto-labeling</li>
+        <li>COCO/YOLO format support</li>
+      </ul>
+      <div class="facts">
+        <p><strong>ZAE Labeler</strong> is a free data labeling tool for machine-learning datasets. It runs in the browser with no installation; desktop builds for Windows and Linux are on the GitHub releases page.</p>
+        <p>Data files are not uploaded to ZAE Labeler's servers: they stay in your browser or on your computer, or in your own Google Drive if you choose to share them with a team. Signing in is optional and syncs projects and labels.</p>
+        <p>Label types: image classification, bounding boxes, polygons, keypoints, segmentation masks, time-series and text ranges, and pairwise comparison. Export to COCO JSON, YOLO, Pascal VOC, CSV or JSON.</p>
+        <p>Teams can share a project, review labels, run blind double labeling and measure agreement with Cohen's kappa. AI can draft labels using your own API key or a local agent.</p>
+      </div>
+      <p class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading the app…</p>
+      <noscript><p>ZAE Labeler needs JavaScript to run.</p></noscript>
+      <nav aria-label="Languages"><ul class="langs"><li><span aria-current="page">English <small>US</small></span></li><li><a href="/ko/" hreflang="ko" lang="ko">한국어 <small>KR</small></a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語 <small>JP</small></a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文 <small>CN</small></a></li><li><a href="/es/" hreflang="es" lang="es">Español <small>ES</small></a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी <small>IN</small></a></li></ul></nav>
+      <footer><a href="/faq/">FAQ</a> · <a href="/features/">Features</a> · <a href="/formats/">Export formats</a> · <a href="/compare/">Compare tools</a> · Open source · <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>
+    </main>
+  </div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('intro');
+      if (el) el.remove();
+    });
+  </script>
+</body>
 
 </html>

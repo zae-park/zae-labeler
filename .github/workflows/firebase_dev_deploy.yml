@@ -34,6 +34,10 @@ jobs:
         run: flutter build web --release --dart-define=FLAVOR=development --dart-define=GIT_SHA=${{ github.sha }}
         working-directory: ./zae_labeler
 
+      - name: Language intro pages + sitemap (SEO)
+        run: dart run tool/gen_site.dart
+        working-directory: ./zae_labeler
+
       - run: npm install -g firebase-tools
 
       # dev 사이트가 아직 없으면 한 번 만든다 (Spark 요금제에서도 무료)

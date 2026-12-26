@@ -1,0 +1,119 @@
+{
+  "_comment": "언어별 소개 페이지 문구. 기능 이름·한 줄 소개는 앱 번역(lib/l10n/*.arb의 splash_*)을 그대로 씁니다. 영어(en)는 web/index.html의 소개 글과 같아야 합니다(테스트가 확인). 문장마다 첫 줄만 잘려 인용돼도 뜻이 통하게 씁니다.",
+  "languages": {
+    "en": {
+      "title": "ZAE Labeler — Free browser-based data labeling tool",
+      "description": "Free data labeling tool in your browser: tag images, draw boxes, polygons and keypoints, paint masks, export COCO/YOLO. No install; data stays on your device.",
+      "badges": [
+        "Free",
+        "No install",
+        "Data stays on your device"
+      ],
+      "cta": "Open ZAE Labeler",
+      "featuresLabel": "Features",
+      "languagesLabel": "Languages",
+      "openSource": "Open source",
+      "facts": [
+        "ZAE Labeler is a free data labeling tool for machine-learning datasets. It runs in the browser with no installation; desktop builds for Windows and Linux are on the GitHub releases page.",
+        "Data files are not uploaded to ZAE Labeler's servers: they stay in your browser or on your computer, or in your own Google Drive if you choose to share them with a team. Signing in is optional and syncs projects and labels.",
+        "Label types: image classification, bounding boxes, polygons, keypoints, segmentation masks, time-series and text ranges, and pairwise comparison. Export to COCO JSON, YOLO, Pascal VOC, CSV or JSON.",
+        "Teams can share a project, review labels, run blind double labeling and measure agreement with Cohen's kappa. AI can draft labels using your own API key or a local agent."
+      ]
+    },
+    "ko": {
+      "title": "ZAE Labeler — 브라우저에서 쓰는 무료 데이터 라벨링 도구",
+      "description": "설치 없이 브라우저에서 쓰는 무료 데이터 라벨링 도구. 이미지 분류, 바운딩 박스, 폴리곤, 키포인트, 세그멘테이션, 시계열 구간, COCO/YOLO 내보내기. 데이터는 내 기기에 남습니다.",
+      "badges": [
+        "무료",
+        "설치 없음",
+        "데이터는 내 기기에"
+      ],
+      "cta": "ZAE Labeler 열기",
+      "featuresLabel": "기능",
+      "languagesLabel": "언어",
+      "openSource": "오픈 소스",
+      "facts": [
+        "ZAE Labeler는 머신러닝 데이터셋을 만드는 무료 데이터 라벨링 도구입니다. 설치 없이 브라우저에서 바로 쓰고, Windows·Linux용 데스크톱 프로그램은 GitHub 릴리스 페이지에서 받을 수 있습니다.",
+        "ZAE Labeler는 데이터 파일을 자체 서버로 올리지 않습니다. 파일은 브라우저나 내 컴퓨터에 남고, 팀과 나누기로 하면 내 Google Drive에 둡니다. 로그인은 선택이며 프로젝트와 라벨만 동기화합니다.",
+        "ZAE Labeler가 지원하는 라벨링 종류는 이미지 분류, 바운딩 박스, 폴리곤, 키포인트, 세그멘테이션 마스크, 시계열·텍스트 구간, 두 항목 비교입니다. COCO JSON, YOLO, Pascal VOC, CSV, JSON으로 내보냅니다.",
+        "ZAE Labeler에서는 팀이 프로젝트를 함께 쓰고, 라벨을 검수하고, 블라인드 이중 라벨링으로 코헨 카파(Cohen's kappa) 일치도를 잴 수 있습니다. 내 API 키나 PC 에이전트로 AI 초벌 라벨도 만듭니다."
+      ]
+    },
+    "ja": {
+      "title": "ZAE Labeler — ブラウザで使える無料データアノテーションツール",
+      "description": "インストール不要、ブラウザで使える無料のデータアノテーションツール。画像分類、バウンディングボックス、ポリゴン、キーポイント、セグメンテーション、COCO/YOLO出力。データは端末に残ります。",
+      "badges": [
+        "無料",
+        "インストール不要",
+        "データは端末の中に"
+      ],
+      "cta": "ZAE Labeler を開く",
+      "featuresLabel": "機能",
+      "languagesLabel": "言語",
+      "openSource": "オープンソース",
+      "facts": [
+        "ZAE Labeler は機械学習データセットを作るための無料のデータアノテーション(ラベリング)ツールです。インストール不要でブラウザで動き、Windows・Linux 用のデスクトップ版は GitHub のリリースページから入手できます。",
+        "ZAE Labeler はデータファイルを自社サーバーにアップロードしません。ファイルはブラウザやパソコンの中に残り、チームと共有する場合はご自身の Google ドライブに置きます。ログインは任意で、プロジェクトとラベルだけを同期します。",
+        "ZAE Labeler が対応するラベルの種類は、画像分類、バウンディングボックス、ポリゴン、キーポイント、セグメンテーションマスク、時系列・テキストの区間、2 項目の比較です。COCO JSON、YOLO、Pascal VOC、CSV、JSON で書き出せます。",
+        "ZAE Labeler ではチームでプロジェクトを共有し、ラベルをレビューし、ブラインド二重ラベリングでコーエンのカッパ(Cohen's kappa)一致度を測れます。ご自身の API キーやローカルエージェントで AI による下書きラベルも作れます。"
+      ]
+    },
+    "zh": {
+      "title": "ZAE Labeler — 免费的浏览器数据标注工具",
+      "description": "免安装、在浏览器中使用的免费数据标注工具。支持图像分类、边界框、多边形、关键点、分割掩码、时间序列区间，可导出 COCO/YOLO。数据保留在你的设备上。",
+      "badges": [
+        "免费",
+        "免安装",
+        "数据留在你的设备上"
+      ],
+      "cta": "打开 ZAE Labeler",
+      "featuresLabel": "功能",
+      "languagesLabel": "语言",
+      "openSource": "开源",
+      "facts": [
+        "ZAE Labeler 是一款用于制作机器学习数据集的免费数据标注工具。无需安装，直接在浏览器中运行；Windows 和 Linux 桌面版可在 GitHub 发布页下载。",
+        "ZAE Labeler 不会把数据文件上传到自己的服务器。文件保留在浏览器或你的电脑中；如果选择与团队共享，则存放在你自己的 Google 云端硬盘。登录是可选的，只同步项目和标注。",
+        "ZAE Labeler 支持的标注类型包括图像分类、边界框、多边形、关键点、分割掩码、时间序列与文本区间，以及两项比较。可导出为 COCO JSON、YOLO、Pascal VOC、CSV 或 JSON。",
+        "在 ZAE Labeler 中，团队可以共享项目、审核标注，并通过盲态双重标注计算 Cohen's kappa 一致性。还可以用你自己的 API 密钥或本地代理让 AI 生成初步标注。"
+      ]
+    },
+    "es": {
+      "title": "ZAE Labeler — Etiquetado de datos gratis en el navegador",
+      "description": "Etiquetado de datos gratis en el navegador: clasifica imágenes, dibuja cajas, polígonos y puntos clave, pinta máscaras y exporta COCO/YOLO. Sin instalar.",
+      "badges": [
+        "Gratis",
+        "Sin instalar",
+        "Tus datos se quedan en tu dispositivo"
+      ],
+      "cta": "Abrir ZAE Labeler",
+      "featuresLabel": "Funciones",
+      "languagesLabel": "Idiomas",
+      "openSource": "Código abierto",
+      "facts": [
+        "ZAE Labeler es una herramienta gratuita de etiquetado de datos para crear conjuntos de datos de aprendizaje automático. Funciona en el navegador sin instalar nada; las versiones de escritorio para Windows y Linux están en la página de versiones de GitHub.",
+        "ZAE Labeler no sube tus archivos de datos a sus servidores: se quedan en tu navegador o en tu ordenador, o en tu propio Google Drive si decides compartirlos con un equipo. Iniciar sesión es opcional y solo sincroniza proyectos y etiquetas.",
+        "ZAE Labeler admite clasificación de imágenes, cajas delimitadoras, polígonos, puntos clave, máscaras de segmentación, rangos en series temporales y texto, y comparación por pares. Exporta a COCO JSON, YOLO, Pascal VOC, CSV o JSON.",
+        "En ZAE Labeler los equipos pueden compartir un proyecto, revisar etiquetas, hacer doble etiquetado ciego y medir el acuerdo con la kappa de Cohen. La IA puede crear borradores de etiquetas con tu propia clave de API o un agente local."
+      ]
+    },
+    "hi": {
+      "title": "ZAE Labeler — ब्राउज़र में मुफ़्त डेटा लेबलिंग टूल",
+      "description": "ब्राउज़र में मुफ़्त डेटा लेबलिंग टूल: इमेज टैग करें, बॉक्स, पॉलीगॉन, कीपॉइंट और मास्क बनाएँ, COCO/YOLO में एक्सपोर्ट करें। डेटा आपके डिवाइस पर रहता है।",
+      "badges": [
+        "मुफ़्त",
+        "इंस्टॉल की ज़रूरत नहीं",
+        "डेटा आपके डिवाइस पर"
+      ],
+      "cta": "ZAE Labeler खोलें",
+      "featuresLabel": "सुविधाएँ",
+      "languagesLabel": "भाषाएँ",
+      "openSource": "ओपन सोर्स",
+      "facts": [
+        "ZAE Labeler मशीन लर्निंग डेटासेट बनाने के लिए एक मुफ़्त डेटा लेबलिंग टूल है। यह बिना इंस्टॉल किए ब्राउज़र में चलता है; Windows और Linux के डेस्कटॉप संस्करण GitHub के रिलीज़ पेज पर मिलते हैं।",
+        "ZAE Labeler आपकी डेटा फ़ाइलें अपने सर्वर पर अपलोड नहीं करता: वे आपके ब्राउज़र या कंप्यूटर में रहती हैं, या टीम के साथ साझा करने पर आपकी अपनी Google Drive में। साइन इन वैकल्पिक है और केवल प्रोजेक्ट और लेबल सिंक करता है।",
+        "ZAE Labeler इमेज वर्गीकरण, बाउंडिंग बॉक्स, पॉलीगॉन, कीपॉइंट, सेगमेंटेशन मास्क, टाइम सीरीज़ और टेक्स्ट रेंज, और जोड़ी तुलना का समर्थन करता है। COCO JSON, YOLO, Pascal VOC, CSV या JSON में एक्सपोर्ट करें।",
+        "ZAE Labeler में टीमें एक प्रोजेक्ट साझा कर सकती हैं, लेबल की समीक्षा कर सकती हैं, ब्लाइंड डबल लेबलिंग कर सकती हैं और Cohen's kappa से सहमति माप सकती हैं। AI आपकी अपनी API कुंजी या लोकल एजेंट से लेबल का मसौदा बना सकता है।"
+      ]
+    }
+  }
+}

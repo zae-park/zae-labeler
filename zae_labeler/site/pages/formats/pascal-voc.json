@@ -1,0 +1,227 @@
+{
+  "slug": "formats/pascal-voc",
+  "langs": {
+    "en": {
+      "nav": "Pascal VOC XML",
+      "title": "Export Pascal VOC XML annotations online — ZAE Labeler",
+      "description": "Export bounding boxes as Pascal VOC XML in your browser: one XML per image in Annotations/ with pixel coordinates, ready for TensorFlow and MMDetection.",
+      "h1": "Pascal VOC XML export",
+      "lead": "ZAE Labeler writes Pascal VOC annotations for bounding box projects: one XML file per image in an Annotations/ folder, with pixel coordinates.",
+      "steps": {
+        "h2": "How to export Pascal VOC XML from ZAE Labeler",
+        "list": [
+          "Open your project in ZAE Labeler and choose Export.",
+          "Tick Pascal VOC XML. You can tick other formats too; several formats come as one ZIP.",
+          "Choose options: only labeled items, only approved items, leave out disputed items, and whether to include the original data files (added to a data/ folder).",
+          "Check the preview of the files, then press Export. The files are made in your browser and are not uploaded anywhere."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "What is in each file",
+          "paragraphs": [
+            "Each file names its image, records the image size, and lists one object per box with the class name and the box corners xmin, ymin, xmax and ymax in pixels. The format works with TensorFlow, MMDetection and most detection tools."
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "Which projects can export Pascal VOC",
+          "paragraphs": [
+            "Bounding box projects. For polygons, keypoints or masks, use COCO JSON or YOLO instead."
+          ]
+        },
+        {
+          "h2": "Import Pascal VOC back",
+          "paragraphs": [
+            "Import a ZIP of VOC XML files on the review screen; ZAE Labeler matches them to your images by file name and marks the boxes as AI suggestions."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "Pascal VOC XML",
+      "title": "Pascal VOC XML 라벨 내보내기 — ZAE Labeler",
+      "description": "바운딩 박스를 브라우저에서 Pascal VOC XML로 내보내세요. Annotations/에 이미지마다 XML 하나, 픽셀 좌표, TensorFlow·MMDetection에 바로 사용.",
+      "h1": "Pascal VOC XML 내보내기",
+      "lead": "ZAE Labeler는 바운딩 박스 프로젝트의 라벨을 Pascal VOC 형식으로, Annotations/ 폴더에 이미지마다 XML 파일 하나씩 픽셀 좌표로 씁니다.",
+      "steps": {
+        "h2": "ZAE Labeler에서 Pascal VOC XML로 내보내는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 열고 '내보내기'를 고릅니다.",
+          "Pascal VOC XML에 체크합니다. 다른 형식도 함께 고를 수 있고, 여러 형식은 ZIP 하나로 받습니다.",
+          "옵션을 고릅니다: 라벨이 있는 항목만, 승인한 항목만, 불일치 항목 제외, 원본 데이터 파일 포함(data/ 폴더에 들어감).",
+          "파일 미리보기를 확인하고 '내보내기'를 누릅니다. 파일은 브라우저에서 만들어지고 어디에도 올라가지 않습니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "파일마다 들어 있는 것",
+          "paragraphs": [
+            "파일마다 이미지 이름과 크기, 그리고 박스마다 object 하나(클래스 이름, 픽셀 단위 모서리 xmin·ymin·xmax·ymax)가 들어 있습니다. TensorFlow, MMDetection과 대부분의 검출 도구에서 씁니다."
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "Pascal VOC로 내보낼 수 있는 프로젝트",
+          "paragraphs": [
+            "바운딩 박스 프로젝트입니다. 폴리곤, 키포인트, 마스크는 COCO JSON이나 YOLO를 쓰세요."
+          ]
+        },
+        {
+          "h2": "Pascal VOC 다시 불러오기",
+          "paragraphs": [
+            "검수 화면에서 VOC XML 파일을 담은 ZIP을 불러오면, ZAE Labeler가 파일 이름으로 이미지와 맞추고 박스를 'AI 제안'으로 표시합니다."
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "nav": "Pascal VOC XML",
+      "title": "Pascal VOC XMLアノテーションの書き出し — ZAE Labeler",
+      "description": "バウンディングボックスをブラウザでPascal VOC XMLに書き出せます。Annotations/に画像ごとのXML、ピクセル座標、TensorFlowやMMDetectionですぐ使えます。",
+      "h1": "Pascal VOC XMLの書き出し",
+      "lead": "ZAE Labelerはバウンディングボックスのプロジェクトのラベルを、Pascal VOC形式でAnnotations/フォルダに画像ごとのXMLファイルとしてピクセル座標で書き出します。",
+      "steps": {
+        "h2": "ZAE LabelerからPascal VOC XMLで書き出す方法",
+        "list": [
+          "ZAE Labelerでプロジェクトを開き、「ラベルを書き出す」を選びます。",
+          "Pascal VOC XMLにチェックを入れます。他の形式も一緒に選べ、複数の形式は1つのZIPで受け取れます。",
+          "オプションを選びます: ラベルのある項目だけ、承認済みの項目だけ、食い違いのある項目を除外、元のデータファイルを含める（data/フォルダに入ります）。",
+          "ファイルのプレビューを確認して「書き出す」を押します。ファイルはブラウザで作られ、どこにもアップロードされません。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "各ファイルの中身",
+          "paragraphs": [
+            "各ファイルには画像の名前とサイズ、そしてボックスごとのobject（クラス名と、ピクセル単位の角 xmin・ymin・xmax・ymax）が入っています。TensorFlow、MMDetection、多くの検出ツールで使えます。"
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "Pascal VOCで書き出せるプロジェクト",
+          "paragraphs": [
+            "バウンディングボックスのプロジェクトです。ポリゴン、キーポイント、マスクにはCOCO JSONかYOLOを使ってください。"
+          ]
+        },
+        {
+          "h2": "Pascal VOCを読み込み直す",
+          "paragraphs": [
+            "レビュー画面でVOC XMLファイルを含むZIPを読み込むと、ZAE Labelerがファイル名で画像と照合し、ボックスを「AI提案」として表示します。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "Pascal VOC XML",
+      "title": "在线导出 Pascal VOC XML 标注 — ZAE Labeler",
+      "description": "在浏览器中把边界框导出为 Pascal VOC XML：Annotations/ 中每张图像一个 XML，像素坐标，可直接用于 TensorFlow 和 MMDetection。",
+      "h1": "导出 Pascal VOC XML",
+      "lead": "ZAE Labeler 为边界框项目写出 Pascal VOC 标注：Annotations/ 文件夹中每张图像一个 XML 文件，使用像素坐标。",
+      "steps": {
+        "h2": "如何从 ZAE Labeler 导出 Pascal VOC XML",
+        "list": [
+          "在 ZAE Labeler 中打开项目，选择“导出标注”。",
+          "勾选 Pascal VOC XML。也可以同时勾选其他格式，多种格式会打包成一个 ZIP。",
+          "选择选项：仅已标注的项目、仅已批准的项目、排除有分歧的项目，以及是否包含原始数据文件（放在 data/ 文件夹中）。",
+          "查看文件预览后点击“导出”。文件在浏览器中生成，不会上传到任何地方。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "每个文件的内容",
+          "paragraphs": [
+            "每个文件写明对应的图像和图像尺寸，并为每个框列出一个 object，包含类别名和以像素为单位的角点 xmin、ymin、xmax、ymax。该格式适用于 TensorFlow、MMDetection 和大多数检测工具。"
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "哪些项目可以导出 Pascal VOC",
+          "paragraphs": [
+            "边界框项目。多边形、关键点或掩码请使用 COCO JSON 或 YOLO。"
+          ]
+        },
+        {
+          "h2": "重新导入 Pascal VOC",
+          "paragraphs": [
+            "在审核界面导入包含 VOC XML 文件的 ZIP，ZAE Labeler 会按文件名与图像匹配，并将边界框标记为“AI 建议”。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Pascal VOC XML",
+      "title": "Exportar anotaciones Pascal VOC XML online — ZAE Labeler",
+      "description": "Exporta cuadros delimitadores a Pascal VOC XML en el navegador: un XML por imagen en Annotations/, en píxeles, listo para TensorFlow y MMDetection.",
+      "h1": "Exportar a Pascal VOC XML",
+      "lead": "ZAE Labeler escribe anotaciones Pascal VOC para proyectos de cuadros delimitadores: un archivo XML por imagen en una carpeta Annotations/, con coordenadas en píxeles.",
+      "steps": {
+        "h2": "Cómo exportar a Pascal VOC XML desde ZAE Labeler",
+        "list": [
+          "Abre tu proyecto en ZAE Labeler y elige «Exportar etiquetas».",
+          "Marca Pascal VOC XML. Puedes marcar otros formatos a la vez; varios formatos se descargan en un solo ZIP.",
+          "Elige las opciones: solo elementos etiquetados, solo aprobados, excluir los que tienen desacuerdo e incluir o no los archivos de datos originales (van en una carpeta data/).",
+          "Revisa la vista previa de los archivos y pulsa «Exportar». Los archivos se crean en tu navegador y no se suben a ninguna parte."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Qué contiene cada archivo",
+          "paragraphs": [
+            "Cada archivo nombra su imagen, guarda su tamaño y lista un object por cuadro con el nombre de la clase y las esquinas xmin, ymin, xmax e ymax en píxeles. El formato funciona con TensorFlow, MMDetection y la mayoría de herramientas de detección."
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "Qué proyectos pueden exportar a Pascal VOC",
+          "paragraphs": [
+            "Proyectos de cuadros delimitadores. Para polígonos, puntos clave o máscaras, usa COCO JSON o YOLO."
+          ]
+        },
+        {
+          "h2": "Volver a importar Pascal VOC",
+          "paragraphs": [
+            "Importa un ZIP con archivos VOC XML en la pantalla de revisión; ZAE Labeler los empareja con tus imágenes por nombre de archivo y marca los cuadros como «Sugerencia de IA»."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "Pascal VOC XML",
+      "title": "ऑनलाइन Pascal VOC XML एनोटेशन निर्यात — ZAE Labeler",
+      "description": "ब्राउज़र में बाउंडिंग बॉक्स को Pascal VOC XML में निर्यात करें: Annotations/ में हर इमेज की एक XML, पिक्सेल निर्देशांक, TensorFlow और MMDetection के लिए तैयार।",
+      "h1": "Pascal VOC XML निर्यात",
+      "lead": "ZAE Labeler बाउंडिंग बॉक्स प्रोजेक्ट के लिए Pascal VOC एनोटेशन लिखता है: Annotations/ फ़ोल्डर में हर इमेज की एक XML फ़ाइल, पिक्सेल निर्देशांक के साथ।",
+      "steps": {
+        "h2": "ZAE Labeler से Pascal VOC XML में निर्यात कैसे करें",
+        "list": [
+          "ZAE Labeler में अपना प्रोजेक्ट खोलें और «लेबल निर्यात करें» चुनें।",
+          "Pascal VOC XML पर निशान लगाएँ। दूसरे फ़ॉर्मैट भी साथ में चुन सकते हैं; कई फ़ॉर्मैट एक ZIP में आते हैं।",
+          "विकल्प चुनें: सिर्फ़ लेबल वाले आइटम, सिर्फ़ मंज़ूर आइटम, असहमति वाले आइटम बाहर, और मूल डेटा फ़ाइलें शामिल करें या नहीं (वे data/ फ़ोल्डर में जाती हैं)।",
+          "फ़ाइलों की झलक देखें और «निर्यात करें» दबाएँ। फ़ाइलें आपके ब्राउज़र में बनती हैं और कहीं अपलोड नहीं होतीं।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "हर फ़ाइल में क्या होता है",
+          "paragraphs": [
+            "हर फ़ाइल में इमेज का नाम, इमेज का आकार, और हर बॉक्स के लिए एक object होता है जिसमें क्लास का नाम और पिक्सेल में कोने xmin, ymin, xmax, ymax होते हैं। यह फ़ॉर्मैट TensorFlow, MMDetection और ज़्यादातर डिटेक्शन टूल के साथ चलता है।"
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "कौन-से प्रोजेक्ट Pascal VOC में निर्यात कर सकते हैं",
+          "paragraphs": [
+            "बाउंडिंग बॉक्स प्रोजेक्ट। पॉलीगॉन, कीपॉइंट या मास्क के लिए COCO JSON या YOLO इस्तेमाल करें।"
+          ]
+        },
+        {
+          "h2": "Pascal VOC को फिर से आयात करें",
+          "paragraphs": [
+            "समीक्षा स्क्रीन पर VOC XML फ़ाइलों वाला ZIP आयात करें; ZAE Labeler फ़ाइल नाम से उन्हें आपकी इमेज से मिलाता है और बॉक्स को «AI सुझाव» के रूप में चिह्नित करता है।"
+          ]
+        }
+      ]
+    }
+  }
+}

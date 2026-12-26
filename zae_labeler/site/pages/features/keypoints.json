@@ -1,0 +1,191 @@
+{
+  "slug": "features/keypoints",
+  "langs": {
+    "en": {
+      "nav": "Keypoints",
+      "title": "Keypoint annotation tool online — ZAE Labeler",
+      "description": "Place named keypoints such as joints or facial landmarks in your browser, mark hidden points, and export COCO keypoints or YOLO pose labels.",
+      "h1": "Keypoint annotation in the browser",
+      "lead": "ZAE Labeler lets you place named points, such as body joints or facial landmarks, on each object in an image, and export them as COCO keypoints or YOLO pose labels.",
+      "steps": {
+        "h2": "How to label keypoints",
+        "list": [
+          "Create a project in ZAE Labeler and choose “Keypoints”.",
+          "Add the point names in order, for example nose, left_eye, right_eye. Each object gets one of each.",
+          "Click on the image to place the selected point. ZAE Labeler then picks the next missing point for you.",
+          "Drag a point to move it, or mark it hidden when it is not visible in the image.",
+          "Press “New object” for the next person or object, then export."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Export formats for keypoints",
+          "paragraphs": [
+            "ZAE Labeler exports keypoints as COCO JSON (keypoints with visibility flags and a bounding box per object), YOLO pose (one .txt per image), CSV with one row per object, JSON Lines and Label Studio JSON."
+          ]
+        },
+        {
+          "h2": "What keypoints are used for",
+          "paragraphs": [
+            "Keypoint labels train pose estimation, facial landmark detection, hand tracking and measurement models, for example the corners of a product or the joints of an animal."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "키포인트",
+      "title": "키포인트 라벨링 도구를 브라우저에서 — ZAE Labeler",
+      "description": "관절이나 얼굴 랜드마크 같은 이름 있는 점을 브라우저에서 찍고, 가려진 점을 표시하고, COCO 키포인트나 YOLO 포즈 라벨로 내보내세요.",
+      "h1": "브라우저에서 하는 키포인트 라벨링",
+      "lead": "ZAE Labeler에서는 이미지 속 물체마다 몸의 관절이나 얼굴 랜드마크 같은 이름 있는 점을 찍고, COCO 키포인트나 YOLO 포즈 라벨로 내보냅니다.",
+      "steps": {
+        "h2": "키포인트를 찍는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 만들고 '키포인트'를 고릅니다.",
+          "nose, left_eye, right_eye처럼 점 이름을 순서대로 넣습니다. 물체마다 각 점이 하나씩 생깁니다.",
+          "이미지를 눌러 고른 점을 찍습니다. 그러면 ZAE Labeler가 아직 안 찍은 다음 점을 골라 줍니다.",
+          "점을 끌어 옮기거나, 이미지에서 보이지 않는 점은 '가려짐'으로 표시합니다.",
+          "다음 사람이나 물체는 '새 객체'를 누르고 이어서 찍은 뒤 내보냅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "키포인트 내보내기 형식",
+          "paragraphs": [
+            "ZAE Labeler는 키포인트를 COCO JSON(보임 여부가 붙은 키포인트와 물체마다 바운딩 박스), YOLO 포즈(이미지마다 .txt), 물체마다 한 줄인 CSV, JSON Lines, Label Studio JSON으로 내보냅니다."
+          ]
+        },
+        {
+          "h2": "키포인트는 어디에 쓰나",
+          "paragraphs": [
+            "키포인트 라벨은 자세 추정, 얼굴 랜드마크 검출, 손 추적, 그리고 제품 모서리나 동물 관절처럼 위치를 재는 모델을 학습하는 데 씁니다."
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "nav": "キーポイント",
+      "title": "キーポイントのアノテーションをブラウザで — ZAE Labeler",
+      "description": "関節や顔のランドマークなど名前付きの点をブラウザで打ち、隠れた点を記録し、COCOキーポイントやYOLOポーズのラベルで書き出せます。",
+      "h1": "ブラウザでできるキーポイント",
+      "lead": "ZAE Labelerでは、画像内の物体ごとに体の関節や顔のランドマークなど名前付きの点を打ち、COCOキーポイントやYOLOポーズのラベルとして書き出せます。",
+      "steps": {
+        "h2": "キーポイントの付け方",
+        "list": [
+          "ZAE Labelerでプロジェクトを作り、「キーポイント」を選びます。",
+          "nose、left_eye、right_eyeのように点の名前を順番に追加します。物体ごとに各点が1つずつ付きます。",
+          "画像をクリックして選んだ点を打ちます。するとZAE Labelerがまだ打っていない次の点を選んでくれます。",
+          "点をドラッグして動かすか、画像で見えない点は「隠れている」にします。",
+          "次の人や物体は「新しい物体」を押して続け、書き出します。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "キーポイントの書き出し形式",
+          "paragraphs": [
+            "ZAE Labelerはキーポイントを、COCO JSON（可視フラグ付きのキーポイントと物体ごとのバウンディングボックス）、YOLOポーズ（画像ごとの.txt）、物体ごとに1行のCSV、JSON Lines、Label Studio JSONで書き出します。"
+          ]
+        },
+        {
+          "h2": "キーポイントの用途",
+          "paragraphs": [
+            "キーポイントのラベルは、姿勢推定、顔のランドマーク検出、手の追跡、そして製品の角や動物の関節のように位置を測るモデルの学習に使います。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "关键点",
+      "title": "在线关键点标注工具 — ZAE Labeler",
+      "description": "在浏览器中放置关节、面部特征点等带名称的关键点，标记被遮挡的点，并导出 COCO 关键点或 YOLO 姿态标注。",
+      "h1": "在浏览器中进行关键点标注",
+      "lead": "ZAE Labeler 可以在图像中每个物体上放置带名称的点，例如身体关节或面部特征点，并导出为 COCO 关键点或 YOLO 姿态标注。",
+      "steps": {
+        "h2": "如何标注关键点",
+        "list": [
+          "在 ZAE Labeler 中创建项目并选择“关键点”。",
+          "按顺序添加点的名称，例如 nose、left_eye、right_eye。每个物体各有一个这些点。",
+          "在图像上点击放置当前选中的点。随后 ZAE Labeler 会自动选中下一个尚未放置的点。",
+          "拖动点可移动位置；图像中看不到的点可标记为“被遮挡”。",
+          "下一个人或物体请按“新物体”继续，然后导出。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "关键点的导出格式",
+          "paragraphs": [
+            "ZAE Labeler 可将关键点导出为 COCO JSON（带可见性标记的关键点，以及每个物体的边界框）、YOLO 姿态（每张图像一个 .txt）、每个物体一行的 CSV、JSON Lines 和 Label Studio JSON。"
+          ]
+        },
+        {
+          "h2": "关键点的用途",
+          "paragraphs": [
+            "关键点标注用于训练姿态估计、面部特征点检测、手部跟踪，以及测量位置的模型，例如产品的角点或动物的关节。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Puntos clave",
+      "title": "Anotación de puntos clave en el navegador — ZAE Labeler",
+      "description": "Coloca puntos con nombre, como articulaciones o rasgos faciales, en el navegador, marca los ocultos y exporta puntos clave COCO o etiquetas de pose YOLO.",
+      "h1": "Puntos clave en el navegador",
+      "lead": "ZAE Labeler te permite colocar puntos con nombre, como articulaciones del cuerpo o rasgos faciales, en cada objeto de una imagen, y exportarlos como puntos clave COCO o etiquetas de pose YOLO.",
+      "steps": {
+        "h2": "Cómo marcar puntos clave",
+        "list": [
+          "Crea un proyecto en ZAE Labeler y elige «Puntos clave».",
+          "Añade los nombres de los puntos en orden, como nose, left_eye, right_eye. Cada objeto tiene uno de cada.",
+          "Haz clic en la imagen para colocar el punto seleccionado. Después ZAE Labeler selecciona el siguiente punto que falta.",
+          "Arrastra un punto para moverlo o márcalo como «Oculto» si no se ve en la imagen.",
+          "Pulsa «Nuevo objeto» para la siguiente persona o cosa y exporta."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Formatos de exportación de puntos clave",
+          "paragraphs": [
+            "ZAE Labeler exporta los puntos clave a COCO JSON (puntos con indicador de visibilidad y un cuadro por objeto), pose YOLO (un .txt por imagen), CSV con una fila por objeto, JSON Lines y Label Studio JSON."
+          ]
+        },
+        {
+          "h2": "Para qué sirven los puntos clave",
+          "paragraphs": [
+            "Las etiquetas de puntos clave entrenan modelos de estimación de pose, detección de rasgos faciales, seguimiento de manos y medición de posiciones, como las esquinas de un producto o las articulaciones de un animal."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "कीपॉइंट",
+      "title": "ऑनलाइन कीपॉइंट एनोटेशन टूल — ZAE Labeler",
+      "description": "ब्राउज़र में जोड़ या चेहरे के बिंदु जैसे नाम वाले कीपॉइंट लगाएँ, छिपे बिंदु चिह्नित करें और COCO कीपॉइंट या YOLO पोज़ लेबल में निर्यात करें।",
+      "h1": "ब्राउज़र में कीपॉइंट",
+      "lead": "ZAE Labeler में आप इमेज की हर वस्तु पर शरीर के जोड़ या चेहरे के बिंदु जैसे नाम वाले बिंदु लगा सकते हैं और उन्हें COCO कीपॉइंट या YOLO पोज़ लेबल के रूप में निर्यात कर सकते हैं।",
+      "steps": {
+        "h2": "कीपॉइंट कैसे लगाएँ",
+        "list": [
+          "ZAE Labeler में प्रोजेक्ट बनाएँ और «कीपॉइंट» चुनें।",
+          "बिंदुओं के नाम क्रम से जोड़ें, जैसे nose, left_eye, right_eye। हर वस्तु में इनमें से हर एक बिंदु एक बार होता है।",
+          "चुने हुए बिंदु को लगाने के लिए इमेज पर क्लिक करें। फिर ZAE Labeler अगला बचा हुआ बिंदु अपने आप चुन लेता है।",
+          "बिंदु को खींचकर हिलाएँ, या जो बिंदु इमेज में न दिखे उसे «छिपा हुआ» चिह्नित करें।",
+          "अगले व्यक्ति या चीज़ के लिए «नई वस्तु» दबाएँ और फिर निर्यात करें।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "कीपॉइंट के निर्यात फ़ॉर्मैट",
+          "paragraphs": [
+            "ZAE Labeler कीपॉइंट को COCO JSON (दृश्यता चिह्न वाले कीपॉइंट और हर वस्तु का बाउंडिंग बॉक्स), YOLO पोज़ (हर इमेज के लिए एक .txt), हर वस्तु की एक पंक्ति वाले CSV, JSON Lines और Label Studio JSON में निर्यात करता है।"
+          ]
+        },
+        {
+          "h2": "कीपॉइंट किस काम आते हैं",
+          "paragraphs": [
+            "कीपॉइंट लेबल पोज़ अनुमान, चेहरे के बिंदुओं की पहचान, हाथ ट्रैकिंग और स्थिति मापने वाले मॉडल, जैसे उत्पाद के कोने या जानवर के जोड़, की ट्रेनिंग में इस्तेमाल होते हैं।"
+          ]
+        }
+      ]
+    }
+  }
+}

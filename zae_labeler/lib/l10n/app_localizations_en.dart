@@ -2860,6 +2860,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get timeSpan_zoomIn => 'Zoom in';
+
+  @override
+  String get timeSpan_zoomOut => 'Zoom out';
+
+  @override
+  String get timeSpan_zoomFit => 'Show whole series';
+
+  @override
+  String get timeSpan_zoomHintDesktop =>
+      'Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad';
+
+  @override
+  String get timeSpan_zoomHintTouch => 'Two fingers: zoom and move';
+
+  @override
+  String get timeSpan_overview => 'Whole series — drag to move the view';
+
+  @override
   String get tags_title => 'Tags';
 
   @override

@@ -34,6 +34,20 @@ void main() {
     }
   });
 
+  test('startLocale: 소개 페이지에서 ?lang=으로 오면 그 언어, 아니면 시스템 언어', () {
+    const sys = [Locale('ko', 'KR')];
+    expect(startLocale(Uri.parse('https://x/?lang=ja'), sys), const Locale('ja'));
+    expect(startLocale(Uri.parse('https://x/?lang=HI'), sys), const Locale('hi'));
+    expect(startLocale(Uri.parse('https://x/?lang=fr'), sys), const Locale('ko', 'KR'), reason: '지원하지 않는 언어는 무시');
+    expect(startLocale(Uri.parse('https://x/'), sys), const Locale('ko', 'KR'));
+    expect(startLocale(Uri.parse('https://x/'), const []), const Locale('en'));
+  });
+
+  test('?lang=은 저장된 언어를 덮어쓰지 않는다', () async {
+    final c = await _container(prefs: {'user_locale': 'es'}, system: startLocale(Uri.parse('https://x/?lang=ja'), const []));
+    expect(c.read(localeProvider), const Locale('es'));
+  });
+
   test('지원하지 않는 시스템 언어면 영어로 시작한다', () async {
     final c = await _container(system: const Locale('fr'));
     expect(c.read(localeProvider), const Locale('en'));
