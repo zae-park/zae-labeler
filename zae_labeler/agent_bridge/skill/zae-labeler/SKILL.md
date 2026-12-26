@@ -1,6 +1,6 @@
 ---
 name: zae-labeler
-description: Label data in the zae-labeler web app through its MCP tools (list_projects, get_project, list_items, get_item, set_label, set_labels). Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler.
+description: Label data in the zae-labeler web app and answer questions about its projects through its MCP tools (list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, set_label, set_labels). Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler, or asks about a project's progress, quality or next steps.
 ---
 
 # Labeling data in zae-labeler
@@ -46,6 +46,21 @@ If `get_project` shows `ai_drafts.corrected_by_person` above 0, first call `list
 ## Fixing flagged items
 
 `list_items` with `filter: "needs_fix"` returns items a reviewer sent back, with a note. Read the note, look at the item again, and save a corrected label. If the note asks for something the classes cannot express, skip the item and report it.
+
+## Answering questions about a project
+
+When the user asks how a project is going, what to do next, which classes are short, how the team is doing or what changed, answer from the tools instead of guessing. These tools only read; do not save labels while answering unless the user asks.
+
+- `project_status`: progress, review state, items per class (`unused_classes`, `rare_classes`), AI draft acceptance, team disputes, changes in the last 7 days and `next_steps`.
+- `get_quality` (team projects): per member labels, approval rate, disputes and agreement; double-labeling agreement and Cohen's kappa.
+- `recent_activity`: changes by day, person and kind.
+- `list_items` with a `filter` (for example `"disputed"`, `"needs_fix"`, `"not_reviewed"`) and/or `class` to list the items behind a number.
+
+Answer in the user's language. Lead with the answer in one or two sentences, then the few numbers that support it, then up to three concrete next steps (which filter to open, which class needs more examples). Explain numbers in plain words: say "3 of 4 checks agreed" rather than only "0.75", and explain kappa with its meaning. Use member names as the tools give them and do not guess who someone is.
+
+## Reviewing disputes
+
+`list_items` with `filter: "disputed"` returns team items that members labeled differently. For each one, `get_item` and look at the data, then say which label you think is right and why in one line. Do not save labels for disputed items yourself: a reviewer settles them in the app ("Review & stats" page). Group items with the same kind of disagreement and suggest a rule that would prevent it (for example a clearer class description).
 
 ## When you finish
 

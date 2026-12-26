@@ -1152,6 +1152,18 @@ class AppLocalizationsHi extends AppLocalizations {
       'zae-labeler से मेरे प्रोजेक्ट के बिना लेबल वाले आइटम लेबल करो।';
 
   @override
+  String get agent_askHint => 'आप प्रोजेक्ट के बारे में पूछ भी सकते हैं:';
+
+  @override
+  String agent_exampleQuestion(String project) {
+    return 'zae-labeler से पूछो कि मेरा प्रोजेक्ट “$project” कहाँ तक पहुँचा है और आगे क्या करना चाहिए।';
+  }
+
+  @override
+  String get agent_exampleQuestionAny =>
+      'zae-labeler से पूछो कि मेरा प्रोजेक्ट कहाँ तक पहुँचा है और आगे क्या करना चाहिए।';
+
+  @override
   String get agent_copy => 'कॉपी करें';
 
   @override
@@ -1428,7 +1440,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get agent_promptsHint =>
-      'MCP प्रॉम्प्ट वाले एजेंट \"label_project\" और \"fix_flagged\" भी देते हैं (जैसे Claude Code में /mcp__zae-labeler__label_project)। इनमें पूरी लेबलिंग गाइड होती है।';
+      'MCP प्रॉम्प्ट वाले एजेंट \"label_project\", \"fix_flagged\", \"project_status\" और \"review_disputes\" भी देते हैं (जैसे Claude Code में /mcp__zae-labeler__label_project)। इनमें पूरी गाइड होती है।';
 
   @override
   String get fileType_text => 'टेक्स्ट';

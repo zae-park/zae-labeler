@@ -15,16 +15,24 @@ import '../../../core/models/data/file_type.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../core/logic/cross_pairing.dart';
+import '../../activity/activity.dart';
 import '../../datasource/datasource.dart' show decodeText;
 import '../../label/label.dart';
 import '../../review/review.dart';
 import '../../../core/codec/label_codec.dart';
+import 'agent_insight_tools.dart';
 
 export '../../../core/codec/label_codec.dart' show AgentToolError, agentLabelFormat, agentSupportsMode, LabelCodec;
 
 typedef ReadBytes = Future<Uint8List> Function(DataInfo info);
 typedef Downscale = Future<(Uint8List, String)> Function(Uint8List bytes, String mimeType);
 typedef MarkReview = Future<void> Function(String projectId, Map<String, ReviewMark?> marks);
+
+/// 공동 작업 검수 요약(공동 작업이 아니면 null). [progress]: 항목 id → 완료 여부.
+typedef ReadCollab = CollabReview? Function(Project project, Map<String, bool> progress);
+
+/// 이 기기에 남은 프로젝트 작업 이력(최신순)
+typedef ReadActivity = Future<List<ActivityEvent>> Function(String projectId);
 
 class AgentToolHandler {
   final Future<List<Project>> Function() projects;
@@ -36,6 +44,10 @@ class AgentToolHandler {
   /// 라벨이 바뀐 프로젝트(진행률·검수 화면 새로 고침용)
   final void Function(String projectId) onLabelsChanged;
 
+  final ReadCollab collab;
+  final ReadActivity activity;
+  final DateTime Function() now;
+
   /// 한 번에 저장할 수 있는 최대 라벨 수
   static const maxBatch = 200;
 
@@ -46,7 +58,15 @@ class AgentToolHandler {
     required this.downscale,
     required this.markReview,
     required this.onLabelsChanged,
-  });
+    ReadCollab? collab,
+    ReadActivity? activity,
+    DateTime Function()? now,
+  }) : collab = collab ?? _noCollab,
+       activity = activity ?? _noActivity,
+       now = now ?? DateTime.now;
+
+  static CollabReview? _noCollab(Project _, Map<String, bool> _) => null;
+  static Future<List<ActivityEvent>> _noActivity(String _) async => const [];
 
   /// [agentName]은 AI 제안 표시에 남길 에이전트 이름.
   Future<Map<String, dynamic>> call(String tool, Map<String, dynamic> args, {String agentName = ''}) async {
@@ -55,6 +75,9 @@ class AgentToolHandler {
         'list_projects' => _text(await _listProjects()),
         'get_project' => _text(await _getProject(args)),
         'list_items' => _text(await _listItems(args)),
+        'project_status' => _text(await _projectStatus(args)),
+        'get_quality' => _text(await _quality(args)),
+        'recent_activity' => _text(await _recentActivity(args)),
         'get_item' => await _getItem(args),
         'set_label' => _text(await _setLabels(args, [args], agentName, overwrite: args['overwrite'] == true)),
         'set_labels' => _text(await _setLabels(args, _list(args['labels'], 'labels'), agentName, overwrite: args['overwrite'] == true)),
@@ -132,17 +155,28 @@ class AgentToolHandler {
     final byId = {for (final m in all) m.dataId: m};
     final stats = computeProjectStats(p, all);
     final filter = (args['filter'] as String?) ?? 'unlabeled';
+    final cls = args['class'];
+    if (cls != null && (cls is! String || !p.classes.contains(cls))) throw AgentToolError('Unknown class "$cls". Classes: ${p.classes.join(', ')}.');
+    final disputes = filter == 'disputed' ? _collab(p, stats) : null;
+    if (filter == 'disputed' && disputes == null) throw const AgentToolError('Disputes exist only in shared (team) projects.');
     final items = stats.items
         .where(
           (i) => switch (filter) {
             'all' => true,
             'unlabeled' => i.status == LabelStatus.incomplete,
+            'labeled_with_problems' => i.status == LabelStatus.warning,
+            'not_reviewed' => i.status != LabelStatus.incomplete && i.mark == null,
+            'approved' => i.mark?.status == ReviewStatus.approved,
             'needs_fix' => i.mark?.status == ReviewStatus.needsFix,
             'ai_suggested' => i.mark?.status == ReviewStatus.aiSuggested,
             'corrected' => i.aiDraft?.edited ?? false,
-            _ => throw AgentToolError('Unknown filter "$filter". Use unlabeled, all, needs_fix, ai_suggested or corrected.'),
+            'disputed' => disputes!.openDisputes.contains(i.id),
+            _ => throw AgentToolError(
+              'Unknown filter "$filter". Use unlabeled, all, labeled_with_problems, not_reviewed, approved, needs_fix, ai_suggested, corrected or disputed.',
+            ),
           },
         )
+        .where((i) => cls == null || i.classes.contains(cls))
         .toList();
     final offset = _int(args['offset'], 0).clamp(0, items.length);
     final limit = _int(args['limit'], 50).clamp(1, maxBatch);
@@ -235,6 +269,36 @@ class AgentToolHandler {
     }
     if (saved.isEmpty && failed.length == 1) throw AgentToolError(failed.single['error']!);
     return {'saved': saved.length, if (failed.isNotEmpty) 'failed': failed, 'note': 'Saved labels are marked "AI suggestion" for a person to review.'};
+  }
+
+  Future<Map<String, dynamic>> _projectStatus(Map<String, dynamic> args) async {
+    final p = await _project(args);
+    final stats = computeProjectStats(p, await labels.loadAll(p.id));
+    final collab = _collab(p, stats);
+    return projectStatusJson(p, stats, collab: collab, activity: await _activityOf(p.id), now: now());
+  }
+
+  Future<Map<String, dynamic>> _quality(Map<String, dynamic> args) async {
+    final p = await _project(args);
+    final stats = computeProjectStats(p, await labels.loadAll(p.id));
+    return qualityJson(p, _collab(p, stats));
+  }
+
+  Future<Map<String, dynamic>> _recentActivity(Map<String, dynamic> args) async {
+    final p = await _project(args);
+    final days = _int(args['days'], 7).clamp(1, 31);
+    final stats = computeProjectStats(p, await labels.loadAll(p.id));
+    return recentActivityJson(p, await _activityOf(p.id), now: now(), days: days, collab: _collab(p, stats));
+  }
+
+  CollabReview? _collab(Project p, ProjectStats stats) => collab(p, {for (final i in stats.items) i.id: i.status == LabelStatus.complete});
+
+  Future<List<ActivityEvent>> _activityOf(String projectId) async {
+    try {
+      return await activity(projectId);
+    } catch (_) {
+      return const []; // 이력을 못 읽어도 나머지는 답함
+    }
   }
 
   // ── 도우미 ────────────────────────────────────────────────────────────────

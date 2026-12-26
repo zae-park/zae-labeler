@@ -82,7 +82,7 @@ test('MCP 초기화·도구 목록, 탭 없으면 안내 오류, 탭이 연결�
   const list = await b.rpc('tools/list', {});
   assert.deepEqual(
     list.result.tools.map((x) => x.name),
-    ['list_projects', 'get_project', 'list_items', 'get_item', 'set_label', 'set_labels'],
+    ['list_projects', 'get_project', 'list_items', 'get_item', 'project_status', 'get_quality', 'recent_activity', 'set_label', 'set_labels'],
   );
 
   const offline = await b.rpc('tools/call', { name: 'list_projects', arguments: {} });
@@ -152,7 +152,7 @@ test('작업 지침: MCP 프롬프트 목록·내용, 모든 도구 이름을 �
   const list = await b.rpc('prompts/list', {});
   assert.deepEqual(
     list.result.prompts.map((p) => p.name),
-    ['label_project', 'fix_flagged'],
+    ['label_project', 'fix_flagged', 'project_status', 'review_disputes'],
   );
 
   const got = await b.rpc('prompts/get', { name: 'label_project', arguments: { project: 'Pets', count: '30' } });
@@ -166,6 +166,13 @@ test('작업 지침: MCP 프롬프트 목록·내용, 모든 도구 이름을 �
   assert.match(all.result.messages[0].content.text, /^Label all unlabeled items in a project/);
   const fix = await b.rpc('prompts/get', { name: 'fix_flagged', arguments: { project: 'Pets' } });
   assert.match(fix.result.messages[0].content.text, /needs_fix/);
+  const status = (await b.rpc('prompts/get', { name: 'project_status', arguments: { project: 'Pets' } })).result.messages[0].content.text;
+  assert.match(status, /^Tell me where the project "Pets" stands: call project_status/);
+  assert.match(status, /Do not change any labels/);
+  assert.ok(status.includes('## Answering questions about a project'));
+  const disputes = (await b.rpc('prompts/get', { name: 'review_disputes' })).result.messages[0].content.text;
+  assert.match(disputes, /filter "disputed"/);
+  assert.match(disputes, /Do not save labels/);
   const unknown = await b.rpc('prompts/get', { name: 'nope' });
   assert.equal(unknown.error.code, -32602);
 });

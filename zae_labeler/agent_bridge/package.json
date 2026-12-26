@@ -1,6 +1,6 @@
 {
   "name": "zae-labeler-agent",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Connects AI agents (Claude Desktop, Cursor, VS Code, Claude Code, Codex) to the zae-labeler tab in your browser over MCP.",
   "license": "MIT",
   "bin": {
