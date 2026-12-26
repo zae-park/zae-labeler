@@ -1,19 +1,21 @@
 // test/features/agent/how_to_test.dart
 //
-// 사용법 검색(how_to): 자료가 site/pages와 같은지, 언어별로 맞는 글을 찾는지, 도구 응답 모양.
+// 사용법 검색(how_to): 언어별로 맞는 글을 찾는지, 도구 응답 모양. 자료 파일을 직접 읽으므로 VM에서만 돕니다.
+@TestOn('vm')
+library;
+
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/features/agent/application/agent_tool_handler.dart';
 import 'package:zae_labeler/src/features/agent/domain/how_to.dart';
 import 'package:zae_labeler/src/features/label/label.dart';
 
 void main() {
-  TestWidgetsFlutterBinding.ensureInitialized();
   late HowToIndex index;
-  setUpAll(() async => index = HowToIndex.fromJson(await rootBundle.loadString('assets/help/how_to.json')));
+  setUpAll(() => index = HowToIndex.fromJson(File('assets/help/how_to.json').readAsStringSync()));
 
   test('자료에 6개 언어와 FAQ·기능·형식 글이 있다', () {
     expect(index.languages, containsAll(['en', 'ko', 'ja', 'zh', 'es', 'hi']));
