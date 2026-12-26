@@ -12,7 +12,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 const site = 'https://zae-labeler.web.app/';
 
-String _read(String p) => File('web/$p').readAsStringSync();
+/// Windows에서는 git이 줄바꿈을 CRLF로 바꿔 받을 수 있어 LF로 맞춥니다.
+String _read(String p) => File('web/$p').readAsStringSync().replaceAll('\r\n', '\n');
 String? _meta(String html, String attr, String key) => RegExp('<meta $attr="${RegExp.escape(key)}" content="([^"]*)"').firstMatch(html)?.group(1);
 
 void main() {
