@@ -202,6 +202,406 @@
         }
       ],
       "note": "각 프로젝트의 공개 문서를 기준으로 {checked}에 확인했습니다. 기능은 바뀔 수 있으니 최신 내용은 각 도구의 웹사이트에서 확인하세요."
+    },
+    "ja": {
+      "nav": "ツール比較",
+      "title": "ZAE LabelerとCVAT・Label Studio・makesense.aiの比較",
+      "description": "無料データラベリングツールの比較: 導入方法、データの保存場所、データの種類、チームレビュー、AI支援、書き出し形式、ライセンス。状況別のおすすめ。",
+      "h1": "ZAE Labelerと他のラベリングツールの比較",
+      "lead": "ZAE Labeler、CVAT、Label Studio、makesense.aiはどれも画像をラベリングしてCOCOやYOLOで書き出せます。違うのは、どこで動くか、データがどこに残るか、扱えるデータの種類です。",
+      "table": {
+        "caption": "機能比較",
+        "rows": [
+          [
+            "使い方",
+            "ブラウザでインストール不要（Windows・Linux版もあり）",
+            "クラウド（cvat.ai）またはサーバーを自分で構築（Docker）",
+            "サーバーを自分で構築（pipまたはDocker）、HumanSignalのホスティングプラン",
+            "ブラウザでインストール不要"
+          ],
+          [
+            "データファイルの保存場所",
+            "自分のブラウザやパソコン、チーム共有時はオーナーのGoogleドライブ",
+            "CVATサーバー（クラウドまたは自前）",
+            "自分のLabel Studioサーバーや接続したストレージ",
+            "自分のブラウザ"
+          ],
+          [
+            "データの種類",
+            "画像、時系列（CSV）、テキスト、JSON",
+            "画像、動画、3D点群",
+            "画像、テキスト、音声、動画、時系列、HTML",
+            "画像"
+          ],
+          [
+            "ラベリングの種類",
+            "分類、ボックス、ポリゴン、キーポイント、マスク、時系列・テキスト範囲、ペア比較",
+            "ボックス、ポリゴン、ポリライン、点、スケルトン、マスク、直方体、動画トラッキング",
+            "設定式: 分類、ボックス、ポリゴン、キーポイント、ブラシマスク、テキスト範囲、音声範囲など",
+            "ボックス、ポリゴン、点、線、画像タグ"
+          ],
+          [
+            "チーム作業・レビュー",
+            "共有リンク、役割、レビュー、ブラインド二重ラベリングとコーエンのカッパ",
+            "組織、ジョブ、レビューと品質管理",
+            "1プロジェクトに複数のアノテーター、レビュアー役割・一致度指標はEnterprise",
+            "1人で使用"
+          ],
+          [
+            "AI支援",
+            "自分のAnthropic APIキー、またはローカルMCPヘルパーで既存のAIエージェントを接続",
+            "内蔵・独自モデル（例: SAM、YOLO）",
+            "自分のモデルをMLバックエンドで接続",
+            "ブラウザ内蔵モデル（TensorFlow.js）"
+          ],
+          [
+            "書き出し形式",
+            "COCO、YOLO（検出・セグ・ポーズ）、Pascal VOC、マスクPNG、CSV、JSONL、CoNLL、Label Studio、Hugging Face",
+            "COCO、YOLO、Pascal VOC、CVAT XML、Datumaroほか多数",
+            "COCO、YOLO、Pascal VOC、CSV、JSON、CoNLLなど",
+            "YOLO、Pascal VOC、CSV、COCO、VGG JSON、ピクセルマスク"
+          ],
+          [
+            "アカウント",
+            "不要（同期・共同作業時のみログイン）",
+            "必要",
+            "必要（自分のサーバーで）",
+            "不要"
+          ],
+          [
+            "ライセンス",
+            "MIT",
+            "MIT",
+            "Apache 2.0（Community Edition）",
+            "GPL-3.0"
+          ]
+        ],
+        "columns": [
+          "",
+          "ZAE Labeler",
+          "CVAT",
+          "Label Studio",
+          "makesense.ai"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "ZAE Labelerが向いている場合",
+          "paragraphs": [
+            "インストールやサーバー運用なしにすぐラベリングを始めたいとき、データをパソコンの外に出したくないとき、小さなチームが何もホスティングせずにプロジェクト共有・レビュー・一致度（コーエンのカッパ）まで必要なときに、ZAE Labelerが向いています。",
+            "ZAE Labelerは画像に加えて時系列の範囲やテキスト範囲も扱い、COCO・YOLO・Pascal VOC・Hugging Face・Label Studio形式へ直接書き出せます。"
+          ]
+        },
+        {
+          "h2": "他のツールが向いている場合",
+          "paragraphs": [
+            "CVATは物体追跡が必要な動画アノテーション、3D点群、中央サーバーを使う大きなチームに強いツールです。",
+            "Label Studioは音声やHTMLを含む多様なデータが混ざるプロジェクトや、自前の機械学習バックエンドを接続するチームに向いています。",
+            "makesense.aiはチーム機能が不要で、アカウントなしで数枚の画像にボックスやポリゴンを手早く描きたいときに便利です。"
+          ]
+        }
+      ],
+      "note": "各プロジェクトの公開ドキュメントをもとに{checked}に確認しました。機能は変わることがあるため、最新情報は各ツールのサイトで確認してください。"
+    },
+    "zh": {
+      "nav": "工具对比",
+      "title": "ZAE Labeler 与 CVAT、Label Studio、makesense.ai 对比",
+      "description": "免费数据标注工具对比：使用方式、数据存放位置、数据类型、团队审核、AI 辅助、导出格式和许可证，以及不同场景下该选哪款。",
+      "h1": "ZAE Labeler 与其他标注工具对比",
+      "lead": "ZAE Labeler、CVAT、Label Studio 和 makesense.ai 都能标注图像并导出 COCO 或 YOLO。它们的区别在于运行位置、数据存放位置以及支持的数据类型。",
+      "table": {
+        "caption": "功能对比",
+        "rows": [
+          [
+            "使用方式",
+            "浏览器中直接使用，无需安装（也有 Windows/Linux 版）",
+            "云端（cvat.ai）或自建服务器（Docker）",
+            "自建服务器（pip 或 Docker）；HumanSignal 提供托管套餐",
+            "浏览器中直接使用，无需安装"
+          ],
+          [
+            "数据文件存放位置",
+            "你的浏览器或电脑；团队共享时放在所有者的 Google Drive",
+            "CVAT 服务器（云端或自建）",
+            "你的 Label Studio 服务器或连接的存储",
+            "你的浏览器"
+          ],
+          [
+            "数据类型",
+            "图像、时间序列（CSV）、文本、JSON",
+            "图像、视频、3D 点云",
+            "图像、文本、音频、视频、时间序列、HTML",
+            "图像"
+          ],
+          [
+            "标注类型",
+            "分类、边界框、多边形、关键点、掩码、时间序列和文本范围、成对比较",
+            "边界框、多边形、折线、点、骨架、掩码、立方体、视频跟踪",
+            "可配置：分类、边界框、多边形、关键点、画笔掩码、文本范围、音频区域等",
+            "边界框、多边形、点、线、图像标签"
+          ],
+          [
+            "团队协作与审核",
+            "共享链接、角色、审核、盲法双重标注与 Cohen's kappa",
+            "组织、任务、审核与质量控制",
+            "一个项目多名标注员；审核员角色和一致性指标在企业版",
+            "单人使用"
+          ],
+          [
+            "AI 辅助",
+            "自己的 Anthropic API 密钥，或通过本地 MCP 助手连接已有 AI 智能体",
+            "内置及自定义模型（如 SAM、YOLO）",
+            "通过 ML 后端接入自己的模型",
+            "浏览器内置模型（TensorFlow.js）"
+          ],
+          [
+            "导出格式",
+            "COCO、YOLO（检测/分割/姿态）、Pascal VOC、掩码 PNG、CSV、JSONL、CoNLL、Label Studio、Hugging Face",
+            "COCO、YOLO、Pascal VOC、CVAT XML、Datumaro 等多种",
+            "COCO、YOLO、Pascal VOC、CSV、JSON、CoNLL 等",
+            "YOLO、Pascal VOC、CSV、COCO、VGG JSON、像素掩码"
+          ],
+          [
+            "是否需要账号",
+            "不需要（同步和协作时登录）",
+            "需要",
+            "需要（在你的服务器上）",
+            "不需要"
+          ],
+          [
+            "许可证",
+            "MIT",
+            "MIT",
+            "Apache 2.0（社区版）",
+            "GPL-3.0"
+          ]
+        ],
+        "columns": [
+          "",
+          "ZAE Labeler",
+          "CVAT",
+          "Label Studio",
+          "makesense.ai"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "适合使用 ZAE Labeler 的情况",
+          "paragraphs": [
+            "如果你想不安装软件、不运维服务器就立刻开始标注，数据不能离开自己的电脑，或者小团队需要在不托管任何东西的情况下共享项目、审核并衡量一致性（Cohen's kappa），ZAE Labeler 都很合适。",
+            "ZAE Labeler 除图像任务外还支持时间序列范围和文本范围，并可直接导出为 COCO、YOLO、Pascal VOC、Hugging Face 和 Label Studio 格式。"
+          ]
+        },
+        {
+          "h2": "其他工具可能更合适的情况",
+          "paragraphs": [
+            "CVAT 擅长需要目标跟踪的视频标注、3D 点云以及使用中央服务器的大型团队。",
+            "Label Studio 适合混合多种数据类型（包括音频和 HTML）的项目，以及要接入自有机器学习后端的团队。",
+            "makesense.ai 适合不需要团队功能、无需账号就能在少量图像上快速画框或多边形的场景。"
+          ]
+        }
+      ],
+      "note": "根据各项目的公开文档于 {checked} 核实。功能可能变化，最新信息请查看各工具官网。"
+    },
+    "es": {
+      "nav": "Comparar herramientas",
+      "title": "ZAE Labeler frente a CVAT, Label Studio y makesense.ai",
+      "description": "Comparativa de herramientas gratis de etiquetado: instalación, dónde quedan los datos, tipos de datos, revisión en equipo, IA, formatos y licencia.",
+      "h1": "ZAE Labeler frente a otras herramientas de etiquetado",
+      "lead": "ZAE Labeler, CVAT, Label Studio y makesense.ai etiquetan imágenes y exportan a COCO o YOLO. Se diferencian en dónde se ejecutan, dónde quedan tus datos y qué tipos de datos admiten.",
+      "table": {
+        "caption": "Comparación de funciones",
+        "rows": [
+          [
+            "Cómo se usa",
+            "En el navegador, sin instalar (también para Windows y Linux)",
+            "En la nube (cvat.ai) o en tu propio servidor (Docker)",
+            "En tu propio servidor (pip o Docker); planes alojados de HumanSignal",
+            "En el navegador, sin instalar"
+          ],
+          [
+            "Dónde quedan los archivos",
+            "Tu navegador o equipo; el Google Drive del propietario al compartir",
+            "Servidor de CVAT (nube o propio)",
+            "Tu servidor de Label Studio o el almacenamiento conectado",
+            "Tu navegador"
+          ],
+          [
+            "Tipos de datos",
+            "Imágenes, series temporales (CSV), texto, JSON",
+            "Imágenes, vídeo, nubes de puntos 3D",
+            "Imágenes, texto, audio, vídeo, series temporales, HTML",
+            "Imágenes"
+          ],
+          [
+            "Tipos de etiquetado",
+            "Clasificación, cuadros, polígonos, puntos clave, máscaras, rangos de series y de texto, pares",
+            "Cuadros, polígonos, polilíneas, puntos, esqueletos, máscaras, cuboides, seguimiento en vídeo",
+            "Configurable: clasificación, cuadros, polígonos, puntos clave, máscaras de pincel, rangos de texto y audio, etc.",
+            "Cuadros, polígonos, puntos, líneas, etiquetas de imagen"
+          ],
+          [
+            "Equipo y revisión",
+            "Enlaces para compartir, roles, revisión, doble etiquetado ciego con kappa de Cohen",
+            "Organizaciones, trabajos, revisión y control de calidad",
+            "Varios anotadores por proyecto; rol de revisor y métricas de acuerdo en Enterprise",
+            "Una sola persona"
+          ],
+          [
+            "Ayuda de IA",
+            "Tu clave de API de Anthropic o tu agente de IA mediante un ayudante MCP local",
+            "Modelos integrados y propios (p. ej., SAM, YOLO)",
+            "Tu modelo mediante un backend de ML",
+            "Modelos en el navegador (TensorFlow.js)"
+          ],
+          [
+            "Formatos de exportación",
+            "COCO, YOLO (detección/seg./pose), Pascal VOC, máscaras PNG, CSV, JSONL, CoNLL, Label Studio, Hugging Face",
+            "COCO, YOLO, Pascal VOC, CVAT XML, Datumaro y muchos más",
+            "COCO, YOLO, Pascal VOC, CSV, JSON, CoNLL y otros",
+            "YOLO, Pascal VOC, CSV, COCO, VGG JSON, máscaras de píxeles"
+          ],
+          [
+            "Cuenta",
+            "No (inicias sesión para sincronizar y colaborar)",
+            "Sí",
+            "Sí (en tu servidor)",
+            "No"
+          ],
+          [
+            "Licencia",
+            "MIT",
+            "MIT",
+            "Apache 2.0 (Community Edition)",
+            "GPL-3.0"
+          ]
+        ],
+        "columns": [
+          "",
+          "ZAE Labeler",
+          "CVAT",
+          "Label Studio",
+          "makesense.ai"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Cuándo encaja ZAE Labeler",
+          "paragraphs": [
+            "Elige ZAE Labeler si quieres empezar a etiquetar al momento sin instalar ni mantener un servidor, si tus datos no deben salir de tu equipo, o si un equipo pequeño necesita proyectos compartidos, revisión y acuerdo (kappa de Cohen) sin alojar nada.",
+            "ZAE Labeler también cubre rangos en series temporales y en texto además de imágenes, y exporta directamente a COCO, YOLO, Pascal VOC, Hugging Face y Label Studio."
+          ]
+        },
+        {
+          "h2": "Cuándo puede encajar mejor otra herramienta",
+          "paragraphs": [
+            "CVAT destaca en anotación de vídeo con seguimiento de objetos, nubes de puntos 3D y equipos grandes con un servidor central.",
+            "Label Studio encaja en proyectos con muchos tipos de datos mezclados, incluidos audio y HTML, y en equipos que conectan su propio backend de aprendizaje automático.",
+            "makesense.ai es práctico para dibujar rápido cuadros o polígonos en pocas imágenes sin cuenta cuando no necesitas funciones de equipo."
+          ]
+        }
+      ],
+      "note": "Comprobado en {checked} con la documentación pública de cada proyecto. Las funciones cambian; consulta el sitio de cada herramienta para ver lo más reciente."
+    },
+    "hi": {
+      "nav": "टूल तुलना",
+      "title": "ZAE Labeler बनाम CVAT, Label Studio और makesense.ai",
+      "description": "मुफ़्त डेटा लेबलिंग टूल की तुलना: सेटअप, डेटा कहाँ रहता है, डेटा के प्रकार, टीम समीक्षा, AI मदद, निर्यात फ़ॉर्मैट और लाइसेंस। कब कौन-सा चुनें।",
+      "h1": "ZAE Labeler और दूसरे लेबलिंग टूल की तुलना",
+      "lead": "ZAE Labeler, CVAT, Label Studio और makesense.ai सभी इमेज लेबल करके COCO या YOLO में निर्यात करते हैं। फ़र्क़ इसमें है कि वे कहाँ चलते हैं, आपका डेटा कहाँ रहता है और वे किस तरह का डेटा संभालते हैं।",
+      "table": {
+        "caption": "सुविधाओं की तुलना",
+        "rows": [
+          [
+            "इस्तेमाल का तरीका",
+            "ब्राउज़र में, बिना इंस्टॉल (Windows और Linux के लिए भी)",
+            "क्लाउड (cvat.ai) या अपना सर्वर (Docker)",
+            "अपना सर्वर (pip या Docker); HumanSignal के होस्टेड प्लान",
+            "ब्राउज़र में, बिना इंस्टॉल"
+          ],
+          [
+            "डेटा फ़ाइलें कहाँ रहती हैं",
+            "आपका ब्राउज़र या कंप्यूटर; साझा करने पर मालिक की Google Drive",
+            "CVAT सर्वर (क्लाउड या अपना)",
+            "आपका Label Studio सर्वर या जोड़ा गया स्टोरेज",
+            "आपका ब्राउज़र"
+          ],
+          [
+            "डेटा के प्रकार",
+            "इमेज, टाइम सीरीज़ (CSV), टेक्स्ट, JSON",
+            "इमेज, वीडियो, 3D पॉइंट क्लाउड",
+            "इमेज, टेक्स्ट, ऑडियो, वीडियो, टाइम सीरीज़, HTML",
+            "इमेज"
+          ],
+          [
+            "लेबलिंग के प्रकार",
+            "वर्गीकरण, बॉक्स, पॉलीगॉन, कीपॉइंट, मास्क, टाइम सीरीज़ और टेक्स्ट दायरे, जोड़ी तुलना",
+            "बॉक्स, पॉलीगॉन, पॉलीलाइन, पॉइंट, स्केलेटन, मास्क, क्यूबॉइड, वीडियो ट्रैकिंग",
+            "कॉन्फ़िगर करने योग्य: वर्गीकरण, बॉक्स, पॉलीगॉन, कीपॉइंट, ब्रश मास्क, टेक्स्ट दायरे, ऑडियो क्षेत्र आदि",
+            "बॉक्स, पॉलीगॉन, पॉइंट, लाइन, इमेज टैग"
+          ],
+          [
+            "टीम में काम और समीक्षा",
+            "साझा लिंक, भूमिकाएँ, समीक्षा, Cohen's kappa के साथ ब्लाइंड डबल लेबलिंग",
+            "संगठन, जॉब, समीक्षा और गुणवत्ता नियंत्रण",
+            "एक प्रोजेक्ट में कई एनोटेटर; समीक्षक भूमिका और सहमति माप Enterprise में",
+            "एक व्यक्ति"
+          ],
+          [
+            "AI मदद",
+            "आपकी Anthropic API कुंजी, या लोकल MCP हेल्पर से आपका AI एजेंट",
+            "बिल्ट-इन और अपने मॉडल (जैसे SAM, YOLO)",
+            "ML बैकएंड से आपका मॉडल",
+            "ब्राउज़र के भीतर मॉडल (TensorFlow.js)"
+          ],
+          [
+            "निर्यात फ़ॉर्मैट",
+            "COCO, YOLO (डिटेक्ट/सेग/पोज़), Pascal VOC, मास्क PNG, CSV, JSONL, CoNLL, Label Studio, Hugging Face",
+            "COCO, YOLO, Pascal VOC, CVAT XML, Datumaro और कई अन्य",
+            "COCO, YOLO, Pascal VOC, CSV, JSON, CoNLL आदि",
+            "YOLO, Pascal VOC, CSV, COCO, VGG JSON, पिक्सेल मास्क"
+          ],
+          [
+            "अकाउंट ज़रूरी",
+            "नहीं (सिंक और सहयोग के लिए साइन इन)",
+            "हाँ",
+            "हाँ (आपके सर्वर पर)",
+            "नहीं"
+          ],
+          [
+            "लाइसेंस",
+            "MIT",
+            "MIT",
+            "Apache 2.0 (Community Edition)",
+            "GPL-3.0"
+          ]
+        ],
+        "columns": [
+          "",
+          "ZAE Labeler",
+          "CVAT",
+          "Label Studio",
+          "makesense.ai"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "ZAE Labeler कब सही है",
+          "paragraphs": [
+            "अगर आप बिना इंस्टॉल किए या सर्वर चलाए तुरंत लेबलिंग शुरू करना चाहते हैं, आपका डेटा कंप्यूटर से बाहर नहीं जाना चाहिए, या छोटी टीम को कुछ भी होस्ट किए बिना साझा प्रोजेक्ट, समीक्षा और सहमति (Cohen's kappa) चाहिए, तो ZAE Labeler चुनें।",
+            "ZAE Labeler इमेज के अलावा टाइम सीरीज़ और टेक्स्ट दायरे भी संभालता है और सीधे COCO, YOLO, Pascal VOC, Hugging Face और Label Studio फ़ॉर्मैट में निर्यात करता है।"
+          ]
+        },
+        {
+          "h2": "कब कोई दूसरा टूल बेहतर हो सकता है",
+          "paragraphs": [
+            "CVAT ऑब्जेक्ट ट्रैकिंग वाले वीडियो एनोटेशन, 3D पॉइंट क्लाउड और केंद्रीय सर्वर वाली बड़ी टीमों के लिए मज़बूत है।",
+            "Label Studio उन प्रोजेक्ट के लिए ठीक है जिनमें ऑडियो और HTML समेत कई तरह का डेटा मिला हो, और उन टीमों के लिए जो अपना मशीन लर्निंग बैकएंड जोड़ती हैं।",
+            "makesense.ai तब काम का है जब टीम सुविधाओं की ज़रूरत न हो और बिना अकाउंट कुछ इमेज पर जल्दी बॉक्स या पॉलीगॉन बनाने हों।"
+          ]
+        }
+      ],
+      "note": "हर प्रोजेक्ट के सार्वजनिक दस्तावेज़ों से {checked} में जाँचा गया। सुविधाएँ बदल सकती हैं; नई जानकारी के लिए हर टूल की साइट देखें।"
     }
   }
 }

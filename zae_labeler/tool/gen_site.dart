@@ -47,6 +47,7 @@ const featureKeys = [
 const contentPageSlugs = [
   'faq',
   'features',
+  'formats',
   'compare',
   'features/image-classification',
   'features/bounding-box',
@@ -56,6 +57,10 @@ const contentPageSlugs = [
   'features/time-series',
   'features/team-labeling',
   'features/ai-pre-labeling',
+  'formats/coco',
+  'formats/yolo',
+  'formats/pascal-voc',
+  'formats/csv-json',
 ];
 
 class SiteLanguage {
@@ -240,6 +245,7 @@ const _css = '''
     tbody th { background: #FAFAFD; min-width: 110px; }
     .note { font-size: 13px; color: #79767F; }
     article ol { padding-left: 22px; margin: 0 0 12px; }
+    pre { background: #1D1B20; color: #E6E1E5; border-radius: 10px; padding: 12px 14px; overflow-x: auto; font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin: 0 0 16px; }
     article ol li { margin: 0 0 8px; }
     .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 20px; }
     .cards a { display: block; height: 100%; box-sizing: border-box; background: #fff; border: 1px solid #E4E2EA; border-radius: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
@@ -444,6 +450,7 @@ String _pageBody(ContentPage p, Map<String, dynamic> c, String code, List<Conten
     for (final para in (sec['paragraphs'] as List).cast<String>()) {
       b.writeln('      <p>${esc(para)}</p>');
     }
+    if (sec['code'] case final String code) b.writeln('      <pre><code>${esc(code)}</code></pre>');
   }
   final note = c['note'] as String?;
   if (note != null) b.writeln('      <p class="note">${esc(note.replaceAll('{checked}', p.checked ?? ''))}</p>');

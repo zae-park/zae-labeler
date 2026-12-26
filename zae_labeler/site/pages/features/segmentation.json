@@ -62,6 +62,130 @@
           ]
         }
       ]
+    },
+    "ja": {
+      "nav": "セグメンテーションマスク",
+      "title": "画像セグメンテーションのマスク作成をブラウザで — ZAE Labeler",
+      "description": "ブラシ・塗りつぶし・輪郭トレースでピクセル単位のセグメンテーションマスクをブラウザで塗れます。マスクPNGやCOCOのRLEで書き出し。無料、インストール不要。",
+      "h1": "ブラウザでできるセグメンテーションマスク",
+      "lead": "ZAE Labelerでは、ブラシ、塗りつぶし、輪郭トレースの3つのツールでセマンティックセグメンテーション用のピクセルマスクを塗り、マスクPNGやCOCOのRLEマスクとして書き出せます。",
+      "steps": {
+        "h2": "セグメンテーションマスクの塗り方",
+        "list": [
+          "ZAE Labelerでプロジェクトを作り、クラスが1つなら「セグメンテーション（2値）」、複数なら「セグメンテーション（複数クラス）」を選びます。",
+          "クラスを選んでブラシで塗ります。Shift＋マウスホイールでブラシの大きさを変え、消しゴムで消します。",
+          "塗りつぶしは似た色でつながったピクセルに広がって塗られます。色の許容範囲を調整できます。",
+          "境界がはっきりした物体には輪郭トレースを使います。縁に沿ってクリックすると線が境界に吸い付き、Enterで内側を塗ります。",
+          "Ctrl+Zで元に戻し、マスクの不透明度を変えて確認してから書き出します。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "マスクの書き出し形式",
+          "paragraphs": [
+            "ZAE Labelerはマスクを、元の画像サイズのPNG（ピクセル値＝クラス番号、classes.csvに一覧）と、RLEマスクを含むCOCO JSONで書き出します。"
+          ]
+        },
+        {
+          "h2": "細かさと端末",
+          "paragraphs": [
+            "マスクのグリッドの細かさは詳細設定で選びます。タッチ画面では長押しでクイックツールメニューを開き、2本指で拡大・移動します。パソコンでは右クリックかホイールクリックで開きます。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "分割掩码",
+      "title": "在线图像分割掩码标注 — ZAE Labeler",
+      "description": "在浏览器中用画笔、填充和边缘描绘绘制像素级分割掩码，可导出掩码 PNG 或 COCO RLE 掩码。免费、无需安装。",
+      "h1": "在浏览器中绘制分割掩码",
+      "lead": "ZAE Labeler 提供画笔、填充和边缘描绘三种工具，用于绘制语义分割的像素掩码，并导出为掩码 PNG 或 COCO RLE 掩码。",
+      "steps": {
+        "h2": "如何绘制分割掩码",
+        "list": [
+          "在 ZAE Labeler 中创建项目，只有一个类别时选“分割（二值）”，多个类别时选“分割（多类别）”。",
+          "选择类别并用画笔涂抹。Shift + 鼠标滚轮调整画笔大小，用橡皮擦擦除。",
+          "填充会扩散到颜色相近且相连的像素，颜色容差可以调整。",
+          "边界清晰的物体可用边缘描绘：沿边缘点击，线条会吸附到边缘上，按 Enter 填充内部。",
+          "按 Ctrl+Z 撤销，调整掩码透明度检查结果，然后导出。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "掩码的导出格式",
+          "paragraphs": [
+            "ZAE Labeler 可将掩码导出为原图尺寸的 PNG（像素值即类别编号，列表见 classes.csv），以及包含 RLE 掩码的 COCO JSON。"
+          ]
+        },
+        {
+          "h2": "精细度与设备",
+          "paragraphs": [
+            "掩码网格的精细程度在高级设置中选择。在触摸屏上长按打开快捷工具菜单，双指缩放和移动；在电脑上用右键或滚轮点击打开。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Máscaras de segmentación",
+      "title": "Máscaras de segmentación de imágenes online — ZAE Labeler",
+      "description": "Pinta máscaras de segmentación por píxel en el navegador con pincel, relleno y trazado de borde. Exporta máscaras PNG o RLE de COCO. Gratis, sin instalar.",
+      "h1": "Máscaras de segmentación en el navegador",
+      "lead": "ZAE Labeler te permite pintar máscaras de píxeles para segmentación semántica con tres herramientas, pincel, relleno y trazado de borde, y exportarlas como máscaras PNG o máscaras RLE de COCO.",
+      "steps": {
+        "h2": "Cómo pintar una máscara de segmentación",
+        "list": [
+          "Crea un proyecto en ZAE Labeler y elige «Segmentación (binaria)» para una clase o «Segmentación (varias clases)» para varias.",
+          "Elige una clase y pinta con el pincel. Cambia su tamaño con Mayús + rueda del ratón y borra con el borrador.",
+          "El relleno se extiende por los píxeles conectados de color parecido. Puedes ajustar la tolerancia de color.",
+          "Para objetos con bordes nítidos usa el trazado de borde: haz clic a lo largo del borde, la línea se ajusta a él y Intro rellena el interior.",
+          "Deshaz con Ctrl+Z, cambia la opacidad de la máscara para revisarla y exporta."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Formatos de exportación de máscaras",
+          "paragraphs": [
+            "ZAE Labeler exporta las máscaras como PNG del tamaño de la imagen original (valor de píxel = número de clase, con la lista en classes.csv) y como COCO JSON con máscaras RLE."
+          ]
+        },
+        {
+          "h2": "Detalle y dispositivos",
+          "paragraphs": [
+            "El detalle de la cuadrícula de la máscara se elige en los ajustes avanzados. En pantallas táctiles, mantén pulsado para abrir un menú rápido de herramientas y usa dos dedos para ampliar y moverte; en ordenador, haz clic derecho o con la rueda."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "सेगमेंटेशन मास्क",
+      "title": "ऑनलाइन इमेज सेगमेंटेशन मास्क टूल — ZAE Labeler",
+      "description": "ब्राउज़र में ब्रश, भरण और किनारा ट्रेस से पिक्सेल-स्तर सेगमेंटेशन मास्क रंगें। मास्क PNG या COCO RLE मास्क में निर्यात करें। मुफ़्त, बिना इंस्टॉल।",
+      "h1": "ब्राउज़र में सेगमेंटेशन मास्क",
+      "lead": "ZAE Labeler में आप सिमेंटिक सेगमेंटेशन के लिए तीन टूल, ब्रश, भरण और किनारा ट्रेस, से पिक्सेल मास्क रंग सकते हैं और उन्हें मास्क PNG या COCO RLE मास्क के रूप में निर्यात कर सकते हैं।",
+      "steps": {
+        "h2": "सेगमेंटेशन मास्क कैसे रंगें",
+        "list": [
+          "ZAE Labeler में प्रोजेक्ट बनाएँ; एक क्लास हो तो «सेगमेंटेशन (बाइनरी)», कई हों तो «सेगमेंटेशन (कई क्लास)» चुनें।",
+          "क्लास चुनें और ब्रश से रंगें। ब्रश का आकार Shift + माउस व्हील से बदलें और इरेज़र से मिटाएँ।",
+          "भरण मिलते-जुलते रंग वाले जुड़े हुए पिक्सेल में फैलता है। रंग की सहनशीलता बदली जा सकती है।",
+          "साफ़ किनारों वाले ऑब्जेक्ट के लिए किनारा ट्रेस इस्तेमाल करें: किनारे के साथ क्लिक करें, रेखा किनारे से चिपक जाती है, और Enter अंदर का हिस्सा भर देता है।",
+          "Ctrl+Z से पूर्ववत करें, जाँचने के लिए मास्क की पारदर्शिता बदलें और निर्यात करें।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "मास्क के निर्यात फ़ॉर्मैट",
+          "paragraphs": [
+            "ZAE Labeler मास्क को मूल इमेज के आकार के PNG (पिक्सेल मान = क्लास संख्या, सूची classes.csv में) और RLE मास्क वाले COCO JSON के रूप में निर्यात करता है।"
+          ]
+        },
+        {
+          "h2": "बारीकी और डिवाइस",
+          "paragraphs": [
+            "मास्क ग्रिड की बारीकी उन्नत सेटिंग्स में चुनें। टच स्क्रीन पर टूल का त्वरित मेनू खोलने के लिए देर तक दबाएँ और ज़ूम व खिसकाने के लिए दो उँगलियाँ इस्तेमाल करें; कंप्यूटर पर राइट-क्लिक या व्हील-क्लिक करें।"
+          ]
+        }
+      ]
     }
   }
 }

@@ -140,7 +140,7 @@ void main() {
           expect(html, contains('class="cta" href="/?lang=${lang.code}"'), reason: why);
           expect(html, contains('<a class="home" href="${lang.path}">'), reason: why);
           final body = html.substring(html.indexOf('<body>'));
-          expect(body, isNot(contains('{')), reason: '$why: 자리표시자가 남으면 안 됨');
+          expect(body.replaceAll(RegExp(r'<pre>.*?</pre>', dotAll: true), ''), isNot(contains('{')), reason: '$why: 자리표시자가 남으면 안 됨');
           expect(RegExp(r'<h1>').allMatches(body).length, 1, reason: why);
           final ld =
               jsonDecode(RegExp(r'<script type="application/ld\+json">(.*?)</script>', dotAll: true).firstMatch(html)!.group(1)!) as Map<String, dynamic>;
