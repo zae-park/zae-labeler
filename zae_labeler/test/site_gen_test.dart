@@ -77,9 +77,14 @@ void main() {
   test('sitemap.xml: 모든 언어 주소와 서로의 대체 링크', () {
     final s = File('${out.path}/sitemap.xml').readAsStringSync();
     final locs = [for (final m in RegExp(r'<loc>([^<]+)</loc>').allMatches(s)) m.group(1)!];
-    expect(locs, [for (final l in siteLanguages) l.url]);
-    expect('hreflang="x-default"'.allMatches(s).length, siteLanguages.length);
-    expect('<xhtml:link'.allMatches(s).length, siteLanguages.length * (siteLanguages.length + 1));
+    final pages = loadPages(Directory.current);
+    expect(locs, [
+      for (final l in siteLanguages) l.url,
+      for (final p in pages)
+        for (final l in p.languages) p.url(l.code),
+    ]);
+    expect('hreflang="x-default"'.allMatches(s).length, locs.length);
+    expect(locs.toSet().length, locs.length, reason: '주소가 겹치면 안 됨');
     expect(s, contains('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
   });
 
@@ -87,11 +92,100 @@ void main() {
     final html = File('web/index.html').readAsStringSync().replaceAll('\r\n', '\n');
     expect(html, contains(hreflangLinks()));
     expect(html, contains(languageNav('en', 'Languages')));
+    for (final p in loadPages(Directory.current)) {
+      expect(html, contains('<a href="${p.path('en')}">'), reason: '첫 화면에서 ${p.slug} 페이지로 가는 링크');
+    }
     final plain = _unesc(html.replaceAll(RegExp(r'</?strong>'), ''));
     for (final f in copy['en']!.facts) {
       expect(plain, contains(f), reason: 'site.json의 영어 소개 글이 첫 화면과 달라짐');
     }
     expect(_unesc(_meta(html, 'name', 'description')!), copy['en']!.description);
     expect(_unesc(RegExp(r'<title>([^<]+)</title>').firstMatch(html)!.group(1)!), copy['en']!.title);
+  });
+
+  group('콘텐츠 페이지(site/pages)', () {
+    late List<ContentPage> pages;
+    setUpAll(() => pages = loadPages(Directory.current));
+
+    test('site/pages의 파일 = contentPageSlugs, 영어는 모두 있고 언어 코드는 사이트 언어', () {
+      final files = [
+        for (final f in Directory('site/pages').listSync().whereType<File>())
+          if (f.path.endsWith('.json')) f.uri.pathSegments.last.replaceAll('.json', ''),
+      ]..sort();
+      expect(files, [...contentPageSlugs]..sort());
+      for (final p in pages) {
+        expect(p.langs.keys.toSet().difference({for (final l in siteLanguages) l.code}), isEmpty, reason: p.slug);
+      }
+    });
+
+    test('언어별 페이지: 제목·설명 길이, 대표 주소, 서로의 대체 링크, 구조화 데이터, 앱 열기', () {
+      for (final p in pages) {
+        for (final lang in p.languages) {
+          final why = '${lang.code}${p.path(lang.code)}';
+          final html = File('${out.path}${p.path(lang.code)}index.html').readAsStringSync();
+          final c = p.copy(lang.code);
+          final title = _unesc(RegExp(r'<title>([^<]+)</title>').firstMatch(html)!.group(1)!);
+          expect(title, c['title']);
+          expect(title.runes.length, lessThanOrEqualTo(60), reason: why);
+          expect(title, contains('ZAE Labeler'), reason: why);
+          final desc = _unesc(_meta(html, 'name', 'description')!);
+          expect(desc.runes.length, inInclusiveRange(50, 160), reason: why);
+          expect(html, contains('<html lang="${lang.hreflang}">'));
+          expect(html, contains('<link rel="canonical" href="${p.url(lang.code)}">'), reason: why);
+          for (final o in p.languages) {
+            expect(html, contains('<link rel="alternate" hreflang="${o.hreflang}" href="${p.url(o.code)}">'), reason: why);
+          }
+          expect(html, contains('hreflang="x-default" href="${p.url('en')}"'), reason: why);
+          expect(html, contains('class="cta" href="/?lang=${lang.code}"'), reason: why);
+          expect(html, contains('<a class="home" href="${lang.path}">'), reason: why);
+          final body = html.substring(html.indexOf('<body>'));
+          expect(body, isNot(contains('{')), reason: '$why: 자리표시자가 남으면 안 됨');
+          expect(RegExp(r'<h1>').allMatches(body).length, 1, reason: why);
+          final ld =
+              jsonDecode(RegExp(r'<script type="application/ld\+json">(.*?)</script>', dotAll: true).firstMatch(html)!.group(1)!) as Map<String, dynamic>;
+          final graph = (ld['@graph'] as List).cast<Map<String, dynamic>>();
+          final crumbs = graph.firstWhere((g) => g['@type'] == 'BreadcrumbList');
+          expect((crumbs['itemListElement'] as List).last['item'], p.url(lang.code));
+          if (p.slug == 'faq') {
+            final faq = graph.firstWhere((g) => g['@type'] == 'FAQPage');
+            final items = (c['items'] as List).cast<Map<String, dynamic>>();
+            expect((faq['mainEntity'] as List).length, items.length);
+            for (final it in items) {
+              expect(body, contains('<h2>${esc(it['q'] as String)}</h2>'), reason: '화면 글과 구조화 데이터가 같아야 함');
+              expect(it['a'], contains('ZAE Labeler'), reason: '답은 이름을 담아 혼자 인용돼도 뜻이 통해야 함: ${it['q']}');
+            }
+          }
+        }
+      }
+    });
+
+    test('번역이 있는 언어는 모두 같은 구성(질문 수·표 크기)', () {
+      for (final p in pages) {
+        final en = p.copy('en');
+        for (final lang in p.languages) {
+          final c = p.copy(lang.code);
+          expect(c.keys.toSet(), en.keys.toSet(), reason: '${p.slug} ${lang.code}');
+          expect((c['items'] as List?)?.length, (en['items'] as List?)?.length, reason: '${p.slug} ${lang.code}');
+          final t = c['table'] as Map<String, dynamic>?, te = en['table'] as Map<String, dynamic>?;
+          if (te != null) {
+            expect((t!['rows'] as List).length, (te['rows'] as List).length);
+            for (final r in (t['rows'] as List)) {
+              expect((r as List).length, (te['columns'] as List).length, reason: '${p.slug} ${lang.code}: 칸 수');
+            }
+            expect(t['columns'], te['columns'], reason: '도구 이름 칸은 같아야 함');
+          }
+        }
+      }
+    });
+
+    test('소개 페이지 아래 링크: 번역이 있으면 그 언어, 없으면 영어 페이지', () {
+      for (final lang in siteLanguages.where((l) => l.code != 'en')) {
+        final html = File('${out.path}/${lang.code}/index.html').readAsStringSync();
+        for (final p in pages) {
+          final code = p.langs.containsKey(lang.code) ? lang.code : 'en';
+          expect(html, contains('<a href="${p.path(code)}"'), reason: '${lang.code} → ${p.slug}');
+        }
+      }
+    });
   });
 }

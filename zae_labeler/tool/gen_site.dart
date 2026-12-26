@@ -1,15 +1,18 @@
 // tool/gen_site.dart
 //
-// 검색·AI 크롤러용 언어별 소개 페이지를 만듭니다(SEO 2단계).
+// 검색·AI 크롤러용 정적 페이지를 만듭니다(SEO 2·3단계).
 //
 //   dart run tool/gen_site.dart            # build/web 에 씁니다(flutter build web 다음에 실행)
 //   dart run tool/gen_site.dart <출력폴더>
 //
-// - /ko/ /ja/ /zh/ /es/ /hi/ : JS 없이 읽히는 가벼운 정적 HTML. "앱 열기"는 /?lang=<코드>
-// - 영어는 첫 화면(/, web/index.html)이 맡습니다. 따로 /en/을 만들지 않아 같은 글이 두 주소에 생기지 않습니다.
-// - sitemap.xml: 모든 언어 주소 + 서로의 언어 대체 링크(hreflang)
+// - /ko/ /ja/ /zh/ /es/ /hi/ : JS 없이 읽히는 가벼운 정적 소개 HTML. "앱 열기"는 /?lang=<코드>
+// - 영어 소개는 첫 화면(/, web/index.html)이 맡습니다. 따로 /en/을 만들지 않아 같은 글이 두 주소에 생기지 않습니다.
+// - 콘텐츠 페이지: site/pages/<slug>.json → 영어 /<slug>/, 그 밖의 언어 /<코드>/<slug>/
+//   (번역이 있는 언어만 만듭니다. faq는 FAQPage, 모든 콘텐츠 페이지에 BreadcrumbList 구조화 데이터)
+// - sitemap.xml: 모든 주소 + 서로의 언어 대체 링크(hreflang)
 //
 // 문구: site/site.json(제목·설명·소개 글·버튼) + lib/l10n/<코드>.arb의 splash_* (앱과 같은 기능 이름·한 줄 소개)
+//       + site/pages/*.json(콘텐츠 페이지)
 import 'dart:convert';
 import 'dart:io';
 
@@ -39,12 +42,18 @@ const featureKeys = [
   'splash_featExport',
 ];
 
+/// 콘텐츠 페이지 순서(소개 페이지 아래 링크 순서). site/pages의 파일은 모두 여기 있어야 합니다(테스트가 확인).
+const contentPageSlugs = ['faq', 'compare'];
+
 class SiteLanguage {
   final String code, nativeName, countryCode, hreflang, ogLocale;
   const SiteLanguage(this.code, this.nativeName, this.countryCode, this.hreflang, this.ogLocale);
 
   /// 이 언어 소개 페이지 주소. 영어는 첫 화면.
   String get url => code == 'en' ? siteUrl : '$siteUrl$code/';
+
+  /// 사이트 안 경로.
+  String get path => code == 'en' ? '/' : '/$code/';
 
   /// 앱을 이 언어로 여는 주소(저장된 언어가 없을 때만 적용).
   String get appUrl => '/?lang=$code';
@@ -67,6 +76,26 @@ class SiteCopy {
     required this.facts,
     required this.features,
   });
+}
+
+/// `site/pages/<slug>.json` 한 개: 언어별 문구(번역이 있는 언어만 페이지를 만듭니다).
+class ContentPage {
+  final String slug;
+  final String? checked;
+  final Map<String, Map<String, dynamic>> langs;
+  ContentPage(this.slug, this.langs, {this.checked});
+
+  /// 사이트 안 경로. 영어 `/<slug>/`, 그 밖의 언어 `/<코드>/<slug>/`
+  String path(String code) => code == 'en' ? '/$slug/' : '/$code/$slug/';
+  String url(String code) => '$siteUrl${path(code).substring(1)}';
+  Map<String, dynamic> copy(String code) => langs[code]!;
+  String nav(String code) => copy(code)['nav'] as String;
+
+  /// 번역이 있는 언어(사이트 언어 순서).
+  List<SiteLanguage> get languages => [
+    for (final l in siteLanguages)
+      if (langs.containsKey(l.code)) l,
+  ];
 }
 
 /// [root]: 앱 폴더(zae_labeler/). 언어별 문구를 읽어 돌려줍니다.
@@ -94,24 +123,46 @@ Map<String, SiteCopy> loadCopy(Directory root) {
   return out;
 }
 
+/// site/pages의 콘텐츠 페이지를 [contentPageSlugs] 순서로 읽습니다.
+List<ContentPage> loadPages(Directory root) {
+  final pages = <ContentPage>[];
+  for (final slug in contentPageSlugs) {
+    final j = jsonDecode(File('${root.path}/site/pages/$slug.json').readAsStringSync()) as Map<String, dynamic>;
+    final langs = (j['langs'] as Map<String, dynamic>).map((k, v) => MapEntry(k, v as Map<String, dynamic>));
+    if (!langs.containsKey('en')) throw StateError('site/pages/$slug.json에 en이 없습니다');
+    pages.add(ContentPage(slug, langs, checked: j['checked'] as String?));
+  }
+  return pages;
+}
+
 String esc(String s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-/// 모든 페이지 head에 넣는 언어 대체 링크(영어 첫 화면 포함, x-default = 첫 화면).
+/// 소개 페이지 head에 넣는 언어 대체 링크(영어 첫 화면 포함, x-default = 첫 화면).
 String hreflangLinks({String indent = '  '}) => [
   for (final l in siteLanguages) '$indent<link rel="alternate" hreflang="${l.hreflang}" href="${l.url}">',
   '$indent<link rel="alternate" hreflang="x-default" href="$siteUrl">',
 ].join('\n');
 
 /// 언어 바꾸기 링크(크롤러가 다른 언어 페이지를 찾는 길이기도 함).
-String languageNav(String current, String label) {
+/// [hrefs]를 주면 그 언어들만 그 주소로(콘텐츠 페이지), 없으면 모든 언어의 소개 페이지로.
+String languageNav(String current, String label, {Map<String, String>? hrefs}) {
   final items = [
     for (final l in siteLanguages)
-      l.code == current
-          ? '<li><span aria-current="page">${esc(l.nativeName)} <small>${l.countryCode}</small></span></li>'
-          : '<li><a href="${l.code == 'en' ? '/' : '/${l.code}/'}" hreflang="${l.hreflang}" lang="${l.hreflang}">${esc(l.nativeName)} <small>${l.countryCode}</small></a></li>',
+      if (hrefs == null || hrefs.containsKey(l.code))
+        l.code == current
+            ? '<li><span aria-current="page">${esc(l.nativeName)} <small>${l.countryCode}</small></span></li>'
+            : '<li><a href="${hrefs?[l.code] ?? l.path}" hreflang="${l.hreflang}" lang="${l.hreflang}">${esc(l.nativeName)} <small>${l.countryCode}</small></a></li>',
   ];
   return '<nav aria-label="${esc(label)}"><ul class="langs">${items.join()}</ul></nav>';
 }
+
+/// 소개 페이지 아래의 콘텐츠 페이지 링크. 그 언어 번역이 없으면 영어 페이지로.
+String pageLinks(String code, List<ContentPage> pages) => [
+  for (final p in pages)
+    p.langs.containsKey(code)
+        ? '<a href="${p.path(code)}">${esc(p.nav(code))}</a>'
+        : '<a href="${p.path('en')}" hreflang="en" lang="en">${esc(p.nav('en'))}</a>',
+].join(' · ');
 
 String _jsonLd(SiteLanguage lang, SiteCopy c) => const JsonEncoder.withIndent('  ').convert({
   '@context': 'https://schema.org',
@@ -138,6 +189,7 @@ const _css = '''
     body { margin: 0; background: #F7F7FB; color: #1C1B1F; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
     html:lang(ko) body { word-break: keep-all; overflow-wrap: anywhere; }
     main { max-width: 680px; margin: 0 auto; padding: 48px 24px 40px; }
+    main.wide { max-width: 960px; padding-top: 20px; }
     header { text-align: center; }
     header img { width: 96px; height: 96px; border-radius: 24px; box-shadow: 0 8px 24px rgba(79, 70, 229, .18); }
     h1 { font-size: 32px; margin: 18px 0 4px; letter-spacing: -.01em; }
@@ -156,35 +208,63 @@ const _css = '''
     .langs small { color: #79767F; font-size: 11px; font-weight: 600; }
     footer { margin-top: 26px; text-align: center; font-size: 13px; color: #79767F; }
     footer a { color: #4F46E5; }
+    .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; }
+    .top a { color: #4F46E5; text-decoration: none; }
+    .top .home { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; color: inherit; margin-right: auto; }
+    .top .home img { width: 32px; height: 32px; border-radius: 8px; }
+    article h1 { font-size: 30px; line-height: 1.25; margin: 28px 0 8px; }
+    article .lead { font-size: 18px; color: #5F5C66; margin: 0 0 24px; }
+    article h2 { font-size: 20px; line-height: 1.35; margin: 28px 0 6px; }
+    article p { margin: 0 0 12px; }
+    .table { overflow-x: auto; margin: 8px 0 20px; }
+    table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 14px; line-height: 1.45; background: #fff; }
+    caption { text-align: left; font-weight: 700; padding: 0 0 6px; }
+    th, td { border: 1px solid #E4E2EA; padding: 8px 10px; vertical-align: top; text-align: left; }
+    thead th { background: #EEEBFF; }
+    tbody th { background: #FAFAFD; min-width: 110px; }
+    .note { font-size: 13px; color: #79767F; }
+    article .center { text-align: center; margin-top: 28px; }
     @media (prefers-color-scheme: dark) {
       body { background: #141218; color: #E6E1E5; }
-      .sub, section.facts { color: #CAC4D0; }
+      .sub, section.facts, article .lead { color: #CAC4D0; }
       .feats li, .langs a, .langs span { background: #1D1B20; border-color: #36343B; }
       .langs span { color: #E6E1E5; border-color: #A5A0FF; }
       .badges li { background: #2A2550; color: #C9C4FF; }
       footer { color: #938F99; }
+      .top a, footer a, .langs a { color: #A5A0FF; }
+      table { background: #1D1B20; }
+      th, td { border-color: #36343B; }
+      thead th { background: #2A2550; }
+      tbody th { background: #211F26; }
     }''';
 
-/// 한 언어 소개 페이지 HTML.
-String renderPage(SiteLanguage lang, SiteCopy c) {
-  final facts = [for (final f in c.facts) '      <p>${esc(f).replaceFirst('ZAE Labeler', '<strong>ZAE Labeler</strong>')}</p>'].join('\n');
-  return '''<!DOCTYPE html>
-<html lang="${lang.hreflang}">
+String _head({
+  required String lang,
+  required String title,
+  required String description,
+  required String url,
+  required String alternates,
+  required String ogType,
+  required String ogLocale,
+  required String jsonLd,
+}) =>
+    '''<!DOCTYPE html>
+<html lang="$lang">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(c.title)}</title>
-  <meta name="description" content="${esc(c.description)}">
-  <link rel="canonical" href="${lang.url}">
-${hreflangLinks()}
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="canonical" href="$url">
+$alternates
   <meta name="theme-color" content="#4F46E5">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="$ogType">
   <meta property="og:site_name" content="ZAE Labeler">
-  <meta property="og:url" content="${lang.url}">
-  <meta property="og:title" content="${esc(c.title)}">
-  <meta property="og:description" content="${esc(c.description)}">
-  <meta property="og:locale" content="${lang.ogLocale}">
+  <meta property="og:url" content="$url">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:locale" content="$ogLocale">
   <meta property="og:image" content="${siteUrl}og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -192,12 +272,30 @@ ${hreflangLinks()}
   <link rel="icon" href="/zaevicon.ico">
   <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   <script type="application/ld+json">
-${_jsonLd(lang, c)}
+$jsonLd
   </script>
   <style>$_css
   </style>
 </head>
+''';
 
+String _footer(SiteCopy c, [String links = '']) =>
+    '<footer>${links.isEmpty ? '' : '$links · '}${esc(c.openSource)} · <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>';
+
+/// 한 언어 소개 페이지 HTML.
+String renderPage(SiteLanguage lang, SiteCopy c, [List<ContentPage> pages = const []]) {
+  final facts = [for (final f in c.facts) '      <p>${esc(f).replaceFirst('ZAE Labeler', '<strong>ZAE Labeler</strong>')}</p>'].join('\n');
+  final head = _head(
+    lang: lang.hreflang,
+    title: c.title,
+    description: c.description,
+    url: lang.url,
+    alternates: hreflangLinks(),
+    ogType: 'website',
+    ogLocale: lang.ogLocale,
+    jsonLd: _jsonLd(lang, c),
+  );
+  return '''$head
 <body>
   <main>
     <header>
@@ -213,7 +311,7 @@ ${_jsonLd(lang, c)}
 $facts
     </section>
     ${languageNav(lang.code, c.languagesLabel)}
-    <footer>${esc(c.openSource)} · <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>
+    ${_footer(c, pageLinks(lang.code, pages))}
   </main>
 </body>
 
@@ -221,15 +319,124 @@ $facts
 ''';
 }
 
-/// 모든 언어 주소와 서로의 대체 링크를 담은 sitemap.
-String renderSitemap() {
-  final alts = [
-    for (final l in siteLanguages) '    <xhtml:link rel="alternate" hreflang="${l.hreflang}" href="${l.url}"/>',
-    '    <xhtml:link rel="alternate" hreflang="x-default" href="$siteUrl"/>',
+String _pageJsonLd(ContentPage p, SiteLanguage lang) {
+  final c = p.copy(lang.code);
+  final page = <String, dynamic>{
+    '@type': p.slug == 'faq' ? 'FAQPage' : 'WebPage',
+    'name': c['title'],
+    'url': p.url(lang.code),
+    'inLanguage': lang.hreflang,
+    'description': c['description'],
+    'isPartOf': {'@type': 'WebSite', 'name': 'ZAE Labeler', 'url': siteUrl},
+    if (p.slug == 'faq')
+      'mainEntity': [
+        for (final it in (c['items'] as List).cast<Map<String, dynamic>>())
+          {
+            '@type': 'Question',
+            'name': it['q'],
+            'acceptedAnswer': {'@type': 'Answer', 'text': it['a']},
+          },
+      ],
+  };
+  final crumbs = {
+    '@type': 'BreadcrumbList',
+    'itemListElement': [
+      {'@type': 'ListItem', 'position': 1, 'name': 'ZAE Labeler', 'item': lang.url},
+      {'@type': 'ListItem', 'position': 2, 'name': c['nav'], 'item': p.url(lang.code)},
+    ],
+  };
+  return const JsonEncoder.withIndent('  ').convert({
+    '@context': 'https://schema.org',
+    '@graph': [page, crumbs],
+  });
+}
+
+String _pageBody(ContentPage p, Map<String, dynamic> c) {
+  final b = StringBuffer();
+  for (final it in (c['items'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+    b.writeln('      <h2>${esc(it['q'] as String)}</h2>');
+    b.writeln('      <p>${esc(it['a'] as String)}</p>');
+  }
+  final t = c['table'] as Map<String, dynamic>?;
+  if (t != null) {
+    final cols = (t['columns'] as List).cast<String>();
+    b.writeln('      <div class="table"><table>');
+    b.writeln('        <caption>${esc(t['caption'] as String)}</caption>');
+    b.writeln('        <thead><tr>${[for (final col in cols) '<th scope="col">${esc(col)}</th>'].join()}</tr></thead>');
+    b.writeln('        <tbody>');
+    for (final row in (t['rows'] as List).cast<List>()) {
+      final r = row.cast<String>();
+      b.writeln('          <tr><th scope="row">${esc(r.first)}</th>${[for (final cell in r.skip(1)) '<td>${esc(cell)}</td>'].join()}</tr>');
+    }
+    b.writeln('        </tbody>');
+    b.writeln('      </table></div>');
+  }
+  for (final sec in (c['sections'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+    b.writeln('      <h2>${esc(sec['h2'] as String)}</h2>');
+    for (final para in (sec['paragraphs'] as List).cast<String>()) {
+      b.writeln('      <p>${esc(para)}</p>');
+    }
+  }
+  final note = c['note'] as String?;
+  if (note != null) b.writeln('      <p class="note">${esc(note.replaceAll('{checked}', p.checked ?? ''))}</p>');
+  return b.toString();
+}
+
+/// 콘텐츠 페이지 HTML.
+String renderContentPage(ContentPage p, SiteLanguage lang, SiteCopy home, List<ContentPage> pages) {
+  final c = p.copy(lang.code);
+  final langs = p.languages;
+  final alternates = [
+    for (final l in langs) '  <link rel="alternate" hreflang="${l.hreflang}" href="${p.url(l.code)}">',
+    '  <link rel="alternate" hreflang="x-default" href="${p.url('en')}">',
+  ].join('\n');
+  final others = [
+    for (final o in pages)
+      if (o.slug != p.slug && o.langs.containsKey(lang.code)) '<a href="${o.path(lang.code)}">${esc(o.nav(lang.code))}</a>',
   ];
+  final head = _head(
+    lang: lang.hreflang,
+    title: c['title'] as String,
+    description: c['description'] as String,
+    url: p.url(lang.code),
+    alternates: alternates,
+    ogType: 'article',
+    ogLocale: lang.ogLocale,
+    jsonLd: _pageJsonLd(p, lang),
+  );
+  return '''$head
+<body>
+  <main${c['table'] != null ? ' class="wide"' : ''}>
+    <nav class="top"><a class="home" href="${lang.path}"><img src="/icons/Icon-192.png" alt="" width="32" height="32">ZAE Labeler</a>${others.join()}</nav>
+    <article>
+      <h1>${esc(c['h1'] as String)}</h1>
+      <p class="lead">${esc(c['lead'] as String)}</p>
+${_pageBody(p, c)}      <p class="center"><a class="cta" href="${lang.appUrl}">${esc(home.cta)} →</a></p>
+    </article>
+    ${languageNav(lang.code, home.languagesLabel, hrefs: {for (final l in langs) l.code: p.path(l.code)})}
+    ${_footer(home)}
+  </main>
+</body>
+
+</html>
+''';
+}
+
+String _sitemapUrl(String loc, List<(String, String)> alternates, String xDefault, String priority) {
+  final alts = [
+    for (final (hreflang, href) in alternates) '    <xhtml:link rel="alternate" hreflang="$hreflang" href="$href"/>',
+    '    <xhtml:link rel="alternate" hreflang="x-default" href="$xDefault"/>',
+  ];
+  return '  <url>\n    <loc>$loc</loc>\n${alts.join('\n')}\n    <changefreq>weekly</changefreq>\n    <priority>$priority</priority>\n  </url>';
+}
+
+/// 모든 주소(소개·콘텐츠 페이지)와 서로의 언어 대체 링크를 담은 sitemap.
+String renderSitemap([List<ContentPage> pages = const []]) {
+  final home = [for (final l in siteLanguages) (l.hreflang, l.url)];
   final urls = [
-    for (final l in siteLanguages)
-      '  <url>\n    <loc>${l.url}</loc>\n${alts.join('\n')}\n    <changefreq>weekly</changefreq>\n    <priority>${l.code == 'en' ? '1.0' : '0.8'}</priority>\n  </url>',
+    for (final l in siteLanguages) _sitemapUrl(l.url, home, siteUrl, l.code == 'en' ? '1.0' : '0.8'),
+    for (final p in pages)
+      for (final l in p.languages) _sitemapUrl(p.url(l.code), [for (final o in p.languages) (o.hreflang, p.url(o.code))], p.url('en'), '0.7'),
   ];
   return '<?xml version="1.0" encoding="UTF-8"?>\n'
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
@@ -237,9 +444,10 @@ String renderSitemap() {
       '</urlset>\n';
 }
 
-/// [root](앱 폴더)의 문구로 [out]에 소개 페이지와 sitemap을 씁니다. 쓴 파일 경로(out 기준)를 돌려줍니다.
+/// [root](앱 폴더)의 문구로 [out]에 페이지와 sitemap을 씁니다. 쓴 파일 경로(out 기준)를 돌려줍니다.
 List<String> generateSite(Directory root, Directory out) {
   final copy = loadCopy(root);
+  final pages = loadPages(root);
   final written = <String>[];
   void write(String rel, String content) {
     final f = File('${out.path}/$rel');
@@ -250,9 +458,14 @@ List<String> generateSite(Directory root, Directory out) {
 
   for (final lang in siteLanguages) {
     if (lang.code == 'en') continue; // 첫 화면(web/index.html)이 맡음
-    write('${lang.code}/index.html', renderPage(lang, copy[lang.code]!));
+    write('${lang.code}/index.html', renderPage(lang, copy[lang.code]!, pages));
   }
-  write('sitemap.xml', renderSitemap());
+  for (final p in pages) {
+    for (final lang in p.languages) {
+      write('${p.path(lang.code).substring(1)}index.html', renderContentPage(p, lang, copy[lang.code]!, pages));
+    }
+  }
+  write('sitemap.xml', renderSitemap(pages));
   return written;
 }
 
@@ -264,5 +477,5 @@ void main(List<String> args) {
     exit(1);
   }
   final files = generateSite(root, out);
-  stdout.writeln('소개 페이지 ${files.length}개 → ${out.path}: ${files.join(', ')}');
+  stdout.writeln('페이지 ${files.length}개 → ${out.path}: ${files.join(', ')}');
 }
