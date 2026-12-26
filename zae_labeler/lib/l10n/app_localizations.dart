@@ -4802,6 +4802,42 @@ abstract class AppLocalizations {
   /// **'{count} samples'**
   String timeSpan_samples(int count);
 
+  /// No description provided for @timeSpan_zoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get timeSpan_zoomIn;
+
+  /// No description provided for @timeSpan_zoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get timeSpan_zoomOut;
+
+  /// No description provided for @timeSpan_zoomFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Show whole series'**
+  String get timeSpan_zoomFit;
+
+  /// No description provided for @timeSpan_zoomHintDesktop.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad'**
+  String get timeSpan_zoomHintDesktop;
+
+  /// No description provided for @timeSpan_zoomHintTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'Two fingers: zoom and move'**
+  String get timeSpan_zoomHintTouch;
+
+  /// No description provided for @timeSpan_overview.
+  ///
+  /// In en, this message translates to:
+  /// **'Whole series — drag to move the view'**
+  String get timeSpan_overview;
+
   /// No description provided for @tags_title.
   ///
   /// In en, this message translates to:

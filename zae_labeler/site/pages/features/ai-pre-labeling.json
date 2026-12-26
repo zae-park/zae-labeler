@@ -1,0 +1,233 @@
+{
+  "slug": "features/ai-pre-labeling",
+  "langs": {
+    "en": {
+      "nav": "AI pre-labeling",
+      "title": "AI pre-labeling with Claude or your agent — ZAE Labeler",
+      "description": "Draft labels with your own Anthropic API key or an AI agent such as Claude Desktop, Cursor or VS Code via MCP, then review AI suggestions before export.",
+      "h1": "AI pre-labeling, then human review",
+      "lead": "ZAE Labeler can have AI draft the labels first. Every AI label stays marked as an AI suggestion until a person checks it, so you control what goes into your dataset.",
+      "steps": {
+        "h2": "How to pre-label with your API key",
+        "list": [
+          "Open a project's review screen in ZAE Labeler and choose “AI auto-label”.",
+          "Enter your Anthropic API key. It is kept only in this browser and removed when you sign out.",
+          "Pick a model (Opus is the most accurate, Haiku the cheapest) and whether to label only unlabeled items.",
+          "Start. Files go from your device straight to Anthropic, and usage is billed to your key's account.",
+          "Review the AI suggestions: approve, fix or clear them. Labels you approved are never replaced."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Or connect an AI agent you already use",
+          "paragraphs": [
+            "ZAE Labeler includes a small local MCP helper. Add it once to Claude Desktop, Claude Code, Cursor, VS Code or another MCP app, connect the browser tab, then ask the agent to label your project. The agent talks to your tab through the helper on your computer, with no server in between; images it looks at go to that agent's AI service.",
+            "This works in a desktop browser (Chrome or Edge) or the desktop app."
+          ]
+        },
+        {
+          "h2": "Supported labeling types",
+          "paragraphs": [
+            "AI auto-label works for classification, bounding boxes, polygons, keypoints and text spans. Segmentation masks and time-series ranges are labeled by hand, or imported from your own model's predictions."
+          ]
+        },
+        {
+          "h2": "Bring your own model's predictions",
+          "paragraphs": [
+            "You can also import predictions from JSON, JSONL, CSV, COCO, YOLO, Pascal VOC or Label Studio files. They arrive as AI suggestions for review, just like labels from Claude."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "AI 초벌 라벨",
+      "title": "Claude·AI 에이전트로 초벌 라벨링 — ZAE Labeler",
+      "description": "내 Anthropic API 키나 Claude Desktop·Cursor·VS Code 같은 AI 에이전트(MCP)로 라벨 초벌을 만들고, 내보내기 전에 AI 제안을 검수하세요.",
+      "h1": "AI 초벌 라벨, 그리고 사람의 검수",
+      "lead": "ZAE Labeler에서는 AI가 먼저 라벨 초벌을 만들 수 있습니다. AI 라벨은 사람이 확인할 때까지 'AI 제안'으로 표시되므로, 데이터셋에 무엇이 들어갈지는 직접 정합니다.",
+      "steps": {
+        "h2": "내 API 키로 초벌을 만드는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트의 검수 화면을 열고 'AI 자동 라벨링'을 고릅니다.",
+          "Anthropic API 키를 입력합니다. 키는 이 브라우저에만 보관되고 로그아웃하면 지워집니다.",
+          "모델(Opus가 가장 정확, Haiku가 가장 저렴)과 라벨 없는 항목만 할지 고릅니다.",
+          "시작합니다. 파일은 내 기기에서 Anthropic으로 바로 가고, 사용료는 키 계정에 청구됩니다.",
+          "AI 제안을 검수합니다. 승인하거나 고치거나 지웁니다. 승인한 라벨은 절대 덮어쓰지 않습니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "이미 쓰는 AI 에이전트를 연결하기",
+          "paragraphs": [
+            "ZAE Labeler에는 작은 로컬 MCP 도우미가 있습니다. Claude Desktop, Claude Code, Cursor, VS Code 같은 MCP 앱에 한 번 추가하고 브라우저 탭을 연결한 뒤, 에이전트에게 프로젝트 라벨링을 부탁하면 됩니다. 에이전트는 내 컴퓨터의 도우미를 거쳐 탭과 직접 이야기하며 중간 서버가 없습니다. 에이전트가 보는 이미지는 그 에이전트의 AI 서비스로 갑니다.",
+            "데스크톱 브라우저(크롬·엣지)나 데스크톱 프로그램에서 쓸 수 있습니다."
+          ]
+        },
+        {
+          "h2": "지원하는 라벨링 종류",
+          "paragraphs": [
+            "AI 자동 라벨링은 분류, 바운딩 박스, 폴리곤, 키포인트, 텍스트 구간에서 됩니다. 세그멘테이션 마스크와 시계열 구간은 직접 라벨링하거나 내 모델의 예측을 불러옵니다."
+          ]
+        },
+        {
+          "h2": "내 모델의 예측 불러오기",
+          "paragraphs": [
+            "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio 파일로 예측을 불러올 수도 있습니다. Claude가 만든 라벨처럼 'AI 제안'으로 들어와 검수를 기다립니다."
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "nav": "AI下書き",
+      "title": "ClaudeやAIエージェントでラベルを下書き — ZAE Labeler",
+      "description": "自分のAnthropic APIキーや、Claude Desktop・Cursor・VS CodeなどのAIエージェント（MCP）でラベルを下書きし、書き出す前にAI提案をレビューできます。",
+      "h1": "AIで下書きし、人がレビューする",
+      "lead": "ZAE Labelerでは、AIに先にラベルの下書きを作らせられます。AIのラベルは人が確認するまで「AI提案」として表示されるので、データセットに何を入れるかは自分で決められます。",
+      "steps": {
+        "h2": "自分のAPIキーで下書きを作る方法",
+        "list": [
+          "ZAE Labelerでプロジェクトのレビュー画面を開き、「AI下書き」を選びます。",
+          "Anthropic APIキーを入力します。キーはこのブラウザにだけ保存され、ログアウトすると削除されます。",
+          "モデル（Opusが最も正確、Haikuが最も安価）と、ラベルのない項目だけにするかを選びます。",
+          "開始します。ファイルは端末からAnthropicへ直接送られ、利用料はキーのアカウントに請求されます。",
+          "AI提案をレビューします。承認、修正、削除のいずれかを行います。承認したラベルが上書きされることはありません。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "すでに使っているAIエージェントを接続する",
+          "paragraphs": [
+            "ZAE Labelerには小さなローカルMCPヘルパーがあります。Claude Desktop、Claude Code、Cursor、VS CodeなどのMCPアプリに一度追加し、ブラウザのタブを接続してから、エージェントにプロジェクトのラベリングを頼みます。エージェントはパソコン上のヘルパーを通じてタブと直接やり取りし、間にサーバーはありません。エージェントが見る画像はそのエージェントのAIサービスに送られます。",
+            "デスクトップのブラウザ（ChromeまたはEdge）かデスクトップ版で使えます。"
+          ]
+        },
+        {
+          "h2": "対応するラベリングの種類",
+          "paragraphs": [
+            "AI下書きは分類、バウンディングボックス、ポリゴン、キーポイント、テキスト範囲で使えます。セグメンテーションマスクと時系列の範囲は手作業でラベリングするか、自分のモデルの予測を読み込みます。"
+          ]
+        },
+        {
+          "h2": "自分のモデルの予測を読み込む",
+          "paragraphs": [
+            "JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studioのファイルで予測を読み込むこともできます。Claudeのラベルと同じく「AI提案」として入り、レビューを待ちます。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "AI 预标注",
+      "title": "用 Claude 或 AI 智能体预标注 — ZAE Labeler",
+      "description": "用自己的 Anthropic API 密钥，或通过 MCP 使用 Claude Desktop、Cursor、VS Code 等 AI 智能体生成标注初稿，并在导出前审核 AI 建议。",
+      "h1": "AI 预标注，人工审核",
+      "lead": "ZAE Labeler 可以先让 AI 生成标注初稿。每条 AI 标注在人工确认之前都会标记为“AI 建议”，数据集中放入什么由你决定。",
+      "steps": {
+        "h2": "如何用自己的 API 密钥预标注",
+        "list": [
+          "在 ZAE Labeler 中打开项目的审核界面，选择“AI 预标注”。",
+          "输入 Anthropic API 密钥。密钥只保存在当前浏览器中，退出登录时删除。",
+          "选择模型（Opus 最准确，Haiku 最便宜），以及是否只标注尚无标注的项目。",
+          "开始。文件从你的设备直接发送给 Anthropic，费用记入该密钥的账户。",
+          "审核 AI 建议：批准、修改或清除。你已批准的标注绝不会被覆盖。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "或者连接你已在用的 AI 智能体",
+          "paragraphs": [
+            "ZAE Labeler 内置一个小型本地 MCP 助手。把它添加到 Claude Desktop、Claude Code、Cursor、VS Code 或其他 MCP 应用中一次，连接浏览器标签页，然后让智能体标注你的项目。智能体通过你电脑上的助手与标签页直接通信，中间没有服务器；智能体查看的图像会发送到该智能体的 AI 服务。",
+            "可在桌面浏览器（Chrome 或 Edge）或桌面版中使用。"
+          ]
+        },
+        {
+          "h2": "支持的标注类型",
+          "paragraphs": [
+            "AI 预标注适用于分类、边界框、多边形、关键点和文本范围。分割掩码和时间序列范围需要手动标注，或导入你自己模型的预测。"
+          ]
+        },
+        {
+          "h2": "导入你自己模型的预测",
+          "paragraphs": [
+            "你也可以从 JSON、JSONL、CSV、COCO、YOLO、Pascal VOC 或 Label Studio 文件导入预测。它们和 Claude 生成的标注一样，作为“AI 建议”等待审核。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Prelabelado con IA",
+      "title": "Prelabelado con Claude o agentes de IA — ZAE Labeler",
+      "description": "Crea borradores de etiquetas con tu clave de API de Anthropic o con agentes como Claude Desktop, Cursor o VS Code (MCP) y revisa lo sugerido antes de exportar.",
+      "h1": "La IA hace el borrador, las personas revisan",
+      "lead": "ZAE Labeler puede pedir a la IA un primer borrador de etiquetas. Cada etiqueta de la IA aparece como «Sugerencia de IA» hasta que una persona la revisa, así que tú decides qué entra en el conjunto de datos.",
+      "steps": {
+        "h2": "Cómo prelabelar con tu propia clave de API",
+        "list": [
+          "En ZAE Labeler, abre la pantalla de revisión del proyecto y elige «Etiquetado automático con IA».",
+          "Introduce tu clave de API de Anthropic. Se guarda solo en este navegador y se borra al cerrar sesión.",
+          "Elige un modelo (Opus es el más preciso y Haiku el más barato) y si quieres etiquetar solo los elementos sin etiqueta.",
+          "Empieza. Los archivos van de tu dispositivo directamente a Anthropic y el uso se cobra a la cuenta de tu clave.",
+          "Revisa las sugerencias de IA: apruébalas, corrígelas o bórralas. Las etiquetas que ya aprobaste nunca se sobrescriben."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "O conecta el agente de IA que ya usas",
+          "paragraphs": [
+            "ZAE Labeler incluye un pequeño ayudante MCP local. Añádelo una vez a Claude Desktop, Claude Code, Cursor, VS Code u otra app MCP, conecta la pestaña del navegador y pide al agente que etiquete tu proyecto. El agente habla con tu pestaña directamente a través del ayudante en tu equipo, sin servidor de por medio; las imágenes que mira el agente se envían al servicio de IA de ese agente.",
+            "Funciona en un navegador de escritorio (Chrome o Edge) o en la app de escritorio."
+          ]
+        },
+        {
+          "h2": "Tipos de etiquetado admitidos",
+          "paragraphs": [
+            "El prelabelado con IA funciona con clasificación, cuadros delimitadores, polígonos, puntos clave y rangos de texto. Las máscaras de segmentación y los rangos de series temporales se etiquetan a mano o importando predicciones de tu propio modelo."
+          ]
+        },
+        {
+          "h2": "Importa las predicciones de tu propio modelo",
+          "paragraphs": [
+            "También puedes importar predicciones desde archivos JSON, JSONL, CSV, COCO, YOLO, Pascal VOC o Label Studio. Entran como «Sugerencia de IA», igual que las etiquetas de Claude, y esperan tu revisión."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "AI ऑटो-लेबल",
+      "title": "Claude या AI एजेंट से लेबल का ड्राफ़्ट — ZAE Labeler",
+      "description": "अपनी Anthropic API कुंजी से, या MCP से जुड़े Claude Desktop, Cursor, VS Code जैसे AI एजेंट से लेबल का ड्राफ़्ट बनाएँ और निर्यात से पहले AI सुझाव जाँचें।",
+      "h1": "AI ड्राफ़्ट बनाए, इंसान समीक्षा करे",
+      "lead": "ZAE Labeler AI से लेबल का पहला ड्राफ़्ट बनवा सकता है। AI का हर लेबल तब तक «AI सुझाव» के रूप में दिखता है जब तक कोई व्यक्ति उसे जाँच न ले, इसलिए डेटासेट में क्या जाएगा यह आप तय करते हैं।",
+      "steps": {
+        "h2": "अपनी API कुंजी से ड्राफ़्ट कैसे बनाएँ",
+        "list": [
+          "ZAE Labeler में प्रोजेक्ट की समीक्षा स्क्रीन खोलें और «AI ऑटो-लेबल» चुनें।",
+          "अपनी Anthropic API कुंजी डालें। यह सिर्फ़ इसी ब्राउज़र में सेव होती है और साइन आउट करने पर मिट जाती है।",
+          "मॉडल चुनें (Opus सबसे सटीक, Haiku सबसे सस्ता) और तय करें कि सिर्फ़ बिना लेबल वाले आइटम लेबल हों या नहीं।",
+          "शुरू करें। फ़ाइलें आपके डिवाइस से सीधे Anthropic को जाती हैं और शुल्क कुंजी के अकाउंट से लिया जाता है।",
+          "AI सुझाव जाँचें: मंज़ूर करें, सुधारें या हटाएँ। जो लेबल आप मंज़ूर कर चुके हैं वे कभी नहीं बदले जाते।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "या अपने पहले से चल रहे AI एजेंट को जोड़ें",
+          "paragraphs": [
+            "ZAE Labeler में एक छोटा लोकल MCP हेल्पर है। इसे Claude Desktop, Claude Code, Cursor, VS Code या किसी दूसरे MCP ऐप में एक बार जोड़ें, ब्राउज़र टैब कनेक्ट करें और एजेंट से अपने प्रोजेक्ट को लेबल करने को कहें। एजेंट आपके कंप्यूटर के हेल्पर के ज़रिए सीधे टैब से बात करता है, बीच में कोई सर्वर नहीं होता; एजेंट जो इमेज देखता है वे उसी एजेंट की AI सेवा को भेजी जाती हैं।",
+            "यह डेस्कटॉप ब्राउज़र (Chrome या Edge) या डेस्कटॉप ऐप में काम करता है।"
+          ]
+        },
+        {
+          "h2": "समर्थित लेबलिंग प्रकार",
+          "paragraphs": [
+            "AI ऑटो-लेबल वर्गीकरण, बाउंडिंग बॉक्स, पॉलीगॉन, कीपॉइंट और टेक्स्ट दायरों के लिए काम करता है। सेगमेंटेशन मास्क और टाइम सीरीज़ दायरे हाथ से लेबल करें या अपने मॉडल के अनुमान आयात करें।"
+          ]
+        },
+        {
+          "h2": "अपने मॉडल के अनुमान आयात करें",
+          "paragraphs": [
+            "आप JSON, JSONL, CSV, COCO, YOLO, Pascal VOC या Label Studio फ़ाइलों से भी अनुमान आयात कर सकते हैं। Claude के लेबल की तरह ये भी «AI सुझाव» के रूप में आते हैं और समीक्षा का इंतज़ार करते हैं।"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -2744,6 +2744,25 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get timeSpan_zoomIn => '확대';
+
+  @override
+  String get timeSpan_zoomOut => '축소';
+
+  @override
+  String get timeSpan_zoomFit => '전체 보기';
+
+  @override
+  String get timeSpan_zoomHintDesktop =>
+      '휠: 확대·축소 · Shift+휠, 가로 스크롤, 휠 끌기: 이동 · 트랙패드는 두 손가락 오므리기';
+
+  @override
+  String get timeSpan_zoomHintTouch => '두 손가락: 확대·이동';
+
+  @override
+  String get timeSpan_overview => '전체 그래프 — 끌어서 보는 위치 이동';
+
+  @override
   String get tags_title => '태그';
 
   @override
