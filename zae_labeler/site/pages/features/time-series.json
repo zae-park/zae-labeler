@@ -14,6 +14,7 @@
           "Add .csv files, one series per file. ZAE Labeler draws each one as a chart.",
           "Type the class names, for example walking, running and fall, or normal and anomaly.",
           "Drag across the chart to mark a range with the selected class (number keys 1–9 pick a class). Click a range to change its class, or press Delete to remove it.",
+          "Zoom in for precise edges: scroll the mouse wheel over the chart, pinch on a trackpad, or use two fingers on a touch screen. Move sideways with Shift+wheel or the overview strip under the chart.",
           "Move to the next file and export when you are done."
         ]
       },
@@ -45,6 +46,7 @@
           "파일 하나에 시계열 하나인 .csv 파일을 넣습니다. ZAE Labeler가 각각을 그래프로 그립니다.",
           "걷기·달리기·넘어짐, 정상·이상처럼 클래스 이름을 입력합니다.",
           "그래프 위를 끌어 고른 클래스로 구간을 표시합니다(숫자 1–9로 클래스 선택). 구간을 눌러 클래스를 바꾸거나 Delete로 지웁니다.",
+          "경계를 정확히 맞추려면 확대하세요. 그래프 위에서 마우스 휠을 굴리거나, 트랙패드를 오므리거나, 터치 화면에서 두 손가락을 씁니다. 좌우 이동은 Shift+휠이나 그래프 아래 전체 그래프 띠로 합니다.",
           "다음 파일로 넘어가고, 다 끝나면 내보냅니다."
         ]
       },

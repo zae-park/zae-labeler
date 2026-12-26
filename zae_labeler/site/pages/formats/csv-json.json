@@ -1,0 +1,91 @@
+{
+  "slug": "formats/csv-json",
+  "langs": {
+    "en": {
+      "nav": "CSV & JSON Lines",
+      "title": "Export labels as CSV or JSON Lines — ZAE Labeler",
+      "description": "Export classification, box, polygon, keypoint and time-series labels as CSV or JSON Lines in your browser, plus one-hot CSV and folders per class.",
+      "h1": "CSV and JSON Lines export",
+      "lead": "ZAE Labeler exports every project type except segmentation masks as CSV (opens in Excel) and JSON Lines (one item per line, handy for scripts). Classification projects also get one-hot CSV and folders per class.",
+      "steps": {
+        "h2": "How to export CSV or JSON Lines from ZAE Labeler",
+        "list": [
+          "Open your project in ZAE Labeler and choose Export.",
+          "Tick CSV or JSON Lines. You can tick other formats too; several formats come as one ZIP.",
+          "Choose options: only labeled items, only approved items, leave out disputed items, and whether to include the original data files (added to a data/ folder).",
+          "Check the preview of the files, then press Export. The files are made in your browser and are not uploaded anywhere."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "CSV",
+          "paragraphs": [
+            "Classification projects get one row per item. Box, polygon and keypoint projects get one row per mark; for boxes the columns are the image, class, corners in pixels and image size, plus tags when you used them. Time-series projects get one row per range with the file name, start, end and class (sample numbers)."
+          ],
+          "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
+        },
+        {
+          "h2": "One-hot CSV and folders per class",
+          "paragraphs": [
+            "One-hot CSV has a 0/1 column per class, ready for multi-label training. Folders per class copies the original files into one folder per class, for image classification trainers that read folder names (single-choice projects)."
+          ]
+        },
+        {
+          "h2": "JSON Lines",
+          "paragraphs": [
+            "JSON Lines writes one JSON object per item on its own line, with the file name and its labels. It is easy to stream in Python or to load with pandas."
+          ]
+        },
+        {
+          "h2": "ZAE Labeler JSON",
+          "paragraphs": [
+            "To keep everything, including settings and review marks, export ZAE Labeler JSON. It is the format to back up a project and import it again."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "CSV·JSON Lines",
+      "title": "라벨을 CSV·JSON Lines로 내보내기 — ZAE Labeler",
+      "description": "분류, 박스, 폴리곤, 키포인트, 시계열 라벨을 브라우저에서 CSV나 JSON Lines로 내보내세요. 원-핫 CSV와 클래스별 폴더도 지원.",
+      "h1": "CSV·JSON Lines 내보내기",
+      "lead": "ZAE Labeler는 세그멘테이션 마스크를 뺀 모든 프로젝트를 CSV(엑셀에서 열림)와 JSON Lines(한 줄에 항목 하나, 스크립트에 편함)로 내보냅니다. 분류 프로젝트는 원-핫 CSV와 클래스별 폴더도 받을 수 있습니다.",
+      "steps": {
+        "h2": "ZAE Labeler에서 CSV나 JSON Lines로 내보내는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 열고 '내보내기'를 고릅니다.",
+          "CSV나 JSON Lines에 체크합니다. 다른 형식도 함께 고를 수 있고, 여러 형식은 ZIP 하나로 받습니다.",
+          "옵션을 고릅니다: 라벨이 있는 항목만, 승인한 항목만, 불일치 항목 제외, 원본 데이터 파일 포함(data/ 폴더에 들어감).",
+          "파일 미리보기를 확인하고 '내보내기'를 누릅니다. 파일은 브라우저에서 만들어지고 어디에도 올라가지 않습니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "CSV",
+          "paragraphs": [
+            "분류 프로젝트는 항목마다 한 줄입니다. 박스, 폴리곤, 키포인트 프로젝트는 표시마다 한 줄이고, 박스의 열은 이미지, 클래스, 픽셀 단위 모서리, 이미지 크기(태그를 썼다면 태그도)입니다. 시계열 프로젝트는 구간마다 파일 이름·시작·끝·클래스(샘플 번호)가 한 줄입니다."
+          ],
+          "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
+        },
+        {
+          "h2": "원-핫 CSV와 클래스별 폴더",
+          "paragraphs": [
+            "원-핫 CSV는 클래스마다 0/1 열이 있어 다중 라벨 학습에 바로 씁니다. 클래스별 폴더는 원본 파일을 클래스마다 폴더로 나눠 담아, 폴더 이름을 읽는 이미지 분류 학습 도구에 맞춥니다(하나만 고르는 분류)."
+          ]
+        },
+        {
+          "h2": "JSON Lines",
+          "paragraphs": [
+            "JSON Lines는 항목마다 파일 이름과 라벨을 담은 JSON 객체를 한 줄씩 씁니다. Python에서 한 줄씩 읽거나 pandas로 불러오기 쉽습니다."
+          ]
+        },
+        {
+          "h2": "ZAE Labeler JSON",
+          "paragraphs": [
+            "설정과 검수 표시까지 모두 남기려면 ZAE Labeler JSON으로 내보내세요. 프로젝트를 백업하고 다시 불러오는 형식입니다."
+          ]
+        }
+      ]
+    }
+  }
+}

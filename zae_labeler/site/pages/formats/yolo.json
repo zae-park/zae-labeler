@@ -1,0 +1,95 @@
+{
+  "slug": "formats/yolo",
+  "langs": {
+    "en": {
+      "nav": "YOLO",
+      "title": "Export YOLO labels online: detect, seg, pose — ZAE Labeler",
+      "description": "Export YOLO txt labels for detection, segmentation and pose from your browser: one .txt per image with normalized coordinates, plus classes.txt.",
+      "h1": "YOLO export",
+      "lead": "ZAE Labeler writes YOLO labels as one text file per image in a labels/ folder, with normalized coordinates and a classes.txt file. Box projects give detection labels, polygon projects segmentation labels and keypoint projects pose labels.",
+      "steps": {
+        "h2": "How to export YOLO from ZAE Labeler",
+        "list": [
+          "Open your project in ZAE Labeler and choose Export.",
+          "Tick YOLO. You can tick other formats too; several formats come as one ZIP.",
+          "Choose options: only labeled items, only approved items, leave out disputed items, and whether to include the original data files (added to a data/ folder).",
+          "Check the preview of the files, then press Export. The files are made in your browser and are not uploaded anywhere."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Detection (bounding boxes)",
+          "paragraphs": [
+            "Each line is a class number followed by the box center and size, as fractions of the image width and height (0 to 1, six decimals). Class numbers start at 0 in the order of classes.txt."
+          ],
+          "code": "labels/street_01.txt\n1 0.359766 0.430903 0.075000 0.250694\n0 0.712500 0.611111 0.210938 0.197222\n\nclasses.txt\ncar\nperson"
+        },
+        {
+          "h2": "Segmentation (polygons)",
+          "paragraphs": [
+            "Each line is a class number followed by the polygon's points x1 y1 x2 y2 …, normalized the same way."
+          ],
+          "code": "0 0.512 0.301 0.598 0.322 0.611 0.455 0.497 0.470"
+        },
+        {
+          "h2": "Pose (keypoints)",
+          "paragraphs": [
+            "Each line is 0, the object's box (cx cy w h), then x y visibility for every keypoint in the order of keypoints.txt (classes.txt holds a single class, object). Hidden points are written with visibility 1, placed points with 2, and missing points as 0 0 0."
+          ],
+          "code": "0 0.500 0.420 0.180 0.610 0.488 0.190 2 0.470 0.175 2 0.512 0.176 1"
+        },
+        {
+          "h2": "Import YOLO back",
+          "paragraphs": [
+            "Import a ZIP with labels/*.txt and classes.txt on the review screen. ZAE Labeler matches the text files to your images by file name and marks the labels as AI suggestions."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "YOLO",
+      "title": "YOLO 라벨 내보내기: 검출·세그·포즈 — ZAE Labeler",
+      "description": "검출·세그멘테이션·포즈용 YOLO txt 라벨을 브라우저에서 내보내세요. 이미지마다 비율 좌표 .txt 하나와 classes.txt.",
+      "h1": "YOLO 내보내기",
+      "lead": "ZAE Labeler는 YOLO 라벨을 labels/ 폴더에 이미지마다 텍스트 파일 하나로, 비율 좌표와 classes.txt와 함께 씁니다. 박스 프로젝트는 검출 라벨, 폴리곤 프로젝트는 세그멘테이션 라벨, 키포인트 프로젝트는 포즈 라벨이 됩니다.",
+      "steps": {
+        "h2": "ZAE Labeler에서 YOLO로 내보내는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 열고 '내보내기'를 고릅니다.",
+          "YOLO에 체크합니다. 다른 형식도 함께 고를 수 있고, 여러 형식은 ZIP 하나로 받습니다.",
+          "옵션을 고릅니다: 라벨이 있는 항목만, 승인한 항목만, 불일치 항목 제외, 원본 데이터 파일 포함(data/ 폴더에 들어감).",
+          "파일 미리보기를 확인하고 '내보내기'를 누릅니다. 파일은 브라우저에서 만들어지고 어디에도 올라가지 않습니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "검출(바운딩 박스)",
+          "paragraphs": [
+            "한 줄에 클래스 번호, 그리고 박스 중심과 크기를 이미지 너비·높이에 대한 비율(0~1, 소수 6자리)로 씁니다. 클래스 번호는 classes.txt 순서대로 0부터 시작합니다."
+          ],
+          "code": "labels/street_01.txt\n1 0.359766 0.430903 0.075000 0.250694\n0 0.712500 0.611111 0.210938 0.197222\n\nclasses.txt\ncar\nperson"
+        },
+        {
+          "h2": "세그멘테이션(폴리곤)",
+          "paragraphs": [
+            "한 줄에 클래스 번호, 그리고 폴리곤의 점 x1 y1 x2 y2 …를 같은 방식의 비율로 씁니다."
+          ],
+          "code": "0 0.512 0.301 0.598 0.322 0.611 0.455 0.497 0.470"
+        },
+        {
+          "h2": "포즈(키포인트)",
+          "paragraphs": [
+            "한 줄에 0, 물체의 박스(cx cy w h), 그리고 keypoints.txt 순서대로 키포인트마다 x y 보임 여부를 씁니다(classes.txt에는 클래스 object 하나). 가려진 점은 1, 찍은 점은 2, 없는 점은 0 0 0입니다."
+          ],
+          "code": "0 0.500 0.420 0.180 0.610 0.488 0.190 2 0.470 0.175 2 0.512 0.176 1"
+        },
+        {
+          "h2": "YOLO 다시 불러오기",
+          "paragraphs": [
+            "검수 화면에서 labels/*.txt와 classes.txt가 든 ZIP을 불러옵니다. ZAE Labeler가 파일 이름으로 텍스트 파일과 이미지를 맞추고 라벨을 'AI 제안'으로 표시합니다."
+          ]
+        }
+      ]
+    }
+  }
+}

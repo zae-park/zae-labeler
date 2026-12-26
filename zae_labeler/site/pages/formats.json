@@ -1,0 +1,19 @@
+{
+  "slug": "formats",
+  "langs": {
+    "en": {
+      "nav": "Export formats",
+      "title": "Export formats in ZAE Labeler — COCO, YOLO, VOC, CSV",
+      "description": "Which annotation formats ZAE Labeler exports and imports: COCO JSON, YOLO, Pascal VOC XML, CSV and JSON Lines, with file layouts and examples.",
+      "h1": "Export formats",
+      "lead": "ZAE Labeler exports labels in the formats training tools expect, and imports the same formats back as AI suggestions. Each page shows the file layout and an example."
+    },
+    "ko": {
+      "nav": "내보내기 형식",
+      "title": "ZAE Labeler 내보내기 형식 — COCO·YOLO·VOC·CSV",
+      "description": "ZAE Labeler가 내보내고 불러오는 라벨 형식: COCO JSON, YOLO, Pascal VOC XML, CSV, JSON Lines. 파일 구조와 예시.",
+      "h1": "내보내기 형식",
+      "lead": "ZAE Labeler는 학습 도구가 기대하는 형식으로 라벨을 내보내고, 같은 형식을 'AI 제안'으로 다시 불러옵니다. 페이지마다 파일 구조와 예시를 보여 줍니다."
+    }
+  }
+}

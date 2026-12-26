@@ -1,0 +1,79 @@
+{
+  "slug": "formats/pascal-voc",
+  "langs": {
+    "en": {
+      "nav": "Pascal VOC XML",
+      "title": "Export Pascal VOC XML annotations online — ZAE Labeler",
+      "description": "Export bounding boxes as Pascal VOC XML in your browser: one XML per image in Annotations/ with pixel coordinates, ready for TensorFlow and MMDetection.",
+      "h1": "Pascal VOC XML export",
+      "lead": "ZAE Labeler writes Pascal VOC annotations for bounding box projects: one XML file per image in an Annotations/ folder, with pixel coordinates.",
+      "steps": {
+        "h2": "How to export Pascal VOC XML from ZAE Labeler",
+        "list": [
+          "Open your project in ZAE Labeler and choose Export.",
+          "Tick Pascal VOC XML. You can tick other formats too; several formats come as one ZIP.",
+          "Choose options: only labeled items, only approved items, leave out disputed items, and whether to include the original data files (added to a data/ folder).",
+          "Check the preview of the files, then press Export. The files are made in your browser and are not uploaded anywhere."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "What is in each file",
+          "paragraphs": [
+            "Each file names its image, records the image size, and lists one object per box with the class name and the box corners xmin, ymin, xmax and ymax in pixels. The format works with TensorFlow, MMDetection and most detection tools."
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "Which projects can export Pascal VOC",
+          "paragraphs": [
+            "Bounding box projects. For polygons, keypoints or masks, use COCO JSON or YOLO instead."
+          ]
+        },
+        {
+          "h2": "Import Pascal VOC back",
+          "paragraphs": [
+            "Import a ZIP of VOC XML files on the review screen; ZAE Labeler matches them to your images by file name and marks the boxes as AI suggestions."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "Pascal VOC XML",
+      "title": "Pascal VOC XML 라벨 내보내기 — ZAE Labeler",
+      "description": "바운딩 박스를 브라우저에서 Pascal VOC XML로 내보내세요. Annotations/에 이미지마다 XML 하나, 픽셀 좌표, TensorFlow·MMDetection에 바로 사용.",
+      "h1": "Pascal VOC XML 내보내기",
+      "lead": "ZAE Labeler는 바운딩 박스 프로젝트의 라벨을 Pascal VOC 형식으로, Annotations/ 폴더에 이미지마다 XML 파일 하나씩 픽셀 좌표로 씁니다.",
+      "steps": {
+        "h2": "ZAE Labeler에서 Pascal VOC XML로 내보내는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 열고 '내보내기'를 고릅니다.",
+          "Pascal VOC XML에 체크합니다. 다른 형식도 함께 고를 수 있고, 여러 형식은 ZIP 하나로 받습니다.",
+          "옵션을 고릅니다: 라벨이 있는 항목만, 승인한 항목만, 불일치 항목 제외, 원본 데이터 파일 포함(data/ 폴더에 들어감).",
+          "파일 미리보기를 확인하고 '내보내기'를 누릅니다. 파일은 브라우저에서 만들어지고 어디에도 올라가지 않습니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "파일마다 들어 있는 것",
+          "paragraphs": [
+            "파일마다 이미지 이름과 크기, 그리고 박스마다 object 하나(클래스 이름, 픽셀 단위 모서리 xmin·ymin·xmax·ymax)가 들어 있습니다. TensorFlow, MMDetection과 대부분의 검출 도구에서 씁니다."
+          ],
+          "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
+        },
+        {
+          "h2": "Pascal VOC로 내보낼 수 있는 프로젝트",
+          "paragraphs": [
+            "바운딩 박스 프로젝트입니다. 폴리곤, 키포인트, 마스크는 COCO JSON이나 YOLO를 쓰세요."
+          ]
+        },
+        {
+          "h2": "Pascal VOC 다시 불러오기",
+          "paragraphs": [
+            "검수 화면에서 VOC XML 파일을 담은 ZIP을 불러오면, ZAE Labeler가 파일 이름으로 이미지와 맞추고 박스를 'AI 제안'으로 표시합니다."
+          ]
+        }
+      ]
+    }
+  }
+}
