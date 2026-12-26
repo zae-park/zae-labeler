@@ -1,99 +1,103 @@
-# Zae-Labeler
+# ZAE Labeler
 
 [![Open app](https://img.shields.io/badge/app-zae--labeler.web.app-4f46e5?logo=firebase&logoColor=white)](https://zae-labeler.web.app)
 [![App users (30d)](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fbadges%2Fapp-users-30d.json&logo=googleanalytics&logoColor=white)](https://zae-labeler.web.app)
 [![Version](https://img.shields.io/badge/dynamic/yaml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fzae-park%2Fzae-labeler%2Fmain%2Fzae_labeler%2Fpubspec.yaml&query=%24.version&label=version&prefix=v&color=4f46e5)](https://github.com/zae-park/zae-labeler/blob/main/zae_labeler/pubspec.yaml)
 [![CI](https://img.shields.io/github/actions/workflow/status/zae-park/zae-labeler/dart.yml?branch=main&label=CI&logo=githubactions&logoColor=white)](https://github.com/zae-park/zae-labeler/actions/workflows/dart.yml)
 [![Platforms](https://img.shields.io/badge/platform-Web%20%7C%20Windows%20%7C%20macOS%20%7C%20Linux-02569B?logo=flutter&logoColor=white)](https://zae-labeler.web.app)
+[![License](https://img.shields.io/github/license/zae-park/zae-labeler)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/zae-park/zae-labeler?style=flat&logo=github)](https://github.com/zae-park/zae-labeler/stargazers)
 
-## Welcome! 🎉
-쉽고 간편한 labeling tool, **Zae-Labeler**입니다.
-Image, Time-series, Object 데이터 등을 위한 직관적인 UI를 web, windows, linux 환경에서 제공합니다.
+**ZAE Labeler is a free, open-source data labeling tool that runs in your browser.** Label images, time series, text and JSON for machine-learning datasets — no installation, no account, and your data files never leave your device.
 
-## ✨ 주요 기능
-- **프로젝트 관리**: 여러 개의 프로젝트를 만들고 관리할 수 있어요!
-- **다양한 라벨링 모드 지원**:
-  - **분류** (Classification) - Data별 지정된 class를 할당
-    - **단일 분류** (Single Classification) - 한 가지 class의 할당만 허용
-    - **다중 분류** (Multi-class Classification) - 여러 class의 할당 허용
-    - **쌍 분류** (Cross Classification) - 두 data 쌍 사이에 class 할당
-  - **세그멘테이션** (Segmentation) - Pixel마다 지정된 class를 할당 (개발 중)
-    - **단일 분류** (Single Class Segmentation) - 한 가지 class의 할당만 허용
-    - **다중 분류** (Multi-class Classification) - 여러 class의 할당 허용
-- **키보드 단축키 지원**: 단축키를 활용하여 빠르게 작업할 수 있어요.
-- **데이터 시각화**: 다양한 형식의 데이터를 쉽게 확인하면서 라벨링 가능!
-- **라벨 내보내기**: 작업한 내용을 JSON 또는 ZIP 파일로 저장해서 활용 가능!
+[**Open ZAE Labeler →**](https://zae-labeler.web.app) · [Features](https://zae-labeler.web.app/features/) · [Export formats](https://zae-labeler.web.app/formats/) · [FAQ](https://zae-labeler.web.app/faq/) · [Compare tools](https://zae-labeler.web.app/compare/) · [한국어](#한국어)
 
-## 회원가입 / 로그인
-Google, Github을 통해 로그인하세요! Labeling 작업이 cloud에 유지됩니다.
+## Why ZAE Labeler
 
-## 🌐 웹에서 바로 사용하기
-설치 없이 웹 브라우저에서 사용할 수 있어요! 
-아래 링크를 클릭해서 바로 시작해 보세요:
+- **Free and open source** (MIT). No paid plan.
+- **Nothing to install.** Works in any modern browser on desktop, tablet or phone. Desktop builds for Windows, macOS and Linux are on the [releases page](https://github.com/zae-park/zae-labeler/releases).
+- **Your data stays with you.** Files are not uploaded to ZAE Labeler's servers. Signing in (Google or GitHub) is optional and only syncs projects and labels.
+- **Team-ready.** Share a project by invite link, review labels, and measure agreement — without hosting a server.
 
-[👉 데이터 라벨링 앱 사용하기](https://zae-labeler.web.app)
+## What you can label
 
-Windows, Linux, macOS 용 독립 실행 프로그램은 곧 출시될 예정이에요! 🚀
+| Labeling type | Typical use | Export formats |
+| --- | --- | --- |
+| [Image classification](https://zae-labeler.web.app/features/image-classification/) (one class, multiple tags, pairs) | Image classifiers, multi-label models, similarity | CSV, one-hot CSV, class folders, JSON Lines, Hugging Face, Label Studio |
+| [Bounding boxes](https://zae-labeler.web.app/features/bounding-box/) | Object detection | [COCO](https://zae-labeler.web.app/formats/coco/), [YOLO](https://zae-labeler.web.app/formats/yolo/), [Pascal VOC](https://zae-labeler.web.app/formats/pascal-voc/), CSV, Hugging Face |
+| [Polygons](https://zae-labeler.web.app/features/polygon/) | Instance segmentation | COCO, YOLO segmentation, CSV |
+| [Keypoints](https://zae-labeler.web.app/features/keypoints/) | Pose estimation, landmarks | COCO keypoints, YOLO pose, CSV |
+| [Segmentation masks](https://zae-labeler.web.app/features/segmentation/) (brush, flood fill, edge snapping) | Semantic segmentation | Mask PNG, COCO RLE |
+| [Time-series ranges](https://zae-labeler.web.app/features/time-series/) (with zoom and pan) | Event and anomaly detection | [CSV, JSON Lines](https://zae-labeler.web.app/formats/csv-json/) |
+| Text ranges | Named entities | CoNLL (BIO), JSON Lines, Label Studio |
 
-## 🏁 시작하기
-### 1️⃣ 새로운 프로젝트 만들기
-1. **앱 실행** 후 **'프로젝트 생성'** 버튼을 클릭하세요.
-2. 프로젝트 이름을 입력하고, **라벨링 모드**를 선택하세요. 하나의 프로젝트에서 하나의 라벨링 모드만 지원합니다. 수정 시 작업물이 삭제됩니다!
-3. **클래스 추가**: 사용할 라벨을 입력하세요! (예: "고양이", "강아지", "자동차")
-4. **데이터 지정**: JSON, 이미지, 시계열 데이터를 업로드할 수 있어요.
-   - JSON 데이터 파일
-   - PNG, JPG, JPEG 이미지 파일
-   - CSV 또는 JSON 형식의 시계열 데이터
+Each mark can carry extra attributes and tags. Several export formats can be downloaded together as one ZIP, built in the browser.
 
-### 2️⃣ 프로젝트 관리
-- **프로젝트 수정**: 프로젝트 이름, 라벨링 모드, 클래스 목록을 변경할 수 있어요.
-- **프로젝트 삭제**: 필요 없는 프로젝트는 삭제할 수 있어요.
-- **프로젝트 공유**:
-  - 공동 작업자들에게 프로젝트의 설정을 공유하고 같은 환경에서 작업하세요!
-  - JSON 파일로 내보내서 다른 사람과 공유 가능!
-  - ZIP 파일로 압축해서 프로젝트 설정과 데이터를 공유 가능!
+## Data sources
 
-### 3️⃣ 데이터 라벨링 시작! 🚀
-- **프로젝트 선택 후 라벨링을 시작하세요!**
-- **방향키(← →)** 로 데이터를 이동하며 확인할 수 있어요.
-- **숫자 키 (0-9)** 를 누르면 라벨을 빠르게 지정할 수 있어요.
-- **Tab 키** 를 눌러 라벨링 모드를 변경할 수 있어요. (will be deprecated in future)
-- **설정 페이지에서 클래스 추가/수정 가능!**
-  - 새로운 클래스를 추가하거나 기존 클래스를 수정할 수 있어요. (기존 작업물에는 반영 기능 추가 예정)
+Drag and drop files, connect a local folder (Chrome/Edge), Google Drive, Amazon S3, Google Cloud Storage or an S3-compatible NAS, or paste a list of file URLs. Existing labels and model predictions can be imported from COCO, YOLO, Pascal VOC, Label Studio, CSV, JSON or JSONL and appear as **AI suggestions** for review.
 
-### 4️⃣ 저장 및 내보내기
-- **라벨은 자동 저장**되니 걱정하지 마세요! 😉
-- **ZIP 파일로 다운로드**해서 나중에 활용할 수 있어요.
-- **JSON 형식으로 내보내기 가능** (라벨 데이터 포함)
+## Teams and quality
 
-## 🗂 라벨 저장 형식
-라벨링된 데이터는 JSON 형식으로 저장됩니다.
+- Roles: editor, viewer and reviewer. Invite links expire after 7 days and can be revoked.
+- Labels sync between members; conflicting edits are set aside for a reviewer to resolve.
+- Blind double labeling and Cohen's kappa for single-choice classification.
+- Items still in dispute can be left out of exports.
 
-예제:
-```json
-{
-  "data_filename": "image1.png",
-  "labels": {
-    "single_classification": "고양이",
-    "multi_classification": ["동물", "애완동물"]
-  }
-}
+More: [Team labeling](https://zae-labeler.web.app/features/team-labeling/)
+
+## AI pre-labeling
+
+- **Bring your own key:** draft labels with your Anthropic API key. Files go from your device straight to Anthropic; the key stays in your browser.
+- **Use your own agent:** a small local MCP helper (`zae_labeler/agent_bridge`) connects Claude Desktop, Claude Code, Cursor, VS Code or Codex to the open browser tab.
+
+AI labels stay marked until a person approves them. More: [AI pre-labeling](https://zae-labeler.web.app/features/ai-pre-labeling/)
+
+## Languages
+
+English, 한국어, 日本語, 简体中文, Español, हिन्दी — the app follows your browser language and can be changed in Settings.
+
+## For developers
+
+ZAE Labeler is a Flutter app (web and desktop) using Riverpod. The app lives in [`zae_labeler/`](zae_labeler/).
+
+```bash
+cd zae_labeler
+flutter pub get
+flutter run -d chrome
 ```
 
-## ⌨️ 키보드 단축키
-| 키            | 동작             |
-| ------------- | ---------------- |
-| ←             | 이전 데이터      |
-| →             | 다음 데이터      |
-| Tab           | 라벨링 모드 변경 |
-| 0-9           | 라벨 지정        |
-| ⌫(백스페이스) | 라벨 제거        |
+```bash
+flutter test
+```
 
-## 💡 기여하기
-이 프로젝트는 오픈 소스로 운영되고 있어요! 
-더 나은 앱을 만들기 위해 **Pull Request**를 보내거나, 이슈를 등록해 주세요. 🙌
+```bash
+dart run tool/check_layers.dart
+```
 
-## 📜 라이선스
-이 프로젝트는 **MIT 라이선스**로 제공됩니다. 자유롭게 사용하세요! 😊
+- Code structure and layer rules: [`zae_labeler/ARCHITECTURE.md`](zae_labeler/ARCHITECTURE.md)
+- Static SEO pages (FAQ, features, formats, comparison in 6 languages) are generated from [`zae_labeler/site/`](zae_labeler/site/) by `tool/gen_site.dart`.
+- Branches: work is merged into `dev` (auto-deployed to a preview site), then `main`, then `release` (production deploy and desktop builds).
 
+Issues and pull requests are welcome.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+## 한국어
+
+**ZAE Labeler는 브라우저에서 바로 쓰는 무료 오픈소스 데이터 라벨링 도구입니다.** 설치나 회원가입 없이 이미지, 시계열, 텍스트, JSON 데이터를 라벨링하고, 데이터 파일은 기기 밖으로 나가지 않습니다.
+
+[**ZAE Labeler 열기 →**](https://zae-labeler.web.app/?lang=ko) · [소개](https://zae-labeler.web.app/ko/) · [기능](https://zae-labeler.web.app/ko/features/) · [내보내기 형식](https://zae-labeler.web.app/ko/formats/) · [자주 묻는 질문](https://zae-labeler.web.app/ko/faq/) · [도구 비교](https://zae-labeler.web.app/ko/compare/)
+
+- **라벨링 종류:** 분류(하나만·여러 개·짝 비교), 바운딩 박스, 폴리곤, 키포인트, 세그멘테이션 마스크(브러시·채우기·엣지 따기), 시계열 구간(확대·이동), 텍스트 구간
+- **내보내기:** COCO, YOLO(검출·세그·포즈), Pascal VOC, 마스크 PNG, CSV, 원-핫 CSV, JSON Lines, CoNLL, Label Studio, Hugging Face. 여러 형식을 ZIP 하나로 받습니다.
+- **데이터:** 끌어 놓기, 로컬 폴더(Chrome·Edge), Google Drive, Amazon S3, Google Cloud Storage, S3 호환 NAS, 파일 URL 목록
+- **공동 작업:** 초대 링크, 편집·보기·검수 역할, 불일치 정리, 블라인드 이중 라벨링과 Cohen's kappa
+- **AI 초벌:** 내 Anthropic API 키, 또는 로컬 MCP 도우미로 Claude Desktop·Cursor·VS Code 같은 에이전트 연결. AI 라벨은 사람이 확인할 때까지 표시가 남습니다.
+- **로그인은 선택:** Google·GitHub로 로그인하면 프로젝트와 라벨만 동기화됩니다.
+
+개발 방법은 위 [For developers](#for-developers)를 보세요.
