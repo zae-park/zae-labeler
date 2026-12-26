@@ -14,6 +14,34 @@
       "description": "ZAE Labeler가 내보내고 불러오는 라벨 형식: COCO JSON, YOLO, Pascal VOC XML, CSV, JSON Lines. 파일 구조와 예시.",
       "h1": "내보내기 형식",
       "lead": "ZAE Labeler는 학습 도구가 기대하는 형식으로 라벨을 내보내고, 같은 형식을 'AI 제안'으로 다시 불러옵니다. 페이지마다 파일 구조와 예시를 보여 줍니다."
+    },
+    "ja": {
+      "nav": "書き出し形式",
+      "title": "ZAE Labelerの書き出し形式 — COCO・YOLO・VOC・CSV",
+      "description": "ZAE Labelerが書き出し・読み込みするアノテーション形式: COCO JSON、YOLO、Pascal VOC XML、CSV、JSON Lines。ファイル構成と例を紹介します。",
+      "h1": "書き出し形式",
+      "lead": "ZAE Labelerは学習ツールが求める形式でラベルを書き出し、同じ形式を「AI提案」として読み込み直せます。各ページでファイル構成と例を紹介します。"
+    },
+    "zh": {
+      "nav": "导出格式",
+      "title": "ZAE Labeler 导出格式 — COCO、YOLO、VOC、CSV",
+      "description": "ZAE Labeler 可导出和导入的标注格式：COCO JSON、YOLO、Pascal VOC XML、CSV 和 JSON Lines，附文件结构和示例。",
+      "h1": "导出格式",
+      "lead": "ZAE Labeler 按训练工具需要的格式导出标注，也能把同样的格式作为“AI 建议”重新导入。每一页都展示文件结构和示例。"
+    },
+    "es": {
+      "nav": "Formatos de exportación",
+      "title": "Formatos de exportación de ZAE Labeler: COCO, YOLO, VOC",
+      "description": "Formatos de anotación que ZAE Labeler exporta e importa: COCO JSON, YOLO, Pascal VOC XML, CSV y JSON Lines, con la estructura de archivos y ejemplos.",
+      "h1": "Formatos de exportación",
+      "lead": "ZAE Labeler exporta las etiquetas en los formatos que esperan las herramientas de entrenamiento y vuelve a importar esos mismos formatos como «Sugerencia de IA». Cada página muestra la estructura de archivos y un ejemplo."
+    },
+    "hi": {
+      "nav": "निर्यात फ़ॉर्मैट",
+      "title": "ZAE Labeler निर्यात फ़ॉर्मैट — COCO, YOLO, VOC, CSV",
+      "description": "ZAE Labeler किन एनोटेशन फ़ॉर्मैट में निर्यात और आयात करता है: COCO JSON, YOLO, Pascal VOC XML, CSV और JSON Lines, फ़ाइल संरचना और उदाहरणों के साथ।",
+      "h1": "निर्यात फ़ॉर्मैट",
+      "lead": "ZAE Labeler लेबल उन फ़ॉर्मैट में निर्यात करता है जिनकी ट्रेनिंग टूल को ज़रूरत होती है, और उन्हीं फ़ॉर्मैट को «AI सुझाव» के रूप में फिर से आयात करता है। हर पेज फ़ाइल संरचना और एक उदाहरण दिखाता है।"
     }
   }
 }

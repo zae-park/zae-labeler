@@ -86,6 +86,178 @@
           ]
         }
       ]
+    },
+    "ja": {
+      "nav": "CSV・JSON Lines",
+      "title": "ラベルをCSV・JSON Linesで書き出し — ZAE Labeler",
+      "description": "分類、ボックス、ポリゴン、キーポイント、時系列のラベルをブラウザでCSVやJSON Linesに書き出せます。ワンホットCSVとクラス別フォルダにも対応。",
+      "h1": "CSV・JSON Linesの書き出し",
+      "lead": "ZAE Labelerはセグメンテーションマスク以外のすべてのプロジェクトを、CSV（Excelで開ける）とJSON Lines（1行に1項目、スクリプト向き）で書き出します。分類のプロジェクトはワンホットCSVとクラス別フォルダでも受け取れます。",
+      "steps": {
+        "h2": "ZAE LabelerからCSVやJSON Linesで書き出す方法",
+        "list": [
+          "ZAE Labelerでプロジェクトを開き、「ラベルを書き出す」を選びます。",
+          "CSVやJSON Linesにチェックを入れます。他の形式も一緒に選べ、複数の形式は1つのZIPで受け取れます。",
+          "オプションを選びます: ラベルのある項目だけ、承認済みの項目だけ、食い違いのある項目を除外、元のデータファイルを含める（data/フォルダに入ります）。",
+          "ファイルのプレビューを確認して「書き出す」を押します。ファイルはブラウザで作られ、どこにもアップロードされません。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "CSV",
+          "paragraphs": [
+            "分類のプロジェクトは項目ごとに1行です。ボックス、ポリゴン、キーポイントのプロジェクトはマークごとに1行で、ボックスの列は画像、クラス、ピクセル単位の角、画像サイズ（タグを使った場合はタグも）です。時系列のプロジェクトは範囲ごとにファイル名・開始・終了・クラス（サンプル番号）が1行になります。"
+          ],
+          "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
+        },
+        {
+          "h2": "ワンホットCSVとクラス別フォルダ",
+          "paragraphs": [
+            "ワンホットCSVはクラスごとに0/1の列があり、マルチラベル学習にそのまま使えます。クラス別フォルダは元のファイルをクラスごとのフォルダに振り分け、フォルダ名を読む画像分類の学習ツールに合わせます（1つ選択の分類）。"
+          ]
+        },
+        {
+          "h2": "JSON Lines",
+          "paragraphs": [
+            "JSON Linesは項目ごとにファイル名とラベルを含むJSONオブジェクトを1行ずつ書きます。Pythonで1行ずつ読んだり、pandasで読み込んだりしやすい形式です。"
+          ]
+        },
+        {
+          "h2": "ZAE Labeler JSON",
+          "paragraphs": [
+            "設定やレビューの印まですべて残すには、ZAE Labeler JSONで書き出してください。プロジェクトをバックアップして読み込み直すための形式です。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "CSV 与 JSON Lines",
+      "title": "将标注导出为 CSV 或 JSON Lines — ZAE Labeler",
+      "description": "在浏览器中把分类、边界框、多边形、关键点和时间序列标注导出为 CSV 或 JSON Lines，还支持独热 CSV 和按类别分文件夹。",
+      "h1": "导出 CSV 与 JSON Lines",
+      "lead": "除分割掩码外，ZAE Labeler 的所有项目类型都能导出为 CSV（可在 Excel 中打开）和 JSON Lines（每行一个项目，方便脚本处理）。分类项目还可以导出独热 CSV 和按类别分文件夹。",
+      "steps": {
+        "h2": "如何从 ZAE Labeler 导出 CSV 或 JSON Lines",
+        "list": [
+          "在 ZAE Labeler 中打开项目，选择“导出标注”。",
+          "勾选 CSV 或 JSON Lines。也可以同时勾选其他格式，多种格式会打包成一个 ZIP。",
+          "选择选项：仅已标注的项目、仅已批准的项目、排除有分歧的项目，以及是否包含原始数据文件（放在 data/ 文件夹中）。",
+          "查看文件预览后点击“导出”。文件在浏览器中生成，不会上传到任何地方。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "CSV",
+          "paragraphs": [
+            "分类项目每个项目一行。边界框、多边形和关键点项目每个标记一行；边界框的列包括图像、类别、像素单位的角点和图像尺寸（使用过标签时还有标签）。时间序列项目每个范围一行，包含文件名、起点、终点和类别（样本序号）。"
+          ],
+          "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
+        },
+        {
+          "h2": "独热 CSV 与按类别分文件夹",
+          "paragraphs": [
+            "独热 CSV 为每个类别设一列 0/1，可直接用于多标签训练。按类别分文件夹会把原始文件复制到各类别的文件夹中，适合读取文件夹名的图像分类训练工具（单选项目）。"
+          ]
+        },
+        {
+          "h2": "JSON Lines",
+          "paragraphs": [
+            "JSON Lines 每行写一个 JSON 对象，包含文件名及其标注。便于在 Python 中逐行读取或用 pandas 加载。"
+          ]
+        },
+        {
+          "h2": "ZAE Labeler JSON",
+          "paragraphs": [
+            "如果要保留全部内容（包括设置和审核标记），请导出 ZAE Labeler JSON。这是用于备份项目并重新导入的格式。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "CSV y JSON Lines",
+      "title": "Exportar etiquetas a CSV o JSON Lines — ZAE Labeler",
+      "description": "Exporta etiquetas de clasificación, cuadros, polígonos, puntos clave y series temporales a CSV o JSON Lines, además de CSV one-hot y carpetas por clase.",
+      "h1": "Exportar a CSV y JSON Lines",
+      "lead": "ZAE Labeler exporta todos los tipos de proyecto salvo las máscaras de segmentación a CSV (se abre en Excel) y JSON Lines (un elemento por línea, cómodo para scripts). Los proyectos de clasificación también tienen CSV one-hot y carpetas por clase.",
+      "steps": {
+        "h2": "Cómo exportar a CSV o JSON Lines desde ZAE Labeler",
+        "list": [
+          "Abre tu proyecto en ZAE Labeler y elige «Exportar etiquetas».",
+          "Marca CSV o JSON Lines. Puedes marcar otros formatos a la vez; varios formatos se descargan en un solo ZIP.",
+          "Elige las opciones: solo elementos etiquetados, solo aprobados, excluir los que tienen desacuerdo e incluir o no los archivos de datos originales (van en una carpeta data/).",
+          "Revisa la vista previa de los archivos y pulsa «Exportar». Los archivos se crean en tu navegador y no se suben a ninguna parte."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "CSV",
+          "paragraphs": [
+            "Los proyectos de clasificación tienen una fila por elemento. Los de cuadros, polígonos y puntos clave tienen una fila por marca; para los cuadros, las columnas son la imagen, la clase, las esquinas en píxeles y el tamaño de la imagen, más las etiquetas si las usaste. Los de series temporales tienen una fila por rango con el nombre de archivo, el inicio, el fin y la clase (números de muestra)."
+          ],
+          "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
+        },
+        {
+          "h2": "CSV one-hot y carpetas por clase",
+          "paragraphs": [
+            "El CSV one-hot tiene una columna 0/1 por clase, listo para entrenar modelos multietiqueta. Las carpetas por clase copian los archivos originales en una carpeta por clase, para entrenadores de clasificación de imágenes que leen nombres de carpeta (proyectos de una opción)."
+          ]
+        },
+        {
+          "h2": "JSON Lines",
+          "paragraphs": [
+            "JSON Lines escribe un objeto JSON por elemento en su propia línea, con el nombre de archivo y sus etiquetas. Es fácil de leer línea a línea en Python o de cargar con pandas."
+          ]
+        },
+        {
+          "h2": "ZAE Labeler JSON",
+          "paragraphs": [
+            "Para conservarlo todo, incluidos los ajustes y las marcas de revisión, exporta a ZAE Labeler JSON. Es el formato para hacer copia de seguridad de un proyecto y volver a importarlo."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "CSV और JSON Lines",
+      "title": "लेबल को CSV या JSON Lines में निर्यात करें — ZAE Labeler",
+      "description": "ब्राउज़र में वर्गीकरण, बॉक्स, पॉलीगॉन, कीपॉइंट और टाइम सीरीज़ लेबल को CSV या JSON Lines में निर्यात करें, साथ में वन-हॉट CSV और क्लास-वार फ़ोल्डर।",
+      "h1": "CSV और JSON Lines निर्यात",
+      "lead": "ZAE Labeler सेगमेंटेशन मास्क को छोड़कर हर प्रोजेक्ट प्रकार को CSV (Excel में खुलता है) और JSON Lines (हर पंक्ति में एक आइटम, स्क्रिप्ट के लिए आसान) में निर्यात करता है। वर्गीकरण प्रोजेक्ट को वन-हॉट CSV और क्लास-वार फ़ोल्डर भी मिलते हैं।",
+      "steps": {
+        "h2": "ZAE Labeler से CSV या JSON Lines में निर्यात कैसे करें",
+        "list": [
+          "ZAE Labeler में अपना प्रोजेक्ट खोलें और «लेबल निर्यात करें» चुनें।",
+          "CSV या JSON Lines पर निशान लगाएँ। दूसरे फ़ॉर्मैट भी साथ में चुन सकते हैं; कई फ़ॉर्मैट एक ZIP में आते हैं।",
+          "विकल्प चुनें: सिर्फ़ लेबल वाले आइटम, सिर्फ़ मंज़ूर आइटम, असहमति वाले आइटम बाहर, और मूल डेटा फ़ाइलें शामिल करें या नहीं (वे data/ फ़ोल्डर में जाती हैं)।",
+          "फ़ाइलों की झलक देखें और «निर्यात करें» दबाएँ। फ़ाइलें आपके ब्राउज़र में बनती हैं और कहीं अपलोड नहीं होतीं।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "CSV",
+          "paragraphs": [
+            "वर्गीकरण प्रोजेक्ट में हर आइटम की एक पंक्ति होती है। बॉक्स, पॉलीगॉन और कीपॉइंट प्रोजेक्ट में हर निशान की एक पंक्ति; बॉक्स के कॉलम इमेज, क्लास, पिक्सेल में कोने और इमेज का आकार हैं, और टैग इस्तेमाल किए हों तो टैग भी। टाइम सीरीज़ प्रोजेक्ट में हर दायरे की एक पंक्ति होती है जिसमें फ़ाइल नाम, शुरुआत, अंत और क्लास (सैंपल संख्या) होते हैं।"
+          ],
+          "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
+        },
+        {
+          "h2": "वन-हॉट CSV और क्लास-वार फ़ोल्डर",
+          "paragraphs": [
+            "वन-हॉट CSV में हर क्लास के लिए 0/1 कॉलम होता है, जो मल्टी-लेबल ट्रेनिंग के लिए तैयार है। क्लास-वार फ़ोल्डर मूल फ़ाइलों को हर क्लास के फ़ोल्डर में कॉपी करता है, उन इमेज वर्गीकरण ट्रेनिंग टूल के लिए जो फ़ोल्डर नाम पढ़ते हैं (एक चुनें वाले प्रोजेक्ट)।"
+          ]
+        },
+        {
+          "h2": "JSON Lines",
+          "paragraphs": [
+            "JSON Lines हर आइटम के लिए फ़ाइल नाम और उसके लेबल वाला एक JSON ऑब्जेक्ट अलग पंक्ति में लिखता है। इसे Python में पंक्ति-दर-पंक्ति पढ़ना या pandas से लोड करना आसान है।"
+          ]
+        },
+        {
+          "h2": "ZAE Labeler JSON",
+          "paragraphs": [
+            "सेटिंग्स और समीक्षा चिह्नों समेत सब कुछ रखने के लिए ZAE Labeler JSON में निर्यात करें। यह प्रोजेक्ट का बैकअप लेने और फिर से आयात करने का फ़ॉर्मैट है।"
+          ]
+        }
+      ]
     }
   }
 }

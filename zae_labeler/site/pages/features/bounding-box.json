@@ -74,6 +74,154 @@
           ]
         }
       ]
+    },
+    "ja": {
+      "nav": "バウンディングボックス",
+      "title": "バウンディングボックスのアノテーションをブラウザで — ZAE Labeler",
+      "description": "物体検出用のバウンディングボックスをブラウザで描き、COCO・YOLO・Pascal VOCで書き出せます。無料、インストール不要、隠れ・見切れなどのタグにも対応。",
+      "h1": "ブラウザでできるバウンディングボックス",
+      "lead": "ZAE Labelerは物体検出データセットを作る無料のバウンディングボックスツールです。画像上をドラッグしてボックスを描き、クラスを付けて、COCO、YOLO、Pascal VOCで書き出します。",
+      "steps": {
+        "h2": "バウンディングボックスの描き方",
+        "list": [
+          "ZAE Labelerでプロジェクトを作り、「バウンディングボックス」を選びます。",
+          "画像を追加し、車・人・信号のようにクラス名を入力します。",
+          "画像上をドラッグしてボックスを描きます。数字キー1–9でクラスを選びます（選択中のボックスのクラスも変わります）。",
+          "ハンドルや辺をドラッグしてサイズを変え、内側をドラッグして移動します。重なったボックスはもう一度タップすると下のボックスを選べます。",
+          "必要ならボックスに隠れ・見切れなどのタグを付け、書き出します。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "COCO・YOLO・Pascal VOCで書き出し",
+          "paragraphs": [
+            "ZAE Labelerはボックスを、COCO JSON、YOLO（画像ごとの.txt＋classes.txt）、Pascal VOC XML（Annotations/に画像ごとのファイル、ピクセル座標）、ボックスごとに1行のCSV、JSON Lines、Label Studio JSON、Hugging Faceデータセットで書き出します。複数の形式を選ぶと1つのZIPで受け取れます。"
+          ]
+        },
+        {
+          "h2": "モデルの予測から始める",
+          "paragraphs": [
+            "すでに検出モデルがあるなら、COCO、YOLO、Pascal VOC、Label Studio、CSV、JSONファイルで予測を読み込みましょう。ZAE Labelerが「AI提案」として表示するので、モデルが間違えたところだけ直せば済みます。自分のAPIキーでClaudeにボックスの下書きを任せることもできます。"
+          ]
+        },
+        {
+          "h2": "大きな画像や小さな画面でも快適",
+          "paragraphs": [
+            "マウスホイールやピンチで拡大し、ホイールを押したままドラッグするか2本指で移動し、Ctrl+Zで元に戻します。同じプロジェクトをパソコン、タブレット、スマートフォンで使えます。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "边界框",
+      "title": "在线边界框标注工具 — ZAE Labeler",
+      "description": "在浏览器中为目标检测绘制边界框，并导出 COCO、YOLO 或 Pascal VOC。免费、无需安装，还可为遮挡或截断的物体添加标签。",
+      "h1": "在浏览器中进行边界框标注",
+      "lead": "ZAE Labeler 是一款用于制作目标检测数据集的免费边界框工具。在图像上拖动即可画框，为它指定类别，然后导出为 COCO、YOLO 或 Pascal VOC。",
+      "steps": {
+        "h2": "如何绘制边界框",
+        "list": [
+          "在 ZAE Labeler 中创建项目并选择“边界框”。",
+          "添加图像，并输入类别名称，例如汽车、行人、红绿灯。",
+          "在图像上拖动画框。用数字键 1–9 选择类别（也会修改当前选中框的类别）。",
+          "拖动控制点或边调整大小，拖动框内部移动位置。框重叠时再点一次可选中下面的框。",
+          "需要时为框添加“遮挡”“截断”等标签，然后导出。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "导出为 COCO、YOLO 和 Pascal VOC",
+          "paragraphs": [
+            "ZAE Labeler 可将边界框导出为 COCO JSON、YOLO（每张图像一个 .txt，外加 classes.txt）、Pascal VOC XML（Annotations/ 中每张图像一个文件，像素坐标）、每个框一行的 CSV、JSON Lines、Label Studio JSON 和 Hugging Face 数据集。选择多种格式时打包成一个 ZIP。"
+          ]
+        },
+        {
+          "h2": "从模型预测开始",
+          "paragraphs": [
+            "如果已有检测模型，可以从 COCO、YOLO、Pascal VOC、Label Studio、CSV 或 JSON 文件导入它的预测。ZAE Labeler 会将其标记为“AI 建议”，你只需修正模型出错的地方。也可以用自己的 API 密钥让 Claude 生成边界框初稿。"
+          ]
+        },
+        {
+          "h2": "大图和小屏幕也好用",
+          "paragraphs": [
+            "用鼠标滚轮或双指缩放，按住滚轮拖动或用双指平移，按 Ctrl+Z 撤销。同一个项目可以在电脑、平板和手机上使用。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Cuadros delimitadores",
+      "title": "Herramienta de cuadros delimitadores online — ZAE Labeler",
+      "description": "Dibuja cuadros delimitadores para detección de objetos en el navegador y exporta a COCO, YOLO o Pascal VOC. Gratis, sin instalar y con etiquetas por cuadro.",
+      "h1": "Cuadros delimitadores en el navegador",
+      "lead": "ZAE Labeler es una herramienta gratuita de cuadros delimitadores para crear conjuntos de detección de objetos. Arrastra sobre la imagen para dibujar un cuadro, asígnale una clase y exporta a COCO, YOLO o Pascal VOC.",
+      "steps": {
+        "h2": "Cómo dibujar cuadros delimitadores",
+        "list": [
+          "Crea un proyecto en ZAE Labeler y elige «Cuadro delimitador».",
+          "Añade imágenes y escribe los nombres de las clases, como coche, persona, semáforo.",
+          "Arrastra sobre la imagen para dibujar un cuadro. Pulsa 1–9 para elegir la clase (también cambia la del cuadro seleccionado).",
+          "Arrastra un tirador o un borde para cambiar el tamaño y el interior para moverlo. Si hay cuadros superpuestos, toca otra vez para elegir el de abajo.",
+          "Si hace falta, añade etiquetas como oculto o cortado y exporta."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Exportar a COCO, YOLO y Pascal VOC",
+          "paragraphs": [
+            "ZAE Labeler exporta los cuadros a COCO JSON, YOLO (un .txt por imagen más classes.txt), Pascal VOC XML (un archivo por imagen en Annotations/, en píxeles), CSV con una fila por cuadro, JSON Lines, Label Studio JSON y conjuntos de Hugging Face. Si eliges varios formatos, los recibes en un solo ZIP."
+          ]
+        },
+        {
+          "h2": "Empieza con las predicciones de un modelo",
+          "paragraphs": [
+            "Si ya tienes un modelo de detección, importa sus predicciones desde COCO, YOLO, Pascal VOC, Label Studio, CSV o JSON. ZAE Labeler las marca como «Sugerencia de IA», así que solo corriges lo que el modelo falló. También puedes pedir a Claude un borrador de cuadros con tu propia clave de API."
+          ]
+        },
+        {
+          "h2": "Cómodo con imágenes grandes y pantallas pequeñas",
+          "paragraphs": [
+            "Amplía con la rueda del ratón o pellizcando, desplázate arrastrando con la rueda pulsada o con dos dedos, y deshaz con Ctrl+Z. El mismo proyecto funciona en ordenador, tableta y móvil."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "बाउंडिंग बॉक्स",
+      "title": "ऑनलाइन बाउंडिंग बॉक्स एनोटेशन टूल — ZAE Labeler",
+      "description": "ब्राउज़र में ऑब्जेक्ट डिटेक्शन के लिए बाउंडिंग बॉक्स बनाएँ और COCO, YOLO या Pascal VOC में निर्यात करें। मुफ़्त, बिना इंस्टॉल, छिपे या कटे ऑब्जेक्ट के टैग।",
+      "h1": "ब्राउज़र में बाउंडिंग बॉक्स",
+      "lead": "ZAE Labeler ऑब्जेक्ट डिटेक्शन डेटासेट बनाने के लिए मुफ़्त बाउंडिंग बॉक्स टूल है। इमेज पर खींचकर बॉक्स बनाएँ, उसे क्लास दें और COCO, YOLO या Pascal VOC में निर्यात करें।",
+      "steps": {
+        "h2": "बाउंडिंग बॉक्स कैसे बनाएँ",
+        "list": [
+          "ZAE Labeler में प्रोजेक्ट बनाएँ और «बाउंडिंग बॉक्स» चुनें।",
+          "इमेज जोड़ें और क्लास के नाम लिखें, जैसे कार, व्यक्ति, ट्रैफ़िक लाइट।",
+          "इमेज पर खींचकर बॉक्स बनाएँ। क्लास चुनने के लिए 1–9 दबाएँ (इससे चुने हुए बॉक्स की क्लास भी बदलती है)।",
+          "आकार बदलने के लिए हैंडल या किनारा खींचें और हिलाने के लिए अंदर से खींचें। बॉक्स एक-दूसरे पर हों तो नीचे वाला चुनने के लिए फिर से टैप करें।",
+          "ज़रूरत हो तो बॉक्स पर छिपा या कटा जैसे टैग लगाएँ और निर्यात करें।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "COCO, YOLO और Pascal VOC में निर्यात",
+          "paragraphs": [
+            "ZAE Labeler बॉक्स को COCO JSON, YOLO (हर इमेज के लिए एक .txt और classes.txt), Pascal VOC XML (Annotations/ में हर इमेज की एक फ़ाइल, पिक्सेल निर्देशांक), हर बॉक्स की एक पंक्ति वाले CSV, JSON Lines, Label Studio JSON और Hugging Face डेटासेट में निर्यात करता है। कई फ़ॉर्मैट चुनने पर वे एक ZIP में मिलते हैं।"
+          ]
+        },
+        {
+          "h2": "मॉडल के अनुमानों से शुरू करें",
+          "paragraphs": [
+            "अगर आपके पास पहले से डिटेक्शन मॉडल है, तो उसके अनुमान COCO, YOLO, Pascal VOC, Label Studio, CSV या JSON फ़ाइलों से आयात करें। ZAE Labeler उन्हें «AI सुझाव» के रूप में चिह्नित करता है, इसलिए आपको सिर्फ़ मॉडल की गलतियाँ सुधारनी होती हैं। आप अपनी API कुंजी से Claude से बॉक्स का ड्राफ़्ट भी बनवा सकते हैं।"
+          ]
+        },
+        {
+          "h2": "बड़ी इमेज और छोटी स्क्रीन पर भी आसान",
+          "paragraphs": [
+            "माउस व्हील या पिंच से ज़ूम करें, व्हील दबाकर खींचें या दो उँगलियों से खिसकाएँ, और Ctrl+Z से पूर्ववत करें। वही प्रोजेक्ट कंप्यूटर, टैबलेट और फ़ोन पर चलता है।"
+          ]
+        }
+      ]
     }
   }
 }

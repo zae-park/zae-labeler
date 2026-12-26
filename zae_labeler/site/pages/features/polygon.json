@@ -62,6 +62,130 @@
           ]
         }
       ]
+    },
+    "ja": {
+      "nav": "ポリゴン",
+      "title": "ポリゴンのアノテーションをブラウザで — ZAE Labeler",
+      "description": "インスタンスセグメンテーション用に物体の輪郭をポリゴンでなぞれます。COCOのポリゴンやYOLOのセグメンテーションラベルで書き出し。無料、インストール不要。",
+      "h1": "ブラウザでできるポリゴン",
+      "lead": "ZAE Labelerでは、インスタンスセグメンテーションのデータセット用に物体の輪郭を点で打ってなぞり、COCOのポリゴンやYOLOのセグメンテーションラベルとして書き出せます。",
+      "steps": {
+        "h2": "ポリゴンの描き方",
+        "list": [
+          "ZAE Labelerでプロジェクトを作り、「ポリゴン」を選んで画像とクラス名を追加します。",
+          "物体の周りをクリックして点を打ちます。",
+          "最初の点をクリックするかEnterを押して図形を閉じます。描いている途中の図形はEscで取り消します。",
+          "図形をクリックして選び、点をドラッグして動かします。数字キー1–9でクラスを選びます。",
+          "すべての物体をなぞったら書き出します。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "ポリゴンの書き出し形式",
+          "paragraphs": [
+            "ZAE Labelerはポリゴンを、COCO JSON（セグメンテーションポリゴンとバウンディングボックス）、YOLOセグメンテーション（画像ごとの.txt）、ポリゴンごとに1行のCSV、JSON Lines、Label Studio JSONで書き出します。"
+          ]
+        },
+        {
+          "h2": "ポリゴンとピクセルマスク、どちらを使う？",
+          "paragraphs": [
+            "ポリゴンは輪郭がはっきりしていて、物体ごとに分けたいときに向いています。空・道路・病変のように境界があいまいな領域は、ピクセルマスクを塗るほうがたいてい速いです。セグメンテーションマスクのページを見てください。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "多边形",
+      "title": "在线多边形标注工具 — ZAE Labeler",
+      "description": "在浏览器中用多边形勾勒物体轮廓，用于实例分割。可导出 COCO 多边形或 YOLO 分割标注。免费、无需安装。",
+      "h1": "在浏览器中进行多边形标注",
+      "lead": "ZAE Labeler 可以逐点勾勒物体轮廓，制作实例分割数据集，并导出为 COCO 多边形或 YOLO 分割标注。",
+      "steps": {
+        "h2": "如何绘制多边形",
+        "list": [
+          "在 ZAE Labeler 中创建项目，选择“多边形”，并添加图像和类别名称。",
+          "沿物体周围点击添加顶点。",
+          "点击第一个点或按 Enter 闭合形状。按 Esc 取消正在绘制的形状。",
+          "点击形状选中它，拖动顶点移动位置。用数字键 1–9 选择类别。",
+          "所有物体都勾勒完后导出。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "多边形的导出格式",
+          "paragraphs": [
+            "ZAE Labeler 可将多边形导出为 COCO JSON（分割多边形及其边界框）、YOLO 分割（每张图像一个 .txt）、每个多边形一行的 CSV、JSON Lines 和 Label Studio JSON。"
+          ]
+        },
+        {
+          "h2": "用多边形还是像素掩码？",
+          "paragraphs": [
+            "多边形最适合轮廓清晰、需要区分为独立实例的物体。对于天空、道路或病灶这类边界模糊或不规则的区域，涂像素掩码通常更快，详见分割掩码页面。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Polígonos",
+      "title": "Herramienta de anotación con polígonos online — ZAE Labeler",
+      "description": "Traza el contorno de objetos con polígonos en el navegador para segmentación de instancias. Exporta polígonos COCO o etiquetas de segmentación YOLO. Gratis.",
+      "h1": "Polígonos en el navegador",
+      "lead": "ZAE Labeler te permite trazar el contorno de los objetos punto a punto para conjuntos de segmentación de instancias y exportarlos como polígonos COCO o etiquetas de segmentación YOLO.",
+      "steps": {
+        "h2": "Cómo dibujar polígonos",
+        "list": [
+          "Crea un proyecto en ZAE Labeler, elige «Polígono» y añade imágenes y nombres de clase.",
+          "Haz clic alrededor del objeto para añadir puntos.",
+          "Haz clic en el primer punto o pulsa Intro para cerrar la forma. Esc cancela la forma que estás dibujando.",
+          "Haz clic en una forma para seleccionarla y arrastra sus puntos para moverlos. Pulsa 1–9 para elegir la clase.",
+          "Exporta cuando hayas trazado todos los objetos."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Formatos de exportación de polígonos",
+          "paragraphs": [
+            "ZAE Labeler exporta los polígonos a COCO JSON (polígonos de segmentación con su cuadro), segmentación YOLO (un .txt por imagen), CSV con una fila por polígono, JSON Lines y Label Studio JSON."
+          ]
+        },
+        {
+          "h2": "¿Polígonos o máscaras de píxeles?",
+          "paragraphs": [
+            "Los polígonos van mejor con objetos de contorno claro que quieres separar como instancias. Para zonas difusas o irregulares como el cielo, una carretera o una lesión, pintar una máscara de píxeles suele ser más rápido; consulta la página de máscaras de segmentación."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "पॉलीगॉन",
+      "title": "ऑनलाइन पॉलीगॉन एनोटेशन टूल — ZAE Labeler",
+      "description": "इंस्टेंस सेगमेंटेशन के लिए ब्राउज़र में पॉलीगॉन से ऑब्जेक्ट की रूपरेखा बनाएँ। COCO पॉलीगॉन या YOLO सेगमेंटेशन लेबल में निर्यात करें। मुफ़्त, बिना इंस्टॉल।",
+      "h1": "ब्राउज़र में पॉलीगॉन",
+      "lead": "ZAE Labeler में आप इंस्टेंस सेगमेंटेशन डेटासेट के लिए ऑब्जेक्ट की रूपरेखा बिंदु-दर-बिंदु बना सकते हैं और उन्हें COCO पॉलीगॉन या YOLO सेगमेंटेशन लेबल के रूप में निर्यात कर सकते हैं।",
+      "steps": {
+        "h2": "पॉलीगॉन कैसे बनाएँ",
+        "list": [
+          "ZAE Labeler में प्रोजेक्ट बनाएँ, «पॉलीगॉन» चुनें और इमेज व क्लास के नाम जोड़ें।",
+          "ऑब्जेक्ट के चारों ओर क्लिक करके बिंदु जोड़ें।",
+          "आकार बंद करने के लिए पहले बिंदु पर क्लिक करें या Enter दबाएँ। बनते हुए आकार को रद्द करने के लिए Esc दबाएँ।",
+          "आकार चुनने के लिए उस पर क्लिक करें और बिंदुओं को खींचकर हिलाएँ। क्लास चुनने के लिए 1–9 दबाएँ।",
+          "सभी ऑब्जेक्ट की रूपरेखा बनाने के बाद निर्यात करें।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "पॉलीगॉन के निर्यात फ़ॉर्मैट",
+          "paragraphs": [
+            "ZAE Labeler पॉलीगॉन को COCO JSON (सेगमेंटेशन पॉलीगॉन और उनका बाउंडिंग बॉक्स), YOLO सेगमेंटेशन (हर इमेज के लिए एक .txt), हर पॉलीगॉन की एक पंक्ति वाले CSV, JSON Lines और Label Studio JSON में निर्यात करता है।"
+          ]
+        },
+        {
+          "h2": "पॉलीगॉन या पिक्सेल मास्क?",
+          "paragraphs": [
+            "पॉलीगॉन साफ़ किनारों वाले उन ऑब्जेक्ट के लिए सबसे अच्छे हैं जिन्हें अलग-अलग इंस्टेंस के रूप में रखना हो। आसमान, सड़क या घाव जैसे धुँधले या टेढ़े-मेढ़े क्षेत्रों के लिए पिक्सेल मास्क रंगना आम तौर पर तेज़ होता है; सेगमेंटेशन मास्क पेज देखें।"
+          ]
+        }
+      ]
     }
   }
 }

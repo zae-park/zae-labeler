@@ -76,6 +76,158 @@
           ]
         }
       ]
+    },
+    "ja": {
+      "nav": "COCO JSON",
+      "title": "COCO JSONアノテーションをブラウザで書き出し — ZAE Labeler",
+      "description": "バウンディングボックス、ポリゴン、キーポイント、RLEセグメンテーションマスクをブラウザでCOCO JSONに書き出せます。ファイル構成、例、COCOの読み込み。",
+      "h1": "COCO JSONの書き出し",
+      "lead": "ZAE Labelerはバウンディングボックス、ポリゴン、キーポイント、セグメンテーションのプロジェクトのラベルを、COCO形式のファイル1つ（annotations_coco.json）に書き出します。COCOファイルを読み込み直すこともできます。",
+      "steps": {
+        "h2": "ZAE LabelerからCOCO JSONで書き出す方法",
+        "list": [
+          "ZAE Labelerでプロジェクトを開き、「ラベルを書き出す」を選びます。",
+          "COCO JSONにチェックを入れます。他の形式も一緒に選べ、複数の形式は1つのZIPで受け取れます。",
+          "オプションを選びます: ラベルのある項目だけ、承認済みの項目だけ、食い違いのある項目を除外、元のデータファイルを含める（data/フォルダに入ります）。",
+          "ファイルのプレビューを確認して「書き出す」を押します。ファイルはブラウザで作られ、どこにもアップロードされません。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "ファイルの中身",
+          "paragraphs": [
+            "ファイルにはCOCOの基本構成であるimages（id、file_name、width、height）、annotations、categoriesが入っています。カテゴリIDはプロジェクトのクラス順に1から始まります。",
+            "バウンディングボックスはピクセル単位の[x, y, 幅, 高さ]と面積、ポリゴンはバウンディングボックス付きのセグメンテーションポリゴン、キーポイントは[x, y, 可視性]の組（点の名前はカテゴリ内）、セグメンテーションマスクはRLEで保存されます。マークに付けたタグはattributesに残ります。"
+          ],
+          "code": "{\n  \"images\": [{\"id\": 1, \"file_name\": \"street_01.jpg\", \"width\": 1280, \"height\": 720}],\n  \"annotations\": [{\"id\": 1, \"image_id\": 1, \"category_id\": 2,\n                   \"bbox\": [412.5, 220.0, 96.0, 180.5], \"area\": 17328.0, \"iscrowd\": 0}],\n  \"categories\": [{\"id\": 1, \"name\": \"car\"}, {\"id\": 2, \"name\": \"person\"}]\n}"
+        },
+        {
+          "h2": "COCOで書き出せるプロジェクト",
+          "paragraphs": [
+            "バウンディングボックス、ポリゴン、キーポイント、セグメンテーション（2値・複数クラス）のプロジェクトです。分類と時系列のプロジェクトはCSVかJSON Linesを使います。"
+          ]
+        },
+        {
+          "h2": "COCOを読み込み直す",
+          "paragraphs": [
+            "レビュー画面でCOCOファイル（またはそれを含むZIP）からラベルを読み込みます。ZAE Labelerはファイル名で画像を照合し、ラベルを「AI提案」として表示するので、モデルの予測を学習データにする前に確認できます。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "COCO JSON",
+      "title": "在线导出 COCO JSON 标注 — ZAE Labeler",
+      "description": "在浏览器中把边界框、多边形、关键点和 RLE 分割掩码导出为 COCO JSON。介绍文件结构、示例以及如何重新导入 COCO。",
+      "h1": "导出 COCO JSON",
+      "lead": "ZAE Labeler 会把边界框、多边形、关键点和分割项目的标注写入一个 COCO 文件 annotations_coco.json，也可以重新读取 COCO 文件。",
+      "steps": {
+        "h2": "如何从 ZAE Labeler 导出 COCO JSON",
+        "list": [
+          "在 ZAE Labeler 中打开项目，选择“导出标注”。",
+          "勾选 COCO JSON。也可以同时勾选其他格式，多种格式会打包成一个 ZIP。",
+          "选择选项：仅已标注的项目、仅已批准的项目、排除有分歧的项目，以及是否包含原始数据文件（放在 data/ 文件夹中）。",
+          "查看文件预览后点击“导出”。文件在浏览器中生成，不会上传到任何地方。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "文件内容",
+          "paragraphs": [
+            "文件包含 COCO 常见的几个部分：images（id、file_name、width、height）、annotations 和 categories。类别 id 按项目类别顺序从 1 开始。",
+            "边界框保存为像素单位的 [x, y, 宽, 高] 及面积；多边形保存为带边界框的分割多边形；关键点保存为 [x, y, 可见性] 三元组，点名写在类别中；分割掩码保存为 RLE。添加到标记上的标签保存在 attributes 中。"
+          ],
+          "code": "{\n  \"images\": [{\"id\": 1, \"file_name\": \"street_01.jpg\", \"width\": 1280, \"height\": 720}],\n  \"annotations\": [{\"id\": 1, \"image_id\": 1, \"category_id\": 2,\n                   \"bbox\": [412.5, 220.0, 96.0, 180.5], \"area\": 17328.0, \"iscrowd\": 0}],\n  \"categories\": [{\"id\": 1, \"name\": \"car\"}, {\"id\": 2, \"name\": \"person\"}]\n}"
+        },
+        {
+          "h2": "哪些项目可以导出 COCO",
+          "paragraphs": [
+            "边界框、多边形、关键点和分割（二值或多类别）项目。分类和时间序列项目请使用 CSV 或 JSON Lines。"
+          ]
+        },
+        {
+          "h2": "重新导入 COCO",
+          "paragraphs": [
+            "在审核界面中从 COCO 文件（或包含它的 ZIP）导入标注。ZAE Labeler 按文件名匹配图像，并将标注标记为“AI 建议”，让你在模型预测成为训练数据之前先检查。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "COCO JSON",
+      "title": "Exportar anotaciones COCO JSON online — ZAE Labeler",
+      "description": "Exporta cuadros, polígonos, puntos clave y máscaras de segmentación RLE a COCO JSON en el navegador. Estructura, ejemplo y cómo volver a importar COCO.",
+      "h1": "Exportar a COCO JSON",
+      "lead": "ZAE Labeler escribe las anotaciones COCO en un solo archivo, annotations_coco.json, para proyectos de cuadros delimitadores, polígonos, puntos clave y segmentación. También puede volver a leer archivos COCO.",
+      "steps": {
+        "h2": "Cómo exportar a COCO JSON desde ZAE Labeler",
+        "list": [
+          "Abre tu proyecto en ZAE Labeler y elige «Exportar etiquetas».",
+          "Marca COCO JSON. Puedes marcar otros formatos a la vez; varios formatos se descargan en un solo ZIP.",
+          "Elige las opciones: solo elementos etiquetados, solo aprobados, excluir los que tienen desacuerdo e incluir o no los archivos de datos originales (van en una carpeta data/).",
+          "Revisa la vista previa de los archivos y pulsa «Exportar». Los archivos se crean en tu navegador y no se suben a ninguna parte."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Qué contiene el archivo",
+          "paragraphs": [
+            "El archivo tiene las secciones habituales de COCO: images (id, file_name, width, height), annotations y categories. Los id de categoría empiezan en 1, en el orden de las clases del proyecto.",
+            "Los cuadros son [x, y, ancho, alto] en píxeles con su área. Los polígonos se guardan como polígonos de segmentación con su cuadro, los puntos clave como tríos [x, y, visibilidad] con los nombres de los puntos en la categoría, y las máscaras como RLE. Las etiquetas que añadiste a una marca se conservan en attributes."
+          ],
+          "code": "{\n  \"images\": [{\"id\": 1, \"file_name\": \"street_01.jpg\", \"width\": 1280, \"height\": 720}],\n  \"annotations\": [{\"id\": 1, \"image_id\": 1, \"category_id\": 2,\n                   \"bbox\": [412.5, 220.0, 96.0, 180.5], \"area\": 17328.0, \"iscrowd\": 0}],\n  \"categories\": [{\"id\": 1, \"name\": \"car\"}, {\"id\": 2, \"name\": \"person\"}]\n}"
+        },
+        {
+          "h2": "Qué proyectos pueden exportar a COCO",
+          "paragraphs": [
+            "Proyectos de cuadros delimitadores, polígonos, puntos clave y segmentación (binaria o de varias clases). Los proyectos de clasificación y de series temporales usan CSV o JSON Lines."
+          ]
+        },
+        {
+          "h2": "Volver a importar COCO",
+          "paragraphs": [
+            "En la pantalla de revisión, importa etiquetas desde un archivo COCO (o un ZIP que lo contenga). ZAE Labeler empareja las imágenes por nombre de archivo y marca las etiquetas como «Sugerencia de IA», para que revises las predicciones del modelo antes de usarlas como datos de entrenamiento."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "COCO JSON",
+      "title": "ऑनलाइन COCO JSON एनोटेशन निर्यात — ZAE Labeler",
+      "description": "ब्राउज़र में बाउंडिंग बॉक्स, पॉलीगॉन, कीपॉइंट और RLE सेगमेंटेशन मास्क को COCO JSON में निर्यात करें। फ़ाइल संरचना, उदाहरण और COCO को फिर से आयात करना।",
+      "h1": "COCO JSON निर्यात",
+      "lead": "ZAE Labeler बाउंडिंग बॉक्स, पॉलीगॉन, कीपॉइंट और सेगमेंटेशन प्रोजेक्ट के COCO एनोटेशन एक फ़ाइल annotations_coco.json में लिखता है। यह COCO फ़ाइलें फिर से पढ़ भी सकता है।",
+      "steps": {
+        "h2": "ZAE Labeler से COCO JSON में निर्यात कैसे करें",
+        "list": [
+          "ZAE Labeler में अपना प्रोजेक्ट खोलें और «लेबल निर्यात करें» चुनें।",
+          "COCO JSON पर निशान लगाएँ। दूसरे फ़ॉर्मैट भी साथ में चुन सकते हैं; कई फ़ॉर्मैट एक ZIP में आते हैं।",
+          "विकल्प चुनें: सिर्फ़ लेबल वाले आइटम, सिर्फ़ मंज़ूर आइटम, असहमति वाले आइटम बाहर, और मूल डेटा फ़ाइलें शामिल करें या नहीं (वे data/ फ़ोल्डर में जाती हैं)।",
+          "फ़ाइलों की झलक देखें और «निर्यात करें» दबाएँ। फ़ाइलें आपके ब्राउज़र में बनती हैं और कहीं अपलोड नहीं होतीं।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "फ़ाइल में क्या होता है",
+          "paragraphs": [
+            "फ़ाइल में COCO के सामान्य हिस्से होते हैं: images (id, file_name, width, height), annotations और categories। कैटेगरी id प्रोजेक्ट की क्लास के क्रम में 1 से शुरू होती हैं।",
+            "बाउंडिंग बॉक्स पिक्सेल में [x, y, चौड़ाई, ऊँचाई] और क्षेत्रफल के साथ होते हैं। पॉलीगॉन बाउंडिंग बॉक्स सहित सेगमेंटेशन पॉलीगॉन के रूप में, कीपॉइंट [x, y, दृश्यता] के समूह के रूप में (बिंदुओं के नाम कैटेगरी में), और सेगमेंटेशन मास्क RLE के रूप में सेव होते हैं। निशान पर लगाए टैग attributes में रहते हैं।"
+          ],
+          "code": "{\n  \"images\": [{\"id\": 1, \"file_name\": \"street_01.jpg\", \"width\": 1280, \"height\": 720}],\n  \"annotations\": [{\"id\": 1, \"image_id\": 1, \"category_id\": 2,\n                   \"bbox\": [412.5, 220.0, 96.0, 180.5], \"area\": 17328.0, \"iscrowd\": 0}],\n  \"categories\": [{\"id\": 1, \"name\": \"car\"}, {\"id\": 2, \"name\": \"person\"}]\n}"
+        },
+        {
+          "h2": "कौन-से प्रोजेक्ट COCO में निर्यात कर सकते हैं",
+          "paragraphs": [
+            "बाउंडिंग बॉक्स, पॉलीगॉन, कीपॉइंट और सेगमेंटेशन (बाइनरी या कई क्लास) प्रोजेक्ट। वर्गीकरण और टाइम सीरीज़ प्रोजेक्ट CSV या JSON Lines इस्तेमाल करते हैं।"
+          ]
+        },
+        {
+          "h2": "COCO को फिर से आयात करें",
+          "paragraphs": [
+            "समीक्षा स्क्रीन पर COCO फ़ाइल (या उसे रखने वाले ZIP) से लेबल आयात करें। ZAE Labeler फ़ाइल नाम से इमेज मिलाता है और लेबल को «AI सुझाव» के रूप में चिह्नित करता है, ताकि आप मॉडल के अनुमानों को ट्रेनिंग डेटा बनाने से पहले जाँच सकें।"
+          ]
+        }
+      ]
     }
   }
 }
