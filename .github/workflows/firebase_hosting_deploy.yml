@@ -108,6 +108,16 @@ jobs:
         with:
           fetch-depth: 0
 
+      # 서버 기본 Xcode가 오래되면 Firebase 패키지(Swift 6.2 이상 필요)를 못 읽음 → 설치된 것 중 가장 새 Xcode
+      - name: Use the newest installed Xcode
+        if: runner.os == 'macOS'
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sed -E 's/.*Xcode_([0-9.]+)\.app/\1 &/' | sort -V | tail -1 | cut -d' ' -f2)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          swift --version
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.50.1'
