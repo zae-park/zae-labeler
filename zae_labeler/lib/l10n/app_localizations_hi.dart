@@ -4065,4 +4065,52 @@ class AppLocalizationsHi extends AppLocalizations {
   String askAi_error(String error) {
     return 'जवाब नहीं मिला: $error';
   }
+
+  @override
+  String get driveAuto_switch => 'अपने-आप बैकअप';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Drive कनेक्ट रहने पर नई फ़ाइलें तुरंत अपलोड होती हैं। दूसरे डिवाइस पर खोलने पर गायब फ़ाइलें डाउनलोड करने को कहा जाता है।';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Drive पर अपलोड हो रहा है $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Drive से डाउनलोड हो रहा है $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive सिंक नहीं हो सका।';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस डिवाइस पर $count फ़ाइलें नहीं हैं।',
+      one: 'इस डिवाइस पर 1 फ़ाइल नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Drive से डाउनलोड करें';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ाइलें अभी Drive पर नहीं हैं।',
+      one: '1 फ़ाइल अभी Drive पर नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => 'कनेक्ट करके अपलोड करें';
 }

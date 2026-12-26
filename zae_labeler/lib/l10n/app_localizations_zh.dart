@@ -3836,4 +3836,50 @@ class AppLocalizationsZh extends AppLocalizations {
   String askAi_error(String error) {
     return '没有收到回答: $error';
   }
+
+  @override
+  String get driveAuto_switch => '自动备份';
+
+  @override
+  String get driveAuto_switchHint =>
+      '连接 Drive 时，新文件会立即上传。在其他设备上打开时，会提示下载缺少的文件。';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return '正在上传到 Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return '正在从 Drive 下载 $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive 同步失败。';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本设备缺少 $count 个文件。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => '从 Drive 下载';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还有 $count 个文件未上传到 Drive。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => '连接并上传';
 }

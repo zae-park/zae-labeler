@@ -6775,6 +6775,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No answer: {error}'**
   String askAi_error(String error);
+
+  /// No description provided for @driveAuto_switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up automatically'**
+  String get driveAuto_switch;
+
+  /// No description provided for @driveAuto_switchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New files go to Drive while it\'s connected. Other devices offer to download what they\'re missing.'**
+  String get driveAuto_switchHint;
+
+  /// No description provided for @driveAuto_uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading to Drive {done}/{total}'**
+  String driveAuto_uploading(int done, int total);
+
+  /// No description provided for @driveAuto_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading from Drive {done}/{total}'**
+  String driveAuto_downloading(int done, int total);
+
+  /// No description provided for @driveAuto_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive sync failed.'**
+  String get driveAuto_failed;
+
+  /// No description provided for @driveAuto_missingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file isn\'t on this device.} other{{count} files aren\'t on this device.}}'**
+  String driveAuto_missingHere(int count);
+
+  /// No description provided for @driveAuto_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download from Drive'**
+  String get driveAuto_download;
+
+  /// No description provided for @driveAuto_notUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file isn\'t in Drive yet.} other{{count} files aren\'t in Drive yet.}}'**
+  String driveAuto_notUploaded(int count);
+
+  /// No description provided for @driveAuto_connectUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect and upload'**
+  String get driveAuto_connectUpload;
 }
 
 class _AppLocalizationsDelegate

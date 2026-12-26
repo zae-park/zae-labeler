@@ -1110,5 +1110,14 @@
     "askAi_errorNetwork": "Anthropic से कनेक्ट नहीं हो सका। इंटरनेट कनेक्शन जाँचें।",
     "askAi_errorBusy": "Anthropic व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।",
     "askAi_errorRefusal": "Claude ने इस सवाल का जवाब नहीं दिया। दूसरे तरीके से पूछें।",
-    "askAi_error": "जवाब नहीं मिला: {error}"
+    "askAi_error": "जवाब नहीं मिला: {error}",
+    "driveAuto_switch": "अपने-आप बैकअप",
+    "driveAuto_switchHint": "Drive कनेक्ट रहने पर नई फ़ाइलें तुरंत अपलोड होती हैं। दूसरे डिवाइस पर खोलने पर गायब फ़ाइलें डाउनलोड करने को कहा जाता है।",
+    "driveAuto_uploading": "Drive पर अपलोड हो रहा है {done}/{total}",
+    "driveAuto_downloading": "Drive से डाउनलोड हो रहा है {done}/{total}",
+    "driveAuto_failed": "Drive सिंक नहीं हो सका।",
+    "driveAuto_missingHere": "{count, plural, =1{इस डिवाइस पर 1 फ़ाइल नहीं है।} other{इस डिवाइस पर {count} फ़ाइलें नहीं हैं।}}",
+    "driveAuto_download": "Drive से डाउनलोड करें",
+    "driveAuto_notUploaded": "{count, plural, =1{1 फ़ाइल अभी Drive पर नहीं है।} other{{count} फ़ाइलें अभी Drive पर नहीं हैं।}}",
+    "driveAuto_connectUpload": "कनेक्ट करके अपलोड करें"
 }

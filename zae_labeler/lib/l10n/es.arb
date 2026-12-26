@@ -1110,5 +1110,14 @@
     "askAi_errorNetwork": "No se pudo conectar con Anthropic. Revisa tu conexión a internet.",
     "askAi_errorBusy": "Anthropic está ocupado. Inténtalo de nuevo en un momento.",
     "askAi_errorRefusal": "Claude no respondió a esta pregunta. Prueba a preguntarlo de otra forma.",
-    "askAi_error": "Sin respuesta: {error}"
+    "askAi_error": "Sin respuesta: {error}",
+    "driveAuto_switch": "Copia automática",
+    "driveAuto_switchHint": "Los archivos nuevos se suben a Drive mientras está conectado. En otros dispositivos se ofrece descargar lo que falta.",
+    "driveAuto_uploading": "Subiendo a Drive {done}/{total}",
+    "driveAuto_downloading": "Descargando de Drive {done}/{total}",
+    "driveAuto_failed": "Falló la sincronización con Drive.",
+    "driveAuto_missingHere": "{count, plural, =1{Falta 1 archivo en este dispositivo.} other{Faltan {count} archivos en este dispositivo.}}",
+    "driveAuto_download": "Descargar de Drive",
+    "driveAuto_notUploaded": "{count, plural, =1{1 archivo aún no está en Drive.} other{{count} archivos aún no están en Drive.}}",
+    "driveAuto_connectUpload": "Conectar y subir"
 }

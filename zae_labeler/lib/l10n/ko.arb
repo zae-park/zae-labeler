@@ -1128,5 +1128,14 @@
     "askAi_errorNetwork": "Anthropic에 연결하지 못했습니다. 인터넷 연결을 확인하세요.",
     "askAi_errorBusy": "Anthropic이 바쁩니다. 잠시 뒤 다시 시도하세요.",
     "askAi_errorRefusal": "Claude가 이 질문에는 답하지 않았습니다. 다르게 물어보세요.",
-    "askAi_error": "답을 받지 못했습니다: {error}"
+    "askAi_error": "답을 받지 못했습니다: {error}",
+    "driveAuto_switch": "자동 보관",
+    "driveAuto_switchHint": "Drive가 연결돼 있으면 새 파일을 바로 올려요. 다른 기기에서 열면 없는 파일을 받으라고 알려 드려요.",
+    "driveAuto_uploading": "Drive에 올리는 중 {done}/{total}",
+    "driveAuto_downloading": "Drive에서 받는 중 {done}/{total}",
+    "driveAuto_failed": "Drive 동기화에 실패했어요.",
+    "driveAuto_missingHere": "{count, plural, other{이 기기에 없는 파일이 {count}개 있어요.}}",
+    "driveAuto_download": "Drive에서 받기",
+    "driveAuto_notUploaded": "{count, plural, other{아직 Drive에 올리지 않은 파일이 {count}개 있어요.}}",
+    "driveAuto_connectUpload": "연결하고 올리기"
 }

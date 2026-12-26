@@ -1110,5 +1110,14 @@
     "askAi_errorNetwork": "无法连接 Anthropic。请检查网络连接。",
     "askAi_errorBusy": "Anthropic 繁忙。请稍后再试。",
     "askAi_errorRefusal": "Claude 没有回答这个问题。请换一种问法。",
-    "askAi_error": "没有收到回答: {error}"
+    "askAi_error": "没有收到回答: {error}",
+    "driveAuto_switch": "自动备份",
+    "driveAuto_switchHint": "连接 Drive 时，新文件会立即上传。在其他设备上打开时，会提示下载缺少的文件。",
+    "driveAuto_uploading": "正在上传到 Drive {done}/{total}",
+    "driveAuto_downloading": "正在从 Drive 下载 {done}/{total}",
+    "driveAuto_failed": "Drive 同步失败。",
+    "driveAuto_missingHere": "{count, plural, other{本设备缺少 {count} 个文件。}}",
+    "driveAuto_download": "从 Drive 下载",
+    "driveAuto_notUploaded": "{count, plural, other{还有 {count} 个文件未上传到 Drive。}}",
+    "driveAuto_connectUpload": "连接并上传"
 }

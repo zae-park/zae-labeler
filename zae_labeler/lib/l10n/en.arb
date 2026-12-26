@@ -2319,5 +2319,48 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "driveAuto_switch": "Back up automatically",
+    "driveAuto_switchHint": "New files go to Drive while it's connected. Other devices offer to download what they're missing.",
+    "driveAuto_uploading": "Uploading to Drive {done}/{total}",
+    "@driveAuto_uploading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_downloading": "Downloading from Drive {done}/{total}",
+    "@driveAuto_downloading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_failed": "Drive sync failed.",
+    "driveAuto_missingHere": "{count, plural, =1{1 file isn't on this device.} other{{count} files aren't on this device.}}",
+    "@driveAuto_missingHere": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_download": "Download from Drive",
+    "driveAuto_notUploaded": "{count, plural, =1{1 file isn't in Drive yet.} other{{count} files aren't in Drive yet.}}",
+    "@driveAuto_notUploaded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_connectUpload": "Connect and upload"
 }

@@ -1914,6 +1914,16 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String askAi_errorRefusal = keepWords(_i.askAi_errorRefusal);
   @override
+  late final String driveAuto_switch = keepWords(_i.driveAuto_switch);
+  @override
+  late final String driveAuto_switchHint = keepWords(_i.driveAuto_switchHint);
+  @override
+  late final String driveAuto_failed = keepWords(_i.driveAuto_failed);
+  @override
+  late final String driveAuto_download = keepWords(_i.driveAuto_download);
+  @override
+  late final String driveAuto_connectUpload = keepWords(_i.driveAuto_connectUpload);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2235,6 +2245,14 @@ class KeepWordsLocalizations extends AppLocalizations {
   String askAi_usedTools(String tools) => keepWords(_i.askAi_usedTools(tools));
   @override
   String askAi_error(String error) => keepWords(_i.askAi_error(error));
+  @override
+  String driveAuto_uploading(int done, int total) => keepWords(_i.driveAuto_uploading(done, total));
+  @override
+  String driveAuto_downloading(int done, int total) => keepWords(_i.driveAuto_downloading(done, total));
+  @override
+  String driveAuto_missingHere(int count) => keepWords(_i.driveAuto_missingHere(count));
+  @override
+  String driveAuto_notUploaded(int count) => keepWords(_i.driveAuto_notUploaded(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

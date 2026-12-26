@@ -1110,5 +1110,14 @@
     "askAi_errorNetwork": "Anthropic に接続できませんでした。インターネット接続を確認してください。",
     "askAi_errorBusy": "Anthropic が混み合っています。少し待ってからもう一度お試しください。",
     "askAi_errorRefusal": "Claude はこの質問に答えませんでした。別の聞き方を試してください。",
-    "askAi_error": "回答を受け取れませんでした: {error}"
+    "askAi_error": "回答を受け取れませんでした: {error}",
+    "driveAuto_switch": "自動で保管",
+    "driveAuto_switchHint": "Drive に接続中は新しいファイルをすぐにアップロードします。ほかの端末で開くと、足りないファイルのダウンロードを案内します。",
+    "driveAuto_uploading": "Drive にアップロード中 {done}/{total}",
+    "driveAuto_downloading": "Drive からダウンロード中 {done}/{total}",
+    "driveAuto_failed": "Drive の同期に失敗しました。",
+    "driveAuto_missingHere": "{count, plural, other{この端末にないファイルが {count} 件あります。}}",
+    "driveAuto_download": "Drive からダウンロード",
+    "driveAuto_notUploaded": "{count, plural, other{まだ Drive にないファイルが {count} 件あります。}}",
+    "driveAuto_connectUpload": "接続してアップロード"
 }

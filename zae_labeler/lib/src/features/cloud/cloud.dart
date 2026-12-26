@@ -16,3 +16,5 @@ export 'presentation/dispute_dialog.dart' show disputeMemberName, showDisputeDia
 export 'presentation/feature_requests_dialog.dart' show FeatureRequestList;
 export 'presentation/sync_ui.dart' show SyncSettingsSection, SyncStatusButton;
 export 'presentation/drive_backup_sheet.dart' show driveBackupAvailableProvider, showDriveBackupSheet;
+export 'application/drive_auto_backup.dart' show driveAutoBackupProvider;
+export 'presentation/drive_sync_banner.dart' show DriveSyncBanner;
