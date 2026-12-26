@@ -166,6 +166,9 @@ void main() {
       expect(find.textContaining('my work 4 (30 days)'), findsOneWidget);
       expect(find.textContaining('Personal'), findsNWidgets(2));
       expect(find.text('2 projects · 5 items'), findsOneWidget);
+      await tester.scrollUntilVisible(find.byKey(const Key('my-page-clear-device')), 200);
+      expect(tester.widget<OutlinedButton>(find.byKey(const Key('my-page-clear-device'))).onPressed, isNull, reason: '클라우드 사본이 없으면 비우기 못 함');
+      expect(find.text('Turn on cloud sync to use this, so nothing is lost.'), findsWidgets);
     });
   });
 }

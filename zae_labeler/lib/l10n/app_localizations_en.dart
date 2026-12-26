@@ -4200,4 +4200,33 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get myPage_deviceHint =>
       'Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.';
+
+  @override
+  String get myPage_persist => 'Ask the browser to keep this data';
+
+  @override
+  String get myPage_persistDenied =>
+      'The browser didn\'t allow it this time. It decides based on how often you use the site.';
+
+  @override
+  String get clearDevice_title => 'Clear this device';
+
+  @override
+  String get clearDevice_confirm =>
+      'First upload all changes, then remove this device\'s projects, labels and data files and download projects and labels again from the cloud. Data files not backed up to Google Drive will need to be picked again.';
+
+  @override
+  String get clearDevice_action => 'Clear';
+
+  @override
+  String get clearDevice_done =>
+      'Cleared this device and downloaded your projects again.';
+
+  @override
+  String get clearDevice_failed =>
+      'Couldn\'t upload your changes, so nothing was cleared.';
+
+  @override
+  String get clearDevice_hint =>
+      'Frees space. Projects and labels come back from the cloud.';
 }

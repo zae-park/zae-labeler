@@ -20,6 +20,9 @@ abstract class SessionHook {
 
   /// 이 기기 데이터를 지울 때 자기 기능의 기록을 지웁니다.
   Future<void> clearLocal(Ref ref) async {}
+
+  /// 로그인한 채로 이 기기를 비운 뒤(마이페이지): 필요하면 클라우드에서 다시 받습니다.
+  Future<void> afterClear(Ref ref) async {}
 }
 
 /// 등록된 훅 목록. 기본은 비어 있습니다.

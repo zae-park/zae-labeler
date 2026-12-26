@@ -103,6 +103,26 @@ Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
   if (context.mounted) Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
 }
 
+/// 로그인한 채로 이 기기를 비웁니다(먼저 모두 올리고, 클라우드에서 다시 받음). 확인을 받습니다.
+Future<void> confirmClearDevice(BuildContext context, WidgetRef ref) async {
+  final l = context.l10n;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(l.clearDevice_title),
+      content: Text(l.clearDevice_confirm),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
+        FilledButton(key: const Key('clear-device-ok'), onPressed: () => Navigator.pop(c, true), child: Text(l.clearDevice_action)),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  final done = await ref.read(sessionControllerProvider).clearDevice();
+  if (!context.mounted) return;
+  GlobalAlertManager.show(context, done ? l.clearDevice_done : l.clearDevice_failed, type: done ? AlertType.success : AlertType.error);
+}
+
 /// 계정 아바타: 로그인했으면 이름 첫 글자, 아니면 사람 아이콘.
 class AccountAvatar extends StatelessWidget {
   final AuthState auth;

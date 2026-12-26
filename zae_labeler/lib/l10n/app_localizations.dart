@@ -6967,6 +6967,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.'**
   String get myPage_deviceHint;
+
+  /// No description provided for @myPage_persist.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the browser to keep this data'**
+  String get myPage_persist;
+
+  /// No description provided for @myPage_persistDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser didn\'t allow it this time. It decides based on how often you use the site.'**
+  String get myPage_persistDenied;
+
+  /// No description provided for @clearDevice_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this device'**
+  String get clearDevice_title;
+
+  /// No description provided for @clearDevice_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'First upload all changes, then remove this device\'s projects, labels and data files and download projects and labels again from the cloud. Data files not backed up to Google Drive will need to be picked again.'**
+  String get clearDevice_confirm;
+
+  /// No description provided for @clearDevice_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearDevice_action;
+
+  /// No description provided for @clearDevice_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared this device and downloaded your projects again.'**
+  String get clearDevice_done;
+
+  /// No description provided for @clearDevice_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload your changes, so nothing was cleared.'**
+  String get clearDevice_failed;
+
+  /// No description provided for @clearDevice_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Frees space. Projects and labels come back from the cloud.'**
+  String get clearDevice_hint;
 }
 
 class _AppLocalizationsDelegate

@@ -101,6 +101,29 @@ void main() {
       expect(c.read(syncTrackerProvider).deleted, isEmpty, reason: '다음 동기화가 클라우드에서 지우지 않도록');
     });
 
+    test('이 기기 비우기: 로그인은 그대로, 올린 뒤 지우고 클라우드에서 프로젝트·라벨을 다시 받는다', () async {
+      final remote = MemoryCloudSyncRemote();
+      final c = await setup(remote: remote);
+
+      expect(await c.read(sessionControllerProvider).clearDevice(), isTrue);
+
+      expect(auth.signOutCalls, 0);
+      expect(remote.projects.keys, ['p1']);
+      expect(local.projects.map((p) => p.id), ['p1'], reason: '클라우드에서 다시 받음');
+      expect(local.stored('p1', 'd0'), isNotNull, reason: '라벨도 다시 받음');
+      expect(files.data, isEmpty, reason: '데이터 파일은 지워짐');
+    });
+
+    test('이 기기 비우기: 올리지 못하거나 동기화가 꺼져 있으면 지우지 않는다', () async {
+      final c = await setup(remote: _OfflineRemote());
+      expect(await c.read(sessionControllerProvider).clearDevice(), isFalse);
+      expect(local.projects, hasLength(1));
+      final off = await setup(syncOn: false);
+      expect(await off.read(sessionControllerProvider).clearDevice(), isFalse);
+      expect(local.projects, hasLength(1));
+      expect(files.data, isNotEmpty);
+    });
+
     test('올리지 못하면 로그아웃도, 지우기도 하지 않는다', () async {
       final c = await setup(remote: _OfflineRemote());
       final r = await c.read(sessionControllerProvider).signOut(clearLocal: true);

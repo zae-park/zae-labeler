@@ -4244,4 +4244,33 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get myPage_deviceHint =>
       'Los archivos de datos (imágenes, texto, etc.) solo están en este dispositivo salvo que los guardes en Google Drive.';
+
+  @override
+  String get myPage_persist => 'Pedir al navegador que conserve los datos';
+
+  @override
+  String get myPage_persistDenied =>
+      'El navegador no lo permitió esta vez. Lo decide según la frecuencia de uso del sitio.';
+
+  @override
+  String get clearDevice_title => 'Vaciar este dispositivo';
+
+  @override
+  String get clearDevice_confirm =>
+      'Primero se suben todos los cambios; luego se borran los proyectos, etiquetas y archivos de datos de este dispositivo y se vuelven a descargar proyectos y etiquetas de la nube. Los archivos de datos sin copia en Google Drive tendrán que elegirse de nuevo.';
+
+  @override
+  String get clearDevice_action => 'Vaciar';
+
+  @override
+  String get clearDevice_done =>
+      'Se vació este dispositivo y se volvieron a descargar tus proyectos.';
+
+  @override
+  String get clearDevice_failed =>
+      'No se pudieron subir los cambios, así que no se borró nada.';
+
+  @override
+  String get clearDevice_hint =>
+      'Libera espacio. Los proyectos y etiquetas vuelven desde la nube.';
 }

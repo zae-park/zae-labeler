@@ -100,6 +100,22 @@ class SessionController {
     return SignOutResult.signedOutAndCleared;
   }
 
+  /// 로그인은 그대로 두고 이 기기를 비웁니다: 먼저 모두 올리고, 성공했을 때만 지운 뒤 클라우드에서 다시 받습니다.
+  /// 데이터 파일은 클라우드에 없으므로(Drive에 보관하지 않았다면) 다시 골라야 합니다. 올리기에 실패하면 false.
+  Future<bool> clearDevice() async {
+    if (!canClearOnSignOut) return false;
+    var ok = true;
+    for (final h in _hooks) {
+      ok = await h.backUp(ref) && ok;
+    }
+    if (!ok || ref.read(syncTrackerProvider).hasPending) return false;
+    await clearLocalWorkspace();
+    for (final h in _hooks) {
+      await h.afterClear(ref);
+    }
+    return true;
+  }
+
   /// 이 기기의 프로젝트·라벨·데이터 파일·동기화 기록을 지웁니다. 클라우드에는 손대지 않습니다
   /// (변경 기록 없이 로컬 저장소를 직접 지우므로 다음 동기화가 클라우드에서 지우지 않습니다).
   Future<void> clearLocalWorkspace() async {
