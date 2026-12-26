@@ -4113,4 +4113,91 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get driveAuto_connectUpload => 'Connect and upload';
+
+  @override
+  String get myPage_title => 'My page';
+
+  @override
+  String get myPage_work => 'My work';
+
+  @override
+  String get myPage_noWork => 'No work recorded on this device yet.';
+
+  @override
+  String get myPage_last7 => 'last 7 days';
+
+  @override
+  String get myPage_last30 => 'last 30 days';
+
+  @override
+  String get myPage_activeDays => 'active days (30 days)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return 'Last 30 days: labels $labels · reviews $reviews · AI and agent $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return 'Last worked $when';
+  }
+
+  @override
+  String get myPage_workHint =>
+      'Counted from the work history kept on this device.';
+
+  @override
+  String get myPage_twoWeeksAgo => '2 weeks ago';
+
+  @override
+  String get myPage_today => 'Today';
+
+  @override
+  String myPage_projects(int count) {
+    return 'My projects ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => 'No projects yet.';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get myPage_personal => 'Personal';
+
+  @override
+  String get myPage_shared => 'Shared';
+
+  @override
+  String myPage_myWork(int count) {
+    return 'my work $count (30 days)';
+  }
+
+  @override
+  String get myPage_device => 'This device';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '$projects projects · $items items';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return '$used used of $quota available in this browser';
+  }
+
+  @override
+  String get myPage_persisted =>
+      'The browser keeps this data even when space runs low.';
+
+  @override
+  String get myPage_notPersisted =>
+      'The browser may delete this data when space runs low. Turn on cloud sync to keep a copy.';
+
+  @override
+  String get myPage_deviceHint =>
+      'Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.';
 }

@@ -127,17 +127,20 @@ class AccountAvatar extends StatelessWidget {
   }
 }
 
-enum _AccountAction { signOut, requests, settings, help }
+enum _AccountAction { myPage, signOut, requests, settings, help }
 
 /// 앱바 오른쪽 계정 메뉴: 로그인 상태, 로그인/로그아웃, 설정, 도움말.
 class AccountMenuButton extends ConsumerWidget {
   final VoidCallback onOpenSettings;
   final VoidCallback onShowHelp;
 
+  /// 마이페이지 열기(없으면 메뉴에 넣지 않음)
+  final VoidCallback? onOpenMyPage;
+
   /// 좁은 화면: 로그인 버튼을 아이콘만으로 줄입니다.
   final bool compact;
 
-  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp, this.compact = false});
+  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp, this.onOpenMyPage, this.compact = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -155,6 +158,8 @@ class AccountMenuButton extends ConsumerWidget {
       ),
       onSelected: (action) async {
         switch (action) {
+          case _AccountAction.myPage:
+            onOpenMyPage?.call();
           case _AccountAction.signOut:
             await confirmSignOut(context, ref);
           case _AccountAction.requests:
@@ -176,6 +181,12 @@ class AccountMenuButton extends ConsumerWidget {
           ),
         ),
         const PopupMenuDivider(),
+        if (onOpenMyPage != null)
+          PopupMenuItem(
+            key: const Key('account-my-page'),
+            value: _AccountAction.myPage,
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.person_outline_rounded), title: Text(l.myPage_title)),
+          ),
         // 로그인 전에는 앱바의 로그인 버튼을 씁니다.
         if (auth.isSignedIn)
           PopupMenuItem(

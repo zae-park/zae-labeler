@@ -4113,4 +4113,91 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get driveAuto_connectUpload => 'कनेक्ट करके अपलोड करें';
+
+  @override
+  String get myPage_title => 'मेरा पेज';
+
+  @override
+  String get myPage_work => 'मेरा काम';
+
+  @override
+  String get myPage_noWork => 'इस डिवाइस पर अभी कोई काम दर्ज नहीं है।';
+
+  @override
+  String get myPage_last7 => 'पिछले 7 दिन';
+
+  @override
+  String get myPage_last30 => 'पिछले 30 दिन';
+
+  @override
+  String get myPage_activeDays => 'काम वाले दिन (30 दिन)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return 'पिछले 30 दिन: लेबल $labels · रिव्यू $reviews · AI और एजेंट $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return 'आख़िरी काम $when';
+  }
+
+  @override
+  String get myPage_workHint =>
+      'इस डिवाइस पर रखे काम के इतिहास से गिना जाता है।';
+
+  @override
+  String get myPage_twoWeeksAgo => '2 हफ़्ते पहले';
+
+  @override
+  String get myPage_today => 'आज';
+
+  @override
+  String myPage_projects(int count) {
+    return 'मेरे प्रोजेक्ट ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => 'अभी कोई प्रोजेक्ट नहीं है।';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total पूरे';
+  }
+
+  @override
+  String get myPage_personal => 'निजी';
+
+  @override
+  String get myPage_shared => 'साझा';
+
+  @override
+  String myPage_myWork(int count) {
+    return 'मेरा काम $count (30 दिन)';
+  }
+
+  @override
+  String get myPage_device => 'यह डिवाइस';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '$projects प्रोजेक्ट · $items आइटम';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return 'इस ब्राउज़र में $quota में से $used इस्तेमाल';
+  }
+
+  @override
+  String get myPage_persisted =>
+      'जगह कम होने पर भी ब्राउज़र यह डेटा नहीं मिटाएगा।';
+
+  @override
+  String get myPage_notPersisted =>
+      'जगह कम होने पर ब्राउज़र यह डेटा मिटा सकता है। कॉपी रखने के लिए क्लाउड सिंक चालू करें।';
+
+  @override
+  String get myPage_deviceHint =>
+      'डेटा फ़ाइलें (इमेज, टेक्स्ट आदि) Google Drive में बैकअप न करने पर सिर्फ़ इस डिवाइस पर रहती हैं।';
 }

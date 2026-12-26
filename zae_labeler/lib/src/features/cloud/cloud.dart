@@ -11,7 +11,7 @@ export 'domain/shared_project.dart' show SharedRole;
 export 'application/cloud_sync_engine.dart' show CloudSyncEngine;
 export 'application/cloud_sync_provider.dart' show cloudSyncProvider, trySyncNotifier;
 export 'presentation/collab_setup_sheet.dart' show formatBytes, showCollabSetupSheet;
-export 'presentation/collab_sheet.dart' show showCollabSheet, showJoinDialog;
+export 'presentation/collab_sheet.dart' show roleLabel, showCollabSheet, showJoinDialog;
 export 'presentation/dispute_dialog.dart' show disputeMemberName, showDisputeDialog;
 export 'presentation/feature_requests_dialog.dart' show FeatureRequestList;
 export 'presentation/sync_ui.dart' show SyncSettingsSection, SyncStatusButton;

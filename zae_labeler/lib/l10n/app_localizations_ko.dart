@@ -3939,4 +3939,89 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get driveAuto_connectUpload => '연결하고 올리기';
+
+  @override
+  String get myPage_title => '마이페이지';
+
+  @override
+  String get myPage_work => '내 작업';
+
+  @override
+  String get myPage_noWork => '이 기기에 기록된 작업이 아직 없어요.';
+
+  @override
+  String get myPage_last7 => '최근 7일';
+
+  @override
+  String get myPage_last30 => '최근 30일';
+
+  @override
+  String get myPage_activeDays => '작업한 날(30일)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return '최근 30일: 라벨 $labels · 검수 $reviews · AI·에이전트 $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return '마지막 작업 $when';
+  }
+
+  @override
+  String get myPage_workHint => '이 기기에 남은 작업 이력으로 셉니다.';
+
+  @override
+  String get myPage_twoWeeksAgo => '2주 전';
+
+  @override
+  String get myPage_today => '오늘';
+
+  @override
+  String myPage_projects(int count) {
+    return '내 프로젝트 ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => '아직 프로젝트가 없어요.';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total 완료';
+  }
+
+  @override
+  String get myPage_personal => '개인';
+
+  @override
+  String get myPage_shared => '공동 작업';
+
+  @override
+  String myPage_myWork(int count) {
+    return '내 작업 $count건(30일)';
+  }
+
+  @override
+  String get myPage_device => '이 기기';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '프로젝트 $projects개 · 항목 $items개';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return '이 브라우저에서 $quota 중 $used 사용';
+  }
+
+  @override
+  String get myPage_persisted => '공간이 부족해도 브라우저가 이 데이터를 지우지 않아요.';
+
+  @override
+  String get myPage_notPersisted =>
+      '공간이 부족하면 브라우저가 이 데이터를 지울 수 있어요. 클라우드 동기화를 켜 두면 사본이 남아요.';
+
+  @override
+  String get myPage_deviceHint =>
+      '데이터 파일(이미지·텍스트 등)은 Google Drive에 보관하지 않으면 이 기기에만 있어요.';
 }
