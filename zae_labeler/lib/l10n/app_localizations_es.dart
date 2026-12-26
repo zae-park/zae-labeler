@@ -4018,4 +4018,52 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_sampleProject => 'Objetos en la vía';
+
+  @override
+  String get driveAuto_switch => 'Copia automática';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Los archivos nuevos se suben a Drive mientras está conectado. En otros dispositivos se ofrece descargar lo que falta.';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Subiendo a Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Descargando de Drive $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Falló la sincronización con Drive.';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faltan $count archivos en este dispositivo.',
+      one: 'Falta 1 archivo en este dispositivo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Descargar de Drive';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count archivos aún no están en Drive.',
+      one: '1 archivo aún no está en Drive.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => 'Conectar y subir';
 }

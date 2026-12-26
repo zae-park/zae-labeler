@@ -1084,5 +1084,14 @@
     "guide_cb3_b": "El propietario sube los datos a su Google Drive y los miembros los descargan. Quien ya tenga los archivos puede vincularlos directamente.",
     "guide_cb4_t": "Resuelve desacuerdos",
     "guide_cb4_b": "Cuando dos personas etiquetan el mismo elemento de forma distinta, pasa a «Pendiente de revisión». El propietario o un revisor elige cuál conservar en la pantalla de revisión.",
-    "guide_sampleProject": "Objetos en la vía"
+    "guide_sampleProject": "Objetos en la vía",
+    "driveAuto_switch": "Copia automática",
+    "driveAuto_switchHint": "Los archivos nuevos se suben a Drive mientras está conectado. En otros dispositivos se ofrece descargar lo que falta.",
+    "driveAuto_uploading": "Subiendo a Drive {done}/{total}",
+    "driveAuto_downloading": "Descargando de Drive {done}/{total}",
+    "driveAuto_failed": "Falló la sincronización con Drive.",
+    "driveAuto_missingHere": "{count, plural, =1{Falta 1 archivo en este dispositivo.} other{Faltan {count} archivos en este dispositivo.}}",
+    "driveAuto_download": "Descargar de Drive",
+    "driveAuto_notUploaded": "{count, plural, =1{1 archivo aún no está en Drive.} other{{count} archivos aún no están en Drive.}}",
+    "driveAuto_connectUpload": "Conectar y subir"
 }

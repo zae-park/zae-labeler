@@ -1084,5 +1084,14 @@
     "guide_cb3_b": "मालिक डेटा अपने Google Drive पर अपलोड करता है और सदस्य डाउनलोड करते हैं। जिन सदस्यों के पास पहले से फ़ाइलें हैं वे सीधे जोड़ सकते हैं।",
     "guide_cb4_t": "असहमति सुलझाएँ",
     "guide_cb4_b": "जब दो लोग एक ही आइटम को अलग लेबल करते हैं तो वह \"समीक्षा बाकी\" में जाता है। मालिक या समीक्षक समीक्षा स्क्रीन पर चुनता है कि कौन सा रखना है।",
-    "guide_sampleProject": "सड़क की वस्तुएँ"
+    "guide_sampleProject": "सड़क की वस्तुएँ",
+    "driveAuto_switch": "अपने-आप बैकअप",
+    "driveAuto_switchHint": "Drive कनेक्ट रहने पर नई फ़ाइलें तुरंत अपलोड होती हैं। दूसरे डिवाइस पर खोलने पर गायब फ़ाइलें डाउनलोड करने को कहा जाता है।",
+    "driveAuto_uploading": "Drive पर अपलोड हो रहा है {done}/{total}",
+    "driveAuto_downloading": "Drive से डाउनलोड हो रहा है {done}/{total}",
+    "driveAuto_failed": "Drive सिंक नहीं हो सका।",
+    "driveAuto_missingHere": "{count, plural, =1{इस डिवाइस पर 1 फ़ाइल नहीं है।} other{इस डिवाइस पर {count} फ़ाइलें नहीं हैं।}}",
+    "driveAuto_download": "Drive से डाउनलोड करें",
+    "driveAuto_notUploaded": "{count, plural, =1{1 फ़ाइल अभी Drive पर नहीं है।} other{{count} फ़ाइलें अभी Drive पर नहीं हैं।}}",
+    "driveAuto_connectUpload": "कनेक्ट करके अपलोड करें"
 }

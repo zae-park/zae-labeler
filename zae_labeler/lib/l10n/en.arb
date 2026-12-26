@@ -2272,5 +2272,48 @@
     "guide_cb3_b": "The owner uploads data to their own Google Drive and members download it. Members who already have the files can link them directly.",
     "guide_cb4_t": "Settle disagreements",
     "guide_cb4_b": "When two people label the same item differently it goes to “Awaiting review”. The owner or a reviewer picks which one to keep on the review screen.",
-    "guide_sampleProject": "Road objects"
+    "guide_sampleProject": "Road objects",
+    "driveAuto_switch": "Back up automatically",
+    "driveAuto_switchHint": "New files go to Drive while it's connected. Other devices offer to download what they're missing.",
+    "driveAuto_uploading": "Uploading to Drive {done}/{total}",
+    "@driveAuto_uploading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_downloading": "Downloading from Drive {done}/{total}",
+    "@driveAuto_downloading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_failed": "Drive sync failed.",
+    "driveAuto_missingHere": "{count, plural, =1{1 file isn't on this device.} other{{count} files aren't on this device.}}",
+    "@driveAuto_missingHere": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_download": "Download from Drive",
+    "driveAuto_notUploaded": "{count, plural, =1{1 file isn't in Drive yet.} other{{count} files aren't in Drive yet.}}",
+    "@driveAuto_notUploaded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_connectUpload": "Connect and upload"
 }

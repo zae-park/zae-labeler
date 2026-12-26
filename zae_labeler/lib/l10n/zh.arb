@@ -1084,5 +1084,14 @@
     "guide_cb3_b": "所有者将数据上传到自己的 Google 云端硬盘，成员下载即可。已有相同文件的成员可直接关联。",
     "guide_cb4_t": "裁定分歧",
     "guide_cb4_b": "两人对同一项标注不同时会进入“等待审核”。由所有者或审核员在审核页面选择保留哪一个。",
-    "guide_sampleProject": "道路目标检测"
+    "guide_sampleProject": "道路目标检测",
+    "driveAuto_switch": "自动备份",
+    "driveAuto_switchHint": "连接 Drive 时，新文件会立即上传。在其他设备上打开时，会提示下载缺少的文件。",
+    "driveAuto_uploading": "正在上传到 Drive {done}/{total}",
+    "driveAuto_downloading": "正在从 Drive 下载 {done}/{total}",
+    "driveAuto_failed": "Drive 同步失败。",
+    "driveAuto_missingHere": "{count, plural, other{本设备缺少 {count} 个文件。}}",
+    "driveAuto_download": "从 Drive 下载",
+    "driveAuto_notUploaded": "{count, plural, other{还有 {count} 个文件未上传到 Drive。}}",
+    "driveAuto_connectUpload": "连接并上传"
 }

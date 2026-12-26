@@ -1084,5 +1084,14 @@
     "guide_cb3_b": "所有者がデータを自分の Google ドライブにアップロードし、メンバーがダウンロードします。同じファイルを持つメンバーは直接つなげます。",
     "guide_cb4_t": "意見の相違を決める",
     "guide_cb4_b": "2人が同じ項目に違うラベルを付けると「レビュー待ち」になります。所有者かレビュアーがレビュー画面で残す方を選びます。",
-    "guide_sampleProject": "道路の物体検出"
+    "guide_sampleProject": "道路の物体検出",
+    "driveAuto_switch": "自動で保管",
+    "driveAuto_switchHint": "Drive に接続中は新しいファイルをすぐにアップロードします。ほかの端末で開くと、足りないファイルのダウンロードを案内します。",
+    "driveAuto_uploading": "Drive にアップロード中 {done}/{total}",
+    "driveAuto_downloading": "Drive からダウンロード中 {done}/{total}",
+    "driveAuto_failed": "Drive の同期に失敗しました。",
+    "driveAuto_missingHere": "{count, plural, other{この端末にないファイルが {count} 件あります。}}",
+    "driveAuto_download": "Drive からダウンロード",
+    "driveAuto_notUploaded": "{count, plural, other{まだ Drive にないファイルが {count} 件あります。}}",
+    "driveAuto_connectUpload": "接続してアップロード"
 }

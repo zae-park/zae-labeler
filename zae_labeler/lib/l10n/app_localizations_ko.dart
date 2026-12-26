@@ -3808,4 +3808,50 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_sampleProject => '도로 객체 탐지';
+
+  @override
+  String get driveAuto_switch => '자동 보관';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Drive가 연결돼 있으면 새 파일을 바로 올려요. 다른 기기에서 열면 없는 파일을 받으라고 알려 드려요.';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Drive에 올리는 중 $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Drive에서 받는 중 $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive 동기화에 실패했어요.';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 기기에 없는 파일이 $count개 있어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Drive에서 받기';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '아직 Drive에 올리지 않은 파일이 $count개 있어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => '연결하고 올리기';
 }

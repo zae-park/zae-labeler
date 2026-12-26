@@ -3976,4 +3976,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_sampleProject => 'Road objects';
+
+  @override
+  String get driveAuto_switch => 'Back up automatically';
+
+  @override
+  String get driveAuto_switchHint =>
+      'New files go to Drive while it\'s connected. Other devices offer to download what they\'re missing.';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Uploading to Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Downloading from Drive $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive sync failed.';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files aren\'t on this device.',
+      one: '1 file isn\'t on this device.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Download from Drive';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files aren\'t in Drive yet.',
+      one: '1 file isn\'t in Drive yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => 'Connect and upload';
 }

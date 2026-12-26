@@ -3832,4 +3832,50 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_sampleProject => '道路の物体検出';
+
+  @override
+  String get driveAuto_switch => '自動で保管';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Drive に接続中は新しいファイルをすぐにアップロードします。ほかの端末で開くと、足りないファイルのダウンロードを案内します。';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Drive にアップロード中 $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Drive からダウンロード中 $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive の同期に失敗しました。';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'この端末にないファイルが $count 件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Drive からダウンロード';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'まだ Drive にないファイルが $count 件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => '接続してアップロード';
 }
