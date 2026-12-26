@@ -2892,6 +2892,26 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get timeSpan_zoomIn => 'Acercar';
+
+  @override
+  String get timeSpan_zoomOut => 'Alejar';
+
+  @override
+  String get timeSpan_zoomFit => 'Ver toda la serie';
+
+  @override
+  String get timeSpan_zoomHintDesktop =>
+      'Rueda: zoom · Mayús+rueda, desplazamiento lateral o arrastrar con la rueda: mover · pellizcar en el trackpad';
+
+  @override
+  String get timeSpan_zoomHintTouch => 'Dos dedos: zoom y mover';
+
+  @override
+  String get timeSpan_overview =>
+      'Serie completa — arrastra para mover la vista';
+
+  @override
   String get tags_title => 'Etiquetas extra';
 
   @override

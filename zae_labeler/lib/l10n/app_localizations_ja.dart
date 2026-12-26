@@ -2759,6 +2759,25 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get timeSpan_zoomIn => '拡大';
+
+  @override
+  String get timeSpan_zoomOut => '縮小';
+
+  @override
+  String get timeSpan_zoomFit => '全体を表示';
+
+  @override
+  String get timeSpan_zoomHintDesktop =>
+      'ホイール: 拡大・縮小 · Shift+ホイール、横スクロール、ホイールドラッグ: 移動 · トラックパッドはピンチ';
+
+  @override
+  String get timeSpan_zoomHintTouch => '2本指: 拡大・移動';
+
+  @override
+  String get timeSpan_overview => '系列全体 — ドラッグで表示位置を移動';
+
+  @override
   String get tags_title => 'タグ';
 
   @override

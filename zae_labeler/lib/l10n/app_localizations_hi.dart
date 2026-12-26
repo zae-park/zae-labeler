@@ -2862,6 +2862,25 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get timeSpan_zoomIn => 'ज़ूम इन';
+
+  @override
+  String get timeSpan_zoomOut => 'ज़ूम आउट';
+
+  @override
+  String get timeSpan_zoomFit => 'पूरी सीरीज़ दिखाएँ';
+
+  @override
+  String get timeSpan_zoomHintDesktop =>
+      'व्हील: ज़ूम · Shift+व्हील, साइड स्क्रॉल या व्हील दबाकर खींचें: खिसकाएँ · ट्रैकपैड पर पिंच करें';
+
+  @override
+  String get timeSpan_zoomHintTouch => 'दो उंगलियाँ: ज़ूम और खिसकाना';
+
+  @override
+  String get timeSpan_overview => 'पूरी सीरीज़ — दृश्य खिसकाने के लिए खींचें';
+
+  @override
   String get tags_title => 'टैग';
 
   @override
