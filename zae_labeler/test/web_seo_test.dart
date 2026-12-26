@@ -31,7 +31,8 @@ void main() {
     expect(File('web/og.png').existsSync(), isTrue);
   });
 
-  test('index.html: 검색엔진 소유 인증 태그(네이버)', () {
+  test('index.html: 검색엔진 소유 인증 태그(Google·네이버)', () {
+    expect(_meta(html, 'name', 'google-site-verification'), matches(RegExp(r'^[A-Za-z0-9_-]{43}$')));
     expect(_meta(html, 'name', 'naver-site-verification'), matches(RegExp(r'^[0-9a-f]{40}$')));
   });
 
