@@ -1340,6 +1340,18 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String timeSpan_clearConfirm = keepWords(_i.timeSpan_clearConfirm);
   @override
+  late final String timeSpan_zoomIn = keepWords(_i.timeSpan_zoomIn);
+  @override
+  late final String timeSpan_zoomOut = keepWords(_i.timeSpan_zoomOut);
+  @override
+  late final String timeSpan_zoomFit = keepWords(_i.timeSpan_zoomFit);
+  @override
+  late final String timeSpan_zoomHintDesktop = keepWords(_i.timeSpan_zoomHintDesktop);
+  @override
+  late final String timeSpan_zoomHintTouch = keepWords(_i.timeSpan_zoomHintTouch);
+  @override
+  late final String timeSpan_overview = keepWords(_i.timeSpan_overview);
+  @override
   late final String tags_title = keepWords(_i.tags_title);
   @override
   late final String tags_selectMark = keepWords(_i.tags_selectMark);

@@ -2709,6 +2709,25 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get timeSpan_zoomIn => '放大';
+
+  @override
+  String get timeSpan_zoomOut => '缩小';
+
+  @override
+  String get timeSpan_zoomFit => '显示全部';
+
+  @override
+  String get timeSpan_zoomHintDesktop =>
+      '滚轮：缩放 · Shift+滚轮、横向滚动或按住滚轮拖动：移动 · 触控板双指捏合';
+
+  @override
+  String get timeSpan_zoomHintTouch => '双指：缩放和移动';
+
+  @override
+  String get timeSpan_overview => '完整序列 — 拖动以移动视图';
+
+  @override
   String get tags_title => '标签';
 
   @override

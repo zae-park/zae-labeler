@@ -1670,6 +1670,12 @@
             }
         }
     },
+    "timeSpan_zoomIn": "Zoom in",
+    "timeSpan_zoomOut": "Zoom out",
+    "timeSpan_zoomFit": "Show whole series",
+    "timeSpan_zoomHintDesktop": "Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad",
+    "timeSpan_zoomHintTouch": "Two fingers: zoom and move",
+    "timeSpan_overview": "Whole series — drag to move the view",
     "tags_title": "Tags",
     "tags_selectMark": "Tags — select a mark to tag it",
     "tags_sectionTitle": "Tags (optional)",

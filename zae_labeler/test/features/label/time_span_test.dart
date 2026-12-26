@@ -7,6 +7,7 @@ import 'package:archive/archive.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +26,7 @@ import 'package:zae_labeler/src/features/label/application/export/label_exporter
 import 'package:zae_labeler/src/features/label/application/labeling_providers.dart';
 import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
 import 'package:zae_labeler/src/features/label/presentation/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/label/presentation/pages/sub_pages/time_span_labeling_page.dart';
 import 'package:zae_labeler/src/features/label/application/label_use_cases.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/labeling_data_manager.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/time_span_labeling_view_model.dart';
@@ -331,6 +333,116 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.delete);
       await tester.pumpAndSettle();
       expect(vm.spans, isEmpty);
+    });
+
+    Future<(TimeSpanLabelingViewModel, Finder)> pumpPage(WidgetTester tester) async {
+      tester.view.physicalSize = const Size(1400, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({});
+      final prefs = await SharedPreferences.getInstance();
+      final container = ProviderContainer(
+        overrides: [
+          storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
+          localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+          sharedPreferencesProvider.overrideWithValue(prefs),
+        ],
+      );
+      addTearDown(container.dispose);
+      final project = _project();
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            locale: const Locale('en'),
+            localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: LabelingPage(project: project),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return (container.read(labelingViewModelProvider(project)).requireValue as TimeSpanLabelingViewModel, find.byKey(const Key('time-span-chart')));
+    }
+
+    testWidgets('휠로 커서 위치를 고정한 채 확대하고, 확대한 화면에서 끈 구간은 보이는 범위 기준', (tester) async {
+      final (vm, chart) = await pumpPage(tester);
+      final state = tester.state<TimeSpanChartState>(find.byType(TimeSpanChart));
+      expect(state.zoomed, isFalse);
+      expect(find.byKey(const Key('time-overview')), findsNothing);
+
+      final box = tester.getRect(chart);
+      final focal = Offset(box.left + box.width * 0.5, box.center.dy);
+      // 커서 아래 샘플(50)이 그대로 남도록 확대
+      final pointer = TestPointer(1, PointerDeviceKind.mouse);
+      pointer.hover(focal);
+      for (var i = 0; i < 3; i++) {
+        await tester.sendEventToBinding(pointer.scroll(const Offset(0, -300)));
+      }
+      await tester.pumpAndSettle();
+      expect(state.zoomed, isTrue);
+      expect(state.viewLength, lessThan(60));
+      final mid = state.viewStart + state.viewLength / 2;
+      expect(mid, closeTo(50, 1), reason: '커서 위치 고정');
+      expect(find.byKey(const Key('time-overview')), findsOneWidget);
+
+      // 확대한 상태에서 왼쪽 1/4 → 3/4를 끌면 보이는 범위의 그 위치로 구간이 생김
+      final box2 = tester.getRect(chart);
+      final a = state.viewStart + state.viewLength * 0.25, b = state.viewStart + state.viewLength * 0.75;
+      await tester.timedDragFrom(Offset(box2.left + box2.width * 0.25, box2.center.dy), Offset(box2.width * 0.5, 0), const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(vm.spans.single.start, closeTo(a, 2));
+      expect(vm.spans.single.end, closeTo(b, 2));
+
+      // 가로 스크롤은 이동(확대 정도는 그대로)
+      final len = state.viewLength, start = state.viewStart;
+      await tester.sendEventToBinding(pointer.scroll(const Offset(200, 0)));
+      await tester.pumpAndSettle();
+      expect(state.viewLength, len);
+      expect(state.viewStart, greaterThan(start));
+
+      // 전체 띠를 누르면 그 위치로, 전체 보기 단추로 처음 상태
+      final ov = tester.getRect(find.byKey(const Key('time-overview')));
+      await tester.tapAt(Offset(ov.left + ov.width * 0.3, ov.center.dy));
+      await tester.pumpAndSettle();
+      expect(state.viewStart + state.viewLength / 2, closeTo(30, 1.5));
+      await tester.tap(find.byKey(const Key('time-zoom-fit')));
+      await tester.pumpAndSettle();
+      expect(state.zoomed, isFalse);
+      expect(find.byKey(const Key('time-overview')), findsNothing);
+    });
+
+    testWidgets('단추로 확대·축소, 최대 확대는 20개 샘플', (tester) async {
+      await pumpPage(tester);
+      final state = tester.state<TimeSpanChartState>(find.byType(TimeSpanChart));
+      for (var i = 0; i < 6; i++) {
+        await tester.tap(find.byKey(const Key('time-zoom-in')));
+        await tester.pumpAndSettle();
+      }
+      expect(state.viewLength, TimeSpanChart.minVisibleSamples);
+      await tester.tap(find.byKey(const Key('time-zoom-out')));
+      await tester.pumpAndSettle();
+      expect(state.viewLength, 40);
+    });
+
+    testWidgets('두 손가락 터치는 구간을 만들지 않고 확대·이동', (tester) async {
+      final (vm, chart) = await pumpPage(tester);
+      final state = tester.state<TimeSpanChartState>(find.byType(TimeSpanChart));
+      final box = tester.getRect(chart);
+      final c = box.center;
+      final g1 = await tester.startGesture(c - const Offset(40, 0), kind: PointerDeviceKind.touch, pointer: 11);
+      final g2 = await tester.startGesture(c + const Offset(40, 0), kind: PointerDeviceKind.touch, pointer: 12);
+      for (var i = 1; i <= 10; i++) {
+        await g1.moveTo(c - Offset(40.0 + i * 16, 0));
+        await g2.moveTo(c + Offset(40.0 + i * 16, 0));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await g1.up();
+      await g2.up();
+      await tester.pumpAndSettle();
+      expect(vm.spans, isEmpty, reason: '오므리기·벌리기로 구간이 생기면 안 됨');
+      expect(state.zoomed, isTrue);
+      expect(state.viewLength, closeTo(100 * 80 / 400, 3), reason: '손가락 간격 80 → 400px: 5배 확대');
     });
   });
 }
