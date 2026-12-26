@@ -27,7 +27,7 @@ void main() {
   tearDownAll(() => out.deleteSync(recursive: true));
 
   test('앱 안 사용법 자료(assets/help/how_to.json)가 site/pages와 같다', () {
-    final checkedIn = File('assets/help/how_to.json').readAsStringSync();
+    final checkedIn = File('assets/help/how_to.json').readAsStringSync().replaceAll('\r\n', '\n'); // Windows 체크아웃은 CRLF
     expect(checkedIn, renderHowTo(loadPages(Directory.current)), reason: 'site/pages를 고쳤으면 dart run tool/gen_how_to.dart');
   });
 
