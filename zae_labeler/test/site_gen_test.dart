@@ -206,4 +206,60 @@ void main() {
       }
     });
   });
+
+  group('GEO 마무리: llms.txt·IndexNow', () {
+    late List<ContentPage> pages;
+    setUpAll(() => pages = loadPages(Directory.current));
+
+    test('llms.txt: 제목·요약·모든 영어 페이지 링크·다른 언어·전문 링크', () {
+      final s = File('${out.path}/llms.txt').readAsStringSync();
+      expect(s, startsWith('# ZAE Labeler\n\n> ${copy['en']!.description}\n'));
+      for (final p in pages) {
+        expect(s, contains('](${p.url('en')}): '), reason: p.slug);
+      }
+      for (final l in siteLanguages.where((l) => l.code != 'en')) {
+        expect(s, contains('](${l.url})'), reason: l.code);
+      }
+      expect(s, contains('${siteUrl}llms-full.txt'));
+      final version = appVersion(Directory.current)!;
+      expect(version, matches(RegExp(r'^\d+\.\d+\.\d+$')));
+      expect(s, contains('Latest version: $version'));
+      // 개인정보가 들어갈 자리가 없어야 함(메일 주소 형태 금지)
+      expect(RegExp(r'[\w.+-]+@[\w-]+\.[\w.]+').hasMatch(s), isFalse);
+    });
+
+    test('llms-full.txt: 페이지마다 제목·출처·본문(FAQ 답, 단계, 예시 코드, 비교표)', () {
+      final s = File('${out.path}/llms-full.txt').readAsStringSync();
+      for (final p in pages) {
+        final c = p.copy('en');
+        expect(s, contains('## ${c['h1']}\n\nSource: ${p.url('en')}\n'), reason: p.slug);
+        for (final it in (c['items'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+          expect(s, contains('### ${it['q']}\n\n${it['a']}'), reason: '${p.slug} FAQ');
+        }
+        if (c['steps'] case final Map<String, dynamic> st) {
+          expect(s, contains('1. ${(st['list'] as List).first}'), reason: '${p.slug} 단계');
+        }
+      }
+      expect(s, contains('```\n{\n  "images"'), reason: 'COCO 예시 코드');
+      expect(s, contains('| --- | --- |'), reason: '비교표');
+      expect(s, isNot(contains('{checked}')));
+      expect(RegExp(r'[\w.+-]+@[\w-]+\.[\w.]+').hasMatch(s), isFalse);
+    });
+
+    test('IndexNow: 키 파일과 보낼 본문', () {
+      expect(indexNowKey, matches(RegExp(r'^[0-9a-f]{32}$')));
+      expect(File('${out.path}/$indexNowKey.txt').readAsStringSync(), indexNowKey);
+      final urls = sitemapLocs(File('${out.path}/sitemap.xml').readAsStringSync());
+      final body = indexNowPayload(urls);
+      expect(body['host'], 'zae-labeler.web.app');
+      expect(body['keyLocation'], '$siteUrl$indexNowKey.txt');
+      expect(body['urlList'], urls);
+      expect(urls, hasLength(lessThanOrEqualTo(10000)), reason: 'IndexNow 한 번에 최대 10,000개');
+      expect(urls.every((u) => u.startsWith(siteUrl)), isTrue, reason: '같은 호스트만');
+    });
+
+    test('robots.txt가 llms.txt를 알림', () {
+      expect(File('web/robots.txt').readAsStringSync(), contains('${siteUrl}llms.txt'));
+    });
+  });
 }

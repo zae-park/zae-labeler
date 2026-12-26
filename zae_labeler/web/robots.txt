@@ -18,3 +18,5 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://zae-labeler.web.app/sitemap.xml
+
+# AI용 요약: https://zae-labeler.web.app/llms.txt (전문: /llms-full.txt)

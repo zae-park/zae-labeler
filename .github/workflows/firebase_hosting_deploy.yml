@@ -80,6 +80,12 @@ jobs:
         env:
           FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
 
+      # 바뀐 주소를 검색엔진(Bing·Naver 등)에 알림. 실패해도 배포는 계속.
+      - name: IndexNow (SEO)
+        continue-on-error: true
+        run: dart run tool/indexnow.dart
+        working-directory: ./zae_labeler
+
       - name: Create/ensure GitHub Release (empty)
         env:
           GITHUB_TOKEN: ${{ github.token }}

@@ -538,6 +538,147 @@ String renderSitemap([List<ContentPage> pages = const []]) {
 }
 
 /// [root](앱 폴더)의 문구로 [out]에 페이지와 sitemap을 씁니다. 쓴 파일 경로(out 기준)를 돌려줍니다.
+/// IndexNow 키. 공개되는 값이며 `/<키>.txt`로 함께 올라가 사이트 소유를 증명합니다.
+const indexNowKey = 'c5d321abd7d972c7fe0e509c919d3ba2';
+
+/// IndexNow에 보낼 본문(바뀐 주소 목록). 받은 검색엔진(Bing·Naver 등)이 서로 공유합니다.
+Map<String, Object> indexNowPayload(List<String> urls) => {
+  'host': Uri.parse(siteUrl).host,
+  'key': indexNowKey,
+  'keyLocation': '$siteUrl$indexNowKey.txt',
+  'urlList': urls,
+};
+
+/// sitemap.xml의 `<loc>` 주소들.
+List<String> sitemapLocs(String xml) => [for (final m in RegExp(r'<loc>([^<]+)</loc>').allMatches(xml)) m.group(1)!];
+
+String _mdCell(String s) => s.replaceAll('|', r'\|').replaceAll('\n', ' ');
+
+/// llms.txt(https://llmstxt.org): AI가 읽기 좋은 사이트 요약과 페이지 목록(영어).
+String renderLlms(SiteCopy en, List<ContentPage> pages, {String? version}) {
+  final b = StringBuffer()
+    ..writeln('# ZAE Labeler')
+    ..writeln()
+    ..writeln('> ${en.description}')
+    ..writeln();
+  for (final f in en.facts) {
+    b
+      ..writeln(f)
+      ..writeln();
+  }
+  b
+    ..writeln('- App: $siteUrl')
+    ..writeln('- Source code (MIT license): https://github.com/zae-park/zae-labeler')
+    ..writeln('- Desktop builds: https://github.com/zae-park/zae-labeler/releases');
+  if (version != null) b.writeln('- Latest version: $version');
+  b
+    ..writeln('- Full text of the pages below: ${siteUrl}llms-full.txt')
+    ..writeln();
+  for (final top in pages.where((p) => p.parent == null)) {
+    b
+      ..writeln('## ${top.nav('en')}')
+      ..writeln()
+      ..writeln('- [${top.copy('en')['h1']}](${top.url('en')}): ${top.copy('en')['description']}');
+    for (final child in pages.where((p) => p.parent == top.slug)) {
+      b.writeln('- [${child.copy('en')['h1']}](${child.url('en')}): ${child.copy('en')['description']}');
+    }
+    b.writeln();
+  }
+  b
+    ..writeln('## Other languages')
+    ..writeln();
+  for (final l in siteLanguages.where((l) => l.code != 'en')) {
+    b.writeln('- [${l.nativeName}](${l.url})');
+  }
+  return b.toString();
+}
+
+/// llms-full.txt: 모든 콘텐츠 페이지의 영어 본문을 마크다운 한 파일로.
+String renderLlmsFull(SiteCopy en, List<ContentPage> pages, {String? version}) {
+  final b = StringBuffer()
+    ..writeln('# ZAE Labeler')
+    ..writeln()
+    ..writeln('> ${en.description}')
+    ..writeln();
+  for (final f in en.facts) {
+    b
+      ..writeln(f)
+      ..writeln();
+  }
+  b.writeln('App: $siteUrl · Source code (MIT): https://github.com/zae-park/zae-labeler${version == null ? '' : ' · Latest version: $version'}');
+  for (final p in pages) {
+    final c = p.copy('en');
+    b
+      ..writeln()
+      ..writeln('---')
+      ..writeln()
+      ..writeln('## ${c['h1']}')
+      ..writeln()
+      ..writeln('Source: ${p.url('en')}')
+      ..writeln()
+      ..writeln(c['lead']);
+    if (c['steps'] case final Map<String, dynamic> st) {
+      b
+        ..writeln()
+        ..writeln('### ${st['h2']}')
+        ..writeln();
+      final list = (st['list'] as List).cast<String>();
+      for (var i = 0; i < list.length; i++) {
+        b.writeln('${i + 1}. ${list[i]}');
+      }
+    }
+    for (final sec in (c['sections'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+      b
+        ..writeln()
+        ..writeln('### ${sec['h2']}');
+      for (final para in (sec['paragraphs'] as List).cast<String>()) {
+        b
+          ..writeln()
+          ..writeln(para);
+      }
+      if (sec['code'] case final String code) {
+        b
+          ..writeln()
+          ..writeln('```')
+          ..writeln(code)
+          ..writeln('```');
+      }
+    }
+    if (c['table'] case final Map<String, dynamic> t) {
+      final cols = (t['columns'] as List).cast<String>();
+      b
+        ..writeln()
+        ..writeln('### ${t['caption']}')
+        ..writeln()
+        ..writeln('| ${cols.map(_mdCell).join(' | ')} |')
+        ..writeln('|${' --- |' * cols.length}');
+      for (final row in (t['rows'] as List).cast<List>()) {
+        b.writeln('| ${row.cast<String>().map(_mdCell).join(' | ')} |');
+      }
+    }
+    for (final it in (c['items'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+      b
+        ..writeln()
+        ..writeln('### ${it['q']}')
+        ..writeln()
+        ..writeln(it['a']);
+    }
+    if (c['note'] case final String note) {
+      b
+        ..writeln()
+        ..writeln(note.replaceAll('{checked}', p.checked ?? ''));
+    }
+  }
+  return b.toString();
+}
+
+/// pubspec.yaml의 버전(빌드 번호 제외).
+String? appVersion(Directory root) {
+  final f = File('${root.path}/pubspec.yaml');
+  if (!f.existsSync()) return null;
+  return RegExp(r'^version:\s*([0-9][^+\s]*)', multiLine: true).firstMatch(f.readAsStringSync())?.group(1);
+}
+
 List<String> generateSite(Directory root, Directory out) {
   final copy = loadCopy(root);
   final pages = loadPages(root);
@@ -559,6 +700,10 @@ List<String> generateSite(Directory root, Directory out) {
     }
   }
   write('sitemap.xml', renderSitemap(pages));
+  final version = appVersion(root);
+  write('llms.txt', renderLlms(copy['en']!, pages, version: version));
+  write('llms-full.txt', renderLlmsFull(copy['en']!, pages, version: version));
+  write('$indexNowKey.txt', indexNowKey);
   return written;
 }
 
