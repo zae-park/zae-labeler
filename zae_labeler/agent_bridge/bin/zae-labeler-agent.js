@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 /** 이 브릿지가 할 수 있는 일(탭이 보고 버튼을 보여 줌) */
 const FEATURES = ['relay', 'setup', 'remove'];
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
@@ -88,13 +88,20 @@ const TOOLS = [
     title: 'List items',
     description:
       'List items (data files; pairs for cross classification) of a project with their current label and review state. ' +
-      'filter: "unlabeled" (default), "all", "needs_fix" (marked for fixing by a reviewer, with a note), "ai_suggested" (your labels waiting for review) ' +
-      'or "corrected" (AI labels a person corrected — compare them with what you would have labeled to avoid repeating mistakes).',
+      'filter: "unlabeled" (default), "all", "labeled_with_problems", "not_reviewed" (labeled, no review mark yet), "approved", ' +
+      '"needs_fix" (marked for fixing by a reviewer, with a note), "ai_suggested" (AI labels waiting for review), ' +
+      '"corrected" (AI labels a person corrected — compare them with what you would have labeled to avoid repeating mistakes) ' +
+      'or "disputed" (team projects: members labeled the item differently and a reviewer has not settled it). ' +
+      'class: only items that use this class.',
     inputSchema: {
       type: 'object',
       properties: {
         project_id: { type: 'string' },
-        filter: { type: 'string', enum: ['unlabeled', 'all', 'needs_fix', 'ai_suggested', 'corrected'] },
+        filter: {
+          type: 'string',
+          enum: ['unlabeled', 'all', 'labeled_with_problems', 'not_reviewed', 'approved', 'needs_fix', 'ai_suggested', 'corrected', 'disputed'],
+        },
+        class: { type: 'string', description: 'Only items with this class (one of the project classes).' },
         offset: { type: 'integer', minimum: 0 },
         limit: { type: 'integer', minimum: 1, maximum: 200 },
       },
@@ -113,6 +120,47 @@ const TOOLS = [
       type: 'object',
       properties: { project_id: { type: 'string' }, item_id: { type: 'string' } },
       required: ['project_id', 'item_id'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'project_status',
+    title: 'Project status',
+    description:
+      'Answer "where does this project stand?": progress, review state, how many items each class has (with unused and rare classes), ' +
+      'AI draft acceptance, team disputes, changes in the last 7 days, and a list of next_steps. Read only.',
+    inputSchema: {
+      type: 'object',
+      properties: { project_id: { type: 'string' } },
+      required: ['project_id'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'get_quality',
+    title: 'Team quality',
+    description:
+      'Quality numbers for a shared (team) project: per member labels, approval rate, needs-fix count, reviews given, disputes and agreement, ' +
+      'assigned items done, plus double-labeling agreement and Cohen\'s kappa with how to read them. Read only.',
+    inputSchema: {
+      type: 'object',
+      properties: { project_id: { type: 'string' } },
+      required: ['project_id'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'recent_activity',
+    title: 'Recent activity',
+    description:
+      'What changed recently in a project (history kept on this device): totals by day, by person and by kind of change, and the latest changes. Read only.',
+    inputSchema: {
+      type: 'object',
+      properties: { project_id: { type: 'string' }, days: { type: 'integer', minimum: 1, maximum: 31, description: 'How many days back (default 7).' } },
+      required: ['project_id'],
       additionalProperties: false,
     },
     annotations: { readOnlyHint: true },
@@ -170,6 +218,8 @@ const INSTRUCTIONS =
   'Use only the project\'s classes, skip items you are unsure about instead of guessing, and never change labels a person approved. ' +
   'Labels you save are AI suggestions a person reviews. When done, report how many you saved and skipped (and why). ' +
   'The "label_project" and "fix_flagged" prompts contain the full workflow. ' +
+  'To answer questions about a project (progress, what to do next, class balance, team quality, recent work) use project_status, get_quality and recent_activity; ' +
+  'the "project_status" and "review_disputes" prompts show how. These read only and never change labels. ' +
   'If a tool says the browser tab is not connected, ask the user to open zae-labeler and turn on "Connect this tab" on the "Connect an AI agent" page.';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -178,8 +228,9 @@ const INSTRUCTIONS =
 
 const SKILL_NAME = 'zae-labeler';
 const SKILL_DESCRIPTION =
-  'Label data in the zae-labeler web app through its MCP tools (list_projects, get_project, list_items, get_item, set_label, set_labels). ' +
-  'Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler.';
+  'Label data in the zae-labeler web app and answer questions about its projects through its MCP tools ' +
+  '(list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, set_label, set_labels). ' +
+  'Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler, or asks about a project\'s progress, quality or next steps.';
 
 const GUIDE = `# Labeling data in zae-labeler
 
@@ -225,6 +276,21 @@ If \`get_project\` shows \`ai_drafts.corrected_by_person\` above 0, first call \
 
 \`list_items\` with \`filter: "needs_fix"\` returns items a reviewer sent back, with a note. Read the note, look at the item again, and save a corrected label. If the note asks for something the classes cannot express, skip the item and report it.
 
+## Answering questions about a project
+
+When the user asks how a project is going, what to do next, which classes are short, how the team is doing or what changed, answer from the tools instead of guessing. These tools only read; do not save labels while answering unless the user asks.
+
+- \`project_status\`: progress, review state, items per class (\`unused_classes\`, \`rare_classes\`), AI draft acceptance, team disputes, changes in the last 7 days and \`next_steps\`.
+- \`get_quality\` (team projects): per member labels, approval rate, disputes and agreement; double-labeling agreement and Cohen's kappa.
+- \`recent_activity\`: changes by day, person and kind.
+- \`list_items\` with a \`filter\` (for example \`"disputed"\`, \`"needs_fix"\`, \`"not_reviewed"\`) and/or \`class\` to list the items behind a number.
+
+Answer in the user's language. Lead with the answer in one or two sentences, then the few numbers that support it, then up to three concrete next steps (which filter to open, which class needs more examples). Explain numbers in plain words: say "3 of 4 checks agreed" rather than only "0.75", and explain kappa with its meaning. Use member names as the tools give them and do not guess who someone is.
+
+## Reviewing disputes
+
+\`list_items\` with \`filter: "disputed"\` returns team items that members labeled differently. For each one, \`get_item\` and look at the data, then say which label you think is right and why in one line. Do not save labels for disputed items yourself: a reviewer settles them in the app ("Review & stats" page). Group items with the same kind of disagreement and suggest a rule that would prevent it (for example a clearer class description).
+
 ## When you finish
 
 Tell the user how many labels you saved, how many items you skipped and why (group similar reasons), and any classes that seemed ambiguous. Suggest reviewing the AI suggestions on the project's "Review & stats" page in zae-labeler.
@@ -250,16 +316,34 @@ const PROMPTS = [
     description: 'Correct the items a reviewer marked "needs fix", using their notes.',
     arguments: [{ name: 'project', description: 'Project name or id (leave empty to choose from the list)', required: false }],
   },
+  {
+    name: 'project_status',
+    title: 'Project status and next steps',
+    description: 'Summarize where a zae-labeler project stands and what to do next (read only).',
+    arguments: [{ name: 'project', description: 'Project name or id (leave empty to choose from the list)', required: false }],
+  },
+  {
+    name: 'review_disputes',
+    title: 'Review disputes',
+    description: 'Go through team items with conflicting labels and items sent back for fixing, and suggest how to settle each (read only).',
+    arguments: [{ name: 'project', description: 'Project name or id (leave empty to choose from the list)', required: false }],
+  },
 ];
 
 function promptMessages(name, args) {
   args = args || {};
   const project = typeof args.project === 'string' && args.project.trim() ? `the project "${args.project.trim()}"` : 'a project (ask me which one if it is not obvious)';
   const count = Number.parseInt(args.count, 10);
-  const task =
-    name === 'fix_flagged'
-      ? `Fix the items a reviewer marked "needs_fix" in ${project}, using each reviewer note.`
-      : `Label ${Number.isFinite(count) && count > 0 ? `up to ${count}` : 'all'} unlabeled items in ${project}.`;
+  const tasks = {
+    fix_flagged: `Fix the items a reviewer marked "needs_fix" in ${project}, using each reviewer note.`,
+    project_status:
+      `Tell me where ${project} stands: call project_status (and get_quality if it is a team project, recent_activity if I ask about recent work). ` +
+      'Start with a one-sentence answer, then the key numbers, then up to three next steps. Do not change any labels.',
+    review_disputes:
+      `Help me review ${project}: list the items with filter "disputed" (team projects) and "needs_fix", look at each, and suggest which label is right and why. ` +
+      'Group similar disagreements and suggest a rule that would prevent them. Do not save labels; I settle them in the app.',
+  };
+  const task = tasks[name] || `Label ${Number.isFinite(count) && count > 0 ? `up to ${count}` : 'all'} unlabeled items in ${project}.`;
   return [{ role: 'user', content: { type: 'text', text: `${task}\n\nFollow this guide:\n\n${GUIDE}` } }];
 }
 

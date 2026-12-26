@@ -101,7 +101,7 @@ class ClaudeLabeler {
         final out = parseResponse(utf8.decode(res.bodyBytes));
         return toCodecJson(project, out, files);
       }
-      final err = _errorOf(res);
+      final err = errorOf(res);
       final retry = err.kind == ClaudeErrorKind.rateLimit || err.kind == ClaudeErrorKind.overloaded;
       if (!retry || attempt >= 3) throw err;
       await Future<void>.delayed(backoff(attempt, res.headers['retry-after']));
@@ -119,7 +119,7 @@ class ClaudeLabeler {
   // Haiku 5.5에는 서버 쪽 대체 모델이 없습니다.
   static bool _hasFallback(String model) => model == 'claude-opus-5-5' || model == 'claude-sonnet-5-5';
 
-  static ClaudeError _errorOf(http.Response res) {
+  static ClaudeError errorOf(http.Response res) {
     String msg = 'HTTP ${res.statusCode}';
     try {
       final j = jsonDecode(utf8.decode(res.bodyBytes));

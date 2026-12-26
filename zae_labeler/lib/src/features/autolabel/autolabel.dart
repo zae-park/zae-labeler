@@ -4,4 +4,5 @@
 // 다른 기능은 이 파일만 불러옵니다(내부 파일을 직접 부르면 check_layers가 실패). 밖에 새 이름이 필요하면 여기에 추가하세요.
 export 'data/claude_labeler.dart' show autoLabelModelName, autoLabelModels;
 export 'application/auto_label_provider.dart' show autoLabelSettingsProvider;
+export 'presentation/ask_ai_panel.dart' show AskAiButton, showAskAiPanel;
 export 'presentation/auto_label_dialog.dart' show AutoLabelButton, canAutoLabel, showAutoLabelDialog;

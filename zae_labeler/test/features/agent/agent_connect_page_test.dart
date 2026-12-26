@@ -197,6 +197,7 @@ void main() {
     final prompt = tester.getTopLeft(find.byKey(const ValueKey('agent-prompt'))).dy;
     final other = tester.getTopLeft(find.byKey(const ValueKey('agent-desktop-setup'))).dy;
     expect(prompt, lessThan(other), reason: '연결되면 부탁하기가 먼저');
+    expect(find.byKey(const ValueKey('agent-question')), findsOneWidget, reason: '프로젝트에 대해 묻는 예시도');
     expect(find.byKey(const ValueKey('agent-add-cursor')), findsNothing, reason: '앱별 추가는 접어 둠');
 
     transport.setupReply = {

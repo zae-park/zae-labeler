@@ -89,6 +89,8 @@ final agentToolHandlerProvider = Provider<AgentToolHandler>((ref) {
     readBytes: (info) => ref.read(storageHelperProvider).readDataBytes(info),
     downscale: (bytes, mime) => transport.downscaleImage(bytes, mime),
     markReview: (projectId, marks) => ref.read(projectListProvider.notifier).setReviewMarks(projectId, marks),
+    collab: (project, progress) => readCollabReview(ref, project, progress: progress),
+    activity: (projectId) async => (await ref.read(activityLogProvider).load(projectId, months: 2)).events,
     onLabelsChanged: (projectId) {
       // 작업자는 사람이 아니라 연결된 에이전트로 남깁니다.
       ref.read(activityLogProvider).record(projectId, ActivityEvent.create(actor: ActivityActor.agent, type: ActivityType.agentLabeled));

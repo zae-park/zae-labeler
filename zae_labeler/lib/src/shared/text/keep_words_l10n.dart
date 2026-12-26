@@ -626,6 +626,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String agent_examplePromptAny = keepWords(_i.agent_examplePromptAny);
   @override
+  late final String agent_askHint = keepWords(_i.agent_askHint);
+  @override
+  late final String agent_exampleQuestionAny = keepWords(_i.agent_exampleQuestionAny);
+  @override
   late final String agent_copy = keepWords(_i.agent_copy);
   @override
   late final String agent_copied = keepWords(_i.agent_copied);
@@ -1864,6 +1868,52 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String guide_sampleProject = keepWords(_i.guide_sampleProject);
   @override
+  late final String askAi_title = keepWords(_i.askAi_title);
+  @override
+  late final String askAi_intro = keepWords(_i.askAi_intro);
+  @override
+  late final String askAi_privacy = keepWords(_i.askAi_privacy);
+  @override
+  late final String askAi_hint = keepWords(_i.askAi_hint);
+  @override
+  late final String askAi_send = keepWords(_i.askAi_send);
+  @override
+  late final String askAi_new = keepWords(_i.askAi_new);
+  @override
+  late final String askAi_thinking = keepWords(_i.askAi_thinking);
+  @override
+  late final String askAi_toolStatus = keepWords(_i.askAi_toolStatus);
+  @override
+  late final String askAi_toolProject = keepWords(_i.askAi_toolProject);
+  @override
+  late final String askAi_toolQuality = keepWords(_i.askAi_toolQuality);
+  @override
+  late final String askAi_toolActivity = keepWords(_i.askAi_toolActivity);
+  @override
+  late final String askAi_toolItems = keepWords(_i.askAi_toolItems);
+  @override
+  late final String askAi_q1 = keepWords(_i.askAi_q1);
+  @override
+  late final String askAi_q2 = keepWords(_i.askAi_q2);
+  @override
+  late final String askAi_q3 = keepWords(_i.askAi_q3);
+  @override
+  late final String askAi_q4 = keepWords(_i.askAi_q4);
+  @override
+  late final String askAi_truncated = keepWords(_i.askAi_truncated);
+  @override
+  late final String askAi_keyNeeded = keepWords(_i.askAi_keyNeeded);
+  @override
+  late final String askAi_saveKey = keepWords(_i.askAi_saveKey);
+  @override
+  late final String askAi_errorAuth = keepWords(_i.askAi_errorAuth);
+  @override
+  late final String askAi_errorNetwork = keepWords(_i.askAi_errorNetwork);
+  @override
+  late final String askAi_errorBusy = keepWords(_i.askAi_errorBusy);
+  @override
+  late final String askAi_errorRefusal = keepWords(_i.askAi_errorRefusal);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -1919,6 +1969,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String agent_addTo(String app) => keepWords(_i.agent_addTo(app));
   @override
   String agent_examplePrompt(String project) => keepWords(_i.agent_examplePrompt(project));
+  @override
+  String agent_exampleQuestion(String project) => keepWords(_i.agent_exampleQuestion(project));
   @override
   String predict_found(int count) => keepWords(_i.predict_found(count));
   @override
@@ -2177,6 +2229,12 @@ class KeepWordsLocalizations extends AppLocalizations {
   String projectImport_withLabels(String name, int count) => keepWords(_i.projectImport_withLabels(name, count));
   @override
   String guide_banner(String kind) => keepWords(_i.guide_banner(kind));
+  @override
+  String askAi_usingTool(String tool) => keepWords(_i.askAi_usingTool(tool));
+  @override
+  String askAi_usedTools(String tools) => keepWords(_i.askAi_usedTools(tools));
+  @override
+  String askAi_error(String error) => keepWords(_i.askAi_error(error));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {
