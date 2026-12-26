@@ -1094,6 +1094,17 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_examplePromptAny => '用 zae-labeler 标注我项目中未标注的项。';
 
   @override
+  String get agent_askHint => '也可以询问项目情况：';
+
+  @override
+  String agent_exampleQuestion(String project) {
+    return '用 zae-labeler 告诉我项目“$project”进展到哪里了，接下来该做什么。';
+  }
+
+  @override
+  String get agent_exampleQuestionAny => '用 zae-labeler 告诉我我的项目进展到哪里了，接下来该做什么。';
+
+  @override
   String get agent_copy => '复制';
 
   @override
@@ -1357,7 +1368,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get agent_promptsHint =>
-      '支持 MCP 提示的智能体还提供“label_project”和“fix_flagged”（例如 Claude Code 中的 /mcp__zae-labeler__label_project），其中包含完整的标注指南。';
+      '支持 MCP 提示的智能体还提供“label_project”“fix_flagged”“project_status”和“review_disputes”（例如 Claude Code 中的 /mcp__zae-labeler__label_project），其中包含完整的指南。';
 
   @override
   String get fileType_text => '文本';

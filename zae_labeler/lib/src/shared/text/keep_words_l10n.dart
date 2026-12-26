@@ -626,6 +626,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String agent_examplePromptAny = keepWords(_i.agent_examplePromptAny);
   @override
+  late final String agent_askHint = keepWords(_i.agent_askHint);
+  @override
+  late final String agent_exampleQuestionAny = keepWords(_i.agent_exampleQuestionAny);
+  @override
   late final String agent_copy = keepWords(_i.agent_copy);
   @override
   late final String agent_copied = keepWords(_i.agent_copied);
@@ -1919,6 +1923,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String agent_addTo(String app) => keepWords(_i.agent_addTo(app));
   @override
   String agent_examplePrompt(String project) => keepWords(_i.agent_examplePrompt(project));
+  @override
+  String agent_exampleQuestion(String project) => keepWords(_i.agent_exampleQuestion(project));
   @override
   String predict_found(int count) => keepWords(_i.predict_found(count));
   @override

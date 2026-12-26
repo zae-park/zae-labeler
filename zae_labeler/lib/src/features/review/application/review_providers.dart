@@ -8,7 +8,10 @@ import '../../label/label.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../project/project.dart';
+import '../../cloud/cloud.dart';
+import '../domain/collab_review.dart';
 import '../domain/project_stats.dart';
+import '../domain/quality_stats.dart';
 
 /// 목록에 있는 최신 프로젝트(검수 표시가 바뀌면 바로 반영).
 final projectByIdProvider = Provider.autoDispose.family<Project?, String>((ref, id) {
@@ -33,3 +36,30 @@ final projectStatsProvider = Provider.autoDispose.family<AsyncValue<ProjectStats
 final reviewMarkProvider = Provider.autoDispose.family<ReviewMark?, (String, String)>((ref, key) {
   return ref.watch(projectByIdProvider(key.$1))?.review[key.$2];
 });
+
+/// 공동 작업 프로젝트의 검수 요약(불일치·품질·멤버 이름)을 지금 값으로 읽습니다. 공동 작업이 아니면 null.
+/// [progress]: 항목 id → 완료 여부(항목 배정 진행을 셀 때).
+CollabReview? readCollabReview(Ref ref, Project project, {Map<String, bool> progress = const {}}) {
+  final meta = ref.read(sharedMetaProvider(project.id));
+  if (meta == null) return null;
+  final disputes = ref.read(projectDisputesProvider(project.id));
+  final report = computeQuality(
+    project: project,
+    labelBy: ref.read(sharedRemoteProvider)?.labelAuthorsOf(project.id) ?? const {},
+    disputes: disputes,
+    progress: project.assignees.isEmpty ? const {} : progress,
+  );
+  return CollabReview(
+    openDisputes: {
+      for (final d in disputes.values)
+        if (d.open) d.itemId,
+    },
+    resolvedDisputes: {
+      for (final d in disputes.values)
+        if (!d.open) d.itemId,
+    },
+    quality: report.isEmpty ? null : report,
+    names: meta.names,
+    me: ref.read(currentUidProvider),
+  );
+}

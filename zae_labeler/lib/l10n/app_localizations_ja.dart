@@ -1110,6 +1110,18 @@ class AppLocalizationsJa extends AppLocalizations {
       'zae-labeler を使って、プロジェクトの未ラベルの項目にラベルを付けて。';
 
   @override
+  String get agent_askHint => 'プロジェクトについて質問することもできます:';
+
+  @override
+  String agent_exampleQuestion(String project) {
+    return 'zae-labeler でプロジェクト「$project」の進み具合と次にやることを教えて。';
+  }
+
+  @override
+  String get agent_exampleQuestionAny =>
+      'zae-labeler で私のプロジェクトの進み具合と次にやることを教えて。';
+
+  @override
   String get agent_copy => 'コピー';
 
   @override
@@ -1375,7 +1387,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get agent_promptsHint =>
-      'MCP プロンプトに対応したエージェントでは「label_project」と「fix_flagged」も使えます（例: Claude Code の /mcp__zae-labeler__label_project）。ラベリングガイド全体が含まれています。';
+      'MCP プロンプトに対応したエージェントでは「label_project」「fix_flagged」「project_status」「review_disputes」も使えます（例: Claude Code の /mcp__zae-labeler__label_project）。ガイド全体が含まれています。';
 
   @override
   String get fileType_text => 'テキスト';

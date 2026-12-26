@@ -1095,6 +1095,18 @@ class AppLocalizationsKo extends AppLocalizations {
       'zae-labeler로 내 프로젝트에서 라벨이 없는 항목을 라벨링해 줘.';
 
   @override
+  String get agent_askHint => '프로젝트에 대해 물어볼 수도 있습니다:';
+
+  @override
+  String agent_exampleQuestion(String project) {
+    return 'zae-labeler로 “$project” 프로젝트가 어디까지 됐고 다음에 뭘 하면 좋을지 알려 줘.';
+  }
+
+  @override
+  String get agent_exampleQuestionAny =>
+      'zae-labeler로 내 프로젝트가 어디까지 됐고 다음에 뭘 하면 좋을지 알려 줘.';
+
+  @override
   String get agent_copy => '복사';
 
   @override
@@ -1357,7 +1369,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_promptsHint =>
-      'MCP 프롬프트를 지원하는 에이전트에서는 \"label_project\", \"fix_flagged\"도 고를 수 있습니다(예: Claude Code의 /mcp__zae-labeler__label_project). 전체 라벨링 지침이 함께 전달됩니다.';
+      'MCP 프롬프트를 지원하는 에이전트에서는 \"label_project\", \"fix_flagged\", \"project_status\", \"review_disputes\"도 고를 수 있습니다(예: Claude Code의 /mcp__zae-labeler__label_project). 전체 지침이 함께 전달됩니다.';
 
   @override
   String get fileType_text => '텍스트';

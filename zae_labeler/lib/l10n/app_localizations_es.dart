@@ -1159,6 +1159,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usa zae-labeler para etiquetar los elementos sin etiqueta de mi proyecto.';
 
   @override
+  String get agent_askHint => 'También puedes preguntar por un proyecto:';
+
+  @override
+  String agent_exampleQuestion(String project) {
+    return 'Pregunta a zae-labeler cómo va mi proyecto «$project» y qué debería hacer después.';
+  }
+
+  @override
+  String get agent_exampleQuestionAny =>
+      'Pregunta a zae-labeler cómo va mi proyecto y qué debería hacer después.';
+
+  @override
   String get agent_copy => 'Copiar';
 
   @override
@@ -1439,7 +1451,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get agent_promptsHint =>
-      'Los agentes compatibles con prompts MCP también ofrecen «label_project» y «fix_flagged» (por ejemplo, /mcp__zae-labeler__label_project en Claude Code). Incluyen la guía de etiquetado completa.';
+      'Los agentes compatibles con prompts MCP también ofrecen «label_project», «fix_flagged», «project_status» y «review_disputes» (por ejemplo, /mcp__zae-labeler__label_project en Claude Code). Incluyen la guía completa.';
 
   @override
   String get fileType_text => 'Texto';

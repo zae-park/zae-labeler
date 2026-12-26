@@ -2114,6 +2114,24 @@ abstract class AppLocalizations {
   /// **'Use zae-labeler to label the unlabeled items in my project.'**
   String get agent_examplePromptAny;
 
+  /// No description provided for @agent_askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also ask about a project:'**
+  String get agent_askHint;
+
+  /// No description provided for @agent_exampleQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask zae-labeler where my project “{project}” stands and what I should do next.'**
+  String agent_exampleQuestion(String project);
+
+  /// No description provided for @agent_exampleQuestionAny.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask zae-labeler where my project stands and what I should do next.'**
+  String get agent_exampleQuestionAny;
+
   /// No description provided for @agent_copy.
   ///
   /// In en, this message translates to:
@@ -2555,7 +2573,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_promptsHint.
   ///
   /// In en, this message translates to:
-  /// **'Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.'**
+  /// **'Agents that support MCP prompts also offer “label_project”, “fix_flagged”, “project_status” and “review_disputes” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full guide.'**
   String get agent_promptsHint;
 
   /// No description provided for @fileType_text.

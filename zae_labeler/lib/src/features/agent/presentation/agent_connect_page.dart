@@ -219,6 +219,7 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
     final install = AgentInstall.fromAssetUrl(ref.watch(agentBridgeTransportProvider).assetUrl);
     final firstProject = ref.watch(projectListProvider).value?.firstOrNull?.name;
     final prompt = firstProject == null ? l.agent_examplePromptAny : l.agent_examplePrompt(firstProject);
+    final question = firstProject == null ? l.agent_exampleQuestionAny : l.agent_exampleQuestion(firstProject);
     final note = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final setup = ref.watch(agentSetupProvider);
 
@@ -424,7 +425,15 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
         ] else
           Text(l.agent_heroWaitingDesc, style: note),
       ],
-      AgentStep.ask => [Text(l.agent_reviewHint, style: note), const SizedBox(height: 8), AgentCopyBox(key: const ValueKey('agent-prompt'), text: prompt)],
+      AgentStep.ask => [
+        Text(l.agent_reviewHint, style: note),
+        const SizedBox(height: 8),
+        AgentCopyBox(key: const ValueKey('agent-prompt'), text: prompt),
+        const SizedBox(height: 12),
+        Text(l.agent_askHint, style: note),
+        const SizedBox(height: 8),
+        AgentCopyBox(key: const ValueKey('agent-question'), text: question),
+      ],
     };
 
     // 다른 탭이 연결을 가져갔으면 연결 단계를 펼쳐 되찾기 버튼을 보여 줍니다.

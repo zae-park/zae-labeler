@@ -534,6 +534,16 @@
         }
     },
     "agent_examplePromptAny": "Use zae-labeler to label the unlabeled items in my project.",
+    "agent_askHint": "You can also ask about a project:",
+    "agent_exampleQuestion": "Ask zae-labeler where my project “{project}” stands and what I should do next.",
+    "@agent_exampleQuestion": {
+        "placeholders": {
+            "project": {
+                "type": "String"
+            }
+        }
+    },
+    "agent_exampleQuestionAny": "Ask zae-labeler where my project stands and what I should do next.",
     "agent_copy": "Copy",
     "agent_copied": "Copied",
     "agent_activity": "Activity",
@@ -735,7 +745,7 @@
     "ai_keyNone": "No API key saved. Enter one when you start AI auto-label on the review page.",
     "agent_skillTitle": "Claude Code skill (optional)",
     "agent_skillDesc": "Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:",
-    "agent_promptsHint": "Agents that support MCP prompts also offer “label_project” and “fix_flagged” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full labeling guide.",
+    "agent_promptsHint": "Agents that support MCP prompts also offer “label_project”, “fix_flagged”, “project_status” and “review_disputes” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full guide.",
     "fileType_text": "Text",
     "mode_textSpan": "Text spans (NER)",
     "mode_desc_textSpan": "Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).",
