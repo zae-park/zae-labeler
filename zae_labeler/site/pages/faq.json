@@ -1,0 +1,152 @@
+{
+  "slug": "faq",
+  "_comment": "자주 묻는 질문. 답의 첫 문장은 'ZAE Labeler'를 넣은 완결 문장으로 씁니다(잘려서 인용돼도 뜻이 통하게). 앱이 실제로 하는 것만 적습니다.",
+  "langs": {
+    "en": {
+      "nav": "FAQ",
+      "title": "ZAE Labeler FAQ — free browser data labeling, answered",
+      "description": "Answers about ZAE Labeler: price, where your data is stored, accounts, label types, COCO/YOLO export, team labeling, agreement, AI pre-labeling and more.",
+      "h1": "Frequently asked questions",
+      "lead": "Short answers about ZAE Labeler, a free data labeling tool that runs in your browser.",
+      "items": [
+        {
+          "q": "Is ZAE Labeler free?",
+          "a": "Yes. ZAE Labeler is free to use in the browser and has no paid plan. Its source code is MIT-licensed on GitHub. If you use AI pre-labeling with your own Anthropic API key, Anthropic bills that key's account directly."
+        },
+        {
+          "q": "Are my data files uploaded to a server?",
+          "a": "No. ZAE Labeler does not upload your data files to its servers: they stay in your browser or on your computer. When you share a project with a team, the files go to the project owner's own Google Drive. Signing in only syncs projects and labels."
+        },
+        {
+          "q": "Do I need to install anything?",
+          "a": "No. ZAE Labeler runs in a modern browser on a computer, tablet or phone. Desktop builds for Windows and Linux are also available on the GitHub releases page."
+        },
+        {
+          "q": "Do I need an account?",
+          "a": "No. ZAE Labeler works without signing in; projects and labels are then saved in that browser only. Sign in with Google or GitHub to sync projects across devices and to label together with a team."
+        },
+        {
+          "q": "What kinds of labeling does ZAE Labeler support?",
+          "a": "ZAE Labeler supports image classification and multi-label tagging, bounding boxes, polygons, keypoints, pixel segmentation masks (brush, flood fill and edge snapping), time-series ranges, text ranges for named-entity labeling, and pairwise comparison. Each mark can carry extra attributes."
+        },
+        {
+          "q": "Which export formats are available?",
+          "a": "ZAE Labeler exports COCO JSON, YOLO (detection, segmentation and pose), Pascal VOC XML, mask PNG, CSV, one-hot CSV, JSON Lines, folders per class, CoNLL (BIO), Label Studio JSON, a Hugging Face dataset and its own JSON. Pick several and they are bundled into one ZIP."
+        },
+        {
+          "q": "Can I import existing labels or model predictions?",
+          "a": "Yes. ZAE Labeler imports labels and predictions from JSON, JSONL, CSV, COCO, YOLO, Pascal VOC and Label Studio files, or a ZIP of them. Imported labels are marked as AI suggestions so you can confirm or fix them."
+        },
+        {
+          "q": "Where can my data come from?",
+          "a": "ZAE Labeler can open files from your computer (drag and drop), a linked local folder in Chrome or Edge, Amazon S3, Google Cloud Storage or an S3-compatible NAS, Google Drive, or a list of file URLs. Images, time series (CSV), JSON and text are supported."
+        },
+        {
+          "q": "Can several people label the same project?",
+          "a": "Yes. In ZAE Labeler the owner shares a project with an invite link and gives each member a role: edit, view or reviewer. Labels sync between members, and conflicting edits are shown so they can be resolved."
+        },
+        {
+          "q": "How do I measure agreement between labelers?",
+          "a": "ZAE Labeler supports blind double labeling: two people label the same items without seeing each other's work. It then reports agreement with Cohen's kappa, lists the disagreements, and lets a reviewer decide the final label."
+        },
+        {
+          "q": "Can AI help with labeling?",
+          "a": "Yes, in two ways. ZAE Labeler can draft labels with your own Anthropic API key, sending files straight from your device to Anthropic. Or it can connect an AI agent you already use, such as Claude Desktop, Cursor or VS Code, through a small helper on your computer. AI drafts stay marked until you confirm them."
+        },
+        {
+          "q": "Does ZAE Labeler work on phones and tablets?",
+          "a": "Yes. ZAE Labeler adapts to touch screens: swipe between items, pinch to zoom and draw with your finger. A larger screen is more comfortable for detailed polygon or mask work."
+        },
+        {
+          "q": "How do I back up my work?",
+          "a": "ZAE Labeler keeps projects in your browser's storage, so clearing site data removes them. Export the project as ZAE Labeler JSON to keep a copy you can import again, or sign in to sync projects and labels to your account."
+        },
+        {
+          "q": "Are there keyboard shortcuts?",
+          "a": "Yes. On a computer, ZAE Labeler uses number keys 1–9 to pick classes, plus shortcuts for previous/next item, next incomplete item, zoom, undo/redo and drawing tools. Each labeling screen can show its full shortcut list."
+        },
+        {
+          "q": "Which languages is ZAE Labeler available in?",
+          "a": "ZAE Labeler is available in English, Korean, Japanese, Simplified Chinese, Spanish and Hindi. It follows your browser language, and you can change it in Settings."
+        },
+        {
+          "q": "Is ZAE Labeler open source?",
+          "a": "Yes. ZAE Labeler is open source under the MIT license; the code is on GitHub at github.com/zae-park/zae-labeler."
+        }
+      ]
+    },
+    "ko": {
+      "nav": "자주 묻는 질문",
+      "title": "ZAE Labeler 자주 묻는 질문 — 무료 브라우저 데이터 라벨링",
+      "description": "ZAE Labeler 질문과 답: 가격, 데이터 저장 위치, 계정, 라벨링 종류, COCO/YOLO 내보내기, 공동 작업, 일치도, AI 초벌 라벨 등.",
+      "h1": "자주 묻는 질문",
+      "lead": "브라우저에서 쓰는 무료 데이터 라벨링 도구 ZAE Labeler에 대한 짧은 답입니다.",
+      "items": [
+        {
+          "q": "ZAE Labeler는 무료인가요?",
+          "a": "네. ZAE Labeler는 브라우저에서 무료로 쓸 수 있고 유료 요금제가 없습니다. 소스 코드는 GitHub에 MIT 라이선스로 공개되어 있습니다. 내 Anthropic API 키로 AI 초벌 라벨을 만들면 그 비용은 Anthropic이 키 계정에 직접 청구합니다."
+        },
+        {
+          "q": "데이터 파일이 서버로 올라가나요?",
+          "a": "아니요. ZAE Labeler는 데이터 파일을 자체 서버로 올리지 않습니다. 파일은 브라우저나 내 컴퓨터에 남습니다. 팀과 프로젝트를 나누면 파일은 프로젝트 소유자의 Google Drive에 둡니다. 로그인하면 프로젝트와 라벨만 동기화합니다."
+        },
+        {
+          "q": "설치해야 하나요?",
+          "a": "아니요. ZAE Labeler는 컴퓨터, 태블릿, 휴대폰의 최신 브라우저에서 바로 실행됩니다. Windows·Linux용 데스크톱 프로그램도 GitHub 릴리스 페이지에서 받을 수 있습니다."
+        },
+        {
+          "q": "계정이 필요한가요?",
+          "a": "아니요. ZAE Labeler는 로그인 없이 쓸 수 있고, 이때 프로젝트와 라벨은 그 브라우저에만 저장됩니다. Google이나 GitHub로 로그인하면 여러 기기에서 프로젝트를 이어 쓰고 팀과 함께 라벨링할 수 있습니다."
+        },
+        {
+          "q": "어떤 라벨링을 할 수 있나요?",
+          "a": "ZAE Labeler는 이미지 분류와 다중 태그, 바운딩 박스, 폴리곤, 키포인트, 픽셀 세그멘테이션 마스크(브러시·확산 채우기·엣지 따기), 시계열 구간, 개체명 인식용 텍스트 구간, 두 항목 비교를 지원합니다. 표시마다 속성을 더 붙일 수 있습니다."
+        },
+        {
+          "q": "어떤 형식으로 내보낼 수 있나요?",
+          "a": "ZAE Labeler는 COCO JSON, YOLO(검출·세그멘테이션·포즈), Pascal VOC XML, 마스크 PNG, CSV, 원-핫 CSV, JSON Lines, 클래스별 폴더, CoNLL(BIO), Label Studio JSON, Hugging Face 데이터셋, 자체 JSON으로 내보냅니다. 여러 개를 고르면 ZIP 하나로 묶습니다."
+        },
+        {
+          "q": "기존 라벨이나 모델 예측을 불러올 수 있나요?",
+          "a": "네. ZAE Labeler는 JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio 파일이나 이들을 묶은 ZIP에서 라벨과 예측을 불러옵니다. 불러온 라벨은 'AI 제안'으로 표시되어 확인하거나 고칠 수 있습니다."
+        },
+        {
+          "q": "데이터는 어디서 가져오나요?",
+          "a": "ZAE Labeler는 내 컴퓨터 파일(끌어다 놓기), 크롬·엣지에서 연결한 로컬 폴더, Amazon S3·Google Cloud Storage·S3 호환 NAS, Google Drive, 파일 URL 목록에서 데이터를 엽니다. 이미지, 시계열(CSV), JSON, 텍스트를 다룹니다."
+        },
+        {
+          "q": "여러 사람이 같은 프로젝트를 라벨링할 수 있나요?",
+          "a": "네. ZAE Labeler에서는 소유자가 초대 링크로 프로젝트를 나누고 멤버마다 편집·보기·검수자 역할을 줍니다. 라벨은 멤버 사이에 동기화되고, 서로 다르게 고친 부분은 따로 보여 주어 정리할 수 있습니다."
+        },
+        {
+          "q": "라벨러 사이의 일치도는 어떻게 재나요?",
+          "a": "ZAE Labeler는 블라인드 이중 라벨링을 지원합니다. 두 사람이 서로의 결과를 보지 않고 같은 항목을 라벨링하면, 코헨 카파(Cohen's kappa)로 일치도를 계산하고 다른 부분을 모아 검수자가 최종 라벨을 정합니다."
+        },
+        {
+          "q": "AI가 라벨링을 도와주나요?",
+          "a": "네, 두 가지 방법이 있습니다. ZAE Labeler는 내 Anthropic API 키로 초벌 라벨을 만들며, 파일은 내 기기에서 Anthropic으로 바로 갑니다. 또는 Claude Desktop, Cursor, VS Code처럼 이미 쓰는 AI 에이전트를 내 컴퓨터의 작은 도우미로 연결합니다. AI 초벌은 확인할 때까지 표시가 남습니다."
+        },
+        {
+          "q": "휴대폰이나 태블릿에서도 되나요?",
+          "a": "네. ZAE Labeler는 터치 화면에 맞춰져 있어 밀어서 항목을 넘기고, 두 손가락으로 확대하고, 손가락으로 그릴 수 있습니다. 세밀한 폴리곤이나 마스크 작업은 큰 화면이 더 편합니다."
+        },
+        {
+          "q": "작업은 어떻게 백업하나요?",
+          "a": "ZAE Labeler는 프로젝트를 브라우저 저장소에 두므로 사이트 데이터를 지우면 함께 지워집니다. 다시 불러올 수 있는 ZAE Labeler JSON으로 내보내 두거나, 로그인해서 프로젝트와 라벨을 계정에 동기화하세요."
+        },
+        {
+          "q": "단축키가 있나요?",
+          "a": "네. 컴퓨터에서 ZAE Labeler는 숫자 1–9로 클래스를 고르고, 이전·다음 항목, 다음 미완료 항목, 확대, 실행 취소·다시 실행, 그리기 도구 단축키를 씁니다. 라벨링 화면마다 전체 단축키 목록을 볼 수 있습니다."
+        },
+        {
+          "q": "어떤 언어를 지원하나요?",
+          "a": "ZAE Labeler는 영어, 한국어, 일본어, 중국어 간체, 스페인어, 힌디어를 지원합니다. 브라우저 언어를 따라가고, 설정에서 바꿀 수 있습니다."
+        },
+        {
+          "q": "오픈 소스인가요?",
+          "a": "네. ZAE Labeler는 MIT 라이선스의 오픈 소스이며, 코드는 GitHub(github.com/zae-park/zae-labeler)에 있습니다."
+        }
+      ]
+    }
+  }
+}
