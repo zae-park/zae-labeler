@@ -1,0 +1,317 @@
+// lib/src/features/autolabel/presentation/ask_ai_panel.dart
+//
+// "AI에게 묻기" 패널: 넓은 화면은 오른쪽 옆 패널, 좁은 화면은 아래에서 올라오는 시트.
+// 키가 없으면 키 입력부터, 대화가 비어 있으면 질문 예시를 보여 줍니다.
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/shared/ui/i18n.dart';
+
+import '../../../core/models/project/project_model.dart';
+import '../application/ask_ai_provider.dart';
+import '../application/auto_label_provider.dart';
+import '../data/claude_labeler.dart';
+
+class AskAiButton extends StatelessWidget {
+  final Project project;
+  const AskAiButton({super.key, required this.project});
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    key: const ValueKey('ask-ai'),
+    icon: const Icon(Icons.forum_outlined),
+    tooltip: context.l10n.askAi_title,
+    onPressed: () => showAskAiPanel(context, project),
+  );
+}
+
+/// 넓은 화면(가로 900 이상)은 오른쪽 옆 패널로, 그 밖은 아래 시트로 엽니다.
+Future<void> showAskAiPanel(BuildContext context, Project project) {
+  if (MediaQuery.sizeOf(context).width >= 900) {
+    return showGeneralDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      barrierLabel: context.l10n.common_close,
+      barrierColor: Colors.black26,
+      pageBuilder: (context, _, _) => Align(
+        alignment: Alignment.centerRight,
+        child: Material(
+          elevation: 8,
+          child: SizedBox(
+            width: 440,
+            height: double.infinity,
+            child: SafeArea(child: AskAiPanel(project: project)),
+          ),
+        ),
+      ),
+    );
+  }
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (context) => SizedBox(
+      height: MediaQuery.sizeOf(context).height * 0.85,
+      child: AskAiPanel(project: project),
+    ),
+  );
+}
+
+class AskAiPanel extends ConsumerStatefulWidget {
+  final Project project;
+  const AskAiPanel({super.key, required this.project});
+
+  @override
+  ConsumerState<AskAiPanel> createState() => _AskAiPanelState();
+}
+
+class _AskAiPanelState extends ConsumerState<AskAiPanel> {
+  final _input = TextEditingController();
+  final _key = TextEditingController();
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _input.dispose();
+    _key.dispose();
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Future<void> _ask(String q) async {
+    if (q.trim().isEmpty) return;
+    _input.clear();
+    final lang = Localizations.localeOf(context).languageCode;
+    _scrollToEnd();
+    await ref.read(askAiProvider(widget.project.id).notifier).ask(q, language: lang);
+    _scrollToEnd();
+  }
+
+  void _scrollToEnd() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (_scroll.hasClients) _scroll.animateTo(_scroll.position.maxScrollExtent, duration: const Duration(milliseconds: 200), curve: Curves.easeOut);
+  });
+
+  String _toolName(AppLocalizations l, String tool) => switch (tool) {
+    'project_status' => l.askAi_toolStatus,
+    'get_project' => l.askAi_toolProject,
+    'get_quality' => l.askAi_toolQuality,
+    'recent_activity' => l.askAi_toolActivity,
+    'list_items' => l.askAi_toolItems,
+    _ => tool,
+  };
+
+  String _errorText(AppLocalizations l, ClaudeError e) => switch (e.kind) {
+    ClaudeErrorKind.auth => l.askAi_errorAuth,
+    ClaudeErrorKind.network => l.askAi_errorNetwork,
+    ClaudeErrorKind.rateLimit || ClaudeErrorKind.overloaded => l.askAi_errorBusy,
+    ClaudeErrorKind.refusal => l.askAi_errorRefusal,
+    ClaudeErrorKind.other => l.askAi_error(e.message),
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final settings = ref.watch(autoLabelSettingsProvider);
+    final state = ref.watch(askAiProvider(widget.project.id));
+
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(16, 8, 8, 4),
+      child: Row(
+        children: [
+          Icon(Icons.forum_outlined, color: theme.colorScheme.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.askAi_title, style: theme.textTheme.titleMedium),
+                Text('${widget.project.name} · ${autoLabelModelName(settings.model)}', style: muted, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ],
+            ),
+          ),
+          if (state.messages.isNotEmpty)
+            IconButton(
+              key: const ValueKey('ask-ai-new'),
+              tooltip: l.askAi_new,
+              icon: const Icon(Icons.add_comment_outlined),
+              onPressed: state.busy ? null : () => ref.read(askAiProvider(widget.project.id).notifier).reset(),
+            ),
+          IconButton(tooltip: l.common_close, icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.of(context).maybePop()),
+        ],
+      ),
+    );
+
+    if (!settings.hasKey) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          header,
+          const Divider(height: 1),
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(l.askAi_keyNeeded, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 12),
+                TextField(
+                  key: const ValueKey('ask-ai-key'),
+                  controller: _key,
+                  obscureText: true,
+                  autocorrect: false,
+                  enableSuggestions: false,
+                  decoration: InputDecoration(labelText: l.ai_keyLabel, hintText: 'sk-ant-…'),
+                  onSubmitted: (_) => _saveKey(),
+                ),
+                const SizedBox(height: 6),
+                Text(l.ai_keyHelp, style: muted),
+                const SizedBox(height: 12),
+                FilledButton(key: const ValueKey('ask-ai-save-key'), onPressed: _saveKey, child: Text(l.askAi_saveKey)),
+              ],
+            ),
+          ),
+        ],
+      );
+    }
+
+    final suggestions = [l.askAi_q1, l.askAi_q2, l.askAi_q3, l.askAi_q4];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        header,
+        const Divider(height: 1),
+        Expanded(
+          child: ListView(
+            controller: _scroll,
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            children: [
+              if (state.messages.isEmpty) ...[
+                Text(l.askAi_intro, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final (i, q) in suggestions.indexed)
+                      ActionChip(key: ValueKey('ask-ai-suggest-$i'), label: Text(q), onPressed: state.busy ? null : () => _ask(q)),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Text(l.askAi_privacy, style: muted),
+              ],
+              for (final m in state.messages) _Bubble(message: m, toolsLabel: m.tools.isEmpty ? null : l.askAi_usedTools(_tools(l, m.tools))),
+              if (state.busy)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    children: [
+                      const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
+                      const SizedBox(width: 10),
+                      Flexible(
+                        child: Text(
+                          state.tool == null ? l.askAi_thinking : l.askAi_usingTool(_toolName(l, state.tool!)),
+                          key: const ValueKey('ask-ai-busy'),
+                          style: muted,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              if (state.error case final e?)
+                Card(
+                  key: const ValueKey('ask-ai-error'),
+                  color: theme.colorScheme.errorContainer,
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(_errorText(l, e), style: TextStyle(color: theme.colorScheme.onErrorContainer)),
+                        if (state.failedQuestion case final q?)
+                          TextButton(key: const ValueKey('ask-ai-retry'), onPressed: () => _ask(q), child: Text(l.common_retry)),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const Divider(height: 1),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(12, 8, 8, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: TextField(
+                  key: const ValueKey('ask-ai-input'),
+                  controller: _input,
+                  enabled: !state.busy,
+                  minLines: 1,
+                  maxLines: 4,
+                  textInputAction: TextInputAction.send,
+                  decoration: InputDecoration(hintText: l.askAi_hint),
+                  onSubmitted: _ask,
+                ),
+              ),
+              const SizedBox(width: 4),
+              IconButton.filled(
+                key: const ValueKey('ask-ai-send'),
+                tooltip: l.askAi_send,
+                icon: const Icon(Icons.send_rounded),
+                onPressed: state.busy ? null : () => _ask(_input.text),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
+  String _tools(AppLocalizations l, List<String> tools) => {for (final t in tools) _toolName(l, t)}.join(', ');
+
+  Future<void> _saveKey() async {
+    final key = _key.text.trim();
+    if (key.isEmpty) return;
+    final settings = ref.read(autoLabelSettingsProvider);
+    await ref.read(autoLabelSettingsProvider.notifier).save(apiKey: key, model: settings.model);
+    _key.clear();
+  }
+}
+
+class _Bubble extends StatelessWidget {
+  final AskAiMessage message;
+  final String? toolsLabel;
+  const _Bubble({required this.message, this.toolsLabel});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final user = message.fromUser;
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    return Align(
+      alignment: user ? Alignment.centerRight : Alignment.centerLeft,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 380),
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 4),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: user ? theme.colorScheme.primaryContainer : theme.colorScheme.surfaceContainerHigh,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SelectableText(message.text, key: ValueKey(user ? 'ask-ai-q' : 'ask-ai-a')),
+              if (message.truncated) Text(context.l10n.askAi_truncated, style: muted),
+              if (toolsLabel != null) ...[const SizedBox(height: 6), Text(toolsLabel!, style: muted)],
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

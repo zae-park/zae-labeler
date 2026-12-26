@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "zae-labeler",
   "display_name": "zae-labeler",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "description": "Label data in the zae-labeler tab open in your browser: list projects, view images, save labels as AI suggestions.",
   "author": {
     "name": "zae-park"
@@ -22,6 +22,9 @@
     { "name": "get_project", "description": "Get a project's mode, classes and progress" },
     { "name": "list_items", "description": "List items and their labels" },
     { "name": "get_item", "description": "Get an item's image and current label" },
+    { "name": "project_status", "description": "Progress, class balance and next steps" },
+    { "name": "get_quality", "description": "Team quality and agreement" },
+    { "name": "recent_activity", "description": "Recent changes by day and person" },
     { "name": "set_label", "description": "Save a label as an AI suggestion" },
     { "name": "set_labels", "description": "Save many labels at once" }
   ],

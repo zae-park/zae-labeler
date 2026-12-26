@@ -98,12 +98,25 @@ jobs:
     strategy:
       fail-fast: false   # 한 OS가 실패해도 나머지 OS 빌드는 끝까지 진행
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        # macOS는 Intel 빌드 서버: arm64(macos-latest) 서버가 모자라 작업이 시작도 못 하고 취소되는 일이 잦음.
+        # Flutter 릴리스 빌드는 Intel 서버에서도 Apple 칩·Intel 맥 겸용(universal) 앱을 만듦(desktop_build_check.yml이 확인).
+        # macos-15-intel은 GitHub의 마지막 Intel 이미지(2027년 8월까지). 그 전에 arm64로 되돌리거나 다른 방법을 정해야 함.
+        os: [windows-latest, macos-15-intel, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      # 서버 기본 Xcode가 오래되면 Firebase 패키지(Swift 6.2 이상 필요)를 못 읽음 → 설치된 것 중 가장 새 Xcode
+      - name: Use the newest installed Xcode
+        if: runner.os == 'macOS'
+        run: |
+          ls -d /Applications/Xcode*.app
+          XCODE=$(ls -d /Applications/Xcode_*.app | grep -E 'Xcode_[0-9.]+\.app$' | sed -E 's/.*Xcode_([0-9.]+)\.app/\1 &/' | sort -V | tail -1 | cut -d' ' -f2)
+          sudo xcode-select -s "$XCODE/Contents/Developer"
+          xcodebuild -version
+          swift --version
 
       - uses: subosito/flutter-action@v2
         with:

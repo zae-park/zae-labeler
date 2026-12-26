@@ -1,0 +1,65 @@
+name: Desktop build retry
+
+# 운영 배포(Build & Deploy)에서 데스크톱 빌드가 "빌드 서버를 못 받아" 취소된 경우에만 실패한 작업을 다시 돌립니다.
+# - GitHub의 macOS(arm64) 빌드 서버가 모자라면 작업이 시작도 못 하고 취소됩니다(코드 문제 아님).
+# - 웹 배포(prepare_and_web)가 성공했고, 실패한 작업이 모두 데스크톱 + cancelled일 때만 다시 돌립니다.
+#   빌드 자체가 실패(failure)한 경우는 다시 돌리지 않습니다(사람이 봐야 함).
+# - 자동: 배포가 끝나면 10분 기다렸다가 다시 돌림(최대 3번째 시도까지).
+# - 수동: Actions → Desktop build retry → Run workflow (run_id를 비우면 가장 최근 release 배포)
+
+on:
+  workflow_run:
+    workflows: ["Build & Deploy (Web + Desktop)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "다시 돌릴 배포 실행 ID (비우면 가장 최근 release 배포)"
+        required: false
+        default: ""
+
+permissions:
+  actions: write   # 실패한 작업 다시 돌리기
+  contents: read
+
+jobs:
+  retry:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion != 'success' && github.event.workflow_run.run_attempt < 3)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Re-run desktop jobs cancelled for lack of a build server
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.run_id }}
+        run: |
+          set -euo pipefail
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh api "repos/$REPO/actions/workflows/firebase_hosting_deploy.yml/runs?branch=release&per_page=1" --jq '.workflow_runs[0].id')
+          fi
+          echo "배포 실행: $RUN_ID"
+          status=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '.status')
+          if [ "$status" != "completed" ]; then
+            echo "아직 실행 중이라 건너뜁니다($status)."; exit 0
+          fi
+
+          jobs=$(gh api "repos/$REPO/actions/runs/$RUN_ID/jobs?per_page=50" --jq '.jobs[] | "\(.name)|\(.conclusion)"')
+          echo "$jobs"
+          web=$(echo "$jobs" | grep '^prepare_and_web|' | cut -d'|' -f2)
+          bad=$(echo "$jobs" | grep -v '|success$' | grep -v '|skipped$' || true)
+          if [ "$web" != "success" ]; then
+            echo "웹 배포가 성공하지 않아 다시 돌리지 않습니다."; exit 0
+          fi
+          if [ -z "$bad" ]; then
+            echo "실패한 작업이 없습니다."; exit 0
+          fi
+          if echo "$bad" | grep -qv '^desktop (.*)|cancelled$'; then
+            echo "데스크톱 취소가 아닌 실패가 있어 다시 돌리지 않습니다(빌드 로그를 확인하세요)."; exit 0
+          fi
+
+          if [ "$EVENT" = "workflow_run" ]; then
+            echo "빌드 서버가 풀릴 때까지 10분 기다립니다."; sleep 600
+          fi
+          gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+          echo "다시 돌림: $bad"
