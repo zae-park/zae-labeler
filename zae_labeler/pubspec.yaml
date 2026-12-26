@@ -63,6 +63,8 @@ flutter:
     - assets/brand/google_cloud_storage.png
     # 데스크톱 앱이 Claude Code에 설치하는 작업 지침(브릿지와 같은 파일)
     - agent_bridge/skill/zae-labeler/SKILL.md
+    # 사용법 검색(how_to) 자료: site/pages에서 tool/gen_how_to.dart로 만듦
+    - assets/help/how_to.json
 
   # ZaeSans: Pretendard(SIL OFL 1.1)에서 자주 쓰는 한글 2,350자 + 라틴·기호만 남긴 수정본.
   # 빠진 글자는 기본 대체 글꼴로 그려집니다. 라이선스: assets/fonts/ZaeSans-OFL.txt

@@ -26,6 +26,11 @@ void main() {
   });
   tearDownAll(() => out.deleteSync(recursive: true));
 
+  test('앱 안 사용법 자료(assets/help/how_to.json)가 site/pages와 같다', () {
+    final checkedIn = File('assets/help/how_to.json').readAsStringSync();
+    expect(checkedIn, renderHowTo(loadPages(Directory.current)), reason: 'site/pages를 고쳤으면 dart run tool/gen_how_to.dart');
+  });
+
   test('사이트 언어 목록 = 앱 언어 목록(순서는 영어 첫 화면 먼저)', () {
     expect({for (final l in siteLanguages) l.code}, {for (final l in appLanguages) l.code});
     for (final l in siteLanguages) {

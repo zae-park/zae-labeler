@@ -1086,7 +1086,7 @@
     "guide_cb4_b": "两人对同一项标注不同时会进入“等待审核”。由所有者或审核员在审核页面选择保留哪一个。",
     "guide_sampleProject": "道路目标检测",
     "askAi_title": "问 AI",
-    "askAi_intro": "询问这个项目的进度、缺少示例的类别、需要审核的项目和团队质量。",
+    "askAi_intro": "可以问这个项目的情况(进度、样本不足的类别、先检查什么、团队质量),也可以问应用怎么用。",
     "askAi_privacy": "项目名称、类别、数量、文件名和标签会从本设备发送到 Anthropic。不会发送数据文件。费用由密钥所属账户支付。",
     "askAi_hint": "输入问题",
     "askAi_send": "发送",
@@ -1150,5 +1150,7 @@
     "clearDevice_action": "清空",
     "clearDevice_done": "已清空本设备并重新下载项目。",
     "clearDevice_failed": "未能上传更改,因此没有删除任何内容。",
-    "clearDevice_hint": "释放空间。项目和标签会从云端重新下载。"
+    "clearDevice_hint": "释放空间。项目和标签会从云端重新下载。",
+    "askAi_toolHowTo": "使用指南",
+    "askAi_q5": "怎样把这个项目导出为 YOLO?"
 }

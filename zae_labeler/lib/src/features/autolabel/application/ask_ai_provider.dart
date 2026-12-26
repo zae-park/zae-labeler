@@ -39,7 +39,7 @@ class AskAiState {
 }
 
 /// Claude가 쓸 수 있는 도구(읽기만)
-const askAiReadOnlyTools = {'project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items'};
+const askAiReadOnlyTools = {'project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items', 'how_to'};
 
 /// 대화 객체를 만드는 곳(테스트에서 바꿈)
 typedef CreateChat = Future<ClaudeChat> Function(Ref ref, {required String projectId, required String language});
@@ -59,7 +59,9 @@ Future<ClaudeChat> _createChat(Ref ref, {required String projectId, required Str
     language: language,
     runTool: (name, input) async {
       if (!askAiReadOnlyTools.contains(name)) throw ClaudeToolFailure('Unknown tool "$name".');
-      final r = await handler.call(name, {...input, 'project_id': projectId});
+      // how_to는 프로젝트와 상관없고, 앱 언어 글을 먼저 찾습니다.
+      final args = name == 'how_to' ? {'lang': language, ...input} : {...input, 'project_id': projectId};
+      final r = await handler.call(name, args);
       final text = [
         for (final c in (r['content'] as List? ?? const []))
           if (c is Map && c['type'] == 'text') c['text'],

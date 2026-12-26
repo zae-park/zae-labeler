@@ -2274,7 +2274,7 @@
     "guide_cb4_b": "When two people label the same item differently it goes to “Awaiting review”. The owner or a reviewer picks which one to keep on the review screen.",
     "guide_sampleProject": "Road objects",
     "askAi_title": "Ask AI",
-    "askAi_intro": "Ask about this project: progress, classes that need more examples, what to review, team quality.",
+    "askAi_intro": "Ask about this project (progress, classes that need more examples, what to review, team quality) or how to do something in the app.",
     "askAi_privacy": "Project name, classes, counts, file names and labels are sent from this device to Anthropic. Your data files are not sent. Usage is billed to the key's account.",
     "askAi_hint": "Ask a question",
     "askAi_send": "Send",
@@ -2457,5 +2457,7 @@
     "clearDevice_action": "Clear",
     "clearDevice_done": "Cleared this device and downloaded your projects again.",
     "clearDevice_failed": "Couldn't upload your changes, so nothing was cleared.",
-    "clearDevice_hint": "Frees space. Projects and labels come back from the cloud."
+    "clearDevice_hint": "Frees space. Projects and labels come back from the cloud.",
+    "askAi_toolHowTo": "user guide",
+    "askAi_q5": "How do I export this project as YOLO?"
 }

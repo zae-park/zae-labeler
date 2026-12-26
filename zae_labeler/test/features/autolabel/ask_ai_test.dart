@@ -104,7 +104,7 @@ void main() {
       expect(first['cache_control'], {'type': 'ephemeral'});
       expect(first.containsKey('thinking'), isFalse, reason: 'Opus 5.5는 생각을 끌 수 없음(기본 adaptive)');
       expect(first['output_config'], {'effort': 'low'});
-      expect([for (final t in first['tools'] as List) t['name']], ['project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items']);
+      expect([for (final t in first['tools'] as List) t['name']], ['project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items', 'how_to']);
       expect(first['system'], contains('Reply in Korean'));
       expect(first['system'], contains('"p"'));
 

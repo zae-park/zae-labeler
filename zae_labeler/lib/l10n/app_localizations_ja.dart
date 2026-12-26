@@ -3837,7 +3837,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_title => 'AIに聞く';
 
   @override
-  String get askAi_intro => 'このプロジェクトの進み具合、例が足りないクラス、確認すべき項目、チームの品質を聞いてみましょう。';
+  String get askAi_intro =>
+      'このプロジェクト(進み具合、例が足りないクラス、先に見る項目、チームの品質)やアプリの使い方を聞いてください。';
 
   @override
   String get askAi_privacy =>
@@ -4074,4 +4075,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clearDevice_hint => '空き容量を増やします。プロジェクトとラベルはクラウドから取り直します。';
+
+  @override
+  String get askAi_toolHowTo => '使い方ガイド';
+
+  @override
+  String get askAi_q5 => 'このプロジェクトをYOLOで書き出すには?';
 }

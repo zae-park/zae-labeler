@@ -3813,7 +3813,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get askAi_title => 'AI에게 묻기';
 
   @override
-  String get askAi_intro => '이 프로젝트의 진행 상황, 예시가 부족한 클래스, 검수할 항목, 팀 품질을 물어보세요.';
+  String get askAi_intro =>
+      '이 프로젝트(진행, 예시가 부족한 클래스, 먼저 볼 항목, 팀 품질)나 앱 사용법을 물어보세요.';
 
   @override
   String get askAi_privacy =>
@@ -4050,4 +4051,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clearDevice_hint => '공간을 비워요. 프로젝트와 라벨은 클라우드에서 다시 받아요.';
+
+  @override
+  String get askAi_toolHowTo => '사용법 안내';
+
+  @override
+  String get askAi_q5 => '이 프로젝트를 YOLO로 내보내려면 어떻게 해?';
 }

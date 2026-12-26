@@ -3756,7 +3756,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get askAi_title => '问 AI';
 
   @override
-  String get askAi_intro => '询问这个项目的进度、缺少示例的类别、需要审核的项目和团队质量。';
+  String get askAi_intro => '可以问这个项目的情况(进度、样本不足的类别、先检查什么、团队质量),也可以问应用怎么用。';
 
   @override
   String get askAi_privacy =>
@@ -3990,4 +3990,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get clearDevice_hint => '释放空间。项目和标签会从云端重新下载。';
+
+  @override
+  String get askAi_toolHowTo => '使用指南';
+
+  @override
+  String get askAi_q5 => '怎样把这个项目导出为 YOLO?';
 }
