@@ -178,8 +178,8 @@ AI 검색은 "크롤러가 읽은 글 + 외부에서 얼마나 언급되는지"�
 
 | 단계 | 내용 | 크기 | 결과 |
 |---|---|---|---|
-| 1. 기술 기반 | index 메타·정적 소개 본문·OG 그림, robots, sitemap(소개만), manifest, JSON-LD(WebApplication), dev·GitHub Pages noindex | PR 1개, 작음 | 검색 결과 제목·설명 정상, 중복 제거 |
-| 2. 정적 사이트 생성기 | `tool/gen_site.dart`, 언어별 소개 6개, 공통 CSS, `?lang=` 처리, 검사 테스트, 배포 workflow 연결 | PR 1개, 중간 | 언어별 색인 |
+| 1. 기술 기반 ✅ | index 메타·정적 소개 본문·OG 그림, robots, sitemap(소개만), manifest, JSON-LD(WebApplication), dev·GitHub Pages noindex | PR 1개, 작음 | 검색 결과 제목·설명 정상, 중복 제거 |
+| 2. 정적 사이트 생성기 ✅ | `tool/gen_site.dart`, 언어별 소개 6개, 공통 CSS, `?lang=` 처리, 검사 테스트, 배포 workflow 연결 | PR 1개, 중간 | 언어별 색인 |
 | 3. 콘텐츠 | 기능 8 + 형식 4 + FAQ 20문항 + 비교 + 사실 시트, 영어·한국어 먼저 → 4개 언어 | PR 2~3개 | 롱테일 검색·AI 답변 재료 |
 | 4. GEO/AEO 마무리 | llms.txt·llms-full.txt, AI 크롤러 허용, IndexNow, FAQPage/HowTo 스키마 | PR 1개, 작음 | AI 인용 가능성 |
 | 5. 등록·측정 (사용자 작업 포함) | Search Console·Bing·Naver 인증, GA4 AI 유입, README·GitHub topics | 설정 | 효과 확인 |

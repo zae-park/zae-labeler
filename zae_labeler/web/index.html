@@ -8,6 +8,14 @@
   <title>ZAE Labeler — Free browser-based data labeling tool</title>
   <meta name="description" content="Free data labeling tool in your browser: tag images, draw boxes, polygons and keypoints, paint masks, export COCO/YOLO. No install; data stays on your device.">
   <link rel="canonical" href="https://zae-labeler.web.app/">
+  <!-- 언어별 소개 페이지(tool/gen_site.dart가 배포 때 만듦) -->
+  <link rel="alternate" hreflang="en" href="https://zae-labeler.web.app/">
+  <link rel="alternate" hreflang="ko" href="https://zae-labeler.web.app/ko/">
+  <link rel="alternate" hreflang="ja" href="https://zae-labeler.web.app/ja/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://zae-labeler.web.app/zh/">
+  <link rel="alternate" hreflang="es" href="https://zae-labeler.web.app/es/">
+  <link rel="alternate" hreflang="hi" href="https://zae-labeler.web.app/hi/">
+  <link rel="alternate" hreflang="x-default" href="https://zae-labeler.web.app/">
   <meta name="theme-color" content="#4F46E5">
   <meta name="application-name" content="ZAE Labeler">
 
@@ -80,7 +88,11 @@
     #intro .facts p { margin: 0 0 8px; }
     #intro .loading { display: inline-flex; align-items: center; gap: 10px; color: #4F46E5; font-weight: 600; }
     #intro .spin { width: 18px; height: 18px; border: 3px solid #C7C4F6; border-top-color: #4F46E5; border-radius: 50%; animation: s 0.9s linear infinite; }
-    #intro footer { margin-top: 28px; font-size: 13px; color: #79767F; }
+    #intro .langs { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+    #intro .langs a, #intro .langs span { display: inline-block; padding: 3px 9px; border-radius: 8px; font-size: 13px; text-decoration: none; border: 1px solid #E4E2EA; }
+    #intro .langs span { font-weight: 700; border-color: #4F46E5; }
+    #intro .langs small { color: #79767F; font-size: 10px; font-weight: 600; }
+    #intro footer { margin-top: 20px; font-size: 13px; color: #79767F; }
     #intro a { color: #4F46E5; }
     @keyframes s { to { transform: rotate(360deg); } }
     @media (prefers-color-scheme: dark) {
@@ -121,10 +133,10 @@
         <p>Data files are not uploaded to ZAE Labeler's servers: they stay in your browser or on your computer, or in your own Google Drive if you choose to share them with a team. Signing in is optional and syncs projects and labels.</p>
         <p>Label types: image classification, bounding boxes, polygons, keypoints, segmentation masks, time-series and text ranges, and pairwise comparison. Export to COCO JSON, YOLO, Pascal VOC, CSV or JSON.</p>
         <p>Teams can share a project, review labels, run blind double labeling and measure agreement with Cohen's kappa. AI can draft labels using your own API key or a local agent.</p>
-        <p>Available in English, 한국어, 日本語, 简体中文, Español and हिन्दी.</p>
       </div>
       <p class="loading" role="status"><span class="spin" aria-hidden="true"></span>Loading the app…</p>
       <noscript><p>ZAE Labeler needs JavaScript to run.</p></noscript>
+      <nav aria-label="Languages"><ul class="langs"><li><span aria-current="page">English <small>US</small></span></li><li><a href="/ko/" hreflang="ko" lang="ko">한국어 <small>KR</small></a></li><li><a href="/ja/" hreflang="ja" lang="ja">日本語 <small>JP</small></a></li><li><a href="/zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文 <small>CN</small></a></li><li><a href="/es/" hreflang="es" lang="es">Español <small>ES</small></a></li><li><a href="/hi/" hreflang="hi" lang="hi">हिन्दी <small>IN</small></a></li></ul></nav>
       <footer>Open source · <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>
     </main>
   </div>
