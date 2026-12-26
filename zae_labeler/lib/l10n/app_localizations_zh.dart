@@ -3751,4 +3751,87 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get guide_sampleProject => '道路目标检测';
+
+  @override
+  String get myPage_title => '我的页面';
+
+  @override
+  String get myPage_work => '我的工作';
+
+  @override
+  String get myPage_noWork => '本设备还没有记录任何工作。';
+
+  @override
+  String get myPage_last7 => '最近 7 天';
+
+  @override
+  String get myPage_last30 => '最近 30 天';
+
+  @override
+  String get myPage_activeDays => '工作天数(30 天)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return '最近 30 天: 标注 $labels · 审核 $reviews · AI 和代理 $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return '上次工作 $when';
+  }
+
+  @override
+  String get myPage_workHint => '根据本设备保存的工作记录统计。';
+
+  @override
+  String get myPage_twoWeeksAgo => '2 周前';
+
+  @override
+  String get myPage_today => '今天';
+
+  @override
+  String myPage_projects(int count) {
+    return '我的项目 ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => '还没有项目。';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String get myPage_personal => '个人';
+
+  @override
+  String get myPage_shared => '协作';
+
+  @override
+  String myPage_myWork(int count) {
+    return '我的工作 $count 条(30 天)';
+  }
+
+  @override
+  String get myPage_device => '本设备';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '$projects 个项目 · $items 个数据项';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return '在此浏览器中已用 $used,可用 $quota';
+  }
+
+  @override
+  String get myPage_persisted => '即使空间不足,浏览器也会保留这些数据。';
+
+  @override
+  String get myPage_notPersisted => '空间不足时,浏览器可能会删除这些数据。开启云同步可保留副本。';
+
+  @override
+  String get myPage_deviceHint => '数据文件(图片、文本等)如果没有备份到 Google Drive,就只保存在本设备上。';
 }

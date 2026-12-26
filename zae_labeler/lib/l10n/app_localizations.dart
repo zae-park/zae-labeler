@@ -6619,6 +6619,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Road objects'**
   String get guide_sampleProject;
+
+  /// No description provided for @myPage_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My page'**
+  String get myPage_title;
+
+  /// No description provided for @myPage_work.
+  ///
+  /// In en, this message translates to:
+  /// **'My work'**
+  String get myPage_work;
+
+  /// No description provided for @myPage_noWork.
+  ///
+  /// In en, this message translates to:
+  /// **'No work recorded on this device yet.'**
+  String get myPage_noWork;
+
+  /// No description provided for @myPage_last7.
+  ///
+  /// In en, this message translates to:
+  /// **'last 7 days'**
+  String get myPage_last7;
+
+  /// No description provided for @myPage_last30.
+  ///
+  /// In en, this message translates to:
+  /// **'last 30 days'**
+  String get myPage_last30;
+
+  /// No description provided for @myPage_activeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'active days (30 days)'**
+  String get myPage_activeDays;
+
+  /// No description provided for @myPage_breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days: labels {labels} · reviews {reviews} · AI and agent {ai}'**
+  String myPage_breakdown(int labels, int reviews, int ai);
+
+  /// No description provided for @myPage_lastWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Last worked {when}'**
+  String myPage_lastWork(String when);
+
+  /// No description provided for @myPage_workHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted from the work history kept on this device.'**
+  String get myPage_workHint;
+
+  /// No description provided for @myPage_twoWeeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'2 weeks ago'**
+  String get myPage_twoWeeksAgo;
+
+  /// No description provided for @myPage_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get myPage_today;
+
+  /// No description provided for @myPage_projects.
+  ///
+  /// In en, this message translates to:
+  /// **'My projects ({count})'**
+  String myPage_projects(int count);
+
+  /// No description provided for @myPage_noProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet.'**
+  String get myPage_noProjects;
+
+  /// No description provided for @myPage_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} done'**
+  String myPage_progress(int done, int total);
+
+  /// No description provided for @myPage_personal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get myPage_personal;
+
+  /// No description provided for @myPage_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get myPage_shared;
+
+  /// No description provided for @myPage_myWork.
+  ///
+  /// In en, this message translates to:
+  /// **'my work {count} (30 days)'**
+  String myPage_myWork(int count);
+
+  /// No description provided for @myPage_device.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get myPage_device;
+
+  /// No description provided for @myPage_deviceCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{projects} projects · {items} items'**
+  String myPage_deviceCounts(int projects, int items);
+
+  /// No description provided for @myPage_storage.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} used of {quota} available in this browser'**
+  String myPage_storage(String used, String quota);
+
+  /// No description provided for @myPage_persisted.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser keeps this data even when space runs low.'**
+  String get myPage_persisted;
+
+  /// No description provided for @myPage_notPersisted.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser may delete this data when space runs low. Turn on cloud sync to keep a copy.'**
+  String get myPage_notPersisted;
+
+  /// No description provided for @myPage_deviceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.'**
+  String get myPage_deviceHint;
 }
 
 class _AppLocalizationsDelegate

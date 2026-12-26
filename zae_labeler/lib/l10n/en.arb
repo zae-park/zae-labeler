@@ -2272,5 +2272,92 @@
     "guide_cb3_b": "The owner uploads data to their own Google Drive and members download it. Members who already have the files can link them directly.",
     "guide_cb4_t": "Settle disagreements",
     "guide_cb4_b": "When two people label the same item differently it goes to “Awaiting review”. The owner or a reviewer picks which one to keep on the review screen.",
-    "guide_sampleProject": "Road objects"
+    "guide_sampleProject": "Road objects",
+    "myPage_title": "My page",
+    "myPage_work": "My work",
+    "myPage_noWork": "No work recorded on this device yet.",
+    "myPage_last7": "last 7 days",
+    "myPage_last30": "last 30 days",
+    "myPage_activeDays": "active days (30 days)",
+    "myPage_breakdown": "Last 30 days: labels {labels} · reviews {reviews} · AI and agent {ai}",
+    "@myPage_breakdown": {
+        "placeholders": {
+            "labels": {
+                "type": "int"
+            },
+            "reviews": {
+                "type": "int"
+            },
+            "ai": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_lastWork": "Last worked {when}",
+    "@myPage_lastWork": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            }
+        }
+    },
+    "myPage_workHint": "Counted from the work history kept on this device.",
+    "myPage_twoWeeksAgo": "2 weeks ago",
+    "myPage_today": "Today",
+    "myPage_projects": "My projects ({count})",
+    "@myPage_projects": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_noProjects": "No projects yet.",
+    "myPage_progress": "{done}/{total} done",
+    "@myPage_progress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_personal": "Personal",
+    "myPage_shared": "Shared",
+    "myPage_myWork": "my work {count} (30 days)",
+    "@myPage_myWork": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_device": "This device",
+    "myPage_deviceCounts": "{projects} projects · {items} items",
+    "@myPage_deviceCounts": {
+        "placeholders": {
+            "projects": {
+                "type": "int"
+            },
+            "items": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_storage": "{used} used of {quota} available in this browser",
+    "@myPage_storage": {
+        "placeholders": {
+            "used": {
+                "type": "String"
+            },
+            "quota": {
+                "type": "String"
+            }
+        }
+    },
+    "myPage_persisted": "The browser keeps this data even when space runs low.",
+    "myPage_notPersisted": "The browser may delete this data when space runs low. Turn on cloud sync to keep a copy.",
+    "myPage_deviceHint": "Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive."
 }

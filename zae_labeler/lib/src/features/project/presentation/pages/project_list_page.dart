@@ -21,6 +21,7 @@ import '../../domain/project_search.dart';
 import '../../application/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
+import 'my_page.dart';
 
 enum ProjectSort { original, name }
 
@@ -146,7 +147,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             onImport: _importProject,
             onJoin: () => showJoinDialog(context, ref),
           ),
-        AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding, compact: compact),
+        AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding, onOpenMyPage: () => openMyPage(context), compact: compact),
         const SizedBox(width: 8),
       ],
     );
