@@ -201,6 +201,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
         actions: [
           GuideButton(onPressed: () => showReviewGuide(context)),
           if (project != null && MediaQuery.sizeOf(context).width < 600) ...[
+            AskAiButton(project: project),
             IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
             _ReviewMoreMenu(project: project),
           ] else ...[
@@ -212,6 +213,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                 onPressed: () => openActivityPage(context, project.id),
               ),
             if (project != null) AutoLabelButton(project: project),
+            if (project != null) AskAiButton(project: project),
             if (project != null) PredictionImportButton(project: project),
             if (project != null)
               IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),

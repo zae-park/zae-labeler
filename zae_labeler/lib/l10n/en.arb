@@ -2272,5 +2272,52 @@
     "guide_cb3_b": "The owner uploads data to their own Google Drive and members download it. Members who already have the files can link them directly.",
     "guide_cb4_t": "Settle disagreements",
     "guide_cb4_b": "When two people label the same item differently it goes to “Awaiting review”. The owner or a reviewer picks which one to keep on the review screen.",
-    "guide_sampleProject": "Road objects"
+    "guide_sampleProject": "Road objects",
+    "askAi_title": "Ask AI",
+    "askAi_intro": "Ask about this project: progress, classes that need more examples, what to review, team quality.",
+    "askAi_privacy": "Project name, classes, counts, file names and labels are sent from this device to Anthropic. Your data files are not sent. Usage is billed to the key's account.",
+    "askAi_hint": "Ask a question",
+    "askAi_send": "Send",
+    "askAi_new": "New conversation",
+    "askAi_thinking": "Thinking…",
+    "askAi_usingTool": "Checking {tool}…",
+    "@askAi_usingTool": {
+        "placeholders": {
+            "tool": {
+                "type": "String"
+            }
+        }
+    },
+    "askAi_usedTools": "Looked at: {tools}",
+    "@askAi_usedTools": {
+        "placeholders": {
+            "tools": {
+                "type": "String"
+            }
+        }
+    },
+    "askAi_toolStatus": "progress",
+    "askAi_toolProject": "project settings",
+    "askAi_toolQuality": "team quality",
+    "askAi_toolActivity": "recent work",
+    "askAi_toolItems": "item list",
+    "askAi_q1": "Where does this project stand, and what should I do next?",
+    "askAi_q2": "Are any classes short of examples?",
+    "askAi_q3": "What should I review first?",
+    "askAi_q4": "How is the team's label quality?",
+    "askAi_truncated": "The answer was cut off because it was long.",
+    "askAi_keyNeeded": "To ask AI, add your Anthropic API key.",
+    "askAi_saveKey": "Save key",
+    "askAi_errorAuth": "The API key was rejected. Check the key.",
+    "askAi_errorNetwork": "Could not reach Anthropic. Check your internet connection.",
+    "askAi_errorBusy": "Anthropic is busy. Try again in a moment.",
+    "askAi_errorRefusal": "Claude did not answer this question. Try asking it another way.",
+    "askAi_error": "No answer: {error}",
+    "@askAi_error": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    }
 }

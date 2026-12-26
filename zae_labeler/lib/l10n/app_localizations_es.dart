@@ -4018,4 +4018,94 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_sampleProject => 'Objetos en la vía';
+
+  @override
+  String get askAi_title => 'Preguntar a la IA';
+
+  @override
+  String get askAi_intro =>
+      'Pregunta por este proyecto: avance, clases con pocos ejemplos, qué revisar y calidad del equipo.';
+
+  @override
+  String get askAi_privacy =>
+      'El nombre del proyecto, las clases, los recuentos, los nombres de archivo y las etiquetas se envían desde este dispositivo a Anthropic. Tus archivos de datos no se envían. El uso se cobra a la cuenta de la clave.';
+
+  @override
+  String get askAi_hint => 'Escribe una pregunta';
+
+  @override
+  String get askAi_send => 'Enviar';
+
+  @override
+  String get askAi_new => 'Nueva conversación';
+
+  @override
+  String get askAi_thinking => 'Pensando…';
+
+  @override
+  String askAi_usingTool(String tool) {
+    return 'Revisando $tool…';
+  }
+
+  @override
+  String askAi_usedTools(String tools) {
+    return 'Consultado: $tools';
+  }
+
+  @override
+  String get askAi_toolStatus => 'el avance';
+
+  @override
+  String get askAi_toolProject => 'la configuración del proyecto';
+
+  @override
+  String get askAi_toolQuality => 'la calidad del equipo';
+
+  @override
+  String get askAi_toolActivity => 'el trabajo reciente';
+
+  @override
+  String get askAi_toolItems => 'la lista de elementos';
+
+  @override
+  String get askAi_q1 => '¿Cómo va este proyecto y qué debería hacer después?';
+
+  @override
+  String get askAi_q2 => '¿Hay clases con pocos ejemplos?';
+
+  @override
+  String get askAi_q3 => '¿Qué debería revisar primero?';
+
+  @override
+  String get askAi_q4 => '¿Qué tal la calidad de las etiquetas del equipo?';
+
+  @override
+  String get askAi_truncated => 'La respuesta se cortó porque era larga.';
+
+  @override
+  String get askAi_keyNeeded =>
+      'Para preguntar a la IA, añade tu clave de API de Anthropic.';
+
+  @override
+  String get askAi_saveKey => 'Guardar clave';
+
+  @override
+  String get askAi_errorAuth => 'La clave de API fue rechazada. Revísala.';
+
+  @override
+  String get askAi_errorNetwork =>
+      'No se pudo conectar con Anthropic. Revisa tu conexión a internet.';
+
+  @override
+  String get askAi_errorBusy =>
+      'Anthropic está ocupado. Inténtalo de nuevo en un momento.';
+
+  @override
+  String get askAi_errorRefusal =>
+      'Claude no respondió a esta pregunta. Prueba a preguntarlo de otra forma.';
+
+  @override
+  String askAi_error(String error) {
+    return 'Sin respuesta: $error';
+  }
 }
