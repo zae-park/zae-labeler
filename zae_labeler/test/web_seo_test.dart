@@ -31,6 +31,11 @@ void main() {
     expect(File('web/og.png').existsSync(), isTrue);
   });
 
+  test('index.html: 검색엔진 소유 인증 태그(Google·네이버)', () {
+    expect(_meta(html, 'name', 'google-site-verification'), matches(RegExp(r'^[A-Za-z0-9_-]{43}$')));
+    expect(_meta(html, 'name', 'naver-site-verification'), matches(RegExp(r'^[0-9a-f]{40}$')));
+  });
+
   test('index.html: JS 없이도 읽히는 소개 글이 있고, 앱이 뜨면 지운다', () {
     expect(html, contains('<div id="intro">'));
     expect(RegExp(r'<h1>ZAE Labeler</h1>').hasMatch(html), isTrue);
