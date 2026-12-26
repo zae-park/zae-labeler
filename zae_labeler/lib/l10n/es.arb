@@ -1086,7 +1086,7 @@
     "guide_cb4_b": "Cuando dos personas etiquetan el mismo elemento de forma distinta, pasa a «Pendiente de revisión». El propietario o un revisor elige cuál conservar en la pantalla de revisión.",
     "guide_sampleProject": "Objetos en la vía",
     "askAi_title": "Preguntar a la IA",
-    "askAi_intro": "Pregunta por este proyecto: avance, clases con pocos ejemplos, qué revisar y calidad del equipo.",
+    "askAi_intro": "Pregunta por este proyecto (avance, clases con pocos ejemplos, qué revisar, calidad del equipo) o por cómo hacer algo en la app.",
     "askAi_privacy": "El nombre del proyecto, las clases, los recuentos, los nombres de archivo y las etiquetas se envían desde este dispositivo a Anthropic. Tus archivos de datos no se envían. El uso se cobra a la cuenta de la clave.",
     "askAi_hint": "Escribe una pregunta",
     "askAi_send": "Enviar",
@@ -1150,5 +1150,7 @@
     "clearDevice_action": "Vaciar",
     "clearDevice_done": "Se vació este dispositivo y se volvieron a descargar tus proyectos.",
     "clearDevice_failed": "No se pudieron subir los cambios, así que no se borró nada.",
-    "clearDevice_hint": "Libera espacio. Los proyectos y etiquetas vuelven desde la nube."
+    "clearDevice_hint": "Libera espacio. Los proyectos y etiquetas vuelven desde la nube.",
+    "askAi_toolHowTo": "guía de uso",
+    "askAi_q5": "¿Cómo exporto este proyecto a YOLO?"
 }

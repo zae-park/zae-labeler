@@ -3982,7 +3982,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAi_intro =>
-      'Ask about this project: progress, classes that need more examples, what to review, team quality.';
+      'Ask about this project (progress, classes that need more examples, what to review, team quality) or how to do something in the app.';
 
   @override
   String get askAi_privacy =>
@@ -4229,4 +4229,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get clearDevice_hint =>
       'Frees space. Projects and labels come back from the cloud.';
+
+  @override
+  String get askAi_toolHowTo => 'user guide';
+
+  @override
+  String get askAi_q5 => 'How do I export this project as YOLO?';
 }

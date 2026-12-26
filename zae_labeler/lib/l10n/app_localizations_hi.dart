@@ -3981,7 +3981,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get askAi_intro =>
-      'इस प्रोजेक्ट के बारे में पूछें: प्रगति, किन क्लास में उदाहरण कम हैं, क्या रिव्यू करना है, टीम की गुणवत्ता।';
+      'इस प्रोजेक्ट (प्रगति, कम उदाहरण वाली क्लास, पहले क्या देखें, टीम की गुणवत्ता) या ऐप के इस्तेमाल के बारे में पूछें।';
 
   @override
   String get askAi_privacy =>
@@ -4229,4 +4229,10 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get clearDevice_hint =>
       'जगह खाली करता है। प्रोजेक्ट और लेबल क्लाउड से वापस आते हैं।';
+
+  @override
+  String get askAi_toolHowTo => 'उपयोग गाइड';
+
+  @override
+  String get askAi_q5 => 'इस प्रोजेक्ट को YOLO में कैसे एक्सपोर्ट करूँ?';
 }

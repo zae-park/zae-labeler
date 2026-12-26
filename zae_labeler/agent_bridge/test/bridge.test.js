@@ -82,7 +82,7 @@ test('MCP 초기화·도구 목록, 탭 없으면 안내 오류, 탭이 연결�
   const list = await b.rpc('tools/list', {});
   assert.deepEqual(
     list.result.tools.map((x) => x.name),
-    ['list_projects', 'get_project', 'list_items', 'get_item', 'project_status', 'get_quality', 'recent_activity', 'set_label', 'set_labels'],
+    ['list_projects', 'get_project', 'list_items', 'get_item', 'project_status', 'get_quality', 'recent_activity', 'how_to', 'set_label', 'set_labels'],
   );
 
   const offline = await b.rpc('tools/call', { name: 'list_projects', arguments: {} });

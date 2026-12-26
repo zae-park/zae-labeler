@@ -1972,6 +1972,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String clearDevice_hint = keepWords(_i.clearDevice_hint);
   @override
+  late final String askAi_toolHowTo = keepWords(_i.askAi_toolHowTo);
+  @override
+  late final String askAi_q5 = keepWords(_i.askAi_q5);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

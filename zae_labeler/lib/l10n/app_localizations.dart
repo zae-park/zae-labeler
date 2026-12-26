@@ -6629,7 +6629,7 @@ abstract class AppLocalizations {
   /// No description provided for @askAi_intro.
   ///
   /// In en, this message translates to:
-  /// **'Ask about this project: progress, classes that need more examples, what to review, team quality.'**
+  /// **'Ask about this project (progress, classes that need more examples, what to review, team quality) or how to do something in the app.'**
   String get askAi_intro;
 
   /// No description provided for @askAi_privacy.
@@ -7015,6 +7015,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Frees space. Projects and labels come back from the cloud.'**
   String get clearDevice_hint;
+
+  /// No description provided for @askAi_toolHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'user guide'**
+  String get askAi_toolHowTo;
+
+  /// No description provided for @askAi_q5.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I export this project as YOLO?'**
+  String get askAi_q5;
 }
 
 class _AppLocalizationsDelegate
