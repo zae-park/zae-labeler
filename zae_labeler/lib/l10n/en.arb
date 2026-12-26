@@ -2449,5 +2449,13 @@
     },
     "myPage_persisted": "The browser keeps this data even when space runs low.",
     "myPage_notPersisted": "The browser may delete this data when space runs low. Turn on cloud sync to keep a copy.",
-    "myPage_deviceHint": "Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive."
+    "myPage_deviceHint": "Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.",
+    "myPage_persist": "Ask the browser to keep this data",
+    "myPage_persistDenied": "The browser didn't allow it this time. It decides based on how often you use the site.",
+    "clearDevice_title": "Clear this device",
+    "clearDevice_confirm": "First upload all changes, then remove this device's projects, labels and data files and download projects and labels again from the cloud. Data files not backed up to Google Drive will need to be picked again.",
+    "clearDevice_action": "Clear",
+    "clearDevice_done": "Cleared this device and downloaded your projects again.",
+    "clearDevice_failed": "Couldn't upload your changes, so nothing was cleared.",
+    "clearDevice_hint": "Frees space. Projects and labels come back from the cloud."
 }

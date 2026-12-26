@@ -14,3 +14,11 @@ Future<StorageEstimate?> estimateStorage() async {
     return null;
   }
 }
+
+Future<bool> requestPersist() async {
+  try {
+    return (await web.window.navigator.storage.persist().toDart).toDart;
+  } catch (_) {
+    return false;
+  }
+}

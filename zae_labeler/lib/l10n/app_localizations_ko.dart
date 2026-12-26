@@ -4024,4 +4024,30 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get myPage_deviceHint =>
       '데이터 파일(이미지·텍스트 등)은 Google Drive에 보관하지 않으면 이 기기에만 있어요.';
+
+  @override
+  String get myPage_persist => '브라우저에 보관 유지 요청';
+
+  @override
+  String get myPage_persistDenied =>
+      '이번에는 브라우저가 허용하지 않았어요. 사이트를 쓰는 빈도 등으로 브라우저가 정해요.';
+
+  @override
+  String get clearDevice_title => '이 기기 비우기';
+
+  @override
+  String get clearDevice_confirm =>
+      '먼저 변경 사항을 모두 올린 뒤, 이 기기의 프로젝트·라벨·데이터 파일을 지우고 프로젝트와 라벨을 클라우드에서 다시 받아요. Google Drive에 보관하지 않은 데이터 파일은 다시 골라야 해요.';
+
+  @override
+  String get clearDevice_action => '비우기';
+
+  @override
+  String get clearDevice_done => '이 기기를 비우고 프로젝트를 다시 받았어요.';
+
+  @override
+  String get clearDevice_failed => '변경 사항을 올리지 못해 아무것도 지우지 않았어요.';
+
+  @override
+  String get clearDevice_hint => '공간을 비워요. 프로젝트와 라벨은 클라우드에서 다시 받아요.';
 }

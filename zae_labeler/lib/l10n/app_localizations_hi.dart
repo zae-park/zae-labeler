@@ -4200,4 +4200,33 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get myPage_deviceHint =>
       'डेटा फ़ाइलें (इमेज, टेक्स्ट आदि) Google Drive में बैकअप न करने पर सिर्फ़ इस डिवाइस पर रहती हैं।';
+
+  @override
+  String get myPage_persist => 'ब्राउज़र से डेटा रखने को कहें';
+
+  @override
+  String get myPage_persistDenied =>
+      'इस बार ब्राउज़र ने अनुमति नहीं दी। ब्राउज़र साइट के इस्तेमाल के आधार पर तय करता है।';
+
+  @override
+  String get clearDevice_title => 'यह डिवाइस खाली करें';
+
+  @override
+  String get clearDevice_confirm =>
+      'पहले सभी बदलाव अपलोड होंगे, फिर इस डिवाइस के प्रोजेक्ट, लेबल और डेटा फ़ाइलें हटाकर प्रोजेक्ट और लेबल क्लाउड से दोबारा लिए जाएँगे। जो डेटा फ़ाइलें Google Drive में नहीं हैं, उन्हें फिर से चुनना होगा।';
+
+  @override
+  String get clearDevice_action => 'खाली करें';
+
+  @override
+  String get clearDevice_done =>
+      'यह डिवाइस खाली करके आपके प्रोजेक्ट दोबारा ले लिए गए।';
+
+  @override
+  String get clearDevice_failed =>
+      'बदलाव अपलोड नहीं हो सके, इसलिए कुछ नहीं हटाया गया।';
+
+  @override
+  String get clearDevice_hint =>
+      'जगह खाली करता है। प्रोजेक्ट और लेबल क्लाउड से वापस आते हैं।';
 }

@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../core/models/project/project_model.dart';
+import '../../../../infra/web/storage_estimate.dart';
 import '../../../activity/activity.dart';
 import '../../../auth/auth.dart';
 import '../../../cloud/cloud.dart';
@@ -359,10 +360,46 @@ class _DeviceCard extends ConsumerWidget {
               const SizedBox(height: 4),
               Text(l.myPage_storage(formatBytes(storage.usage), formatBytes(storage.quota)), style: muted),
               Text(storage.persisted ? l.myPage_persisted : l.myPage_notPersisted, style: muted),
+              if (!storage.persisted)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton.icon(
+                    key: const Key('my-page-persist'),
+                    icon: const Icon(Icons.lock_outline_rounded, size: 18),
+                    label: Text(l.myPage_persist),
+                    onPressed: () async {
+                      final ok = await requestPersist();
+                      ref.invalidate(deviceStorageProvider);
+                      if (context.mounted && !ok) {
+                        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.myPage_persistDenied)));
+                      }
+                    },
+                  ),
+                ),
             ],
             const SizedBox(height: 4),
             Text(l.myPage_deviceHint, style: muted),
-            if (auth.isSignedIn) ...[const Divider(height: 24), const SessionSettings()],
+            if (auth.isSignedIn) ...[
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: OutlinedButton.icon(
+                  key: const Key('my-page-clear-device'),
+                  icon: const Icon(Icons.cleaning_services_outlined, size: 18),
+                  label: Text(l.clearDevice_title),
+                  onPressed: ref.watch(canClearOnSignOutProvider)
+                      ? () async {
+                          await confirmClearDevice(context, ref);
+                          ref.invalidate(deviceStorageProvider);
+                          ref.invalidate(myWorkProvider);
+                        }
+                      : null,
+                ),
+              ),
+              Text(ref.watch(canClearOnSignOutProvider) ? l.clearDevice_hint : l.session_clearNeedsSync, style: muted),
+              const Divider(height: 24),
+              const SessionSettings(),
+            ],
           ],
         ),
       ),

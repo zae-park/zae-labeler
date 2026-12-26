@@ -3965,4 +3965,29 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get myPage_deviceHint => '数据文件(图片、文本等)如果没有备份到 Google Drive,就只保存在本设备上。';
+
+  @override
+  String get myPage_persist => '请求浏览器保留数据';
+
+  @override
+  String get myPage_persistDenied => '这次浏览器没有允许。浏览器会根据使用频率等决定。';
+
+  @override
+  String get clearDevice_title => '清空本设备';
+
+  @override
+  String get clearDevice_confirm =>
+      '先上传所有更改,然后删除本设备的项目、标签和数据文件,再从云端重新下载项目和标签。未备份到 Google Drive 的数据文件需要重新选择。';
+
+  @override
+  String get clearDevice_action => '清空';
+
+  @override
+  String get clearDevice_done => '已清空本设备并重新下载项目。';
+
+  @override
+  String get clearDevice_failed => '未能上传更改,因此没有删除任何内容。';
+
+  @override
+  String get clearDevice_hint => '释放空间。项目和标签会从云端重新下载。';
 }

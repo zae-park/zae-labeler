@@ -1956,6 +1956,22 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String myPage_deviceHint = keepWords(_i.myPage_deviceHint);
   @override
+  late final String myPage_persist = keepWords(_i.myPage_persist);
+  @override
+  late final String myPage_persistDenied = keepWords(_i.myPage_persistDenied);
+  @override
+  late final String clearDevice_title = keepWords(_i.clearDevice_title);
+  @override
+  late final String clearDevice_confirm = keepWords(_i.clearDevice_confirm);
+  @override
+  late final String clearDevice_action = keepWords(_i.clearDevice_action);
+  @override
+  late final String clearDevice_done = keepWords(_i.clearDevice_done);
+  @override
+  late final String clearDevice_failed = keepWords(_i.clearDevice_failed);
+  @override
+  late final String clearDevice_hint = keepWords(_i.clearDevice_hint);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

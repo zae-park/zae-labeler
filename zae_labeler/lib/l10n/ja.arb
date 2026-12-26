@@ -1142,5 +1142,13 @@
     "myPage_storage": "このブラウザーで {quota} 中 {used} を使用",
     "myPage_persisted": "空き容量が少なくなっても、ブラウザーはこのデータを削除しません。",
     "myPage_notPersisted": "空き容量が少なくなると、ブラウザーがこのデータを削除することがあります。クラウド同期をオンにするとコピーが残ります。",
-    "myPage_deviceHint": "データファイル(画像・テキストなど)は、Google Drive に保管しない限りこの端末にだけあります。"
+    "myPage_deviceHint": "データファイル(画像・テキストなど)は、Google Drive に保管しない限りこの端末にだけあります。",
+    "myPage_persist": "ブラウザーに保持を依頼",
+    "myPage_persistDenied": "今回はブラウザーが許可しませんでした。サイトの利用頻度などでブラウザーが判断します。",
+    "clearDevice_title": "この端末を空にする",
+    "clearDevice_confirm": "まず変更をすべてアップロードしてから、この端末のプロジェクト・ラベル・データファイルを削除し、プロジェクトとラベルをクラウドから取り直します。Google Drive に保管していないデータファイルは選び直す必要があります。",
+    "clearDevice_action": "空にする",
+    "clearDevice_done": "この端末を空にして、プロジェクトを取り直しました。",
+    "clearDevice_failed": "変更をアップロードできなかったため、何も削除していません。",
+    "clearDevice_hint": "空き容量を増やします。プロジェクトとラベルはクラウドから取り直します。"
 }

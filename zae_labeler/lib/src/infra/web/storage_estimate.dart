@@ -13,3 +13,6 @@ class StorageEstimate {
 }
 
 Future<StorageEstimate?> estimateStorage() => impl.estimateStorage();
+
+/// 공간이 부족해도 지우지 말라고 브라우저에 요청합니다(허용 여부는 브라우저가 정함). 웹이 아니면 false.
+Future<bool> requestPersist() => impl.requestPersist();
