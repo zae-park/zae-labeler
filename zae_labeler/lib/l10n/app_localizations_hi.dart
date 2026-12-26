@@ -3975,4 +3975,94 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_sampleProject => 'सड़क की वस्तुएँ';
+
+  @override
+  String get askAi_title => 'AI से पूछें';
+
+  @override
+  String get askAi_intro =>
+      'इस प्रोजेक्ट के बारे में पूछें: प्रगति, किन क्लास में उदाहरण कम हैं, क्या रिव्यू करना है, टीम की गुणवत्ता।';
+
+  @override
+  String get askAi_privacy =>
+      'प्रोजेक्ट का नाम, क्लास, गिनती, फ़ाइल नाम और लेबल इस डिवाइस से Anthropic को भेजे जाते हैं। आपकी डेटा फ़ाइलें नहीं भेजी जातीं। शुल्क कुंजी वाले खाते से लिया जाता है।';
+
+  @override
+  String get askAi_hint => 'सवाल लिखें';
+
+  @override
+  String get askAi_send => 'भेजें';
+
+  @override
+  String get askAi_new => 'नई बातचीत';
+
+  @override
+  String get askAi_thinking => 'सोच रहा है…';
+
+  @override
+  String askAi_usingTool(String tool) {
+    return '$tool देख रहा है…';
+  }
+
+  @override
+  String askAi_usedTools(String tools) {
+    return 'देखी गई जानकारी: $tools';
+  }
+
+  @override
+  String get askAi_toolStatus => 'प्रगति';
+
+  @override
+  String get askAi_toolProject => 'प्रोजेक्ट सेटिंग';
+
+  @override
+  String get askAi_toolQuality => 'टीम की गुणवत्ता';
+
+  @override
+  String get askAi_toolActivity => 'हाल का काम';
+
+  @override
+  String get askAi_toolItems => 'आइटम सूची';
+
+  @override
+  String get askAi_q1 => 'यह प्रोजेक्ट कहाँ तक पहुँचा है और आगे क्या करूँ?';
+
+  @override
+  String get askAi_q2 => 'क्या किसी क्लास में उदाहरण कम हैं?';
+
+  @override
+  String get askAi_q3 => 'पहले क्या रिव्यू करूँ?';
+
+  @override
+  String get askAi_q4 => 'टीम के लेबल की गुणवत्ता कैसी है?';
+
+  @override
+  String get askAi_truncated => 'जवाब लंबा था, इसलिए कट गया।';
+
+  @override
+  String get askAi_keyNeeded =>
+      'AI से पूछने के लिए अपनी Anthropic API कुंजी जोड़ें।';
+
+  @override
+  String get askAi_saveKey => 'कुंजी सहेजें';
+
+  @override
+  String get askAi_errorAuth => 'API कुंजी अस्वीकार हुई। कुंजी जाँचें।';
+
+  @override
+  String get askAi_errorNetwork =>
+      'Anthropic से कनेक्ट नहीं हो सका। इंटरनेट कनेक्शन जाँचें।';
+
+  @override
+  String get askAi_errorBusy =>
+      'Anthropic व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get askAi_errorRefusal =>
+      'Claude ने इस सवाल का जवाब नहीं दिया। दूसरे तरीके से पूछें।';
+
+  @override
+  String askAi_error(String error) {
+    return 'जवाब नहीं मिला: $error';
+  }
 }

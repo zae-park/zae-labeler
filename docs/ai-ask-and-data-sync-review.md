@@ -73,7 +73,7 @@ features/assistant/domain/assistant_tools.dart   ← 읽기 전용 도구(순수
 | 단계 | 내용 | 크기 |
 |---|---|---|
 | 1 ✅ | MCP 질문 도구 `project_status`·`get_quality`·`recent_activity` + `list_items` 필터 확장(`disputed`·`not_reviewed`·`approved`·`labeled_with_problems`·`class`), 프롬프트 `project_status`·`review_disputes`, 연결 화면 질문 예시(6개 언어). 도구는 `features/agent/application/agent_insight_tools.dart`(순수 함수), 공동 작업 정보는 review의 `readCollabReview`로 받아 새 기능 간 의존 없음 | 완료 |
-| 2 | 앱 안 대화 패널(읽기 전용), 스트리밍, 기록, 6개 언어 문구 | PR 1~2개, 중간 |
+| 2 ✅ | 앱 안 "AI에게 묻기" 패널(검수 화면, 내 API 키, 읽기 전용 도구 5개, 6개 언어). 원본 파일은 보내지 않음, 대화는 메모리에만 두고 로그아웃·키 삭제 때 지움. 브라우저 HTTP 한계로 스트리밍 대신 진행 표시("진행 상황 확인하는 중…") | 완료 |
 | 3 | 사용법 지식(`how_to`): site/pages 묶음을 앱에 넣고 검색 | PR 1개, 작음 |
 | 4 | (선택) 확인 후 실행하는 쓰기 동작 | 나중에 |
 
