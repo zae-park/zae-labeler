@@ -1,0 +1,67 @@
+{
+  "slug": "features/polygon",
+  "langs": {
+    "en": {
+      "nav": "Polygons",
+      "title": "Polygon annotation tool online — ZAE Labeler",
+      "description": "Outline objects with polygons in your browser for instance segmentation. Export COCO polygons or YOLO segmentation labels. Free and no install.",
+      "h1": "Polygon annotation in the browser",
+      "lead": "ZAE Labeler lets you outline objects point by point for instance segmentation datasets, then export them as COCO polygons or YOLO segmentation labels.",
+      "steps": {
+        "h2": "How to draw polygons",
+        "list": [
+          "Create a project in ZAE Labeler, choose “Polygon” and add your images and class names.",
+          "Click around the object to add points.",
+          "Click the first point or press Enter to close the shape. Press Esc to cancel a shape you are drawing.",
+          "Click a shape to select it and drag any point to move it. Pick its class with number keys 1–9.",
+          "Export when every object is outlined."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Export formats for polygons",
+          "paragraphs": [
+            "ZAE Labeler exports polygons as COCO JSON (segmentation polygons with their bounding boxes), YOLO segmentation (one .txt per image), CSV with one row per polygon, JSON Lines and Label Studio JSON."
+          ]
+        },
+        {
+          "h2": "Polygons or a pixel mask?",
+          "paragraphs": [
+            "Polygons are best for objects with clear outlines that you want as separate instances. For soft or irregular areas such as sky, road or a lesion, painting a pixel mask is usually faster; see segmentation masks."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "폴리곤",
+      "title": "폴리곤 라벨링 도구를 브라우저에서 — ZAE Labeler",
+      "description": "인스턴스 세그멘테이션용으로 물체 윤곽을 폴리곤으로 따세요. COCO 폴리곤이나 YOLO 세그멘테이션 라벨로 내보냅니다. 무료, 설치 없음.",
+      "h1": "브라우저에서 하는 폴리곤 라벨링",
+      "lead": "ZAE Labeler에서는 인스턴스 세그멘테이션 데이터셋용으로 물체의 윤곽을 점으로 찍어 따고, COCO 폴리곤이나 YOLO 세그멘테이션 라벨로 내보냅니다.",
+      "steps": {
+        "h2": "폴리곤을 그리는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 만들고 '폴리곤'을 고른 뒤 이미지와 클래스 이름을 넣습니다.",
+          "물체 둘레를 클릭해 점을 찍습니다.",
+          "첫 점을 누르거나 Enter를 눌러 도형을 닫습니다. 그리는 중인 도형은 Esc로 취소합니다.",
+          "도형을 눌러 고르고, 점을 끌어 옮깁니다. 숫자 1–9로 클래스를 고릅니다.",
+          "모든 물체를 다 따면 내보냅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "폴리곤 내보내기 형식",
+          "paragraphs": [
+            "ZAE Labeler는 폴리곤을 COCO JSON(세그멘테이션 폴리곤과 바운딩 박스), YOLO 세그멘테이션(이미지마다 .txt), 폴리곤마다 한 줄인 CSV, JSON Lines, Label Studio JSON으로 내보냅니다."
+          ]
+        },
+        {
+          "h2": "폴리곤과 픽셀 마스크 중 무엇을 쓸까",
+          "paragraphs": [
+            "폴리곤은 윤곽이 뚜렷하고 물체마다 따로 구분해야 할 때 좋습니다. 하늘·도로·병변처럼 경계가 흐리거나 불규칙한 영역은 픽셀 마스크를 칠하는 편이 대개 빠릅니다. 세그멘테이션 마스크 페이지를 보세요."
+          ]
+        }
+      ]
+    }
+  }
+}

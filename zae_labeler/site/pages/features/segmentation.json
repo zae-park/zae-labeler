@@ -1,0 +1,67 @@
+{
+  "slug": "features/segmentation",
+  "langs": {
+    "en": {
+      "nav": "Segmentation masks",
+      "title": "Image segmentation mask labeling online — ZAE Labeler",
+      "description": "Paint pixel segmentation masks in your browser with a brush, flood fill and edge snapping. Export mask PNGs or COCO RLE masks. Free, no install.",
+      "h1": "Segmentation masks in the browser",
+      "lead": "ZAE Labeler lets you paint pixel masks for semantic segmentation with three tools, brush, fill and edge trace, and export them as mask PNGs or COCO RLE masks.",
+      "steps": {
+        "h2": "How to paint a segmentation mask",
+        "list": [
+          "Create a project in ZAE Labeler and choose “Segmentation (binary)” for one class, or “Segmentation (several classes)”.",
+          "Pick a class and paint with the brush. Shift + mouse wheel changes the brush size; the eraser removes paint.",
+          "Use fill to spread over connected pixels of similar color, with an adjustable color tolerance.",
+          "Use edge trace for objects with clear borders: click along the edge, the line snaps to it, then press Enter to fill the inside.",
+          "Undo with Ctrl+Z, adjust mask opacity to check your work, then export."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Export formats for masks",
+          "paragraphs": [
+            "ZAE Labeler exports masks as PNG files at the original image size, where each pixel value is the class number (listed in classes.csv), and as COCO JSON with RLE masks."
+          ]
+        },
+        {
+          "h2": "Detail and devices",
+          "paragraphs": [
+            "You choose how fine the mask grid is in the advanced settings. On a touch screen, long-press opens the quick tool menu and two fingers zoom and move; on a computer, right-click or wheel-click opens it."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "세그멘테이션 마스크",
+      "title": "이미지 세그멘테이션 마스크 라벨링 — ZAE Labeler",
+      "description": "브러시·확산 채우기·엣지 따기로 픽셀 세그멘테이션 마스크를 브라우저에서 칠하세요. 마스크 PNG나 COCO RLE로 내보냅니다. 무료, 설치 없음.",
+      "h1": "브라우저에서 하는 세그멘테이션 마스크",
+      "lead": "ZAE Labeler에서는 브러시, 채우기, 엣지 따기 세 가지 도구로 시맨틱 세그멘테이션용 픽셀 마스크를 칠하고, 마스크 PNG나 COCO RLE 마스크로 내보냅니다.",
+      "steps": {
+        "h2": "세그멘테이션 마스크를 칠하는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 만들고 클래스 하나면 '세그멘테이션 (있다/없다)', 여러 개면 '세그멘테이션 (여러 클래스)'을 고릅니다.",
+          "클래스를 고르고 브러시로 칠합니다. Shift + 마우스 휠로 브러시 크기를 바꾸고, 지우개로 지웁니다.",
+          "채우기는 비슷한 색으로 이어진 픽셀에 퍼져 칠해집니다. 색 허용 범위를 조절할 수 있습니다.",
+          "경계가 뚜렷한 물체는 엣지 따기를 씁니다. 가장자리를 따라 클릭하면 선이 경계에 붙고, Enter로 안쪽을 채웁니다.",
+          "Ctrl+Z로 되돌리고, 마스크 투명도를 바꿔 확인한 뒤 내보냅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "마스크 내보내기 형식",
+          "paragraphs": [
+            "ZAE Labeler는 마스크를 원본 이미지 크기의 PNG(픽셀 값 = 클래스 번호, classes.csv에 목록)와 RLE 마스크를 담은 COCO JSON으로 내보냅니다."
+          ]
+        },
+        {
+          "h2": "세밀함과 기기",
+          "paragraphs": [
+            "마스크 격자를 얼마나 촘촘하게 할지는 고급 설정에서 고릅니다. 터치 화면에서는 길게 눌러 빠른 도구 메뉴를 열고 두 손가락으로 확대·이동합니다. 컴퓨터에서는 오른쪽 클릭이나 휠 클릭으로 엽니다."
+          ]
+        }
+      ]
+    }
+  }
+}
