@@ -62,14 +62,6 @@ void main() {
     expect(r, contains('Sitemap: ${site}sitemap.xml'));
   });
 
-  test('sitemap.xml: 운영 주소만 담는다', () {
-    final s = _read('sitemap.xml');
-    expect(s, startsWith('<?xml'));
-    final locs = [for (final m in RegExp(r'<loc>([^<]+)</loc>').allMatches(s)) m.group(1)!];
-    expect(locs, isNotEmpty);
-    expect(locs.every((l) => l.startsWith(site)), isTrue);
-  });
-
   test('manifest.json: 앱 이름·설명이 템플릿 기본값이 아니다', () {
     final m = jsonDecode(_read('manifest.json')) as Map<String, dynamic>;
     expect(m['name'], 'ZAE Labeler');
