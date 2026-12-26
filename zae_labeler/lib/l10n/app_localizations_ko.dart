@@ -3810,6 +3810,91 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_sampleProject => '도로 객체 탐지';
 
   @override
+  String get askAi_title => 'AI에게 묻기';
+
+  @override
+  String get askAi_intro => '이 프로젝트의 진행 상황, 예시가 부족한 클래스, 검수할 항목, 팀 품질을 물어보세요.';
+
+  @override
+  String get askAi_privacy =>
+      '프로젝트 이름·클래스·개수·파일 이름·라벨이 이 기기에서 Anthropic으로 전송됩니다. 데이터 파일은 보내지 않습니다. 요금은 키의 계정에 청구됩니다.';
+
+  @override
+  String get askAi_hint => '질문을 입력하세요';
+
+  @override
+  String get askAi_send => '보내기';
+
+  @override
+  String get askAi_new => '새 대화';
+
+  @override
+  String get askAi_thinking => '생각하는 중…';
+
+  @override
+  String askAi_usingTool(String tool) {
+    return '$tool 확인하는 중…';
+  }
+
+  @override
+  String askAi_usedTools(String tools) {
+    return '확인한 정보: $tools';
+  }
+
+  @override
+  String get askAi_toolStatus => '진행 상황';
+
+  @override
+  String get askAi_toolProject => '프로젝트 설정';
+
+  @override
+  String get askAi_toolQuality => '팀 품질';
+
+  @override
+  String get askAi_toolActivity => '최근 작업';
+
+  @override
+  String get askAi_toolItems => '항목 목록';
+
+  @override
+  String get askAi_q1 => '어디까지 됐고 다음에 뭘 하면 좋을까?';
+
+  @override
+  String get askAi_q2 => '예시가 부족한 클래스가 있어?';
+
+  @override
+  String get askAi_q3 => '무엇부터 검수하면 좋을까?';
+
+  @override
+  String get askAi_q4 => '팀의 라벨 품질은 어때?';
+
+  @override
+  String get askAi_truncated => '답이 길어서 잘렸습니다.';
+
+  @override
+  String get askAi_keyNeeded => 'AI에게 물으려면 Anthropic API 키를 넣으세요.';
+
+  @override
+  String get askAi_saveKey => '키 저장';
+
+  @override
+  String get askAi_errorAuth => 'API 키가 거부되었습니다. 키를 확인하세요.';
+
+  @override
+  String get askAi_errorNetwork => 'Anthropic에 연결하지 못했습니다. 인터넷 연결을 확인하세요.';
+
+  @override
+  String get askAi_errorBusy => 'Anthropic이 바쁩니다. 잠시 뒤 다시 시도하세요.';
+
+  @override
+  String get askAi_errorRefusal => 'Claude가 이 질문에는 답하지 않았습니다. 다르게 물어보세요.';
+
+  @override
+  String askAi_error(String error) {
+    return '답을 받지 못했습니다: $error';
+  }
+
+  @override
   String get driveAuto_switch => '자동 보관';
 
   @override

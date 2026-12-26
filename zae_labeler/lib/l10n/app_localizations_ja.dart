@@ -3834,6 +3834,91 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_sampleProject => '道路の物体検出';
 
   @override
+  String get askAi_title => 'AIに聞く';
+
+  @override
+  String get askAi_intro => 'このプロジェクトの進み具合、例が足りないクラス、確認すべき項目、チームの品質を聞いてみましょう。';
+
+  @override
+  String get askAi_privacy =>
+      'プロジェクト名・クラス・件数・ファイル名・ラベルがこの端末から Anthropic に送られます。データファイルは送りません。料金はキーのアカウントに請求されます。';
+
+  @override
+  String get askAi_hint => '質問を入力';
+
+  @override
+  String get askAi_send => '送信';
+
+  @override
+  String get askAi_new => '新しい会話';
+
+  @override
+  String get askAi_thinking => '考えています…';
+
+  @override
+  String askAi_usingTool(String tool) {
+    return '$toolを確認しています…';
+  }
+
+  @override
+  String askAi_usedTools(String tools) {
+    return '確認した情報: $tools';
+  }
+
+  @override
+  String get askAi_toolStatus => '進み具合';
+
+  @override
+  String get askAi_toolProject => 'プロジェクト設定';
+
+  @override
+  String get askAi_toolQuality => 'チームの品質';
+
+  @override
+  String get askAi_toolActivity => '最近の作業';
+
+  @override
+  String get askAi_toolItems => '項目一覧';
+
+  @override
+  String get askAi_q1 => 'どこまで進んでいて、次に何をすればいい？';
+
+  @override
+  String get askAi_q2 => '例が足りないクラスはある？';
+
+  @override
+  String get askAi_q3 => '何から確認すればいい？';
+
+  @override
+  String get askAi_q4 => 'チームのラベル品質はどう？';
+
+  @override
+  String get askAi_truncated => '回答が長いため途中で切れました。';
+
+  @override
+  String get askAi_keyNeeded => 'AIに聞くには Anthropic API キーを入力してください。';
+
+  @override
+  String get askAi_saveKey => 'キーを保存';
+
+  @override
+  String get askAi_errorAuth => 'API キーが拒否されました。キーを確認してください。';
+
+  @override
+  String get askAi_errorNetwork => 'Anthropic に接続できませんでした。インターネット接続を確認してください。';
+
+  @override
+  String get askAi_errorBusy => 'Anthropic が混み合っています。少し待ってからもう一度お試しください。';
+
+  @override
+  String get askAi_errorRefusal => 'Claude はこの質問に答えませんでした。別の聞き方を試してください。';
+
+  @override
+  String askAi_error(String error) {
+    return '回答を受け取れませんでした: $error';
+  }
+
+  @override
   String get driveAuto_switch => '自動で保管';
 
   @override

@@ -3978,6 +3978,95 @@ class AppLocalizationsEn extends AppLocalizations {
   String get guide_sampleProject => 'Road objects';
 
   @override
+  String get askAi_title => 'Ask AI';
+
+  @override
+  String get askAi_intro =>
+      'Ask about this project: progress, classes that need more examples, what to review, team quality.';
+
+  @override
+  String get askAi_privacy =>
+      'Project name, classes, counts, file names and labels are sent from this device to Anthropic. Your data files are not sent. Usage is billed to the key\'s account.';
+
+  @override
+  String get askAi_hint => 'Ask a question';
+
+  @override
+  String get askAi_send => 'Send';
+
+  @override
+  String get askAi_new => 'New conversation';
+
+  @override
+  String get askAi_thinking => 'Thinking…';
+
+  @override
+  String askAi_usingTool(String tool) {
+    return 'Checking $tool…';
+  }
+
+  @override
+  String askAi_usedTools(String tools) {
+    return 'Looked at: $tools';
+  }
+
+  @override
+  String get askAi_toolStatus => 'progress';
+
+  @override
+  String get askAi_toolProject => 'project settings';
+
+  @override
+  String get askAi_toolQuality => 'team quality';
+
+  @override
+  String get askAi_toolActivity => 'recent work';
+
+  @override
+  String get askAi_toolItems => 'item list';
+
+  @override
+  String get askAi_q1 =>
+      'Where does this project stand, and what should I do next?';
+
+  @override
+  String get askAi_q2 => 'Are any classes short of examples?';
+
+  @override
+  String get askAi_q3 => 'What should I review first?';
+
+  @override
+  String get askAi_q4 => 'How is the team\'s label quality?';
+
+  @override
+  String get askAi_truncated => 'The answer was cut off because it was long.';
+
+  @override
+  String get askAi_keyNeeded => 'To ask AI, add your Anthropic API key.';
+
+  @override
+  String get askAi_saveKey => 'Save key';
+
+  @override
+  String get askAi_errorAuth => 'The API key was rejected. Check the key.';
+
+  @override
+  String get askAi_errorNetwork =>
+      'Could not reach Anthropic. Check your internet connection.';
+
+  @override
+  String get askAi_errorBusy => 'Anthropic is busy. Try again in a moment.';
+
+  @override
+  String get askAi_errorRefusal =>
+      'Claude did not answer this question. Try asking it another way.';
+
+  @override
+  String askAi_error(String error) {
+    return 'No answer: $error';
+  }
+
+  @override
   String get driveAuto_switch => 'Back up automatically';
 
   @override

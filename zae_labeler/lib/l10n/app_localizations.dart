@@ -6620,6 +6620,162 @@ abstract class AppLocalizations {
   /// **'Road objects'**
   String get guide_sampleProject;
 
+  /// No description provided for @askAi_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AI'**
+  String get askAi_title;
+
+  /// No description provided for @askAi_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about this project: progress, classes that need more examples, what to review, team quality.'**
+  String get askAi_intro;
+
+  /// No description provided for @askAi_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Project name, classes, counts, file names and labels are sent from this device to Anthropic. Your data files are not sent. Usage is billed to the key\'s account.'**
+  String get askAi_privacy;
+
+  /// No description provided for @askAi_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a question'**
+  String get askAi_hint;
+
+  /// No description provided for @askAi_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get askAi_send;
+
+  /// No description provided for @askAi_new.
+  ///
+  /// In en, this message translates to:
+  /// **'New conversation'**
+  String get askAi_new;
+
+  /// No description provided for @askAi_thinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking…'**
+  String get askAi_thinking;
+
+  /// No description provided for @askAi_usingTool.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking {tool}…'**
+  String askAi_usingTool(String tool);
+
+  /// No description provided for @askAi_usedTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Looked at: {tools}'**
+  String askAi_usedTools(String tools);
+
+  /// No description provided for @askAi_toolStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'progress'**
+  String get askAi_toolStatus;
+
+  /// No description provided for @askAi_toolProject.
+  ///
+  /// In en, this message translates to:
+  /// **'project settings'**
+  String get askAi_toolProject;
+
+  /// No description provided for @askAi_toolQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'team quality'**
+  String get askAi_toolQuality;
+
+  /// No description provided for @askAi_toolActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'recent work'**
+  String get askAi_toolActivity;
+
+  /// No description provided for @askAi_toolItems.
+  ///
+  /// In en, this message translates to:
+  /// **'item list'**
+  String get askAi_toolItems;
+
+  /// No description provided for @askAi_q1.
+  ///
+  /// In en, this message translates to:
+  /// **'Where does this project stand, and what should I do next?'**
+  String get askAi_q1;
+
+  /// No description provided for @askAi_q2.
+  ///
+  /// In en, this message translates to:
+  /// **'Are any classes short of examples?'**
+  String get askAi_q2;
+
+  /// No description provided for @askAi_q3.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I review first?'**
+  String get askAi_q3;
+
+  /// No description provided for @askAi_q4.
+  ///
+  /// In en, this message translates to:
+  /// **'How is the team\'s label quality?'**
+  String get askAi_q4;
+
+  /// No description provided for @askAi_truncated.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer was cut off because it was long.'**
+  String get askAi_truncated;
+
+  /// No description provided for @askAi_keyNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'To ask AI, add your Anthropic API key.'**
+  String get askAi_keyNeeded;
+
+  /// No description provided for @askAi_saveKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Save key'**
+  String get askAi_saveKey;
+
+  /// No description provided for @askAi_errorAuth.
+  ///
+  /// In en, this message translates to:
+  /// **'The API key was rejected. Check the key.'**
+  String get askAi_errorAuth;
+
+  /// No description provided for @askAi_errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not reach Anthropic. Check your internet connection.'**
+  String get askAi_errorNetwork;
+
+  /// No description provided for @askAi_errorBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Anthropic is busy. Try again in a moment.'**
+  String get askAi_errorBusy;
+
+  /// No description provided for @askAi_errorRefusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude did not answer this question. Try asking it another way.'**
+  String get askAi_errorRefusal;
+
+  /// No description provided for @askAi_error.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer: {error}'**
+  String askAi_error(String error);
+
   /// No description provided for @driveAuto_switch.
   ///
   /// In en, this message translates to:
