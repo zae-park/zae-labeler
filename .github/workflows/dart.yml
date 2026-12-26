@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       matrix:
         # macOS는 main에 들어갈 때만(PR·dev 푸시는 Linux·Windows). Flutter 버전은 아래에 고정이라 SDK 축은 두지 않음.
-        os: ${{ fromJSON((github.event_name == 'push' && github.ref == 'refs/heads/main') && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
+        os: ${{ fromJSON((github.event_name == 'push' && github.ref == 'refs/heads/main') && '["ubuntu-latest","windows-latest","macos-15-intel"]' || '["ubuntu-latest","windows-latest"]') }}
 
     steps:
       - uses: actions/checkout@v4

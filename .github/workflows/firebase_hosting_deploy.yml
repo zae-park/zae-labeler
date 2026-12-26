@@ -98,7 +98,10 @@ jobs:
     strategy:
       fail-fast: false   # 한 OS가 실패해도 나머지 OS 빌드는 끝까지 진행
       matrix:
-        os: [windows-latest, macos-latest, ubuntu-latest]
+        # macOS는 Intel 빌드 서버: arm64(macos-latest) 서버가 모자라 작업이 시작도 못 하고 취소되는 일이 잦음.
+        # Flutter 릴리스 빌드는 Intel 서버에서도 Apple 칩·Intel 맥 겸용(universal) 앱을 만듦(desktop_build_check.yml이 확인).
+        # macos-15-intel은 GitHub의 마지막 Intel 이미지(2027년 8월까지). 그 전에 arm64로 되돌리거나 다른 방법을 정해야 함.
+        os: [windows-latest, macos-15-intel, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
