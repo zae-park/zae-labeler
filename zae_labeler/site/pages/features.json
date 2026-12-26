@@ -1,0 +1,19 @@
+{
+  "slug": "features",
+  "langs": {
+    "en": {
+      "nav": "Features",
+      "title": "ZAE Labeler features — image, time-series and team labeling",
+      "description": "What ZAE Labeler can label: classification, bounding boxes, polygons, keypoints, segmentation masks, time-series ranges, team review and AI pre-labeling.",
+      "h1": "Features",
+      "lead": "ZAE Labeler is a free labeling tool that runs in your browser. Each page below explains one kind of labeling: how it works, what you can export, and when to use it."
+    },
+    "ko": {
+      "nav": "기능",
+      "title": "ZAE Labeler 기능 — 이미지·시계열·팀 라벨링",
+      "description": "ZAE Labeler로 할 수 있는 라벨링: 분류, 바운딩 박스, 폴리곤, 키포인트, 세그멘테이션 마스크, 시계열 구간, 팀 검수, AI 초벌 라벨.",
+      "h1": "기능",
+      "lead": "ZAE Labeler는 브라우저에서 쓰는 무료 라벨링 도구입니다. 아래 페이지마다 라벨링 종류 하나를 어떻게 하는지, 무엇으로 내보내는지, 언제 쓰면 좋은지 설명합니다."
+    }
+  }
+}

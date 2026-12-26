@@ -42,8 +42,21 @@ const featureKeys = [
   'splash_featExport',
 ];
 
-/// 콘텐츠 페이지 순서(소개 페이지 아래 링크 순서). site/pages의 파일은 모두 여기 있어야 합니다(테스트가 확인).
-const contentPageSlugs = ['faq', 'compare'];
+/// 콘텐츠 페이지 순서. 위쪽 단계(소개 페이지 아래·상단 링크)와 그 아래 하위 페이지(`features/...`).
+/// site/pages의 파일은 모두 여기 있어야 합니다(테스트가 확인).
+const contentPageSlugs = [
+  'faq',
+  'features',
+  'compare',
+  'features/image-classification',
+  'features/bounding-box',
+  'features/polygon',
+  'features/keypoints',
+  'features/segmentation',
+  'features/time-series',
+  'features/team-labeling',
+  'features/ai-pre-labeling',
+];
 
 class SiteLanguage {
   final String code, nativeName, countryCode, hreflang, ogLocale;
@@ -90,6 +103,9 @@ class ContentPage {
   String url(String code) => '$siteUrl${path(code).substring(1)}';
   Map<String, dynamic> copy(String code) => langs[code]!;
   String nav(String code) => copy(code)['nav'] as String;
+
+  /// 상위 페이지 slug(`features/polygon` → `features`). 위쪽 단계면 null.
+  String? get parent => slug.contains('/') ? slug.substring(0, slug.lastIndexOf('/')) : null;
 
   /// 번역이 있는 언어(사이트 언어 순서).
   List<SiteLanguage> get languages => [
@@ -158,7 +174,7 @@ String languageNav(String current, String label, {Map<String, String>? hrefs}) {
 
 /// 소개 페이지 아래의 콘텐츠 페이지 링크. 그 언어 번역이 없으면 영어 페이지로.
 String pageLinks(String code, List<ContentPage> pages) => [
-  for (final p in pages)
+  for (final p in pages.where((p) => p.parent == null))
     p.langs.containsKey(code)
         ? '<a href="${p.path(code)}">${esc(p.nav(code))}</a>'
         : '<a href="${p.path('en')}" hreflang="en" lang="en">${esc(p.nav('en'))}</a>',
@@ -223,6 +239,16 @@ const _css = '''
     thead th { background: #EEEBFF; }
     tbody th { background: #FAFAFD; min-width: 110px; }
     .note { font-size: 13px; color: #79767F; }
+    article ol { padding-left: 22px; margin: 0 0 12px; }
+    article ol li { margin: 0 0 8px; }
+    .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 20px; }
+    .cards a { display: block; height: 100%; box-sizing: border-box; background: #fff; border: 1px solid #E4E2EA; border-radius: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
+    .cards a:hover { border-color: #4F46E5; }
+    .cards strong { display: block; color: #4F46E5; margin-bottom: 4px; }
+    .cards span { font-size: 14px; color: #5F5C66; }
+    .related { font-size: 14px; margin-top: 24px; }
+    .related a { color: #4F46E5; }
+    .top a[aria-current] { font-weight: 700; text-decoration: underline; }
     article .center { text-align: center; margin-top: 28px; }
     @media (prefers-color-scheme: dark) {
       body { background: #141218; color: #E6E1E5; }
@@ -236,6 +262,9 @@ const _css = '''
       th, td { border-color: #36343B; }
       thead th { background: #2A2550; }
       tbody th { background: #211F26; }
+      .cards a { background: #1D1B20; border-color: #36343B; }
+      .cards strong { color: #A5A0FF; }
+      .cards span { color: #CAC4D0; }
     }''';
 
 String _head({
@@ -319,8 +348,10 @@ $facts
 ''';
 }
 
-String _pageJsonLd(ContentPage p, SiteLanguage lang) {
+String _pageJsonLd(ContentPage p, SiteLanguage lang, List<ContentPage> pages) {
   final c = p.copy(lang.code);
+  final parent = p.parent == null ? null : pages.firstWhere((o) => o.slug == p.parent);
+  final steps = c['steps'] as Map<String, dynamic>?;
   final page = <String, dynamic>{
     '@type': p.slug == 'faq' ? 'FAQPage' : 'WebPage',
     'name': c['title'],
@@ -338,21 +369,58 @@ String _pageJsonLd(ContentPage p, SiteLanguage lang) {
           },
       ],
   };
+  final trail = [
+    ('ZAE Labeler', lang.url),
+    if (parent != null)
+      (parent.nav(parent.langs.containsKey(lang.code) ? lang.code : 'en'), parent.url(parent.langs.containsKey(lang.code) ? lang.code : 'en')),
+    (c['nav'] as String, p.url(lang.code)),
+  ];
   final crumbs = {
     '@type': 'BreadcrumbList',
     'itemListElement': [
-      {'@type': 'ListItem', 'position': 1, 'name': 'ZAE Labeler', 'item': lang.url},
-      {'@type': 'ListItem', 'position': 2, 'name': c['nav'], 'item': p.url(lang.code)},
+      for (var i = 0; i < trail.length; i++) {'@type': 'ListItem', 'position': i + 1, 'name': trail[i].$1, 'item': trail[i].$2},
     ],
   };
+  final howTo = steps == null
+      ? null
+      : {
+          '@type': 'HowTo',
+          'name': steps['h2'],
+          'inLanguage': lang.hreflang,
+          'tool': {'@type': 'HowToTool', 'name': 'ZAE Labeler'},
+          'step': [
+            for (final (i, t) in (steps['list'] as List).cast<String>().indexed) {'@type': 'HowToStep', 'position': i + 1, 'text': t},
+          ],
+        };
   return const JsonEncoder.withIndent('  ').convert({
     '@context': 'https://schema.org',
-    '@graph': [page, crumbs],
+    '@graph': [page, crumbs, ?howTo],
   });
 }
 
-String _pageBody(ContentPage p, Map<String, dynamic> c) {
+String _pageBody(ContentPage p, Map<String, dynamic> c, String code, List<ContentPage> pages) {
   final b = StringBuffer();
+  final children = [
+    for (final o in pages)
+      if (o.parent == p.slug) o,
+  ];
+  if (children.isNotEmpty) {
+    b.writeln('      <ul class="cards">');
+    for (final o in children) {
+      final oc = o.langs.containsKey(code) ? code : 'en';
+      b.writeln('        <li><a href="${o.path(oc)}"><strong>${esc(o.nav(oc))}</strong><span>${esc(o.copy(oc)['description'] as String)}</span></a></li>');
+    }
+    b.writeln('      </ul>');
+  }
+  final steps = c['steps'] as Map<String, dynamic>?;
+  if (steps != null) {
+    b.writeln('      <h2>${esc(steps['h2'] as String)}</h2>');
+    b.writeln('      <ol>');
+    for (final t in (steps['list'] as List).cast<String>()) {
+      b.writeln('        <li>${esc(t)}</li>');
+    }
+    b.writeln('      </ol>');
+  }
   for (final it in (c['items'] as List? ?? const []).cast<Map<String, dynamic>>()) {
     b.writeln('      <h2>${esc(it['q'] as String)}</h2>');
     b.writeln('      <p>${esc(it['a'] as String)}</p>');
@@ -379,6 +447,19 @@ String _pageBody(ContentPage p, Map<String, dynamic> c) {
   }
   final note = c['note'] as String?;
   if (note != null) b.writeln('      <p class="note">${esc(note.replaceAll('{checked}', p.checked ?? ''))}</p>');
+  final siblings = p.parent == null
+      ? const <ContentPage>[]
+      : [
+          for (final o in pages)
+            if (o.parent == p.parent && o.slug != p.slug) o,
+        ];
+  if (siblings.isNotEmpty) {
+    final links = [
+      for (final o in siblings)
+        o.langs.containsKey(code) ? '<a href="${o.path(code)}">${esc(o.nav(code))}</a>' : '<a href="${o.path('en')}" hreflang="en">${esc(o.nav('en'))}</a>',
+    ];
+    b.writeln('      <p class="related">${links.join(' · ')}</p>');
+  }
   return b.toString();
 }
 
@@ -392,7 +473,12 @@ String renderContentPage(ContentPage p, SiteLanguage lang, SiteCopy home, List<C
   ].join('\n');
   final others = [
     for (final o in pages)
-      if (o.slug != p.slug && o.langs.containsKey(lang.code)) '<a href="${o.path(lang.code)}">${esc(o.nav(lang.code))}</a>',
+      if (o.parent == null && o.langs.containsKey(lang.code))
+        o.slug == p.slug
+            ? '<a href="${o.path(lang.code)}" aria-current="page">${esc(o.nav(lang.code))}</a>'
+            : o.slug == p.parent
+            ? '<a href="${o.path(lang.code)}" aria-current="true">${esc(o.nav(lang.code))}</a>'
+            : '<a href="${o.path(lang.code)}">${esc(o.nav(lang.code))}</a>',
   ];
   final head = _head(
     lang: lang.hreflang,
@@ -402,16 +488,16 @@ String renderContentPage(ContentPage p, SiteLanguage lang, SiteCopy home, List<C
     alternates: alternates,
     ogType: 'article',
     ogLocale: lang.ogLocale,
-    jsonLd: _pageJsonLd(p, lang),
+    jsonLd: _pageJsonLd(p, lang, pages),
   );
   return '''$head
 <body>
-  <main${c['table'] != null ? ' class="wide"' : ''}>
+  <main${c['table'] != null || pages.any((o) => o.parent == p.slug) ? ' class="wide"' : ''}>
     <nav class="top"><a class="home" href="${lang.path}"><img src="/icons/Icon-192.png" alt="" width="32" height="32">ZAE Labeler</a>${others.join()}</nav>
     <article>
       <h1>${esc(c['h1'] as String)}</h1>
       <p class="lead">${esc(c['lead'] as String)}</p>
-${_pageBody(p, c)}      <p class="center"><a class="cta" href="${lang.appUrl}">${esc(home.cta)} →</a></p>
+${_pageBody(p, c, lang.code, pages)}      <p class="center"><a class="cta" href="${lang.appUrl}">${esc(home.cta)} →</a></p>
     </article>
     ${languageNav(lang.code, home.languagesLabel, hrefs: {for (final l in langs) l.code: p.path(l.code)})}
     ${_footer(home)}

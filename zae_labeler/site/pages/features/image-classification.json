@@ -1,0 +1,83 @@
+{
+  "slug": "features/image-classification",
+  "langs": {
+    "en": {
+      "nav": "Image classification",
+      "title": "Image classification labeling online — ZAE Labeler",
+      "description": "Label images with one class or several tags in your browser, with number-key shortcuts. Export CSV, one-hot CSV, class folders or a Hugging Face dataset.",
+      "h1": "Image classification in the browser",
+      "lead": "ZAE Labeler lets you give each image one class, any number of tags, or compare two items at a time. It runs in the browser, so you can start without installing anything.",
+      "steps": {
+        "h2": "How to label images by class",
+        "list": [
+          "Open ZAE Labeler and create a project. Choose “Classification (pick one)” for a single class per image, or “Classification (multiple)” for several tags.",
+          "Add your images: drag files in, link a local folder (Chrome or Edge), or connect Google Drive, Amazon S3 or Google Cloud Storage.",
+          "Type the class names, or let ZAE Labeler suggest classes from your folder names.",
+          "Label each image: press number keys 1–9 to pick a class, and the arrow keys to move between images. On a phone, tap a class and swipe to the next image.",
+          "Export the labels when you are done."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Three kinds of classification",
+          "paragraphs": [
+            "Single choice: every image gets exactly one class, such as cat or dog. Use it for training a standard image classifier.",
+            "Multiple choice: every image can get any number of tags, such as outdoor, night and rain. Use it for multi-label models.",
+            "Cross classification: ZAE Labeler shows two items side by side and you label how they relate, for example same or different. Use it for similarity and ranking data."
+          ]
+        },
+        {
+          "h2": "Export formats for classification",
+          "paragraphs": [
+            "ZAE Labeler exports classification labels as CSV, one-hot CSV (a 0/1 column per class), JSON Lines, Label Studio JSON, a Hugging Face imagefolder dataset, and its own JSON. For single-choice projects it can also sort the original files into one folder per class. Cross classification exports a pairs CSV."
+          ]
+        },
+        {
+          "h2": "Works with images, text and JSON",
+          "paragraphs": [
+            "Classification is not only for photos: ZAE Labeler can classify text files, JSON records and time-series CSV files the same way."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "이미지 분류",
+      "title": "이미지 분류 라벨링을 브라우저에서 — ZAE Labeler",
+      "description": "브라우저에서 이미지에 클래스 하나나 여러 태그를 붙이세요. 숫자키 단축키, CSV·원-핫 CSV·클래스별 폴더·Hugging Face 데이터셋 내보내기.",
+      "h1": "브라우저에서 하는 이미지 분류",
+      "lead": "ZAE Labeler에서는 이미지마다 클래스 하나를 고르거나, 태그를 여러 개 붙이거나, 두 항목을 비교해 관계를 라벨링할 수 있습니다. 브라우저에서 돌아가므로 설치 없이 바로 시작합니다.",
+      "steps": {
+        "h2": "이미지를 클래스별로 라벨링하는 방법",
+        "list": [
+          "ZAE Labeler를 열고 프로젝트를 만듭니다. 이미지마다 하나를 고르려면 '분류 (하나만)', 여러 태그를 붙이려면 '분류 (여러 개)'를 고릅니다.",
+          "이미지를 넣습니다. 파일을 끌어다 놓거나, 크롬·엣지에서 로컬 폴더를 연결하거나, Google Drive·Amazon S3·Google Cloud Storage를 연결합니다.",
+          "클래스 이름을 입력하거나, 폴더 이름에서 ZAE Labeler가 제안하는 클래스를 씁니다.",
+          "이미지마다 라벨을 붙입니다. 숫자 1–9로 클래스를 고르고 방향키로 이동합니다. 휴대폰에서는 클래스를 누르고 밀어서 다음 이미지로 넘깁니다.",
+          "다 끝나면 라벨을 내보냅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "분류 세 가지",
+          "paragraphs": [
+            "하나 선택: 이미지마다 고양이·개처럼 클래스를 정확히 하나 붙입니다. 일반 이미지 분류 모델 학습용입니다.",
+            "여러 개 선택: 이미지마다 야외·밤·비처럼 태그를 몇 개든 붙입니다. 다중 라벨 모델용입니다.",
+            "교차 분류: ZAE Labeler가 두 항목을 나란히 보여 주고, 같다·다르다처럼 둘의 관계를 라벨링합니다. 유사도·순위 데이터용입니다."
+          ]
+        },
+        {
+          "h2": "분류 라벨 내보내기 형식",
+          "paragraphs": [
+            "ZAE Labeler는 분류 라벨을 CSV, 원-핫 CSV(클래스마다 0/1 열), JSON Lines, Label Studio JSON, Hugging Face imagefolder 데이터셋, 자체 JSON으로 내보냅니다. 하나 선택 프로젝트는 원본 파일을 클래스별 폴더로 나눠 받을 수도 있습니다. 교차 분류는 쌍 CSV로 내보냅니다."
+          ]
+        },
+        {
+          "h2": "이미지·텍스트·JSON 모두 가능",
+          "paragraphs": [
+            "분류는 사진만을 위한 기능이 아닙니다. ZAE Labeler는 텍스트 파일, JSON 레코드, 시계열 CSV 파일도 같은 방식으로 분류합니다."
+          ]
+        }
+      ]
+    }
+  }
+}

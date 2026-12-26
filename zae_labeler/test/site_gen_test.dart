@@ -92,7 +92,7 @@ void main() {
     final html = File('web/index.html').readAsStringSync().replaceAll('\r\n', '\n');
     expect(html, contains(hreflangLinks()));
     expect(html, contains(languageNav('en', 'Languages')));
-    for (final p in loadPages(Directory.current)) {
+    for (final p in loadPages(Directory.current).where((p) => p.parent == null)) {
       expect(html, contains('<a href="${p.path('en')}">'), reason: '첫 화면에서 ${p.slug} 페이지로 가는 링크');
     }
     final plain = _unesc(html.replaceAll(RegExp(r'</?strong>'), ''));
@@ -109,12 +109,13 @@ void main() {
 
     test('site/pages의 파일 = contentPageSlugs, 영어는 모두 있고 언어 코드는 사이트 언어', () {
       final files = [
-        for (final f in Directory('site/pages').listSync().whereType<File>())
-          if (f.path.endsWith('.json')) f.uri.pathSegments.last.replaceAll('.json', ''),
+        for (final f in Directory('site/pages').listSync(recursive: true).whereType<File>())
+          if (f.path.endsWith('.json')) f.path.replaceAll('\\', '/').split('site/pages/').last.replaceAll('.json', ''),
       ]..sort();
       expect(files, [...contentPageSlugs]..sort());
       for (final p in pages) {
         expect(p.langs.keys.toSet().difference({for (final l in siteLanguages) l.code}), isEmpty, reason: p.slug);
+        if (p.parent != null) expect(contentPageSlugs, contains(p.parent), reason: '${p.slug}의 상위 페이지');
       }
     });
 
@@ -145,7 +146,24 @@ void main() {
               jsonDecode(RegExp(r'<script type="application/ld\+json">(.*?)</script>', dotAll: true).firstMatch(html)!.group(1)!) as Map<String, dynamic>;
           final graph = (ld['@graph'] as List).cast<Map<String, dynamic>>();
           final crumbs = graph.firstWhere((g) => g['@type'] == 'BreadcrumbList');
-          expect((crumbs['itemListElement'] as List).last['item'], p.url(lang.code));
+          final trail = crumbs['itemListElement'] as List;
+          expect(trail.last['item'], p.url(lang.code));
+          expect(trail.length, p.parent == null ? 2 : 3, reason: why);
+          final steps = c['steps'] as Map<String, dynamic>?;
+          if (steps != null) {
+            final howTo = graph.firstWhere((g) => g['@type'] == 'HowTo');
+            expect((howTo['step'] as List).length, (steps['list'] as List).length, reason: why);
+            for (final t in (steps['list'] as List).cast<String>()) {
+              expect(body, contains('<li>${esc(t)}</li>'), reason: '$why: 화면 단계와 구조화 데이터가 같아야 함');
+            }
+          }
+          for (final child in pages.where((o) => o.parent == p.slug)) {
+            expect(body, contains('<a href="${child.path(child.langs.containsKey(lang.code) ? lang.code : 'en')}">'), reason: '$why → ${child.slug}');
+          }
+          if (p.parent != null) {
+            expect(c['lead'], contains('ZAE Labeler'), reason: '$why: 첫 문단은 이름을 담아야 함');
+            expect(c['steps'], isNotNull, reason: '$why: 기능 페이지는 단계 설명');
+          }
           if (p.slug == 'faq') {
             final faq = graph.firstWhere((g) => g['@type'] == 'FAQPage');
             final items = (c['items'] as List).cast<Map<String, dynamic>>();
@@ -181,7 +199,7 @@ void main() {
     test('소개 페이지 아래 링크: 번역이 있으면 그 언어, 없으면 영어 페이지', () {
       for (final lang in siteLanguages.where((l) => l.code != 'en')) {
         final html = File('${out.path}/${lang.code}/index.html').readAsStringSync();
-        for (final p in pages) {
+        for (final p in pages.where((p) => p.parent == null)) {
           final code = p.langs.containsKey(lang.code) ? lang.code : 'en';
           expect(html, contains('<a href="${p.path(code)}"'), reason: '${lang.code} → ${p.slug}');
         }

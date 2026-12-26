@@ -1,0 +1,67 @@
+{
+  "slug": "features/time-series",
+  "langs": {
+    "en": {
+      "nav": "Time-series ranges",
+      "title": "Time-series labeling tool for CSV data — ZAE Labeler",
+      "description": "Mark events, anomalies and activities as ranges on time-series CSV charts in your browser. Export ranges as CSV or JSON Lines. Free, no install.",
+      "h1": "Time-series range labeling in the browser",
+      "lead": "ZAE Labeler draws your CSV time series as a chart. Drag across it to mark ranges, such as events, anomalies or activities, and give each range a class.",
+      "steps": {
+        "h2": "How to label ranges in a time series",
+        "list": [
+          "Create a project in ZAE Labeler and choose “Time-series ranges”.",
+          "Add .csv files, one series per file. ZAE Labeler draws each one as a chart.",
+          "Type the class names, for example walking, running and fall, or normal and anomaly.",
+          "Drag across the chart to mark a range with the selected class (number keys 1–9 pick a class). Click a range to change its class, or press Delete to remove it.",
+          "Move to the next file and export when you are done."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Export formats for time-series ranges",
+          "paragraphs": [
+            "ZAE Labeler exports each range with its start, end and class as CSV or JSON Lines, ready to join with your original data for training."
+          ]
+        },
+        {
+          "h2": "What it is used for",
+          "paragraphs": [
+            "Range labels train event detection and anomaly detection models on sensor, wearable, ECG, machine and log data. To give a whole series one label instead, use classification on the same CSV files."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "시계열 구간",
+      "title": "CSV 시계열 데이터 라벨링 도구 — ZAE Labeler",
+      "description": "시계열 CSV 그래프 위에서 사건·이상·활동 구간을 브라우저로 표시하세요. 구간을 CSV나 JSON Lines로 내보냅니다. 무료, 설치 없음.",
+      "h1": "브라우저에서 하는 시계열 구간 라벨링",
+      "lead": "ZAE Labeler는 CSV 시계열을 그래프로 그려 줍니다. 그래프 위를 끌어 사건·이상·활동 같은 구간을 표시하고, 구간마다 클래스를 붙입니다.",
+      "steps": {
+        "h2": "시계열에 구간을 표시하는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 만들고 '시계열 구간'을 고릅니다.",
+          "파일 하나에 시계열 하나인 .csv 파일을 넣습니다. ZAE Labeler가 각각을 그래프로 그립니다.",
+          "걷기·달리기·넘어짐, 정상·이상처럼 클래스 이름을 입력합니다.",
+          "그래프 위를 끌어 고른 클래스로 구간을 표시합니다(숫자 1–9로 클래스 선택). 구간을 눌러 클래스를 바꾸거나 Delete로 지웁니다.",
+          "다음 파일로 넘어가고, 다 끝나면 내보냅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "시계열 구간 내보내기 형식",
+          "paragraphs": [
+            "ZAE Labeler는 구간마다 시작·끝·클래스를 CSV나 JSON Lines로 내보냅니다. 원본 데이터와 바로 합쳐 학습에 쓸 수 있습니다."
+          ]
+        },
+        {
+          "h2": "어디에 쓰나",
+          "paragraphs": [
+            "구간 라벨은 센서, 웨어러블, 심전도, 장비, 로그 데이터로 사건 검출·이상 탐지 모델을 학습하는 데 씁니다. 시계열 전체에 라벨 하나를 붙이려면 같은 CSV 파일로 분류를 쓰세요."
+          ]
+        }
+      ]
+    }
+  }
+}

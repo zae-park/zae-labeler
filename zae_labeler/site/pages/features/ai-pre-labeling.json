@@ -1,0 +1,81 @@
+{
+  "slug": "features/ai-pre-labeling",
+  "langs": {
+    "en": {
+      "nav": "AI pre-labeling",
+      "title": "AI pre-labeling with Claude or your agent — ZAE Labeler",
+      "description": "Draft labels with your own Anthropic API key or an AI agent such as Claude Desktop, Cursor or VS Code via MCP, then review AI suggestions before export.",
+      "h1": "AI pre-labeling, then human review",
+      "lead": "ZAE Labeler can have AI draft the labels first. Every AI label stays marked as an AI suggestion until a person checks it, so you control what goes into your dataset.",
+      "steps": {
+        "h2": "How to pre-label with your API key",
+        "list": [
+          "Open a project's review screen in ZAE Labeler and choose “AI auto-label”.",
+          "Enter your Anthropic API key. It is kept only in this browser and removed when you sign out.",
+          "Pick a model (Opus is the most accurate, Haiku the cheapest) and whether to label only unlabeled items.",
+          "Start. Files go from your device straight to Anthropic, and usage is billed to your key's account.",
+          "Review the AI suggestions: approve, fix or clear them. Labels you approved are never replaced."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Or connect an AI agent you already use",
+          "paragraphs": [
+            "ZAE Labeler includes a small local MCP helper. Add it once to Claude Desktop, Claude Code, Cursor, VS Code or another MCP app, connect the browser tab, then ask the agent to label your project. The agent talks to your tab through the helper on your computer, with no server in between; images it looks at go to that agent's AI service.",
+            "This works in a desktop browser (Chrome or Edge) or the desktop app."
+          ]
+        },
+        {
+          "h2": "Supported labeling types",
+          "paragraphs": [
+            "AI auto-label works for classification, bounding boxes, polygons, keypoints and text spans. Segmentation masks and time-series ranges are labeled by hand, or imported from your own model's predictions."
+          ]
+        },
+        {
+          "h2": "Bring your own model's predictions",
+          "paragraphs": [
+            "You can also import predictions from JSON, JSONL, CSV, COCO, YOLO, Pascal VOC or Label Studio files. They arrive as AI suggestions for review, just like labels from Claude."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "AI 초벌 라벨",
+      "title": "Claude·AI 에이전트로 초벌 라벨링 — ZAE Labeler",
+      "description": "내 Anthropic API 키나 Claude Desktop·Cursor·VS Code 같은 AI 에이전트(MCP)로 라벨 초벌을 만들고, 내보내기 전에 AI 제안을 검수하세요.",
+      "h1": "AI 초벌 라벨, 그리고 사람의 검수",
+      "lead": "ZAE Labeler에서는 AI가 먼저 라벨 초벌을 만들 수 있습니다. AI 라벨은 사람이 확인할 때까지 'AI 제안'으로 표시되므로, 데이터셋에 무엇이 들어갈지는 직접 정합니다.",
+      "steps": {
+        "h2": "내 API 키로 초벌을 만드는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트의 검수 화면을 열고 'AI 자동 라벨링'을 고릅니다.",
+          "Anthropic API 키를 입력합니다. 키는 이 브라우저에만 보관되고 로그아웃하면 지워집니다.",
+          "모델(Opus가 가장 정확, Haiku가 가장 저렴)과 라벨 없는 항목만 할지 고릅니다.",
+          "시작합니다. 파일은 내 기기에서 Anthropic으로 바로 가고, 사용료는 키 계정에 청구됩니다.",
+          "AI 제안을 검수합니다. 승인하거나 고치거나 지웁니다. 승인한 라벨은 절대 덮어쓰지 않습니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "이미 쓰는 AI 에이전트를 연결하기",
+          "paragraphs": [
+            "ZAE Labeler에는 작은 로컬 MCP 도우미가 있습니다. Claude Desktop, Claude Code, Cursor, VS Code 같은 MCP 앱에 한 번 추가하고 브라우저 탭을 연결한 뒤, 에이전트에게 프로젝트 라벨링을 부탁하면 됩니다. 에이전트는 내 컴퓨터의 도우미를 거쳐 탭과 직접 이야기하며 중간 서버가 없습니다. 에이전트가 보는 이미지는 그 에이전트의 AI 서비스로 갑니다.",
+            "데스크톱 브라우저(크롬·엣지)나 데스크톱 프로그램에서 쓸 수 있습니다."
+          ]
+        },
+        {
+          "h2": "지원하는 라벨링 종류",
+          "paragraphs": [
+            "AI 자동 라벨링은 분류, 바운딩 박스, 폴리곤, 키포인트, 텍스트 구간에서 됩니다. 세그멘테이션 마스크와 시계열 구간은 직접 라벨링하거나 내 모델의 예측을 불러옵니다."
+          ]
+        },
+        {
+          "h2": "내 모델의 예측 불러오기",
+          "paragraphs": [
+            "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio 파일로 예측을 불러올 수도 있습니다. Claude가 만든 라벨처럼 'AI 제안'으로 들어와 검수를 기다립니다."
+          ]
+        }
+      ]
+    }
+  }
+}

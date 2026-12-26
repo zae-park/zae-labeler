@@ -1,0 +1,81 @@
+{
+  "slug": "features/team-labeling",
+  "langs": {
+    "en": {
+      "nav": "Team labeling & review",
+      "title": "Team data labeling with review and kappa — ZAE Labeler",
+      "description": "Share a labeling project by invite link, assign items, review labels, resolve disagreements and measure agreement with blind double labeling and Cohen's kappa.",
+      "h1": "Label together, review and measure agreement",
+      "lead": "ZAE Labeler lets a small team split one project, review each other's labels and measure how consistent they are, without setting up a server.",
+      "steps": {
+        "h2": "How to label as a team",
+        "list": [
+          "Sign in with Google or GitHub, open the project and turn on collaboration.",
+          "Create an invite link with a role (edit, view or reviewer) and send it. Links work for 7 days and can be revoked.",
+          "Optionally assign items to members and turn on blind double labeling for a share of the items.",
+          "Members label; their labels sync. When two people label the same item differently, it waits for review.",
+          "The owner or a reviewer compares the candidates and decides, with a note everyone can see."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Where the data lives",
+          "paragraphs": [
+            "Projects and labels sync through your sign-in account. The data files stay with the owner: on the web, the owner shares them through their own Google Drive, and members can also link the same files they already have."
+          ]
+        },
+        {
+          "h2": "Review and quality numbers",
+          "paragraphs": [
+            "On the review screen you approve items or mark them as needing a fix, with a note. ZAE Labeler shows, per member, how many labels were approved, how many disagreements they were part of, and how close the candidate labels were.",
+            "With blind double labeling, a chosen share of items is labeled by two members who cannot see each other's label. Matches count as agreement and differences go to review. For single-choice classification ZAE Labeler also reports Cohen's kappa, agreement beyond chance (1 = perfect, 0 = chance)."
+          ]
+        },
+        {
+          "h2": "Exports skip unresolved items",
+          "paragraphs": [
+            "Items still waiting for a decision can be left out of exports, so training data only contains labels the team agreed on."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "팀 라벨링·검수",
+      "title": "검수·카파까지 되는 팀 데이터 라벨링 — ZAE Labeler",
+      "description": "초대 링크로 라벨링 프로젝트를 나누고, 항목을 배정하고, 라벨을 검수하고, 불일치를 정리하고, 블라인드 이중 라벨링과 코헨 카파로 일치도를 재세요.",
+      "h1": "함께 라벨링하고, 검수하고, 일치도 재기",
+      "lead": "ZAE Labeler에서는 작은 팀이 서버를 따로 세우지 않고 프로젝트 하나를 나눠 라벨링하고, 서로의 라벨을 검수하고, 얼마나 일관된지 잴 수 있습니다.",
+      "steps": {
+        "h2": "팀으로 라벨링하는 방법",
+        "list": [
+          "Google이나 GitHub로 로그인하고 프로젝트에서 공동 작업을 켭니다.",
+          "역할(편집·보기·검수)을 골라 초대 링크를 만들어 보냅니다. 링크는 7일 동안 유효하고 언제든 취소할 수 있습니다.",
+          "필요하면 멤버에게 항목을 배정하고, 일부 항목에 블라인드 이중 라벨링을 켭니다.",
+          "멤버가 라벨링하면 라벨이 동기화됩니다. 두 사람이 같은 항목을 다르게 라벨링하면 검수를 기다립니다.",
+          "소유자나 검수자가 후보를 비교해 결정하고, 모두가 볼 수 있는 메모를 남깁니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "데이터는 어디에 있나",
+          "paragraphs": [
+            "프로젝트와 라벨은 로그인한 계정으로 동기화됩니다. 데이터 파일은 소유자에게 남습니다. 웹에서는 소유자가 자기 Google Drive로 파일을 나누고, 멤버가 이미 가진 같은 파일을 직접 연결할 수도 있습니다."
+          ]
+        },
+        {
+          "h2": "검수와 품질 지표",
+          "paragraphs": [
+            "검수 화면에서 항목을 승인하거나 메모와 함께 '수정 필요'로 표시합니다. ZAE Labeler는 멤버마다 승인된 라벨 비율, 참여한 불일치 수, 후보 라벨이 얼마나 비슷했는지를 보여 줍니다.",
+            "블라인드 이중 라벨링을 켜면 정한 비율의 항목을 두 멤버가 서로의 라벨을 보지 못한 채 라벨링합니다. 같으면 일치로 기록되고 다르면 검수로 갑니다. 하나 선택 분류에서는 우연을 뺀 일치도인 코헨 카파(1 = 완전 일치, 0 = 우연 수준)도 보여 줍니다."
+          ]
+        },
+        {
+          "h2": "정리 안 된 항목은 내보내기에서 제외",
+          "paragraphs": [
+            "아직 결정을 기다리는 항목은 내보내기에서 뺄 수 있어, 학습 데이터에는 팀이 합의한 라벨만 들어갑니다."
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "slug": "features/keypoints",
+  "langs": {
+    "en": {
+      "nav": "Keypoints",
+      "title": "Keypoint annotation tool online — ZAE Labeler",
+      "description": "Place named keypoints such as joints or facial landmarks in your browser, mark hidden points, and export COCO keypoints or YOLO pose labels.",
+      "h1": "Keypoint annotation in the browser",
+      "lead": "ZAE Labeler lets you place named points, such as body joints or facial landmarks, on each object in an image, and export them as COCO keypoints or YOLO pose labels.",
+      "steps": {
+        "h2": "How to label keypoints",
+        "list": [
+          "Create a project in ZAE Labeler and choose “Keypoints”.",
+          "Add the point names in order, for example nose, left_eye, right_eye. Each object gets one of each.",
+          "Click on the image to place the selected point. ZAE Labeler then picks the next missing point for you.",
+          "Drag a point to move it, or mark it hidden when it is not visible in the image.",
+          "Press “New object” for the next person or object, then export."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Export formats for keypoints",
+          "paragraphs": [
+            "ZAE Labeler exports keypoints as COCO JSON (keypoints with visibility flags and a bounding box per object), YOLO pose (one .txt per image), CSV with one row per object, JSON Lines and Label Studio JSON."
+          ]
+        },
+        {
+          "h2": "What keypoints are used for",
+          "paragraphs": [
+            "Keypoint labels train pose estimation, facial landmark detection, hand tracking and measurement models, for example the corners of a product or the joints of an animal."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "키포인트",
+      "title": "키포인트 라벨링 도구를 브라우저에서 — ZAE Labeler",
+      "description": "관절이나 얼굴 랜드마크 같은 이름 있는 점을 브라우저에서 찍고, 가려진 점을 표시하고, COCO 키포인트나 YOLO 포즈 라벨로 내보내세요.",
+      "h1": "브라우저에서 하는 키포인트 라벨링",
+      "lead": "ZAE Labeler에서는 이미지 속 물체마다 몸의 관절이나 얼굴 랜드마크 같은 이름 있는 점을 찍고, COCO 키포인트나 YOLO 포즈 라벨로 내보냅니다.",
+      "steps": {
+        "h2": "키포인트를 찍는 방법",
+        "list": [
+          "ZAE Labeler에서 프로젝트를 만들고 '키포인트'를 고릅니다.",
+          "nose, left_eye, right_eye처럼 점 이름을 순서대로 넣습니다. 물체마다 각 점이 하나씩 생깁니다.",
+          "이미지를 눌러 고른 점을 찍습니다. 그러면 ZAE Labeler가 아직 안 찍은 다음 점을 골라 줍니다.",
+          "점을 끌어 옮기거나, 이미지에서 보이지 않는 점은 '가려짐'으로 표시합니다.",
+          "다음 사람이나 물체는 '새 객체'를 누르고 이어서 찍은 뒤 내보냅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "키포인트 내보내기 형식",
+          "paragraphs": [
+            "ZAE Labeler는 키포인트를 COCO JSON(보임 여부가 붙은 키포인트와 물체마다 바운딩 박스), YOLO 포즈(이미지마다 .txt), 물체마다 한 줄인 CSV, JSON Lines, Label Studio JSON으로 내보냅니다."
+          ]
+        },
+        {
+          "h2": "키포인트는 어디에 쓰나",
+          "paragraphs": [
+            "키포인트 라벨은 자세 추정, 얼굴 랜드마크 검출, 손 추적, 그리고 제품 모서리나 동물 관절처럼 위치를 재는 모델을 학습하는 데 씁니다."
+          ]
+        }
+      ]
+    }
+  }
+}
