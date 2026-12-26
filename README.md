@@ -33,7 +33,6 @@ Google, Github을 통해 로그인하세요! Labeling 작업이 cloud에 유지�
 아래 링크를 클릭해서 바로 시작해 보세요:
 
 [👉 데이터 라벨링 앱 사용하기](https://zae-labeler.web.app)
-[👉 데이터 라벨링 앱 사용하기 (nightly)](https://zae-park.github.io/zae-labeler)
 
 Windows, Linux, macOS 용 독립 실행 프로그램은 곧 출시될 예정이에요! 🚀
 
