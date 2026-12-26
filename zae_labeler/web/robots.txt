@@ -1,0 +1,20 @@
+# ZAE Labeler — 검색 엔진과 AI 검색·답변 크롤러 모두 허용합니다.
+# (개발 사이트는 X-Robots-Tag: noindex 헤더로 색인에서 빠집니다.)
+User-agent: *
+Allow: /
+
+# AI 검색·답변 (명시적 허용)
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://zae-labeler.web.app/sitemap.xml

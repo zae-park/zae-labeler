@@ -1,12 +1,18 @@
 {
-    "name": "zae_labeler",
-    "short_name": "zae_labeler",
+    "name": "ZAE Labeler",
+    "short_name": "ZAE Labeler",
+    "description": "Free browser-based data labeling tool: tag images, draw boxes, polygons and keypoints, paint masks, mark time-series ranges and export COCO/YOLO. Your data stays on your device.",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#F7F7FB",
+    "theme_color": "#4F46E5",
+    "orientation": "any",
+    "lang": "en",
+    "categories": [
+        "productivity",
+        "developer",
+        "utilities"
+    ],
     "prefer_related_applications": false,
     "icons": [
         {

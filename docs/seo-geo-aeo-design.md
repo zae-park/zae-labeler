@@ -75,7 +75,7 @@ https://zae-labeler.web.app/
 - `manifest.json`: 이름 `ZAE Labeler`, 실제 설명, 테마 색을 앱 색(#4F46E5 계열)으로.
 - 중복 막기:
   - `zae-labeler-dev.web.app`: `firebase.json`의 dev 타깃에 `X-Robots-Tag: noindex` 헤더를 넣고, robots.txt는 `Disallow: /`.
-  - GitHub Pages(nightly): 헤더를 못 넣으므로 FLAVOR=development 빌드일 때 `<meta name="robots" content="noindex">`를 주입하고 canonical은 운영 주소로.
+  - GitHub Pages(nightly): **없앰**(결정됨). 배포 workflow를 지우고 README 링크를 뺐습니다. 이미 올라간 Pages 사이트는 저장소 설정에서 끕니다.
 
 ### 3-2. 콘텐츠 (2단계)
 
@@ -191,7 +191,7 @@ AI 검색은 "크롤러가 읽은 글 + 외부에서 얼마나 언급되는지"�
 1. **도메인**: 지금 `zae-labeler.web.app` 유지(무료)로 설계했습니다. 커스텀 도메인은 연 1~2만 원이 들지만 신뢰도·브랜드에 유리합니다. 나중에 바꿔도 canonical과 301로 옮길 수 있습니다.
 2. **콘텐츠 언어 우선순위**: 영어·한국어 먼저, 나머지 4개 언어는 번역으로 따라가는 순서를 제안합니다.
 3. **비교 페이지**: CVAT·Label Studio 등 다른 도구 이름을 써도 될지. 사실(가격·설치·데이터 위치)만 표로 비교합니다.
-4. **GitHub Pages nightly**: noindex로 두기 vs 아예 끄기(dev 사이트가 이미 있음).
+4. ~~GitHub Pages nightly~~: 없애기로 결정(1단계에서 처리).
 
 ## 10. 지키는 것
 
