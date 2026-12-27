@@ -462,6 +462,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectTile_more => '更多操作';
 
   @override
+  String get projectTile_files => '导出与备份';
+
+  @override
   String get projectTile_exportHint => 'COCO、YOLO 等训练格式';
 
   @override

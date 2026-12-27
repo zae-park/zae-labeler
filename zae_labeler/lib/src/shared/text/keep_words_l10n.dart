@@ -278,6 +278,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectTile_more = keepWords(_i.projectTile_more);
   @override
+  late final String projectTile_files = keepWords(_i.projectTile_files);
+  @override
   late final String projectTile_exportHint = keepWords(_i.projectTile_exportHint);
   @override
   late final String projectTile_downloadHint = keepWords(_i.projectTile_downloadHint);

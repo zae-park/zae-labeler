@@ -469,6 +469,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_more => 'More actions';
 
   @override
+  String get projectTile_files => 'Export & backup';
+
+  @override
   String get projectTile_exportHint => 'COCO, YOLO and other training formats';
 
   @override

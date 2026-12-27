@@ -142,6 +142,7 @@
     "projectTile_dataCount": "{count}件",
     "projectTile_classCount": "クラス{count}個",
     "projectTile_more": "その他の操作",
+    "projectTile_files": "書き出し・バックアップ",
     "projectTile_exportHint": "COCO・YOLOなどの学習用形式",
     "projectTile_downloadHint": "設定とラベルを1つのファイルに（別の端末で読み込み用）",
     "projectTile_progress": "{complete} / {total} 完了",

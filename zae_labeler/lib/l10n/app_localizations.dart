@@ -962,6 +962,12 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get projectTile_more;
 
+  /// No description provided for @projectTile_files.
+  ///
+  /// In en, this message translates to:
+  /// **'Export & backup'**
+  String get projectTile_files;
+
   /// No description provided for @projectTile_exportHint.
   ///
   /// In en, this message translates to:
