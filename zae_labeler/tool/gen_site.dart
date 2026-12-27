@@ -66,6 +66,7 @@ const contentPageSlugs = [
   'features/keypoints',
   'features/segmentation',
   'features/time-series',
+  'features/text-spans',
   'features/team-labeling',
   'features/ai-pre-labeling',
   'formats/coco',
