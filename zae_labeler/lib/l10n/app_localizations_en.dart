@@ -4235,4 +4235,210 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAi_q5 => 'How do I export this project as YOLO?';
+
+  @override
+  String get feedback_menu => 'Send feedback or a request';
+
+  @override
+  String get feedback_title => 'Feedback and requests';
+
+  @override
+  String get feedback_intro =>
+      'Tell us what you need or what felt inconvenient. The developer reads every message.';
+
+  @override
+  String get feedback_kindFeature => 'Feature';
+
+  @override
+  String get feedback_kindProblem => 'Problem';
+
+  @override
+  String get feedback_kindOther => 'Other';
+
+  @override
+  String get feedback_hint =>
+      'What would help? For example: \"I want to keep data files in Google Drive from the desktop app.\"';
+
+  @override
+  String get feedback_privacy =>
+      'Sent with your account email so we can reply, plus your device type and app language. Not shown to other users.';
+
+  @override
+  String get feedback_send => 'Send';
+
+  @override
+  String get feedback_sent => 'Thanks! Your message was sent.';
+
+  @override
+  String get feedback_failed =>
+      'Couldn\'t send it. Check your connection and try again.';
+
+  @override
+  String get feedback_signInNeeded =>
+      'Sign in to send a message from the app, so we can reply to you.';
+
+  @override
+  String get feedback_github => 'Post on GitHub instead';
+
+  @override
+  String get feedback_githubPublic =>
+      'GitHub issues are public: don\'t include personal details or data.';
+
+  @override
+  String get feedback_none => 'No messages yet.';
+
+  @override
+  String get feedback_adminSection => 'Feedback and requests';
+
+  @override
+  String get feedback_wantDesktopDrive => 'I want this in the desktop app too';
+
+  @override
+  String get feedback_desktopDriveText =>
+      'I\'d like to keep data files in Google Drive from the desktop app.';
+
+  @override
+  String askAi_actApprove(Object count) {
+    return 'Mark $count items as approved';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return 'Send $count items back as needs fix';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return 'Clear review marks on $count items';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return 'Open on the labeling screen: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel => 'Open AI auto-labeling for unlabeled items';
+
+  @override
+  String askAi_actNote(Object note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return 'and $count more';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '$count items were left out (not found, no label yet, or already marked).';
+  }
+
+  @override
+  String get askAi_actRun => 'Run';
+
+  @override
+  String get askAi_actOpenButton => 'Open';
+
+  @override
+  String get askAi_actDismiss => 'Not now';
+
+  @override
+  String get askAi_actDone => 'Done.';
+
+  @override
+  String get askAi_actDismissed => 'Not run.';
+
+  @override
+  String get askAi_actFailed =>
+      'Couldn\'t run it. Try again from the Review & stats page.';
+
+  @override
+  String get askAi_toolPropose => 'suggestion';
+
+  @override
+  String get projectTile_askAiHint => 'Progress, quality and how-to questions';
+
+  @override
+  String get feedback_respond => 'Status & reply';
+
+  @override
+  String get feedback_delete => 'Delete';
+
+  @override
+  String get feedback_statusReceived => 'Received';
+
+  @override
+  String get feedback_statusReviewing => 'Reviewing';
+
+  @override
+  String get feedback_statusPlanned => 'Planned';
+
+  @override
+  String get feedback_statusDone => 'Done';
+
+  @override
+  String get feedback_statusDeclined => 'Not planned';
+
+  @override
+  String get feedback_replyHint =>
+      'A one-line reply the sender will see (optional)';
+
+  @override
+  String get feedback_replyVisible =>
+      'The reply shows on the sender\'s My page. Your email is not shown.';
+
+  @override
+  String get feedback_replySave => 'Save';
+
+  @override
+  String get feedback_requestThis => 'I need this';
+
+  @override
+  String get feedback_mineTitle => 'My feedback';
+
+  @override
+  String get feedback_mineSend => 'Send feedback';
+
+  @override
+  String get feedback_mineEmpty =>
+      'You haven\'t sent any feedback yet. Tell us what\'s inconvenient or what you need.';
+
+  @override
+  String get feedback_mineIntro => 'What you\'ve sent and where it stands.';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return 'Reply: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => 'I want other file types';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return 'I\'d like to add these files in $kind: ';
+  }
+
+  @override
+  String get feedback_noFormat => 'Don\'t see your format?';
+
+  @override
+  String get feedback_exportFormatText =>
+      'I\'d like to export in this format: ';
+
+  @override
+  String get feedback_importFormatText =>
+      'I\'d like to import predictions in this format: ';
+
+  @override
+  String get feedback_wantMode => 'Don\'t see the labeling you need?';
+
+  @override
+  String get feedback_labelingModeText =>
+      'I\'d like to do this kind of labeling: ';
+
+  @override
+  String get askAi_actRequest => 'Send a feature request';
 }

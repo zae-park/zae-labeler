@@ -25,6 +25,8 @@ rules_version = '2';
 // 4) 기능 스위치: app_config/features { collab_data: bool, admins: [uid] } — 누구나 읽기, 앱에서는 쓰기 불가(콘솔에서 수정)
 //
 // 5) 기능 요청: feature_requests/{feature}_{uid} — 본인이 만들고(다시 요청하면 덮어씀) 본인과 운영자(admins)만 읽음
+// 6) 의견·기능 요청: feedback/{자동 id} — 로그인한 사용자가 본인 이름으로 만들고 본인 것만 읽음.
+//    운영자는 모두 읽고, 처리 상태(status)·답(reply)만 고치거나 지움
 //
 // 그 밖의 모든 경로는 기본 거부입니다.
 service cloud.firestore {
@@ -64,6 +66,36 @@ service cloud.firestore {
       allow create, update: if validRequest();
       allow get: if (signedIn() && resource.data.uid == request.auth.uid) || isAdmin();
       allow list, delete: if isAdmin();
+    }
+
+    match /feedback/{id} {
+      function validFeedback() {
+        let d = request.resource.data;
+        return signedIn()
+          && d.uid == request.auth.uid
+          && d.keys().hasOnly(['uid', 'email', 'kind', 'text', 'topic', 'platform', 'lang', 'created_at'])
+          && d.keys().hasAll(['uid', 'kind', 'text', 'created_at'])
+          && d.kind in ['feature', 'problem', 'other']
+          && d.text is string && d.text.size() > 0 && d.text.size() <= 1000
+          && d.created_at == request.time
+          && (!('email' in d) || d.email == request.auth.token.email)
+          && (!('topic' in d) || d.topic in ['desktop_drive', 'ai', 'data_format', 'export_format', 'import_format', 'labeling_mode'])
+          && (!('platform' in d) || (d.platform is string && d.platform.size() <= 16))
+          && (!('lang' in d) || (d.lang is string && d.lang.size() <= 8));
+      }
+      function validResponse() {
+        let d = request.resource.data;
+        return isAdmin()
+          && d.diff(resource.data).affectedKeys().hasOnly(['status', 'reply', 'updated_at'])
+          && d.status in ['received', 'reviewing', 'planned', 'done', 'declined']
+          && d.reply is string && d.reply.size() <= 500
+          && d.updated_at == request.time;
+      }
+      allow create: if validFeedback();
+      // 본인 것: 목록은 where('uid', '==', 내 uid)로만 읽을 수 있음
+      allow get, list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if validResponse();
+      allow delete: if isAdmin();
     }
 
     // ── 공동 작업 ─────────────────────────────────────────────────────────────

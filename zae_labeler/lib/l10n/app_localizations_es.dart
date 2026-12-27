@@ -4279,4 +4279,212 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get askAi_q5 => '¿Cómo exporto este proyecto a YOLO?';
+
+  @override
+  String get feedback_menu => 'Enviar opinión o solicitud';
+
+  @override
+  String get feedback_title => 'Opiniones y solicitudes';
+
+  @override
+  String get feedback_intro =>
+      'Cuéntanos qué necesitas o qué te resultó incómodo. El desarrollador lee todos los mensajes.';
+
+  @override
+  String get feedback_kindFeature => 'Función';
+
+  @override
+  String get feedback_kindProblem => 'Problema';
+
+  @override
+  String get feedback_kindOther => 'Otro';
+
+  @override
+  String get feedback_hint =>
+      '¿Qué te ayudaría? Por ejemplo: \"Quiero guardar los archivos de datos en Google Drive desde la app de escritorio.\"';
+
+  @override
+  String get feedback_privacy =>
+      'Se envía con el correo de tu cuenta para poder responderte, el tipo de dispositivo y el idioma de la app. Otros usuarios no lo ven.';
+
+  @override
+  String get feedback_send => 'Enviar';
+
+  @override
+  String get feedback_sent => '¡Gracias! Se envió tu mensaje.';
+
+  @override
+  String get feedback_failed =>
+      'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.';
+
+  @override
+  String get feedback_signInNeeded =>
+      'Inicia sesión para enviar un mensaje desde la app y que podamos responderte.';
+
+  @override
+  String get feedback_github => 'Publicar en GitHub';
+
+  @override
+  String get feedback_githubPublic =>
+      'Las issues de GitHub son públicas: no incluyas datos personales ni tus datos.';
+
+  @override
+  String get feedback_none => 'Aún no hay mensajes.';
+
+  @override
+  String get feedback_adminSection => 'Opiniones y solicitudes';
+
+  @override
+  String get feedback_wantDesktopDrive =>
+      'También lo quiero en la app de escritorio';
+
+  @override
+  String get feedback_desktopDriveText =>
+      'Me gustaría guardar los archivos de datos en Google Drive desde la app de escritorio.';
+
+  @override
+  String askAi_actApprove(Object count) {
+    return 'Marcar $count elementos como aprobados';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return 'Devolver $count elementos como «necesita corrección»';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return 'Quitar las marcas de revisión de $count elementos';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return 'Abrir en la pantalla de etiquetado: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel =>
+      'Abrir el etiquetado automático con IA para los elementos sin etiqueta';
+
+  @override
+  String askAi_actNote(Object note) {
+    return 'Nota: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return 'y $count más';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return 'Se dejaron fuera $count elementos (no existen, aún sin etiqueta o ya marcados).';
+  }
+
+  @override
+  String get askAi_actRun => 'Ejecutar';
+
+  @override
+  String get askAi_actOpenButton => 'Abrir';
+
+  @override
+  String get askAi_actDismiss => 'Ahora no';
+
+  @override
+  String get askAi_actDone => 'Hecho.';
+
+  @override
+  String get askAi_actDismissed => 'No se ejecutó.';
+
+  @override
+  String get askAi_actFailed =>
+      'No se pudo ejecutar. Inténtalo desde la página Revisión y estadísticas.';
+
+  @override
+  String get askAi_toolPropose => 'sugerencia';
+
+  @override
+  String get projectTile_askAiHint => 'Pregunta por avance, calidad y uso';
+
+  @override
+  String get feedback_respond => 'Estado y respuesta';
+
+  @override
+  String get feedback_delete => 'Eliminar';
+
+  @override
+  String get feedback_statusReceived => 'Recibido';
+
+  @override
+  String get feedback_statusReviewing => 'En revisión';
+
+  @override
+  String get feedback_statusPlanned => 'Planeado';
+
+  @override
+  String get feedback_statusDone => 'Hecho';
+
+  @override
+  String get feedback_statusDeclined => 'No previsto';
+
+  @override
+  String get feedback_replyHint =>
+      'Una respuesta breve que verá quien lo envió (opcional)';
+
+  @override
+  String get feedback_replyVisible =>
+      'La respuesta aparece en Mi página de quien lo envió. Tu correo no se muestra.';
+
+  @override
+  String get feedback_replySave => 'Guardar';
+
+  @override
+  String get feedback_requestThis => 'Necesito esto';
+
+  @override
+  String get feedback_mineTitle => 'Mis comentarios';
+
+  @override
+  String get feedback_mineSend => 'Enviar comentarios';
+
+  @override
+  String get feedback_mineEmpty =>
+      'Aún no has enviado comentarios. Cuéntanos qué te incomoda o qué necesitas.';
+
+  @override
+  String get feedback_mineIntro => 'Lo que enviaste y en qué estado está.';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return 'Respuesta: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => 'Quiero otros tipos de archivo';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return 'Me gustaría añadir estos archivos en $kind: ';
+  }
+
+  @override
+  String get feedback_noFormat => '¿No ves tu formato?';
+
+  @override
+  String get feedback_exportFormatText =>
+      'Me gustaría exportar en este formato: ';
+
+  @override
+  String get feedback_importFormatText =>
+      'Me gustaría importar predicciones en este formato: ';
+
+  @override
+  String get feedback_wantMode => '¿No ves el etiquetado que necesitas?';
+
+  @override
+  String get feedback_labelingModeText =>
+      'Me gustaría hacer este tipo de etiquetado: ';
+
+  @override
+  String get askAi_actRequest => 'Enviar una solicitud de función';
 }

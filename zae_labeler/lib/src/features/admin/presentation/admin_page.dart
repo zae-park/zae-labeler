@@ -78,6 +78,8 @@ class AdminPage extends ConsumerWidget {
                     ],
                   ),
                 ),
+                _Section(l.feedback_adminSection),
+                const FeedbackList(),
                 _Section(l.admin_requests),
                 const FeatureRequestList(),
                 _Section(l.admin_links),

@@ -4235,4 +4235,212 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get askAi_q5 => 'इस प्रोजेक्ट को YOLO में कैसे एक्सपोर्ट करूँ?';
+
+  @override
+  String get feedback_menu => 'राय या अनुरोध भेजें';
+
+  @override
+  String get feedback_title => 'राय और अनुरोध';
+
+  @override
+  String get feedback_intro =>
+      'बताइए आपको क्या चाहिए या क्या असुविधाजनक लगा। डेवलपर हर संदेश पढ़ता है।';
+
+  @override
+  String get feedback_kindFeature => 'फ़ीचर';
+
+  @override
+  String get feedback_kindProblem => 'समस्या';
+
+  @override
+  String get feedback_kindOther => 'अन्य';
+
+  @override
+  String get feedback_hint =>
+      'क्या मदद करेगा? जैसे: \"डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।\"';
+
+  @override
+  String get feedback_privacy =>
+      'जवाब देने के लिए खाते का ईमेल, डिवाइस का प्रकार और ऐप की भाषा साथ भेजी जाती है। दूसरे उपयोगकर्ता इसे नहीं देखते।';
+
+  @override
+  String get feedback_send => 'भेजें';
+
+  @override
+  String get feedback_sent => 'धन्यवाद! आपका संदेश भेज दिया गया।';
+
+  @override
+  String get feedback_failed =>
+      'भेजा नहीं जा सका। कनेक्शन जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get feedback_signInNeeded =>
+      'ऐप से भेजने के लिए साइन इन करें, ताकि हम जवाब दे सकें।';
+
+  @override
+  String get feedback_github => 'इसके बजाय GitHub पर लिखें';
+
+  @override
+  String get feedback_githubPublic =>
+      'GitHub issues सार्वजनिक होते हैं: निजी जानकारी या डेटा न लिखें।';
+
+  @override
+  String get feedback_none => 'अभी कोई संदेश नहीं।';
+
+  @override
+  String get feedback_adminSection => 'राय और अनुरोध';
+
+  @override
+  String get feedback_wantDesktopDrive => 'डेस्कटॉप ऐप में भी चाहिए';
+
+  @override
+  String get feedback_desktopDriveText =>
+      'मैं डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।';
+
+  @override
+  String askAi_actApprove(Object count) {
+    return '$count आइटम को स्वीकृत चिह्नित करें';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return '$count आइटम को सुधार ज़रूरी के रूप में लौटाएँ';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return '$count आइटम के समीक्षा चिह्न हटाएँ';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return 'लेबलिंग स्क्रीन पर खोलें: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel =>
+      'बिना लेबल वाले आइटम के लिए AI ऑटो-लेबलिंग खोलें';
+
+  @override
+  String askAi_actNote(Object note) {
+    return 'नोट: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return 'और $count';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '$count आइटम छोड़ दिए गए (नहीं मिले, अभी लेबल नहीं, या पहले से चिह्नित)।';
+  }
+
+  @override
+  String get askAi_actRun => 'चलाएँ';
+
+  @override
+  String get askAi_actOpenButton => 'खोलें';
+
+  @override
+  String get askAi_actDismiss => 'अभी नहीं';
+
+  @override
+  String get askAi_actDone => 'हो गया।';
+
+  @override
+  String get askAi_actDismissed => 'नहीं चलाया।';
+
+  @override
+  String get askAi_actFailed =>
+      'नहीं चल सका। समीक्षा और आँकड़े पेज से फिर कोशिश करें।';
+
+  @override
+  String get askAi_toolPropose => 'सुझाव';
+
+  @override
+  String get projectTile_askAiHint =>
+      'प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें';
+
+  @override
+  String get feedback_respond => 'स्थिति और जवाब';
+
+  @override
+  String get feedback_delete => 'हटाएँ';
+
+  @override
+  String get feedback_statusReceived => 'मिला';
+
+  @override
+  String get feedback_statusReviewing => 'समीक्षा में';
+
+  @override
+  String get feedback_statusPlanned => 'योजना में';
+
+  @override
+  String get feedback_statusDone => 'पूरा';
+
+  @override
+  String get feedback_statusDeclined => 'योजना में नहीं';
+
+  @override
+  String get feedback_replyHint =>
+      'भेजने वाले को दिखने वाला एक पंक्ति का जवाब (वैकल्पिक)';
+
+  @override
+  String get feedback_replyVisible =>
+      'जवाब भेजने वाले के मेरा पेज पर दिखता है। आपका ईमेल नहीं दिखता।';
+
+  @override
+  String get feedback_replySave => 'सहेजें';
+
+  @override
+  String get feedback_requestThis => 'मुझे यह चाहिए';
+
+  @override
+  String get feedback_mineTitle => 'मेरी राय';
+
+  @override
+  String get feedback_mineSend => 'राय भेजें';
+
+  @override
+  String get feedback_mineEmpty =>
+      'आपने अभी तक कोई राय नहीं भेजी है। जो असुविधाजनक लगे या जो सुविधा चाहिए, बताएँ।';
+
+  @override
+  String get feedback_mineIntro => 'आपकी भेजी राय और उसकी स्थिति।';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return 'जवाब: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => 'मुझे दूसरे फ़ाइल प्रकार चाहिए';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return 'मैं $kind में ये फ़ाइलें जोड़ना चाहता/चाहती हूँ: ';
+  }
+
+  @override
+  String get feedback_noFormat => 'आपका फ़ॉर्मैट नहीं दिख रहा?';
+
+  @override
+  String get feedback_exportFormatText =>
+      'मैं इस फ़ॉर्मैट में एक्सपोर्ट करना चाहता/चाहती हूँ: ';
+
+  @override
+  String get feedback_importFormatText =>
+      'मैं इस फ़ॉर्मैट के अनुमान इम्पोर्ट करना चाहता/चाहती हूँ: ';
+
+  @override
+  String get feedback_wantMode => 'आपकी ज़रूरत की लेबलिंग नहीं दिख रही?';
+
+  @override
+  String get feedback_labelingModeText =>
+      'मैं इस तरह की लेबलिंग करना चाहता/चाहती हूँ: ';
+
+  @override
+  String get askAi_actRequest => 'सुविधा अनुरोध भेजें';
 }

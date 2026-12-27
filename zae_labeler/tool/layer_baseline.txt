@@ -13,6 +13,7 @@ auth -> admin
 auth -> cloud
 autolabel -> agent
 autolabel -> auth
+autolabel -> cloud
 autolabel -> datasource
 autolabel -> label
 autolabel -> project
@@ -23,6 +24,7 @@ cloud -> project
 cloud -> review
 datasource -> cloud
 label -> activity
+label -> autolabel
 label -> cloud
 label -> datasource
 label -> project
@@ -32,6 +34,7 @@ onboarding -> auth
 project -> activity
 project -> agent
 project -> auth
+project -> autolabel
 project -> cloud
 project -> datasource
 project -> label

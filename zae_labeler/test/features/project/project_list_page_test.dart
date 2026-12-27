@@ -224,6 +224,15 @@ void main() {
     expect(find.byKey(const Key('drive-backup-connect')), findsOneWidget);
   });
 
+  testWidgets('카드 메뉴에서 AI에게 묻기를 연다(키가 없으면 키 입력부터)', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
+    await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('project-action-askAi')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('ask-ai-key')), findsOneWidget);
+  });
+
   testWidgets('가장 좁은 휴대폰(320px): 목록·수정·검수 화면이 넘치지 않는다', (tester) async {
     await pump(tester, projects: [_p('p1', 'A long project name for a small phone', data: 3)], size: const Size(320, 640));
     await tester.tap(find.byKey(const Key('project-review')));

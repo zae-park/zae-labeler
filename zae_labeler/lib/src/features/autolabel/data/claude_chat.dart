@@ -120,6 +120,37 @@ const chatTools = <Map<String, dynamic>>[
       'additionalProperties': false,
     },
   },
+  {
+    'name': 'propose_action',
+    'description':
+        'Suggest one change for the user to confirm. Nothing changes until the user presses the button on the card the app shows; '
+        'you cannot change anything yourself. Use it when the user asks you to do something, or when one clear action follows from your answer. '
+        'kind: approve (mark labeled items as checked), needs_fix (send items back to the labeler with a note), clear_mark (remove review marks), '
+        'open_item (open one item on the labeling screen), auto_label (open AI auto-labeling for unlabeled items; the user picks options and sees the cost there), '
+        'request_feature (the app cannot do what the user wants: put a short, clear feature request for the developer in note; the user reviews and sends it). '
+        'item_ids must come from list_items or project_status results; never invent ids. At most 3 proposals per answer.',
+    'input_schema': {
+      'type': 'object',
+      'properties': {
+        'kind': {
+          'type': 'string',
+          'enum': ['approve', 'needs_fix', 'clear_mark', 'open_item', 'auto_label', 'request_feature'],
+        },
+        'item_ids': {
+          'type': 'array',
+          'items': {'type': 'string'},
+          'maxItems': 200,
+        },
+        'note': {
+          'type': 'string',
+          'description': 'For needs_fix: what the labeler should fix. For request_feature: the request for the developer. In the user\'s language.',
+        },
+        'reason': {'type': 'string', 'description': 'One short line, in the user\'s language, saying why.'},
+      },
+      'required': ['kind', 'reason'],
+      'additionalProperties': false,
+    },
+  },
 ];
 
 const _languageNames = {'ko': 'Korean', 'en': 'English', 'ja': 'Japanese', 'zh': 'Simplified Chinese', 'es': 'Spanish', 'hi': 'Hindi'};
@@ -160,8 +191,12 @@ class ClaudeChat {
     return 'You are the assistant inside ZAE Labeler, a data labeling app running in the user\'s browser. '
         'The user is looking at the project "${project.name}" (project_id "${project.id}", labeling mode ${project.mode.name}, '
         'classes ${jsonEncode(project.classes)}). Answer their questions about this project using the tools; never guess numbers. '
-        'You can only read. If the user wants labels changed, explain where to do it in the app: the labeling screen, '
-        'the AI auto-label button (sparkles) on the Review & stats page, the review marks there, or importing predictions. '
+        'You cannot change anything yourself. When the user asks you to mark items (approve, needs fix, clear), open an item or run AI auto-labeling, '
+        'look the items up first, then call propose_action: the app shows a card and only the user\'s button press runs it. '
+        'After proposing, say in one line what the card will do and that they need to press it; never claim it is done. '
+        'Only propose approving items you have reason to trust (for example labels a person made), and say so if unsure. '
+        'Labels themselves are changed on the labeling screen or by importing predictions; explain where if asked. '
+        'If the app has no way to do what the user wants (check how_to first), say so plainly and offer a request_feature card; never include personal data in it. '
         'Other useful places: Review & stats page (filters, approve, needs fix, disputes for team projects), activity history (timeline button), '
         'export (download button: COCO, YOLO, Pascal VOC, CSV, JSON Lines, masks and more), project settings (classes, data). '
         'For questions about how to use the app, search the guide with how_to and answer from it; give the page link it returns. '

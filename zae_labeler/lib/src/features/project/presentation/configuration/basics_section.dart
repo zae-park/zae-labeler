@@ -9,6 +9,7 @@ import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/data_compatibility.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
+import '../../../cloud/cloud.dart' show FeedbackRequestLink, FeedbackTopic;
 import '../widgets/kind_illustration.dart';
 import '../widgets/mode_icon.dart';
 import 'data_section.dart';
@@ -119,6 +120,11 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
                   ),
                   const SizedBox(height: 12),
                 ],
+                if (!collapsed)
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: FeedbackRequestLink(topic: FeedbackTopic.labelingMode, label: l.feedback_wantMode, initialText: l.feedback_labelingModeText),
+                  ),
                 _CardinalityPicker(mode: state.project.mode, onChanged: (c) => _changeMode(context, modeFor(state.project.mode.taxonomy.kind, c))),
                 IncompatibleDataNotice(state: state, editor: editor),
               ],

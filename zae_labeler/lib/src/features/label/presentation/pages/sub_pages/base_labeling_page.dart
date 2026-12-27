@@ -11,6 +11,7 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 
+import '../../../../autolabel/autolabel.dart' show AskAiButton;
 import '../../../../project/project.dart';
 import '../../../../review/review.dart';
 import '../../../../settings/settings.dart';
@@ -310,6 +311,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         const SizedBox(width: 8),
         if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
         GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
+        AskAiButton(project: vm.project),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
           IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),

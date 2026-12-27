@@ -42,3 +42,29 @@ test('이슈: 제목은 한국 날짜와 요약, 본문에 개인정보 없이 �
   assert.doesNotMatch(b, /공유 프로젝트/);
   assert.match(b, /전체 가입자: 10명/);
 });
+
+test('의견: 종류·주제별로 세고, 내용 없이 개수만 알린다', () => {
+  const c = countEvents(
+    {
+      users: [],
+      requests: [],
+      feedback: [
+        { kind: 'feature', topic: 'desktop_drive', at: h(1) },
+        { kind: 'feature', topic: 'desktop_drive', at: h(2) },
+        { kind: 'problem', topic: '', at: h(3) },
+        { kind: 'feature', topic: '', at: h(48) },
+      ],
+      shared: [],
+      invites: [],
+    },
+    h(24),
+    now,
+  );
+  assert.deepEqual(c.feedback, { 'feature:desktop_drive': 2, problem: 1 });
+  assert.ok(hasEvents(c));
+  assert.equal(issueTitle(c, now), '[알림] 2026-12-21 · 의견 3');
+  const b = issueBody(c, h(24), now, '');
+  assert.match(b, /\| 의견: 기능 요청 · 데스크톱 Drive \| 2 \|/);
+  assert.match(b, /\| 의견: 불편·문제 \| 1 \|/);
+  assert.match(b, /feedback\)/);
+});

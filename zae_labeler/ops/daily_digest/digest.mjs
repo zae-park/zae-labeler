@@ -42,7 +42,12 @@ async function readFirebase() {
     const at = d.get('requested_at');
     return { feature: d.get('feature') || 'unknown', at: at?.toDate ? at.toDate() : d.updateTime.toDate() };
   });
-  return { users, requests, shared: await created('shared_projects'), invites: await created('invites') };
+  // 의견: 종류·주제·시각만 읽습니다(글 내용은 공개 이슈에 쓰지 않음)
+  const feedback = (await db.collection('feedback').select('kind', 'topic', 'created_at').get()).docs.map((d) => {
+    const at = d.get('created_at');
+    return { kind: d.get('kind') || 'other', topic: d.get('topic') || '', at: at?.toDate ? at.toDate() : d.createTime.toDate() };
+  });
+  return { users, requests, feedback, shared: await created('shared_projects'), invites: await created('invites') };
 }
 
 async function main() {

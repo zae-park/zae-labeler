@@ -1976,6 +1976,104 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String askAi_q5 = keepWords(_i.askAi_q5);
   @override
+  late final String feedback_menu = keepWords(_i.feedback_menu);
+  @override
+  late final String feedback_title = keepWords(_i.feedback_title);
+  @override
+  late final String feedback_intro = keepWords(_i.feedback_intro);
+  @override
+  late final String feedback_kindFeature = keepWords(_i.feedback_kindFeature);
+  @override
+  late final String feedback_kindProblem = keepWords(_i.feedback_kindProblem);
+  @override
+  late final String feedback_kindOther = keepWords(_i.feedback_kindOther);
+  @override
+  late final String feedback_hint = keepWords(_i.feedback_hint);
+  @override
+  late final String feedback_privacy = keepWords(_i.feedback_privacy);
+  @override
+  late final String feedback_send = keepWords(_i.feedback_send);
+  @override
+  late final String feedback_sent = keepWords(_i.feedback_sent);
+  @override
+  late final String feedback_failed = keepWords(_i.feedback_failed);
+  @override
+  late final String feedback_signInNeeded = keepWords(_i.feedback_signInNeeded);
+  @override
+  late final String feedback_github = keepWords(_i.feedback_github);
+  @override
+  late final String feedback_githubPublic = keepWords(_i.feedback_githubPublic);
+  @override
+  late final String feedback_none = keepWords(_i.feedback_none);
+  @override
+  late final String feedback_adminSection = keepWords(_i.feedback_adminSection);
+  @override
+  late final String feedback_wantDesktopDrive = keepWords(_i.feedback_wantDesktopDrive);
+  @override
+  late final String feedback_desktopDriveText = keepWords(_i.feedback_desktopDriveText);
+  @override
+  late final String askAi_actAutoLabel = keepWords(_i.askAi_actAutoLabel);
+  @override
+  late final String askAi_actRun = keepWords(_i.askAi_actRun);
+  @override
+  late final String askAi_actOpenButton = keepWords(_i.askAi_actOpenButton);
+  @override
+  late final String askAi_actDismiss = keepWords(_i.askAi_actDismiss);
+  @override
+  late final String askAi_actDone = keepWords(_i.askAi_actDone);
+  @override
+  late final String askAi_actDismissed = keepWords(_i.askAi_actDismissed);
+  @override
+  late final String askAi_actFailed = keepWords(_i.askAi_actFailed);
+  @override
+  late final String askAi_toolPropose = keepWords(_i.askAi_toolPropose);
+  @override
+  late final String projectTile_askAiHint = keepWords(_i.projectTile_askAiHint);
+  @override
+  late final String feedback_respond = keepWords(_i.feedback_respond);
+  @override
+  late final String feedback_delete = keepWords(_i.feedback_delete);
+  @override
+  late final String feedback_statusReceived = keepWords(_i.feedback_statusReceived);
+  @override
+  late final String feedback_statusReviewing = keepWords(_i.feedback_statusReviewing);
+  @override
+  late final String feedback_statusPlanned = keepWords(_i.feedback_statusPlanned);
+  @override
+  late final String feedback_statusDone = keepWords(_i.feedback_statusDone);
+  @override
+  late final String feedback_statusDeclined = keepWords(_i.feedback_statusDeclined);
+  @override
+  late final String feedback_replyHint = keepWords(_i.feedback_replyHint);
+  @override
+  late final String feedback_replyVisible = keepWords(_i.feedback_replyVisible);
+  @override
+  late final String feedback_replySave = keepWords(_i.feedback_replySave);
+  @override
+  late final String feedback_requestThis = keepWords(_i.feedback_requestThis);
+  @override
+  late final String feedback_mineTitle = keepWords(_i.feedback_mineTitle);
+  @override
+  late final String feedback_mineSend = keepWords(_i.feedback_mineSend);
+  @override
+  late final String feedback_mineEmpty = keepWords(_i.feedback_mineEmpty);
+  @override
+  late final String feedback_mineIntro = keepWords(_i.feedback_mineIntro);
+  @override
+  late final String feedback_wantFormat = keepWords(_i.feedback_wantFormat);
+  @override
+  late final String feedback_noFormat = keepWords(_i.feedback_noFormat);
+  @override
+  late final String feedback_exportFormatText = keepWords(_i.feedback_exportFormatText);
+  @override
+  late final String feedback_importFormatText = keepWords(_i.feedback_importFormatText);
+  @override
+  late final String feedback_wantMode = keepWords(_i.feedback_wantMode);
+  @override
+  late final String feedback_labelingModeText = keepWords(_i.feedback_labelingModeText);
+  @override
+  late final String askAi_actRequest = keepWords(_i.askAi_actRequest);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2319,6 +2417,24 @@ class KeepWordsLocalizations extends AppLocalizations {
   String myPage_deviceCounts(int projects, int items) => keepWords(_i.myPage_deviceCounts(projects, items));
   @override
   String myPage_storage(String used, String quota) => keepWords(_i.myPage_storage(used, quota));
+  @override
+  String askAi_actApprove(Object count) => keepWords(_i.askAi_actApprove(count));
+  @override
+  String askAi_actNeedsFix(Object count) => keepWords(_i.askAi_actNeedsFix(count));
+  @override
+  String askAi_actClear(Object count) => keepWords(_i.askAi_actClear(count));
+  @override
+  String askAi_actOpen(Object name) => keepWords(_i.askAi_actOpen(name));
+  @override
+  String askAi_actNote(Object note) => keepWords(_i.askAi_actNote(note));
+  @override
+  String askAi_actMore(Object count) => keepWords(_i.askAi_actMore(count));
+  @override
+  String askAi_actSkipped(Object count) => keepWords(_i.askAi_actSkipped(count));
+  @override
+  String feedback_mineReply(Object reply) => keepWords(_i.feedback_mineReply(reply));
+  @override
+  String feedback_dataFormatText(Object kind) => keepWords(_i.feedback_dataFormatText(kind));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {
