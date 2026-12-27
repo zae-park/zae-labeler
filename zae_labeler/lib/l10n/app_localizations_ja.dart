@@ -3837,7 +3837,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_title => 'AIに聞く';
 
   @override
-  String get askAi_intro => 'このプロジェクトの進み具合、例が足りないクラス、確認すべき項目、チームの品質を聞いてみましょう。';
+  String get askAi_intro =>
+      'このプロジェクト(進み具合、例が足りないクラス、先に見る項目、チームの品質)やアプリの使い方を聞いてください。';
 
   @override
   String get askAi_privacy =>
@@ -3917,4 +3918,167 @@ class AppLocalizationsJa extends AppLocalizations {
   String askAi_error(String error) {
     return '回答を受け取れませんでした: $error';
   }
+
+  @override
+  String get driveAuto_switch => '自動で保管';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Drive に接続中は新しいファイルをすぐにアップロードします。ほかの端末で開くと、足りないファイルのダウンロードを案内します。';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Drive にアップロード中 $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Drive からダウンロード中 $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive の同期に失敗しました。';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'この端末にないファイルが $count 件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Drive からダウンロード';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'まだ Drive にないファイルが $count 件あります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => '接続してアップロード';
+
+  @override
+  String get myPage_title => 'マイページ';
+
+  @override
+  String get myPage_work => '自分の作業';
+
+  @override
+  String get myPage_noWork => 'この端末に記録された作業はまだありません。';
+
+  @override
+  String get myPage_last7 => '直近 7 日';
+
+  @override
+  String get myPage_last30 => '直近 30 日';
+
+  @override
+  String get myPage_activeDays => '作業した日(30 日)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return '直近 30 日: ラベル $labels · レビュー $reviews · AI・エージェント $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return '最後の作業 $when';
+  }
+
+  @override
+  String get myPage_workHint => 'この端末に残っている作業履歴から数えます。';
+
+  @override
+  String get myPage_twoWeeksAgo => '2 週間前';
+
+  @override
+  String get myPage_today => '今日';
+
+  @override
+  String myPage_projects(int count) {
+    return '自分のプロジェクト ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => 'まだプロジェクトがありません。';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total 完了';
+  }
+
+  @override
+  String get myPage_personal => '個人';
+
+  @override
+  String get myPage_shared => '共同作業';
+
+  @override
+  String myPage_myWork(int count) {
+    return '自分の作業 $count 件(30 日)';
+  }
+
+  @override
+  String get myPage_device => 'この端末';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return 'プロジェクト $projects 件 · 項目 $items 件';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return 'このブラウザーで $quota 中 $used を使用';
+  }
+
+  @override
+  String get myPage_persisted => '空き容量が少なくなっても、ブラウザーはこのデータを削除しません。';
+
+  @override
+  String get myPage_notPersisted =>
+      '空き容量が少なくなると、ブラウザーがこのデータを削除することがあります。クラウド同期をオンにするとコピーが残ります。';
+
+  @override
+  String get myPage_deviceHint =>
+      'データファイル(画像・テキストなど)は、Google Drive に保管しない限りこの端末にだけあります。';
+
+  @override
+  String get myPage_persist => 'ブラウザーに保持を依頼';
+
+  @override
+  String get myPage_persistDenied =>
+      '今回はブラウザーが許可しませんでした。サイトの利用頻度などでブラウザーが判断します。';
+
+  @override
+  String get clearDevice_title => 'この端末を空にする';
+
+  @override
+  String get clearDevice_confirm =>
+      'まず変更をすべてアップロードしてから、この端末のプロジェクト・ラベル・データファイルを削除し、プロジェクトとラベルをクラウドから取り直します。Google Drive に保管していないデータファイルは選び直す必要があります。';
+
+  @override
+  String get clearDevice_action => '空にする';
+
+  @override
+  String get clearDevice_done => 'この端末を空にして、プロジェクトを取り直しました。';
+
+  @override
+  String get clearDevice_failed => '変更をアップロードできなかったため、何も削除していません。';
+
+  @override
+  String get clearDevice_hint => '空き容量を増やします。プロジェクトとラベルはクラウドから取り直します。';
+
+  @override
+  String get askAi_toolHowTo => '使い方ガイド';
+
+  @override
+  String get askAi_q5 => 'このプロジェクトをYOLOで書き出すには?';
 }

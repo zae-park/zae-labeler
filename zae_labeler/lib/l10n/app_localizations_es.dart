@@ -4024,7 +4024,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get askAi_intro =>
-      'Pregunta por este proyecto: avance, clases con pocos ejemplos, qué revisar y calidad del equipo.';
+      'Pregunta por este proyecto (avance, clases con pocos ejemplos, qué revisar, calidad del equipo) o por cómo hacer algo en la app.';
 
   @override
   String get askAi_privacy =>
@@ -4108,4 +4108,175 @@ class AppLocalizationsEs extends AppLocalizations {
   String askAi_error(String error) {
     return 'Sin respuesta: $error';
   }
+
+  @override
+  String get driveAuto_switch => 'Copia automática';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Los archivos nuevos se suben a Drive mientras está conectado. En otros dispositivos se ofrece descargar lo que falta.';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Subiendo a Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Descargando de Drive $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Falló la sincronización con Drive.';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faltan $count archivos en este dispositivo.',
+      one: 'Falta 1 archivo en este dispositivo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Descargar de Drive';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count archivos aún no están en Drive.',
+      one: '1 archivo aún no está en Drive.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => 'Conectar y subir';
+
+  @override
+  String get myPage_title => 'Mi página';
+
+  @override
+  String get myPage_work => 'Mi trabajo';
+
+  @override
+  String get myPage_noWork =>
+      'Aún no hay trabajo registrado en este dispositivo.';
+
+  @override
+  String get myPage_last7 => 'últimos 7 días';
+
+  @override
+  String get myPage_last30 => 'últimos 30 días';
+
+  @override
+  String get myPage_activeDays => 'días con trabajo (30 días)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return 'Últimos 30 días: etiquetas $labels · revisiones $reviews · IA y agente $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return 'Último trabajo $when';
+  }
+
+  @override
+  String get myPage_workHint =>
+      'Se cuenta con el historial de trabajo guardado en este dispositivo.';
+
+  @override
+  String get myPage_twoWeeksAgo => 'Hace 2 semanas';
+
+  @override
+  String get myPage_today => 'Hoy';
+
+  @override
+  String myPage_projects(int count) {
+    return 'Mis proyectos ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => 'Aún no hay proyectos.';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total hechos';
+  }
+
+  @override
+  String get myPage_personal => 'Personal';
+
+  @override
+  String get myPage_shared => 'Compartido';
+
+  @override
+  String myPage_myWork(int count) {
+    return 'mi trabajo $count (30 días)';
+  }
+
+  @override
+  String get myPage_device => 'Este dispositivo';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '$projects proyectos · $items elementos';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return '$used usados de $quota disponibles en este navegador';
+  }
+
+  @override
+  String get myPage_persisted =>
+      'El navegador conserva estos datos aunque falte espacio.';
+
+  @override
+  String get myPage_notPersisted =>
+      'El navegador puede borrar estos datos si falta espacio. Activa la sincronización en la nube para guardar una copia.';
+
+  @override
+  String get myPage_deviceHint =>
+      'Los archivos de datos (imágenes, texto, etc.) solo están en este dispositivo salvo que los guardes en Google Drive.';
+
+  @override
+  String get myPage_persist => 'Pedir al navegador que conserve los datos';
+
+  @override
+  String get myPage_persistDenied =>
+      'El navegador no lo permitió esta vez. Lo decide según la frecuencia de uso del sitio.';
+
+  @override
+  String get clearDevice_title => 'Vaciar este dispositivo';
+
+  @override
+  String get clearDevice_confirm =>
+      'Primero se suben todos los cambios; luego se borran los proyectos, etiquetas y archivos de datos de este dispositivo y se vuelven a descargar proyectos y etiquetas de la nube. Los archivos de datos sin copia en Google Drive tendrán que elegirse de nuevo.';
+
+  @override
+  String get clearDevice_action => 'Vaciar';
+
+  @override
+  String get clearDevice_done =>
+      'Se vació este dispositivo y se volvieron a descargar tus proyectos.';
+
+  @override
+  String get clearDevice_failed =>
+      'No se pudieron subir los cambios, así que no se borró nada.';
+
+  @override
+  String get clearDevice_hint =>
+      'Libera espacio. Los proyectos y etiquetas vuelven desde la nube.';
+
+  @override
+  String get askAi_toolHowTo => 'guía de uso';
+
+  @override
+  String get askAi_q5 => '¿Cómo exporto este proyecto a YOLO?';
 }

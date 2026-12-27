@@ -98,6 +98,7 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
     'get_quality' => l.askAi_toolQuality,
     'recent_activity' => l.askAi_toolActivity,
     'list_items' => l.askAi_toolItems,
+    'how_to' => l.askAi_toolHowTo,
     _ => tool,
   };
 
@@ -177,7 +178,7 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
       );
     }
 
-    final suggestions = [l.askAi_q1, l.askAi_q2, l.askAi_q3, l.askAi_q4];
+    final suggestions = [l.askAi_q1, l.askAi_q2, l.askAi_q3, l.askAi_q4, l.askAi_q5];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -190,6 +191,9 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
             children: [
               if (state.messages.isEmpty) ...[
                 Text(l.askAi_intro, style: theme.textTheme.bodyMedium),
+                const SizedBox(height: 8),
+                // 무엇이 보내지는지 질문 예시보다 먼저 보이게
+                Text(l.askAi_privacy, style: muted),
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
@@ -199,8 +203,6 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
                       ActionChip(key: ValueKey('ask-ai-suggest-$i'), label: Text(q), onPressed: state.busy ? null : () => _ask(q)),
                   ],
                 ),
-                const SizedBox(height: 16),
-                Text(l.askAi_privacy, style: muted),
               ],
               for (final m in state.messages) _Bubble(message: m, toolsLabel: m.tools.isEmpty ? null : l.askAi_usedTools(_tools(l, m.tools))),
               if (state.busy)

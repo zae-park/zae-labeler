@@ -3813,7 +3813,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get askAi_title => 'AI에게 묻기';
 
   @override
-  String get askAi_intro => '이 프로젝트의 진행 상황, 예시가 부족한 클래스, 검수할 항목, 팀 품질을 물어보세요.';
+  String get askAi_intro =>
+      '이 프로젝트(진행, 예시가 부족한 클래스, 먼저 볼 항목, 팀 품질)나 앱 사용법을 물어보세요.';
 
   @override
   String get askAi_privacy =>
@@ -3893,4 +3894,167 @@ class AppLocalizationsKo extends AppLocalizations {
   String askAi_error(String error) {
     return '답을 받지 못했습니다: $error';
   }
+
+  @override
+  String get driveAuto_switch => '자동 보관';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Drive가 연결돼 있으면 새 파일을 바로 올려요. 다른 기기에서 열면 없는 파일을 받으라고 알려 드려요.';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Drive에 올리는 중 $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Drive에서 받는 중 $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive 동기화에 실패했어요.';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '이 기기에 없는 파일이 $count개 있어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Drive에서 받기';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '아직 Drive에 올리지 않은 파일이 $count개 있어요.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => '연결하고 올리기';
+
+  @override
+  String get myPage_title => '마이페이지';
+
+  @override
+  String get myPage_work => '내 작업';
+
+  @override
+  String get myPage_noWork => '이 기기에 기록된 작업이 아직 없어요.';
+
+  @override
+  String get myPage_last7 => '최근 7일';
+
+  @override
+  String get myPage_last30 => '최근 30일';
+
+  @override
+  String get myPage_activeDays => '작업한 날(30일)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return '최근 30일: 라벨 $labels · 검수 $reviews · AI·에이전트 $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return '마지막 작업 $when';
+  }
+
+  @override
+  String get myPage_workHint => '이 기기에 남은 작업 이력으로 셉니다.';
+
+  @override
+  String get myPage_twoWeeksAgo => '2주 전';
+
+  @override
+  String get myPage_today => '오늘';
+
+  @override
+  String myPage_projects(int count) {
+    return '내 프로젝트 ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => '아직 프로젝트가 없어요.';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total 완료';
+  }
+
+  @override
+  String get myPage_personal => '개인';
+
+  @override
+  String get myPage_shared => '공동 작업';
+
+  @override
+  String myPage_myWork(int count) {
+    return '내 작업 $count건(30일)';
+  }
+
+  @override
+  String get myPage_device => '이 기기';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '프로젝트 $projects개 · 항목 $items개';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return '이 브라우저에서 $quota 중 $used 사용';
+  }
+
+  @override
+  String get myPage_persisted => '공간이 부족해도 브라우저가 이 데이터를 지우지 않아요.';
+
+  @override
+  String get myPage_notPersisted =>
+      '공간이 부족하면 브라우저가 이 데이터를 지울 수 있어요. 클라우드 동기화를 켜 두면 사본이 남아요.';
+
+  @override
+  String get myPage_deviceHint =>
+      '데이터 파일(이미지·텍스트 등)은 Google Drive에 보관하지 않으면 이 기기에만 있어요.';
+
+  @override
+  String get myPage_persist => '브라우저에 보관 유지 요청';
+
+  @override
+  String get myPage_persistDenied =>
+      '이번에는 브라우저가 허용하지 않았어요. 사이트를 쓰는 빈도 등으로 브라우저가 정해요.';
+
+  @override
+  String get clearDevice_title => '이 기기 비우기';
+
+  @override
+  String get clearDevice_confirm =>
+      '먼저 변경 사항을 모두 올린 뒤, 이 기기의 프로젝트·라벨·데이터 파일을 지우고 프로젝트와 라벨을 클라우드에서 다시 받아요. Google Drive에 보관하지 않은 데이터 파일은 다시 골라야 해요.';
+
+  @override
+  String get clearDevice_action => '비우기';
+
+  @override
+  String get clearDevice_done => '이 기기를 비우고 프로젝트를 다시 받았어요.';
+
+  @override
+  String get clearDevice_failed => '변경 사항을 올리지 못해 아무것도 지우지 않았어요.';
+
+  @override
+  String get clearDevice_hint => '공간을 비워요. 프로젝트와 라벨은 클라우드에서 다시 받아요.';
+
+  @override
+  String get askAi_toolHowTo => '사용법 안내';
+
+  @override
+  String get askAi_q5 => '이 프로젝트를 YOLO로 내보내려면 어떻게 해?';
 }

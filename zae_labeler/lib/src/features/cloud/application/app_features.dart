@@ -16,7 +16,7 @@ import '../../auth/auth.dart';
 
 @immutable
 class AppFeatures {
-  /// 공동 작업 데이터 파일 올리기·받기(Firebase Storage, Blaze 요금제 필요)
+  /// 공동 작업 데이터 파일 주고받기(소유자 Google Drive 폴더 공유, 비용 없음). 운영자가 켭니다.
   final bool collabData;
 
   /// 기능 요청을 볼 수 있는 운영자 uid

@@ -23,6 +23,7 @@ import '../features/locale/application/locale_provider.dart';
 import '../features/settings/application/theme_mode_provider.dart';
 import '../features/auth/application/session_policy.dart';
 import '../features/cloud/application/cloud_sync_provider.dart';
+import '../features/cloud/application/drive_auto_backup.dart';
 import '../shared/ui/widgets/dev_build_badge.dart';
 import '../shared/ui/widgets/font_warmup.dart';
 import '../shared/ui/theme/app_theme.dart';
@@ -87,6 +88,7 @@ class _App extends ConsumerWidget {
     // 로그인 시 동기화 + 탭 숨김 시 올리기
     ref.watch(authStorageSyncProvider);
     ref.watch(cloudSyncLifecycleProvider);
+    ref.watch(driveAutoBackupProvider);
     ref.watch(sessionGuardProvider);
     // 에이전트 연결(켜 두면 화면과 상관없이 유지)
     ref.watch(agentBridgeProvider);

@@ -3756,7 +3756,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get askAi_title => '问 AI';
 
   @override
-  String get askAi_intro => '询问这个项目的进度、缺少示例的类别、需要审核的项目和团队质量。';
+  String get askAi_intro => '可以问这个项目的情况(进度、样本不足的类别、先检查什么、团队质量),也可以问应用怎么用。';
 
   @override
   String get askAi_privacy =>
@@ -3836,4 +3836,164 @@ class AppLocalizationsZh extends AppLocalizations {
   String askAi_error(String error) {
     return '没有收到回答: $error';
   }
+
+  @override
+  String get driveAuto_switch => '自动备份';
+
+  @override
+  String get driveAuto_switchHint =>
+      '连接 Drive 时，新文件会立即上传。在其他设备上打开时，会提示下载缺少的文件。';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return '正在上传到 Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return '正在从 Drive 下载 $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive 同步失败。';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '本设备缺少 $count 个文件。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => '从 Drive 下载';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '还有 $count 个文件未上传到 Drive。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => '连接并上传';
+
+  @override
+  String get myPage_title => '我的页面';
+
+  @override
+  String get myPage_work => '我的工作';
+
+  @override
+  String get myPage_noWork => '本设备还没有记录任何工作。';
+
+  @override
+  String get myPage_last7 => '最近 7 天';
+
+  @override
+  String get myPage_last30 => '最近 30 天';
+
+  @override
+  String get myPage_activeDays => '工作天数(30 天)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return '最近 30 天: 标注 $labels · 审核 $reviews · AI 和代理 $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return '上次工作 $when';
+  }
+
+  @override
+  String get myPage_workHint => '根据本设备保存的工作记录统计。';
+
+  @override
+  String get myPage_twoWeeksAgo => '2 周前';
+
+  @override
+  String get myPage_today => '今天';
+
+  @override
+  String myPage_projects(int count) {
+    return '我的项目 ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => '还没有项目。';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '已完成 $done/$total';
+  }
+
+  @override
+  String get myPage_personal => '个人';
+
+  @override
+  String get myPage_shared => '协作';
+
+  @override
+  String myPage_myWork(int count) {
+    return '我的工作 $count 条(30 天)';
+  }
+
+  @override
+  String get myPage_device => '本设备';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '$projects 个项目 · $items 个数据项';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return '在此浏览器中已用 $used,可用 $quota';
+  }
+
+  @override
+  String get myPage_persisted => '即使空间不足,浏览器也会保留这些数据。';
+
+  @override
+  String get myPage_notPersisted => '空间不足时,浏览器可能会删除这些数据。开启云同步可保留副本。';
+
+  @override
+  String get myPage_deviceHint => '数据文件(图片、文本等)如果没有备份到 Google Drive,就只保存在本设备上。';
+
+  @override
+  String get myPage_persist => '请求浏览器保留数据';
+
+  @override
+  String get myPage_persistDenied => '这次浏览器没有允许。浏览器会根据使用频率等决定。';
+
+  @override
+  String get clearDevice_title => '清空本设备';
+
+  @override
+  String get clearDevice_confirm =>
+      '先上传所有更改,然后删除本设备的项目、标签和数据文件,再从云端重新下载项目和标签。未备份到 Google Drive 的数据文件需要重新选择。';
+
+  @override
+  String get clearDevice_action => '清空';
+
+  @override
+  String get clearDevice_done => '已清空本设备并重新下载项目。';
+
+  @override
+  String get clearDevice_failed => '未能上传更改,因此没有删除任何内容。';
+
+  @override
+  String get clearDevice_hint => '释放空间。项目和标签会从云端重新下载。';
+
+  @override
+  String get askAi_toolHowTo => '使用指南';
+
+  @override
+  String get askAi_q5 => '怎样把这个项目导出为 YOLO?';
 }

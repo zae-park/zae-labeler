@@ -3982,7 +3982,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAi_intro =>
-      'Ask about this project: progress, classes that need more examples, what to review, team quality.';
+      'Ask about this project (progress, classes that need more examples, what to review, team quality) or how to do something in the app.';
 
   @override
   String get askAi_privacy =>
@@ -4065,4 +4065,174 @@ class AppLocalizationsEn extends AppLocalizations {
   String askAi_error(String error) {
     return 'No answer: $error';
   }
+
+  @override
+  String get driveAuto_switch => 'Back up automatically';
+
+  @override
+  String get driveAuto_switchHint =>
+      'New files go to Drive while it\'s connected. Other devices offer to download what they\'re missing.';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Uploading to Drive $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Downloading from Drive $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive sync failed.';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files aren\'t on this device.',
+      one: '1 file isn\'t on this device.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Download from Drive';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count files aren\'t in Drive yet.',
+      one: '1 file isn\'t in Drive yet.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => 'Connect and upload';
+
+  @override
+  String get myPage_title => 'My page';
+
+  @override
+  String get myPage_work => 'My work';
+
+  @override
+  String get myPage_noWork => 'No work recorded on this device yet.';
+
+  @override
+  String get myPage_last7 => 'last 7 days';
+
+  @override
+  String get myPage_last30 => 'last 30 days';
+
+  @override
+  String get myPage_activeDays => 'active days (30 days)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return 'Last 30 days: labels $labels · reviews $reviews · AI and agent $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return 'Last worked $when';
+  }
+
+  @override
+  String get myPage_workHint =>
+      'Counted from the work history kept on this device.';
+
+  @override
+  String get myPage_twoWeeksAgo => '2 weeks ago';
+
+  @override
+  String get myPage_today => 'Today';
+
+  @override
+  String myPage_projects(int count) {
+    return 'My projects ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => 'No projects yet.';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total done';
+  }
+
+  @override
+  String get myPage_personal => 'Personal';
+
+  @override
+  String get myPage_shared => 'Shared';
+
+  @override
+  String myPage_myWork(int count) {
+    return 'my work $count (30 days)';
+  }
+
+  @override
+  String get myPage_device => 'This device';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '$projects projects · $items items';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return '$used used of $quota available in this browser';
+  }
+
+  @override
+  String get myPage_persisted =>
+      'The browser keeps this data even when space runs low.';
+
+  @override
+  String get myPage_notPersisted =>
+      'The browser may delete this data when space runs low. Turn on cloud sync to keep a copy.';
+
+  @override
+  String get myPage_deviceHint =>
+      'Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.';
+
+  @override
+  String get myPage_persist => 'Ask the browser to keep this data';
+
+  @override
+  String get myPage_persistDenied =>
+      'The browser didn\'t allow it this time. It decides based on how often you use the site.';
+
+  @override
+  String get clearDevice_title => 'Clear this device';
+
+  @override
+  String get clearDevice_confirm =>
+      'First upload all changes, then remove this device\'s projects, labels and data files and download projects and labels again from the cloud. Data files not backed up to Google Drive will need to be picked again.';
+
+  @override
+  String get clearDevice_action => 'Clear';
+
+  @override
+  String get clearDevice_done =>
+      'Cleared this device and downloaded your projects again.';
+
+  @override
+  String get clearDevice_failed =>
+      'Couldn\'t upload your changes, so nothing was cleared.';
+
+  @override
+  String get clearDevice_hint =>
+      'Frees space. Projects and labels come back from the cloud.';
+
+  @override
+  String get askAi_toolHowTo => 'user guide';
+
+  @override
+  String get askAi_q5 => 'How do I export this project as YOLO?';
 }

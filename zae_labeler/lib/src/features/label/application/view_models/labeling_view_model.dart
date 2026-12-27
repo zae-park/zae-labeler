@@ -137,6 +137,12 @@ abstract class LabelingViewModel extends ChangeNotifier {
     await refreshCurrentItem();
   }
 
+  /// 이 기기에 파일을 새로 받은 뒤: 읽어 둔 내용을 버리고 현재 항목을 다시 그립니다.
+  Future<void> reloadFiles() async {
+    dataManager.forgetLoaded();
+    await refreshCurrentItem();
+  }
+
   /// 포커스가 바뀐 뒤 호출합니다: 즉시 알림(뷰어는 로딩 표시) → 현재 항목 준비 → [postMove] → 알림.
   @protected
   Future<void> refreshCurrentItem() async {

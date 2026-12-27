@@ -17,4 +17,7 @@ class SyncSessionHook extends SessionHook {
     await ref.read(cloudSyncProvider.notifier).syncAll();
     return ref.read(cloudSyncProvider).error == null;
   }
+
+  @override
+  Future<void> afterClear(Ref ref) => ref.read(cloudSyncProvider.notifier).syncAll();
 }
