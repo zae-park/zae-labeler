@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import { after, before, beforeEach, describe, test } from 'node:test';
 
 import { assertFails, assertSucceeds, initializeTestEnvironment } from '@firebase/rules-unit-testing';
-import { arrayRemove, arrayUnion, collection, getCountFromServer, deleteDoc, deleteField, doc, getDoc, getDocs, query, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
+import { addDoc, arrayRemove, arrayUnion, collection, getCountFromServer, deleteDoc, deleteField, doc, getDoc, getDocs, query, serverTimestamp, setDoc, Timestamp, updateDoc, where, writeBatch } from 'firebase/firestore';
 import { deleteObject, getBytes, ref, uploadBytes } from 'firebase/storage';
 
 const PROJECT_ID = 'demo-zae-labeler';
@@ -322,6 +322,27 @@ describe('기능 스위치·기능 요청', () => {
     await assertSucceeds(getDocs(collection(asAlice().firestore(), 'feature_requests')));
     await assertSucceeds(deleteDoc(req(asAlice())));
   });
+  test('의견: 로그인한 사용자가 본인 이름으로 보내고, 운영자만 읽고 지운다', async () => {
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [ALICE] }));
+    const col = (ctx) => collection(ctx.firestore(), 'feedback');
+    const fb = (uid = BOB, extra = {}) => ({ uid, kind: 'feature', text: '데스크톱에서도 Drive', created_at: serverTimestamp(), ...extra });
+    const sent = await assertSucceeds(addDoc(col(asBob()), fb(BOB, { topic: 'desktop_drive', platform: 'windows', lang: 'ko' })));
+    await assertFails(addDoc(col(asBob()), fb(CAROL)), '남의 이름으로');
+    await assertFails(addDoc(col(anon()), fb()), '로그인 필요');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { kind: 'spam' })), '모르는 종류');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { text: '' })), '빈 글');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { text: 'x'.repeat(1001) })), '너무 긴 글');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { topic: 'other' })), '모르는 주제');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { email: 'someone@else.com' })), '토큰과 다른 이메일');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { admin: true })), '모르는 필드');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { created_at: Timestamp.fromMillis(0) })), '서버 시각만');
+    await assertFails(getDoc(doc(asBob().firestore(), `feedback/${sent.id}`)), '보낸 사람도 읽지 못함');
+    await assertFails(updateDoc(doc(asBob().firestore(), `feedback/${sent.id}`), { text: 'x' }), '고치지 못함');
+    await assertFails(getDocs(col(asBob())));
+    await assertSucceeds(getDocs(col(asAlice())));
+    await assertSucceeds(deleteDoc(doc(asAlice().firestore(), `feedback/${sent.id}`)));
+  });
+
   test('운영자는 공유 프로젝트·초대 개수를 셀 수 있고, 다른 사용자는 전체를 볼 수 없다', async () => {
     await env.withSecurityRulesDisabled(async (ctx) => {
       await setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [CAROL] });

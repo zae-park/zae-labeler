@@ -4083,5 +4083,63 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_q5 => 'このプロジェクトをYOLOで書き出すには?';
 
   @override
+  String get feedback_menu => 'ご意見・機能リクエストを送る';
+
+  @override
+  String get feedback_title => 'ご意見・機能リクエスト';
+
+  @override
+  String get feedback_intro => 'ほしい機能や不便だった点を教えてください。開発者がすべて読みます。';
+
+  @override
+  String get feedback_kindFeature => '機能リクエスト';
+
+  @override
+  String get feedback_kindProblem => '不便・問題';
+
+  @override
+  String get feedback_kindOther => 'その他';
+
+  @override
+  String get feedback_hint =>
+      '何があると助かりますか? 例: 「デスクトップアプリでもデータファイルを Google Drive に保管したい」';
+
+  @override
+  String get feedback_privacy =>
+      '返信できるよう、アカウントのメールアドレスと端末の種類、アプリの言語も送ります。ほかのユーザーには表示されません。';
+
+  @override
+  String get feedback_send => '送信';
+
+  @override
+  String get feedback_sent => '送っていただきありがとうございます!';
+
+  @override
+  String get feedback_failed => '送信できませんでした。接続を確認してもう一度お試しください。';
+
+  @override
+  String get feedback_signInNeeded => 'アプリから送るにはログインしてください。返信できます。';
+
+  @override
+  String get feedback_github => 'GitHub に投稿する';
+
+  @override
+  String get feedback_githubPublic =>
+      'GitHub の Issue は公開されます。個人情報やデータは書かないでください。';
+
+  @override
+  String get feedback_none => 'まだ届いたご意見はありません。';
+
+  @override
+  String get feedback_adminSection => 'ご意見・機能リクエスト';
+
+  @override
+  String get feedback_wantDesktopDrive => 'デスクトップアプリでも使いたい';
+
+  @override
+  String get feedback_desktopDriveText =>
+      'デスクトップアプリでもデータファイルを Google Drive に保管したいです。';
+
+  @override
   String get projectTile_askAiHint => '進み具合・品質・使い方を質問';
 }

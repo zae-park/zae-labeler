@@ -11,6 +11,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../datasource/datasource.dart';
 import '../../project/project.dart';
+import 'feedback_dialog.dart';
+import '../application/feedback.dart' show FeedbackTopic;
 import '../application/collab_data.dart';
 import '../application/drive_auto_backup.dart';
 import '../data/data_drive.dart';
@@ -158,9 +160,19 @@ class _DriveBackupSheetState extends ConsumerState<DriveBackupSheet> {
                 onChanged: _busy ? null : _toggleAuto,
               ),
             const SizedBox(height: 8),
-            if (!available)
-              Text(l.driveBackup_webOnly, key: const Key('drive-backup-web-only'), style: theme.textTheme.bodyMedium)
-            else if (s == null)
+            if (!available) ...[
+              Text(l.driveBackup_webOnly, key: const Key('drive-backup-web-only'), style: theme.textTheme.bodyMedium),
+              // 데스크톱 Drive는 아직 없음: 필요한 사람이 요청하게(요청이 쌓이면 만듦)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: const Key('drive-backup-request-desktop'),
+                  icon: const Icon(Icons.campaign_outlined, size: 18),
+                  label: Text(l.feedback_wantDesktopDrive),
+                  onPressed: () => showFeedbackDialog(context, topic: FeedbackTopic.desktopDrive, initialText: l.feedback_desktopDriveText),
+                ),
+              ),
+            ] else if (s == null)
               Align(
                 alignment: Alignment.centerLeft,
                 child: FilledButton.icon(

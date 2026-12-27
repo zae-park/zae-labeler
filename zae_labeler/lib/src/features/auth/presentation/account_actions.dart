@@ -147,7 +147,7 @@ class AccountAvatar extends StatelessWidget {
   }
 }
 
-enum _AccountAction { myPage, signOut, requests, settings, help }
+enum _AccountAction { myPage, signOut, requests, feedback, settings, help }
 
 /// 앱바 오른쪽 계정 메뉴: 로그인 상태, 로그인/로그아웃, 설정, 도움말.
 class AccountMenuButton extends ConsumerWidget {
@@ -168,7 +168,7 @@ class AccountMenuButton extends ConsumerWidget {
     final auth = ref.watch(authProvider);
     final theme = Theme.of(context);
     final isAdmin = ref.watch(isAdminProvider);
-    final requestCount = isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) : 0;
+    final requestCount = isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) + (ref.watch(feedbackListProvider).value?.length ?? 0) : 0;
     final menu = PopupMenuButton<_AccountAction>(
       tooltip: l.account_menu,
       icon: Badge(
@@ -184,6 +184,8 @@ class AccountMenuButton extends ConsumerWidget {
             await confirmSignOut(context, ref);
           case _AccountAction.requests:
             await openAdminPage(context);
+          case _AccountAction.feedback:
+            await showFeedbackDialog(context);
           case _AccountAction.settings:
             onOpenSettings();
           case _AccountAction.help:
@@ -231,6 +233,11 @@ class AccountMenuButton extends ConsumerWidget {
         PopupMenuItem(
           value: _AccountAction.help,
           child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.help_outline), title: Text(l.settings_help)),
+        ),
+        PopupMenuItem(
+          key: const Key('account-feedback'),
+          value: _AccountAction.feedback,
+          child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.rate_review_outlined), title: Text(l.feedback_menu)),
         ),
       ],
     );

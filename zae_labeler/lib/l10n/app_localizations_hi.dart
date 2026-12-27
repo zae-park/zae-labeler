@@ -4237,6 +4237,67 @@ class AppLocalizationsHi extends AppLocalizations {
   String get askAi_q5 => 'इस प्रोजेक्ट को YOLO में कैसे एक्सपोर्ट करूँ?';
 
   @override
+  String get feedback_menu => 'राय या अनुरोध भेजें';
+
+  @override
+  String get feedback_title => 'राय और अनुरोध';
+
+  @override
+  String get feedback_intro =>
+      'बताइए आपको क्या चाहिए या क्या असुविधाजनक लगा। डेवलपर हर संदेश पढ़ता है।';
+
+  @override
+  String get feedback_kindFeature => 'फ़ीचर';
+
+  @override
+  String get feedback_kindProblem => 'समस्या';
+
+  @override
+  String get feedback_kindOther => 'अन्य';
+
+  @override
+  String get feedback_hint =>
+      'क्या मदद करेगा? जैसे: \"डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।\"';
+
+  @override
+  String get feedback_privacy =>
+      'जवाब देने के लिए खाते का ईमेल, डिवाइस का प्रकार और ऐप की भाषा साथ भेजी जाती है। दूसरे उपयोगकर्ता इसे नहीं देखते।';
+
+  @override
+  String get feedback_send => 'भेजें';
+
+  @override
+  String get feedback_sent => 'धन्यवाद! आपका संदेश भेज दिया गया।';
+
+  @override
+  String get feedback_failed =>
+      'भेजा नहीं जा सका। कनेक्शन जाँचकर फिर कोशिश करें।';
+
+  @override
+  String get feedback_signInNeeded =>
+      'ऐप से भेजने के लिए साइन इन करें, ताकि हम जवाब दे सकें।';
+
+  @override
+  String get feedback_github => 'इसके बजाय GitHub पर लिखें';
+
+  @override
+  String get feedback_githubPublic =>
+      'GitHub issues सार्वजनिक होते हैं: निजी जानकारी या डेटा न लिखें।';
+
+  @override
+  String get feedback_none => 'अभी कोई संदेश नहीं।';
+
+  @override
+  String get feedback_adminSection => 'राय और अनुरोध';
+
+  @override
+  String get feedback_wantDesktopDrive => 'डेस्कटॉप ऐप में भी चाहिए';
+
+  @override
+  String get feedback_desktopDriveText =>
+      'मैं डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।';
+
+  @override
   String get projectTile_askAiHint =>
       'प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें';
 }

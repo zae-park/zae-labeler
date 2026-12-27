@@ -3998,5 +3998,59 @@ class AppLocalizationsZh extends AppLocalizations {
   String get askAi_q5 => '怎样把这个项目导出为 YOLO?';
 
   @override
+  String get feedback_menu => '发送意见或功能请求';
+
+  @override
+  String get feedback_title => '意见与功能请求';
+
+  @override
+  String get feedback_intro => '告诉我们你需要的功能或不方便的地方。开发者会阅读每一条。';
+
+  @override
+  String get feedback_kindFeature => '功能请求';
+
+  @override
+  String get feedback_kindProblem => '问题';
+
+  @override
+  String get feedback_kindOther => '其他';
+
+  @override
+  String get feedback_hint => '什么会有帮助?例如:“希望桌面应用也能把数据文件保存到 Google Drive。”';
+
+  @override
+  String get feedback_privacy => '会附上账号邮箱(便于回复)、设备类型和应用语言。其他用户看不到。';
+
+  @override
+  String get feedback_send => '发送';
+
+  @override
+  String get feedback_sent => '谢谢!已发送。';
+
+  @override
+  String get feedback_failed => '发送失败。请检查网络后重试。';
+
+  @override
+  String get feedback_signInNeeded => '登录后即可在应用内发送,我们也能回复你。';
+
+  @override
+  String get feedback_github => '改为在 GitHub 上发布';
+
+  @override
+  String get feedback_githubPublic => 'GitHub issue 是公开的:请不要写个人信息或数据。';
+
+  @override
+  String get feedback_none => '还没有收到意见。';
+
+  @override
+  String get feedback_adminSection => '意见与功能请求';
+
+  @override
+  String get feedback_wantDesktopDrive => '桌面应用也想用';
+
+  @override
+  String get feedback_desktopDriveText => '希望桌面应用也能把数据文件保存到 Google Drive。';
+
+  @override
   String get projectTile_askAiHint => '询问进度、质量和用法';
 }
