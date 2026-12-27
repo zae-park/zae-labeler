@@ -71,6 +71,9 @@ jobs:
       - name: Language intro pages + sitemap (SEO)
         run: dart run tool/gen_site.dart
         working-directory: ./zae_labeler
+        env:
+          # 정적 소개·기능 페이지에도 앱 첫 화면과 같은 방문 측정을 넣습니다.
+          GA_TRACKING_ID: ${{ secrets.GA_TAG_WEB }}
 
       - run: npm install -g firebase-tools
 

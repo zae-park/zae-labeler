@@ -18,6 +18,17 @@ import 'dart:io';
 
 const siteUrl = 'https://zae-labeler.web.app/';
 
+/// 방문 측정(GA4) ID. 운영 배포 때만 환경 변수 GA_TRACKING_ID로 넘겨, 앱 첫 화면과 같은 측정 코드를 넣습니다.
+/// 비어 있으면(개발·테스트) 넣지 않습니다.
+String gaTrackingId = '';
+
+/// GA4 측정 코드. ID가 G-로 시작하는 영문·숫자일 때만 넣습니다.
+String gaSnippet(String id) {
+  if (!RegExp(r'^G-[A-Z0-9]{4,20}$').hasMatch(id)) return '';
+  return "  <script async src=\"https://www.googletagmanager.com/gtag/js?id=$id\"></script>\n"
+      "  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','$id');</script>\n";
+}
+
 /// 언어 목록(앱의 appLanguages와 같은 순서·이름·나라 코드여야 합니다. 테스트가 확인).
 const siteLanguages = <SiteLanguage>[
   SiteLanguage('en', 'English', 'US', 'en', 'en_US'),
@@ -311,7 +322,7 @@ $jsonLd
   </script>
   <style>$_css
   </style>
-</head>
+${gaSnippet(gaTrackingId)}</head>
 ''';
 
 String _footer(SiteCopy c, [String links = '']) =>
@@ -734,6 +745,7 @@ String renderHowTo(List<ContentPage> pages) {
 }
 
 void main(List<String> args) {
+  gaTrackingId = (Platform.environment['GA_TRACKING_ID'] ?? '').trim();
   final root = Directory.current;
   final out = Directory(args.isNotEmpty ? args.first : 'build/web');
   if (!out.existsSync()) {
