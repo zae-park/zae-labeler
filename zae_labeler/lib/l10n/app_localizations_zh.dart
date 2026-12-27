@@ -3996,4 +3996,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get askAi_q5 => '怎样把这个项目导出为 YOLO?';
+
+  @override
+  String get projectTile_askAiHint => '询问进度、质量和用法';
 }

@@ -1170,5 +1170,6 @@
     "clearDevice_failed": "변경 사항을 올리지 못해 아무것도 지우지 않았어요.",
     "clearDevice_hint": "공간을 비워요. 프로젝트와 라벨은 클라우드에서 다시 받아요.",
     "askAi_toolHowTo": "사용법 안내",
-    "askAi_q5": "이 프로젝트를 YOLO로 내보내려면 어떻게 해?"
+    "askAi_q5": "이 프로젝트를 YOLO로 내보내려면 어떻게 해?",
+    "projectTile_askAiHint": "진행·품질·사용법을 물어봐요"
 }

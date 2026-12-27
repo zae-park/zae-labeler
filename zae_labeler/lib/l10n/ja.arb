@@ -1152,5 +1152,6 @@
     "clearDevice_failed": "変更をアップロードできなかったため、何も削除していません。",
     "clearDevice_hint": "空き容量を増やします。プロジェクトとラベルはクラウドから取り直します。",
     "askAi_toolHowTo": "使い方ガイド",
-    "askAi_q5": "このプロジェクトをYOLOで書き出すには?"
+    "askAi_q5": "このプロジェクトをYOLOで書き出すには?",
+    "projectTile_askAiHint": "進み具合・品質・使い方を質問"
 }
