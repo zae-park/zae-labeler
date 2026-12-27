@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "zae-labeler",
   "display_name": "zae-labeler",
-  "version": "1.8.0",
+  "version": "2.0.0",
   "description": "Label data in the zae-labeler tab open in your browser: list projects, view images, save labels as AI suggestions.",
   "author": {
     "name": "zae-park"
@@ -26,6 +26,8 @@
     { "name": "get_quality", "description": "Team quality and agreement" },
     { "name": "recent_activity", "description": "Recent changes by day and person" },
     { "name": "how_to", "description": "Search the user guide for how to do something" },
+    { "name": "propose_action", "description": "Suggest a review decision or feature request the user confirms in the app" },
+    { "name": "proposal_status", "description": "Check whether the user ran or declined a proposal" },
     { "name": "set_label", "description": "Save a label as an AI suggestion" },
     { "name": "set_labels", "description": "Save many labels at once" }
   ],

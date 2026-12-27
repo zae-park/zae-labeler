@@ -1210,5 +1210,11 @@
     "feedback_importFormatText": "我想导入这种格式的预测结果:",
     "feedback_wantMode": "没有你需要的标注方式?",
     "feedback_labelingModeText": "我想做这种标注:",
-    "askAi_actRequest": "发送功能请求"
+    "askAi_actRequest": "发送功能请求",
+    "feedback_wait": "请稍后再发送(每分钟一次)。",
+    "feedback_duplicate": "我们已经收到这条意见了,谢谢!",
+    "feedback_guestNote": "不登录也可以发送。回复会显示在本设备个人页面的“我的意见”中。",
+    "feedback_report": "报告",
+    "feedback_errorText": "遇到了这个问题:{message}",
+    "agentProposal_title": "电脑智能体的建议(待处理 {count} 个)"
 }

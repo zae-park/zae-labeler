@@ -1,0 +1,197 @@
+{
+    "slug": "features/text-spans",
+    "langs": {
+        "en": {
+            "nav": "Text spans",
+            "title": "Text span and NER labeling tool — ZAE Labeler",
+            "description": "Mark names, places and other entities in text files in your browser. Export spans as CoNLL (BIO), JSON Lines, Label Studio or Hugging Face. Free, no install.",
+            "h1": "Text span (NER) labeling in the browser",
+            "lead": "ZAE Labeler opens your .txt and .md files as plain text. Select a word or phrase, give it a class such as PER, ORG or LOC, and build a named-entity dataset without installing anything.",
+            "steps": {
+                "h2": "How to label text spans",
+                "list": [
+                    "Create a project in ZAE Labeler and choose “Text spans (NER)”.",
+                    "Add .txt or .md files, one document per file.",
+                    "Type the entity classes, for example PER, ORG and LOC, or product and price.",
+                    "Select text with the mouse or a finger, then press a number key 1–9 or click a class to mark it. Enter marks the selection with the current class.",
+                    "Click a span to change its class, or press Delete to remove it. Ctrl+Z (⌘+Z) undoes and Ctrl+Y redoes.",
+                    "Move to the next file and export when you are done."
+                ]
+            },
+            "sections": [
+                {
+                    "h2": "Export formats for text spans",
+                    "paragraphs": [
+                        "ZAE Labeler exports spans as CoNLL with BIO tags (one token per line), JSON Lines with start, end and class for each span, Label Studio JSON, or a Hugging Face dataset with tokens and ner_tags. Several formats can be downloaded together as one ZIP."
+                    ]
+                },
+                {
+                    "h2": "What it is used for",
+                    "paragraphs": [
+                        "Span labels train named-entity recognition, information extraction and PII detection models, for example finding people, companies, dates or amounts in documents. To give a whole document one label instead, use classification on the same text files."
+                    ]
+                }
+            ]
+        },
+        "ko": {
+            "nav": "텍스트 구간",
+            "title": "브라우저에서 하는 텍스트 구간·개체명(NER) 라벨링 도구 — ZAE Labeler",
+            "description": "텍스트 파일에서 이름·장소 같은 개체를 브라우저로 표시하세요. 구간을 CoNLL(BIO), JSON Lines, Label Studio, Hugging Face로 내보냅니다. 무료, 설치 없음.",
+            "h1": "브라우저에서 하는 텍스트 구간(개체명) 라벨링",
+            "lead": "ZAE Labeler는 .txt·.md 파일을 글로 열어 줍니다. 단어나 구절을 골라 PER·ORG·LOC 같은 클래스를 붙이면, 아무것도 설치하지 않고 개체명 데이터셋을 만들 수 있습니다.",
+            "steps": {
+                "h2": "텍스트에 구간을 표시하는 방법",
+                "list": [
+                    "ZAE Labeler에서 프로젝트를 만들고 '텍스트 구간 (개체명)'을 고릅니다.",
+                    "파일 하나에 문서 하나인 .txt나 .md 파일을 넣습니다.",
+                    "PER·ORG·LOC, 상품·가격처럼 개체 클래스를 입력합니다.",
+                    "마우스나 손가락으로 글을 고른 뒤 숫자 1–9를 누르거나 클래스를 눌러 표시합니다. Enter는 고른 글을 지금 클래스로 표시합니다.",
+                    "구간을 눌러 클래스를 바꾸거나 Delete로 지웁니다. Ctrl+Z(⌘+Z)로 되돌리고 Ctrl+Y로 다시 합니다.",
+                    "다음 파일로 넘어가고, 다 끝나면 내보냅니다."
+                ]
+            },
+            "sections": [
+                {
+                    "h2": "텍스트 구간 내보내기 형식",
+                    "paragraphs": [
+                        "ZAE Labeler는 구간을 CoNLL(토큰마다 BIO 태그 한 줄), 구간마다 시작·끝·클래스를 담은 JSON Lines, Label Studio JSON, tokens·ner_tags가 있는 Hugging Face 데이터셋으로 내보냅니다. 여러 형식을 한 ZIP으로 함께 받을 수 있습니다."
+                    ]
+                },
+                {
+                    "h2": "어디에 쓰나",
+                    "paragraphs": [
+                        "구간 라벨은 개체명 인식, 정보 추출, 개인정보 검출 모델을 학습하는 데 씁니다. 예를 들어 문서에서 사람, 회사, 날짜, 금액을 찾습니다. 문서 전체에 라벨 하나를 붙이려면 같은 텍스트 파일로 분류를 쓰세요."
+                    ]
+                }
+            ]
+        },
+        "ja": {
+            "nav": "テキスト範囲",
+            "title": "ブラウザで使えるテキスト範囲・固有表現（NER）ラベリングツール — ZAE Labeler",
+            "description": "テキストファイル内の人名・地名などの固有表現をブラウザで指定できます。範囲はCoNLL（BIO）、JSON Lines、Label Studio、Hugging Faceで書き出し。無料、インストール不要。",
+            "h1": "ブラウザでできるテキスト範囲（固有表現）ラベリング",
+            "lead": "ZAE Labelerは.txt・.mdファイルをテキストとして開きます。単語や語句を選んでPER・ORG・LOCなどのクラスを付ければ、何もインストールせずに固有表現のデータセットを作れます。",
+            "steps": {
+                "h2": "テキストに範囲を付ける方法",
+                "list": [
+                    "ZAE Labelerでプロジェクトを作り、「テキスト範囲（NER）」を選びます。",
+                    "1ファイルに1文書の.txtまたは.mdファイルを追加します。",
+                    "PER・ORG・LOC、商品・価格のように固有表現のクラスを入力します。",
+                    "マウスや指でテキストを選び、数字キー1–9を押すかクラスをクリックして付けます。Enterで選んだテキストに今のクラスを付けます。",
+                    "範囲をクリックするとクラスを変えられ、Deleteで消せます。Ctrl+Z（⌘+Z）で元に戻し、Ctrl+Yでやり直します。",
+                    "次のファイルへ進み、終わったら書き出します。"
+                ]
+            },
+            "sections": [
+                {
+                    "h2": "テキスト範囲の書き出し形式",
+                    "paragraphs": [
+                        "ZAE Labelerは範囲を、CoNLL（1行に1トークンとBIOタグ）、範囲ごとに開始・終了・クラスを持つJSON Lines、Label Studio JSON、tokens・ner_tagsを持つHugging Faceデータセットとして書き出します。複数の形式を1つのZIPでまとめてダウンロードできます。"
+                    ]
+                },
+                {
+                    "h2": "用途",
+                    "paragraphs": [
+                        "範囲のラベルは、固有表現抽出、情報抽出、個人情報検出のモデルを学習するのに使います。たとえば文書から人、会社、日付、金額を見つけます。文書全体に1つのラベルを付けたい場合は、同じテキストファイルで分類を使ってください。"
+                    ]
+                }
+            ]
+        },
+        "zh": {
+            "nav": "文本片段",
+            "title": "浏览器中的文本片段与命名实体（NER）标注工具 — ZAE Labeler",
+            "description": "在浏览器中标出文本文件里的人名、地名等实体，并将片段导出为 CoNLL（BIO）、JSON Lines、Label Studio 或 Hugging Face。免费、无需安装。",
+            "h1": "在浏览器中标注文本片段（命名实体）",
+            "lead": "ZAE Labeler 会把 .txt 和 .md 文件作为纯文本打开。选中一个词或短语并指定 PER、ORG、LOC 等类别，无需安装任何软件即可构建命名实体数据集。",
+            "steps": {
+                "h2": "如何标注文本片段",
+                "list": [
+                    "在 ZAE Labeler 中创建项目并选择“文本片段（NER）”。",
+                    "添加 .txt 或 .md 文件，每个文件一篇文档。",
+                    "输入实体类别，例如 PER、ORG、LOC，或商品、价格。",
+                    "用鼠标或手指选中文本，然后按数字键 1–9 或点击类别进行标注。按 Enter 用当前类别标注所选文本。",
+                    "点击片段可更改类别，按 Delete 删除。Ctrl+Z（⌘+Z）撤销，Ctrl+Y 重做。",
+                    "切换到下一个文件，完成后导出。"
+                ]
+            },
+            "sections": [
+                {
+                    "h2": "文本片段的导出格式",
+                    "paragraphs": [
+                        "ZAE Labeler 可将片段导出为 CoNLL（每行一个词元及其 BIO 标签）、包含每个片段起点、终点和类别的 JSON Lines、Label Studio JSON，或带 tokens 和 ner_tags 的 Hugging Face 数据集。多种格式可打包成一个 ZIP 一起下载。"
+                    ]
+                },
+                {
+                    "h2": "用途",
+                    "paragraphs": [
+                        "片段标注用于训练命名实体识别、信息抽取和个人信息检测模型，例如在文档中找出人名、公司、日期或金额。如果要给整篇文档打一个标注，请对同样的文本文件使用分类。"
+                    ]
+                }
+            ]
+        },
+        "es": {
+            "nav": "Fragmentos de texto",
+            "title": "Etiquetado de texto y entidades (NER) — ZAE Labeler",
+            "description": "Marca nombres, lugares y otras entidades en archivos de texto. Exporta a CoNLL (BIO), JSON Lines, Label Studio o Hugging Face. Gratis, sin instalar.",
+            "h1": "Etiquetado de fragmentos de texto (NER) en el navegador",
+            "lead": "ZAE Labeler abre tus archivos .txt y .md como texto. Selecciona una palabra o frase, asígnale una clase como PER, ORG o LOC y crea un conjunto de datos de entidades sin instalar nada.",
+            "steps": {
+                "h2": "Cómo etiquetar fragmentos de texto",
+                "list": [
+                    "Crea un proyecto en ZAE Labeler y elige «Fragmentos de texto (NER)».",
+                    "Añade archivos .txt o .md, un documento por archivo.",
+                    "Escribe las clases de entidad, por ejemplo PER, ORG y LOC, o producto y precio.",
+                    "Selecciona texto con el ratón o el dedo y pulsa una tecla numérica del 1 al 9 o haz clic en una clase para marcarlo. Enter marca la selección con la clase actual.",
+                    "Haz clic en un fragmento para cambiar su clase o pulsa Supr para borrarlo. Ctrl+Z (⌘+Z) deshace y Ctrl+Y rehace.",
+                    "Pasa al siguiente archivo y exporta cuando termines."
+                ]
+            },
+            "sections": [
+                {
+                    "h2": "Formatos de exportación para fragmentos de texto",
+                    "paragraphs": [
+                        "ZAE Labeler exporta los fragmentos como CoNLL con etiquetas BIO (un token por línea), JSON Lines con inicio, fin y clase de cada fragmento, JSON de Label Studio o un conjunto de datos de Hugging Face con tokens y ner_tags. Puedes descargar varios formatos juntos en un ZIP."
+                    ]
+                },
+                {
+                    "h2": "Para qué se usa",
+                    "paragraphs": [
+                        "Las etiquetas de fragmentos entrenan modelos de reconocimiento de entidades, extracción de información y detección de datos personales, por ejemplo para encontrar personas, empresas, fechas o importes en documentos. Para dar una sola etiqueta a todo el documento, usa la clasificación con los mismos archivos de texto."
+                    ]
+                }
+            ]
+        },
+        "hi": {
+            "nav": "टेक्स्ट अंश",
+            "title": "ब्राउज़र में टेक्स्ट अंश और NER लेबलिंग टूल — ZAE Labeler",
+            "description": "टेक्स्ट फ़ाइलों में नाम, जगह और दूसरी इकाइयाँ चिह्नित करें। CoNLL (BIO), JSON Lines, Label Studio या Hugging Face में निर्यात करें। मुफ़्त, बिना इंस्टॉल।",
+            "h1": "ब्राउज़र में टेक्स्ट अंश (NER) लेबलिंग",
+            "lead": "ZAE Labeler आपकी .txt और .md फ़ाइलों को सादे टेक्स्ट के रूप में खोलता है। कोई शब्द या वाक्यांश चुनें, उसे PER, ORG या LOC जैसी श्रेणी दें, और बिना कुछ इंस्टॉल किए नामित इकाई डेटासेट बनाएँ।",
+            "steps": {
+                "h2": "टेक्स्ट अंश कैसे लेबल करें",
+                "list": [
+                    "ZAE Labeler में प्रोजेक्ट बनाएँ और “टेक्स्ट अंश (NER)” चुनें।",
+                    ".txt या .md फ़ाइलें जोड़ें, हर फ़ाइल में एक दस्तावेज़।",
+                    "इकाई श्रेणियाँ लिखें, जैसे PER, ORG और LOC, या उत्पाद और कीमत।",
+                    "माउस या उँगली से टेक्स्ट चुनें, फिर 1–9 अंक दबाएँ या श्रेणी पर क्लिक करके चिह्नित करें। Enter चुने गए टेक्स्ट को मौजूदा श्रेणी से चिह्नित करता है।",
+                    "श्रेणी बदलने के लिए अंश पर क्लिक करें, या हटाने के लिए Delete दबाएँ। Ctrl+Z (⌘+Z) पूर्ववत करता है और Ctrl+Y फिर से करता है।",
+                    "अगली फ़ाइल पर जाएँ और काम पूरा होने पर निर्यात करें।"
+                ]
+            },
+            "sections": [
+                {
+                    "h2": "टेक्स्ट अंशों के निर्यात फ़ॉर्मैट",
+                    "paragraphs": [
+                        "ZAE Labeler अंशों को BIO टैग वाले CoNLL (हर पंक्ति में एक टोकन), हर अंश की शुरुआत, अंत और श्रेणी वाले JSON Lines, Label Studio JSON, या tokens और ner_tags वाले Hugging Face डेटासेट के रूप में निर्यात करता है। कई फ़ॉर्मैट एक ZIP में साथ डाउनलोड हो सकते हैं।"
+                    ]
+                },
+                {
+                    "h2": "यह किस काम आता है",
+                    "paragraphs": [
+                        "अंश लेबल नामित इकाई पहचान, जानकारी निकालने और निजी जानकारी पहचानने वाले मॉडल सिखाने में काम आते हैं, जैसे दस्तावेज़ों में लोग, कंपनियाँ, तारीखें या रकम ढूँढना। पूरे दस्तावेज़ को एक लेबल देना हो, तो उन्हीं टेक्स्ट फ़ाइलों पर वर्गीकरण इस्तेमाल करें।"
+                    ]
+                }
+            ]
+        }
+    }
+}

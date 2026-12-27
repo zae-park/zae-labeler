@@ -4252,4 +4252,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get askAi_actRequest => '기능 요청 보내기';
+
+  @override
+  String get feedback_wait => '잠시 후 다시 보내 주세요(1분에 한 번).';
+
+  @override
+  String get feedback_duplicate => '이미 받은 의견이에요. 고마워요!';
+
+  @override
+  String get feedback_guestNote =>
+      '로그인하지 않아도 보낼 수 있어요. 답은 이 기기의 마이페이지 \"내 의견\"에서 볼 수 있어요.';
+
+  @override
+  String get feedback_report => '알리기';
+
+  @override
+  String feedback_errorText(Object message) {
+    return '이런 문제가 있었어요: $message';
+  }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'PC 에이전트의 제안 ($count개 기다림)';
+  }
 }

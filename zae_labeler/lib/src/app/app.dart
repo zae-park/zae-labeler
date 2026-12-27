@@ -17,14 +17,17 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'app_router.dart';
 import 'bootstrap.dart';
 import '../core/di/providers.dart';
+import '../features/agent/agent.dart' show AgentProposalHost;
 import '../features/agent/application/agent_bridge_provider.dart';
 import '../features/auth/application/auth_provider.dart';
 import '../features/locale/application/locale_provider.dart';
 import '../features/settings/application/theme_mode_provider.dart';
 import '../features/auth/application/session_policy.dart';
 import '../features/cloud/application/cloud_sync_provider.dart';
+import '../features/cloud/cloud.dart' show FeedbackKind, FeedbackTopic, showFeedbackDialog;
 import '../features/cloud/application/drive_auto_backup.dart';
 import '../shared/ui/widgets/dev_build_badge.dart';
+import '../shared/ui/widgets/global_alert.dart';
 import '../shared/ui/widgets/font_warmup.dart';
 import '../shared/ui/theme/app_theme.dart';
 import '../shared/text/keep_words_l10n.dart';
@@ -44,6 +47,9 @@ class _ZaeLabelerState extends State<ZaeLabeler> {
   void initState() {
     super.initState();
     _boot = bootstrap(systemLocale: widget.systemLocale);
+    // 오류 알림에서 바로 문제를 알릴 수 있게(의견 창, 오류 문장을 채워서)
+    GlobalAlertManager.reportProblem = (ctx, message) =>
+        showFeedbackDialog(ctx, kind: FeedbackKind.problem, topic: FeedbackTopic.error, initialText: AppLocalizations.of(ctx)!.feedback_errorText(message));
   }
 
   @override
@@ -77,6 +83,9 @@ class _ZaeLabelerState extends State<ZaeLabeler> {
   }
 }
 
+/// 화면 어디서든(예: PC 에이전트 제안 카드) 화면을 열 때 씁니다.
+final _navigatorKey = GlobalKey<NavigatorState>();
+
 class _App extends ConsumerWidget {
   const _App();
 
@@ -100,7 +109,16 @@ class _App extends ConsumerWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
-      builder: (context, child) => FontWarmup(child: DevBuildBadge(child: child ?? const SizedBox.shrink())),
+      navigatorKey: _navigatorKey,
+      builder: (context, child) {
+        // 오류 알림의 "알리기" 버튼 글(언어가 바뀌면 다시 씀)
+        GlobalAlertManager.reportLabel = AppLocalizations.of(context)?.feedback_report ?? GlobalAlertManager.reportLabel;
+        return FontWarmup(
+          child: DevBuildBadge(
+            child: AgentProposalHost(navigatorKey: _navigatorKey, child: child ?? const SizedBox.shrink()),
+          ),
+        );
+      },
 
       // 🌐 로케일
       locale: locale,

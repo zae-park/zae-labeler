@@ -2562,5 +2562,21 @@
     "feedback_importFormatText": "I'd like to import predictions in this format: ",
     "feedback_wantMode": "Don't see the labeling you need?",
     "feedback_labelingModeText": "I'd like to do this kind of labeling: ",
-    "askAi_actRequest": "Send a feature request"
+    "askAi_actRequest": "Send a feature request",
+    "feedback_wait": "Please wait a moment before sending again (once a minute).",
+    "feedback_duplicate": "We already have this one. Thanks!",
+    "feedback_guestNote": "You can send without signing in. Replies show under \"My feedback\" on My page on this device.",
+    "feedback_report": "Report",
+    "feedback_errorText": "This went wrong: {message}",
+    "@feedback_errorText": {
+        "placeholders": {
+            "message": {}
+        }
+    },
+    "agentProposal_title": "Agent suggestions ({count} waiting)",
+    "@agentProposal_title": {
+        "placeholders": {
+            "count": {}
+        }
+    }
 }

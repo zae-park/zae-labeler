@@ -1210,5 +1210,11 @@
     "feedback_importFormatText": "Me gustaría importar predicciones en este formato: ",
     "feedback_wantMode": "¿No ves el etiquetado que necesitas?",
     "feedback_labelingModeText": "Me gustaría hacer este tipo de etiquetado: ",
-    "askAi_actRequest": "Enviar una solicitud de función"
+    "askAi_actRequest": "Enviar una solicitud de función",
+    "feedback_wait": "Espera un momento antes de volver a enviar (una vez por minuto).",
+    "feedback_duplicate": "Ya tenemos este comentario. ¡Gracias!",
+    "feedback_guestNote": "Puedes enviarlo sin iniciar sesión. Las respuestas aparecen en «Mis comentarios» de Mi página en este dispositivo.",
+    "feedback_report": "Informar",
+    "feedback_errorText": "Esto falló: {message}",
+    "agentProposal_title": "Sugerencias del agente ({count} pendientes)"
 }

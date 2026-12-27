@@ -5,3 +5,4 @@
 export 'application/agent_bridge_provider.dart' show agentBridgeTransportProvider, agentToolHandlerProvider, howToIndexProvider;
 export 'domain/how_to.dart' show HowToIndex, HowToDoc;
 export 'presentation/agent_connect_page.dart' show AgentConnectButton, showAgentConnectDialog;
+export 'presentation/agent_proposal_host.dart' show AgentProposalHost;

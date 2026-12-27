@@ -4441,4 +4441,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAi_actRequest => 'Send a feature request';
+
+  @override
+  String get feedback_wait =>
+      'Please wait a moment before sending again (once a minute).';
+
+  @override
+  String get feedback_duplicate => 'We already have this one. Thanks!';
+
+  @override
+  String get feedback_guestNote =>
+      'You can send without signing in. Replies show under \"My feedback\" on My page on this device.';
+
+  @override
+  String get feedback_report => 'Report';
+
+  @override
+  String feedback_errorText(Object message) {
+    return 'This went wrong: $message';
+  }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'Agent suggestions ($count waiting)';
+  }
 }

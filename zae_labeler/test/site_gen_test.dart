@@ -31,6 +31,24 @@ void main() {
     expect(checkedIn, renderHowTo(loadPages(Directory.current)), reason: 'site/pages를 고쳤으면 dart run tool/gen_how_to.dart');
   });
 
+  test('방문 측정: ID가 없으면 넣지 않고, 운영 ID면 모든 정적 페이지 head에 넣는다', () {
+    expect(File('${out.path}/ko/index.html').readAsStringSync(), isNot(contains('googletagmanager')));
+    expect(gaSnippet(''), isEmpty);
+    expect(gaSnippet("G-1'+x"), isEmpty, reason: '이상한 값은 넣지 않음');
+    final ga = Directory.systemTemp.createTempSync('site_ga_');
+    addTearDown(() => ga.deleteSync(recursive: true));
+    gaTrackingId = 'G-TEST1234';
+    addTearDown(() => gaTrackingId = '');
+    generateSite(Directory.current, ga);
+    final pages = ga.listSync(recursive: true).whereType<File>().where((f) => f.path.endsWith('.html')).toList();
+    expect(pages.length, greaterThan(20));
+    for (final f in pages) {
+      final html = f.readAsStringSync();
+      expect(html, contains('gtag/js?id=G-TEST1234'), reason: f.path);
+      expect(html.indexOf('googletagmanager'), lessThan(html.indexOf('</head>')), reason: f.path);
+    }
+  });
+
   test('사이트 언어 목록 = 앱 언어 목록(순서는 영어 첫 화면 먼저)', () {
     expect({for (final l in siteLanguages) l.code}, {for (final l in appLanguages) l.code});
     for (final l in siteLanguages) {

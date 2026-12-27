@@ -4443,4 +4443,28 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get askAi_actRequest => 'सुविधा अनुरोध भेजें';
+
+  @override
+  String get feedback_wait =>
+      'कृपया दोबारा भेजने से पहले थोड़ा रुकें (एक मिनट में एक बार)।';
+
+  @override
+  String get feedback_duplicate => 'यह राय हमें पहले ही मिल चुकी है। धन्यवाद!';
+
+  @override
+  String get feedback_guestNote =>
+      'आप बिना साइन इन किए भेज सकते हैं। जवाब इस डिवाइस के मेरा पेज में \"मेरी राय\" में दिखेंगे।';
+
+  @override
+  String get feedback_report => 'बताएँ';
+
+  @override
+  String feedback_errorText(Object message) {
+    return 'यह गड़बड़ी हुई: $message';
+  }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'एजेंट के सुझाव ($count बाकी)';
+  }
 }

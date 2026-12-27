@@ -71,6 +71,9 @@ jobs:
       - name: Language intro pages + sitemap (SEO)
         run: dart run tool/gen_site.dart
         working-directory: ./zae_labeler
+        env:
+          # 정적 소개·기능 페이지에도 앱 첫 화면과 같은 방문 측정을 넣습니다.
+          GA_TRACKING_ID: ${{ secrets.GA_TAG_WEB }}
 
       - run: npm install -g firebase-tools
 
@@ -86,12 +89,20 @@ jobs:
         run: dart run tool/indexnow.dart
         working-directory: ./zae_labeler
 
-      - name: Create/ensure GitHub Release (empty)
+      - name: Create/ensure GitHub Release
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           TAG="${{ steps.meta.outputs.tag }}"
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TAG" --notes "Desktop/Web release $TAG"
+          # 출시 노트(docs/release-notes/<태그>.md)가 있으면 본문으로 씁니다. 없으면 한 줄만.
+          NOTES="docs/release-notes/$TAG.md"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            if [ -f "$NOTES" ]; then gh release edit "$TAG" --notes-file "$NOTES"; fi
+          elif [ -f "$NOTES" ]; then
+            gh release create "$TAG" --title "$TAG" --notes-file "$NOTES"
+          else
+            gh release create "$TAG" --title "$TAG" --notes "Desktop/Web release $TAG"
+          fi
 
   desktop:
     needs: prepare_and_web
