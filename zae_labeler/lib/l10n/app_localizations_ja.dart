@@ -4279,6 +4279,23 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_actRequest => '機能リクエストを送る';
 
   @override
+  String get feedback_wait => '少し待ってからもう一度送ってください(1分に1回)。';
+
+  @override
+  String get feedback_duplicate => '同じ意見はすでに届いています。ありがとうございます!';
+
+  @override
+  String get feedback_guestNote => 'ログインしなくても送れます。返信はこの端末のマイページ「自分の意見」で見られます。';
+
+  @override
+  String get feedback_report => '報告';
+
+  @override
+  String feedback_errorText(Object message) {
+    return 'こんな問題がありました: $message';
+  }
+
+  @override
   String agentProposal_title(Object count) {
     return 'PCエージェントの提案(待機中 $count件)';
   }

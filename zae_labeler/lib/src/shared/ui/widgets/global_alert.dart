@@ -12,9 +12,17 @@ class GlobalAlertManager {
   static final _queue = <_AlertRequest>[];
   static bool _isShowing = false;
 
+  /// 오류 알림의 "알리기" 버튼(앱이 시작할 때 의견 창을 연결). 없으면 버튼을 보이지 않습니다.
+  static void Function(BuildContext context, String message)? reportProblem;
+
+  /// 버튼 글
+  static String reportLabel = 'Report';
+
   static void show(BuildContext context, String message, {AlertType type = AlertType.info, Duration duration = const Duration(seconds: 2)}) {
     final overlay = Overlay.maybeOf(context, rootOverlay: true);
     if (overlay == null) return;
+    // 알리기 버튼이 있으면 누를 시간을 더 줍니다.
+    if (type == AlertType.error && reportProblem != null && duration < const Duration(seconds: 5)) duration = const Duration(seconds: 5);
     _queue.add(_AlertRequest(message, type, duration, overlay));
     if (!_isShowing) _showNext();
   }
@@ -31,8 +39,19 @@ class GlobalAlertManager {
 
     _isShowing = true;
     final current = _queue.removeAt(0);
-    final entry = OverlayEntry(
-      builder: (_) => _GlobalAlertWidget(message: current.message, type: current.type),
+    late final OverlayEntry entry;
+    final report = reportProblem;
+    entry = OverlayEntry(
+      builder: (_) => _GlobalAlertWidget(
+        message: current.message,
+        type: current.type,
+        onReport: current.type == AlertType.error && report != null
+            ? () {
+                if (entry.mounted) entry.remove();
+                report(current.overlay.context, current.message);
+              }
+            : null,
+      ),
     );
     current.overlay.insert(entry);
 
@@ -55,8 +74,9 @@ class _AlertRequest {
 class _GlobalAlertWidget extends StatelessWidget {
   final String message;
   final AlertType type;
+  final VoidCallback? onReport;
 
-  const _GlobalAlertWidget({required this.message, required this.type});
+  const _GlobalAlertWidget({required this.message, required this.type, this.onReport});
 
   Color get backgroundColor {
     switch (type) {
@@ -110,6 +130,13 @@ class _GlobalAlertWidget extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
+                if (onReport != null)
+                  TextButton(
+                    key: const Key('alert-report'),
+                    style: TextButton.styleFrom(foregroundColor: Colors.white, visualDensity: VisualDensity.compact),
+                    onPressed: onReport,
+                    child: Text(GlobalAlertManager.reportLabel),
+                  ),
               ],
             ),
           ),

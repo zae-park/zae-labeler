@@ -357,6 +357,38 @@ describe('기능 스위치·기능 요청', () => {
     await assertSucceeds(deleteDoc(doc(asAlice().firestore(), `feedback/${sent.id}`)));
   });
 
+  test('의견: 같은 글은 한 번만(같은 id), 익명은 운영자가 켜야 하고 1분에 한 건', async () => {
+    const GUEST = 'guest1';
+    const asGuest = () => env.authenticatedContext(GUEST, { firebase: { sign_in_provider: 'anonymous' } });
+    const body = (uid, extra = {}) => ({ uid, kind: 'feature', text: 'Add VOC export', created_at: serverTimestamp(), ...extra });
+    const fbDoc = (ctx, id) => doc(ctx.firestore(), `feedback/${id}`);
+    const limit = (ctx) => doc(ctx.firestore(), `feedback_limits/${GUEST}`);
+    const anonSend = async (ctx, id, extra) => {
+      const b = writeBatch(ctx.firestore());
+      b.set(limit(ctx), { last_at: serverTimestamp() });
+      b.set(fbDoc(ctx, id), body(GUEST, extra));
+      return b.commit();
+    };
+
+    // 로그인 사용자: 같은 id로 두 번 보내면 두 번째는 덮어쓰기라 거부
+    await assertSucceeds(setDoc(fbDoc(asBob(), `${BOB}_0000abcd`), body(BOB)));
+    await assertFails(setDoc(fbDoc(asBob(), `${BOB}_0000abcd`), body(BOB)), '같은 글 다시');
+
+    // 익명: 스위치가 꺼져 있으면 거부
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [ALICE] }));
+    await assertFails(anonSend(asGuest(), `${GUEST}_00000001`), '스위치 꺼짐');
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [ALICE], anonymous_feedback: true }));
+    await assertFails(setDoc(fbDoc(asGuest(), `${GUEST}_00000001`), body(GUEST)), '간격 기록 없이');
+    await assertFails(anonSend(asGuest(), 'random-id'), '정해진 id만');
+    await assertFails(anonSend(asGuest(), `${GUEST}_00000001`, { email: 'a@b.c' }), '익명은 이메일 없음');
+    await assertSucceeds(anonSend(asGuest(), `${GUEST}_00000001`));
+    await assertFails(anonSend(asGuest(), `${GUEST}_00000002`), '1분 안에 또');
+    await assertSucceeds(getDoc(fbDoc(asGuest(), `${GUEST}_00000001`)), '본인 것은 읽음');
+    await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), `feedback_limits/${GUEST}`), { last_at: Timestamp.fromMillis(Date.now() - 120000) }));
+    await assertSucceeds(anonSend(asGuest(), `${GUEST}_00000002`), '1분 지나면');
+    await assertFails(setDoc(limit(asBob()), { last_at: serverTimestamp() }), '남의 간격 문서');
+  });
+
   test('운영자는 공유 프로젝트·초대 개수를 셀 수 있고, 다른 사용자는 전체를 볼 수 없다', async () => {
     await env.withSecurityRulesDisabled(async (ctx) => {
       await setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [CAROL] });

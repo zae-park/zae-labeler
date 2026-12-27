@@ -4489,6 +4489,25 @@ class AppLocalizationsEs extends AppLocalizations {
   String get askAi_actRequest => 'Enviar una solicitud de función';
 
   @override
+  String get feedback_wait =>
+      'Espera un momento antes de volver a enviar (una vez por minuto).';
+
+  @override
+  String get feedback_duplicate => 'Ya tenemos este comentario. ¡Gracias!';
+
+  @override
+  String get feedback_guestNote =>
+      'Puedes enviarlo sin iniciar sesión. Las respuestas aparecen en «Mis comentarios» de Mi página en este dispositivo.';
+
+  @override
+  String get feedback_report => 'Informar';
+
+  @override
+  String feedback_errorText(Object message) {
+    return 'Esto falló: $message';
+  }
+
+  @override
   String agentProposal_title(Object count) {
     return 'Sugerencias del agente ($count pendientes)';
   }

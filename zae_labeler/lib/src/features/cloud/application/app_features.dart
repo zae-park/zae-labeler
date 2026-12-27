@@ -22,14 +22,21 @@ class AppFeatures {
   /// 기능 요청을 볼 수 있는 운영자 uid
   final Set<String> admins;
 
-  const AppFeatures({this.collabData = false, this.admins = const {}});
+  /// 로그인하지 않은 사용자도 의견을 보낼 수 있게(익명 계정). 남용되면 운영자가 끕니다.
+  final bool anonymousFeedback;
+
+  const AppFeatures({this.collabData = false, this.admins = const {}, this.anonymousFeedback = false});
 
   static const off = AppFeatures();
 
   factory AppFeatures.fromDoc(Map<String, dynamic>? d) {
     if (d == null) return off;
     final admins = d['admins'];
-    return AppFeatures(collabData: d['collab_data'] == true, admins: admins is List ? {for (final a in admins) '$a'} : const {});
+    return AppFeatures(
+      collabData: d['collab_data'] == true,
+      admins: admins is List ? {for (final a in admins) '$a'} : const {},
+      anonymousFeedback: d['anonymous_feedback'] == true,
+    );
   }
 }
 
