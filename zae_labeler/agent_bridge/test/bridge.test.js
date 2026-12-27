@@ -388,3 +388,14 @@ test('웹의 "연결 해제": /remove가 이 PC의 앱에서 등록을 뺀다', 
   assert.equal(JSON.parse(res.body).results.find((r) => r.id === 'cursor').status, 'removed');
   assert.deepStrictEqual(JSON.parse(fs.readFileSync(path.join(home, '.cursor', 'mcp.json'), 'utf8')).mcpServers, { other: { command: 'x' } });
 });
+
+test('브릿지 버전 = 앱 버전(pubspec.yaml), package.json·manifest.json도 같음', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const root = path.join(__dirname, '..');
+  const app = /^version:\s*(\d+\.\d+\.\d+)/m.exec(fs.readFileSync(path.join(root, '..', 'pubspec.yaml'), 'utf8'))[1];
+  const js = /^const VERSION = '([^']+)';$/m.exec(fs.readFileSync(path.join(root, 'bin', 'zae-labeler-agent.js'), 'utf8'))[1];
+  const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version;
+  const manifest = JSON.parse(fs.readFileSync(path.join(root, 'mcpb', 'manifest.json'), 'utf8')).version;
+  assert.deepStrictEqual({ js, pkg, manifest }, { js: app, pkg: app, manifest: app }, 'dart run tool/bump_version.dart <x.y.z>로 함께 바꾸세요');
+});
