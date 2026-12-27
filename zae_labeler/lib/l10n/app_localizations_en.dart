@@ -4468,4 +4468,27 @@ class AppLocalizationsEn extends AppLocalizations {
   String agentProposal_title(Object count) {
     return 'Agent suggestions ($count waiting)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return 'Using the $column column of $total';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '#$n';
+  }
+
+  @override
+  String get timeSpan_formatIndex => 'a time or index column was skipped';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '$count empty or non-numeric cells skipped';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return '$count rows have a different number of cells';
+  }
 }

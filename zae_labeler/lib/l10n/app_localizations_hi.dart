@@ -4470,4 +4470,27 @@ class AppLocalizationsHi extends AppLocalizations {
   String agentProposal_title(Object count) {
     return 'एजेंट के सुझाव ($count बाकी)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return '$total कॉलम में से केवल $column कॉलम दिखाया गया है';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '$nवें';
+  }
+
+  @override
+  String get timeSpan_formatIndex => 'समय या क्रमांक जैसा कॉलम छोड़ा गया';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '$count खाली या गैर-संख्या सेल छोड़े गए';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return '$count पंक्तियों में सेल की संख्या अलग है';
+  }
 }

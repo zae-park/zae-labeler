@@ -2579,5 +2579,41 @@
         "placeholders": {
             "count": {}
         }
+    },
+    "timeSpan_formatColumn": "Using the {column} column of {total}",
+    "@timeSpan_formatColumn": {
+        "placeholders": {
+            "column": {
+                "type": "String"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "timeSpan_columnNth": "#{n}",
+    "@timeSpan_columnNth": {
+        "placeholders": {
+            "n": {
+                "type": "int"
+            }
+        }
+    },
+    "timeSpan_formatIndex": "a time or index column was skipped",
+    "timeSpan_formatSkipped": "{count} empty or non-numeric cells skipped",
+    "@timeSpan_formatSkipped": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "timeSpan_formatRagged": "{count} rows have a different number of cells",
+    "@timeSpan_formatRagged": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

@@ -384,7 +384,8 @@ void main() {
       expect(FileTypeX.fromFilename('s.tsv'), FileType.series);
       expect(LabelingMode.boundingBox.acceptedExtensions, containsAll(['avif', 'tif', 'tiff']));
       expect(LabelingMode.timeSeriesSpan.acceptedExtensions, contains('tsv'));
-      expect(parseCsvToSeries('1\t2\n3'), [1, 2, 3]);
+      expect(parseCsvToSeries('1\t2\t3\t4'), [1, 2, 3, 4], reason: '한 줄짜리 TSV는 줄 전체');
+      expect(parseCsvToSeries('1\n2\n3'), [1, 2, 3]);
     });
 
     test('TIFF는 화면용 PNG로 바꾸고 크기를 읽는다', () {

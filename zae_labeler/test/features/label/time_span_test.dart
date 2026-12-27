@@ -40,13 +40,13 @@ import '../../support/in_memory_storage_helper.dart';
 final _t = DateTime(2026, 1, 1);
 final _csv = [for (var i = 0; i < 100; i++) '${i % 10}'].join('\n');
 
-Project _project() => Project(
+Project _project({String csv = ''}) => Project(
   id: 'p',
   name: 'P',
   mode: LabelingMode.timeSeriesSpan,
   classes: const ['normal', 'anomaly'],
   dataInfos: [
-    DataInfo(id: 'd0', fileName: 'a.csv', base64Content: 'data:text/csv;base64,${base64Encode(utf8.encode(_csv))}'),
+    DataInfo(id: 'd0', fileName: 'a.csv', base64Content: 'data:text/csv;base64,${base64Encode(utf8.encode(csv.isEmpty ? _csv : csv))}'),
     DataInfo(id: 'd1', fileName: 'b.csv', base64Content: 'data:text/csv;base64,${base64Encode(utf8.encode('1\n2\n3'))}'),
   ],
 );
@@ -335,7 +335,7 @@ void main() {
       expect(vm.spans, isEmpty);
     });
 
-    Future<(TimeSpanLabelingViewModel, Finder)> pumpPage(WidgetTester tester) async {
+    Future<(TimeSpanLabelingViewModel, Finder)> pumpPage(WidgetTester tester, {String csv = ''}) async {
       tester.view.physicalSize = const Size(1400, 900);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -349,7 +349,7 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      final project = _project();
+      final project = _project(csv: csv);
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
@@ -410,6 +410,19 @@ void main() {
       await tester.pumpAndSettle();
       expect(state.zoomed, isFalse);
       expect(find.byKey(const Key('time-overview')), findsNothing);
+    });
+
+    testWidgets('CSV 형식 알림: 한 열이면 없고, 여러 열·건너뛴 칸이면 어느 열을 그렸는지 알림', (tester) async {
+      await pumpPage(tester);
+      expect(find.byKey(const Key('series-format-notice')), findsNothing);
+
+      final rows = [for (var i = 0; i < 50; i++) '$i,${i % 7},${i % 3}'];
+      rows[10] = '10,oops,1';
+      final (vm, _) = await pumpPage(tester, csv: 'time,temp,hum\n${rows.join('\n')}');
+      expect(vm.series.length, 49);
+      expect(find.byKey(const Key('series-format-notice')), findsOneWidget);
+      expect(find.textContaining("Using the 'temp' column of 3"), findsOneWidget);
+      expect(find.textContaining('1 empty or non-numeric cells skipped'), findsOneWidget);
     });
 
     testWidgets('단추로 확대·축소, 최대 확대는 20개 샘플', (tester) async {

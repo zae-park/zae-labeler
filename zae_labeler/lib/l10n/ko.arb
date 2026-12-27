@@ -1235,5 +1235,10 @@
     "feedback_guestNote": "로그인하지 않아도 보낼 수 있어요. 답은 이 기기의 마이페이지 \"내 의견\"에서 볼 수 있어요.",
     "feedback_report": "알리기",
     "feedback_errorText": "이런 문제가 있었어요: {message}",
-    "agentProposal_title": "PC 에이전트의 제안 ({count}개 기다림)"
+    "agentProposal_title": "PC 에이전트의 제안 ({count}개 기다림)",
+    "timeSpan_formatColumn": "열 {total}개 중 {column} 열만 그립니다",
+    "timeSpan_columnNth": "{n}번째",
+    "timeSpan_formatIndex": "시간·번호로 보이는 열은 건너뛰었습니다",
+    "timeSpan_formatSkipped": "비어 있거나 숫자가 아닌 칸 {count}개를 건너뛰었습니다",
+    "timeSpan_formatRagged": "칸 수가 다른 줄이 {count}개 있습니다"
 }

@@ -1217,5 +1217,10 @@
     "feedback_guestNote": "ログインしなくても送れます。返信はこの端末のマイページ「自分の意見」で見られます。",
     "feedback_report": "報告",
     "feedback_errorText": "こんな問題がありました: {message}",
-    "agentProposal_title": "PCエージェントの提案(待機中 {count}件)"
+    "agentProposal_title": "PCエージェントの提案(待機中 {count}件)",
+    "timeSpan_formatColumn": "{total} 列のうち {column} 列だけを表示します",
+    "timeSpan_columnNth": "{n} 番目の",
+    "timeSpan_formatIndex": "時刻・番号らしき列は飛ばしました",
+    "timeSpan_formatSkipped": "空または数値でないセル {count} 個を飛ばしました",
+    "timeSpan_formatRagged": "セル数が異なる行が {count} 行あります"
 }
