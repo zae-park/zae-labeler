@@ -4460,4 +4460,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String feedback_errorText(Object message) {
     return 'This went wrong: $message';
   }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'Agent suggestions ($count waiting)';
+  }
 }

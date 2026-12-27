@@ -1215,5 +1215,6 @@
     "feedback_duplicate": "Ya tenemos este comentario. ¡Gracias!",
     "feedback_guestNote": "Puedes enviarlo sin iniciar sesión. Las respuestas aparecen en «Mis comentarios» de Mi página en este dispositivo.",
     "feedback_report": "Informar",
-    "feedback_errorText": "Esto falló: {message}"
+    "feedback_errorText": "Esto falló: {message}",
+    "agentProposal_title": "Sugerencias del agente ({count} pendientes)"
 }

@@ -4270,4 +4270,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String feedback_errorText(Object message) {
     return '이런 문제가 있었어요: $message';
   }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'PC 에이전트의 제안 ($count개 기다림)';
+  }
 }

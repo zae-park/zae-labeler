@@ -7405,6 +7405,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This went wrong: {message}'**
   String feedback_errorText(Object message);
+
+  /// No description provided for @agentProposal_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent suggestions ({count} waiting)'**
+  String agentProposal_title(Object count);
 }
 
 class _AppLocalizationsDelegate

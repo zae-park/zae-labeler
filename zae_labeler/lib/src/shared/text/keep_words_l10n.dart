@@ -2445,6 +2445,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String feedback_dataFormatText(Object kind) => keepWords(_i.feedback_dataFormatText(kind));
   @override
   String feedback_errorText(Object message) => keepWords(_i.feedback_errorText(message));
+  @override
+  String agentProposal_title(Object count) => keepWords(_i.agentProposal_title(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

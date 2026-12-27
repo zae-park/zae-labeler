@@ -2572,5 +2572,11 @@
         "placeholders": {
             "message": {}
         }
+    },
+    "agentProposal_title": "Agent suggestions ({count} waiting)",
+    "@agentProposal_title": {
+        "placeholders": {
+            "count": {}
+        }
     }
 }

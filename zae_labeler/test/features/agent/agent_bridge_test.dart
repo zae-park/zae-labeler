@@ -19,6 +19,8 @@ import 'package:zae_labeler/src/features/agent/data/agent_bridge_transport.dart'
 import 'package:zae_labeler/src/features/agent/domain/agent_install.dart';
 import 'package:zae_labeler/src/features/agent/application/agent_tool_handler.dart';
 import 'package:zae_labeler/src/features/agent/application/agent_bridge_provider.dart';
+import 'package:zae_labeler/src/features/agent/application/agent_proposals.dart';
+import 'package:zae_labeler/src/features/review/domain/ai_action.dart';
 import 'package:zae_labeler/src/features/project/application/project_providers.dart';
 import 'package:zae_labeler/src/features/review/domain/project_stats.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
@@ -362,6 +364,81 @@ void main() {
         'label': {'class': 'cat'},
       });
       expect(r['isError'], isTrue);
+    });
+  });
+
+  group('제안 후 확인(propose_action)', () {
+    test('카드만 만들고, 사용자가 실행해야 검수 표시를 저장한다', () async {
+      await setUpContainer(
+        _project(LabelingMode.singleClassification),
+        labels: [SingleClassificationLabelModel(dataId: 'd0', label: 'cat', labeledAt: _t)],
+      );
+      final h = c.read(agentToolHandlerProvider);
+      final r = _json(
+        await h.call('propose_action', {
+          'project_id': 'p',
+          'kind': 'approve',
+          'item_ids': ['d0', 'd1', 'zz'],
+          'reason': 'Looks right',
+        }, agentName: 'Claude'),
+      );
+      expect(r['done'], isFalse);
+      expect(r['items'], 1);
+      expect(r['skipped'], 2, reason: '라벨 없는 d1, 없는 zz');
+      final id = r['proposal_id'] as int;
+
+      final list = c.read(agentProposalsProvider);
+      expect(list.single.agent, 'Claude');
+      expect(list.single.projectName, 'Pets');
+      expect((await c.read(projectListProvider.future)).single.review['d0'], isNull, reason: '확인 전에는 그대로');
+      expect(
+        _json(
+          await h.call('proposal_status', {
+            'proposal_ids': [id, 999],
+          }),
+        )['proposals'],
+        [
+          {'proposal_id': id, 'state': 'waiting_for_user'},
+          {'proposal_id': 999, 'state': 'unknown'},
+        ],
+      );
+
+      expect(await c.read(agentProposalsProvider.notifier).confirm(id), isTrue);
+      expect((await c.read(projectListProvider.future)).single.review['d0']?.status, ReviewStatus.approved);
+      expect(
+        _json(
+          await h.call('proposal_status', {
+            'proposal_ids': [id],
+          }),
+        )['proposals'][0]['state'],
+        'done',
+      );
+    });
+
+    test('자동 라벨링·잘못된 제안은 오류, 안 함은 declined', () async {
+      await setUpContainer(_project(LabelingMode.singleClassification));
+      final h = c.read(agentToolHandlerProvider);
+      expect((await h.call('propose_action', {'project_id': 'p', 'kind': 'auto_label', 'reason': 'x'}))['isError'], isTrue);
+      expect(
+        (await h.call('propose_action', {
+          'project_id': 'p',
+          'kind': 'needs_fix',
+          'item_ids': ['d0'],
+          'reason': 'x',
+        }))['isError'],
+        isTrue,
+      );
+      final r = _json(await h.call('propose_action', {'project_id': 'p', 'kind': 'request_feature', 'note': 'Add VOC export', 'reason': 'x'}));
+      c.read(agentProposalsProvider.notifier).dismiss(r['proposal_id'] as int);
+      expect(
+        _json(
+          await h.call('proposal_status', {
+            'proposal_ids': [r['proposal_id']],
+          }),
+        )['proposals'][0]['state'],
+        'declined_by_user',
+      );
+      expect(c.read(agentProposalsProvider).single.action.kind, AiActionKind.requestFeature);
     });
   });
 

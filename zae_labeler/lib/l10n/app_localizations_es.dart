@@ -4506,4 +4506,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String feedback_errorText(Object message) {
     return 'Esto falló: $message';
   }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'Sugerencias del agente ($count pendientes)';
+  }
 }

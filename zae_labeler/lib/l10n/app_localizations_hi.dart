@@ -4462,4 +4462,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String feedback_errorText(Object message) {
     return 'यह गड़बड़ी हुई: $message';
   }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'एजेंट के सुझाव ($count बाकी)';
+  }
 }

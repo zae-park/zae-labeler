@@ -1233,5 +1233,6 @@
     "feedback_duplicate": "이미 받은 의견이에요. 고마워요!",
     "feedback_guestNote": "로그인하지 않아도 보낼 수 있어요. 답은 이 기기의 마이페이지 \"내 의견\"에서 볼 수 있어요.",
     "feedback_report": "알리기",
-    "feedback_errorText": "이런 문제가 있었어요: {message}"
+    "feedback_errorText": "이런 문제가 있었어요: {message}",
+    "agentProposal_title": "PC 에이전트의 제안 ({count}개 기다림)"
 }

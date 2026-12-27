@@ -4294,4 +4294,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String feedback_errorText(Object message) {
     return 'こんな問題がありました: $message';
   }
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'PCエージェントの提案(待機中 $count件)';
+  }
 }

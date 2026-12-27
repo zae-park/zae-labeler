@@ -4205,4 +4205,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String feedback_errorText(Object message) {
     return '遇到了这个问题:$message';
   }
+
+  @override
+  String agentProposal_title(Object count) {
+    return '电脑智能体的建议(待处理 $count 个)';
+  }
 }
