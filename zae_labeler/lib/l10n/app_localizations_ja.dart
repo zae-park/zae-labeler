@@ -4198,4 +4198,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get askAi_toolPropose => '提案';
+
+  @override
+  String get projectTile_askAiHint => '進み具合・品質・使い方を質問';
 }

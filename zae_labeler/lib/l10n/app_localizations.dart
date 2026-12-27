@@ -7225,6 +7225,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'suggestion'**
   String get askAi_toolPropose;
+
+  /// No description provided for @projectTile_askAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress, quality and how-to questions'**
+  String get projectTile_askAiHint;
 }
 
 class _AppLocalizationsDelegate

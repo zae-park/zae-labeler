@@ -1185,5 +1185,6 @@
     "askAi_actDone": "Hecho.",
     "askAi_actDismissed": "No se ejecutó.",
     "askAi_actFailed": "No se pudo ejecutar. Inténtalo desde la página Revisión y estadísticas.",
-    "askAi_toolPropose": "sugerencia"
+    "askAi_toolPropose": "sugerencia",
+    "projectTile_askAiHint": "Pregunta por avance, calidad y uso"
 }

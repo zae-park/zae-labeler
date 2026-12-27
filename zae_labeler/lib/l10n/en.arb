@@ -2527,5 +2527,6 @@
     "askAi_actDone": "Done.",
     "askAi_actDismissed": "Not run.",
     "askAi_actFailed": "Couldn't run it. Try again from the Review & stats page.",
-    "askAi_toolPropose": "suggestion"
+    "askAi_toolPropose": "suggestion",
+    "projectTile_askAiHint": "Progress, quality and how-to questions"
 }

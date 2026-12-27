@@ -1185,5 +1185,6 @@
     "askAi_actDone": "已完成。",
     "askAi_actDismissed": "未执行。",
     "askAi_actFailed": "执行失败。请在检查与统计页面重试。",
-    "askAi_toolPropose": "建议"
+    "askAi_toolPropose": "建议",
+    "projectTile_askAiHint": "询问进度、质量和用法"
 }

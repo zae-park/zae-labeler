@@ -4109,4 +4109,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get askAi_toolPropose => '建议';
+
+  @override
+  String get projectTile_askAiHint => '询问进度、质量和用法';
 }

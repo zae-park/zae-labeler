@@ -1185,5 +1185,6 @@
     "askAi_actDone": "हो गया।",
     "askAi_actDismissed": "नहीं चलाया।",
     "askAi_actFailed": "नहीं चल सका। समीक्षा और आँकड़े पेज से फिर कोशिश करें।",
-    "askAi_toolPropose": "सुझाव"
+    "askAi_toolPropose": "सुझाव",
+    "projectTile_askAiHint": "प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें"
 }

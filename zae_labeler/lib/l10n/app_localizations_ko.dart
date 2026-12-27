@@ -4173,4 +4173,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get askAi_toolPropose => '제안';
+
+  @override
+  String get projectTile_askAiHint => '진행·품질·사용법을 물어봐요';
 }

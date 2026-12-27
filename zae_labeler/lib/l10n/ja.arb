@@ -1185,5 +1185,6 @@
     "askAi_actDone": "完了しました。",
     "askAi_actDismissed": "実行しませんでした。",
     "askAi_actFailed": "実行できませんでした。確認・統計画面からもう一度お試しください。",
-    "askAi_toolPropose": "提案"
+    "askAi_toolPropose": "提案",
+    "projectTile_askAiHint": "進み具合・品質・使い方を質問"
 }

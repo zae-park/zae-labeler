@@ -4356,4 +4356,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAi_toolPropose => 'suggestion';
+
+  @override
+  String get projectTile_askAiHint => 'Progress, quality and how-to questions';
 }

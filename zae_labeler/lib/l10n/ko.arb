@@ -1203,5 +1203,6 @@
     "askAi_actDone": "완료했어요.",
     "askAi_actDismissed": "실행하지 않았어요.",
     "askAi_actFailed": "실행하지 못했어요. 검수·통계 화면에서 다시 해 주세요.",
-    "askAi_toolPropose": "제안"
+    "askAi_toolPropose": "제안",
+    "projectTile_askAiHint": "진행·품질·사용법을 물어봐요"
 }

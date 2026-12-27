@@ -4402,4 +4402,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get askAi_toolPropose => 'sugerencia';
+
+  @override
+  String get projectTile_askAiHint => 'Pregunta por avance, calidad y uso';
 }

@@ -2028,6 +2028,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String askAi_toolPropose = keepWords(_i.askAi_toolPropose);
   @override
+  late final String projectTile_askAiHint = keepWords(_i.projectTile_askAiHint);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2396,7 +2398,6 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
     final inner = await AppLocalizations.delegate.load(locale);
     return locale.languageCode == 'ko' ? KeepWordsLocalizations(inner) : inner;
   }
-
   @override
   bool shouldReload(_Delegate old) => false;
 }

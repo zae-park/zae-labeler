@@ -77,6 +77,7 @@ void main() {
     expect(find.descendant(of: find.byType(LabelButton), matching: find.text('2')), findsOneWidget);
     expect(find.textContaining('1 / 4 · f0.json'), findsOneWidget);
     expect(find.text('Go to next after labeling'), findsOneWidget);
+    expect(find.byKey(const ValueKey('ask-ai')), findsOneWidget, reason: '라벨링 중에도 AI에게 묻기');
   });
 
   testWidgets('좁은 화면: 패널 제목 없이 아래쪽에 배치', (tester) async {
