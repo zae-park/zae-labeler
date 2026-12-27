@@ -82,6 +82,7 @@ void main() {
   testWidgets('여러 형식을 고르면 ZIP으로, 고른 형식과 옵션을 기억한다', (tester) async {
     await pump(tester);
     await tester.tap(find.byKey(const ValueKey('fmt-jsonl')));
+    await tester.ensureVisible(find.byKey(const ValueKey('opt-include-data')));
     await tester.tap(find.byKey(const ValueKey('opt-include-data')));
     await tester.pumpAndSettle();
     expect(find.text("You'll get one ZIP file."), findsOneWidget);

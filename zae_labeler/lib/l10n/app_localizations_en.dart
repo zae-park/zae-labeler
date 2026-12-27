@@ -4359,4 +4359,86 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectTile_askAiHint => 'Progress, quality and how-to questions';
+
+  @override
+  String get feedback_respond => 'Status & reply';
+
+  @override
+  String get feedback_delete => 'Delete';
+
+  @override
+  String get feedback_statusReceived => 'Received';
+
+  @override
+  String get feedback_statusReviewing => 'Reviewing';
+
+  @override
+  String get feedback_statusPlanned => 'Planned';
+
+  @override
+  String get feedback_statusDone => 'Done';
+
+  @override
+  String get feedback_statusDeclined => 'Not planned';
+
+  @override
+  String get feedback_replyHint =>
+      'A one-line reply the sender will see (optional)';
+
+  @override
+  String get feedback_replyVisible =>
+      'The reply shows on the sender\'s My page. Your email is not shown.';
+
+  @override
+  String get feedback_replySave => 'Save';
+
+  @override
+  String get feedback_requestThis => 'I need this';
+
+  @override
+  String get feedback_mineTitle => 'My feedback';
+
+  @override
+  String get feedback_mineSend => 'Send feedback';
+
+  @override
+  String get feedback_mineEmpty =>
+      'You haven\'t sent any feedback yet. Tell us what\'s inconvenient or what you need.';
+
+  @override
+  String get feedback_mineIntro => 'What you\'ve sent and where it stands.';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return 'Reply: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => 'I want other file types';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return 'I\'d like to add these files in $kind: ';
+  }
+
+  @override
+  String get feedback_noFormat => 'Don\'t see your format?';
+
+  @override
+  String get feedback_exportFormatText =>
+      'I\'d like to export in this format: ';
+
+  @override
+  String get feedback_importFormatText =>
+      'I\'d like to import predictions in this format: ';
+
+  @override
+  String get feedback_wantMode => 'Don\'t see the labeling you need?';
+
+  @override
+  String get feedback_labelingModeText =>
+      'I\'d like to do this kind of labeling: ';
+
+  @override
+  String get askAi_actRequest => 'Send a feature request';
 }

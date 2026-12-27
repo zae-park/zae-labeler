@@ -15,6 +15,7 @@ import '../application/ask_ai_actions.dart';
 import '../application/ask_ai_provider.dart';
 import '../application/auto_label_provider.dart';
 import '../data/claude_labeler.dart';
+import '../../cloud/cloud.dart' show FeedbackTopic, showFeedbackDialog;
 import 'auto_label_dialog.dart' show showAutoLabelDialog;
 
 class AskAiButton extends StatelessWidget {
@@ -111,6 +112,9 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
       case AiActionKind.autoLabel:
         if (!await n.confirm(a.id) || !mounted) return;
         await showAutoLabelDialog(context, project);
+      case AiActionKind.requestFeature:
+        if (!await n.confirm(a.id) || !mounted) return;
+        await showFeedbackDialog(context, topic: FeedbackTopic.ai, initialText: a.note);
       case AiActionKind.approve || AiActionKind.needsFix || AiActionKind.clearMark:
         final ok = await n.confirm(a.id);
         if (!mounted) return;
@@ -373,9 +377,10 @@ class _ActionCard extends StatelessWidget {
       AiActionKind.clearMark => (Icons.backspace_outlined, l.askAi_actClear(n)),
       AiActionKind.openItem => (Icons.open_in_new_rounded, l.askAi_actOpen(a.itemNames.isEmpty ? '' : a.itemNames.first)),
       AiActionKind.autoLabel => (Icons.auto_awesome, l.askAi_actAutoLabel),
+      AiActionKind.requestFeature => (Icons.lightbulb_outline_rounded, l.askAi_actRequest),
     };
     final preview = a.kind == AiActionKind.openItem || a.itemNames.isEmpty ? null : [...a.itemNames.take(3), if (n > 3) l.askAi_actMore(n - 3)].join(', ');
-    final opens = a.kind == AiActionKind.openItem || a.kind == AiActionKind.autoLabel;
+    final opens = a.kind == AiActionKind.openItem || a.kind == AiActionKind.autoLabel || a.kind == AiActionKind.requestFeature;
     return Align(
       alignment: Alignment.centerLeft,
       child: ConstrainedBox(
@@ -396,7 +401,14 @@ class _ActionCard extends StatelessWidget {
                   ],
                 ),
                 if (a.reason.isNotEmpty) ...[const SizedBox(height: 4), Text(a.reason)],
-                if (a.note.isNotEmpty) Text(l.askAi_actNote(a.note), style: muted),
+                if (a.note.isNotEmpty && a.kind != AiActionKind.requestFeature) Text(l.askAi_actNote(a.note), style: muted),
+                if (a.kind == AiActionKind.requestFeature)
+                  Container(
+                    margin: const EdgeInsets.only(top: 4),
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+                    child: Text(a.note, maxLines: 6, overflow: TextOverflow.ellipsis),
+                  ),
                 if (preview != null) Text(preview, style: muted, maxLines: 2, overflow: TextOverflow.ellipsis),
                 if (a.skipped > 0) Text(l.askAi_actSkipped(a.skipped), style: muted),
                 const SizedBox(height: 4),

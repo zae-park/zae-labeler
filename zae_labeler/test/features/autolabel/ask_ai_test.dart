@@ -105,7 +105,10 @@ void main() {
       expect(first['cache_control'], {'type': 'ephemeral'});
       expect(first.containsKey('thinking'), isFalse, reason: 'Opus 5.5는 생각을 끌 수 없음(기본 adaptive)');
       expect(first['output_config'], {'effort': 'low'});
-      expect([for (final t in first['tools'] as List) t['name']], ['project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items', 'how_to', 'propose_action']);
+      expect(
+        [for (final t in first['tools'] as List) t['name']],
+        ['project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items', 'how_to', 'propose_action'],
+      );
       expect(first['system'], contains('Reply in Korean'));
       expect(first['system'], contains('"p"'));
 
@@ -273,6 +276,8 @@ void main() {
           'reason': 'x',
         }),
         _toolUse('t3', 'propose_action', {'kind': 'auto_label', 'reason': 'Two items left'}),
+        _toolUse('t4', 'propose_action', {'kind': 'request_feature', 'reason': 'x'}),
+        _toolUse('t5', 'propose_action', {'kind': 'request_feature', 'note': 'Please add VOC export', 'reason': 'Not supported yet'}),
         _text('Done proposing.'),
       ]);
       await c.read(askAiProvider('p').notifier).ask('approve all', language: 'en');
@@ -282,10 +287,13 @@ void main() {
       expect(result(2)['is_error'], isTrue);
       expect(result(2)['content'], contains('note'));
       expect(result(3)['is_error'], isNull);
+      expect(result(4)['is_error'], isTrue, reason: '요청 글 없음');
+      expect(result(5)['is_error'], isNull);
       final actions = c.read(askAiProvider('p')).messages.last.actions;
-      expect([for (final a in actions) a.kind], [AiActionKind.autoLabel]);
-      c.read(askAiProvider('p').notifier).dismiss(actions.single.id);
-      expect(c.read(askAiProvider('p')).messages.last.actions.single.state, AiActionState.dismissed);
+      expect([for (final a in actions) a.kind], [AiActionKind.autoLabel, AiActionKind.requestFeature]);
+      expect(actions.last.note, 'Please add VOC export');
+      c.read(askAiProvider('p').notifier).dismiss(actions.first.id);
+      expect(c.read(askAiProvider('p')).messages.last.actions.first.state, AiActionState.dismissed);
     });
 
     test('실패하면 오류와 다시 물을 질문을 남기고, 키를 지우면 대화도 지운다', () async {

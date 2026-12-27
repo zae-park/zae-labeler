@@ -4405,4 +4405,86 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectTile_askAiHint => 'Pregunta por avance, calidad y uso';
+
+  @override
+  String get feedback_respond => 'Estado y respuesta';
+
+  @override
+  String get feedback_delete => 'Eliminar';
+
+  @override
+  String get feedback_statusReceived => 'Recibido';
+
+  @override
+  String get feedback_statusReviewing => 'En revisión';
+
+  @override
+  String get feedback_statusPlanned => 'Planeado';
+
+  @override
+  String get feedback_statusDone => 'Hecho';
+
+  @override
+  String get feedback_statusDeclined => 'No previsto';
+
+  @override
+  String get feedback_replyHint =>
+      'Una respuesta breve que verá quien lo envió (opcional)';
+
+  @override
+  String get feedback_replyVisible =>
+      'La respuesta aparece en Mi página de quien lo envió. Tu correo no se muestra.';
+
+  @override
+  String get feedback_replySave => 'Guardar';
+
+  @override
+  String get feedback_requestThis => 'Necesito esto';
+
+  @override
+  String get feedback_mineTitle => 'Mis comentarios';
+
+  @override
+  String get feedback_mineSend => 'Enviar comentarios';
+
+  @override
+  String get feedback_mineEmpty =>
+      'Aún no has enviado comentarios. Cuéntanos qué te incomoda o qué necesitas.';
+
+  @override
+  String get feedback_mineIntro => 'Lo que enviaste y en qué estado está.';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return 'Respuesta: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => 'Quiero otros tipos de archivo';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return 'Me gustaría añadir estos archivos en $kind: ';
+  }
+
+  @override
+  String get feedback_noFormat => '¿No ves tu formato?';
+
+  @override
+  String get feedback_exportFormatText =>
+      'Me gustaría exportar en este formato: ';
+
+  @override
+  String get feedback_importFormatText =>
+      'Me gustaría importar predicciones en este formato: ';
+
+  @override
+  String get feedback_wantMode => '¿No ves el etiquetado que necesitas?';
+
+  @override
+  String get feedback_labelingModeText =>
+      'Me gustaría hacer este tipo de etiquetado: ';
+
+  @override
+  String get askAi_actRequest => 'Enviar una solicitud de función';
 }

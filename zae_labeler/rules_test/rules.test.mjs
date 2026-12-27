@@ -322,7 +322,7 @@ describe('기능 스위치·기능 요청', () => {
     await assertSucceeds(getDocs(collection(asAlice().firestore(), 'feature_requests')));
     await assertSucceeds(deleteDoc(req(asAlice())));
   });
-  test('의견: 로그인한 사용자가 본인 이름으로 보내고, 운영자만 읽고 지운다', async () => {
+  test('의견: 로그인한 사용자가 본인 이름으로 보내고 본인 것만 읽으며, 운영자는 상태·답만 고치고 지운다', async () => {
     await env.withSecurityRulesDisabled((ctx) => setDoc(doc(ctx.firestore(), 'app_config/features'), { admins: [ALICE] }));
     const col = (ctx) => collection(ctx.firestore(), 'feedback');
     const fb = (uid = BOB, extra = {}) => ({ uid, kind: 'feature', text: '데스크톱에서도 Drive', created_at: serverTimestamp(), ...extra });
@@ -332,13 +332,27 @@ describe('기능 스위치·기능 요청', () => {
     await assertFails(addDoc(col(asBob()), fb(BOB, { kind: 'spam' })), '모르는 종류');
     await assertFails(addDoc(col(asBob()), fb(BOB, { text: '' })), '빈 글');
     await assertFails(addDoc(col(asBob()), fb(BOB, { text: 'x'.repeat(1001) })), '너무 긴 글');
-    await assertFails(addDoc(col(asBob()), fb(BOB, { topic: 'other' })), '모르는 주제');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { topic: 'nope' })), '모르는 주제');
     await assertFails(addDoc(col(asBob()), fb(BOB, { email: 'someone@else.com' })), '토큰과 다른 이메일');
     await assertFails(addDoc(col(asBob()), fb(BOB, { admin: true })), '모르는 필드');
     await assertFails(addDoc(col(asBob()), fb(BOB, { created_at: Timestamp.fromMillis(0) })), '서버 시각만');
-    await assertFails(getDoc(doc(asBob().firestore(), `feedback/${sent.id}`)), '보낸 사람도 읽지 못함');
-    await assertFails(updateDoc(doc(asBob().firestore(), `feedback/${sent.id}`), { text: 'x' }), '고치지 못함');
-    await assertFails(getDocs(col(asBob())));
+    await assertSucceeds(addDoc(col(asBob()), fb(BOB, { topic: 'export_format' })));
+    await assertSucceeds(addDoc(col(asCarol()), fb(CAROL)));
+    const ref = (ctx) => doc(ctx.firestore(), `feedback/${sent.id}`);
+    await assertSucceeds(getDoc(ref(asBob())), '보낸 사람은 읽음');
+    await assertFails(getDoc(ref(asCarol())), '남은 읽지 못함');
+    const mine = await assertSucceeds(getDocs(query(col(asBob()), where('uid', '==', BOB))));
+    assert.equal(mine.size, 2);
+    await assertFails(getDocs(query(col(asBob()), where('uid', '==', CAROL))), '남의 목록');
+    await assertFails(getDocs(col(asBob())), '전체 목록');
+    await assertFails(updateDoc(ref(asBob()), { text: 'x' }), '보낸 사람은 고치지 못함');
+    await assertFails(updateDoc(ref(asBob()), { status: 'done', reply: '', updated_at: serverTimestamp() }), '보낸 사람은 상태를 못 바꿈');
+    await assertFails(addDoc(col(asBob()), fb(BOB, { status: 'done' })), '만들 때 상태를 넣지 못함');
+    await assertSucceeds(updateDoc(ref(asAlice()), { status: 'planned', reply: '다음 버전에 넣을게요', updated_at: serverTimestamp() }));
+    await assertFails(updateDoc(ref(asAlice()), { status: 'nope', reply: '', updated_at: serverTimestamp() }), '모르는 상태');
+    await assertFails(updateDoc(ref(asAlice()), { status: 'done', reply: 'x'.repeat(501), updated_at: serverTimestamp() }), '너무 긴 답');
+    await assertFails(updateDoc(ref(asAlice()), { status: 'done', reply: '', text: 'changed', updated_at: serverTimestamp() }), '운영자도 글은 못 바꿈');
+    assert.equal((await getDoc(ref(asBob()))).data().reply, '다음 버전에 넣을게요');
     await assertSucceeds(getDocs(col(asAlice())));
     await assertSucceeds(deleteDoc(doc(asAlice().firestore(), `feedback/${sent.id}`)));
   });

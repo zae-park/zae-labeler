@@ -22,6 +22,9 @@ enum AiActionKind {
 
   /// AI 자동 라벨링 창 열기(창에서 범위·비용을 다시 확인)
   autoLabel,
+
+  /// 앱에 없는 기능: AI가 정리한 글로 의견 창 열기(사용자가 고쳐서 보냄)
+  requestFeature,
 }
 
 enum AiActionState { pending, done, dismissed, failed }
@@ -93,9 +96,15 @@ AiAction parseAiAction(int id, Map<String, dynamic> input, Project project, Proj
     'clear_mark' => AiActionKind.clearMark,
     'open_item' => AiActionKind.openItem,
     'auto_label' => AiActionKind.autoLabel,
-    _ => throw AiActionError('Unknown kind "$kindName". Use approve, needs_fix, clear_mark, open_item or auto_label.'),
+    'request_feature' => AiActionKind.requestFeature,
+    _ => throw AiActionError('Unknown kind "$kindName". Use approve, needs_fix, clear_mark, open_item, auto_label or request_feature.'),
   };
   final reason = _clip('${input['reason'] ?? ''}'.trim(), 200);
+  if (kind == AiActionKind.requestFeature) {
+    final text = '${input['note'] ?? ''}'.trim();
+    if (text.isEmpty) throw const AiActionError('request_feature needs note: the request written for the developer, in the user\'s language.');
+    return AiAction(id: id, kind: kind, note: _clip(text, 1000), reason: reason);
+  }
   if (kind == AiActionKind.autoLabel) {
     if (!canAutoLabel) throw const AiActionError('AI auto-labeling does not support this labeling mode.');
     if (stats.incomplete <= 0) throw const AiActionError('There are no unlabeled items to auto-label.');

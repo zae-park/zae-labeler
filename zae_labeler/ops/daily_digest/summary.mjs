@@ -6,7 +6,14 @@ export const LABEL = 'daily-digest';
 
 const FEATURE_NAMES = { collab_data: '공동 작업 데이터 공유' };
 const FEEDBACK_KINDS = { feature: '기능 요청', problem: '불편·문제', other: '기타' };
-const FEEDBACK_TOPICS = { desktop_drive: '데스크톱 Drive', ai: 'AI' };
+const FEEDBACK_TOPICS = {
+  desktop_drive: '데스크톱 Drive',
+  ai: 'AI',
+  data_format: '데이터 형식',
+  export_format: '내보내기 형식',
+  import_format: '예측 가져오기 형식',
+  labeling_mode: '라벨링 종류',
+};
 
 /** 기간 시작: 마지막 알림 이슈를 만든 때. 없으면 24시간 전. */
 export function windowStart(lastIssueAt, now) {
