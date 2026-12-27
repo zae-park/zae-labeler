@@ -4235,4 +4235,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAi_q5 => 'How do I export this project as YOLO?';
+
+  @override
+  String get feedback_menu => 'Send feedback or a request';
+
+  @override
+  String get feedback_title => 'Feedback and requests';
+
+  @override
+  String get feedback_intro =>
+      'Tell us what you need or what felt inconvenient. The developer reads every message.';
+
+  @override
+  String get feedback_kindFeature => 'Feature';
+
+  @override
+  String get feedback_kindProblem => 'Problem';
+
+  @override
+  String get feedback_kindOther => 'Other';
+
+  @override
+  String get feedback_hint =>
+      'What would help? For example: \"I want to keep data files in Google Drive from the desktop app.\"';
+
+  @override
+  String get feedback_privacy =>
+      'Sent with your account email so we can reply, plus your device type and app language. Not shown to other users.';
+
+  @override
+  String get feedback_send => 'Send';
+
+  @override
+  String get feedback_sent => 'Thanks! Your message was sent.';
+
+  @override
+  String get feedback_failed =>
+      'Couldn\'t send it. Check your connection and try again.';
+
+  @override
+  String get feedback_signInNeeded =>
+      'Sign in to send a message from the app, so we can reply to you.';
+
+  @override
+  String get feedback_github => 'Post on GitHub instead';
+
+  @override
+  String get feedback_githubPublic =>
+      'GitHub issues are public: don\'t include personal details or data.';
+
+  @override
+  String get feedback_none => 'No messages yet.';
+
+  @override
+  String get feedback_adminSection => 'Feedback and requests';
+
+  @override
+  String get feedback_wantDesktopDrive => 'I want this in the desktop app too';
+
+  @override
+  String get feedback_desktopDriveText =>
+      'I\'d like to keep data files in Google Drive from the desktop app.';
 }

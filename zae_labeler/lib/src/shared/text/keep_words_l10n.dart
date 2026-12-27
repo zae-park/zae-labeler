@@ -1976,6 +1976,42 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String askAi_q5 = keepWords(_i.askAi_q5);
   @override
+  late final String feedback_menu = keepWords(_i.feedback_menu);
+  @override
+  late final String feedback_title = keepWords(_i.feedback_title);
+  @override
+  late final String feedback_intro = keepWords(_i.feedback_intro);
+  @override
+  late final String feedback_kindFeature = keepWords(_i.feedback_kindFeature);
+  @override
+  late final String feedback_kindProblem = keepWords(_i.feedback_kindProblem);
+  @override
+  late final String feedback_kindOther = keepWords(_i.feedback_kindOther);
+  @override
+  late final String feedback_hint = keepWords(_i.feedback_hint);
+  @override
+  late final String feedback_privacy = keepWords(_i.feedback_privacy);
+  @override
+  late final String feedback_send = keepWords(_i.feedback_send);
+  @override
+  late final String feedback_sent = keepWords(_i.feedback_sent);
+  @override
+  late final String feedback_failed = keepWords(_i.feedback_failed);
+  @override
+  late final String feedback_signInNeeded = keepWords(_i.feedback_signInNeeded);
+  @override
+  late final String feedback_github = keepWords(_i.feedback_github);
+  @override
+  late final String feedback_githubPublic = keepWords(_i.feedback_githubPublic);
+  @override
+  late final String feedback_none = keepWords(_i.feedback_none);
+  @override
+  late final String feedback_adminSection = keepWords(_i.feedback_adminSection);
+  @override
+  late final String feedback_wantDesktopDrive = keepWords(_i.feedback_wantDesktopDrive);
+  @override
+  late final String feedback_desktopDriveText = keepWords(_i.feedback_desktopDriveText);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

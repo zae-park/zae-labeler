@@ -4057,4 +4057,61 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get askAi_q5 => '이 프로젝트를 YOLO로 내보내려면 어떻게 해?';
+
+  @override
+  String get feedback_menu => '의견·기능 요청 보내기';
+
+  @override
+  String get feedback_title => '의견·기능 요청';
+
+  @override
+  String get feedback_intro => '필요한 기능이나 불편했던 점을 알려 주세요. 개발자가 모두 읽어요.';
+
+  @override
+  String get feedback_kindFeature => '기능 요청';
+
+  @override
+  String get feedback_kindProblem => '불편·문제';
+
+  @override
+  String get feedback_kindOther => '기타';
+
+  @override
+  String get feedback_hint =>
+      '무엇이 있으면 좋을까요? 예: \"데스크톱 앱에서도 데이터 파일을 Google Drive에 보관하고 싶어요.\"';
+
+  @override
+  String get feedback_privacy =>
+      '답장할 수 있도록 계정 이메일과 기기 종류, 앱 언어를 함께 보내요. 다른 사용자에게는 보이지 않아요.';
+
+  @override
+  String get feedback_send => '보내기';
+
+  @override
+  String get feedback_sent => '보내 주셔서 고마워요!';
+
+  @override
+  String get feedback_failed => '보내지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get feedback_signInNeeded => '앱에서 보내려면 로그인해 주세요. 답장을 드릴 수 있어요.';
+
+  @override
+  String get feedback_github => 'GitHub에 올리기';
+
+  @override
+  String get feedback_githubPublic => 'GitHub 이슈는 공개돼요. 개인 정보나 데이터는 적지 마세요.';
+
+  @override
+  String get feedback_none => '아직 받은 의견이 없어요.';
+
+  @override
+  String get feedback_adminSection => '의견·기능 요청';
+
+  @override
+  String get feedback_wantDesktopDrive => '데스크톱 앱에서도 쓰고 싶어요';
+
+  @override
+  String get feedback_desktopDriveText =>
+      '데스크톱 앱에서도 데이터 파일을 Google Drive에 보관하고 싶어요.';
 }

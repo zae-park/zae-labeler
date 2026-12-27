@@ -4279,4 +4279,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get askAi_q5 => '¿Cómo exporto este proyecto a YOLO?';
+
+  @override
+  String get feedback_menu => 'Enviar opinión o solicitud';
+
+  @override
+  String get feedback_title => 'Opiniones y solicitudes';
+
+  @override
+  String get feedback_intro =>
+      'Cuéntanos qué necesitas o qué te resultó incómodo. El desarrollador lee todos los mensajes.';
+
+  @override
+  String get feedback_kindFeature => 'Función';
+
+  @override
+  String get feedback_kindProblem => 'Problema';
+
+  @override
+  String get feedback_kindOther => 'Otro';
+
+  @override
+  String get feedback_hint =>
+      '¿Qué te ayudaría? Por ejemplo: \"Quiero guardar los archivos de datos en Google Drive desde la app de escritorio.\"';
+
+  @override
+  String get feedback_privacy =>
+      'Se envía con el correo de tu cuenta para poder responderte, el tipo de dispositivo y el idioma de la app. Otros usuarios no lo ven.';
+
+  @override
+  String get feedback_send => 'Enviar';
+
+  @override
+  String get feedback_sent => '¡Gracias! Se envió tu mensaje.';
+
+  @override
+  String get feedback_failed =>
+      'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.';
+
+  @override
+  String get feedback_signInNeeded =>
+      'Inicia sesión para enviar un mensaje desde la app y que podamos responderte.';
+
+  @override
+  String get feedback_github => 'Publicar en GitHub';
+
+  @override
+  String get feedback_githubPublic =>
+      'Las issues de GitHub son públicas: no incluyas datos personales ni tus datos.';
+
+  @override
+  String get feedback_none => 'Aún no hay mensajes.';
+
+  @override
+  String get feedback_adminSection => 'Opiniones y solicitudes';
+
+  @override
+  String get feedback_wantDesktopDrive =>
+      'También lo quiero en la app de escritorio';
+
+  @override
+  String get feedback_desktopDriveText =>
+      'Me gustaría guardar los archivos de datos en Google Drive desde la app de escritorio.';
 }

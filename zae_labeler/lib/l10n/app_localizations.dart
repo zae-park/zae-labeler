@@ -7027,6 +7027,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How do I export this project as YOLO?'**
   String get askAi_q5;
+
+  /// No description provided for @feedback_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback or a request'**
+  String get feedback_menu;
+
+  /// No description provided for @feedback_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback and requests'**
+  String get feedback_title;
+
+  /// No description provided for @feedback_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you need or what felt inconvenient. The developer reads every message.'**
+  String get feedback_intro;
+
+  /// No description provided for @feedback_kindFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get feedback_kindFeature;
+
+  /// No description provided for @feedback_kindProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get feedback_kindProblem;
+
+  /// No description provided for @feedback_kindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get feedback_kindOther;
+
+  /// No description provided for @feedback_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What would help? For example: \"I want to keep data files in Google Drive from the desktop app.\"'**
+  String get feedback_hint;
+
+  /// No description provided for @feedback_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with your account email so we can reply, plus your device type and app language. Not shown to other users.'**
+  String get feedback_privacy;
+
+  /// No description provided for @feedback_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedback_send;
+
+  /// No description provided for @feedback_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! Your message was sent.'**
+  String get feedback_sent;
+
+  /// No description provided for @feedback_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send it. Check your connection and try again.'**
+  String get feedback_failed;
+
+  /// No description provided for @feedback_signInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to send a message from the app, so we can reply to you.'**
+  String get feedback_signInNeeded;
+
+  /// No description provided for @feedback_github.
+  ///
+  /// In en, this message translates to:
+  /// **'Post on GitHub instead'**
+  String get feedback_github;
+
+  /// No description provided for @feedback_githubPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub issues are public: don\'t include personal details or data.'**
+  String get feedback_githubPublic;
+
+  /// No description provided for @feedback_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get feedback_none;
+
+  /// No description provided for @feedback_adminSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback and requests'**
+  String get feedback_adminSection;
+
+  /// No description provided for @feedback_wantDesktopDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'I want this in the desktop app too'**
+  String get feedback_wantDesktopDrive;
+
+  /// No description provided for @feedback_desktopDriveText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to keep data files in Google Drive from the desktop app.'**
+  String get feedback_desktopDriveText;
 }
 
 class _AppLocalizationsDelegate
