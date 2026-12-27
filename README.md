@@ -12,6 +12,15 @@
 
 [**Open ZAE Labeler →**](https://zae-labeler.web.app) · [Features](https://zae-labeler.web.app/features/) · [Export formats](https://zae-labeler.web.app/formats/) · [FAQ](https://zae-labeler.web.app/faq/) · [Compare tools](https://zae-labeler.web.app/compare/) · [한국어](#한국어)
 
+## What's new in v2
+
+- **10 labeling types** (was 5): bounding boxes, polygons, keypoints, text spans and time-series ranges joined classification and segmentation. Segmentation now uses pixel masks with brush, flood fill and edge snapping.
+- **Redesigned workflow:** step-by-step project setup, item search and filters, thumbnails, swipe navigation, dark mode and phone layouts.
+- **AI that proposes, you decide:** the in-app assistant and PC agents suggest review actions, and nothing is saved until you press *Run*.
+- **Teams and review**, 13 export formats, and 6 languages.
+
+Full notes: [v2.0.0 release notes](docs/release-notes/v2.0.0.md)
+
 ## Why ZAE Labeler
 
 - **Free and open source** (MIT). No paid plan.
@@ -29,7 +38,7 @@
 | [Keypoints](https://zae-labeler.web.app/features/keypoints/) | Pose estimation, landmarks | COCO keypoints, YOLO pose, CSV |
 | [Segmentation masks](https://zae-labeler.web.app/features/segmentation/) (brush, flood fill, edge snapping) | Semantic segmentation | Mask PNG, COCO RLE |
 | [Time-series ranges](https://zae-labeler.web.app/features/time-series/) (with zoom and pan) | Event and anomaly detection | [CSV, JSON Lines](https://zae-labeler.web.app/formats/csv-json/) |
-| Text ranges | Named entities | CoNLL (BIO), JSON Lines, Label Studio |
+| [Text spans](https://zae-labeler.web.app/features/text-spans/) | Named entities, PII | CoNLL (BIO), JSON Lines, Label Studio, Hugging Face |
 
 Each mark can carry extra attributes and tags. Several export formats can be downloaded together as one ZIP, built in the browser.
 
@@ -92,6 +101,8 @@ Issues and pull requests are welcome.
 **ZAE Labeler는 브라우저에서 바로 쓰는 무료 오픈소스 데이터 라벨링 도구입니다.** 설치나 회원가입 없이 이미지, 시계열, 텍스트, JSON 데이터를 라벨링하고, 데이터 파일은 기기 밖으로 나가지 않습니다.
 
 [**ZAE Labeler 열기 →**](https://zae-labeler.web.app/?lang=ko) · [소개](https://zae-labeler.web.app/ko/) · [기능](https://zae-labeler.web.app/ko/features/) · [내보내기 형식](https://zae-labeler.web.app/ko/formats/) · [자주 묻는 질문](https://zae-labeler.web.app/ko/faq/) · [도구 비교](https://zae-labeler.web.app/ko/compare/)
+
+**v2에서 달라진 점:** 라벨링 종류가 5종에서 10종이 되었습니다(박스·폴리곤·키포인트·텍스트 구간·시계열 구간 추가, 세그멘테이션은 픽셀 브러시로). 화면도 단계형 프로젝트 만들기, 항목 찾기·필터, 다크 모드·휴대폰 화면으로 새로 짰습니다. AI는 제안만 하고, 사용자가 [실행]을 눌러야 저장합니다. 자세한 내용은 [출시 노트](docs/release-notes/v2.0.0.md)를 보세요.
 
 - **라벨링 종류:** 분류(하나만·여러 개·짝 비교), 바운딩 박스, 폴리곤, 키포인트, 세그멘테이션 마스크(브러시·채우기·엣지 따기), 시계열 구간(확대·이동), 텍스트 구간
 - **내보내기:** COCO, YOLO(검출·세그·포즈), Pascal VOC, 마스크 PNG, CSV, 원-핫 CSV, JSON Lines, CoNLL, Label Studio, Hugging Face. 여러 형식을 ZIP 하나로 받습니다.

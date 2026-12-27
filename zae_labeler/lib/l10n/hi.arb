@@ -1210,5 +1210,11 @@
     "feedback_importFormatText": "मैं इस फ़ॉर्मैट के अनुमान इम्पोर्ट करना चाहता/चाहती हूँ: ",
     "feedback_wantMode": "आपकी ज़रूरत की लेबलिंग नहीं दिख रही?",
     "feedback_labelingModeText": "मैं इस तरह की लेबलिंग करना चाहता/चाहती हूँ: ",
-    "askAi_actRequest": "सुविधा अनुरोध भेजें"
+    "askAi_actRequest": "सुविधा अनुरोध भेजें",
+    "feedback_wait": "कृपया दोबारा भेजने से पहले थोड़ा रुकें (एक मिनट में एक बार)।",
+    "feedback_duplicate": "यह राय हमें पहले ही मिल चुकी है। धन्यवाद!",
+    "feedback_guestNote": "आप बिना साइन इन किए भेज सकते हैं। जवाब इस डिवाइस के मेरा पेज में \"मेरी राय\" में दिखेंगे।",
+    "feedback_report": "बताएँ",
+    "feedback_errorText": "यह गड़बड़ी हुई: {message}",
+    "agentProposal_title": "एजेंट के सुझाव ({count} बाकी)"
 }

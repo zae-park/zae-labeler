@@ -12,6 +12,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/global_alert.dart';
 
 import '../../auth/auth.dart';
+import '../application/app_features.dart';
 import '../application/feedback.dart';
 
 const _githubIssues = 'https://github.com/zae-park/zae-labeler/issues/new/choose';
@@ -38,26 +39,38 @@ class _FeedbackDialogState extends ConsumerState<FeedbackDialog> {
   late final _text = TextEditingController(text: widget.initialText);
   bool _busy = false;
 
+  /// 운영자가 익명 의견을 켰는지
+  bool get _guestAllowed => ref.watch(appFeaturesProvider).value?.anonymousFeedback ?? false;
+
   @override
   void dispose() {
     _text.dispose();
     super.dispose();
   }
 
+  /// 익명은 1분에 한 건(규칙과 같음). 그 전에 다시 누르면 기다리라고 알립니다.
+  static DateTime? _lastGuestSend;
+
   Future<void> _send() async {
     final l = context.l10n;
     final auth = ref.read(authProvider);
     final uid = auth.user?.uid;
+    final guest = uid == null;
     final text = _text.text.trim();
-    if (uid == null || text.isEmpty) return;
+    if (text.isEmpty || (guest && !(ref.read(appFeaturesProvider).value?.anonymousFeedback ?? false))) return;
+    if (guest && _lastGuestSend != null && DateTime.now().difference(_lastGuestSend!) < const Duration(minutes: 1)) {
+      GlobalAlertManager.show(context, l.feedback_wait, type: AlertType.info);
+      return;
+    }
     setState(() => _busy = true);
     try {
-      await ref
+      final result = await ref
           .read(feedbackServiceProvider)
           .send(
+            anonymous: guest,
             FeedbackEntry(
-              uid: uid,
-              email: auth.userEmail,
+              uid: uid ?? '',
+              email: guest ? '' : auth.userEmail,
               kind: _kind,
               text: text.length > FeedbackEntry.maxText ? text.substring(0, FeedbackEntry.maxText) : text,
               topic: widget.topic,
@@ -65,9 +78,11 @@ class _FeedbackDialogState extends ConsumerState<FeedbackDialog> {
               lang: Localizations.localeOf(context).languageCode,
             ),
           );
+      if (guest && result == FeedbackSendResult.sent) _lastGuestSend = DateTime.now();
+      ref.invalidate(myFeedbackProvider);
       if (!mounted) return;
       Navigator.pop(context);
-      GlobalAlertManager.show(context, l.feedback_sent, type: AlertType.success);
+      GlobalAlertManager.show(context, result == FeedbackSendResult.duplicate ? l.feedback_duplicate : l.feedback_sent, type: AlertType.success);
     } catch (_) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -81,6 +96,7 @@ class _FeedbackDialogState extends ConsumerState<FeedbackDialog> {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final signedIn = ref.watch(authProvider).isSignedIn;
+    final guest = !signedIn && _guestAllowed;
     final github = TextButton.icon(
       key: const Key('feedback-github'),
       icon: const Icon(Icons.open_in_new_rounded, size: 18),
@@ -98,7 +114,8 @@ class _FeedbackDialogState extends ConsumerState<FeedbackDialog> {
             children: [
               Text(l.feedback_intro),
               const SizedBox(height: 12),
-              if (!signedIn) ...[
+              if (guest) ...[Text(l.feedback_guestNote, key: const Key('feedback-guest-note'), style: muted), const SizedBox(height: 8)],
+              if (!signedIn && !guest) ...[
                 Text(l.feedback_signInNeeded, key: const Key('feedback-sign-in-needed')),
                 const SizedBox(height: 8),
                 Align(alignment: Alignment.centerLeft, child: github),
@@ -133,8 +150,8 @@ class _FeedbackDialogState extends ConsumerState<FeedbackDialog> {
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(signedIn ? l.common_cancel : l.common_close)),
-        if (!signedIn)
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(signedIn || guest ? l.common_cancel : l.common_close)),
+        if (!signedIn && !guest)
           FilledButton(
             key: const Key('feedback-sign-in'),
             onPressed: () {
@@ -355,8 +372,8 @@ class MyFeedbackCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final loc = MaterialLocalizations.of(context);
-    final signedIn = ref.watch(authProvider).isSignedIn;
-    final list = signedIn ? ref.watch(myFeedbackProvider).value ?? const <FeedbackEntry>[] : const <FeedbackEntry>[];
+    // 로그인하지 않았으면 이 기기에서 익명으로 보낸 의견(있을 때만)
+    final list = ref.watch(myFeedbackProvider).value ?? const <FeedbackEntry>[];
     return Card(
       key: const Key('my-feedback'),
       child: Padding(

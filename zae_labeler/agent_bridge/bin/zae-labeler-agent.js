@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '1.8.0';
+const VERSION = '2.0.0';
 /** 이 브릿지가 할 수 있는 일(탭이 보고 버튼을 보여 줌) */
 const FEATURES = ['relay', 'setup', 'remove'];
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
@@ -228,6 +228,41 @@ const TOOLS = [
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true },
   },
+  {
+    name: 'propose_action',
+    title: 'Propose an action',
+    description:
+      'Suggest a change for the user to confirm in zae-labeler. The app shows a card and nothing changes until the user presses Run; ' +
+      'check the result with proposal_status. kind: approve (mark labeled items as checked), needs_fix (send items back with a note), ' +
+      'clear_mark (remove review marks), open_item (open one item on the labeling screen), request_feature (the app cannot do what the user wants: ' +
+      'put a short feature request for the developer in note; the user reviews and sends it). item_ids come from list_items; never invent ids. ' +
+      'Use set_labels to save labels; use this for review decisions you should not make on your own.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        project_id: { type: 'string' },
+        kind: { type: 'string', enum: ['approve', 'needs_fix', 'clear_mark', 'open_item', 'request_feature'] },
+        item_ids: { type: 'array', items: { type: 'string' }, maxItems: 200 },
+        note: { type: 'string', description: "needs_fix: what to fix. request_feature: the request. In the user's language." },
+        reason: { type: 'string', description: "One short line, in the user's language, shown on the card." },
+      },
+      required: ['project_id', 'kind', 'reason'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false },
+  },
+  {
+    name: 'proposal_status',
+    title: 'Proposal status',
+    description: 'Whether the user ran, declined or has not yet answered proposals made with propose_action.',
+    inputSchema: {
+      type: 'object',
+      properties: { proposal_ids: { type: 'array', items: { type: 'number' } } },
+      required: ['proposal_ids'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
 ];
 
 const INSTRUCTIONS =
@@ -239,6 +274,7 @@ const INSTRUCTIONS =
   'To answer questions about a project (progress, what to do next, class balance, team quality, recent work) use project_status, get_quality and recent_activity; ' +
   'the "project_status" and "review_disputes" prompts show how. These read only and never change labels. ' +
   'For questions about how to use the app (export formats, team labeling, data storage, labeling modes) search the guide with how_to. ' +
+  'To approve, send back or clear review marks, open an item for the user, or file a feature request, use propose_action: the user confirms on a card in the app; never say it is done before proposal_status says so. ' +
   'If a tool says the browser tab is not connected, ask the user to open zae-labeler and turn on "Connect this tab" on the "Connect an AI agent" page.';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -248,7 +284,7 @@ const INSTRUCTIONS =
 const SKILL_NAME = 'zae-labeler';
 const SKILL_DESCRIPTION =
   'Label data in the zae-labeler web app and answer questions about its projects through its MCP tools ' +
-  '(list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, how_to, set_label, set_labels). ' +
+  '(list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, how_to, set_label, set_labels, propose_action, proposal_status). ' +
   'Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler, or asks about a project\'s progress, quality or next steps.';
 
 const GUIDE = `# Labeling data in zae-labeler
@@ -306,6 +342,10 @@ When the user asks how a project is going, what to do next, which classes are sh
 - \`list_items\` with a \`filter\` (for example \`"disputed"\`, \`"needs_fix"\`, \`"not_reviewed"\`) and/or \`class\` to list the items behind a number.
 
 Answer in the user's language. Lead with the answer in one or two sentences, then the few numbers that support it, then up to three concrete next steps (which filter to open, which class needs more examples). Explain numbers in plain words: say "3 of 4 checks agreed" rather than only "0.75", and explain kappa with its meaning. Use member names as the tools give them and do not guess who someone is.
+
+## Proposing review decisions
+
+You save labels yourself, but review decisions belong to a person. To mark items as approved, send them back as "needs fix" with a note, clear review marks, open an item on the user's screen, or file a feature request for something the app cannot do, call \`propose_action\`. zae-labeler shows a card and nothing changes until the user presses Run. Tell the user in one line what the card will do, then check \`proposal_status\` before saying it is done. Only propose approving items you have reason to trust, and say so if unsure. Never put personal data in a feature request.
 
 ## Reviewing disputes
 

@@ -1,6 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { windowStart, countEvents, hasEvents, issueTitle, issueBody } from './summary.mjs';
+import {
+  windowStart,
+  countEvents,
+  hasEvents,
+  issueTitle,
+  issueBody,
+  weeklySummary,
+  hasWeekly,
+  weeklyTitle,
+  weeklyBody,
+  gaSummary,
+  sourceGroup,
+  publicPath,
+} from './summary.mjs';
 
 const now = new Date('2026-12-21T00:10:00Z');
 const h = (n) => new Date(now.getTime() - n * 3600 * 1000);
@@ -67,4 +80,89 @@ test('의견: 종류·주제별로 세고, 내용 없이 개수만 알린다', (
   assert.match(b, /\| 의견: 기능 요청 · 데스크톱 Drive \| 2 \|/);
   assert.match(b, /\| 의견: 불편·문제 \| 1 \|/);
   assert.match(b, /feedback\)/);
+});
+
+test('의견: 같은 글은 한 번만 세고(중복 알림 방지), 익명 의견 수를 따로 알린다', () => {
+  const c = countEvents(
+    {
+      users: [],
+      requests: [],
+      feedback: [
+        { kind: 'feature', topic: 'export_format', at: h(1), same: 'a', guest: true },
+        { kind: 'feature', topic: 'export_format', at: h(2), same: 'a', guest: true },
+        { kind: 'feature', topic: 'export_format', at: h(3), same: 'b' },
+      ],
+      shared: [],
+      invites: [],
+    },
+    h(24),
+    now,
+  );
+  assert.deepEqual(c.feedback, { 'feature:export_format': 2 });
+  assert.equal(c.feedbackSame, 1);
+  assert.equal(c.feedbackGuest, 1);
+  const b = issueBody({ ...c, totalUsers: 3 }, h(24), now, '');
+  assert.match(b, /로그인하지 않고 보낸 의견: 1건/);
+  assert.match(b, /1건은 한 번만 셌어요/);
+});
+
+test('주간 정리: 7일 주제별 순위, 처리 전 의견 수와 가장 오래된 날', () => {
+  const d = (n) => new Date(now.getTime() - n * 24 * 3600 * 1000);
+  const w = weeklySummary(
+    [
+      { kind: 'feature', topic: 'export_format', at: d(1), same: 'x' },
+      { kind: 'feature', topic: 'export_format', at: d(2), same: 'y' },
+      { kind: 'feature', topic: 'export_format', at: d(2), same: 'y' },
+      { kind: 'problem', topic: '', at: d(3), same: 'z', status: 'planned' },
+      { kind: 'feature', topic: '', at: d(20), same: 'old' },
+      { kind: 'other', topic: '', at: d(30), same: 'done', status: 'done', reply: 'ok' },
+    ],
+    now,
+  );
+  assert.equal(w.week, 3);
+  assert.deepEqual(w.ranking, [['feature:export_format', 2], ['problem', 1]]);
+  assert.equal(w.unhandled, 4, '상태·답이 없는 것(같은 글 포함)');
+  assert.equal(w.oldestDays, 20);
+  assert.ok(hasWeekly(w));
+  assert.equal(weeklyTitle(w, now), '[주간 정리] 2026-12-21 · 의견 3 · 처리 전 4');
+  const b = weeklyBody(w, now, 'me');
+  assert.match(b, /\| 1 \| 기능 요청 · 내보내기 형식 \| 2 \|/);
+  assert.match(b, /가장 오래된 것 20일 전/);
+  assert.doesNotMatch(b, /@/.test('') ? /x/ : /이메일/);
+  assert.ok(!hasWeekly(weeklySummary([], now)));
+});
+
+test('주간 방문: 출처 묶음(AI·검색·GitHub·직접), 공개해도 되는 주소만, 전 주 대비', () => {
+  assert.equal(sourceGroup('chatgpt.com'), 'ai');
+  assert.equal(sourceGroup('gemini.google.com'), 'ai');
+  assert.equal(sourceGroup('perplexity.ai'), 'ai');
+  assert.equal(sourceGroup('google'), 'search');
+  assert.equal(sourceGroup('m.search.naver.com'), 'search');
+  assert.equal(sourceGroup('github.com'), 'github');
+  assert.equal(sourceGroup('(direct)'), 'direct');
+  assert.equal(sourceGroup('example.org'), 'other');
+  assert.equal(publicPath('/'), '/');
+  assert.equal(publicPath('/ko/features/box/'), '/ko/features/box/');
+  assert.equal(publicPath('/share/abc?x=1'), '(그 밖의 주소)');
+
+  const ga = gaSummary({
+    users: 12,
+    prevUsers: 8,
+    views: 40,
+    pages: [['/', 20], ['/ko/', 8], ['/invite/XYZ', 3], ['/weird path', 2]],
+    sources: [['google', 5], ['chatgpt.com', 3], ['perplexity.ai', 1], ['(direct)', 6], ['github.com', 2]],
+  });
+  assert.deepEqual(ga.groups[0], ['direct', 6]);
+  assert.deepEqual(ga.ai, [['chatgpt.com', 3], ['perplexity.ai', 1]]);
+  assert.deepEqual(ga.pages, [['/', 20], ['/ko/', 8], ['(그 밖의 주소)', 5]]);
+
+  const w = weeklySummary([], now);
+  assert.ok(hasWeekly(w, ga), '의견이 없어도 방문이 있으면 보냄');
+  assert.equal(weeklyTitle(w, now, ga), '[주간 정리] 2026-12-21 · 방문자 12 · 의견 0 · 처리 전 0');
+  const b = weeklyBody(w, now, '', ga);
+  assert.match(b, /방문자 12명\(그 전 주 8명, \+50%\)/);
+  assert.match(b, /\| AI 답변 \| 4 \|/);
+  assert.match(b, /AI 답변에서 온 방문: chatgpt\.com 3, perplexity\.ai 1/);
+  assert.doesNotMatch(b, /XYZ/);
+  assert.match(weeklyBody(w, now, '', { error: 'x' }), /방문 수를 읽지 못했어요/);
 });

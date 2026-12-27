@@ -25,7 +25,7 @@ rules_version = '2';
 // 4) 기능 스위치: app_config/features { collab_data: bool, admins: [uid] } — 누구나 읽기, 앱에서는 쓰기 불가(콘솔에서 수정)
 //
 // 5) 기능 요청: feature_requests/{feature}_{uid} — 본인이 만들고(다시 요청하면 덮어씀) 본인과 운영자(admins)만 읽음
-// 6) 의견·기능 요청: feedback/{자동 id} — 로그인한 사용자가 본인 이름으로 만들고 본인 것만 읽음.
+// 6) 의견·기능 요청: feedback/{uid_글 해시} — 로그인한(또는 운영자가 켜면 익명) 사용자가 본인 이름으로 만들고 본인 것만 읽음.
 //    운영자는 모두 읽고, 처리 상태(status)·답(reply)만 고치거나 지움
 //
 // 그 밖의 모든 경로는 기본 거부입니다.
@@ -69,17 +69,33 @@ service cloud.firestore {
     }
 
     match /feedback/{id} {
+      function isAnon() {
+        return request.auth.token.get('firebase', {}).get('sign_in_provider', '') == 'anonymous';
+      }
+      // 같은 사람·같은 글이면 같은 id(uid_8자리): 다시 보내면 덮어쓰기라 거부되어 중복 알림이 없음.
+      // 익명은 이 id만, 로그인 사용자는 예전 앱(자동 id)도 허용.
+      function validId() {
+        return id.matches(request.auth.uid + '_[0-9a-f]{8}') || !isAnon();
+      }
+      function anonAllowed() {
+        return !isAnon() || (
+          get(/databases/$(database)/documents/app_config/features).data.get('anonymous_feedback', false) == true
+          && getAfter(/databases/$(database)/documents/feedback_limits/$(request.auth.uid)).data.last_at == request.time
+        );
+      }
       function validFeedback() {
         let d = request.resource.data;
         return signedIn()
           && d.uid == request.auth.uid
+          && validId()
+          && anonAllowed()
           && d.keys().hasOnly(['uid', 'email', 'kind', 'text', 'topic', 'platform', 'lang', 'created_at'])
           && d.keys().hasAll(['uid', 'kind', 'text', 'created_at'])
           && d.kind in ['feature', 'problem', 'other']
           && d.text is string && d.text.size() > 0 && d.text.size() <= 1000
           && d.created_at == request.time
-          && (!('email' in d) || d.email == request.auth.token.email)
-          && (!('topic' in d) || d.topic in ['desktop_drive', 'ai', 'data_format', 'export_format', 'import_format', 'labeling_mode'])
+          && (!('email' in d) || (!isAnon() && d.email == request.auth.token.email))
+          && (!('topic' in d) || d.topic in ['desktop_drive', 'ai', 'data_format', 'export_format', 'import_format', 'labeling_mode', 'error'])
           && (!('platform' in d) || (d.platform is string && d.platform.size() <= 16))
           && (!('lang' in d) || (d.lang is string && d.lang.size() <= 8));
       }
@@ -96,6 +112,17 @@ service cloud.firestore {
       allow get, list: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
       allow update: if validResponse();
       allow delete: if isAdmin();
+    }
+
+    // 익명 의견 간격: 본인 문서에 마지막으로 보낸 시각만, 1분이 지나야 다시 씀(의견과 같은 묶음으로)
+    match /feedback_limits/{uid} {
+      allow create: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['last_at'])
+        && request.resource.data.last_at == request.time;
+      allow update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['last_at'])
+        && request.resource.data.last_at == request.time
+        && request.time > resource.data.last_at + duration.value(60, 's');
     }
 
     // ── 공동 작업 ─────────────────────────────────────────────────────────────
