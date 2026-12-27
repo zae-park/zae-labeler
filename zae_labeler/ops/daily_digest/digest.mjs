@@ -9,7 +9,20 @@ import { initializeApp, cert } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { createHash } from 'node:crypto';
-import { LABEL, WEEKLY_LABEL, windowStart, countEvents, hasEvents, issueTitle, issueBody, weeklySummary, hasWeekly, weeklyTitle, weeklyBody } from './summary.mjs';
+import {
+  LABEL,
+  WEEKLY_LABEL,
+  windowStart,
+  countEvents,
+  hasEvents,
+  issueTitle,
+  issueBody,
+  weeklySummary,
+  hasWeekly,
+  weeklyTitle,
+  weeklyBody,
+  gaSummary,
+} from './summary.mjs';
 
 const repo = process.env.GITHUB_REPOSITORY;
 const token = process.env.GITHUB_TOKEN;
@@ -77,13 +90,41 @@ async function closeOld(list) {
   }
 }
 
+/** 지난 7일(어제까지) GA4 방문. GA_PROPERTY_ID가 없으면 건너뜁니다. 실패해도 의견 정리는 보냅니다. */
+async function readGa() {
+  const property = process.env.GA_PROPERTY_ID;
+  const key = process.env.FIREBASE_SERVICE_ACCOUNT;
+  if (!property || !key) return null;
+  try {
+    const { GoogleAuth } = await import('google-auth-library');
+    const auth = new GoogleAuth({ credentials: JSON.parse(key), scopes: ['https://www.googleapis.com/auth/analytics.readonly'] });
+    const client = await auth.getClient();
+    const run = async (data) =>
+      (await client.request({ url: `https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, method: 'POST', data })).data;
+    const week = { startDate: '7daysAgo', endDate: 'yesterday' };
+    const [totals, prev, pages, sources] = await Promise.all([
+      run({ dateRanges: [week], metrics: [{ name: 'totalUsers' }, { name: 'screenPageViews' }] }),
+      run({ dateRanges: [{ startDate: '14daysAgo', endDate: '8daysAgo' }], metrics: [{ name: 'totalUsers' }] }),
+      run({ dateRanges: [week], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }], limit: 50 }),
+      run({ dateRanges: [week], dimensions: [{ name: 'sessionSource' }], metrics: [{ name: 'sessions' }], limit: 100 }),
+    ]);
+    const num = (r, i = 0) => Number(r.rows?.[0]?.metricValues?.[i]?.value ?? 0);
+    const rows = (r) => (r.rows ?? []).map((x) => [x.dimensionValues[0].value, Number(x.metricValues[0].value)]);
+    return gaSummary({ users: num(totals), views: num(totals, 1), prevUsers: num(prev), pages: rows(pages), sources: rows(sources) });
+  } catch (e) {
+    console.error('GA:', e.message || e);
+    return { error: 'GA 읽기 실패(Actions 기록 참고)' };
+  }
+}
+
 async function mainWeekly() {
   const now = new Date();
-  const w = weeklySummary((await readFirebase()).feedback, now);
-  console.log(JSON.stringify({ week: w.week, unhandled: w.unhandled, ranking: w.ranking }));
-  if (!hasWeekly(w)) return console.log('정리할 의견이 없어 이슈를 만들지 않습니다.');
-  const title = weeklyTitle(w, now);
-  const body = weeklyBody(w, now, assignee);
+  const [fb, ga] = await Promise.all([readFirebase(), readGa()]);
+  const w = weeklySummary(fb.feedback, now);
+  console.log(JSON.stringify({ week: w.week, unhandled: w.unhandled, ranking: w.ranking, ga }));
+  if (!hasWeekly(w, ga)) return console.log('정리할 방문·의견이 없어 이슈를 만들지 않습니다.');
+  const title = weeklyTitle(w, now, ga);
+  const body = weeklyBody(w, now, assignee, ga);
   if (dry || !repo) return console.log(`${title}\n\n${body}`);
   const open = await gh('GET', `/repos/${repo}/issues?labels=${WEEKLY_LABEL}&state=open&per_page=5`);
   const made = await gh('POST', `/repos/${repo}/issues`, { title, body, labels: [WEEKLY_LABEL], assignees: assignee ? [assignee] : [] });
