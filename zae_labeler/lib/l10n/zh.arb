@@ -1170,5 +1170,6 @@
     "feedback_none": "还没有收到意见。",
     "feedback_adminSection": "意见与功能请求",
     "feedback_wantDesktopDrive": "桌面应用也想用",
-    "feedback_desktopDriveText": "希望桌面应用也能把数据文件保存到 Google Drive。"
+    "feedback_desktopDriveText": "希望桌面应用也能把数据文件保存到 Google Drive。",
+    "projectTile_askAiHint": "询问进度、质量和用法"
 }

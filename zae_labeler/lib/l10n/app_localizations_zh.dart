@@ -4050,4 +4050,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get feedback_desktopDriveText => '希望桌面应用也能把数据文件保存到 Google Drive。';
+
+  @override
+  String get projectTile_askAiHint => '询问进度、质量和用法';
 }

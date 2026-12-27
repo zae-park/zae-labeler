@@ -4114,4 +4114,7 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get feedback_desktopDriveText =>
       '데스크톱 앱에서도 데이터 파일을 Google Drive에 보관하고 싶어요.';
+
+  @override
+  String get projectTile_askAiHint => '진행·품질·사용법을 물어봐요';
 }

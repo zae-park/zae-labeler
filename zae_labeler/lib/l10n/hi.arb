@@ -1170,5 +1170,6 @@
     "feedback_none": "अभी कोई संदेश नहीं।",
     "feedback_adminSection": "राय और अनुरोध",
     "feedback_wantDesktopDrive": "डेस्कटॉप ऐप में भी चाहिए",
-    "feedback_desktopDriveText": "मैं डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।"
+    "feedback_desktopDriveText": "मैं डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।",
+    "projectTile_askAiHint": "प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें"
 }

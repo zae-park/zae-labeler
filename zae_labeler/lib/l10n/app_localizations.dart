@@ -7135,6 +7135,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I\'d like to keep data files in Google Drive from the desktop app.'**
   String get feedback_desktopDriveText;
+
+  /// No description provided for @projectTile_askAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress, quality and how-to questions'**
+  String get projectTile_askAiHint;
 }
 
 class _AppLocalizationsDelegate

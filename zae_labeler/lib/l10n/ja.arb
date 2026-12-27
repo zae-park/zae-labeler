@@ -1170,5 +1170,6 @@
     "feedback_none": "まだ届いたご意見はありません。",
     "feedback_adminSection": "ご意見・機能リクエスト",
     "feedback_wantDesktopDrive": "デスクトップアプリでも使いたい",
-    "feedback_desktopDriveText": "デスクトップアプリでもデータファイルを Google Drive に保管したいです。"
+    "feedback_desktopDriveText": "デスクトップアプリでもデータファイルを Google Drive に保管したいです。",
+    "projectTile_askAiHint": "進み具合・品質・使い方を質問"
 }

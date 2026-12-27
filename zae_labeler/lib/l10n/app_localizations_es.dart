@@ -4341,4 +4341,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get feedback_desktopDriveText =>
       'Me gustaría guardar los archivos de datos en Google Drive desde la app de escritorio.';
+
+  @override
+  String get projectTile_askAiHint => 'Pregunta por avance, calidad y uso';
 }

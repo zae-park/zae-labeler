@@ -1170,5 +1170,6 @@
     "feedback_none": "Aún no hay mensajes.",
     "feedback_adminSection": "Opiniones y solicitudes",
     "feedback_wantDesktopDrive": "También lo quiero en la app de escritorio",
-    "feedback_desktopDriveText": "Me gustaría guardar los archivos de datos en Google Drive desde la app de escritorio."
+    "feedback_desktopDriveText": "Me gustaría guardar los archivos de datos en Google Drive desde la app de escritorio.",
+    "projectTile_askAiHint": "Pregunta por avance, calidad y uso"
 }

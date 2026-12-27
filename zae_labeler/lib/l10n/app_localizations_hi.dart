@@ -4296,4 +4296,8 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get feedback_desktopDriveText =>
       'मैं डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।';
+
+  @override
+  String get projectTile_askAiHint =>
+      'प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें';
 }

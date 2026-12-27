@@ -2477,5 +2477,6 @@
     "feedback_none": "No messages yet.",
     "feedback_adminSection": "Feedback and requests",
     "feedback_wantDesktopDrive": "I want this in the desktop app too",
-    "feedback_desktopDriveText": "I'd like to keep data files in Google Drive from the desktop app."
+    "feedback_desktopDriveText": "I'd like to keep data files in Google Drive from the desktop app.",
+    "projectTile_askAiHint": "Progress, quality and how-to questions"
 }
