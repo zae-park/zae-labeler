@@ -2528,5 +2528,39 @@
     "askAi_actDismissed": "Not run.",
     "askAi_actFailed": "Couldn't run it. Try again from the Review & stats page.",
     "askAi_toolPropose": "suggestion",
-    "projectTile_askAiHint": "Progress, quality and how-to questions"
+    "projectTile_askAiHint": "Progress, quality and how-to questions",
+    "feedback_respond": "Status & reply",
+    "feedback_delete": "Delete",
+    "feedback_statusReceived": "Received",
+    "feedback_statusReviewing": "Reviewing",
+    "feedback_statusPlanned": "Planned",
+    "feedback_statusDone": "Done",
+    "feedback_statusDeclined": "Not planned",
+    "feedback_replyHint": "A one-line reply the sender will see (optional)",
+    "feedback_replyVisible": "The reply shows on the sender's My page. Your email is not shown.",
+    "feedback_replySave": "Save",
+    "feedback_requestThis": "I need this",
+    "feedback_mineTitle": "My feedback",
+    "feedback_mineSend": "Send feedback",
+    "feedback_mineEmpty": "You haven't sent any feedback yet. Tell us what's inconvenient or what you need.",
+    "feedback_mineIntro": "What you've sent and where it stands.",
+    "feedback_mineReply": "Reply: {reply}",
+    "@feedback_mineReply": {
+        "placeholders": {
+            "reply": {}
+        }
+    },
+    "feedback_wantFormat": "I want other file types",
+    "feedback_dataFormatText": "I'd like to add these files in {kind}: ",
+    "@feedback_dataFormatText": {
+        "placeholders": {
+            "kind": {}
+        }
+    },
+    "feedback_noFormat": "Don't see your format?",
+    "feedback_exportFormatText": "I'd like to export in this format: ",
+    "feedback_importFormatText": "I'd like to import predictions in this format: ",
+    "feedback_wantMode": "Don't see the labeling you need?",
+    "feedback_labelingModeText": "I'd like to do this kind of labeling: ",
+    "askAi_actRequest": "Send a feature request"
 }

@@ -156,6 +156,12 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
     _focused = f;
   });
 
+  /// 원하는 형식이 없으면 바로 요청
+  Widget _requestFormat(AppLocalizations l) => Align(
+    alignment: Alignment.centerLeft,
+    child: FeedbackRequestLink(topic: FeedbackTopic.exportFormat, label: l.feedback_noFormat, initialText: l.feedback_exportFormatText),
+  );
+
   Widget _formatList(AppLocalizations l, ThemeData theme) => Column(
     mainAxisSize: MainAxisSize.min,
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -263,6 +269,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
                     Text(l.export_formatsHint, style: muted),
                     const SizedBox(height: 6),
                     _formatList(l, theme),
+                    _requestFormat(l),
                     const Divider(height: 24),
                     ..._options(l, theme, muted),
                   ],
@@ -287,6 +294,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
               Text(l.export_formatsHint, style: muted),
               const SizedBox(height: 6),
               _formatList(l, theme),
+              _requestFormat(l),
               const SizedBox(height: 10),
               SizedBox(height: 260, child: preview),
               const Divider(height: 24),

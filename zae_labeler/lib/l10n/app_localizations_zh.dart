@@ -4112,4 +4112,80 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get projectTile_askAiHint => '询问进度、质量和用法';
+
+  @override
+  String get feedback_respond => '状态与回复';
+
+  @override
+  String get feedback_delete => '删除';
+
+  @override
+  String get feedback_statusReceived => '已收到';
+
+  @override
+  String get feedback_statusReviewing => '审核中';
+
+  @override
+  String get feedback_statusPlanned => '已计划';
+
+  @override
+  String get feedback_statusDone => '已完成';
+
+  @override
+  String get feedback_statusDeclined => '暂不考虑';
+
+  @override
+  String get feedback_replyHint => '发送者会看到的一句回复(可选)';
+
+  @override
+  String get feedback_replyVisible => '回复会显示在发送者的个人页面。不会显示你的邮箱。';
+
+  @override
+  String get feedback_replySave => '保存';
+
+  @override
+  String get feedback_requestThis => '我需要这个';
+
+  @override
+  String get feedback_mineTitle => '我的意见';
+
+  @override
+  String get feedback_mineSend => '发送意见';
+
+  @override
+  String get feedback_mineEmpty => '你还没有发送过意见。有不方便的地方或需要的功能,请告诉我们。';
+
+  @override
+  String get feedback_mineIntro => '你发送的意见和处理状态。';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return '回复:$reply';
+  }
+
+  @override
+  String get feedback_wantFormat => '我想添加其他格式';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return '我想在$kind中添加这类文件:';
+  }
+
+  @override
+  String get feedback_noFormat => '没有你想要的格式?';
+
+  @override
+  String get feedback_exportFormatText => '我想导出为这种格式:';
+
+  @override
+  String get feedback_importFormatText => '我想导入这种格式的预测结果:';
+
+  @override
+  String get feedback_wantMode => '没有你需要的标注方式?';
+
+  @override
+  String get feedback_labelingModeText => '我想做这种标注:';
+
+  @override
+  String get askAi_actRequest => '发送功能请求';
 }

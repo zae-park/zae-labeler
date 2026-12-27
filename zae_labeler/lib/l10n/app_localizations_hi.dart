@@ -4361,4 +4361,86 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get projectTile_askAiHint =>
       'प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें';
+
+  @override
+  String get feedback_respond => 'स्थिति और जवाब';
+
+  @override
+  String get feedback_delete => 'हटाएँ';
+
+  @override
+  String get feedback_statusReceived => 'मिला';
+
+  @override
+  String get feedback_statusReviewing => 'समीक्षा में';
+
+  @override
+  String get feedback_statusPlanned => 'योजना में';
+
+  @override
+  String get feedback_statusDone => 'पूरा';
+
+  @override
+  String get feedback_statusDeclined => 'योजना में नहीं';
+
+  @override
+  String get feedback_replyHint =>
+      'भेजने वाले को दिखने वाला एक पंक्ति का जवाब (वैकल्पिक)';
+
+  @override
+  String get feedback_replyVisible =>
+      'जवाब भेजने वाले के मेरा पेज पर दिखता है। आपका ईमेल नहीं दिखता।';
+
+  @override
+  String get feedback_replySave => 'सहेजें';
+
+  @override
+  String get feedback_requestThis => 'मुझे यह चाहिए';
+
+  @override
+  String get feedback_mineTitle => 'मेरी राय';
+
+  @override
+  String get feedback_mineSend => 'राय भेजें';
+
+  @override
+  String get feedback_mineEmpty =>
+      'आपने अभी तक कोई राय नहीं भेजी है। जो असुविधाजनक लगे या जो सुविधा चाहिए, बताएँ।';
+
+  @override
+  String get feedback_mineIntro => 'आपकी भेजी राय और उसकी स्थिति।';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return 'जवाब: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => 'मुझे दूसरे फ़ाइल प्रकार चाहिए';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return 'मैं $kind में ये फ़ाइलें जोड़ना चाहता/चाहती हूँ: ';
+  }
+
+  @override
+  String get feedback_noFormat => 'आपका फ़ॉर्मैट नहीं दिख रहा?';
+
+  @override
+  String get feedback_exportFormatText =>
+      'मैं इस फ़ॉर्मैट में एक्सपोर्ट करना चाहता/चाहती हूँ: ';
+
+  @override
+  String get feedback_importFormatText =>
+      'मैं इस फ़ॉर्मैट के अनुमान इम्पोर्ट करना चाहता/चाहती हूँ: ';
+
+  @override
+  String get feedback_wantMode => 'आपकी ज़रूरत की लेबलिंग नहीं दिख रही?';
+
+  @override
+  String get feedback_labelingModeText =>
+      'मैं इस तरह की लेबलिंग करना चाहता/चाहती हूँ: ';
+
+  @override
+  String get askAi_actRequest => 'सुविधा अनुरोध भेजें';
 }

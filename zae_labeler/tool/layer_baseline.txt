@@ -13,6 +13,7 @@ auth -> admin
 auth -> cloud
 autolabel -> agent
 autolabel -> auth
+autolabel -> cloud
 autolabel -> datasource
 autolabel -> label
 autolabel -> project

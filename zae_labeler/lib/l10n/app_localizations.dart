@@ -7231,6 +7231,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Progress, quality and how-to questions'**
   String get projectTile_askAiHint;
+
+  /// No description provided for @feedback_respond.
+  ///
+  /// In en, this message translates to:
+  /// **'Status & reply'**
+  String get feedback_respond;
+
+  /// No description provided for @feedback_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get feedback_delete;
+
+  /// No description provided for @feedback_statusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get feedback_statusReceived;
+
+  /// No description provided for @feedback_statusReviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing'**
+  String get feedback_statusReviewing;
+
+  /// No description provided for @feedback_statusPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get feedback_statusPlanned;
+
+  /// No description provided for @feedback_statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get feedback_statusDone;
+
+  /// No description provided for @feedback_statusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not planned'**
+  String get feedback_statusDeclined;
+
+  /// No description provided for @feedback_replyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-line reply the sender will see (optional)'**
+  String get feedback_replyHint;
+
+  /// No description provided for @feedback_replyVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply shows on the sender\'s My page. Your email is not shown.'**
+  String get feedback_replyVisible;
+
+  /// No description provided for @feedback_replySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get feedback_replySave;
+
+  /// No description provided for @feedback_requestThis.
+  ///
+  /// In en, this message translates to:
+  /// **'I need this'**
+  String get feedback_requestThis;
+
+  /// No description provided for @feedback_mineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My feedback'**
+  String get feedback_mineTitle;
+
+  /// No description provided for @feedback_mineSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedback_mineSend;
+
+  /// No description provided for @feedback_mineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t sent any feedback yet. Tell us what\'s inconvenient or what you need.'**
+  String get feedback_mineEmpty;
+
+  /// No description provided for @feedback_mineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ve sent and where it stands.'**
+  String get feedback_mineIntro;
+
+  /// No description provided for @feedback_mineReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply: {reply}'**
+  String feedback_mineReply(Object reply);
+
+  /// No description provided for @feedback_wantFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'I want other file types'**
+  String get feedback_wantFormat;
+
+  /// No description provided for @feedback_dataFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to add these files in {kind}: '**
+  String feedback_dataFormatText(Object kind);
+
+  /// No description provided for @feedback_noFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see your format?'**
+  String get feedback_noFormat;
+
+  /// No description provided for @feedback_exportFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to export in this format: '**
+  String get feedback_exportFormatText;
+
+  /// No description provided for @feedback_importFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to import predictions in this format: '**
+  String get feedback_importFormatText;
+
+  /// No description provided for @feedback_wantMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see the labeling you need?'**
+  String get feedback_wantMode;
+
+  /// No description provided for @feedback_labelingModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to do this kind of labeling: '**
+  String get feedback_labelingModeText;
+
+  /// No description provided for @askAi_actRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a feature request'**
+  String get askAi_actRequest;
 }
 
 class _AppLocalizationsDelegate

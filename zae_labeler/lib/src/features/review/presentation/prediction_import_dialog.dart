@@ -11,6 +11,7 @@ import '../../label/label.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../activity/activity.dart';
+import '../../cloud/cloud.dart' show FeedbackTopic, showFeedbackDialog;
 import '../../project/project.dart';
 import '../domain/prediction_import.dart';
 import '../application/review_providers.dart';
@@ -36,7 +37,20 @@ Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project proj
   try {
     plan = parsePredictionFiles(project, files);
   } catch (e) {
-    messenger.showSnackBar(SnackBar(content: Text(l.predict_failed('$e'))));
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(l.predict_failed('$e')),
+        duration: const Duration(seconds: 8),
+        action: context.mounted
+            ? SnackBarAction(
+                label: l.feedback_requestThis,
+                onPressed: () {
+                  if (context.mounted) showFeedbackDialog(context, topic: FeedbackTopic.importFormat, initialText: l.feedback_importFormatText);
+                },
+              )
+            : null,
+      ),
+    );
     return null;
   }
 

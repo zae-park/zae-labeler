@@ -16,6 +16,7 @@ import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../../infra/infra_providers.dart';
 import '../../../../infra/drop/file_drop.dart' show DroppedFile, DroppedItems;
 import '../../../../infra/folder/folder_access.dart';
+import '../../../cloud/cloud.dart' show FeedbackRequestLink, FeedbackTopic;
 import '../../../datasource/datasource.dart';
 import '../../../label/label.dart' show LabelThumbnail;
 import '../widgets/mode_icon.dart';
@@ -230,6 +231,11 @@ class ConfigDataSection extends ConsumerWidget {
             key: const ValueKey('skipped-notice'),
             icon: Icons.filter_alt_off_outlined,
             text: l.data_skippedByFormat(state.skippedByFormat, kindLabel(l, state.project.mode.taxonomy.kind)),
+            action: FeedbackRequestLink(
+              topic: FeedbackTopic.dataFormat,
+              label: l.feedback_wantFormat,
+              initialText: l.feedback_dataFormatText(kindLabel(l, state.project.mode.taxonomy.kind)),
+            ),
           ),
         IncompatibleDataNotice(state: state, editor: editor),
         const SizedBox(height: 12),

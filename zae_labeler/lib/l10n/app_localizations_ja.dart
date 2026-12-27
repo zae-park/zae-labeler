@@ -4201,4 +4201,80 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectTile_askAiHint => '進み具合・品質・使い方を質問';
+
+  @override
+  String get feedback_respond => '状況・返信';
+
+  @override
+  String get feedback_delete => '削除';
+
+  @override
+  String get feedback_statusReceived => '受付';
+
+  @override
+  String get feedback_statusReviewing => '確認中';
+
+  @override
+  String get feedback_statusPlanned => '予定';
+
+  @override
+  String get feedback_statusDone => '完了';
+
+  @override
+  String get feedback_statusDeclined => '見送り';
+
+  @override
+  String get feedback_replyHint => '送信者に表示される一行の返信(任意)';
+
+  @override
+  String get feedback_replyVisible => '返信は送信者のマイページに表示されます。メールアドレスは表示されません。';
+
+  @override
+  String get feedback_replySave => '保存';
+
+  @override
+  String get feedback_requestThis => 'これがほしい';
+
+  @override
+  String get feedback_mineTitle => '自分の意見';
+
+  @override
+  String get feedback_mineSend => '意見を送る';
+
+  @override
+  String get feedback_mineEmpty => 'まだ意見を送っていません。不便な点やほしい機能を教えてください。';
+
+  @override
+  String get feedback_mineIntro => '送った意見と対応状況です。';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return '返信: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => 'ほかの形式も入れたい';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return '$kindでこんなファイルも入れたい: ';
+  }
+
+  @override
+  String get feedback_noFormat => 'ほしい形式がありませんか?';
+
+  @override
+  String get feedback_exportFormatText => 'この形式でもエクスポートしたい: ';
+
+  @override
+  String get feedback_importFormatText => 'この形式の予測結果も取り込みたい: ';
+
+  @override
+  String get feedback_wantMode => 'ほしいラベリングがありませんか?';
+
+  @override
+  String get feedback_labelingModeText => 'こんなラベリングもしたい: ';
+
+  @override
+  String get askAi_actRequest => '機能リクエストを送る';
 }

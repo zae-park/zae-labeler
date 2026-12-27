@@ -168,7 +168,9 @@ class AccountMenuButton extends ConsumerWidget {
     final auth = ref.watch(authProvider);
     final theme = Theme.of(context);
     final isAdmin = ref.watch(isAdminProvider);
-    final requestCount = isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) + (ref.watch(feedbackListProvider).value?.length ?? 0) : 0;
+    final requestCount = isAdmin
+        ? (ref.watch(featureRequestsProvider).value?.length ?? 0) + (ref.watch(feedbackListProvider).value?.where((e) => e.isNew).length ?? 0)
+        : 0;
     final menu = PopupMenuButton<_AccountAction>(
       tooltip: l.account_menu,
       icon: Badge(

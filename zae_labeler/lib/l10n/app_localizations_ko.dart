@@ -4176,4 +4176,80 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get projectTile_askAiHint => '진행·품질·사용법을 물어봐요';
+
+  @override
+  String get feedback_respond => '상태·답 남기기';
+
+  @override
+  String get feedback_delete => '지우기';
+
+  @override
+  String get feedback_statusReceived => '받음';
+
+  @override
+  String get feedback_statusReviewing => '검토 중';
+
+  @override
+  String get feedback_statusPlanned => '계획함';
+
+  @override
+  String get feedback_statusDone => '완료';
+
+  @override
+  String get feedback_statusDeclined => '하지 않음';
+
+  @override
+  String get feedback_replyHint => '보낸 분께 보일 한 줄 답(선택)';
+
+  @override
+  String get feedback_replyVisible => '답은 보낸 분의 마이페이지에 보여요. 이메일은 보이지 않아요.';
+
+  @override
+  String get feedback_replySave => '저장';
+
+  @override
+  String get feedback_requestThis => '이게 필요해요';
+
+  @override
+  String get feedback_mineTitle => '내 의견';
+
+  @override
+  String get feedback_mineSend => '의견 보내기';
+
+  @override
+  String get feedback_mineEmpty => '아직 보낸 의견이 없어요. 불편하거나 필요한 기능이 있으면 알려 주세요.';
+
+  @override
+  String get feedback_mineIntro => '보낸 의견과 처리 상태예요.';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return '답: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => '다른 형식도 넣고 싶어요';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return '$kind에서 이런 파일도 넣고 싶어요: ';
+  }
+
+  @override
+  String get feedback_noFormat => '원하는 형식이 없나요?';
+
+  @override
+  String get feedback_exportFormatText => '이 형식으로도 내보내고 싶어요: ';
+
+  @override
+  String get feedback_importFormatText => '이 형식의 예측 결과도 가져오고 싶어요: ';
+
+  @override
+  String get feedback_wantMode => '원하는 라벨링이 없나요?';
+
+  @override
+  String get feedback_labelingModeText => '이런 라벨링도 하고 싶어요: ';
+
+  @override
+  String get askAi_actRequest => '기능 요청 보내기';
 }
