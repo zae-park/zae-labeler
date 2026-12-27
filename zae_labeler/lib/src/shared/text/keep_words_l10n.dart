@@ -2074,6 +2074,14 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String askAi_actRequest = keepWords(_i.askAi_actRequest);
   @override
+  late final String feedback_wait = keepWords(_i.feedback_wait);
+  @override
+  late final String feedback_duplicate = keepWords(_i.feedback_duplicate);
+  @override
+  late final String feedback_guestNote = keepWords(_i.feedback_guestNote);
+  @override
+  late final String feedback_report = keepWords(_i.feedback_report);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2435,6 +2443,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String feedback_mineReply(Object reply) => keepWords(_i.feedback_mineReply(reply));
   @override
   String feedback_dataFormatText(Object kind) => keepWords(_i.feedback_dataFormatText(kind));
+  @override
+  String feedback_errorText(Object message) => keepWords(_i.feedback_errorText(message));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

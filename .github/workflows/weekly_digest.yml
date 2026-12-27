@@ -1,0 +1,50 @@
+name: Weekly Digest
+
+# 매주 월요일 지난 7일 의견을 주제별로 정리하고, 아직 상태·답을 남기지 않은 의견 수를 GitHub 이슈로 알립니다.
+# 일일 알림과 같은 비밀 값(FIREBASE_DIGEST_SERVICE_ACCOUNT)을 씁니다. 글 내용·이름·이메일은 쓰지 않습니다.
+
+on:
+  schedule:
+    - cron: '23 0 * * 1' # 매주 월요일 09:23 (한국 시간)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '이슈를 만들지 않고 결과만 출력'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: weekly-digest
+  cancel-in-progress: false
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: zae_labeler/ops/daily_digest
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install
+        working-directory: ./zae_labeler/ops/daily_digest
+        run: npm ci --omit=dev
+      - name: Send weekly digest
+        working-directory: ./zae_labeler/ops/daily_digest
+        env:
+          FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_DIGEST_SERVICE_ACCOUNT }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_ASSIGNEE: ${{ github.repository_owner }}
+          DIGEST_MODE: weekly
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+        run: |
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT" ]; then
+            echo "::warning::FIREBASE_DIGEST_SERVICE_ACCOUNT 비밀 값이 없어 건너뜁니다."
+            exit 0
+          fi
+          node digest.mjs

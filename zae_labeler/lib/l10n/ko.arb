@@ -1228,5 +1228,10 @@
     "feedback_importFormatText": "이 형식의 예측 결과도 가져오고 싶어요: ",
     "feedback_wantMode": "원하는 라벨링이 없나요?",
     "feedback_labelingModeText": "이런 라벨링도 하고 싶어요: ",
-    "askAi_actRequest": "기능 요청 보내기"
+    "askAi_actRequest": "기능 요청 보내기",
+    "feedback_wait": "잠시 후 다시 보내 주세요(1분에 한 번).",
+    "feedback_duplicate": "이미 받은 의견이에요. 고마워요!",
+    "feedback_guestNote": "로그인하지 않아도 보낼 수 있어요. 답은 이 기기의 마이페이지 \"내 의견\"에서 볼 수 있어요.",
+    "feedback_report": "알리기",
+    "feedback_errorText": "이런 문제가 있었어요: {message}"
 }

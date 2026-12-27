@@ -7375,6 +7375,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send a feature request'**
   String get askAi_actRequest;
+
+  /// No description provided for @feedback_wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait a moment before sending again (once a minute).'**
+  String get feedback_wait;
+
+  /// No description provided for @feedback_duplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'We already have this one. Thanks!'**
+  String get feedback_duplicate;
+
+  /// No description provided for @feedback_guestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can send without signing in. Replies show under \"My feedback\" on My page on this device.'**
+  String get feedback_guestNote;
+
+  /// No description provided for @feedback_report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get feedback_report;
+
+  /// No description provided for @feedback_errorText.
+  ///
+  /// In en, this message translates to:
+  /// **'This went wrong: {message}'**
+  String feedback_errorText(Object message);
 }
 
 class _AppLocalizationsDelegate

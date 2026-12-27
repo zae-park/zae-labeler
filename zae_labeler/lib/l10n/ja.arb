@@ -1210,5 +1210,10 @@
     "feedback_importFormatText": "この形式の予測結果も取り込みたい: ",
     "feedback_wantMode": "ほしいラベリングがありませんか?",
     "feedback_labelingModeText": "こんなラベリングもしたい: ",
-    "askAi_actRequest": "機能リクエストを送る"
+    "askAi_actRequest": "機能リクエストを送る",
+    "feedback_wait": "少し待ってからもう一度送ってください(1分に1回)。",
+    "feedback_duplicate": "同じ意見はすでに届いています。ありがとうございます!",
+    "feedback_guestNote": "ログインしなくても送れます。返信はこの端末のマイページ「自分の意見」で見られます。",
+    "feedback_report": "報告",
+    "feedback_errorText": "こんな問題がありました: {message}"
 }

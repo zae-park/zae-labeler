@@ -16,18 +16,39 @@ import '../../support/fake_auth.dart';
 class _MemFeedback implements FeedbackService {
   final sent = <FeedbackEntry>[];
   bool fail = false;
+  final guestSent = <FeedbackEntry>[];
+  String? guestUid;
   @override
-  Future<void> send(FeedbackEntry e) async {
+  Future<FeedbackSendResult> send(FeedbackEntry e, {bool anonymous = false}) async {
     if (fail) throw StateError('offline');
-    sent.add(e);
+    final uid = anonymous ? (guestUid ??= 'guest1') : e.uid;
+    final id = feedbackDocId(uid, e.kind, e.topic, e.text);
+    if (sent.any((x) => x.id == id)) return FeedbackSendResult.duplicate;
+    final saved = FeedbackEntry(
+      id: id,
+      uid: uid,
+      email: e.email,
+      kind: e.kind,
+      text: e.text,
+      topic: e.topic,
+      platform: e.platform,
+      lang: e.lang,
+      createdAt: e.createdAt,
+    );
+    sent.add(saved);
+    if (anonymous) guestSent.add(saved);
+    return FeedbackSendResult.sent;
   }
+
+  @override
+  Future<String?> anonymousUid() async => guestUid;
 
   @override
   Future<List<FeedbackEntry>> list() async => sent;
   @override
   Future<void> dismiss(FeedbackEntry e) async => sent.remove(e);
   @override
-  Future<List<FeedbackEntry>> mine(String uid) async => sortFeedback([
+  Future<List<FeedbackEntry>> mine(String uid, {bool anonymous = false}) async => sortFeedback([
     for (final e in sent)
       if (e.uid == uid) e,
   ]);
@@ -41,14 +62,25 @@ class _MemFeedback implements FeedbackService {
 void main() {
   late _MemFeedback service;
 
-  Future<void> pump(WidgetTester tester, {bool signedIn = true, String topic = '', String text = '', Widget? body, List<FeedbackEntry> seed = const []}) async {
-    service = _MemFeedback()..sent.addAll(seed);
+  Future<void> pump(
+    WidgetTester tester, {
+    bool signedIn = true,
+    bool guestOn = false,
+    String topic = '',
+    String text = '',
+    Widget? body,
+    List<FeedbackEntry> seed = const [],
+    String? guestUid,
+  }) async {
+    service = _MemFeedback()
+      ..sent.addAll(seed)
+      ..guestUid = guestUid;
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
           authProvider.overrideWith(() => FakeAuth(signedIn ? FakeUser() : null)),
           feedbackServiceProvider.overrideWithValue(service),
-          appFeaturesProvider.overrideWith((ref) async => AppFeatures.off),
+          appFeaturesProvider.overrideWith((ref) async => guestOn ? const AppFeatures(anonymousFeedback: true) : AppFeatures.off),
           isAdminProvider.overrideWithValue(true),
         ],
         child: MaterialApp(
@@ -183,5 +215,60 @@ void main() {
     await tester.tap(find.byKey(const Key('my-feedback-send')));
     await tester.pumpAndSettle();
     expect(find.byType(FeedbackDialog), findsOneWidget);
+  });
+
+  testWidgets('같은 글을 다시 보내면 한 건만 남고 "이미 받았어요"라고 알린다', (tester) async {
+    await pump(tester, text: 'Add VOC export');
+    await tester.tap(find.byKey(const Key('feedback-send')));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(seconds: 3));
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('feedback-text')), '  add  VOC   export ');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('feedback-send')));
+    await tester.pumpAndSettle();
+    expect(service.sent, hasLength(1));
+    expect(find.text('We already have this one. Thanks!'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('운영자가 켜면 로그인하지 않아도 익명으로 보내고(이메일 없음), 1분 안에는 다시 못 보낸다', (tester) async {
+    await pump(tester, signedIn: false, guestOn: true, text: 'Guest idea');
+    expect(find.byKey(const Key('feedback-guest-note')), findsOneWidget);
+    expect(find.byKey(const Key('feedback-sign-in-needed')), findsNothing);
+    await tester.tap(find.byKey(const Key('feedback-send')));
+    await tester.pumpAndSettle();
+    expect(service.guestSent.single.uid, 'guest1');
+    expect(service.guestSent.single.email, isEmpty);
+    expect(service.sent.single.id, startsWith('guest1_'));
+    await tester.pump(const Duration(seconds: 3));
+
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('feedback-text')), 'Another one');
+    await tester.pump();
+    await tester.tap(find.byKey(const Key('feedback-send')));
+    await tester.pumpAndSettle();
+    expect(service.sent, hasLength(1), reason: '1분에 한 건');
+    expect(find.textContaining('once a minute'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('익명으로 보낸 의견은 로그인하지 않아도 "내 의견"에 보인다', (tester) async {
+    await pump(
+      tester,
+      signedIn: false,
+      guestOn: true,
+      body: const SingleChildScrollView(child: MyFeedbackCard()),
+      seed: [
+        FeedbackEntry(id: 'guest1_00000001', uid: 'guest1', kind: FeedbackKind.feature, text: 'From guest', reply: 'Thanks'),
+        FeedbackEntry(id: 'u9_00000001', uid: 'u9', kind: FeedbackKind.feature, text: 'Someone else'),
+      ],
+      guestUid: 'guest1',
+    );
+    expect(find.text('From guest'), findsOneWidget);
+    expect(find.text('Reply: Thanks'), findsOneWidget);
+    expect(find.text('Someone else'), findsNothing);
   });
 }

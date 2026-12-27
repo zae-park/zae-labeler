@@ -4188,4 +4188,21 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get askAi_actRequest => '发送功能请求';
+
+  @override
+  String get feedback_wait => '请稍后再发送(每分钟一次)。';
+
+  @override
+  String get feedback_duplicate => '我们已经收到这条意见了,谢谢!';
+
+  @override
+  String get feedback_guestNote => '不登录也可以发送。回复会显示在本设备个人页面的“我的意见”中。';
+
+  @override
+  String get feedback_report => '报告';
+
+  @override
+  String feedback_errorText(Object message) {
+    return '遇到了这个问题:$message';
+  }
 }
