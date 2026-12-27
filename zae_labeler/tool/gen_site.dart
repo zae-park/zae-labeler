@@ -209,7 +209,7 @@ String _jsonLd(SiteLanguage lang, SiteCopy c) => const JsonEncoder.withIndent(' 
     'name': 'ZAE Labeler',
     'url': siteUrl,
     'applicationCategory': 'DeveloperApplication',
-    'operatingSystem': 'Web, Windows, Linux',
+    'operatingSystem': 'Web, Windows, macOS, Linux',
     'isAccessibleForFree': true,
     'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
     'inLanguage': [for (final l in siteLanguages) l.hreflang],

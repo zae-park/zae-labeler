@@ -56,6 +56,74 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
     final scheme = theme.colorScheme;
     final note = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
 
+    final size = MediaQuery.sizeOf(context);
+    // 넓은 화면: 왼쪽 소개 / 오른쪽 로그인 두 칸(노트북 높이에서도 스크롤 없이 다 보이게)
+    final wide = size.width >= 900;
+    // 낮은 화면은 로고를 줄입니다.
+    final logo = wide || size.height < 760 ? 88.0 : 112.0;
+    final align = wide ? TextAlign.start : TextAlign.center;
+
+    final intro = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: wide ? CrossAxisAlignment.start : CrossAxisAlignment.stretch,
+      children: [
+        _Rise(
+          order: 0,
+          child: wide ? ZaeLogo(size: logo) : Center(child: ZaeLogo(size: logo)),
+        ),
+        SizedBox(height: wide ? 20 : 16),
+        _Rise(
+          order: 1,
+          child: Text(
+            'ZAE Labeler',
+            textAlign: align,
+            style: (wide ? theme.textTheme.displaySmall : theme.textTheme.headlineLarge)?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.8),
+          ),
+        ),
+        const SizedBox(height: 8),
+        _Rise(
+          order: 2,
+          child: Column(
+            crossAxisAlignment: wide ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+            children: [
+              Text(
+                l.splash_tagline,
+                textAlign: align,
+                style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                l.splash_subline,
+                textAlign: align,
+                style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
+              ),
+            ],
+          ),
+        ),
+        SizedBox(height: wide ? 20 : 14),
+        _Rise(
+          order: 2,
+          child: _FeaturePills(
+            alignStart: wide,
+            items: [
+              (Icons.label_outline_rounded, l.splash_featClassify),
+              (Icons.crop_free_rounded, l.splash_featBox),
+              (Icons.pentagon_outlined, l.splash_featPolygon),
+              (Icons.scatter_plot_outlined, l.splash_featKeypoint),
+              (Icons.brush_outlined, l.splash_featSeg),
+              (Icons.show_chart_rounded, l.splash_featTimeseries),
+              (Icons.group_outlined, l.splash_featCollab),
+              (Icons.fact_check_outlined, l.splash_featReview),
+              (Icons.smart_toy_outlined, l.splash_featAgent),
+              (Icons.ios_share_rounded, l.splash_featExport),
+            ],
+          ),
+        ),
+      ],
+    );
+
+    final card = _Rise(order: 3, child: _GlassCard(child: _signInPanel(context, auth, note)));
+
     return Scaffold(
       body: Stack(
         children: [
@@ -63,151 +131,113 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           SafeArea(
             child: Center(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.fromLTRB(20, 32, 20, 24),
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 520),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      const _Rise(order: 0, child: Center(child: ZaeLogo())),
-                      const SizedBox(height: 24),
-                      _Rise(
-                        order: 1,
-                        child: Text(
-                          'ZAE Labeler',
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w800, letterSpacing: -0.8),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      _Rise(
-                        order: 2,
-                        child: Column(
+                padding: EdgeInsets.fromLTRB(20, wide ? 32 : 24, 20, 24),
+                child: wide
+                    ? ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 1040),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Text(
-                              l.splash_tagline,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 4),
-                            Text(
-                              l.splash_subline,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
-                            ),
+                            Expanded(child: intro),
+                            const SizedBox(width: 56),
+                            SizedBox(width: 420, child: card),
                           ],
                         ),
-                      ),
-                      const SizedBox(height: 14),
-                      _Rise(
-                        order: 2,
-                        child: _FeaturePills(
-                          items: [
-                            (Icons.label_outline_rounded, l.splash_featClassify),
-                            (Icons.crop_free_rounded, l.splash_featBox),
-                            (Icons.pentagon_outlined, l.splash_featPolygon),
-                            (Icons.scatter_plot_outlined, l.splash_featKeypoint),
-                            (Icons.brush_outlined, l.splash_featSeg),
-                            (Icons.show_chart_rounded, l.splash_featTimeseries),
-                            (Icons.group_outlined, l.splash_featCollab),
-                            (Icons.fact_check_outlined, l.splash_featReview),
-                            (Icons.smart_toy_outlined, l.splash_featAgent),
-                            (Icons.ios_share_rounded, l.splash_featExport),
-                          ],
+                      )
+                    : ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 460),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [intro, const SizedBox(height: 24), card],
                         ),
                       ),
-                      const SizedBox(height: 28),
-                      _Rise(
-                        order: 3,
-                        child: _GlassCard(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (auth.conflictingEmail != null) ...[
-                                Container(
-                                  padding: const EdgeInsets.all(12),
-                                  decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: BorderRadius.circular(14)),
-                                  child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Icon(Icons.info_outline_rounded, color: scheme.onErrorContainer),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: Text(l.splash_conflict(auth.conflictingEmail!), style: TextStyle(color: scheme.onErrorContainer)),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(height: 16),
-                              ],
-                              _BrandButton(
-                                key: const ValueKey('signin-google'),
-                                brand: _Brand.google,
-                                label: l.account_google,
-                                onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGoogle),
-                              ),
-                              const SizedBox(height: 10),
-                              _BrandButton(
-                                key: const ValueKey('signin-github'),
-                                brand: _Brand.github,
-                                label: l.account_github,
-                                onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGitHub),
-                              ),
-                              AnimatedSize(
-                                duration: const Duration(milliseconds: 200),
-                                child: _busy
-                                    ? const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator())
-                                    : const SizedBox(width: double.infinity),
-                              ),
-                              const SizedBox(height: 10),
-                              Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 1),
-                                    child: Icon(Icons.sync_rounded, size: 15, color: scheme.onSurfaceVariant),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Expanded(child: Text(l.account_syncInfo, style: note)),
-                                ],
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.symmetric(vertical: 16),
-                                child: Row(
-                                  children: [
-                                    const Expanded(child: Divider()),
-                                    Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                                      child: Text(l.splash_or, style: note),
-                                    ),
-                                    const Expanded(child: Divider()),
-                                  ],
-                                ),
-                              ),
-                              _Springy(
-                                enabled: !_busy,
-                                child: FilledButton.tonalIcon(
-                                  style: _big,
-                                  onPressed: _busy ? null : _continueAsGuest,
-                                  icon: const Icon(Icons.arrow_forward_rounded, size: 18),
-                                  label: Text(l.splash_continueGuest),
-                                ),
-                              ),
-                              const SizedBox(height: 10),
-                              Text(l.splash_guestInfo, textAlign: TextAlign.center, style: note),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+
+  /// 로그인 카드 안쪽: 충돌 안내 → Google·GitHub → 동기화 안내 → 또는 → 로그인 없이 시작.
+  Widget _signInPanel(BuildContext context, AuthState auth, TextStyle? note) {
+    final l = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (auth.conflictingEmail != null) ...[
+          Container(
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: BorderRadius.circular(14)),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.info_outline_rounded, color: scheme.onErrorContainer),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(l.splash_conflict(auth.conflictingEmail!), style: TextStyle(color: scheme.onErrorContainer)),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+        ],
+        _BrandButton(
+          key: const ValueKey('signin-google'),
+          brand: _Brand.google,
+          label: l.account_google,
+          onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGoogle),
+        ),
+        const SizedBox(height: 10),
+        _BrandButton(
+          key: const ValueKey('signin-github'),
+          brand: _Brand.github,
+          label: l.account_github,
+          onPressed: _busy ? null : () => _signIn(ref.read(authProvider.notifier).signInWithGitHub),
+        ),
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          child: _busy ? const Padding(padding: EdgeInsets.only(top: 12), child: LinearProgressIndicator()) : const SizedBox(width: double.infinity),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 1),
+              child: Icon(Icons.sync_rounded, size: 15, color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(width: 6),
+            Expanded(child: Text(l.account_syncInfo, style: note)),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          child: Row(
+            children: [
+              const Expanded(child: Divider()),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Text(l.splash_or, style: note),
+              ),
+              const Expanded(child: Divider()),
+            ],
+          ),
+        ),
+        _Springy(
+          enabled: !_busy,
+          child: FilledButton.tonalIcon(
+            style: _big,
+            onPressed: _busy ? null : _continueAsGuest,
+            icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+            label: Text(l.splash_continueGuest),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Text(l.splash_guestInfo, textAlign: TextAlign.center, style: note),
+      ],
     );
   }
 
@@ -220,7 +250,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 /// 기능 알약 목록. 좁은 화면(모바일)에서는 앞의 몇 개만 보이고 "+N"으로 펼칩니다.
 class _FeaturePills extends StatefulWidget {
   final List<(IconData, String)> items;
-  const _FeaturePills({required this.items});
+
+  /// 넓은 화면 두 칸 배치에서는 왼쪽 정렬.
+  final bool alignStart;
+  const _FeaturePills({required this.items, this.alignStart = false});
 
   @override
   State<_FeaturePills> createState() => _FeaturePillsState();
@@ -239,9 +272,9 @@ class _FeaturePillsState extends State<_FeaturePills> {
     return AnimatedSize(
       duration: const Duration(milliseconds: 220),
       curve: Curves.easeOutCubic,
-      alignment: Alignment.topCenter,
+      alignment: widget.alignStart ? Alignment.topLeft : Alignment.topCenter,
       child: Wrap(
-        alignment: WrapAlignment.center,
+        alignment: widget.alignStart ? WrapAlignment.start : WrapAlignment.center,
         spacing: 6,
         runSpacing: 6,
         children: [
