@@ -147,11 +147,21 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             onImport: _importProject,
             onJoin: () => showJoinDialog(context, ref),
           ),
-        AccountMenuButton(onOpenSettings: _openSettings, onShowHelp: _showOnboarding, onOpenMyPage: () => openMyPage(context), compact: compact),
+        AccountMenuButton(
+          onOpenSettings: _openSettings,
+          onShowHelp: _showOnboarding,
+          onOpenMyPage: () => openMyPage(context),
+          compact: compact,
+          railMode: _hasRail(context),
+        ),
         const SizedBox(width: 8),
       ],
     );
   }
+
+  /// 사이드 메뉴를 둘 만큼 넓은 화면(라벨링 화면에는 두지 않음).
+  static const railMinWidth = 1000.0;
+  bool _hasRail(BuildContext context) => MediaQuery.sizeOf(context).width >= railMinWidth;
 
   bool _inviteOpen = false;
 
@@ -181,80 +191,95 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       floatingActionButton: (projects.value?.isEmpty ?? true) || MediaQuery.sizeOf(context).width >= 760
           ? null
           : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
-      body: projects.when(
-        data: (all) {
-          if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
-          final list = _visible(all);
-          return RefreshIndicator(
-            onRefresh: _refresh,
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final wide = constraints.maxWidth >= 760;
-                final header = _ListHeader(
-                  projects: all,
-                  search: _search,
-                  onSearch: () => setState(() {}),
-                  sort: _sort,
-                  onSort: (s) => setState(() => _sort = s),
-                  onCreate: wide ? _createProject : null,
-                );
-                final noMatch = Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 48),
-                  child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
-                );
-                const padding = EdgeInsets.fromLTRB(16, 4, 16, 96);
-                if (!wide) {
+      body: _withRail(
+        context,
+        projects.when(
+          data: (all) {
+            if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
+            final list = _visible(all);
+            return RefreshIndicator(
+              onRefresh: _refresh,
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final wide = constraints.maxWidth >= 760;
+                  final header = _ListHeader(
+                    projects: all,
+                    search: _search,
+                    onSearch: () => setState(() {}),
+                    sort: _sort,
+                    onSort: (s) => setState(() => _sort = s),
+                    onCreate: wide ? _createProject : null,
+                  );
+                  final noMatch = Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 48),
+                    child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
+                  );
+                  const padding = EdgeInsets.fromLTRB(16, 4, 16, 96);
+                  if (!wide) {
+                    return ListView.separated(
+                      padding: padding,
+                      itemCount: list.length + 1,
+                      separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
+                      itemBuilder: (_, i) => i == 0 ? (list.isEmpty ? Column(children: [header, noMatch]) : header) : _tile(list[i - 1]),
+                    );
+                  }
+                  // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
+                  final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
+                  final cells = <Widget>[for (final e in list) _tile(e), if (_search.text.trim().isEmpty) _NewProjectCard(onTap: _createProject)];
+                  final rows = (cells.length / columns).ceil();
                   return ListView.separated(
                     padding: padding,
-                    itemCount: list.length + 1,
+                    itemCount: rows + 1,
                     separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
-                    itemBuilder: (_, i) => i == 0 ? (list.isEmpty ? Column(children: [header, noMatch]) : header) : _tile(list[i - 1]),
-                  );
-                }
-                // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
-                final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
-                final cells = <Widget>[for (final e in list) _tile(e), if (_search.text.trim().isEmpty) _NewProjectCard(onTap: _createProject)];
-                final rows = (cells.length / columns).ceil();
-                return ListView.separated(
-                  padding: padding,
-                  itemCount: rows + 1,
-                  separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
-                  itemBuilder: (_, r) {
-                    if (r == 0) return list.isEmpty ? Column(children: [header, noMatch]) : header;
-                    final row = r - 1;
-                    return IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          for (var c = 0; c < columns; c++) ...[
-                            if (c > 0) const SizedBox(width: 12),
-                            Expanded(child: row * columns + c < cells.length ? cells[row * columns + c] : const SizedBox.shrink()),
+                    itemBuilder: (_, r) {
+                      if (r == 0) return list.isEmpty ? Column(children: [header, noMatch]) : header;
+                      final row = r - 1;
+                      return IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            for (var c = 0; c < columns; c++) ...[
+                              if (c > 0) const SizedBox(width: 12),
+                              Expanded(child: row * columns + c < cells.length ? cells[row * columns + c] : const SizedBox.shrink()),
+                            ],
                           ],
-                        ],
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-          );
-        },
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (e, _) => Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: () => ref.read(projectListProvider.notifier).reload(),
-                icon: const Icon(Icons.refresh_rounded),
-                label: Text(l.common_retry),
+                        ),
+                      );
+                    },
+                  );
+                },
               ),
-            ],
+            );
+          },
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (e, _) => Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
+                const SizedBox(height: 12),
+                FilledButton.icon(
+                  onPressed: () => ref.read(projectListProvider.notifier).reload(),
+                  icon: const Icon(Icons.refresh_rounded),
+                  label: Text(l.common_retry),
+                ),
+              ],
+            ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _withRail(BuildContext context, Widget body) {
+    if (!_hasRail(context)) return body;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppSideRail(onOpenMyPage: () => openMyPage(context), onShowHelp: _showOnboarding, onOpenSettings: _openSettings),
+        const VerticalDivider(width: 1),
+        Expanded(child: body),
+      ],
     );
   }
 }

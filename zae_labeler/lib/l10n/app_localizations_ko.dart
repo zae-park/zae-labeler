@@ -4301,4 +4301,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '칸 수가 다른 줄이 $count개 있습니다';
   }
+
+  @override
+  String get nav_guide => '가이드';
+
+  @override
+  String get nav_feedback => '의견';
+
+  @override
+  String get nav_admin => '운영자';
+
+  @override
+  String get nav_label => '주 메뉴';
 }

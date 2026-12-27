@@ -1222,5 +1222,9 @@
     "timeSpan_columnNth": "第 {n}",
     "timeSpan_formatIndex": "已跳过看似时间或序号的列",
     "timeSpan_formatSkipped": "已跳过 {count} 个空白或非数字单元格",
-    "timeSpan_formatRagged": "有 {count} 行的单元格数量不同"
+    "timeSpan_formatRagged": "有 {count} 行的单元格数量不同",
+    "nav_guide": "指南",
+    "nav_feedback": "反馈",
+    "nav_admin": "运营",
+    "nav_label": "主菜单"
 }

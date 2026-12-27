@@ -4236,4 +4236,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '有 $count 行的单元格数量不同';
   }
+
+  @override
+  String get nav_guide => '指南';
+
+  @override
+  String get nav_feedback => '反馈';
+
+  @override
+  String get nav_admin => '运营';
+
+  @override
+  String get nav_label => '主菜单';
 }

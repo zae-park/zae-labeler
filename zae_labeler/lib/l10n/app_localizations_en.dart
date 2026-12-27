@@ -4490,4 +4490,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '$count rows have a different number of cells';
   }
+
+  @override
+  String get nav_guide => 'Guide';
+
+  @override
+  String get nav_feedback => 'Feedback';
+
+  @override
+  String get nav_admin => 'Operator';
+
+  @override
+  String get nav_label => 'Main menu';
 }

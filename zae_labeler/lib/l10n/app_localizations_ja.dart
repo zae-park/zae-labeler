@@ -4325,4 +4325,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return 'セル数が異なる行が $count 行あります';
   }
+
+  @override
+  String get nav_guide => 'ガイド';
+
+  @override
+  String get nav_feedback => 'ご意見';
+
+  @override
+  String get nav_admin => '運営';
+
+  @override
+  String get nav_label => 'メインメニュー';
 }

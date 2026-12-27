@@ -1222,5 +1222,9 @@
     "timeSpan_columnNth": "n.º {n}",
     "timeSpan_formatIndex": "se omitió una columna de tiempo o índice",
     "timeSpan_formatSkipped": "se omitieron {count} celdas vacías o no numéricas",
-    "timeSpan_formatRagged": "{count} filas tienen otro número de celdas"
+    "timeSpan_formatRagged": "{count} filas tienen otro número de celdas",
+    "nav_guide": "Guía",
+    "nav_feedback": "Opinión",
+    "nav_admin": "Operador",
+    "nav_label": "Menú principal"
 }

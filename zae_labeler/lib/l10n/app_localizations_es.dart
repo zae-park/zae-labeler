@@ -4536,4 +4536,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '$count filas tienen otro número de celdas';
   }
+
+  @override
+  String get nav_guide => 'Guía';
+
+  @override
+  String get nav_feedback => 'Opinión';
+
+  @override
+  String get nav_admin => 'Operador';
+
+  @override
+  String get nav_label => 'Menú principal';
 }

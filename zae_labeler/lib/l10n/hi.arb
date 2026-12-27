@@ -1222,5 +1222,9 @@
     "timeSpan_columnNth": "{n}वें",
     "timeSpan_formatIndex": "समय या क्रमांक जैसा कॉलम छोड़ा गया",
     "timeSpan_formatSkipped": "{count} खाली या गैर-संख्या सेल छोड़े गए",
-    "timeSpan_formatRagged": "{count} पंक्तियों में सेल की संख्या अलग है"
+    "timeSpan_formatRagged": "{count} पंक्तियों में सेल की संख्या अलग है",
+    "nav_guide": "गाइड",
+    "nav_feedback": "राय",
+    "nav_admin": "संचालक",
+    "nav_label": "मुख्य मेनू"
 }

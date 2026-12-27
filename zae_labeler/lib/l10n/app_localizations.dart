@@ -7447,6 +7447,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} rows have a different number of cells'**
   String timeSpan_formatRagged(int count);
+
+  /// No description provided for @nav_guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get nav_guide;
+
+  /// No description provided for @nav_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get nav_feedback;
+
+  /// No description provided for @nav_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator'**
+  String get nav_admin;
+
+  /// No description provided for @nav_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Main menu'**
+  String get nav_label;
 }
 
 class _AppLocalizationsDelegate

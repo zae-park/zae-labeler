@@ -2086,6 +2086,14 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String timeSpan_formatIndex = keepWords(_i.timeSpan_formatIndex);
   @override
+  late final String nav_guide = keepWords(_i.nav_guide);
+  @override
+  late final String nav_feedback = keepWords(_i.nav_feedback);
+  @override
+  late final String nav_admin = keepWords(_i.nav_admin);
+  @override
+  late final String nav_label = keepWords(_i.nav_label);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2470,6 +2478,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
     final inner = await AppLocalizations.delegate.load(locale);
     return locale.languageCode == 'ko' ? KeepWordsLocalizations(inner) : inner;
   }
+
   @override
   bool shouldReload(_Delegate old) => false;
 }

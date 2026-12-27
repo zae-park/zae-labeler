@@ -2615,5 +2615,9 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "nav_guide": "Guide",
+    "nav_feedback": "Feedback",
+    "nav_admin": "Operator",
+    "nav_label": "Main menu"
 }

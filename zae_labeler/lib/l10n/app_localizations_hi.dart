@@ -4492,4 +4492,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '$count पंक्तियों में सेल की संख्या अलग है';
   }
+
+  @override
+  String get nav_guide => 'गाइड';
+
+  @override
+  String get nav_feedback => 'राय';
+
+  @override
+  String get nav_admin => 'संचालक';
+
+  @override
+  String get nav_label => 'मुख्य मेनू';
 }

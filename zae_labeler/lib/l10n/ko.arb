@@ -1240,5 +1240,9 @@
     "timeSpan_columnNth": "{n}번째",
     "timeSpan_formatIndex": "시간·번호로 보이는 열은 건너뛰었습니다",
     "timeSpan_formatSkipped": "비어 있거나 숫자가 아닌 칸 {count}개를 건너뛰었습니다",
-    "timeSpan_formatRagged": "칸 수가 다른 줄이 {count}개 있습니다"
+    "timeSpan_formatRagged": "칸 수가 다른 줄이 {count}개 있습니다",
+    "nav_guide": "가이드",
+    "nav_feedback": "의견",
+    "nav_admin": "운영자",
+    "nav_label": "주 메뉴"
 }

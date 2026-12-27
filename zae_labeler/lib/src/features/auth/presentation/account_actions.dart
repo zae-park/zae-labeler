@@ -160,7 +160,11 @@ class AccountMenuButton extends ConsumerWidget {
   /// 좁은 화면: 로그인 버튼을 아이콘만으로 줄입니다.
   final bool compact;
 
-  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp, this.onOpenMyPage, this.compact = false});
+  /// 사이드 메뉴([AppSideRail])가 있는 넓은 화면: 마이페이지·설정·가이드·의견·운영자는 사이드 메뉴에 있으므로 빼고,
+  /// 계정 정보와 로그아웃만 둡니다.
+  final bool railMode;
+
+  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp, this.onOpenMyPage, this.compact = false, this.railMode = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -168,9 +172,7 @@ class AccountMenuButton extends ConsumerWidget {
     final auth = ref.watch(authProvider);
     final theme = Theme.of(context);
     final isAdmin = ref.watch(isAdminProvider);
-    final requestCount = isAdmin
-        ? (ref.watch(featureRequestsProvider).value?.length ?? 0) + (ref.watch(feedbackListProvider).value?.where((e) => e.isNew).length ?? 0)
-        : 0;
+    final requestCount = railMode ? 0 : _adminCount(ref, isAdmin);
     final menu = PopupMenuButton<_AccountAction>(
       tooltip: l.account_menu,
       icon: Badge(
@@ -205,7 +207,7 @@ class AccountMenuButton extends ConsumerWidget {
           ),
         ),
         const PopupMenuDivider(),
-        if (onOpenMyPage != null)
+        if (onOpenMyPage != null && !railMode)
           PopupMenuItem(
             key: const Key('account-my-page'),
             value: _AccountAction.myPage,
@@ -218,7 +220,7 @@ class AccountMenuButton extends ConsumerWidget {
             child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.logout_rounded), title: Text(l.account_signOut)),
           ),
         // 운영자: 운영자 화면(기능 요청·현황·바로 가기)
-        if (isAdmin)
+        if (isAdmin && !railMode)
           PopupMenuItem(
             key: const Key('account-admin'),
             value: _AccountAction.requests,
@@ -228,19 +230,21 @@ class AccountMenuButton extends ConsumerWidget {
               title: Text(l.admin_menu),
             ),
           ),
-        PopupMenuItem(
-          value: _AccountAction.settings,
-          child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.settings_outlined), title: Text(l.settings_title)),
-        ),
-        PopupMenuItem(
-          value: _AccountAction.help,
-          child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.help_outline), title: Text(l.settings_help)),
-        ),
-        PopupMenuItem(
-          key: const Key('account-feedback'),
-          value: _AccountAction.feedback,
-          child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.rate_review_outlined), title: Text(l.feedback_menu)),
-        ),
+        if (!railMode) ...[
+          PopupMenuItem(
+            value: _AccountAction.settings,
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.settings_outlined), title: Text(l.settings_title)),
+          ),
+          PopupMenuItem(
+            value: _AccountAction.help,
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.help_outline), title: Text(l.settings_help)),
+          ),
+          PopupMenuItem(
+            key: const Key('account-feedback'),
+            value: _AccountAction.feedback,
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.rate_review_outlined), title: Text(l.feedback_menu)),
+          ),
+        ],
       ],
     );
     if (auth.isSignedIn) return menu;
@@ -262,9 +266,56 @@ class AccountMenuButton extends ConsumerWidget {
             label: Text(l.account_signIn),
             onPressed: () => showSignInDialog(context, ref),
           ),
-        const SizedBox(width: 4),
-        menu,
+        // 사이드 메뉴가 있으면 로그인 전 계정 메뉴에는 남는 항목이 없음
+        if (!railMode) ...[const SizedBox(width: 4), menu],
       ],
+    );
+  }
+}
+
+/// 운영자에게 보여 줄 처리할 일 수(기능 요청 + 새 의견).
+int _adminCount(WidgetRef ref, bool isAdmin) =>
+    isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) + (ref.watch(feedbackListProvider).value?.where((e) => e.isNew).length ?? 0) : 0;
+
+/// 넓은 화면 왼쪽 사이드 메뉴: 프로젝트 / 마이페이지 / 가이드 / 의견 / 설정 (+ 운영자).
+/// 지금 화면은 프로젝트 목록뿐이라 프로젝트가 늘 골라져 있고, 나머지는 눌러서 엽니다.
+class AppSideRail extends ConsumerWidget {
+  final VoidCallback onOpenMyPage;
+  final VoidCallback onShowHelp;
+  final VoidCallback onOpenSettings;
+  const AppSideRail({super.key, required this.onOpenMyPage, required this.onShowHelp, required this.onOpenSettings});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final isAdmin = ref.watch(isAdminProvider);
+    final count = _adminCount(ref, isAdmin);
+    final items = <(Key, IconData, IconData, String, VoidCallback?)>[
+      (const Key('rail-projects'), Icons.folder_copy_outlined, Icons.folder_copy_rounded, l.projectList_title, null),
+      (const Key('rail-my-page'), Icons.person_outline_rounded, Icons.person_rounded, l.myPage_title, onOpenMyPage),
+      (const Key('rail-guide'), Icons.menu_book_outlined, Icons.menu_book_rounded, l.nav_guide, onShowHelp),
+      (const Key('rail-feedback'), Icons.rate_review_outlined, Icons.rate_review_rounded, l.nav_feedback, () => showFeedbackDialog(context)),
+      (const Key('rail-settings'), Icons.settings_outlined, Icons.settings_rounded, l.settings_title, onOpenSettings),
+      if (isAdmin) (const Key('rail-admin'), Icons.admin_panel_settings_outlined, Icons.admin_panel_settings, l.nav_admin, () => openAdminPage(context)),
+    ];
+    return Semantics(
+      label: l.nav_label,
+      container: true,
+      child: NavigationRail(
+        selectedIndex: 0,
+        labelType: NavigationRailLabelType.all,
+        groupAlignment: -1,
+        minWidth: 76,
+        onDestinationSelected: (i) => items[i].$5?.call(),
+        destinations: [
+          for (final (key, icon, selected, label, _) in items)
+            NavigationRailDestination(
+              icon: key == const Key('rail-admin') ? Badge(isLabelVisible: count > 0, label: Text('$count'), child: Icon(icon)) : Icon(icon),
+              selectedIcon: Icon(selected),
+              label: Text(label, key: key, textAlign: TextAlign.center),
+            ),
+        ],
+      ),
     );
   }
 }

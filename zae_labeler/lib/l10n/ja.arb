@@ -1222,5 +1222,9 @@
     "timeSpan_columnNth": "{n} 番目の",
     "timeSpan_formatIndex": "時刻・番号らしき列は飛ばしました",
     "timeSpan_formatSkipped": "空または数値でないセル {count} 個を飛ばしました",
-    "timeSpan_formatRagged": "セル数が異なる行が {count} 行あります"
+    "timeSpan_formatRagged": "セル数が異なる行が {count} 行あります",
+    "nav_guide": "ガイド",
+    "nav_feedback": "ご意見",
+    "nav_admin": "運営",
+    "nav_label": "メインメニュー"
 }
