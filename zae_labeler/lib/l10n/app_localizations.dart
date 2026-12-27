@@ -7417,6 +7417,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Agent suggestions ({count} waiting)'**
   String agentProposal_title(Object count);
+
+  /// No description provided for @timeSpan_formatColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Using the {column} column of {total}'**
+  String timeSpan_formatColumn(String column, int total);
+
+  /// No description provided for @timeSpan_columnNth.
+  ///
+  /// In en, this message translates to:
+  /// **'#{n}'**
+  String timeSpan_columnNth(int n);
+
+  /// No description provided for @timeSpan_formatIndex.
+  ///
+  /// In en, this message translates to:
+  /// **'a time or index column was skipped'**
+  String get timeSpan_formatIndex;
+
+  /// No description provided for @timeSpan_formatSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} empty or non-numeric cells skipped'**
+  String timeSpan_formatSkipped(int count);
+
+  /// No description provided for @timeSpan_formatRagged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows have a different number of cells'**
+  String timeSpan_formatRagged(int count);
 }
 
 class _AppLocalizationsDelegate

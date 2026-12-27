@@ -4213,4 +4213,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String agentProposal_title(Object count) {
     return '电脑智能体的建议(待处理 $count 个)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return '共 $total 列，只显示 $column 列';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '第 $n';
+  }
+
+  @override
+  String get timeSpan_formatIndex => '已跳过看似时间或序号的列';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '已跳过 $count 个空白或非数字单元格';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return '有 $count 行的单元格数量不同';
+  }
 }

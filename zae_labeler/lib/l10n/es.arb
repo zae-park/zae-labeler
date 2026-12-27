@@ -1217,5 +1217,10 @@
     "feedback_guestNote": "Puedes enviarlo sin iniciar sesión. Las respuestas aparecen en «Mis comentarios» de Mi página en este dispositivo.",
     "feedback_report": "Informar",
     "feedback_errorText": "Esto falló: {message}",
-    "agentProposal_title": "Sugerencias del agente ({count} pendientes)"
+    "agentProposal_title": "Sugerencias del agente ({count} pendientes)",
+    "timeSpan_formatColumn": "Se usa la columna {column} de {total}",
+    "timeSpan_columnNth": "n.º {n}",
+    "timeSpan_formatIndex": "se omitió una columna de tiempo o índice",
+    "timeSpan_formatSkipped": "se omitieron {count} celdas vacías o no numéricas",
+    "timeSpan_formatRagged": "{count} filas tienen otro número de celdas"
 }

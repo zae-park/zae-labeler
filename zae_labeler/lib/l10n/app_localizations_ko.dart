@@ -4278,4 +4278,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String agentProposal_title(Object count) {
     return 'PC 에이전트의 제안 ($count개 기다림)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return '열 $total개 중 $column 열만 그립니다';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '$n번째';
+  }
+
+  @override
+  String get timeSpan_formatIndex => '시간·번호로 보이는 열은 건너뛰었습니다';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '비어 있거나 숫자가 아닌 칸 $count개를 건너뛰었습니다';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return '칸 수가 다른 줄이 $count개 있습니다';
+  }
 }

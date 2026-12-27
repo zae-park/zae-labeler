@@ -4302,4 +4302,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String agentProposal_title(Object count) {
     return 'PCエージェントの提案(待機中 $count件)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return '$total 列のうち $column 列だけを表示します';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '$n 番目の';
+  }
+
+  @override
+  String get timeSpan_formatIndex => '時刻・番号らしき列は飛ばしました';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '空または数値でないセル $count 個を飛ばしました';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return 'セル数が異なる行が $count 行あります';
+  }
 }

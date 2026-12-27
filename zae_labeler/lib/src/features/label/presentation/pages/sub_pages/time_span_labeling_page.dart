@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/models/data/series_report.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../../application/view_models/time_span_labeling_view_model.dart';
@@ -108,6 +109,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
             style: muted,
             textAlign: wide ? TextAlign.start : TextAlign.center,
           ),
+        if (vm.seriesReport case final r? when r.hasNotice) _FormatNotice(report: r, wide: wide),
         if (wide) ...[const SizedBox(height: 16), Text(l.timeSpan_count(spans.length), style: theme.textTheme.titleSmall), _spanList(context, vm)],
         const SizedBox(height: 8),
         tools,
@@ -462,6 +464,45 @@ class TimeSpanChartState extends State<TimeSpanChart> {
 }
 
 /// 확대했을 때 보이는 전체 그래프 띠. 보이는 범위를 상자로 표시하고, 누르거나 끌면 그 위치로 옮깁니다.
+/// CSV 형식 알림: 어느 열을 그렸는지, 건너뛴 칸·칸 수가 다른 줄.
+class _FormatNotice extends StatelessWidget {
+  final SeriesReport report;
+  final bool wide;
+  const _FormatNotice({required this.report, required this.wide});
+
+  static String text(AppLocalizations l, SeriesReport r) {
+    final parts = <String>[
+      if (r.columns > 1 && r.usedColumn != null)
+        l.timeSpan_formatColumn((r.usedColumnName?.isNotEmpty ?? false) ? "'${r.usedColumnName}'" : l.timeSpan_columnNth(r.usedColumn! + 1), r.columns),
+      if (r.skippedIndexColumn != null) l.timeSpan_formatIndex,
+      if (r.skippedCells > 0) l.timeSpan_formatSkipped(r.skippedCells),
+      if (r.raggedRows > 0) l.timeSpan_formatRagged(r.raggedRows),
+    ];
+    return parts.join(' · ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.tertiary;
+    return Padding(
+      key: const Key('series-format-notice'),
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(Icons.info_outline_rounded, size: 16, color: color),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(text(context.l10n, report), style: theme.textTheme.bodySmall?.copyWith(color: color)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Overview extends StatelessWidget {
   final double height;
   final String label;
@@ -524,6 +565,18 @@ class _Overview extends StatelessWidget {
       );
     },
   );
+}
+
+final _rangeCache = Expando<(double, double)>('seriesRange');
+
+(double, double) _rangeOf(List<double> series) {
+  var lo = double.infinity, hi = -double.infinity;
+  for (final v in series) {
+    if (!v.isFinite) continue;
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  return (lo, hi);
 }
 
 class _SeriesPainter extends CustomPainter {
@@ -612,13 +665,9 @@ class _SeriesPainter extends CustomPainter {
       canvas.drawRect(Rect.fromLTRB(x(a), 0, x(b), size.height), Paint()..color = dragColor.withValues(alpha: 0.3));
     }
 
-    // 값 범위: 확대해도 세로 축은 전체 시계열 기준(위아래가 흔들리지 않게)
-    var lo = double.infinity, hi = -double.infinity;
-    for (final v in series) {
-      if (!v.isFinite) continue;
-      lo = math.min(lo, v);
-      hi = math.max(hi, v);
-    }
+    // 값 범위: 확대해도 세로 축은 전체 시계열 기준(위아래가 흔들리지 않게).
+    // 끌기·확대 때마다 전체를 다시 훑지 않도록 시계열마다 한 번만 셉니다.
+    var (lo, hi) = _rangeCache[series] ??= _rangeOf(series);
     if (!lo.isFinite) return;
     if (hi == lo) {
       hi += 1;
