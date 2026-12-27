@@ -1228,5 +1228,6 @@
     "feedback_importFormatText": "이 형식의 예측 결과도 가져오고 싶어요: ",
     "feedback_wantMode": "원하는 라벨링이 없나요?",
     "feedback_labelingModeText": "이런 라벨링도 하고 싶어요: ",
-    "askAi_actRequest": "기능 요청 보내기"
+    "askAi_actRequest": "기능 요청 보내기",
+    "agentProposal_title": "PC 에이전트의 제안 ({count}개 기다림)"
 }

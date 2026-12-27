@@ -1210,5 +1210,6 @@
     "feedback_importFormatText": "मैं इस फ़ॉर्मैट के अनुमान इम्पोर्ट करना चाहता/चाहती हूँ: ",
     "feedback_wantMode": "आपकी ज़रूरत की लेबलिंग नहीं दिख रही?",
     "feedback_labelingModeText": "मैं इस तरह की लेबलिंग करना चाहता/चाहती हूँ: ",
-    "askAi_actRequest": "सुविधा अनुरोध भेजें"
+    "askAi_actRequest": "सुविधा अनुरोध भेजें",
+    "agentProposal_title": "एजेंट के सुझाव ({count} बाकी)"
 }

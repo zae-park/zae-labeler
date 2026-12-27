@@ -5,6 +5,7 @@ activity -> project
 activity -> review
 admin -> cloud
 agent -> activity
+agent -> cloud
 agent -> datasource
 agent -> label
 agent -> project

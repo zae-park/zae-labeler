@@ -1,6 +1,6 @@
 ---
 name: zae-labeler
-description: Label data in the zae-labeler web app and answer questions about its projects through its MCP tools (list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, how_to, set_label, set_labels). Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler, or asks about a project's progress, quality or next steps.
+description: Label data in the zae-labeler web app and answer questions about its projects through its MCP tools (list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, how_to, set_label, set_labels, propose_action, proposal_status). Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler, or asks about a project's progress, quality or next steps.
 ---
 
 # Labeling data in zae-labeler
@@ -58,6 +58,10 @@ When the user asks how a project is going, what to do next, which classes are sh
 - `list_items` with a `filter` (for example `"disputed"`, `"needs_fix"`, `"not_reviewed"`) and/or `class` to list the items behind a number.
 
 Answer in the user's language. Lead with the answer in one or two sentences, then the few numbers that support it, then up to three concrete next steps (which filter to open, which class needs more examples). Explain numbers in plain words: say "3 of 4 checks agreed" rather than only "0.75", and explain kappa with its meaning. Use member names as the tools give them and do not guess who someone is.
+
+## Proposing review decisions
+
+You save labels yourself, but review decisions belong to a person. To mark items as approved, send them back as "needs fix" with a note, clear review marks, open an item on the user's screen, or file a feature request for something the app cannot do, call `propose_action`. zae-labeler shows a card and nothing changes until the user presses Run. Tell the user in one line what the card will do, then check `proposal_status` before saying it is done. Only propose approving items you have reason to trust, and say so if unsure. Never put personal data in a feature request.
 
 ## Reviewing disputes
 

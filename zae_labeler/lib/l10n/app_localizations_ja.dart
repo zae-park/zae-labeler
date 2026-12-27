@@ -4277,4 +4277,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get askAi_actRequest => '機能リクエストを送る';
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'PCエージェントの提案(待機中 $count件)';
+  }
 }
