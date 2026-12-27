@@ -707,6 +707,32 @@ List<String> generateSite(Directory root, Directory out) {
   return written;
 }
 
+/// 앱 안 "AI에게 묻기"·PC 에이전트의 사용법 검색(how_to)용 자료: 페이지를 단락 단위로 펼칩니다.
+/// `dart run tool/gen_how_to.dart`가 assets/help/how_to.json으로 씁니다(테스트가 최신인지 확인).
+String renderHowTo(List<ContentPage> pages) {
+  final docs = <Map<String, String>>[];
+  for (final p in pages) {
+    for (final MapEntry(key: code, value: c) in p.langs.entries) {
+      void add(String heading, String text) {
+        if (text.trim().isEmpty) return;
+        docs.add({'slug': p.slug, 'lang': code, 'url': p.url(code), 'title': c['h1'] as String, 'heading': heading, 'text': text.trim()});
+      }
+
+      add(c['h1'] as String, c['lead'] as String? ?? '');
+      if (c['steps'] case {'h2': final String h, 'list': final List list}) {
+        add(h, [for (final (i, t) in list.cast<String>().indexed) '${i + 1}. $t'].join('\n'));
+      }
+      for (final it in (c['items'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+        add(it['q'] as String, it['a'] as String);
+      }
+      for (final sec in (c['sections'] as List? ?? const []).cast<Map<String, dynamic>>()) {
+        add(sec['h2'] as String, (sec['paragraphs'] as List? ?? const []).cast<String>().join('\n'));
+      }
+    }
+  }
+  return '${const JsonEncoder.withIndent(null).convert({'version': 1, 'docs': docs})}\n';
+}
+
 void main(List<String> args) {
   final root = Directory.current;
   final out = Directory(args.isNotEmpty ? args.first : 'build/web');

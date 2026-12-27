@@ -6,6 +6,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
@@ -17,6 +18,7 @@ import '../../activity/activity.dart';
 import '../../project/project.dart';
 import '../../review/review.dart';
 import '../data/agent_bridge_transport.dart';
+import '../domain/how_to.dart';
 import 'agent_tool_handler.dart';
 
 enum AgentBridgeStatus {
@@ -81,6 +83,9 @@ class AgentBridgeState {
 
 final agentBridgeTransportProvider = Provider<AgentBridgeTransport>((ref) => createAgentBridgeTransport());
 
+/// 사용법 검색 자료(assets/help/how_to.json). 처음 쓸 때 한 번 읽습니다.
+final howToIndexProvider = FutureProvider<HowToIndex>((ref) async => HowToIndex.fromJson(await rootBundle.loadString('assets/help/how_to.json')));
+
 final agentToolHandlerProvider = Provider<AgentToolHandler>((ref) {
   final transport = ref.watch(agentBridgeTransportProvider);
   return AgentToolHandler(
@@ -91,6 +96,7 @@ final agentToolHandlerProvider = Provider<AgentToolHandler>((ref) {
     markReview: (projectId, marks) => ref.read(projectListProvider.notifier).setReviewMarks(projectId, marks),
     collab: (project, progress) => readCollabReview(ref, project, progress: progress),
     activity: (projectId) async => (await ref.read(activityLogProvider).load(projectId, months: 2)).events,
+    howTo: () => ref.read(howToIndexProvider.future),
     onLabelsChanged: (projectId) {
       // 작업자는 사람이 아니라 연결된 에이전트로 남깁니다.
       ref.read(activityLogProvider).record(projectId, ActivityEvent.create(actor: ActivityActor.agent, type: ActivityType.agentLabeled));

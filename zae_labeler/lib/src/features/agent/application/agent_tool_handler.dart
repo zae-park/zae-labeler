@@ -21,6 +21,7 @@ import '../../label/label.dart';
 import '../../review/review.dart';
 import '../../../core/codec/label_codec.dart';
 import 'agent_insight_tools.dart';
+import '../domain/how_to.dart';
 
 export '../../../core/codec/label_codec.dart' show AgentToolError, agentLabelFormat, agentSupportsMode, LabelCodec;
 
@@ -33,6 +34,9 @@ typedef ReadCollab = CollabReview? Function(Project project, Map<String, bool> p
 
 /// 이 기기에 남은 프로젝트 작업 이력(최신순)
 typedef ReadActivity = Future<List<ActivityEvent>> Function(String projectId);
+
+/// 사용법 글 묶음(assets/help/how_to.json)을 읽습니다.
+typedef LoadHowTo = Future<HowToIndex> Function();
 
 class AgentToolHandler {
   final Future<List<Project>> Function() projects;
@@ -47,6 +51,7 @@ class AgentToolHandler {
   final ReadCollab collab;
   final ReadActivity activity;
   final DateTime Function() now;
+  final LoadHowTo howTo;
 
   /// 한 번에 저장할 수 있는 최대 라벨 수
   static const maxBatch = 200;
@@ -61,10 +66,13 @@ class AgentToolHandler {
     ReadCollab? collab,
     ReadActivity? activity,
     DateTime Function()? now,
-  }) : collab = collab ?? _noCollab,
+    LoadHowTo? howTo,
+  }) : howTo = howTo ?? _noHowTo,
+       collab = collab ?? _noCollab,
        activity = activity ?? _noActivity,
        now = now ?? DateTime.now;
 
+  static Future<HowToIndex> _noHowTo() async => HowToIndex(const []);
   static CollabReview? _noCollab(Project _, Map<String, bool> _) => null;
   static Future<List<ActivityEvent>> _noActivity(String _) async => const [];
 
@@ -78,6 +86,7 @@ class AgentToolHandler {
         'project_status' => _text(await _projectStatus(args)),
         'get_quality' => _text(await _quality(args)),
         'recent_activity' => _text(await _recentActivity(args)),
+        'how_to' => _text(await _howTo(args)),
         'get_item' => await _getItem(args),
         'set_label' => _text(await _setLabels(args, [args], agentName, overwrite: args['overwrite'] == true)),
         'set_labels' => _text(await _setLabels(args, _list(args['labels'], 'labels'), agentName, overwrite: args['overwrite'] == true)),
@@ -104,6 +113,21 @@ class AgentToolHandler {
   };
 
   // ── 도구 ──────────────────────────────────────────────────────────────────
+
+  /// 사용법 검색: 질문과 가장 잘 맞는 사용법 단락(최대 5개)과 원문 주소.
+  Future<Map<String, dynamic>> _howTo(Map<String, dynamic> args) async {
+    final query = _str(args, 'query');
+    final lang = (args['lang'] as String?)?.trim().toLowerCase() ?? 'en';
+    final limit = _int(args['limit'], 3).clamp(1, 5);
+    final index = await howTo();
+    final hits = index.search(query, lang: lang.split(RegExp('[-_]')).first, limit: limit);
+    return {
+      'query': query,
+      'results': [for (final d in hits) d.toJson()],
+      if (hits.isEmpty)
+        'note': 'No matching guide. The FAQ is at https://zae-labeler.web.app/faq/ . Answer only from what you know about this app, or say you are not sure.',
+    };
+  }
 
   Future<List<Map<String, dynamic>>> _listProjects() async {
     final out = <Map<String, dynamic>>[];

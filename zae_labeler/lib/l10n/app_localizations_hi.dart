@@ -3981,7 +3981,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get askAi_intro =>
-      'इस प्रोजेक्ट के बारे में पूछें: प्रगति, किन क्लास में उदाहरण कम हैं, क्या रिव्यू करना है, टीम की गुणवत्ता।';
+      'इस प्रोजेक्ट (प्रगति, कम उदाहरण वाली क्लास, पहले क्या देखें, टीम की गुणवत्ता) या ऐप के इस्तेमाल के बारे में पूछें।';
 
   @override
   String get askAi_privacy =>
@@ -4065,4 +4065,174 @@ class AppLocalizationsHi extends AppLocalizations {
   String askAi_error(String error) {
     return 'जवाब नहीं मिला: $error';
   }
+
+  @override
+  String get driveAuto_switch => 'अपने-आप बैकअप';
+
+  @override
+  String get driveAuto_switchHint =>
+      'Drive कनेक्ट रहने पर नई फ़ाइलें तुरंत अपलोड होती हैं। दूसरे डिवाइस पर खोलने पर गायब फ़ाइलें डाउनलोड करने को कहा जाता है।';
+
+  @override
+  String driveAuto_uploading(int done, int total) {
+    return 'Drive पर अपलोड हो रहा है $done/$total';
+  }
+
+  @override
+  String driveAuto_downloading(int done, int total) {
+    return 'Drive से डाउनलोड हो रहा है $done/$total';
+  }
+
+  @override
+  String get driveAuto_failed => 'Drive सिंक नहीं हो सका।';
+
+  @override
+  String driveAuto_missingHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'इस डिवाइस पर $count फ़ाइलें नहीं हैं।',
+      one: 'इस डिवाइस पर 1 फ़ाइल नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_download => 'Drive से डाउनलोड करें';
+
+  @override
+  String driveAuto_notUploaded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count फ़ाइलें अभी Drive पर नहीं हैं।',
+      one: '1 फ़ाइल अभी Drive पर नहीं है।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get driveAuto_connectUpload => 'कनेक्ट करके अपलोड करें';
+
+  @override
+  String get myPage_title => 'मेरा पेज';
+
+  @override
+  String get myPage_work => 'मेरा काम';
+
+  @override
+  String get myPage_noWork => 'इस डिवाइस पर अभी कोई काम दर्ज नहीं है।';
+
+  @override
+  String get myPage_last7 => 'पिछले 7 दिन';
+
+  @override
+  String get myPage_last30 => 'पिछले 30 दिन';
+
+  @override
+  String get myPage_activeDays => 'काम वाले दिन (30 दिन)';
+
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) {
+    return 'पिछले 30 दिन: लेबल $labels · रिव्यू $reviews · AI और एजेंट $ai';
+  }
+
+  @override
+  String myPage_lastWork(String when) {
+    return 'आख़िरी काम $when';
+  }
+
+  @override
+  String get myPage_workHint =>
+      'इस डिवाइस पर रखे काम के इतिहास से गिना जाता है।';
+
+  @override
+  String get myPage_twoWeeksAgo => '2 हफ़्ते पहले';
+
+  @override
+  String get myPage_today => 'आज';
+
+  @override
+  String myPage_projects(int count) {
+    return 'मेरे प्रोजेक्ट ($count)';
+  }
+
+  @override
+  String get myPage_noProjects => 'अभी कोई प्रोजेक्ट नहीं है।';
+
+  @override
+  String myPage_progress(int done, int total) {
+    return '$done/$total पूरे';
+  }
+
+  @override
+  String get myPage_personal => 'निजी';
+
+  @override
+  String get myPage_shared => 'साझा';
+
+  @override
+  String myPage_myWork(int count) {
+    return 'मेरा काम $count (30 दिन)';
+  }
+
+  @override
+  String get myPage_device => 'यह डिवाइस';
+
+  @override
+  String myPage_deviceCounts(int projects, int items) {
+    return '$projects प्रोजेक्ट · $items आइटम';
+  }
+
+  @override
+  String myPage_storage(String used, String quota) {
+    return 'इस ब्राउज़र में $quota में से $used इस्तेमाल';
+  }
+
+  @override
+  String get myPage_persisted =>
+      'जगह कम होने पर भी ब्राउज़र यह डेटा नहीं मिटाएगा।';
+
+  @override
+  String get myPage_notPersisted =>
+      'जगह कम होने पर ब्राउज़र यह डेटा मिटा सकता है। कॉपी रखने के लिए क्लाउड सिंक चालू करें।';
+
+  @override
+  String get myPage_deviceHint =>
+      'डेटा फ़ाइलें (इमेज, टेक्स्ट आदि) Google Drive में बैकअप न करने पर सिर्फ़ इस डिवाइस पर रहती हैं।';
+
+  @override
+  String get myPage_persist => 'ब्राउज़र से डेटा रखने को कहें';
+
+  @override
+  String get myPage_persistDenied =>
+      'इस बार ब्राउज़र ने अनुमति नहीं दी। ब्राउज़र साइट के इस्तेमाल के आधार पर तय करता है।';
+
+  @override
+  String get clearDevice_title => 'यह डिवाइस खाली करें';
+
+  @override
+  String get clearDevice_confirm =>
+      'पहले सभी बदलाव अपलोड होंगे, फिर इस डिवाइस के प्रोजेक्ट, लेबल और डेटा फ़ाइलें हटाकर प्रोजेक्ट और लेबल क्लाउड से दोबारा लिए जाएँगे। जो डेटा फ़ाइलें Google Drive में नहीं हैं, उन्हें फिर से चुनना होगा।';
+
+  @override
+  String get clearDevice_action => 'खाली करें';
+
+  @override
+  String get clearDevice_done =>
+      'यह डिवाइस खाली करके आपके प्रोजेक्ट दोबारा ले लिए गए।';
+
+  @override
+  String get clearDevice_failed =>
+      'बदलाव अपलोड नहीं हो सके, इसलिए कुछ नहीं हटाया गया।';
+
+  @override
+  String get clearDevice_hint =>
+      'जगह खाली करता है। प्रोजेक्ट और लेबल क्लाउड से वापस आते हैं।';
+
+  @override
+  String get askAi_toolHowTo => 'उपयोग गाइड';
+
+  @override
+  String get askAi_q5 => 'इस प्रोजेक्ट को YOLO में कैसे एक्सपोर्ट करूँ?';
 }

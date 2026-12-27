@@ -103,6 +103,26 @@ Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
   if (context.mounted) Navigator.of(context).pushNamedAndRemoveUntil('/', (_) => false);
 }
 
+/// 로그인한 채로 이 기기를 비웁니다(먼저 모두 올리고, 클라우드에서 다시 받음). 확인을 받습니다.
+Future<void> confirmClearDevice(BuildContext context, WidgetRef ref) async {
+  final l = context.l10n;
+  final ok = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(l.clearDevice_title),
+      content: Text(l.clearDevice_confirm),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
+        FilledButton(key: const Key('clear-device-ok'), onPressed: () => Navigator.pop(c, true), child: Text(l.clearDevice_action)),
+      ],
+    ),
+  );
+  if (ok != true) return;
+  final done = await ref.read(sessionControllerProvider).clearDevice();
+  if (!context.mounted) return;
+  GlobalAlertManager.show(context, done ? l.clearDevice_done : l.clearDevice_failed, type: done ? AlertType.success : AlertType.error);
+}
+
 /// 계정 아바타: 로그인했으면 이름 첫 글자, 아니면 사람 아이콘.
 class AccountAvatar extends StatelessWidget {
   final AuthState auth;
@@ -127,17 +147,20 @@ class AccountAvatar extends StatelessWidget {
   }
 }
 
-enum _AccountAction { signOut, requests, settings, help }
+enum _AccountAction { myPage, signOut, requests, settings, help }
 
 /// 앱바 오른쪽 계정 메뉴: 로그인 상태, 로그인/로그아웃, 설정, 도움말.
 class AccountMenuButton extends ConsumerWidget {
   final VoidCallback onOpenSettings;
   final VoidCallback onShowHelp;
 
+  /// 마이페이지 열기(없으면 메뉴에 넣지 않음)
+  final VoidCallback? onOpenMyPage;
+
   /// 좁은 화면: 로그인 버튼을 아이콘만으로 줄입니다.
   final bool compact;
 
-  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp, this.compact = false});
+  const AccountMenuButton({super.key, required this.onOpenSettings, required this.onShowHelp, this.onOpenMyPage, this.compact = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -155,6 +178,8 @@ class AccountMenuButton extends ConsumerWidget {
       ),
       onSelected: (action) async {
         switch (action) {
+          case _AccountAction.myPage:
+            onOpenMyPage?.call();
           case _AccountAction.signOut:
             await confirmSignOut(context, ref);
           case _AccountAction.requests:
@@ -176,6 +201,12 @@ class AccountMenuButton extends ConsumerWidget {
           ),
         ),
         const PopupMenuDivider(),
+        if (onOpenMyPage != null)
+          PopupMenuItem(
+            key: const Key('account-my-page'),
+            value: _AccountAction.myPage,
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.person_outline_rounded), title: Text(l.myPage_title)),
+          ),
         // 로그인 전에는 앱바의 로그인 버튼을 씁니다.
         if (auth.isSignedIn)
           PopupMenuItem(

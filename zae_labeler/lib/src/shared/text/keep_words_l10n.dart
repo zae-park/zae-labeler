@@ -1914,6 +1914,68 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String askAi_errorRefusal = keepWords(_i.askAi_errorRefusal);
   @override
+  late final String driveAuto_switch = keepWords(_i.driveAuto_switch);
+  @override
+  late final String driveAuto_switchHint = keepWords(_i.driveAuto_switchHint);
+  @override
+  late final String driveAuto_failed = keepWords(_i.driveAuto_failed);
+  @override
+  late final String driveAuto_download = keepWords(_i.driveAuto_download);
+  @override
+  late final String driveAuto_connectUpload = keepWords(_i.driveAuto_connectUpload);
+  @override
+  late final String myPage_title = keepWords(_i.myPage_title);
+  @override
+  late final String myPage_work = keepWords(_i.myPage_work);
+  @override
+  late final String myPage_noWork = keepWords(_i.myPage_noWork);
+  @override
+  late final String myPage_last7 = keepWords(_i.myPage_last7);
+  @override
+  late final String myPage_last30 = keepWords(_i.myPage_last30);
+  @override
+  late final String myPage_activeDays = keepWords(_i.myPage_activeDays);
+  @override
+  late final String myPage_workHint = keepWords(_i.myPage_workHint);
+  @override
+  late final String myPage_twoWeeksAgo = keepWords(_i.myPage_twoWeeksAgo);
+  @override
+  late final String myPage_today = keepWords(_i.myPage_today);
+  @override
+  late final String myPage_noProjects = keepWords(_i.myPage_noProjects);
+  @override
+  late final String myPage_personal = keepWords(_i.myPage_personal);
+  @override
+  late final String myPage_shared = keepWords(_i.myPage_shared);
+  @override
+  late final String myPage_device = keepWords(_i.myPage_device);
+  @override
+  late final String myPage_persisted = keepWords(_i.myPage_persisted);
+  @override
+  late final String myPage_notPersisted = keepWords(_i.myPage_notPersisted);
+  @override
+  late final String myPage_deviceHint = keepWords(_i.myPage_deviceHint);
+  @override
+  late final String myPage_persist = keepWords(_i.myPage_persist);
+  @override
+  late final String myPage_persistDenied = keepWords(_i.myPage_persistDenied);
+  @override
+  late final String clearDevice_title = keepWords(_i.clearDevice_title);
+  @override
+  late final String clearDevice_confirm = keepWords(_i.clearDevice_confirm);
+  @override
+  late final String clearDevice_action = keepWords(_i.clearDevice_action);
+  @override
+  late final String clearDevice_done = keepWords(_i.clearDevice_done);
+  @override
+  late final String clearDevice_failed = keepWords(_i.clearDevice_failed);
+  @override
+  late final String clearDevice_hint = keepWords(_i.clearDevice_hint);
+  @override
+  late final String askAi_toolHowTo = keepWords(_i.askAi_toolHowTo);
+  @override
+  late final String askAi_q5 = keepWords(_i.askAi_q5);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2235,6 +2297,28 @@ class KeepWordsLocalizations extends AppLocalizations {
   String askAi_usedTools(String tools) => keepWords(_i.askAi_usedTools(tools));
   @override
   String askAi_error(String error) => keepWords(_i.askAi_error(error));
+  @override
+  String driveAuto_uploading(int done, int total) => keepWords(_i.driveAuto_uploading(done, total));
+  @override
+  String driveAuto_downloading(int done, int total) => keepWords(_i.driveAuto_downloading(done, total));
+  @override
+  String driveAuto_missingHere(int count) => keepWords(_i.driveAuto_missingHere(count));
+  @override
+  String driveAuto_notUploaded(int count) => keepWords(_i.driveAuto_notUploaded(count));
+  @override
+  String myPage_breakdown(int labels, int reviews, int ai) => keepWords(_i.myPage_breakdown(labels, reviews, ai));
+  @override
+  String myPage_lastWork(String when) => keepWords(_i.myPage_lastWork(when));
+  @override
+  String myPage_projects(int count) => keepWords(_i.myPage_projects(count));
+  @override
+  String myPage_progress(int done, int total) => keepWords(_i.myPage_progress(done, total));
+  @override
+  String myPage_myWork(int count) => keepWords(_i.myPage_myWork(count));
+  @override
+  String myPage_deviceCounts(int projects, int items) => keepWords(_i.myPage_deviceCounts(projects, items));
+  @override
+  String myPage_storage(String used, String quota) => keepWords(_i.myPage_storage(used, quota));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

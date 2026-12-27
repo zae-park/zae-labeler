@@ -1,6 +1,6 @@
 ---
 name: zae-labeler
-description: Label data in the zae-labeler web app and answer questions about its projects through its MCP tools (list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, set_label, set_labels). Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler, or asks about a project's progress, quality or next steps.
+description: Label data in the zae-labeler web app and answer questions about its projects through its MCP tools (list_projects, get_project, list_items, get_item, project_status, get_quality, recent_activity, how_to, set_label, set_labels). Use when the user asks to label, annotate, pre-label or fix labels in zae-labeler, or asks about a project's progress, quality or next steps.
 ---
 
 # Labeling data in zae-labeler
@@ -54,6 +54,7 @@ When the user asks how a project is going, what to do next, which classes are sh
 - `project_status`: progress, review state, items per class (`unused_classes`, `rare_classes`), AI draft acceptance, team disputes, changes in the last 7 days and `next_steps`.
 - `get_quality` (team projects): per member labels, approval rate, disputes and agreement; double-labeling agreement and Cohen's kappa.
 - `recent_activity`: changes by day, person and kind.
+- `how_to`: search the app's user guide (FAQ, labeling modes, team labeling, export formats). Use it for "how do I…" questions and link the page it returns.
 - `list_items` with a `filter` (for example `"disputed"`, `"needs_fix"`, `"not_reviewed"`) and/or `class` to list the items behind a number.
 
 Answer in the user's language. Lead with the answer in one or two sentences, then the few numbers that support it, then up to three concrete next steps (which filter to open, which class needs more examples). Explain numbers in plain words: say "3 of 4 checks agreed" rather than only "0.75", and explain kappa with its meaning. Use member names as the tools give them and do not guess who someone is.

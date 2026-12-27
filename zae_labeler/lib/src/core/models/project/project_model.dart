@@ -32,6 +32,9 @@ class Project {
   /// 공동 작업 항목 배정 대상 멤버 uid(순서 있음). 비어 있으면 배정하지 않습니다.
   final List<String> assignees;
 
+  /// 개인 프로젝트 데이터 파일을 내 Google Drive에 자동 보관합니다(웹). 다른 기기에서 열면 받으라고 안내합니다.
+  final bool driveBackup;
+
   const Project({
     required this.id,
     required this.name,
@@ -43,6 +46,7 @@ class Project {
     this.review = ProjectReview.empty,
     this.doubleCheck = 0,
     this.assignees = const [],
+    this.driveBackup = false,
   });
 
   static int _hash(String s) {
@@ -89,6 +93,7 @@ class Project {
     ProjectReview? review,
     int? doubleCheck,
     List<String>? assignees,
+    bool? driveBackup,
   }) {
     return Project(
       id: id ?? this.id,
@@ -101,6 +106,7 @@ class Project {
       review: review ?? this.review,
       doubleCheck: doubleCheck ?? this.doubleCheck,
       assignees: assignees ?? this.assignees,
+      driveBackup: driveBackup ?? this.driveBackup,
     );
   }
 
@@ -139,6 +145,7 @@ class Project {
         ],
         _ => const [],
       },
+      driveBackup: json['drive_backup'] == true,
     );
   }
 
@@ -153,6 +160,7 @@ class Project {
       if (tags.isNotEmpty) 'tags': tags,
       'dataInfos': dataInfos.map((e) => e.toJson()).toList(),
       if (!review.isEmpty) 'review': review.toJson(),
+      if (driveBackup) 'drive_backup': true,
       if (doubleCheck > 0 || assignees.isNotEmpty) 'qa': {if (doubleCheck > 0) 'double_check': doubleCheck, if (assignees.isNotEmpty) 'assign': assignees},
     };
 

@@ -6629,7 +6629,7 @@ abstract class AppLocalizations {
   /// No description provided for @askAi_intro.
   ///
   /// In en, this message translates to:
-  /// **'Ask about this project: progress, classes that need more examples, what to review, team quality.'**
+  /// **'Ask about this project (progress, classes that need more examples, what to review, team quality) or how to do something in the app.'**
   String get askAi_intro;
 
   /// No description provided for @askAi_privacy.
@@ -6775,6 +6775,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No answer: {error}'**
   String askAi_error(String error);
+
+  /// No description provided for @driveAuto_switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up automatically'**
+  String get driveAuto_switch;
+
+  /// No description provided for @driveAuto_switchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'New files go to Drive while it\'s connected. Other devices offer to download what they\'re missing.'**
+  String get driveAuto_switchHint;
+
+  /// No description provided for @driveAuto_uploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading to Drive {done}/{total}'**
+  String driveAuto_uploading(int done, int total);
+
+  /// No description provided for @driveAuto_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading from Drive {done}/{total}'**
+  String driveAuto_downloading(int done, int total);
+
+  /// No description provided for @driveAuto_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Drive sync failed.'**
+  String get driveAuto_failed;
+
+  /// No description provided for @driveAuto_missingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file isn\'t on this device.} other{{count} files aren\'t on this device.}}'**
+  String driveAuto_missingHere(int count);
+
+  /// No description provided for @driveAuto_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download from Drive'**
+  String get driveAuto_download;
+
+  /// No description provided for @driveAuto_notUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 file isn\'t in Drive yet.} other{{count} files aren\'t in Drive yet.}}'**
+  String driveAuto_notUploaded(int count);
+
+  /// No description provided for @driveAuto_connectUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect and upload'**
+  String get driveAuto_connectUpload;
+
+  /// No description provided for @myPage_title.
+  ///
+  /// In en, this message translates to:
+  /// **'My page'**
+  String get myPage_title;
+
+  /// No description provided for @myPage_work.
+  ///
+  /// In en, this message translates to:
+  /// **'My work'**
+  String get myPage_work;
+
+  /// No description provided for @myPage_noWork.
+  ///
+  /// In en, this message translates to:
+  /// **'No work recorded on this device yet.'**
+  String get myPage_noWork;
+
+  /// No description provided for @myPage_last7.
+  ///
+  /// In en, this message translates to:
+  /// **'last 7 days'**
+  String get myPage_last7;
+
+  /// No description provided for @myPage_last30.
+  ///
+  /// In en, this message translates to:
+  /// **'last 30 days'**
+  String get myPage_last30;
+
+  /// No description provided for @myPage_activeDays.
+  ///
+  /// In en, this message translates to:
+  /// **'active days (30 days)'**
+  String get myPage_activeDays;
+
+  /// No description provided for @myPage_breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Last 30 days: labels {labels} · reviews {reviews} · AI and agent {ai}'**
+  String myPage_breakdown(int labels, int reviews, int ai);
+
+  /// No description provided for @myPage_lastWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Last worked {when}'**
+  String myPage_lastWork(String when);
+
+  /// No description provided for @myPage_workHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted from the work history kept on this device.'**
+  String get myPage_workHint;
+
+  /// No description provided for @myPage_twoWeeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'2 weeks ago'**
+  String get myPage_twoWeeksAgo;
+
+  /// No description provided for @myPage_today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get myPage_today;
+
+  /// No description provided for @myPage_projects.
+  ///
+  /// In en, this message translates to:
+  /// **'My projects ({count})'**
+  String myPage_projects(int count);
+
+  /// No description provided for @myPage_noProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'No projects yet.'**
+  String get myPage_noProjects;
+
+  /// No description provided for @myPage_progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done}/{total} done'**
+  String myPage_progress(int done, int total);
+
+  /// No description provided for @myPage_personal.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal'**
+  String get myPage_personal;
+
+  /// No description provided for @myPage_shared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared'**
+  String get myPage_shared;
+
+  /// No description provided for @myPage_myWork.
+  ///
+  /// In en, this message translates to:
+  /// **'my work {count} (30 days)'**
+  String myPage_myWork(int count);
+
+  /// No description provided for @myPage_device.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get myPage_device;
+
+  /// No description provided for @myPage_deviceCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{projects} projects · {items} items'**
+  String myPage_deviceCounts(int projects, int items);
+
+  /// No description provided for @myPage_storage.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} used of {quota} available in this browser'**
+  String myPage_storage(String used, String quota);
+
+  /// No description provided for @myPage_persisted.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser keeps this data even when space runs low.'**
+  String get myPage_persisted;
+
+  /// No description provided for @myPage_notPersisted.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser may delete this data when space runs low. Turn on cloud sync to keep a copy.'**
+  String get myPage_notPersisted;
+
+  /// No description provided for @myPage_deviceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.'**
+  String get myPage_deviceHint;
+
+  /// No description provided for @myPage_persist.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the browser to keep this data'**
+  String get myPage_persist;
+
+  /// No description provided for @myPage_persistDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The browser didn\'t allow it this time. It decides based on how often you use the site.'**
+  String get myPage_persistDenied;
+
+  /// No description provided for @clearDevice_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this device'**
+  String get clearDevice_title;
+
+  /// No description provided for @clearDevice_confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'First upload all changes, then remove this device\'s projects, labels and data files and download projects and labels again from the cloud. Data files not backed up to Google Drive will need to be picked again.'**
+  String get clearDevice_confirm;
+
+  /// No description provided for @clearDevice_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get clearDevice_action;
+
+  /// No description provided for @clearDevice_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Cleared this device and downloaded your projects again.'**
+  String get clearDevice_done;
+
+  /// No description provided for @clearDevice_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t upload your changes, so nothing was cleared.'**
+  String get clearDevice_failed;
+
+  /// No description provided for @clearDevice_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Frees space. Projects and labels come back from the cloud.'**
+  String get clearDevice_hint;
+
+  /// No description provided for @askAi_toolHowTo.
+  ///
+  /// In en, this message translates to:
+  /// **'user guide'**
+  String get askAi_toolHowTo;
+
+  /// No description provided for @askAi_q5.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I export this project as YOLO?'**
+  String get askAi_q5;
 }
 
 class _AppLocalizationsDelegate

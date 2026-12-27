@@ -2274,7 +2274,7 @@
     "guide_cb4_b": "When two people label the same item differently it goes to “Awaiting review”. The owner or a reviewer picks which one to keep on the review screen.",
     "guide_sampleProject": "Road objects",
     "askAi_title": "Ask AI",
-    "askAi_intro": "Ask about this project: progress, classes that need more examples, what to review, team quality.",
+    "askAi_intro": "Ask about this project (progress, classes that need more examples, what to review, team quality) or how to do something in the app.",
     "askAi_privacy": "Project name, classes, counts, file names and labels are sent from this device to Anthropic. Your data files are not sent. Usage is billed to the key's account.",
     "askAi_hint": "Ask a question",
     "askAi_send": "Send",
@@ -2319,5 +2319,145 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "driveAuto_switch": "Back up automatically",
+    "driveAuto_switchHint": "New files go to Drive while it's connected. Other devices offer to download what they're missing.",
+    "driveAuto_uploading": "Uploading to Drive {done}/{total}",
+    "@driveAuto_uploading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_downloading": "Downloading from Drive {done}/{total}",
+    "@driveAuto_downloading": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_failed": "Drive sync failed.",
+    "driveAuto_missingHere": "{count, plural, =1{1 file isn't on this device.} other{{count} files aren't on this device.}}",
+    "@driveAuto_missingHere": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_download": "Download from Drive",
+    "driveAuto_notUploaded": "{count, plural, =1{1 file isn't in Drive yet.} other{{count} files aren't in Drive yet.}}",
+    "@driveAuto_notUploaded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "driveAuto_connectUpload": "Connect and upload",
+    "myPage_title": "My page",
+    "myPage_work": "My work",
+    "myPage_noWork": "No work recorded on this device yet.",
+    "myPage_last7": "last 7 days",
+    "myPage_last30": "last 30 days",
+    "myPage_activeDays": "active days (30 days)",
+    "myPage_breakdown": "Last 30 days: labels {labels} · reviews {reviews} · AI and agent {ai}",
+    "@myPage_breakdown": {
+        "placeholders": {
+            "labels": {
+                "type": "int"
+            },
+            "reviews": {
+                "type": "int"
+            },
+            "ai": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_lastWork": "Last worked {when}",
+    "@myPage_lastWork": {
+        "placeholders": {
+            "when": {
+                "type": "String"
+            }
+        }
+    },
+    "myPage_workHint": "Counted from the work history kept on this device.",
+    "myPage_twoWeeksAgo": "2 weeks ago",
+    "myPage_today": "Today",
+    "myPage_projects": "My projects ({count})",
+    "@myPage_projects": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_noProjects": "No projects yet.",
+    "myPage_progress": "{done}/{total} done",
+    "@myPage_progress": {
+        "placeholders": {
+            "done": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_personal": "Personal",
+    "myPage_shared": "Shared",
+    "myPage_myWork": "my work {count} (30 days)",
+    "@myPage_myWork": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_device": "This device",
+    "myPage_deviceCounts": "{projects} projects · {items} items",
+    "@myPage_deviceCounts": {
+        "placeholders": {
+            "projects": {
+                "type": "int"
+            },
+            "items": {
+                "type": "int"
+            }
+        }
+    },
+    "myPage_storage": "{used} used of {quota} available in this browser",
+    "@myPage_storage": {
+        "placeholders": {
+            "used": {
+                "type": "String"
+            },
+            "quota": {
+                "type": "String"
+            }
+        }
+    },
+    "myPage_persisted": "The browser keeps this data even when space runs low.",
+    "myPage_notPersisted": "The browser may delete this data when space runs low. Turn on cloud sync to keep a copy.",
+    "myPage_deviceHint": "Data files (images, text and so on) are kept only on this device unless you back them up to Google Drive.",
+    "myPage_persist": "Ask the browser to keep this data",
+    "myPage_persistDenied": "The browser didn't allow it this time. It decides based on how often you use the site.",
+    "clearDevice_title": "Clear this device",
+    "clearDevice_confirm": "First upload all changes, then remove this device's projects, labels and data files and download projects and labels again from the cloud. Data files not backed up to Google Drive will need to be picked again.",
+    "clearDevice_action": "Clear",
+    "clearDevice_done": "Cleared this device and downloaded your projects again.",
+    "clearDevice_failed": "Couldn't upload your changes, so nothing was cleared.",
+    "clearDevice_hint": "Frees space. Projects and labels come back from the cloud.",
+    "askAi_toolHowTo": "user guide",
+    "askAi_q5": "How do I export this project as YOLO?"
 }

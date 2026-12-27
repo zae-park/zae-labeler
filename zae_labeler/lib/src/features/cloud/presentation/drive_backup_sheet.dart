@@ -10,7 +10,9 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../core/models/project/project_model.dart';
 import '../../datasource/datasource.dart';
+import '../../project/project.dart';
 import '../application/collab_data.dart';
+import '../application/drive_auto_backup.dart';
 import '../data/data_drive.dart';
 
 /// 이 기기에서 Drive 보관을 쓸 수 있는지(웹 + Drive 설정)
@@ -102,11 +104,31 @@ class _DriveBackupSheetState extends ConsumerState<DriveBackupSheet> {
     return context.l10n.collabSetup_downloaded(n);
   });
 
+  /// 최신 프로젝트(자동 보관 스위치를 바꾸면 목록에서 갱신됨)
+  Project get _project => ref.read(projectListProvider).value?.where((p) => p.id == widget.project.id).firstOrNull ?? widget.project;
+
+  /// 자동 보관 켜기·끄기. 켤 때는 연결 팝업이 뜰 수 있어 버튼 처리 안에서 바로 부릅니다.
+  Future<void> _toggleAuto(bool on) => _run(() async {
+    await ref.read(driveAutoBackupProvider.notifier).setEnabled(_project, on);
+    if (on) {
+      final next = await _ctl.driveStatus(_project);
+      if (mounted) {
+        setState(() {
+          _status = next;
+          _email = ref.read(dataDriveProvider).email;
+        });
+      }
+    }
+    return null;
+  });
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final available = ref.watch(driveBackupAvailableProvider);
+    final auto =
+        ref.watch(projectListProvider.select((v) => v.value?.where((p) => p.id == widget.project.id).firstOrNull?.driveBackup)) ?? widget.project.driveBackup;
     final s = _status;
     final a = s?.availability;
     final here = a?.ready ?? 0;
@@ -125,7 +147,17 @@ class _DriveBackupSheetState extends ConsumerState<DriveBackupSheet> {
             Text(widget.project.name, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
             const SizedBox(height: 12),
             Text(l.driveBackup_intro, style: theme.textTheme.bodyMedium),
-            const SizedBox(height: 16),
+            const SizedBox(height: 8),
+            if (available)
+              SwitchListTile(
+                key: const Key('drive-auto-backup'),
+                contentPadding: EdgeInsets.zero,
+                value: auto,
+                title: Text(l.driveAuto_switch),
+                subtitle: Text(l.driveAuto_switchHint),
+                onChanged: _busy ? null : _toggleAuto,
+              ),
+            const SizedBox(height: 8),
             if (!available)
               Text(l.driveBackup_webOnly, key: const Key('drive-backup-web-only'), style: theme.textTheme.bodyMedium)
             else if (s == null)

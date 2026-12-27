@@ -6,6 +6,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../labeling_mode_registry.dart';
+import '../../../cloud/cloud.dart';
 import '../../application/labeling_providers.dart';
 import '../widgets/dispute_banner.dart';
 import '../widgets/folder_permission_gate.dart';
@@ -66,7 +67,13 @@ class _LabelingBodyState extends ConsumerState<_LabelingBody> {
               child: Center(
                 child: ConstrainedBox(
                   constraints: const BoxConstraints(maxWidth: 560),
-                  child: DisputeBanner(vm: vm),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      DriveSyncBanner(project: project, currentItemId: () => vm.currentItemId, onDownloaded: vm.reloadFiles),
+                      DisputeBanner(vm: vm),
+                    ],
+                  ),
                 ),
               ),
             ),
