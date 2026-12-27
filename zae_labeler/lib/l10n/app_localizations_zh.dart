@@ -4050,4 +4050,63 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get feedback_desktopDriveText => '希望桌面应用也能把数据文件保存到 Google Drive。';
+
+  @override
+  String askAi_actApprove(Object count) {
+    return '将 $count 个项目标为已确认';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return '将 $count 个项目退回为需修改';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return '清除 $count 个项目的检查标记';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return '在标注界面打开:$name';
+  }
+
+  @override
+  String get askAi_actAutoLabel => '为未标注的项目打开 AI 自动标注';
+
+  @override
+  String askAi_actNote(Object note) {
+    return '备注:$note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return '等另外 $count 个';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '有 $count 个被排除(不存在、尚未标注或已标记)。';
+  }
+
+  @override
+  String get askAi_actRun => '执行';
+
+  @override
+  String get askAi_actOpenButton => '打开';
+
+  @override
+  String get askAi_actDismiss => '不用了';
+
+  @override
+  String get askAi_actDone => '已完成。';
+
+  @override
+  String get askAi_actDismissed => '未执行。';
+
+  @override
+  String get askAi_actFailed => '执行失败。请在检查与统计页面重试。';
+
+  @override
+  String get askAi_toolPropose => '建议';
 }

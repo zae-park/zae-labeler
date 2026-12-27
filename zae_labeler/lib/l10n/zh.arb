@@ -1170,5 +1170,20 @@
     "feedback_none": "还没有收到意见。",
     "feedback_adminSection": "意见与功能请求",
     "feedback_wantDesktopDrive": "桌面应用也想用",
-    "feedback_desktopDriveText": "希望桌面应用也能把数据文件保存到 Google Drive。"
+    "feedback_desktopDriveText": "希望桌面应用也能把数据文件保存到 Google Drive。",
+    "askAi_actApprove": "将 {count} 个项目标为已确认",
+    "askAi_actNeedsFix": "将 {count} 个项目退回为需修改",
+    "askAi_actClear": "清除 {count} 个项目的检查标记",
+    "askAi_actOpen": "在标注界面打开:{name}",
+    "askAi_actAutoLabel": "为未标注的项目打开 AI 自动标注",
+    "askAi_actNote": "备注:{note}",
+    "askAi_actMore": "等另外 {count} 个",
+    "askAi_actSkipped": "有 {count} 个被排除(不存在、尚未标注或已标记)。",
+    "askAi_actRun": "执行",
+    "askAi_actOpenButton": "打开",
+    "askAi_actDismiss": "不用了",
+    "askAi_actDone": "已完成。",
+    "askAi_actDismissed": "未执行。",
+    "askAi_actFailed": "执行失败。请在检查与统计页面重试。",
+    "askAi_toolPropose": "建议"
 }

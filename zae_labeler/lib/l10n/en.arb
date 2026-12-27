@@ -2477,5 +2477,55 @@
     "feedback_none": "No messages yet.",
     "feedback_adminSection": "Feedback and requests",
     "feedback_wantDesktopDrive": "I want this in the desktop app too",
-    "feedback_desktopDriveText": "I'd like to keep data files in Google Drive from the desktop app."
+    "feedback_desktopDriveText": "I'd like to keep data files in Google Drive from the desktop app.",
+    "askAi_actApprove": "Mark {count} items as approved",
+    "@askAi_actApprove": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actNeedsFix": "Send {count} items back as needs fix",
+    "@askAi_actNeedsFix": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actClear": "Clear review marks on {count} items",
+    "@askAi_actClear": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actOpen": "Open on the labeling screen: {name}",
+    "@askAi_actOpen": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "askAi_actAutoLabel": "Open AI auto-labeling for unlabeled items",
+    "askAi_actNote": "Note: {note}",
+    "@askAi_actNote": {
+        "placeholders": {
+            "note": {}
+        }
+    },
+    "askAi_actMore": "and {count} more",
+    "@askAi_actMore": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actSkipped": "{count} items were left out (not found, no label yet, or already marked).",
+    "@askAi_actSkipped": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actRun": "Run",
+    "askAi_actOpenButton": "Open",
+    "askAi_actDismiss": "Not now",
+    "askAi_actDone": "Done.",
+    "askAi_actDismissed": "Not run.",
+    "askAi_actFailed": "Couldn't run it. Try again from the Review & stats page.",
+    "askAi_toolPropose": "suggestion"
 }

@@ -1170,5 +1170,20 @@
     "feedback_none": "まだ届いたご意見はありません。",
     "feedback_adminSection": "ご意見・機能リクエスト",
     "feedback_wantDesktopDrive": "デスクトップアプリでも使いたい",
-    "feedback_desktopDriveText": "デスクトップアプリでもデータファイルを Google Drive に保管したいです。"
+    "feedback_desktopDriveText": "デスクトップアプリでもデータファイルを Google Drive に保管したいです。",
+    "askAi_actApprove": "{count}件を確認済みにする",
+    "askAi_actNeedsFix": "{count}件を要修正で差し戻す",
+    "askAi_actClear": "{count}件の確認マークを消す",
+    "askAi_actOpen": "ラベリング画面で開く: {name}",
+    "askAi_actAutoLabel": "ラベルのない項目に AI 自動ラベリングを開く",
+    "askAi_actNote": "メモ: {note}",
+    "askAi_actMore": "ほか{count}件",
+    "askAi_actSkipped": "{count}件は除きました(見つからない、まだラベルがない、すでにマーク済み)。",
+    "askAi_actRun": "実行",
+    "askAi_actOpenButton": "開く",
+    "askAi_actDismiss": "やめる",
+    "askAi_actDone": "完了しました。",
+    "askAi_actDismissed": "実行しませんでした。",
+    "askAi_actFailed": "実行できませんでした。確認・統計画面からもう一度お試しください。",
+    "askAi_toolPropose": "提案"
 }

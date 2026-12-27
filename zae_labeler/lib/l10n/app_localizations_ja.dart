@@ -4139,4 +4139,63 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get feedback_desktopDriveText =>
       'デスクトップアプリでもデータファイルを Google Drive に保管したいです。';
+
+  @override
+  String askAi_actApprove(Object count) {
+    return '$count件を確認済みにする';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return '$count件を要修正で差し戻す';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return '$count件の確認マークを消す';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return 'ラベリング画面で開く: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel => 'ラベルのない項目に AI 自動ラベリングを開く';
+
+  @override
+  String askAi_actNote(Object note) {
+    return 'メモ: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return 'ほか$count件';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '$count件は除きました(見つからない、まだラベルがない、すでにマーク済み)。';
+  }
+
+  @override
+  String get askAi_actRun => '実行';
+
+  @override
+  String get askAi_actOpenButton => '開く';
+
+  @override
+  String get askAi_actDismiss => 'やめる';
+
+  @override
+  String get askAi_actDone => '完了しました。';
+
+  @override
+  String get askAi_actDismissed => '実行しませんでした。';
+
+  @override
+  String get askAi_actFailed => '実行できませんでした。確認・統計画面からもう一度お試しください。';
+
+  @override
+  String get askAi_toolPropose => '提案';
 }
