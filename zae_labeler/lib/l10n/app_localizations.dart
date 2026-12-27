@@ -7136,6 +7136,96 @@ abstract class AppLocalizations {
   /// **'I\'d like to keep data files in Google Drive from the desktop app.'**
   String get feedback_desktopDriveText;
 
+  /// No description provided for @askAi_actApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {count} items as approved'**
+  String askAi_actApprove(Object count);
+
+  /// No description provided for @askAi_actNeedsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {count} items back as needs fix'**
+  String askAi_actNeedsFix(Object count);
+
+  /// No description provided for @askAi_actClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear review marks on {count} items'**
+  String askAi_actClear(Object count);
+
+  /// No description provided for @askAi_actOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on the labeling screen: {name}'**
+  String askAi_actOpen(Object name);
+
+  /// No description provided for @askAi_actAutoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI auto-labeling for unlabeled items'**
+  String get askAi_actAutoLabel;
+
+  /// No description provided for @askAi_actNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String askAi_actNote(Object note);
+
+  /// No description provided for @askAi_actMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String askAi_actMore(Object count);
+
+  /// No description provided for @askAi_actSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items were left out (not found, no label yet, or already marked).'**
+  String askAi_actSkipped(Object count);
+
+  /// No description provided for @askAi_actRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get askAi_actRun;
+
+  /// No description provided for @askAi_actOpenButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get askAi_actOpenButton;
+
+  /// No description provided for @askAi_actDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get askAi_actDismiss;
+
+  /// No description provided for @askAi_actDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get askAi_actDone;
+
+  /// No description provided for @askAi_actDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not run.'**
+  String get askAi_actDismissed;
+
+  /// No description provided for @askAi_actFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t run it. Try again from the Review & stats page.'**
+  String get askAi_actFailed;
+
+  /// No description provided for @askAi_toolPropose.
+  ///
+  /// In en, this message translates to:
+  /// **'suggestion'**
+  String get askAi_toolPropose;
+
   /// No description provided for @projectTile_askAiHint.
   ///
   /// In en, this message translates to:

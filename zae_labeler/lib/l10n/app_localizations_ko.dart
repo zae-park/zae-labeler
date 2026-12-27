@@ -4116,5 +4116,64 @@ class AppLocalizationsKo extends AppLocalizations {
       '데스크톱 앱에서도 데이터 파일을 Google Drive에 보관하고 싶어요.';
 
   @override
+  String askAi_actApprove(Object count) {
+    return '$count개 항목을 확인으로 표시';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return '$count개 항목을 수정 필요로 돌려보내기';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return '$count개 항목의 검수 표시 지우기';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return '라벨링 화면에서 열기: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel => '라벨이 없는 항목에 AI 자동 라벨링 열기';
+
+  @override
+  String askAi_actNote(Object note) {
+    return '메모: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return '외 $count개';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '$count개는 뺐어요(없는 항목, 아직 라벨 없음, 이미 표시됨).';
+  }
+
+  @override
+  String get askAi_actRun => '실행';
+
+  @override
+  String get askAi_actOpenButton => '열기';
+
+  @override
+  String get askAi_actDismiss => '안 함';
+
+  @override
+  String get askAi_actDone => '완료했어요.';
+
+  @override
+  String get askAi_actDismissed => '실행하지 않았어요.';
+
+  @override
+  String get askAi_actFailed => '실행하지 못했어요. 검수·통계 화면에서 다시 해 주세요.';
+
+  @override
+  String get askAi_toolPropose => '제안';
+
+  @override
   String get projectTile_askAiHint => '진행·품질·사용법을 물어봐요';
 }

@@ -4298,5 +4298,65 @@ class AppLocalizationsEn extends AppLocalizations {
       'I\'d like to keep data files in Google Drive from the desktop app.';
 
   @override
+  String askAi_actApprove(Object count) {
+    return 'Mark $count items as approved';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return 'Send $count items back as needs fix';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return 'Clear review marks on $count items';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return 'Open on the labeling screen: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel => 'Open AI auto-labeling for unlabeled items';
+
+  @override
+  String askAi_actNote(Object note) {
+    return 'Note: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return 'and $count more';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '$count items were left out (not found, no label yet, or already marked).';
+  }
+
+  @override
+  String get askAi_actRun => 'Run';
+
+  @override
+  String get askAi_actOpenButton => 'Open';
+
+  @override
+  String get askAi_actDismiss => 'Not now';
+
+  @override
+  String get askAi_actDone => 'Done.';
+
+  @override
+  String get askAi_actDismissed => 'Not run.';
+
+  @override
+  String get askAi_actFailed =>
+      'Couldn\'t run it. Try again from the Review & stats page.';
+
+  @override
+  String get askAi_toolPropose => 'suggestion';
+
+  @override
   String get projectTile_askAiHint => 'Progress, quality and how-to questions';
 }

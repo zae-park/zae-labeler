@@ -4298,6 +4298,67 @@ class AppLocalizationsHi extends AppLocalizations {
       'मैं डेस्कटॉप ऐप से भी डेटा फ़ाइलें Google Drive में रखना चाहता हूँ।';
 
   @override
+  String askAi_actApprove(Object count) {
+    return '$count आइटम को स्वीकृत चिह्नित करें';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return '$count आइटम को सुधार ज़रूरी के रूप में लौटाएँ';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return '$count आइटम के समीक्षा चिह्न हटाएँ';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return 'लेबलिंग स्क्रीन पर खोलें: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel =>
+      'बिना लेबल वाले आइटम के लिए AI ऑटो-लेबलिंग खोलें';
+
+  @override
+  String askAi_actNote(Object note) {
+    return 'नोट: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return 'और $count';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '$count आइटम छोड़ दिए गए (नहीं मिले, अभी लेबल नहीं, या पहले से चिह्नित)।';
+  }
+
+  @override
+  String get askAi_actRun => 'चलाएँ';
+
+  @override
+  String get askAi_actOpenButton => 'खोलें';
+
+  @override
+  String get askAi_actDismiss => 'अभी नहीं';
+
+  @override
+  String get askAi_actDone => 'हो गया।';
+
+  @override
+  String get askAi_actDismissed => 'नहीं चलाया।';
+
+  @override
+  String get askAi_actFailed =>
+      'नहीं चल सका। समीक्षा और आँकड़े पेज से फिर कोशिश करें।';
+
+  @override
+  String get askAi_toolPropose => 'सुझाव';
+
+  @override
   String get projectTile_askAiHint =>
       'प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें';
 }

@@ -4343,5 +4343,66 @@ class AppLocalizationsEs extends AppLocalizations {
       'Me gustaría guardar los archivos de datos en Google Drive desde la app de escritorio.';
 
   @override
+  String askAi_actApprove(Object count) {
+    return 'Marcar $count elementos como aprobados';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return 'Devolver $count elementos como «necesita corrección»';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return 'Quitar las marcas de revisión de $count elementos';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return 'Abrir en la pantalla de etiquetado: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel =>
+      'Abrir el etiquetado automático con IA para los elementos sin etiqueta';
+
+  @override
+  String askAi_actNote(Object note) {
+    return 'Nota: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return 'y $count más';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return 'Se dejaron fuera $count elementos (no existen, aún sin etiqueta o ya marcados).';
+  }
+
+  @override
+  String get askAi_actRun => 'Ejecutar';
+
+  @override
+  String get askAi_actOpenButton => 'Abrir';
+
+  @override
+  String get askAi_actDismiss => 'Ahora no';
+
+  @override
+  String get askAi_actDone => 'Hecho.';
+
+  @override
+  String get askAi_actDismissed => 'No se ejecutó.';
+
+  @override
+  String get askAi_actFailed =>
+      'No se pudo ejecutar. Inténtalo desde la página Revisión y estadísticas.';
+
+  @override
+  String get askAi_toolPropose => 'sugerencia';
+
+  @override
   String get projectTile_askAiHint => 'Pregunta por avance, calidad y uso';
 }

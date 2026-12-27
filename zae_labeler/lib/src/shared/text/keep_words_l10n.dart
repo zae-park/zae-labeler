@@ -2012,6 +2012,22 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String feedback_desktopDriveText = keepWords(_i.feedback_desktopDriveText);
   @override
+  late final String askAi_actAutoLabel = keepWords(_i.askAi_actAutoLabel);
+  @override
+  late final String askAi_actRun = keepWords(_i.askAi_actRun);
+  @override
+  late final String askAi_actOpenButton = keepWords(_i.askAi_actOpenButton);
+  @override
+  late final String askAi_actDismiss = keepWords(_i.askAi_actDismiss);
+  @override
+  late final String askAi_actDone = keepWords(_i.askAi_actDone);
+  @override
+  late final String askAi_actDismissed = keepWords(_i.askAi_actDismissed);
+  @override
+  late final String askAi_actFailed = keepWords(_i.askAi_actFailed);
+  @override
+  late final String askAi_toolPropose = keepWords(_i.askAi_toolPropose);
+  @override
   late final String projectTile_askAiHint = keepWords(_i.projectTile_askAiHint);
   @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
@@ -2357,6 +2373,20 @@ class KeepWordsLocalizations extends AppLocalizations {
   String myPage_deviceCounts(int projects, int items) => keepWords(_i.myPage_deviceCounts(projects, items));
   @override
   String myPage_storage(String used, String quota) => keepWords(_i.myPage_storage(used, quota));
+  @override
+  String askAi_actApprove(Object count) => keepWords(_i.askAi_actApprove(count));
+  @override
+  String askAi_actNeedsFix(Object count) => keepWords(_i.askAi_actNeedsFix(count));
+  @override
+  String askAi_actClear(Object count) => keepWords(_i.askAi_actClear(count));
+  @override
+  String askAi_actOpen(Object name) => keepWords(_i.askAi_actOpen(name));
+  @override
+  String askAi_actNote(Object note) => keepWords(_i.askAi_actNote(note));
+  @override
+  String askAi_actMore(Object count) => keepWords(_i.askAi_actMore(count));
+  @override
+  String askAi_actSkipped(Object count) => keepWords(_i.askAi_actSkipped(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {
