@@ -1210,5 +1210,6 @@
     "feedback_importFormatText": "Me gustaría importar predicciones en este formato: ",
     "feedback_wantMode": "¿No ves el etiquetado que necesitas?",
     "feedback_labelingModeText": "Me gustaría hacer este tipo de etiquetado: ",
-    "askAi_actRequest": "Enviar una solicitud de función"
+    "askAi_actRequest": "Enviar una solicitud de función",
+    "agentProposal_title": "Sugerencias del agente ({count} pendientes)"
 }

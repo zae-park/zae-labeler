@@ -16,7 +16,7 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
-import 'package:zae_labeler/src/features/autolabel/application/ask_ai_actions.dart';
+import 'package:zae_labeler/src/features/review/domain/ai_action.dart';
 import 'package:zae_labeler/src/features/autolabel/application/ask_ai_provider.dart';
 import 'package:zae_labeler/src/features/autolabel/application/auto_label_provider.dart';
 import 'package:zae_labeler/src/features/autolabel/data/claude_chat.dart';

@@ -38,6 +38,15 @@ typedef ReadActivity = Future<List<ActivityEvent>> Function(String projectId);
 /// 사용법 글 묶음(assets/help/how_to.json)을 읽습니다.
 typedef LoadHowTo = Future<HowToIndex> Function();
 
+/// 제안 카드를 화면에 띄웁니다([AgentProposals]). id 하나를 받아 씁니다.
+abstract class ProposalSink {
+  int nextId();
+  void add(Project project, AiAction action, String agentName);
+
+  /// 제안의 지금 상태(없으면 null)
+  AiActionState? stateOf(int id);
+}
+
 class AgentToolHandler {
   final Future<List<Project>> Function() projects;
   final LabelUseCases labels;
@@ -52,6 +61,7 @@ class AgentToolHandler {
   final ReadActivity activity;
   final DateTime Function() now;
   final LoadHowTo howTo;
+  final ProposalSink? proposals;
 
   /// 한 번에 저장할 수 있는 최대 라벨 수
   static const maxBatch = 200;
@@ -67,6 +77,7 @@ class AgentToolHandler {
     ReadActivity? activity,
     DateTime Function()? now,
     LoadHowTo? howTo,
+    this.proposals,
   }) : howTo = howTo ?? _noHowTo,
        collab = collab ?? _noCollab,
        activity = activity ?? _noActivity,
@@ -90,6 +101,8 @@ class AgentToolHandler {
         'get_item' => await _getItem(args),
         'set_label' => _text(await _setLabels(args, [args], agentName, overwrite: args['overwrite'] == true)),
         'set_labels' => _text(await _setLabels(args, _list(args['labels'], 'labels'), agentName, overwrite: args['overwrite'] == true)),
+        'propose_action' => _text(await _propose(args, agentName)),
+        'proposal_status' => _text(_proposalStatus(args)),
         _ => throw AgentToolError('Unknown tool: $tool'),
       };
     } on AgentToolError catch (e) {
@@ -97,6 +110,54 @@ class AgentToolHandler {
     } catch (e) {
       return error('zae-labeler failed: $e');
     }
+  }
+
+  /// 사용자가 앱에서 눌러야 실행되는 제안(검수 표시·항목 열기·기능 요청). 바로 바꾸지 않습니다.
+  Future<Map<String, dynamic>> _propose(Map<String, dynamic> args, String agentName) async {
+    final sink = proposals;
+    if (sink == null) throw const AgentToolError('Proposals are not available in this app version.');
+    if (args['kind'] == 'auto_label') throw const AgentToolError('auto_label is for the in-app assistant. Label the items yourself with set_labels.');
+    final p = await _project(args);
+    final stats = computeProjectStats(p, await labels.loadAll(p.id));
+    final AiAction a;
+    try {
+      a = parseAiAction(sink.nextId(), args, p, stats, canAutoLabel: false);
+    } on AiActionError catch (e) {
+      throw AgentToolError(e.message);
+    }
+    sink.add(p, a, agentName);
+    return {
+      'proposal_id': a.id,
+      'shown_to_user': true,
+      'done': false,
+      if (a.itemIds.isNotEmpty) 'items': a.itemIds.length,
+      if (a.skipped > 0) 'skipped': a.skipped,
+      'note': 'The user sees a card in zae-labeler and must press Run. Nothing has changed yet. Check with proposal_status.',
+    };
+  }
+
+  Map<String, dynamic> _proposalStatus(Map<String, dynamic> args) {
+    final sink = proposals;
+    if (sink == null) throw const AgentToolError('Proposals are not available in this app version.');
+    final ids = [
+      for (final v in _list(args['proposal_ids'], 'proposal_ids'))
+        if (v is num) v.toInt(),
+    ];
+    return {
+      'proposals': [
+        for (final id in ids)
+          {
+            'proposal_id': id,
+            'state': switch (sink.stateOf(id)) {
+              AiActionState.pending => 'waiting_for_user',
+              AiActionState.done => 'done',
+              AiActionState.dismissed => 'declined_by_user',
+              AiActionState.failed => 'failed',
+              null => 'unknown',
+            },
+          },
+      ],
+    };
   }
 
   static Map<String, dynamic> error(String message) => {

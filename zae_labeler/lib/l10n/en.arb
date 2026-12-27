@@ -2562,5 +2562,11 @@
     "feedback_importFormatText": "I'd like to import predictions in this format: ",
     "feedback_wantMode": "Don't see the labeling you need?",
     "feedback_labelingModeText": "I'd like to do this kind of labeling: ",
-    "askAi_actRequest": "Send a feature request"
+    "askAi_actRequest": "Send a feature request",
+    "agentProposal_title": "Agent suggestions ({count} waiting)",
+    "@agentProposal_title": {
+        "placeholders": {
+            "count": {}
+        }
+    }
 }

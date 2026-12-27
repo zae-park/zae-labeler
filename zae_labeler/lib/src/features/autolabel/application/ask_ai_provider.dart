@@ -12,7 +12,6 @@ import '../data/claude_chat.dart';
 import '../data/claude_labeler.dart' show ClaudeError, ClaudeErrorKind, autoLabelSupportsMode;
 import '../../label/label.dart';
 import '../../review/review.dart';
-import 'ask_ai_actions.dart';
 import 'auto_label_provider.dart';
 
 @immutable

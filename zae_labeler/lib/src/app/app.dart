@@ -17,6 +17,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'app_router.dart';
 import 'bootstrap.dart';
 import '../core/di/providers.dart';
+import '../features/agent/agent.dart' show AgentProposalHost;
 import '../features/agent/application/agent_bridge_provider.dart';
 import '../features/auth/application/auth_provider.dart';
 import '../features/locale/application/locale_provider.dart';
@@ -77,6 +78,9 @@ class _ZaeLabelerState extends State<ZaeLabeler> {
   }
 }
 
+/// 화면 어디서든(예: PC 에이전트 제안 카드) 화면을 열 때 씁니다.
+final _navigatorKey = GlobalKey<NavigatorState>();
+
 class _App extends ConsumerWidget {
   const _App();
 
@@ -100,7 +104,12 @@ class _App extends ConsumerWidget {
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),
       themeMode: themeMode,
-      builder: (context, child) => FontWarmup(child: DevBuildBadge(child: child ?? const SizedBox.shrink())),
+      navigatorKey: _navigatorKey,
+      builder: (context, child) => FontWarmup(
+        child: DevBuildBadge(
+          child: AgentProposalHost(navigatorKey: _navigatorKey, child: child ?? const SizedBox.shrink()),
+        ),
+      ),
 
       // 🌐 로케일
       locale: locale,

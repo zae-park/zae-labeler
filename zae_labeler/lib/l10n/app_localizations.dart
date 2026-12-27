@@ -7375,6 +7375,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Send a feature request'**
   String get askAi_actRequest;
+
+  /// No description provided for @agentProposal_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent suggestions ({count} waiting)'**
+  String agentProposal_title(Object count);
 }
 
 class _AppLocalizationsDelegate

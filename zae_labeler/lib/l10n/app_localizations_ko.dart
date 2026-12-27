@@ -4252,4 +4252,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get askAi_actRequest => '기능 요청 보내기';
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'PC 에이전트의 제안 ($count개 기다림)';
+  }
 }

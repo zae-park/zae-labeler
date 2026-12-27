@@ -19,6 +19,7 @@ import '../../project/project.dart';
 import '../../review/review.dart';
 import '../data/agent_bridge_transport.dart';
 import '../domain/how_to.dart';
+import 'agent_proposals.dart';
 import 'agent_tool_handler.dart';
 
 enum AgentBridgeStatus {
@@ -97,6 +98,7 @@ final agentToolHandlerProvider = Provider<AgentToolHandler>((ref) {
     collab: (project, progress) => readCollabReview(ref, project, progress: progress),
     activity: (projectId) async => (await ref.read(activityLogProvider).load(projectId, months: 2)).events,
     howTo: () => ref.read(howToIndexProvider.future),
+    proposals: AgentProposalSink(ref),
     onLabelsChanged: (projectId) {
       // 작업자는 사람이 아니라 연결된 에이전트로 남깁니다.
       ref.read(activityLogProvider).record(projectId, ActivityEvent.create(actor: ActivityActor.agent, type: ActivityType.agentLabeled));

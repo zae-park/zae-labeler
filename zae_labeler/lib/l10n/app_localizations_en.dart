@@ -4441,4 +4441,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get askAi_actRequest => 'Send a feature request';
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'Agent suggestions ($count waiting)';
+  }
 }

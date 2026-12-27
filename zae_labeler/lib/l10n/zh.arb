@@ -1210,5 +1210,6 @@
     "feedback_importFormatText": "我想导入这种格式的预测结果:",
     "feedback_wantMode": "没有你需要的标注方式?",
     "feedback_labelingModeText": "我想做这种标注:",
-    "askAi_actRequest": "发送功能请求"
+    "askAi_actRequest": "发送功能请求",
+    "agentProposal_title": "电脑智能体的建议(待处理 {count} 个)"
 }

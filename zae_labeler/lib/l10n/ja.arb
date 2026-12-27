@@ -1210,5 +1210,6 @@
     "feedback_importFormatText": "この形式の予測結果も取り込みたい: ",
     "feedback_wantMode": "ほしいラベリングがありませんか?",
     "feedback_labelingModeText": "こんなラベリングもしたい: ",
-    "askAi_actRequest": "機能リクエストを送る"
+    "askAi_actRequest": "機能リクエストを送る",
+    "agentProposal_title": "PCエージェントの提案(待機中 {count}件)"
 }

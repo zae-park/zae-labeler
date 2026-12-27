@@ -1,11 +1,11 @@
-// lib/src/features/autolabel/application/ask_ai_actions.dart
+// lib/src/features/review/domain/ai_action.dart
 //
-// AI 4단계: "AI에게 묻기"가 제안하고, 사용자가 카드의 버튼을 눌러야 실행되는 동작.
+// AI가 제안하고, 사용자가 카드의 버튼을 눌러야 실행되는 동작(앱 안 "AI에게 묻기"와 PC 에이전트가 함께 씀).
 // AI는 아무것도 직접 바꾸지 못합니다. propose_action 도구는 제안 카드만 만듭니다.
 import 'package:flutter/foundation.dart';
 
 import '../../../core/models/project/project_model.dart';
-import '../../review/review.dart';
+import 'project_stats.dart';
 
 enum AiActionKind {
   /// 검수 확인(승인) 표시

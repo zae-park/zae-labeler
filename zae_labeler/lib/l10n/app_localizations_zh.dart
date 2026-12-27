@@ -4188,4 +4188,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get askAi_actRequest => '发送功能请求';
+
+  @override
+  String agentProposal_title(Object count) {
+    return '电脑智能体的建议(待处理 $count 个)';
+  }
 }

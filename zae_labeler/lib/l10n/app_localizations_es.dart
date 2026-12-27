@@ -4487,4 +4487,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get askAi_actRequest => 'Enviar una solicitud de función';
+
+  @override
+  String agentProposal_title(Object count) {
+    return 'Sugerencias del agente ($count pendientes)';
+  }
 }
