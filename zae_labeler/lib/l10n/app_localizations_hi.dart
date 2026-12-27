@@ -4235,4 +4235,8 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get askAi_q5 => 'इस प्रोजेक्ट को YOLO में कैसे एक्सपोर्ट करूँ?';
+
+  @override
+  String get projectTile_askAiHint =>
+      'प्रगति, गुणवत्ता और इस्तेमाल के बारे में पूछें';
 }

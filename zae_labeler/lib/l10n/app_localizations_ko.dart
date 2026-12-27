@@ -4057,4 +4057,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get askAi_q5 => '이 프로젝트를 YOLO로 내보내려면 어떻게 해?';
+
+  @override
+  String get projectTile_askAiHint => '진행·품질·사용법을 물어봐요';
 }

@@ -7027,6 +7027,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How do I export this project as YOLO?'**
   String get askAi_q5;
+
+  /// No description provided for @projectTile_askAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress, quality and how-to questions'**
+  String get projectTile_askAiHint;
 }
 
 class _AppLocalizationsDelegate

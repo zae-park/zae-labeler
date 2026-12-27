@@ -1152,5 +1152,6 @@
     "clearDevice_failed": "未能上传更改,因此没有删除任何内容。",
     "clearDevice_hint": "释放空间。项目和标签会从云端重新下载。",
     "askAi_toolHowTo": "使用指南",
-    "askAi_q5": "怎样把这个项目导出为 YOLO?"
+    "askAi_q5": "怎样把这个项目导出为 YOLO?",
+    "projectTile_askAiHint": "询问进度、质量和用法"
 }

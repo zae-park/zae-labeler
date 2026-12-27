@@ -1152,5 +1152,6 @@
     "clearDevice_failed": "No se pudieron subir los cambios, así que no se borró nada.",
     "clearDevice_hint": "Libera espacio. Los proyectos y etiquetas vuelven desde la nube.",
     "askAi_toolHowTo": "guía de uso",
-    "askAi_q5": "¿Cómo exporto este proyecto a YOLO?"
+    "askAi_q5": "¿Cómo exporto este proyecto a YOLO?",
+    "projectTile_askAiHint": "Pregunta por avance, calidad y uso"
 }
