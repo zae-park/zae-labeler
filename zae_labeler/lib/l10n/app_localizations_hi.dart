@@ -492,7 +492,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      'लॉगिन करके प्रोजेक्ट और लेबल सभी डिवाइस पर सिंक करें। डेटा फ़ाइलें हर डिवाइस पर ही रहती हैं।';
+      'लॉगिन करें और अपने प्रोजेक्ट व लेबल किसी भी डिवाइस पर जारी रखें।\nडेटा फ़ाइलें हर डिवाइस पर अलग रहती हैं।';
 
   @override
   String get account_signIn => 'लॉगिन';
@@ -3328,8 +3328,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splash_or => 'या';
 
   @override
-  String get splash_subline =>
-      'छवियाँ, टाइम सीरीज़ और JSON — आपका डेटा आपके डिवाइस पर ही रहता है।';
+  String get splash_subline => 'आपका डेटा कभी आपके डिवाइस से बाहर नहीं जाता।';
 
   @override
   String get splash_featPolygon => 'आकार की रूपरेखा';
@@ -3338,7 +3337,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splash_featKeypoint => 'बिंदु लगाएँ (लैंडमार्क)';
 
   @override
-  String get splash_featTimeseries => 'ग्राफ़ पर दायरे चिह्नित करें';
+  String get splash_featTimeseries => 'ग्राफ़ और टेक्स्ट में रेंज चिह्नित करें';
 
   @override
   String get splash_featCollab => 'साथ मिलकर लेबल करें';
@@ -3347,7 +3346,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splash_featReview => 'समीक्षा और तुलना';
 
   @override
-  String get splash_featExport => 'COCO/YOLO फ़ॉर्मैट समर्थन';
+  String get splash_featExport => 'COCO और YOLO में एक्सपोर्ट';
 
   @override
   String get common_clear => 'साफ़ करें';

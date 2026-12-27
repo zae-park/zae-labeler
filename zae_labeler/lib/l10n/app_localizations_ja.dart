@@ -484,7 +484,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      'ログインすると、プロジェクトとラベルを端末間で同期できます。データファイルは各端末に残ります。';
+      'ログインすると、プロジェクトとラベルを別の端末でも続けて作業できます。\nデータファイルは端末ごとに保存されます。';
 
   @override
   String get account_signIn => 'ログイン';
@@ -603,7 +603,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_continueGuest => 'ログインせずに続ける';
 
   @override
-  String get splash_guestInfo => 'ログインしない場合、プロジェクトとラベルはこのブラウザにのみ保存されます。';
+  String get splash_guestInfo => 'ログインしない場合、プロジェクトとラベルはこのブラウザだけに保存されます。';
 
   @override
   String splash_conflict(String email) {
@@ -3213,7 +3213,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_or => 'または';
 
   @override
-  String get splash_subline => '画像、時系列、JSON — データは端末の中にとどまります。';
+  String get splash_subline => 'データはサーバーにアップロードされず、端末の中だけに保存されます。';
 
   @override
   String get splash_featPolygon => '形を囲む';
@@ -3222,7 +3222,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_featKeypoint => '点を打つ（ランドマーク）';
 
   @override
-  String get splash_featTimeseries => 'グラフで範囲を指定';
+  String get splash_featTimeseries => 'グラフ・テキストの区間指定';
 
   @override
   String get splash_featCollab => 'みんなでラベリング';
@@ -3231,7 +3231,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_featReview => 'レビューと比較';
 
   @override
-  String get splash_featExport => 'COCO/YOLO 形式に対応';
+  String get splash_featExport => 'COCO・YOLO で書き出し';
 
   @override
   String get common_clear => 'クリア';

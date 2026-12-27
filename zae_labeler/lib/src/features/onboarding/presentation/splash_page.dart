@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../core/di/providers.dart';
+import '../../../shared/ui/widgets/balanced_text.dart';
 import '../../../shared/ui/widgets/brand_icons.dart';
 import '../../../shared/ui/widgets/zae_logo.dart';
 import '../../auth/auth.dart';
@@ -92,7 +93,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                 style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 4),
-              Text(
+              BalancedText(
                 l.splash_subline,
                 textAlign: align,
                 style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurfaceVariant),
@@ -210,7 +211,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               child: Icon(Icons.sync_rounded, size: 15, color: scheme.onSurfaceVariant),
             ),
             const SizedBox(width: 6),
-            Expanded(child: Text(l.account_syncInfo, style: note)),
+            Expanded(child: BalancedText(l.account_syncInfo, style: note)),
           ],
         ),
         Padding(
@@ -236,7 +237,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           ),
         ),
         const SizedBox(height: 10),
-        Text(l.splash_guestInfo, textAlign: TextAlign.center, style: note),
+        BalancedText(l.splash_guestInfo, textAlign: TextAlign.center, style: note),
       ],
     );
   }

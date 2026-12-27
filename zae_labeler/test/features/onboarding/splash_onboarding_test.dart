@@ -67,16 +67,16 @@ void main() {
     testWidgets('좁은 화면에서는 기능 알약 일부만 보이고 +N으로 펼친다', (tester) async {
       await pump(tester, const SplashScreen(), size: const Size(390, 1400));
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('COCO/YOLO format support'), findsNothing);
+      expect(find.text('Export to COCO & YOLO'), findsNothing);
       await tester.tap(find.text('5'));
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('COCO/YOLO format support'), findsOneWidget);
+      expect(find.text('Export to COCO & YOLO'), findsOneWidget);
     });
 
     testWidgets('넓은 화면에서는 기능 알약이 모두 보인다', (tester) async {
       await pump(tester, const SplashScreen());
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('COCO/YOLO format support'), findsOneWidget);
+      expect(find.text('Export to COCO & YOLO'), findsOneWidget);
     });
 
     testWidgets('로그인 없이 시작: 앱 안에서 목록으로 가고 선택을 기억한다', (tester) async {

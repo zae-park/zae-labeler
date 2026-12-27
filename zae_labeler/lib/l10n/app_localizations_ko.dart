@@ -483,7 +483,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      '로그인하면 프로젝트와 라벨이 기기 간 동기화됩니다. 데이터 파일은 각 기기에만 보관됩니다.';
+      '로그인하면 프로젝트와 라벨을 여러 기기에서 이어서 작업할 수 있습니다.\n데이터 파일은 기기마다 따로 보관됩니다.';
 
   @override
   String get account_signIn => '로그인';
@@ -604,7 +604,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splash_continueGuest => '로그인 없이 시작';
 
   @override
-  String get splash_guestInfo => '로그인하지 않으면 프로젝트와 라벨이 이 브라우저에만 저장됩니다.';
+  String get splash_guestInfo => '로그인하지 않으면 프로젝트와 라벨은 이 브라우저에만 저장됩니다.';
 
   @override
   String splash_conflict(String email) {
@@ -3199,16 +3199,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splash_or => '또는';
 
   @override
-  String get splash_subline => '이미지·시계열·JSON 데이터는 내 기기에만 저장돼요.';
+  String get splash_subline => '데이터는 서버에 올리지 않고 내 기기에만 저장됩니다.';
 
   @override
   String get splash_featPolygon => '윤곽선 따기';
 
   @override
-  String get splash_featKeypoint => '점 찍기 (랜드마크)';
+  String get splash_featKeypoint => '점 찍기(랜드마크)';
 
   @override
-  String get splash_featTimeseries => '그래프 구간 표시';
+  String get splash_featTimeseries => '그래프·텍스트 구간 표시';
 
   @override
   String get splash_featCollab => '함께 라벨링';
@@ -3217,7 +3217,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splash_featReview => '검수·결과 비교';
 
   @override
-  String get splash_featExport => 'COCO/YOLO 포맷 지원';
+  String get splash_featExport => 'COCO·YOLO로 내보내기';
 
   @override
   String get common_clear => '지우기';

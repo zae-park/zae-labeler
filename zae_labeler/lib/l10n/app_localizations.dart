@@ -1001,7 +1001,7 @@ abstract class AppLocalizations {
   /// No description provided for @account_syncInfo.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to sync projects and labels across devices. Data files stay on each device.'**
+  /// **'Sign in to continue your projects and labels on any device.\nData files stay on each device.'**
   String get account_syncInfo;
 
   /// No description provided for @account_signIn.
@@ -1229,7 +1229,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_guestInfo.
   ///
   /// In en, this message translates to:
-  /// **'Without signing in, projects and labels are saved in this browser only.'**
+  /// **'Without signing in, projects and labels are saved only in this browser.'**
   String get splash_guestInfo;
 
   /// No description provided for @splash_conflict.
@@ -5603,7 +5603,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_subline.
   ///
   /// In en, this message translates to:
-  /// **'Images, time series and JSON — your data stays on your device.'**
+  /// **'Your data never leaves your device.'**
   String get splash_subline;
 
   /// No description provided for @splash_featPolygon.
@@ -5621,7 +5621,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featTimeseries.
   ///
   /// In en, this message translates to:
-  /// **'Mark ranges on graphs'**
+  /// **'Mark ranges in graphs & text'**
   String get splash_featTimeseries;
 
   /// No description provided for @splash_featCollab.
@@ -5639,7 +5639,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featExport.
   ///
   /// In en, this message translates to:
-  /// **'COCO/YOLO format support'**
+  /// **'Export to COCO & YOLO'**
   String get splash_featExport;
 
   /// No description provided for @common_clear.
