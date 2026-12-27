@@ -142,6 +142,7 @@
     "projectTile_dataCount": "{count} आइटम",
     "projectTile_classCount": "{count} क्लास",
     "projectTile_more": "और विकल्प",
+    "projectTile_files": "एक्सपोर्ट और बैकअप",
     "projectTile_exportHint": "COCO, YOLO और अन्य ट्रेनिंग फ़ॉर्मैट",
     "projectTile_downloadHint": "सेटिंग और लेबल एक फ़ाइल में, दूसरे डिवाइस पर आयात के लिए",
     "projectTile_progress": "{complete} / {total} पूर्ण",

@@ -216,6 +216,7 @@
         }
     },
     "projectTile_more": "More actions",
+    "projectTile_files": "Export & backup",
     "projectTile_exportHint": "COCO, YOLO and other training formats",
     "projectTile_downloadHint": "Settings and labels in one file, to import on another device",
     "projectTile_progress": "{complete} / {total} done",

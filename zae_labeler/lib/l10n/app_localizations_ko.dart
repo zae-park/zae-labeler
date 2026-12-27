@@ -462,6 +462,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_more => '더 보기';
 
   @override
+  String get projectTile_files => '내보내기·백업';
+
+  @override
   String get projectTile_exportHint => 'COCO·YOLO 등 학습용 형식으로 받기';
 
   @override

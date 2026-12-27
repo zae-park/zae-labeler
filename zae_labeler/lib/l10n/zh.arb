@@ -142,6 +142,7 @@
     "projectTile_dataCount": "{count} 项",
     "projectTile_classCount": "{count} 个类别",
     "projectTile_more": "更多操作",
+    "projectTile_files": "导出与备份",
     "projectTile_exportHint": "COCO、YOLO 等训练格式",
     "projectTile_downloadHint": "设置和标注合为一个文件，可在其他设备导入",
     "projectTile_progress": "已完成 {complete} / {total}",

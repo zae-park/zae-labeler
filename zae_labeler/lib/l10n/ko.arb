@@ -150,6 +150,7 @@
     "projectTile_dataCount": "데이터 {count}개",
     "projectTile_classCount": "클래스 {count}개",
     "projectTile_more": "더 보기",
+    "projectTile_files": "내보내기·백업",
     "projectTile_exportHint": "COCO·YOLO 등 학습용 형식으로 받기",
     "projectTile_downloadHint": "설정과 라벨을 담은 파일 (다른 기기에서 가져오기)",
     "projectTile_progress": "{complete} / {total} 완료",

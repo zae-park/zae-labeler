@@ -196,10 +196,16 @@ void main() {
     await tester.tap(find.byKey(const Key('project-more')));
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsOneWidget);
-    for (final a in ['edit', 'collab', 'activity', 'export', 'download', 'delete']) {
+    for (final a in ['edit', 'collab', 'activity', 'askAi', 'files', 'delete']) {
       expect(find.byKey(ValueKey('project-action-$a')), findsOneWidget, reason: a);
     }
+    expect(find.byKey(const ValueKey('project-action-export')), findsNothing, reason: '파일 묶음은 접혀 있음');
     expect(find.text('Share'), findsNothing, reason: '동작하지 않던 공유 항목은 뺌');
+    await tester.tap(find.byKey(const ValueKey('project-action-files')));
+    await tester.pumpAndSettle();
+    expect(find.byType(BottomSheet), findsOneWidget, reason: '묶음은 그 자리에서 펼침');
+    expect(find.byKey(const ValueKey('project-action-export')), findsOneWidget);
+    expect(find.byKey(const ValueKey('project-action-download')), findsOneWidget);
     expect(find.byKey(const ValueKey('project-action-drive')), findsNothing, reason: 'Drive는 웹에서만');
     expect(find.text('COCO, YOLO and other training formats'), findsOneWidget);
 
@@ -217,6 +223,8 @@ void main() {
   testWidgets('웹(Drive 설정됨)에서는 카드 메뉴에 Google Drive 보관이 있고 보관 시트를 연다', (tester) async {
     await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844), drive: true);
     await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('project-action-files')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('project-action-drive')));
     await tester.pumpAndSettle();
@@ -262,6 +270,17 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
     expect(find.text('Edit'), findsOneWidget);
     expect(find.text('Delete'), findsOneWidget);
+    expect(find.text('Export labels'), findsNothing, reason: '파일 항목은 > 묶음 안');
+    await tester.tap(find.text('Export & backup'));
+    await tester.pumpAndSettle();
+    expect(find.text('Edit'), findsNothing, reason: '하위 메뉴로 바뀜');
+    expect(find.text('Export labels'), findsOneWidget);
+    expect(find.text('Download project file'), findsOneWidget);
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('project-more')));
+    await tester.pumpAndSettle();
     await tester.tapAt(const Offset(5, 5));
     await tester.pumpAndSettle();
     expect(find.text('Edit'), findsNothing);

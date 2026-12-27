@@ -21,7 +21,7 @@ import '../../../activity/activity.dart';
 import '../../../cloud/cloud.dart';
 import '../../../auth/auth.dart';
 
-enum _TileAction { edit, collab, activity, askAi, export, download, drive, delete }
+enum _TileAction { edit, collab, activity, askAi, files, export, download, drive, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작합니다.
 /// 아래 줄에 검수·통계와 더 보기 버튼이 있고, 더 보기는 길게 누르기·오른쪽 클릭으로도 열립니다
@@ -316,7 +316,15 @@ class ProjectTile extends ConsumerWidget {
     final shared = ref.read(sharedMetaProvider(project.id));
     final leave = shared != null && shared.roleOf(ref.read(currentUidProvider)) != SharedRole.owner;
     final signedIn = ref.read(authProvider).isSignedIn;
-    // 묶음: 프로젝트 관리 / 파일 / 지우기
+    // 파일 묶음(내보내기·내려받기·Drive)은 한 줄로 접고, 고르면 펼칩니다.
+    final files = <_ActionEntry>[
+      _ActionEntry(_TileAction.export, Icons.file_download_outlined, l.export_title, subtitle: l.projectTile_exportHint),
+      _ActionEntry(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download, subtitle: l.projectTile_downloadHint),
+      // 공동 작업 프로젝트는 공동 작업 시작 준비에서 소유자 Drive로 주고받습니다.
+      if (shared == null && ref.read(driveBackupAvailableProvider))
+        _ActionEntry(_TileAction.drive, Icons.add_to_drive_rounded, l.projectTile_drive, subtitle: l.projectTile_driveHint),
+    ];
+    // 묶음: 프로젝트 관리 / 지우기 (설명 줄은 꼭 필요한 것만)
     final groups = <List<_ActionEntry>>[
       [
         _ActionEntry(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
@@ -327,14 +335,8 @@ class ProjectTile extends ConsumerWidget {
           subtitle: signedIn ? null : l.collab_signInRequired,
         ),
         _ActionEntry(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
-        _ActionEntry(_TileAction.askAi, Icons.forum_outlined, l.askAi_title, subtitle: l.projectTile_askAiHint),
-      ],
-      [
-        _ActionEntry(_TileAction.export, Icons.file_download_outlined, l.export_title, subtitle: l.projectTile_exportHint),
-        _ActionEntry(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download, subtitle: l.projectTile_downloadHint),
-        // 공동 작업 프로젝트는 공동 작업 시작 준비에서 소유자 Drive로 주고받습니다.
-        if (shared == null && ref.read(driveBackupAvailableProvider))
-          _ActionEntry(_TileAction.drive, Icons.add_to_drive_rounded, l.projectTile_drive, subtitle: l.projectTile_driveHint),
+        _ActionEntry(_TileAction.askAi, Icons.forum_outlined, l.askAi_title),
+        _ActionEntry(_TileAction.files, Icons.folder_zip_outlined, l.projectTile_files, children: files),
       ],
       [
         leave
@@ -355,28 +357,35 @@ class ProjectTile extends ConsumerWidget {
     } else {
       final overlay = Overlay.of(context).context.findRenderObject() as RenderBox;
       final p = at ?? overlay.size.center(Offset.zero);
-      picked = await showMenu<_TileAction>(
+      final position = RelativeRect.fromRect(Rect.fromLTWH(p.dx, p.dy, 0, 0), Offset.zero & overlay.size);
+      PopupMenuItem<_TileAction> item(_ActionEntry e) => PopupMenuItem(
+        key: ValueKey('project-action-${e.action.name}'),
+        value: e.action,
+        child: ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: Icon(e.icon, color: e.color),
+          title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
+          subtitle: e.subtitle == null ? null : Text(e.subtitle!),
+          trailing: e.children.isEmpty ? null : const Icon(Icons.chevron_right_rounded),
+        ),
+      );
+      var choice = await showMenu<_TileAction>(
         context: context,
-        position: RelativeRect.fromRect(Rect.fromLTWH(p.dx, p.dy, 0, 0), Offset.zero & overlay.size),
+        position: position,
         items: [
-          for (final (i, g) in groups.indexed) ...[
-            if (i > 0) const PopupMenuDivider(),
-            for (final e in g)
-              PopupMenuItem(
-                value: e.action,
-                child: ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(e.icon, color: e.color),
-                  title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
-                  subtitle: e.subtitle == null ? null : Text(e.subtitle!),
-                ),
-              ),
-          ],
+          for (final (i, g) in groups.indexed) ...[if (i > 0) const PopupMenuDivider(), for (final e in g) item(e)],
         ],
       );
+      // 묶음을 고르면 그 자리에 하위 메뉴를 엽니다.
+      if (choice == _TileAction.files && context.mounted) {
+        choice = await showMenu<_TileAction>(context: context, position: position, items: [for (final e in files) item(e)]);
+      }
+      picked = choice;
     }
     if (picked == null || !context.mounted) return;
     switch (picked) {
+      case _TileAction.files:
+        break; // 하위 메뉴에서 고름
       case _TileAction.edit:
         _openEditPage(context);
       case _TileAction.collab:
@@ -403,14 +412,41 @@ class _ActionEntry {
   final String label;
   final String? subtitle;
   final Color? color;
-  const _ActionEntry(this.action, this.icon, this.label, {this.subtitle, this.color});
+
+  /// 비어 있지 않으면 고를 때 펼치는 하위 항목(오른쪽에 > 표시).
+  final List<_ActionEntry> children;
+  const _ActionEntry(this.action, this.icon, this.label, {this.subtitle, this.color, this.children = const []});
 }
 
 /// 좁은 화면 더 보기 시트: 프로젝트 이름 머리말 + 묶음별 항목.
-class _ActionSheet extends StatelessWidget {
+/// 하위 항목이 있는 줄은 누르면 그 자리에서 펼칩니다.
+class _ActionSheet extends StatefulWidget {
   final Project project;
   final List<List<_ActionEntry>> groups;
   const _ActionSheet({required this.project, required this.groups});
+
+  @override
+  State<_ActionSheet> createState() => _ActionSheetState();
+}
+
+class _ActionSheetState extends State<_ActionSheet> {
+  _TileAction? _open;
+
+  Widget _tile(_ActionEntry e, {double indent = 0}) {
+    final hasChildren = e.children.isNotEmpty;
+    final open = _open == e.action;
+    return ListTile(
+      key: ValueKey('project-action-${e.action.name}'),
+      contentPadding: EdgeInsets.only(left: 20 + indent, right: 20),
+      leading: Icon(e.icon, color: e.color),
+      title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
+      subtitle: e.subtitle == null ? null : Text(e.subtitle!),
+      trailing: hasChildren
+          ? AnimatedRotation(turns: open ? 0.25 : 0, duration: const Duration(milliseconds: 150), child: const Icon(Icons.chevron_right_rounded))
+          : null,
+      onTap: hasChildren ? () => setState(() => _open = open ? null : e.action) : () => Navigator.pop(context, e.action),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -425,11 +461,11 @@ class _ActionSheet extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
             child: Row(
               children: [
-                ModeIconBox(mode: project.mode),
+                ModeIconBox(mode: widget.project.mode),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Text(
-                    project.name,
+                    widget.project.name,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -438,17 +474,13 @@ class _ActionSheet extends StatelessWidget {
               ],
             ),
           ),
-          for (final (i, g) in groups.indexed) ...[
+          for (final (i, g) in widget.groups.indexed) ...[
             if (i > 0) const Divider(indent: 20, endIndent: 20),
-            for (final e in g)
-              ListTile(
-                key: ValueKey('project-action-${e.action.name}'),
-                contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-                leading: Icon(e.icon, color: e.color),
-                title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
-                subtitle: e.subtitle == null ? null : Text(e.subtitle!),
-                onTap: () => Navigator.pop(context, e.action),
-              ),
+            for (final e in g) ...[
+              _tile(e),
+              if (_open == e.action)
+                for (final c in e.children) _tile(c, indent: 24),
+            ],
           ],
         ],
       ),

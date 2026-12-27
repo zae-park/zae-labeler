@@ -463,6 +463,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get projectTile_more => 'その他の操作';
 
   @override
+  String get projectTile_files => '書き出し・バックアップ';
+
+  @override
   String get projectTile_exportHint => 'COCO・YOLOなどの学習用形式';
 
   @override

@@ -142,6 +142,7 @@
     "projectTile_dataCount": "{count} elementos",
     "projectTile_classCount": "{count} clases",
     "projectTile_more": "Más acciones",
+    "projectTile_files": "Exportar y copia de seguridad",
     "projectTile_exportHint": "COCO, YOLO y otros formatos de entrenamiento",
     "projectTile_downloadHint": "Ajustes y etiquetas en un archivo, para importar en otro dispositivo",
     "projectTile_progress": "{complete} / {total} hechos",
