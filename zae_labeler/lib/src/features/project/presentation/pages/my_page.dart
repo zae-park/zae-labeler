@@ -1,7 +1,7 @@
 // lib/src/features/project/presentation/pages/my_page.dart
 //
 // 마이페이지: 계정, 내 작업량, 내 프로젝트, 이 기기 데이터를 한곳에 모읍니다.
-// 작업량은 이 기기에 남은 작업 이력으로 셉니다(서버 읽기 없음).
+// 작업량은 이 기기에 남은 작업 이력으로 셉니다(서버 읽기 없음). "내 의견"만 열 때 서버에서 최대 50건을 읽습니다.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -57,11 +57,22 @@ class MyPage extends ConsumerWidget {
             onRefresh: () async {
               ref.invalidate(myWorkProvider);
               ref.invalidate(projectSummaryProvider);
+              ref.invalidate(myFeedbackProvider);
               await ref.read(myWorkProvider.future);
             },
             child: ListView(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-              children: const [_AccountCard(), SizedBox(height: 12), _WorkCard(), SizedBox(height: 12), _ProjectsCard(), SizedBox(height: 12), _DeviceCard()],
+              children: const [
+                _AccountCard(),
+                SizedBox(height: 12),
+                _WorkCard(),
+                SizedBox(height: 12),
+                _ProjectsCard(),
+                SizedBox(height: 12),
+                MyFeedbackCard(),
+                SizedBox(height: 12),
+                _DeviceCard(),
+              ],
             ),
           ),
         ),

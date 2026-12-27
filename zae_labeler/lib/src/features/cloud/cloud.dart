@@ -14,6 +14,8 @@ export 'presentation/collab_setup_sheet.dart' show formatBytes, showCollabSetupS
 export 'presentation/collab_sheet.dart' show roleLabel, showCollabSheet, showJoinDialog;
 export 'presentation/dispute_dialog.dart' show disputeMemberName, showDisputeDialog;
 export 'presentation/feature_requests_dialog.dart' show FeatureRequestList;
+export 'application/feedback.dart' show FeedbackEntry, FeedbackKind, FeedbackStatus, FeedbackTopic, feedbackListProvider, myFeedbackProvider;
+export 'presentation/feedback_dialog.dart' show FeedbackList, FeedbackRequestLink, MyFeedbackCard, showFeedbackDialog;
 export 'presentation/sync_ui.dart' show SyncSettingsSection, SyncStatusButton;
 export 'presentation/drive_backup_sheet.dart' show driveBackupAvailableProvider, showDriveBackupSheet;
 export 'application/drive_auto_backup.dart' show driveAutoBackupProvider;

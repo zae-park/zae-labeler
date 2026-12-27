@@ -4057,4 +4057,199 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get askAi_q5 => '이 프로젝트를 YOLO로 내보내려면 어떻게 해?';
+
+  @override
+  String get feedback_menu => '의견·기능 요청 보내기';
+
+  @override
+  String get feedback_title => '의견·기능 요청';
+
+  @override
+  String get feedback_intro => '필요한 기능이나 불편했던 점을 알려 주세요. 개발자가 모두 읽어요.';
+
+  @override
+  String get feedback_kindFeature => '기능 요청';
+
+  @override
+  String get feedback_kindProblem => '불편·문제';
+
+  @override
+  String get feedback_kindOther => '기타';
+
+  @override
+  String get feedback_hint =>
+      '무엇이 있으면 좋을까요? 예: \"데스크톱 앱에서도 데이터 파일을 Google Drive에 보관하고 싶어요.\"';
+
+  @override
+  String get feedback_privacy =>
+      '답장할 수 있도록 계정 이메일과 기기 종류, 앱 언어를 함께 보내요. 다른 사용자에게는 보이지 않아요.';
+
+  @override
+  String get feedback_send => '보내기';
+
+  @override
+  String get feedback_sent => '보내 주셔서 고마워요!';
+
+  @override
+  String get feedback_failed => '보내지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.';
+
+  @override
+  String get feedback_signInNeeded => '앱에서 보내려면 로그인해 주세요. 답장을 드릴 수 있어요.';
+
+  @override
+  String get feedback_github => 'GitHub에 올리기';
+
+  @override
+  String get feedback_githubPublic => 'GitHub 이슈는 공개돼요. 개인 정보나 데이터는 적지 마세요.';
+
+  @override
+  String get feedback_none => '아직 받은 의견이 없어요.';
+
+  @override
+  String get feedback_adminSection => '의견·기능 요청';
+
+  @override
+  String get feedback_wantDesktopDrive => '데스크톱 앱에서도 쓰고 싶어요';
+
+  @override
+  String get feedback_desktopDriveText =>
+      '데스크톱 앱에서도 데이터 파일을 Google Drive에 보관하고 싶어요.';
+
+  @override
+  String askAi_actApprove(Object count) {
+    return '$count개 항목을 확인으로 표시';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return '$count개 항목을 수정 필요로 돌려보내기';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return '$count개 항목의 검수 표시 지우기';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return '라벨링 화면에서 열기: $name';
+  }
+
+  @override
+  String get askAi_actAutoLabel => '라벨이 없는 항목에 AI 자동 라벨링 열기';
+
+  @override
+  String askAi_actNote(Object note) {
+    return '메모: $note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return '외 $count개';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '$count개는 뺐어요(없는 항목, 아직 라벨 없음, 이미 표시됨).';
+  }
+
+  @override
+  String get askAi_actRun => '실행';
+
+  @override
+  String get askAi_actOpenButton => '열기';
+
+  @override
+  String get askAi_actDismiss => '안 함';
+
+  @override
+  String get askAi_actDone => '완료했어요.';
+
+  @override
+  String get askAi_actDismissed => '실행하지 않았어요.';
+
+  @override
+  String get askAi_actFailed => '실행하지 못했어요. 검수·통계 화면에서 다시 해 주세요.';
+
+  @override
+  String get askAi_toolPropose => '제안';
+
+  @override
+  String get projectTile_askAiHint => '진행·품질·사용법을 물어봐요';
+
+  @override
+  String get feedback_respond => '상태·답 남기기';
+
+  @override
+  String get feedback_delete => '지우기';
+
+  @override
+  String get feedback_statusReceived => '받음';
+
+  @override
+  String get feedback_statusReviewing => '검토 중';
+
+  @override
+  String get feedback_statusPlanned => '계획함';
+
+  @override
+  String get feedback_statusDone => '완료';
+
+  @override
+  String get feedback_statusDeclined => '하지 않음';
+
+  @override
+  String get feedback_replyHint => '보낸 분께 보일 한 줄 답(선택)';
+
+  @override
+  String get feedback_replyVisible => '답은 보낸 분의 마이페이지에 보여요. 이메일은 보이지 않아요.';
+
+  @override
+  String get feedback_replySave => '저장';
+
+  @override
+  String get feedback_requestThis => '이게 필요해요';
+
+  @override
+  String get feedback_mineTitle => '내 의견';
+
+  @override
+  String get feedback_mineSend => '의견 보내기';
+
+  @override
+  String get feedback_mineEmpty => '아직 보낸 의견이 없어요. 불편하거나 필요한 기능이 있으면 알려 주세요.';
+
+  @override
+  String get feedback_mineIntro => '보낸 의견과 처리 상태예요.';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return '답: $reply';
+  }
+
+  @override
+  String get feedback_wantFormat => '다른 형식도 넣고 싶어요';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return '$kind에서 이런 파일도 넣고 싶어요: ';
+  }
+
+  @override
+  String get feedback_noFormat => '원하는 형식이 없나요?';
+
+  @override
+  String get feedback_exportFormatText => '이 형식으로도 내보내고 싶어요: ';
+
+  @override
+  String get feedback_importFormatText => '이 형식의 예측 결과도 가져오고 싶어요: ';
+
+  @override
+  String get feedback_wantMode => '원하는 라벨링이 없나요?';
+
+  @override
+  String get feedback_labelingModeText => '이런 라벨링도 하고 싶어요: ';
+
+  @override
+  String get askAi_actRequest => '기능 요청 보내기';
 }

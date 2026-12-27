@@ -16,6 +16,7 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/autolabel/application/ask_ai_actions.dart';
 import 'package:zae_labeler/src/features/autolabel/application/ask_ai_provider.dart';
 import 'package:zae_labeler/src/features/autolabel/application/auto_label_provider.dart';
 import 'package:zae_labeler/src/features/autolabel/data/claude_chat.dart';
@@ -104,7 +105,10 @@ void main() {
       expect(first['cache_control'], {'type': 'ephemeral'});
       expect(first.containsKey('thinking'), isFalse, reason: 'Opus 5.5는 생각을 끌 수 없음(기본 adaptive)');
       expect(first['output_config'], {'effort': 'low'});
-      expect([for (final t in first['tools'] as List) t['name']], ['project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items', 'how_to']);
+      expect(
+        [for (final t in first['tools'] as List) t['name']],
+        ['project_status', 'get_project', 'get_quality', 'recent_activity', 'list_items', 'how_to', 'propose_action'],
+      );
       expect(first['system'], contains('Reply in Korean'));
       expect(first['system'], contains('"p"'));
 
@@ -226,6 +230,72 @@ void main() {
       expect(tr['content'], contains('Unknown tool'));
     });
 
+    test('제안(AI 4단계): 카드만 만들고, 확인해야 검수 표시를 저장한다', () async {
+      await setUp([
+        _toolUse('t1', 'propose_action', {
+          'kind': 'needs_fix',
+          'item_ids': ['d0', 'nope', 'd0'],
+          'note': 'Check the ears',
+          'reason': 'Looks like a fox',
+        }),
+        _text('I prepared a card. Press Run to send it back.'),
+      ]);
+      final n = c.read(askAiProvider('p').notifier);
+      await n.ask('send d0 back', language: 'en');
+      final tr = (sent[1]['messages'] as List)[2]['content'][0];
+      expect(tr['is_error'], isNull);
+      final result = jsonDecode(tr['content'] as String) as Map;
+      expect(result['done'], isFalse);
+      expect(result['skipped'], 2, reason: '없는 id와 중복');
+
+      final a = c.read(askAiProvider('p')).messages.last.actions.single;
+      expect(a.kind, AiActionKind.needsFix);
+      expect(a.itemIds, ['d0']);
+      expect(a.itemNames, ['img_0.png']);
+      expect(a.state, AiActionState.pending);
+      var p = (await c.read(projectListProvider.future)).single;
+      expect(p.review.marks, isEmpty, reason: '확인 전에는 바뀌지 않음');
+
+      expect(await n.confirm(a.id), isTrue);
+      p = (await c.read(projectListProvider.future)).single;
+      expect(p.review.marks['d0'], const ReviewMark(ReviewStatus.needsFix, 'Check the ears'));
+      expect(c.read(askAiProvider('p')).messages.last.actions.single.state, AiActionState.done);
+      expect(await n.confirm(a.id), isFalse, reason: '두 번 실행하지 않음');
+    });
+
+    test('제안: 라벨 없는 항목 승인·없는 id·메모 없는 수정 필요는 Claude에게 오류로 돌려준다', () async {
+      await setUp([
+        _toolUse('t1', 'propose_action', {
+          'kind': 'approve',
+          'item_ids': ['d1', 'd2'],
+          'reason': 'x',
+        }),
+        _toolUse('t2', 'propose_action', {
+          'kind': 'needs_fix',
+          'item_ids': ['d0'],
+          'reason': 'x',
+        }),
+        _toolUse('t3', 'propose_action', {'kind': 'auto_label', 'reason': 'Two items left'}),
+        _toolUse('t4', 'propose_action', {'kind': 'request_feature', 'reason': 'x'}),
+        _toolUse('t5', 'propose_action', {'kind': 'request_feature', 'note': 'Please add VOC export', 'reason': 'Not supported yet'}),
+        _text('Done proposing.'),
+      ]);
+      await c.read(askAiProvider('p').notifier).ask('approve all', language: 'en');
+      Map<String, dynamic> result(int i) => (sent[i]['messages'] as List).last['content'][0] as Map<String, dynamic>;
+      expect(result(1)['is_error'], isTrue);
+      expect(result(1)['content'], contains('can be approved'));
+      expect(result(2)['is_error'], isTrue);
+      expect(result(2)['content'], contains('note'));
+      expect(result(3)['is_error'], isNull);
+      expect(result(4)['is_error'], isTrue, reason: '요청 글 없음');
+      expect(result(5)['is_error'], isNull);
+      final actions = c.read(askAiProvider('p')).messages.last.actions;
+      expect([for (final a in actions) a.kind], [AiActionKind.autoLabel, AiActionKind.requestFeature]);
+      expect(actions.last.note, 'Please add VOC export');
+      c.read(askAiProvider('p').notifier).dismiss(actions.first.id);
+      expect(c.read(askAiProvider('p')).messages.last.actions.first.state, AiActionState.dismissed);
+    });
+
     test('실패하면 오류와 다시 물을 질문을 남기고, 키를 지우면 대화도 지운다', () async {
       await setUp([http.Response('{"error":{"message":"overloaded"}}', 400), _text('ok')]);
       final n = c.read(askAiProvider('p').notifier);
@@ -297,6 +367,35 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('ask-ai-new')));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('ask-ai-suggest-0')), findsOneWidget, reason: '새 대화');
+    });
+
+    testWidgets('제안 카드: 무엇을 할지 보여 주고, 실행을 누르면 저장하고 완료로 바뀐다', (tester) async {
+      await pump(
+        tester,
+        key: 'sk-test',
+        replies: [
+          _toolUse('t1', 'propose_action', {
+            'kind': 'clear_mark',
+            'item_ids': ['d0', 'd1', 'd2', 'x'],
+            'reason': 'Start the review over',
+          }),
+          _text('Press Run to clear them.'),
+        ],
+      );
+      await tester.tap(find.byKey(const ValueKey('ask-ai')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('ask-ai-input')), 'clear marks');
+      await tester.tap(find.byKey(const ValueKey('ask-ai-send')));
+      await tester.pumpAndSettle();
+      expect(find.text('Clear review marks on 3 items'), findsOneWidget);
+      expect(find.text('Start the review over'), findsOneWidget);
+      expect(find.text('img_0.png, img_1.png, img_2.png'), findsOneWidget);
+      expect(find.textContaining('1 items were left out'), findsOneWidget);
+      expect(find.text('Looked at: suggestion'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('ask-ai-action-run-0')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ask-ai-action-run-0')), findsNothing);
+      expect(find.text('Done.'), findsWidgets);
     });
 
     testWidgets('오류가 나면 알리고 다시 시도할 수 있다', (tester) async {

@@ -7,6 +7,7 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/project/project_model.dart';
+import '../../../autolabel/autolabel.dart' show showAskAiPanel;
 import '../../../label/label.dart';
 import '../../../review/review.dart';
 import '../../application/project_providers.dart';
@@ -20,7 +21,7 @@ import '../../../activity/activity.dart';
 import '../../../cloud/cloud.dart';
 import '../../../auth/auth.dart';
 
-enum _TileAction { edit, collab, activity, export, download, drive, delete }
+enum _TileAction { edit, collab, activity, askAi, export, download, drive, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작합니다.
 /// 아래 줄에 검수·통계와 더 보기 버튼이 있고, 더 보기는 길게 누르기·오른쪽 클릭으로도 열립니다
@@ -326,6 +327,7 @@ class ProjectTile extends ConsumerWidget {
           subtitle: signedIn ? null : l.collab_signInRequired,
         ),
         _ActionEntry(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
+        _ActionEntry(_TileAction.askAi, Icons.forum_outlined, l.askAi_title, subtitle: l.projectTile_askAiHint),
       ],
       [
         _ActionEntry(_TileAction.export, Icons.file_download_outlined, l.export_title, subtitle: l.projectTile_exportHint),
@@ -381,6 +383,8 @@ class ProjectTile extends ConsumerWidget {
         await showCollabSheet(context, project);
       case _TileAction.activity:
         openActivityPage(context, project.id);
+      case _TileAction.askAi:
+        await showAskAiPanel(context, project);
       case _TileAction.export:
         await showExportDialog(context, project);
       case _TileAction.download:

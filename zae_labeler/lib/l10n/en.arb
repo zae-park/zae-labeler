@@ -2459,5 +2459,108 @@
     "clearDevice_failed": "Couldn't upload your changes, so nothing was cleared.",
     "clearDevice_hint": "Frees space. Projects and labels come back from the cloud.",
     "askAi_toolHowTo": "user guide",
-    "askAi_q5": "How do I export this project as YOLO?"
+    "askAi_q5": "How do I export this project as YOLO?",
+    "feedback_menu": "Send feedback or a request",
+    "feedback_title": "Feedback and requests",
+    "feedback_intro": "Tell us what you need or what felt inconvenient. The developer reads every message.",
+    "feedback_kindFeature": "Feature",
+    "feedback_kindProblem": "Problem",
+    "feedback_kindOther": "Other",
+    "feedback_hint": "What would help? For example: \"I want to keep data files in Google Drive from the desktop app.\"",
+    "feedback_privacy": "Sent with your account email so we can reply, plus your device type and app language. Not shown to other users.",
+    "feedback_send": "Send",
+    "feedback_sent": "Thanks! Your message was sent.",
+    "feedback_failed": "Couldn't send it. Check your connection and try again.",
+    "feedback_signInNeeded": "Sign in to send a message from the app, so we can reply to you.",
+    "feedback_github": "Post on GitHub instead",
+    "feedback_githubPublic": "GitHub issues are public: don't include personal details or data.",
+    "feedback_none": "No messages yet.",
+    "feedback_adminSection": "Feedback and requests",
+    "feedback_wantDesktopDrive": "I want this in the desktop app too",
+    "feedback_desktopDriveText": "I'd like to keep data files in Google Drive from the desktop app.",
+    "askAi_actApprove": "Mark {count} items as approved",
+    "@askAi_actApprove": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actNeedsFix": "Send {count} items back as needs fix",
+    "@askAi_actNeedsFix": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actClear": "Clear review marks on {count} items",
+    "@askAi_actClear": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actOpen": "Open on the labeling screen: {name}",
+    "@askAi_actOpen": {
+        "placeholders": {
+            "name": {}
+        }
+    },
+    "askAi_actAutoLabel": "Open AI auto-labeling for unlabeled items",
+    "askAi_actNote": "Note: {note}",
+    "@askAi_actNote": {
+        "placeholders": {
+            "note": {}
+        }
+    },
+    "askAi_actMore": "and {count} more",
+    "@askAi_actMore": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actSkipped": "{count} items were left out (not found, no label yet, or already marked).",
+    "@askAi_actSkipped": {
+        "placeholders": {
+            "count": {}
+        }
+    },
+    "askAi_actRun": "Run",
+    "askAi_actOpenButton": "Open",
+    "askAi_actDismiss": "Not now",
+    "askAi_actDone": "Done.",
+    "askAi_actDismissed": "Not run.",
+    "askAi_actFailed": "Couldn't run it. Try again from the Review & stats page.",
+    "askAi_toolPropose": "suggestion",
+    "projectTile_askAiHint": "Progress, quality and how-to questions",
+    "feedback_respond": "Status & reply",
+    "feedback_delete": "Delete",
+    "feedback_statusReceived": "Received",
+    "feedback_statusReviewing": "Reviewing",
+    "feedback_statusPlanned": "Planned",
+    "feedback_statusDone": "Done",
+    "feedback_statusDeclined": "Not planned",
+    "feedback_replyHint": "A one-line reply the sender will see (optional)",
+    "feedback_replyVisible": "The reply shows on the sender's My page. Your email is not shown.",
+    "feedback_replySave": "Save",
+    "feedback_requestThis": "I need this",
+    "feedback_mineTitle": "My feedback",
+    "feedback_mineSend": "Send feedback",
+    "feedback_mineEmpty": "You haven't sent any feedback yet. Tell us what's inconvenient or what you need.",
+    "feedback_mineIntro": "What you've sent and where it stands.",
+    "feedback_mineReply": "Reply: {reply}",
+    "@feedback_mineReply": {
+        "placeholders": {
+            "reply": {}
+        }
+    },
+    "feedback_wantFormat": "I want other file types",
+    "feedback_dataFormatText": "I'd like to add these files in {kind}: ",
+    "@feedback_dataFormatText": {
+        "placeholders": {
+            "kind": {}
+        }
+    },
+    "feedback_noFormat": "Don't see your format?",
+    "feedback_exportFormatText": "I'd like to export in this format: ",
+    "feedback_importFormatText": "I'd like to import predictions in this format: ",
+    "feedback_wantMode": "Don't see the labeling you need?",
+    "feedback_labelingModeText": "I'd like to do this kind of labeling: ",
+    "askAi_actRequest": "Send a feature request"
 }

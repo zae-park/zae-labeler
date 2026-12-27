@@ -3996,4 +3996,196 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get askAi_q5 => '怎样把这个项目导出为 YOLO?';
+
+  @override
+  String get feedback_menu => '发送意见或功能请求';
+
+  @override
+  String get feedback_title => '意见与功能请求';
+
+  @override
+  String get feedback_intro => '告诉我们你需要的功能或不方便的地方。开发者会阅读每一条。';
+
+  @override
+  String get feedback_kindFeature => '功能请求';
+
+  @override
+  String get feedback_kindProblem => '问题';
+
+  @override
+  String get feedback_kindOther => '其他';
+
+  @override
+  String get feedback_hint => '什么会有帮助?例如:“希望桌面应用也能把数据文件保存到 Google Drive。”';
+
+  @override
+  String get feedback_privacy => '会附上账号邮箱(便于回复)、设备类型和应用语言。其他用户看不到。';
+
+  @override
+  String get feedback_send => '发送';
+
+  @override
+  String get feedback_sent => '谢谢!已发送。';
+
+  @override
+  String get feedback_failed => '发送失败。请检查网络后重试。';
+
+  @override
+  String get feedback_signInNeeded => '登录后即可在应用内发送,我们也能回复你。';
+
+  @override
+  String get feedback_github => '改为在 GitHub 上发布';
+
+  @override
+  String get feedback_githubPublic => 'GitHub issue 是公开的:请不要写个人信息或数据。';
+
+  @override
+  String get feedback_none => '还没有收到意见。';
+
+  @override
+  String get feedback_adminSection => '意见与功能请求';
+
+  @override
+  String get feedback_wantDesktopDrive => '桌面应用也想用';
+
+  @override
+  String get feedback_desktopDriveText => '希望桌面应用也能把数据文件保存到 Google Drive。';
+
+  @override
+  String askAi_actApprove(Object count) {
+    return '将 $count 个项目标为已确认';
+  }
+
+  @override
+  String askAi_actNeedsFix(Object count) {
+    return '将 $count 个项目退回为需修改';
+  }
+
+  @override
+  String askAi_actClear(Object count) {
+    return '清除 $count 个项目的检查标记';
+  }
+
+  @override
+  String askAi_actOpen(Object name) {
+    return '在标注界面打开:$name';
+  }
+
+  @override
+  String get askAi_actAutoLabel => '为未标注的项目打开 AI 自动标注';
+
+  @override
+  String askAi_actNote(Object note) {
+    return '备注:$note';
+  }
+
+  @override
+  String askAi_actMore(Object count) {
+    return '等另外 $count 个';
+  }
+
+  @override
+  String askAi_actSkipped(Object count) {
+    return '有 $count 个被排除(不存在、尚未标注或已标记)。';
+  }
+
+  @override
+  String get askAi_actRun => '执行';
+
+  @override
+  String get askAi_actOpenButton => '打开';
+
+  @override
+  String get askAi_actDismiss => '不用了';
+
+  @override
+  String get askAi_actDone => '已完成。';
+
+  @override
+  String get askAi_actDismissed => '未执行。';
+
+  @override
+  String get askAi_actFailed => '执行失败。请在检查与统计页面重试。';
+
+  @override
+  String get askAi_toolPropose => '建议';
+
+  @override
+  String get projectTile_askAiHint => '询问进度、质量和用法';
+
+  @override
+  String get feedback_respond => '状态与回复';
+
+  @override
+  String get feedback_delete => '删除';
+
+  @override
+  String get feedback_statusReceived => '已收到';
+
+  @override
+  String get feedback_statusReviewing => '审核中';
+
+  @override
+  String get feedback_statusPlanned => '已计划';
+
+  @override
+  String get feedback_statusDone => '已完成';
+
+  @override
+  String get feedback_statusDeclined => '暂不考虑';
+
+  @override
+  String get feedback_replyHint => '发送者会看到的一句回复(可选)';
+
+  @override
+  String get feedback_replyVisible => '回复会显示在发送者的个人页面。不会显示你的邮箱。';
+
+  @override
+  String get feedback_replySave => '保存';
+
+  @override
+  String get feedback_requestThis => '我需要这个';
+
+  @override
+  String get feedback_mineTitle => '我的意见';
+
+  @override
+  String get feedback_mineSend => '发送意见';
+
+  @override
+  String get feedback_mineEmpty => '你还没有发送过意见。有不方便的地方或需要的功能,请告诉我们。';
+
+  @override
+  String get feedback_mineIntro => '你发送的意见和处理状态。';
+
+  @override
+  String feedback_mineReply(Object reply) {
+    return '回复:$reply';
+  }
+
+  @override
+  String get feedback_wantFormat => '我想添加其他格式';
+
+  @override
+  String feedback_dataFormatText(Object kind) {
+    return '我想在$kind中添加这类文件:';
+  }
+
+  @override
+  String get feedback_noFormat => '没有你想要的格式?';
+
+  @override
+  String get feedback_exportFormatText => '我想导出为这种格式:';
+
+  @override
+  String get feedback_importFormatText => '我想导入这种格式的预测结果:';
+
+  @override
+  String get feedback_wantMode => '没有你需要的标注方式?';
+
+  @override
+  String get feedback_labelingModeText => '我想做这种标注:';
+
+  @override
+  String get askAi_actRequest => '发送功能请求';
 }

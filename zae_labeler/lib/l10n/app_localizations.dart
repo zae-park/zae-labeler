@@ -7027,6 +7027,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'How do I export this project as YOLO?'**
   String get askAi_q5;
+
+  /// No description provided for @feedback_menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback or a request'**
+  String get feedback_menu;
+
+  /// No description provided for @feedback_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback and requests'**
+  String get feedback_title;
+
+  /// No description provided for @feedback_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us what you need or what felt inconvenient. The developer reads every message.'**
+  String get feedback_intro;
+
+  /// No description provided for @feedback_kindFeature.
+  ///
+  /// In en, this message translates to:
+  /// **'Feature'**
+  String get feedback_kindFeature;
+
+  /// No description provided for @feedback_kindProblem.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem'**
+  String get feedback_kindProblem;
+
+  /// No description provided for @feedback_kindOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get feedback_kindOther;
+
+  /// No description provided for @feedback_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'What would help? For example: \"I want to keep data files in Google Drive from the desktop app.\"'**
+  String get feedback_hint;
+
+  /// No description provided for @feedback_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with your account email so we can reply, plus your device type and app language. Not shown to other users.'**
+  String get feedback_privacy;
+
+  /// No description provided for @feedback_send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedback_send;
+
+  /// No description provided for @feedback_sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! Your message was sent.'**
+  String get feedback_sent;
+
+  /// No description provided for @feedback_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send it. Check your connection and try again.'**
+  String get feedback_failed;
+
+  /// No description provided for @feedback_signInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to send a message from the app, so we can reply to you.'**
+  String get feedback_signInNeeded;
+
+  /// No description provided for @feedback_github.
+  ///
+  /// In en, this message translates to:
+  /// **'Post on GitHub instead'**
+  String get feedback_github;
+
+  /// No description provided for @feedback_githubPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub issues are public: don\'t include personal details or data.'**
+  String get feedback_githubPublic;
+
+  /// No description provided for @feedback_none.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get feedback_none;
+
+  /// No description provided for @feedback_adminSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback and requests'**
+  String get feedback_adminSection;
+
+  /// No description provided for @feedback_wantDesktopDrive.
+  ///
+  /// In en, this message translates to:
+  /// **'I want this in the desktop app too'**
+  String get feedback_wantDesktopDrive;
+
+  /// No description provided for @feedback_desktopDriveText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to keep data files in Google Drive from the desktop app.'**
+  String get feedback_desktopDriveText;
+
+  /// No description provided for @askAi_actApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark {count} items as approved'**
+  String askAi_actApprove(Object count);
+
+  /// No description provided for @askAi_actNeedsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Send {count} items back as needs fix'**
+  String askAi_actNeedsFix(Object count);
+
+  /// No description provided for @askAi_actClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear review marks on {count} items'**
+  String askAi_actClear(Object count);
+
+  /// No description provided for @askAi_actOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on the labeling screen: {name}'**
+  String askAi_actOpen(Object name);
+
+  /// No description provided for @askAi_actAutoLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Open AI auto-labeling for unlabeled items'**
+  String get askAi_actAutoLabel;
+
+  /// No description provided for @askAi_actNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: {note}'**
+  String askAi_actNote(Object note);
+
+  /// No description provided for @askAi_actMore.
+  ///
+  /// In en, this message translates to:
+  /// **'and {count} more'**
+  String askAi_actMore(Object count);
+
+  /// No description provided for @askAi_actSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items were left out (not found, no label yet, or already marked).'**
+  String askAi_actSkipped(Object count);
+
+  /// No description provided for @askAi_actRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get askAi_actRun;
+
+  /// No description provided for @askAi_actOpenButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get askAi_actOpenButton;
+
+  /// No description provided for @askAi_actDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get askAi_actDismiss;
+
+  /// No description provided for @askAi_actDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done.'**
+  String get askAi_actDone;
+
+  /// No description provided for @askAi_actDismissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not run.'**
+  String get askAi_actDismissed;
+
+  /// No description provided for @askAi_actFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t run it. Try again from the Review & stats page.'**
+  String get askAi_actFailed;
+
+  /// No description provided for @askAi_toolPropose.
+  ///
+  /// In en, this message translates to:
+  /// **'suggestion'**
+  String get askAi_toolPropose;
+
+  /// No description provided for @projectTile_askAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress, quality and how-to questions'**
+  String get projectTile_askAiHint;
+
+  /// No description provided for @feedback_respond.
+  ///
+  /// In en, this message translates to:
+  /// **'Status & reply'**
+  String get feedback_respond;
+
+  /// No description provided for @feedback_delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get feedback_delete;
+
+  /// No description provided for @feedback_statusReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get feedback_statusReceived;
+
+  /// No description provided for @feedback_statusReviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewing'**
+  String get feedback_statusReviewing;
+
+  /// No description provided for @feedback_statusPlanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Planned'**
+  String get feedback_statusPlanned;
+
+  /// No description provided for @feedback_statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get feedback_statusDone;
+
+  /// No description provided for @feedback_statusDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Not planned'**
+  String get feedback_statusDeclined;
+
+  /// No description provided for @feedback_replyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A one-line reply the sender will see (optional)'**
+  String get feedback_replyHint;
+
+  /// No description provided for @feedback_replyVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'The reply shows on the sender\'s My page. Your email is not shown.'**
+  String get feedback_replyVisible;
+
+  /// No description provided for @feedback_replySave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get feedback_replySave;
+
+  /// No description provided for @feedback_requestThis.
+  ///
+  /// In en, this message translates to:
+  /// **'I need this'**
+  String get feedback_requestThis;
+
+  /// No description provided for @feedback_mineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My feedback'**
+  String get feedback_mineTitle;
+
+  /// No description provided for @feedback_mineSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedback_mineSend;
+
+  /// No description provided for @feedback_mineEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You haven\'t sent any feedback yet. Tell us what\'s inconvenient or what you need.'**
+  String get feedback_mineEmpty;
+
+  /// No description provided for @feedback_mineIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'What you\'ve sent and where it stands.'**
+  String get feedback_mineIntro;
+
+  /// No description provided for @feedback_mineReply.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply: {reply}'**
+  String feedback_mineReply(Object reply);
+
+  /// No description provided for @feedback_wantFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'I want other file types'**
+  String get feedback_wantFormat;
+
+  /// No description provided for @feedback_dataFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to add these files in {kind}: '**
+  String feedback_dataFormatText(Object kind);
+
+  /// No description provided for @feedback_noFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see your format?'**
+  String get feedback_noFormat;
+
+  /// No description provided for @feedback_exportFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to export in this format: '**
+  String get feedback_exportFormatText;
+
+  /// No description provided for @feedback_importFormatText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to import predictions in this format: '**
+  String get feedback_importFormatText;
+
+  /// No description provided for @feedback_wantMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t see the labeling you need?'**
+  String get feedback_wantMode;
+
+  /// No description provided for @feedback_labelingModeText.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'d like to do this kind of labeling: '**
+  String get feedback_labelingModeText;
+
+  /// No description provided for @askAi_actRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a feature request'**
+  String get askAi_actRequest;
 }
 
 class _AppLocalizationsDelegate
