@@ -156,20 +156,98 @@ export function weeklySummary(feedback, now) {
   return { start, week, ranking, unhandled, oldestDays };
 }
 
-export function hasWeekly(w) {
-  return w.week > 0 || w.unhandled > 0;
+export function hasWeekly(w, ga) {
+  return w.week > 0 || w.unhandled > 0 || (ga?.users ?? 0) > 0;
 }
 
-export function weeklyTitle(w, end) {
-  const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(end);
-  return `[주간 정리] ${day} · 의견 ${w.week} · 처리 전 ${w.unhandled}`;
+// ── 주간 방문(GA4) ───────────────────────────────────────────────────────────
+
+const SEARCH = ['google', 'naver', 'bing', 'duckduckgo', 'yahoo', 'daum', 'baidu', 'yandex', 'ecosia', 'search.brave.com'];
+const AI = ['chatgpt.com', 'chat.openai.com', 'openai', 'perplexity', 'claude.ai', 'gemini.google.com', 'bard.google.com', 'copilot.microsoft.com', 'you.com', 'phind', 'kagi'];
+
+/** GA 유입 출처(sessionSource)를 묶음으로 나눕니다. AI를 검색보다 먼저 봅니다(gemini.google.com 등). */
+export function sourceGroup(source) {
+  const s = String(source || '').toLowerCase();
+  if (!s || s === '(direct)' || s === '(not set)') return 'direct';
+  if (AI.some((a) => s.includes(a))) return 'ai';
+  if (SEARCH.some((a) => s === a || s.includes(`${a}.`) || s.startsWith(a))) return 'search';
+  if (s.includes('github')) return 'github';
+  return 'other';
 }
 
-export function weeklyBody(w, end, mention) {
+const GROUP_NAMES = { search: '검색', ai: 'AI 답변', github: 'GitHub', direct: '직접 방문', other: '그 밖의 사이트' };
+
+/** 공개 이슈에 쓸 페이지 주소: 소개·기능 페이지 모양(/, /ko/, /features/box/)만 그대로, 나머지는 묶습니다. */
+export function publicPath(path) {
+  const p = String(path || '');
+  return /^\/([a-z0-9-]+\/){0,3}$/.test(p) ? p : '(그 밖의 주소)';
+}
+
+/**
+ * @param {{users: number, prevUsers: number, views: number, pages: [string, number][], sources: [string, number][]}} raw
+ */
+export function gaSummary(raw) {
+  const groups = {};
+  for (const [src, n] of raw.sources) {
+    const g = sourceGroup(src);
+    groups[g] = (groups[g] || 0) + n;
+  }
+  const ai = raw.sources.filter(([s]) => sourceGroup(s) === 'ai').sort((a, b) => b[1] - a[1]);
+  const pages = {};
+  for (const [p, n] of raw.pages) {
+    const k = publicPath(p);
+    pages[k] = (pages[k] || 0) + n;
+  }
+  return {
+    users: raw.users,
+    prevUsers: raw.prevUsers,
+    views: raw.views,
+    groups: Object.entries(groups).sort((a, b) => b[1] - a[1]),
+    ai,
+    pages: Object.entries(pages)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5),
+  };
+}
+
+function change(now, prev) {
+  if (!prev) return now ? '새로 생김' : '변화 없음';
+  const pct = Math.round(((now - prev) / prev) * 100);
+  return pct === 0 ? '변화 없음' : `${pct > 0 ? '+' : ''}${pct}%`;
+}
+
+export function gaLines(ga) {
+  if (!ga) return [];
+  if (ga.error) return ['## 방문', '', `방문 수를 읽지 못했어요: ${ga.error}`, ''];
   return [
-    `${mention ? `@${mention} ` : ''}지난 7일 의견 정리입니다. 무엇을 먼저 할지 정할 때 참고하세요.`,
+    '## 방문 (Google Analytics)',
+    '',
+    `방문자 ${ga.users}명(그 전 주 ${ga.prevUsers}명, ${change(ga.users, ga.prevUsers)}) · 페이지 보기 ${ga.views}회`,
+    '',
+    ...(ga.groups.length
+      ? ['| 들어온 경로 | 방문(세션) |', '|---|---:|', ...ga.groups.map(([g, n]) => `| ${GROUP_NAMES[g] || g} | ${n} |`), '']
+      : []),
+    ...(ga.ai.length ? [`AI 답변에서 온 방문: ${ga.ai.map(([s, n]) => `${s} ${n}`).join(', ')}`, ''] : []),
+    ...(ga.pages.length
+      ? ['| 많이 본 페이지 | 보기 |', '|---|---:|', ...ga.pages.map(([p, n]) => `| \`${p}\` | ${n} |`), '']
+      : []),
+  ];
+}
+
+export function weeklyTitle(w, end, ga) {
+  const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(end);
+  const visit = ga && !ga.error ? ` · 방문자 ${ga.users}` : '';
+  return `[주간 정리] ${day}${visit} · 의견 ${w.week} · 처리 전 ${w.unhandled}`;
+}
+
+export function weeklyBody(w, end, mention, ga) {
+  return [
+    `${mention ? `@${mention} ` : ''}지난 7일 방문과 의견 정리입니다. 무엇을 먼저 할지 정할 때 참고하세요.`,
     '',
     `기간: ${kst(w.start)} ~ ${kst(end)} (한국 시간)`,
+    '',
+    ...gaLines(ga),
+    '## 의견',
     '',
     ...(w.ranking.length
       ? ['| 순위 | 주제 | 개수 |', '|---:|---|---:|', ...w.ranking.map(([k, n], i) => `| ${i + 1} | ${feedbackName(k)} | ${n} |`)]

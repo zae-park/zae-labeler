@@ -1,6 +1,19 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { windowStart, countEvents, hasEvents, issueTitle, issueBody, weeklySummary, hasWeekly, weeklyTitle, weeklyBody } from './summary.mjs';
+import {
+  windowStart,
+  countEvents,
+  hasEvents,
+  issueTitle,
+  issueBody,
+  weeklySummary,
+  hasWeekly,
+  weeklyTitle,
+  weeklyBody,
+  gaSummary,
+  sourceGroup,
+  publicPath,
+} from './summary.mjs';
 
 const now = new Date('2026-12-21T00:10:00Z');
 const h = (n) => new Date(now.getTime() - n * 3600 * 1000);
@@ -117,4 +130,39 @@ test('주간 정리: 7일 주제별 순위, 처리 전 의견 수와 가장 오�
   assert.match(b, /가장 오래된 것 20일 전/);
   assert.doesNotMatch(b, /@/.test('') ? /x/ : /이메일/);
   assert.ok(!hasWeekly(weeklySummary([], now)));
+});
+
+test('주간 방문: 출처 묶음(AI·검색·GitHub·직접), 공개해도 되는 주소만, 전 주 대비', () => {
+  assert.equal(sourceGroup('chatgpt.com'), 'ai');
+  assert.equal(sourceGroup('gemini.google.com'), 'ai');
+  assert.equal(sourceGroup('perplexity.ai'), 'ai');
+  assert.equal(sourceGroup('google'), 'search');
+  assert.equal(sourceGroup('m.search.naver.com'), 'search');
+  assert.equal(sourceGroup('github.com'), 'github');
+  assert.equal(sourceGroup('(direct)'), 'direct');
+  assert.equal(sourceGroup('example.org'), 'other');
+  assert.equal(publicPath('/'), '/');
+  assert.equal(publicPath('/ko/features/box/'), '/ko/features/box/');
+  assert.equal(publicPath('/share/abc?x=1'), '(그 밖의 주소)');
+
+  const ga = gaSummary({
+    users: 12,
+    prevUsers: 8,
+    views: 40,
+    pages: [['/', 20], ['/ko/', 8], ['/invite/XYZ', 3], ['/weird path', 2]],
+    sources: [['google', 5], ['chatgpt.com', 3], ['perplexity.ai', 1], ['(direct)', 6], ['github.com', 2]],
+  });
+  assert.deepEqual(ga.groups[0], ['direct', 6]);
+  assert.deepEqual(ga.ai, [['chatgpt.com', 3], ['perplexity.ai', 1]]);
+  assert.deepEqual(ga.pages, [['/', 20], ['/ko/', 8], ['(그 밖의 주소)', 5]]);
+
+  const w = weeklySummary([], now);
+  assert.ok(hasWeekly(w, ga), '의견이 없어도 방문이 있으면 보냄');
+  assert.equal(weeklyTitle(w, now, ga), '[주간 정리] 2026-12-21 · 방문자 12 · 의견 0 · 처리 전 0');
+  const b = weeklyBody(w, now, '', ga);
+  assert.match(b, /방문자 12명\(그 전 주 8명, \+50%\)/);
+  assert.match(b, /\| AI 답변 \| 4 \|/);
+  assert.match(b, /AI 답변에서 온 방문: chatgpt\.com 3, perplexity\.ai 1/);
+  assert.doesNotMatch(b, /XYZ/);
+  assert.match(weeklyBody(w, now, '', { error: 'x' }), /방문 수를 읽지 못했어요/);
 });
