@@ -21,7 +21,7 @@
         "rows": [
           [
             "How you run it",
-            "In the browser, no install (Windows/Linux builds too)",
+            "In the browser, no install (Windows/macOS/Linux builds too)",
             "Hosted cloud (cvat.ai) or self-hosted server (Docker)",
             "Self-hosted server (pip or Docker); hosted plans from HumanSignal",
             "In the browser, no install"
@@ -121,7 +121,7 @@
         "rows": [
           [
             "실행 방식",
-            "브라우저에서 설치 없이(Windows·Linux 프로그램도 있음)",
+            "브라우저에서 설치 없이(Windows·macOS·Linux 프로그램도 있음)",
             "클라우드(cvat.ai) 또는 직접 서버 설치(Docker)",
             "직접 서버 설치(pip 또는 Docker), HumanSignal의 호스팅 요금제",
             "브라우저에서 설치 없이"
@@ -214,7 +214,7 @@
         "rows": [
           [
             "使い方",
-            "ブラウザでインストール不要（Windows・Linux版もあり）",
+            "ブラウザでインストール不要（Windows・macOS・Linux版もあり）",
             "クラウド（cvat.ai）またはサーバーを自分で構築（Docker）",
             "サーバーを自分で構築（pipまたはDocker）、HumanSignalのホスティングプラン",
             "ブラウザでインストール不要"
@@ -314,7 +314,7 @@
         "rows": [
           [
             "使用方式",
-            "浏览器中直接使用，无需安装（也有 Windows/Linux 版）",
+            "浏览器中直接使用，无需安装（也有 Windows/macOS/Linux 版）",
             "云端（cvat.ai）或自建服务器（Docker）",
             "自建服务器（pip 或 Docker）；HumanSignal 提供托管套餐",
             "浏览器中直接使用，无需安装"
@@ -414,7 +414,7 @@
         "rows": [
           [
             "Cómo se usa",
-            "En el navegador, sin instalar (también para Windows y Linux)",
+            "En el navegador, sin instalar (también para Windows, macOS y Linux)",
             "En la nube (cvat.ai) o en tu propio servidor (Docker)",
             "En tu propio servidor (pip o Docker); planes alojados de HumanSignal",
             "En el navegador, sin instalar"
@@ -514,7 +514,7 @@
         "rows": [
           [
             "इस्तेमाल का तरीका",
-            "ब्राउज़र में, बिना इंस्टॉल (Windows और Linux के लिए भी)",
+            "ब्राउज़र में, बिना इंस्टॉल (Windows, macOS और Linux के लिए भी)",
             "क्लाउड (cvat.ai) या अपना सर्वर (Docker)",
             "अपना सर्वर (pip या Docker); HumanSignal के होस्टेड प्लान",
             "ब्राउज़र में, बिना इंस्टॉल"

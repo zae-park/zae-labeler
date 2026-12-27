@@ -19,7 +19,7 @@
         },
         {
           "q": "Do I need to install anything?",
-          "a": "No. ZAE Labeler runs in a modern browser on a computer, tablet or phone. Desktop builds for Windows and Linux are also available on the GitHub releases page."
+          "a": "No. ZAE Labeler runs in a modern browser on a computer, tablet or phone. Desktop builds for Windows, macOS and Linux are also available on the GitHub releases page."
         },
         {
           "q": "Do I need an account?",
@@ -92,7 +92,7 @@
         },
         {
           "q": "설치해야 하나요?",
-          "a": "아니요. ZAE Labeler는 컴퓨터, 태블릿, 휴대폰의 최신 브라우저에서 바로 실행됩니다. Windows·Linux용 데스크톱 프로그램도 GitHub 릴리스 페이지에서 받을 수 있습니다."
+          "a": "아니요. ZAE Labeler는 컴퓨터, 태블릿, 휴대폰의 최신 브라우저에서 바로 실행됩니다. Windows·macOS·Linux용 데스크톱 프로그램도 GitHub 릴리스 페이지에서 받을 수 있습니다."
         },
         {
           "q": "계정이 필요한가요?",
@@ -165,7 +165,7 @@
         },
         {
           "q": "インストールは必要ですか？",
-          "a": "いいえ。ZAE Labelerはパソコン、タブレット、スマートフォンの最新ブラウザですぐに動きます。Windows・Linux用のデスクトップ版もGitHubのリリースページから入手できます。"
+          "a": "いいえ。ZAE Labelerはパソコン、タブレット、スマートフォンの最新ブラウザですぐに動きます。Windows・macOS・Linux用のデスクトップ版もGitHubのリリースページから入手できます。"
         },
         {
           "q": "アカウントは必要ですか？",
@@ -238,7 +238,7 @@
         },
         {
           "q": "需要安装吗？",
-          "a": "不需要。ZAE Labeler 可在电脑、平板或手机的现代浏览器中直接运行。也可以在 GitHub 发布页面下载 Windows 和 Linux 桌面版。"
+          "a": "不需要。ZAE Labeler 可在电脑、平板或手机的现代浏览器中直接运行。也可以在 GitHub 发布页面下载 Windows、macOS 和 Linux 桌面版。"
         },
         {
           "q": "需要账号吗？",
@@ -311,7 +311,7 @@
         },
         {
           "q": "¿Hay que instalar algo?",
-          "a": "No. ZAE Labeler funciona en cualquier navegador moderno de ordenador, tableta o móvil. También hay versiones de escritorio para Windows y Linux en la página de versiones de GitHub."
+          "a": "No. ZAE Labeler funciona en cualquier navegador moderno de ordenador, tableta o móvil. También hay versiones de escritorio para Windows, macOS y Linux en la página de versiones de GitHub."
         },
         {
           "q": "¿Necesito una cuenta?",
@@ -384,7 +384,7 @@
         },
         {
           "q": "क्या कुछ इंस्टॉल करना पड़ता है?",
-          "a": "नहीं। ZAE Labeler कंप्यूटर, टैबलेट या फ़ोन के किसी भी आधुनिक ब्राउज़र में सीधे चलता है। Windows और Linux के लिए डेस्कटॉप वर्शन भी GitHub के रिलीज़ पेज पर मिलते हैं।"
+          "a": "नहीं। ZAE Labeler कंप्यूटर, टैबलेट या फ़ोन के किसी भी आधुनिक ब्राउज़र में सीधे चलता है। Windows, macOS और Linux के लिए डेस्कटॉप वर्शन भी GitHub के रिलीज़ पेज पर मिलते हैं।"
         },
         {
           "q": "क्या अकाउंट ज़रूरी है?",

@@ -2470,7 +2470,6 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
     final inner = await AppLocalizations.delegate.load(locale);
     return locale.languageCode == 'ko' ? KeepWordsLocalizations(inner) : inner;
   }
-
   @override
   bool shouldReload(_Delegate old) => false;
 }

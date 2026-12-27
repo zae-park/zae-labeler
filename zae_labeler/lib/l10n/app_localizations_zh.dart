@@ -482,7 +482,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get account_localOnly => '项目仅保存在此设备上。';
 
   @override
-  String get account_syncInfo => '登录后可在多台设备间同步项目和标注。数据文件保留在各自设备上。';
+  String get account_syncInfo => '登录后，可在任何设备上继续处理项目和标注。\n数据文件分别保存在各台设备上。';
 
   @override
   String get account_signIn => '登录';
@@ -600,7 +600,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_continueGuest => '不登录继续';
 
   @override
-  String get splash_guestInfo => '不登录时，项目和标注仅保存在此浏览器中。';
+  String get splash_guestInfo => '不登录时，项目和标注只保存在此浏览器中。';
 
   @override
   String splash_conflict(String email) {
@@ -3151,7 +3151,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_or => '或';
 
   @override
-  String get splash_subline => '图片、时间序列和 JSON — 你的数据留在你的设备上。';
+  String get splash_subline => '数据不会上传到服务器，只保存在你的设备上。';
 
   @override
   String get splash_featPolygon => '勾勒形状';
@@ -3160,7 +3160,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_featKeypoint => '标记点（特征点）';
 
   @override
-  String get splash_featTimeseries => '在图表上标记范围';
+  String get splash_featTimeseries => '图表与文本区间标注';
 
   @override
   String get splash_featCollab => '多人协作标注';
@@ -3169,7 +3169,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_featReview => '审核与比较';
 
   @override
-  String get splash_featExport => '支持 COCO/YOLO 格式';
+  String get splash_featExport => '导出为 COCO/YOLO';
 
   @override
   String get common_clear => '清除';

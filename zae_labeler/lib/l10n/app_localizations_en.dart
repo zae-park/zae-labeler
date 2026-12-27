@@ -491,7 +491,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      'Sign in to sync projects and labels across devices. Data files stay on each device.';
+      'Sign in to continue your projects and labels on any device.\nData files stay on each device.';
 
   @override
   String get account_signIn => 'Sign in';
@@ -619,7 +619,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splash_guestInfo =>
-      'Without signing in, projects and labels are saved in this browser only.';
+      'Without signing in, projects and labels are saved only in this browser.';
 
   @override
   String splash_conflict(String email) {
@@ -3328,8 +3328,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splash_or => 'or';
 
   @override
-  String get splash_subline =>
-      'Images, time series and JSON — your data stays on your device.';
+  String get splash_subline => 'Your data never leaves your device.';
 
   @override
   String get splash_featPolygon => 'Outline shapes';
@@ -3338,7 +3337,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splash_featKeypoint => 'Mark points (landmarks)';
 
   @override
-  String get splash_featTimeseries => 'Mark ranges on graphs';
+  String get splash_featTimeseries => 'Mark ranges in graphs & text';
 
   @override
   String get splash_featCollab => 'Label together';
@@ -3347,7 +3346,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splash_featReview => 'Review & compare';
 
   @override
-  String get splash_featExport => 'COCO/YOLO format support';
+  String get splash_featExport => 'Export to COCO & YOLO';
 
   @override
   String get common_clear => 'Clear';

@@ -497,7 +497,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      'Inicia sesión para sincronizar proyectos y etiquetas entre dispositivos. Los archivos de datos se quedan en cada dispositivo.';
+      'Inicia sesión para seguir con tus proyectos y etiquetas en cualquier dispositivo.\nLos archivos de datos se quedan en cada dispositivo.';
 
   @override
   String get account_signIn => 'Iniciar sesión';
@@ -3366,8 +3366,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get splash_or => 'o';
 
   @override
-  String get splash_subline =>
-      'Imágenes, series temporales y JSON: tus datos se quedan en tu dispositivo.';
+  String get splash_subline => 'Tus datos nunca salen de tu dispositivo.';
 
   @override
   String get splash_featPolygon => 'Contornear formas';
@@ -3376,7 +3375,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get splash_featKeypoint => 'Marcar puntos (referencias)';
 
   @override
-  String get splash_featTimeseries => 'Marcar rangos en gráficos';
+  String get splash_featTimeseries => 'Marcar rangos en gráficas y texto';
 
   @override
   String get splash_featCollab => 'Etiquetar en equipo';
@@ -3385,7 +3384,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get splash_featReview => 'Revisar y comparar';
 
   @override
-  String get splash_featExport => 'Compatible con COCO/YOLO';
+  String get splash_featExport => 'Exportar a COCO y YOLO';
 
   @override
   String get common_clear => 'Borrar';
