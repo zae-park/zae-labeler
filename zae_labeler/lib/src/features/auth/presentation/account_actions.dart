@@ -277,7 +277,8 @@ class AccountMenuButton extends ConsumerWidget {
 int _adminCount(WidgetRef ref, bool isAdmin) =>
     isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) + (ref.watch(feedbackListProvider).value?.where((e) => e.isNew).length ?? 0) : 0;
 
-/// 넓은 화면 왼쪽 사이드 메뉴: 프로젝트 / 마이페이지 / 가이드 / 의견 / 설정 (+ 운영자).
+/// 넓은 화면 왼쪽 사이드 메뉴.
+/// 위: 주요 화면(프로젝트·마이페이지). 아래: 도움·설정(가이드·의견·설정·운영자)을 작게.
 /// 지금 화면은 프로젝트 목록뿐이라 프로젝트가 늘 골라져 있고, 나머지는 눌러서 엽니다.
 class AppSideRail extends ConsumerWidget {
   final VoidCallback onOpenMyPage;
@@ -290,13 +291,9 @@ class AppSideRail extends ConsumerWidget {
     final l = context.l10n;
     final isAdmin = ref.watch(isAdminProvider);
     final count = _adminCount(ref, isAdmin);
-    final items = <(Key, IconData, IconData, String, VoidCallback?)>[
+    final main = <(Key, IconData, IconData, String, VoidCallback?)>[
       (const Key('rail-projects'), Icons.folder_copy_outlined, Icons.folder_copy_rounded, l.projectList_title, null),
       (const Key('rail-my-page'), Icons.person_outline_rounded, Icons.person_rounded, l.myPage_title, onOpenMyPage),
-      (const Key('rail-guide'), Icons.menu_book_outlined, Icons.menu_book_rounded, l.nav_guide, onShowHelp),
-      (const Key('rail-feedback'), Icons.rate_review_outlined, Icons.rate_review_rounded, l.nav_feedback, () => showFeedbackDialog(context)),
-      (const Key('rail-settings'), Icons.settings_outlined, Icons.settings_rounded, l.settings_title, onOpenSettings),
-      if (isAdmin) (const Key('rail-admin'), Icons.admin_panel_settings_outlined, Icons.admin_panel_settings, l.nav_admin, () => openAdminPage(context)),
     ];
     return Semantics(
       label: l.nav_label,
@@ -306,15 +303,88 @@ class AppSideRail extends ConsumerWidget {
         labelType: NavigationRailLabelType.all,
         groupAlignment: -1,
         minWidth: 76,
-        onDestinationSelected: (i) => items[i].$5?.call(),
+        onDestinationSelected: (i) => main[i].$5?.call(),
         destinations: [
-          for (final (key, icon, selected, label, _) in items)
+          for (final (key, icon, selected, label, _) in main)
             NavigationRailDestination(
-              icon: key == const Key('rail-admin') ? Badge(isLabelVisible: count > 0, label: Text('$count'), child: Icon(icon)) : Icon(icon),
+              icon: Icon(icon),
               selectedIcon: Icon(selected),
               label: Text(label, key: key, textAlign: TextAlign.center),
             ),
         ],
+        trailingAtBottom: true,
+        trailing: Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (isAdmin)
+                _RailSmallItem(
+                  key: const Key('rail-admin'),
+                  icon: Badge(isLabelVisible: count > 0, label: Text('$count'), child: const Icon(Icons.admin_panel_settings_outlined, size: 20)),
+                  label: l.nav_admin,
+                  onTap: () => openAdminPage(context),
+                ),
+              _RailSmallItem(key: const Key('rail-guide'), icon: const Icon(Icons.menu_book_outlined, size: 20), label: l.nav_guide, onTap: onShowHelp),
+              _RailSmallItem(
+                key: const Key('rail-feedback'),
+                icon: const Icon(Icons.rate_review_outlined, size: 20),
+                label: l.nav_feedback,
+                onTap: () => showFeedbackDialog(context),
+              ),
+              _RailSmallItem(
+                key: const Key('rail-settings'),
+                icon: const Icon(Icons.settings_outlined, size: 20),
+                label: l.settings_title,
+                onTap: onOpenSettings,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 사이드 메뉴 아래쪽의 작은 항목(아이콘 + 작은 글씨).
+class _RailSmallItem extends StatelessWidget {
+  final Widget icon;
+  final String label;
+  final VoidCallback onTap;
+  const _RailSmallItem({super.key, required this.icon, required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.onSurfaceVariant;
+    return Tooltip(
+      message: label,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(10),
+        child: SizedBox(
+          width: 64,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: IconTheme.merge(
+              data: IconThemeData(color: color),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  icon,
+                  const SizedBox(height: 2),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(color: color, fontSize: 10.5),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
