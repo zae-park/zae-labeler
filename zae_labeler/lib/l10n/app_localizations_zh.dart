@@ -4405,29 +4405,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get local_title => '开源模型';
 
   @override
-  String get local_intro => '采用 Apache、MIT 许可的模型。选择后下载到此浏览器并保存，文件不会离开本设备。';
+  String get local_intro => 'Apache·MIT 许可的模型，下载到此浏览器使用。文件不会离开本设备。';
 
   @override
   String get local_runsHere => '在本设备上运行，文件不会发送到任何地方。首次运行需要时间下载模型。';
 
   @override
-  String get local_taskClassify => '分类 · 按类别名称';
+  String get local_taskClassify => '分类';
 
   @override
-  String get local_taskDetect => '框 · 按类别名称';
+  String get local_taskDetect => '边框';
 
   @override
-  String get local_taskCoco => '框 · 80 种常见物体';
+  String get local_taskCoco => '边框 · 80 类';
 
   @override
-  String get local_descClassify => '无需训练，仅用项目的类别名称对图像分类。';
+  String get local_descClassify => '无需训练，仅凭类别名称分类图像。';
 
   @override
-  String get local_descDetect => '按项目的类别名称查找物体并画框。';
+  String get local_descDetect => '按类别名称查找物体并画框。';
 
   @override
-  String get local_descCoco =>
-      '查找人、车、动物等 80 种常见物体。类别名称须与英文名称（person、car、dog…）一致。';
+  String get local_descCoco => '查找 80 类常见物体（person, car, dog…）。类别名称请用英文。';
 
   @override
   String local_sizeApprox(int mb) {
@@ -4463,12 +4462,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get segmentation_toolSmart => 'AI 选择';
 
   @override
-  String get segmentation_smartHint =>
-      '点击物体，AI 会找到区域并用所选类别涂色。继续点击以调整：添加会扩大区域，排除（或 Shift+点击）会去掉该部分。Enter：下一个物体 · Esc：取消 · Backspace：删除最后一个点。';
+  String get segmentation_smartHint => '点击物体，AI 会涂出区域。添加更多点来微调。';
 
   @override
   String segmentation_smartModel(String model) {
-    return '在本设备上运行：$model';
+    return '$model · CPU';
   }
 
   @override
@@ -4480,10 +4478,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get local_taskSegment => '区域 · 点击选取';
+  String get local_taskSegment => '区域';
 
   @override
-  String get local_descSegment => '在分割界面的 AI 选择工具中使用：点击物体即可选取区域。';
+  String get local_descSegment => '用于“AI 选择”工具：点击物体即可取出区域。';
 
   @override
   String get segmentation_smartAdd => '添加';
@@ -4493,7 +4491,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String segmentation_smartPoints(int count) {
-    return '此物体上 $count 个点';
+    return '$count 个点';
   }
 
   @override
@@ -4504,7 +4502,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '使用本设备 GPU（WebGPU）运行：$model';
+    return '$model · GPU';
   }
 
   @override
@@ -4514,16 +4512,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get key_click => '点击';
 
   @override
-  String get local_gpuTitle => '使用 GPU 运行（WebGPU）';
+  String get local_gpuTitle => 'GPU 加速 (WebGPU)';
 
   @override
-  String get local_gpuDesc => '速度快得多。下载文件约大 4 倍（原始精度）。GPU 失败时会自动改用 CPU。';
+  String get local_gpuDesc => '更快，但下载约大 4 倍。失败时改用 CPU。';
 
   @override
-  String get local_gpuUnavailable => '此浏览器不支持 WebGPU，因此在 CPU 上运行。';
+  String get local_gpuUnavailable => '此浏览器不支持，改用 CPU 运行。';
 
   @override
-  String get local_gpuPhone => '手机上默认关闭（文件更大，内存可能不足）。';
+  String get local_gpuPhone => '手机上默认关闭。';
 
   @override
   String get local_deviceTitle => '本设备：';
@@ -4535,37 +4533,34 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String local_deviceMemory(String gb) {
-    return '内存约 ${gb}GB';
+    return '内存 ${gb}GB';
   }
 
   @override
   String local_deviceFree(String size) {
-    return '本网站剩余可用存储 $size';
+    return '剩余 $size';
   }
 
   @override
-  String get local_fitOk => '可在本设备上运行';
+  String get local_fitOk => '可在本设备运行';
 
   @override
-  String get local_fitCaution => '在本设备上可能较慢或资源紧张';
+  String get local_fitHard => '难以运行';
 
   @override
-  String get local_fitHard => '在本设备上难以运行';
+  String get local_whyNoSpace => '存储空间不足';
 
   @override
-  String get local_whyNoSpace => '存储空间不足，无法下载。';
+  String get local_whyLowSpace => '存储空间紧张';
 
   @override
-  String get local_whyLowSpace => '存储空间紧张。';
+  String get local_whyLowMemory => '内存可能不足';
 
   @override
-  String get local_whyLowMemory => '内存可能不足。';
+  String get local_whyPhone => '对手机较重 · 建议轻量模型';
 
   @override
-  String get local_whyPhone => '对手机来说较重，建议先试用轻量模型。';
-
-  @override
-  String get local_whySlowCpu => '未使用 GPU，在 CPU 上运行可能较慢。';
+  String get local_whySlowCpu => 'CPU 上可能较慢';
 
   @override
   String get local_test => '试运行';
@@ -4575,11 +4570,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return '运行正常 · 首次 $sec 秒（$device）';
+    return '测试通过 · $sec 秒 · $device';
   }
 
   @override
   String local_testFailed(String error) {
-    return '试运行失败：$error';
+    return '测试失败：$error';
   }
 }

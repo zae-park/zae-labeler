@@ -4497,30 +4497,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get local_intro =>
-      'Apache・MIT ライセンスのモデルです。選ぶとこのブラウザに保存され、ファイルはこの端末の外に出ません。';
+      'Apache・MIT ライセンスのモデルをこのブラウザに取り込んで使います。ファイルは端末の外に出ません。';
 
   @override
   String get local_runsHere =>
       'この端末で実行し、ファイルはどこにも送りません。初回はモデルのダウンロードに時間がかかります。';
 
   @override
-  String get local_taskClassify => '分類・クラス名で';
+  String get local_taskClassify => '分類';
 
   @override
-  String get local_taskDetect => 'ボックス・クラス名で';
+  String get local_taskDetect => 'ボックス';
 
   @override
-  String get local_taskCoco => 'ボックス・よくある物体80種';
+  String get local_taskCoco => 'ボックス · 80種';
 
   @override
-  String get local_descClassify => '学習なしで、プロジェクトのクラス名だけで画像を分類します。';
+  String get local_descClassify => '学習なしでクラス名だけで画像を分類します。';
 
   @override
-  String get local_descDetect => 'プロジェクトのクラス名で物体を探し、ボックスを付けます。';
+  String get local_descDetect => 'クラス名で物体を探してボックスを付けます。';
 
   @override
   String get local_descCoco =>
-      '人・車・動物など、よくある物体80種を探します。クラス名は英語名（person, car, dog…）と同じにしてください。';
+      'よくある物体80種（person, car, dog…）を探します。クラス名は英語にしてください。';
 
   @override
   String local_sizeApprox(int mb) {
@@ -4556,12 +4556,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get segmentation_toolSmart => 'AI選択';
 
   @override
-  String get segmentation_smartHint =>
-      '物体を押すと AI が領域を見つけ、選んだクラスで塗ります。点を追加して調整: 追加は領域を広げ、除外（または Shift+クリック）はその部分を外します。Enter: 次の物体 · Esc: 取り消し · Backspace: 最後の点を削除。';
+  String get segmentation_smartHint => '物体を押すと AI が領域を塗ります。点を追加して調整します。';
 
   @override
   String segmentation_smartModel(String model) {
-    return 'この端末で実行: $model';
+    return '$model · CPU';
   }
 
   @override
@@ -4573,10 +4572,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get local_taskSegment => '領域抽出・クリックで';
+  String get local_taskSegment => '領域';
 
   @override
-  String get local_descSegment => 'セグメンテーション画面の AI 選択ツールで使います。物体を押すと領域を抽出します。';
+  String get local_descSegment => '「AI 選択」ツール用です。物体を押すと領域を切り出します。';
 
   @override
   String get segmentation_smartAdd => '追加';
@@ -4586,7 +4585,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String segmentation_smartPoints(int count) {
-    return 'この物体の点: $count';
+    return '点 $count 個';
   }
 
   @override
@@ -4597,7 +4596,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return 'この端末の GPU（WebGPU）で実行: $model';
+    return '$model · GPU';
   }
 
   @override
@@ -4607,18 +4606,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get key_click => 'クリック';
 
   @override
-  String get local_gpuTitle => 'GPU で実行（WebGPU）';
+  String get local_gpuTitle => 'GPU アクセラレーション (WebGPU)';
 
   @override
-  String get local_gpuDesc =>
-      'ずっと速くなります。ダウンロードは約 4 倍になります（元の精度）。GPU で失敗すると自動で CPU に切り替えます。';
+  String get local_gpuDesc => '高速ですが、ダウンロードが約4倍になります。失敗時は CPU で実行します。';
 
   @override
-  String get local_gpuUnavailable => 'このブラウザは WebGPU に対応していないため、CPU で実行します。';
+  String get local_gpuUnavailable => 'このブラウザは非対応のため CPU で実行します。';
 
   @override
-  String get local_gpuPhone =>
-      'スマートフォンでは初期設定でオフです（ファイルが大きく、メモリが足りなくなることがあるため）。';
+  String get local_gpuPhone => 'スマートフォンでは初期設定でオフです。';
 
   @override
   String get local_deviceTitle => 'この端末:';
@@ -4630,37 +4627,34 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String local_deviceMemory(String gb) {
-    return 'メモリ約 ${gb}GB';
+    return 'メモリ ${gb}GB';
   }
 
   @override
   String local_deviceFree(String size) {
-    return 'このサイトが使える残り容量 $size';
+    return '空き $size';
   }
 
   @override
   String get local_fitOk => 'この端末で使えます';
 
   @override
-  String get local_fitCaution => 'この端末では遅い・ぎりぎりの可能性があります';
+  String get local_fitHard => '使うのは難しい';
 
   @override
-  String get local_fitHard => 'この端末では使うのが難しいです';
+  String get local_whyNoSpace => '容量不足';
 
   @override
-  String get local_whyNoSpace => 'ダウンロードする容量が足りません。';
+  String get local_whyLowSpace => '容量に余裕なし';
 
   @override
-  String get local_whyLowSpace => '保存容量に余裕がありません。';
+  String get local_whyLowMemory => 'メモリ不足のおそれ';
 
   @override
-  String get local_whyLowMemory => 'メモリが足りなくなる可能性があります。';
+  String get local_whyPhone => 'スマホには重い · 軽いモデル推奨';
 
   @override
-  String get local_whyPhone => 'スマートフォンには重いです。軽いモデルから試してください。';
-
-  @override
-  String get local_whySlowCpu => 'GPU なしで CPU 実行のため遅い場合があります。';
+  String get local_whySlowCpu => 'CPU では遅いかも';
 
   @override
   String get local_test => 'テスト実行';
@@ -4670,7 +4664,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return '正常に動作 · 初回 $sec 秒（$device）';
+    return 'テスト成功 · $sec秒 · $device';
   }
 
   @override

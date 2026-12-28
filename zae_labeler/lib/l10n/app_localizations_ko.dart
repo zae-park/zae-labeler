@@ -4474,30 +4474,30 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get local_intro =>
-      'Apache·MIT 라이선스 모델입니다. 고르면 이 브라우저로 받아 보관하고, 파일은 이 기기 밖으로 나가지 않습니다.';
+      'Apache·MIT 라이선스 모델을 이 브라우저에 받아 씁니다. 파일은 기기 밖으로 나가지 않습니다.';
 
   @override
   String get local_runsHere =>
       '이 기기에서 실행하며 파일을 어디에도 보내지 않습니다. 처음에는 모델을 받느라 시간이 걸립니다.';
 
   @override
-  String get local_taskClassify => '분류 · 클래스 이름으로';
+  String get local_taskClassify => '분류';
 
   @override
-  String get local_taskDetect => '박스 · 클래스 이름으로';
+  String get local_taskDetect => '박스';
 
   @override
-  String get local_taskCoco => '박스 · 흔한 물체 80종';
+  String get local_taskCoco => '박스 · 80종';
 
   @override
-  String get local_descClassify => '학습 없이 프로젝트 클래스 이름만으로 이미지를 분류합니다.';
+  String get local_descClassify => '학습 없이 클래스 이름만으로 이미지를 분류합니다.';
 
   @override
-  String get local_descDetect => '프로젝트 클래스 이름으로 물체를 찾아 박스를 칩니다.';
+  String get local_descDetect => '클래스 이름으로 물체를 찾아 박스를 칩니다.';
 
   @override
   String get local_descCoco =>
-      '사람·차·동물 등 흔한 물체 80종을 찾습니다. 클래스 이름이 영어 이름(person, car, dog…)과 같아야 합니다.';
+      '흔한 물체 80종(person, car, dog…)을 찾습니다. 클래스 이름을 영어로 맞춰 주세요.';
 
   @override
   String local_sizeApprox(int mb) {
@@ -4533,12 +4533,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get segmentation_toolSmart => 'AI 선택';
 
   @override
-  String get segmentation_smartHint =>
-      '물체를 누르면 AI가 영역을 찾아 고른 클래스로 칠합니다. 점을 더 눌러 다듬으세요: 더하기는 영역을 넓히고, 빼기(또는 Shift+클릭)는 그 부분을 뺍니다. Enter: 다음 물체 · Esc: 취소 · Backspace: 마지막 점 빼기.';
+  String get segmentation_smartHint => '물체를 누르면 AI가 영역을 칠합니다. 점을 더 찍어 다듬으세요.';
 
   @override
   String segmentation_smartModel(String model) {
-    return '이 기기에서 실행: $model';
+    return '$model · CPU';
   }
 
   @override
@@ -4550,11 +4549,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get local_taskSegment => '영역 따기 · 누르기로';
+  String get local_taskSegment => '영역';
 
   @override
-  String get local_descSegment =>
-      '세그멘테이션 화면의 AI 선택 도구에서 씁니다. 물체를 누르면 영역을 따 줍니다.';
+  String get local_descSegment => '‘AI 선택’ 도구용입니다. 물체를 누르면 영역을 따 줍니다.';
 
   @override
   String get segmentation_smartAdd => '더하기';
@@ -4564,7 +4562,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String segmentation_smartPoints(int count) {
-    return '이 물체에 점 $count개';
+    return '점 $count개';
   }
 
   @override
@@ -4575,7 +4573,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '이 기기 그래픽카드(WebGPU)로 실행: $model';
+    return '$model · GPU';
   }
 
   @override
@@ -4585,59 +4583,55 @@ class AppLocalizationsKo extends AppLocalizations {
   String get key_click => '클릭';
 
   @override
-  String get local_gpuTitle => '그래픽카드로 실행 (WebGPU)';
+  String get local_gpuTitle => '그래픽카드 가속 (WebGPU)';
 
   @override
-  String get local_gpuDesc =>
-      '훨씬 빠릅니다. 받는 파일이 약 4배 커집니다(원본 정밀도). 그래픽카드에서 실패하면 자동으로 CPU로 돌립니다.';
+  String get local_gpuDesc => '더 빠르지만 받는 파일이 약 4배 큽니다. 안 되면 CPU로 돌립니다.';
 
   @override
-  String get local_gpuUnavailable => '이 브라우저는 WebGPU를 지원하지 않아 CPU로 돌립니다.';
+  String get local_gpuUnavailable => '이 브라우저는 지원하지 않아 CPU로 돌립니다.';
 
   @override
-  String get local_gpuPhone => '휴대폰에서는 기본으로 꺼 둡니다(받는 파일이 크고 메모리가 모자랄 수 있어서).';
+  String get local_gpuPhone => '휴대폰은 기본으로 꺼 둡니다.';
 
   @override
   String get local_deviceTitle => '이 기기:';
 
   @override
   String local_deviceGpu(String name) {
-    return '그래픽카드 $name';
+    return 'GPU $name';
   }
 
   @override
   String local_deviceMemory(String gb) {
-    return '메모리 약 ${gb}GB';
+    return '메모리 ${gb}GB';
   }
 
   @override
   String local_deviceFree(String size) {
-    return '이 사이트가 더 쓸 수 있는 저장 공간 $size';
+    return '남은 공간 $size';
   }
 
   @override
-  String get local_fitOk => '이 기기에서 쓸 수 있어요';
+  String get local_fitOk => '이 기기에서 사용 가능';
 
   @override
-  String get local_fitCaution => '이 기기에서는 느리거나 빠듯할 수 있어요';
+  String get local_fitHard => '쓰기 어려움';
 
   @override
-  String get local_fitHard => '이 기기에서는 쓰기 어려워요';
+  String get local_whyNoSpace => '저장 공간 부족';
 
   @override
-  String get local_whyNoSpace => '받을 저장 공간이 모자랍니다.';
+  String get local_whyLowSpace => '저장 공간 빠듯';
 
   @override
-  String get local_whyLowSpace => '저장 공간이 빠듯합니다.';
+  String get local_whyLowMemory => '메모리 부족 우려';
 
   @override
-  String get local_whyLowMemory => '메모리가 모자랄 수 있습니다.';
+  String get local_whyPhone => '휴대폰엔 무거움 · 가벼운 모델 권장';
 
   @override
-  String get local_whyPhone => '휴대폰에는 무거워요. 가벼운 모델을 먼저 써 보세요.';
-
-  @override
-  String get local_whySlowCpu => '그래픽카드 없이 CPU로 돌아서 느릴 수 있습니다.';
+  String get local_whySlowCpu => 'CPU라 느릴 수 있음';
 
   @override
   String get local_test => '시험 실행';
@@ -4647,11 +4641,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return '정상 동작 · 첫 실행 $sec초 ($device)';
+    return '시험 통과 · $sec초 · $device';
   }
 
   @override
   String local_testFailed(String error) {
-    return '시험 실행 실패: $error';
+    return '시험 실패: $error';
   }
 }

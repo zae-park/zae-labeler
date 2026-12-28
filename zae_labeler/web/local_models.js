@@ -57,7 +57,7 @@ export async function deviceInfo() {
     if (out.gpu) {
       const a = await navigator.gpu.requestAdapter();
       const info = a && (a.info || (a.requestAdapterInfo && (await a.requestAdapterInfo())));
-      if (info) out.gpuName = [info.vendor, info.architecture].filter(Boolean).join(' · ') || null;
+      if (info) out.gpuName = [info.vendor, info.architecture].filter(Boolean).join(' ') || null;
     }
   } catch (_) {
     // 제조사를 몰라도 됩니다.

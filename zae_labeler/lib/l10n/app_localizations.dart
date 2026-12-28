@@ -7769,7 +7769,7 @@ abstract class AppLocalizations {
   /// No description provided for @local_intro.
   ///
   /// In en, this message translates to:
-  /// **'Apache- and MIT-licensed models. When you pick one, it downloads to this browser and stays there. Your files never leave this device.'**
+  /// **'Apache/MIT models that download to this browser. Your files never leave this device.'**
   String get local_intro;
 
   /// No description provided for @local_runsHere.
@@ -7781,37 +7781,37 @@ abstract class AppLocalizations {
   /// No description provided for @local_taskClassify.
   ///
   /// In en, this message translates to:
-  /// **'Classification · by class name'**
+  /// **'Classify'**
   String get local_taskClassify;
 
   /// No description provided for @local_taskDetect.
   ///
   /// In en, this message translates to:
-  /// **'Boxes · by class name'**
+  /// **'Boxes'**
   String get local_taskDetect;
 
   /// No description provided for @local_taskCoco.
   ///
   /// In en, this message translates to:
-  /// **'Boxes · 80 common objects'**
+  /// **'Boxes · 80 objects'**
   String get local_taskCoco;
 
   /// No description provided for @local_descClassify.
   ///
   /// In en, this message translates to:
-  /// **'Classifies images using only your project\'s class names, no training needed.'**
+  /// **'Classifies images by class name alone, no training.'**
   String get local_descClassify;
 
   /// No description provided for @local_descDetect.
   ///
   /// In en, this message translates to:
-  /// **'Finds objects by your project\'s class names and draws boxes.'**
+  /// **'Finds objects by class name and draws boxes.'**
   String get local_descDetect;
 
   /// No description provided for @local_descCoco.
   ///
   /// In en, this message translates to:
-  /// **'Finds 80 common objects such as people, cars and animals. Class names must match the English names (person, car, dog…).'**
+  /// **'Finds 80 common objects (person, car, dog…). Use English class names.'**
   String get local_descCoco;
 
   /// No description provided for @local_sizeApprox.
@@ -7871,13 +7871,13 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_smartHint.
   ///
   /// In en, this message translates to:
-  /// **'Click an object and the AI paints its area with the selected class. Click more points to refine it: Add grows the area, Subtract (or Shift+click) removes a part. Enter: next object · Esc: cancel · Backspace: remove last point.'**
+  /// **'Click an object and the AI paints its region. Add more points to refine.'**
   String get segmentation_smartHint;
 
   /// No description provided for @segmentation_smartModel.
   ///
   /// In en, this message translates to:
-  /// **'Runs on this device: {model}'**
+  /// **'{model} · CPU'**
   String segmentation_smartModel(String model);
 
   /// No description provided for @segmentation_smartBusy.
@@ -7895,13 +7895,13 @@ abstract class AppLocalizations {
   /// No description provided for @local_taskSegment.
   ///
   /// In en, this message translates to:
-  /// **'Area · by clicking'**
+  /// **'Region'**
   String get local_taskSegment;
 
   /// No description provided for @local_descSegment.
   ///
   /// In en, this message translates to:
-  /// **'Use it with the AI select tool on the segmentation screen: click an object to get its area.'**
+  /// **'For the AI select tool: click an object to get its region.'**
   String get local_descSegment;
 
   /// No description provided for @segmentation_smartAdd.
@@ -7919,7 +7919,7 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_smartPoints.
   ///
   /// In en, this message translates to:
-  /// **'{count} points on this object'**
+  /// **'{count} points'**
   String segmentation_smartPoints(int count);
 
   /// No description provided for @segmentation_smartDone.
@@ -7937,7 +7937,7 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_smartModelGpu.
   ///
   /// In en, this message translates to:
-  /// **'Runs on this device with the GPU (WebGPU): {model}'**
+  /// **'{model} · GPU'**
   String segmentation_smartModelGpu(String model);
 
   /// No description provided for @shortcut_smartSubtract.
@@ -7955,25 +7955,25 @@ abstract class AppLocalizations {
   /// No description provided for @local_gpuTitle.
   ///
   /// In en, this message translates to:
-  /// **'Use the GPU (WebGPU)'**
+  /// **'GPU acceleration (WebGPU)'**
   String get local_gpuTitle;
 
   /// No description provided for @local_gpuDesc.
   ///
   /// In en, this message translates to:
-  /// **'Much faster. Downloads are about 4× larger (full-precision files). If the GPU fails, it switches to the CPU automatically.'**
+  /// **'Faster, but downloads are about 4× larger. Falls back to the CPU if it fails.'**
   String get local_gpuDesc;
 
   /// No description provided for @local_gpuUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'This browser does not support WebGPU, so models run on the CPU.'**
+  /// **'Not supported in this browser; runs on the CPU.'**
   String get local_gpuUnavailable;
 
   /// No description provided for @local_gpuPhone.
   ///
   /// In en, this message translates to:
-  /// **'On phones it starts off: files are larger and memory may run short.'**
+  /// **'Off by default on phones.'**
   String get local_gpuPhone;
 
   /// No description provided for @local_deviceTitle.
@@ -7991,61 +7991,55 @@ abstract class AppLocalizations {
   /// No description provided for @local_deviceMemory.
   ///
   /// In en, this message translates to:
-  /// **'memory about {gb} GB'**
+  /// **'{gb} GB memory'**
   String local_deviceMemory(String gb);
 
   /// No description provided for @local_deviceFree.
   ///
   /// In en, this message translates to:
-  /// **'{size} of storage left for this site'**
+  /// **'{size} free'**
   String local_deviceFree(String size);
 
   /// No description provided for @local_fitOk.
   ///
   /// In en, this message translates to:
-  /// **'Should run on this device'**
+  /// **'Runs on this device'**
   String get local_fitOk;
-
-  /// No description provided for @local_fitCaution.
-  ///
-  /// In en, this message translates to:
-  /// **'May be slow or tight on this device'**
-  String get local_fitCaution;
 
   /// No description provided for @local_fitHard.
   ///
   /// In en, this message translates to:
-  /// **'Hard to run on this device'**
+  /// **'Hard to run'**
   String get local_fitHard;
 
   /// No description provided for @local_whyNoSpace.
   ///
   /// In en, this message translates to:
-  /// **'Not enough storage to download it.'**
+  /// **'Not enough storage'**
   String get local_whyNoSpace;
 
   /// No description provided for @local_whyLowSpace.
   ///
   /// In en, this message translates to:
-  /// **'Storage is tight.'**
+  /// **'Storage is tight'**
   String get local_whyLowSpace;
 
   /// No description provided for @local_whyLowMemory.
   ///
   /// In en, this message translates to:
-  /// **'Memory may run short.'**
+  /// **'May run out of memory'**
   String get local_whyLowMemory;
 
   /// No description provided for @local_whyPhone.
   ///
   /// In en, this message translates to:
-  /// **'Heavy for a phone; try the lighter model first.'**
+  /// **'Heavy for a phone · try the lighter one'**
   String get local_whyPhone;
 
   /// No description provided for @local_whySlowCpu.
   ///
   /// In en, this message translates to:
-  /// **'Without the GPU it runs on the CPU and can be slow.'**
+  /// **'May be slow on the CPU'**
   String get local_whySlowCpu;
 
   /// No description provided for @local_test.
@@ -8063,7 +8057,7 @@ abstract class AppLocalizations {
   /// No description provided for @local_testOk.
   ///
   /// In en, this message translates to:
-  /// **'Works · first run {sec}s ({device})'**
+  /// **'Test passed · {sec}s · {device}'**
   String local_testOk(String sec, String device);
 
   /// No description provided for @local_testFailed.

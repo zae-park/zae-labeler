@@ -4713,32 +4713,32 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get local_intro =>
-      'Modelos con licencia Apache y MIT. Al elegir uno, se descarga en este navegador y se guarda allí. Tus archivos no salen de este dispositivo.';
+      'Modelos Apache/MIT que se descargan en este navegador. Tus archivos no salen del dispositivo.';
 
   @override
   String get local_runsHere =>
       'Se ejecuta en este dispositivo y no envía tus archivos a ningún sitio. La primera vez tarda en descargar el modelo.';
 
   @override
-  String get local_taskClassify => 'Clasificación · por nombre de clase';
+  String get local_taskClassify => 'Clasificación';
 
   @override
-  String get local_taskDetect => 'Cajas · por nombre de clase';
+  String get local_taskDetect => 'Cajas';
 
   @override
-  String get local_taskCoco => 'Cajas · 80 objetos comunes';
+  String get local_taskCoco => 'Cajas · 80 objetos';
 
   @override
   String get local_descClassify =>
-      'Clasifica imágenes solo con los nombres de clase del proyecto, sin entrenamiento.';
+      'Clasifica imágenes solo con los nombres de clase, sin entrenar.';
 
   @override
   String get local_descDetect =>
-      'Busca objetos por los nombres de clase del proyecto y dibuja cajas.';
+      'Busca objetos por nombre de clase y dibuja cajas.';
 
   @override
   String get local_descCoco =>
-      'Encuentra 80 objetos comunes como personas, coches y animales. Los nombres de clase deben coincidir con los nombres en inglés (person, car, dog…).';
+      'Busca 80 objetos comunes (person, car, dog…). Usa nombres de clase en inglés.';
 
   @override
   String local_sizeApprox(int mb) {
@@ -4775,11 +4775,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      'Haz clic en un objeto y la IA pinta su área con la clase elegida. Añade puntos para ajustarla: Añadir amplía el área, Quitar (o Mayús+clic) elimina una parte. Enter: siguiente objeto · Esc: cancelar · Retroceso: quitar el último punto.';
+      'Toca un objeto y la IA pinta su región. Añade puntos para afinarla.';
 
   @override
   String segmentation_smartModel(String model) {
-    return 'Se ejecuta en este dispositivo: $model';
+    return '$model · CPU';
   }
 
   @override
@@ -4791,11 +4791,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get local_taskSegment => 'Área · con un clic';
+  String get local_taskSegment => 'Región';
 
   @override
   String get local_descSegment =>
-      'Úsalo con la herramienta Selección IA en la pantalla de segmentación: haz clic en un objeto para obtener su área.';
+      'Para la herramienta Selección IA: toca un objeto para obtener su región.';
 
   @override
   String get segmentation_smartAdd => 'Añadir';
@@ -4805,7 +4805,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String segmentation_smartPoints(int count) {
-    return '$count puntos en este objeto';
+    return '$count puntos';
   }
 
   @override
@@ -4816,7 +4816,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return 'Se ejecuta con la GPU de este dispositivo (WebGPU): $model';
+    return '$model · GPU';
   }
 
   @override
@@ -4826,19 +4826,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get key_click => 'clic';
 
   @override
-  String get local_gpuTitle => 'Usar la GPU (WebGPU)';
+  String get local_gpuTitle => 'Aceleración por GPU (WebGPU)';
 
   @override
   String get local_gpuDesc =>
-      'Mucho más rápido. Las descargas son unas 4 veces mayores (precisión completa). Si la GPU falla, cambia a la CPU automáticamente.';
+      'Más rápido, pero las descargas son unas 4 veces mayores. Si falla, usa la CPU.';
 
   @override
   String get local_gpuUnavailable =>
-      'Este navegador no admite WebGPU, así que los modelos se ejecutan en la CPU.';
+      'Este navegador no es compatible; se usa la CPU.';
 
   @override
-  String get local_gpuPhone =>
-      'En teléfonos empieza desactivado: los archivos son más grandes y puede faltar memoria.';
+  String get local_gpuPhone => 'Desactivado por defecto en teléfonos.';
 
   @override
   String get local_deviceTitle => 'Este dispositivo:';
@@ -4850,39 +4849,34 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String local_deviceMemory(String gb) {
-    return 'memoria de unos $gb GB';
+    return '$gb GB de memoria';
   }
 
   @override
   String local_deviceFree(String size) {
-    return '$size de almacenamiento libre para este sitio';
+    return '$size libres';
   }
 
   @override
-  String get local_fitOk => 'Debería funcionar en este dispositivo';
+  String get local_fitOk => 'Funciona en este dispositivo';
 
   @override
-  String get local_fitCaution => 'Puede ir lento o justo en este dispositivo';
+  String get local_fitHard => 'Difícil de usar';
 
   @override
-  String get local_fitHard => 'Difícil de usar en este dispositivo';
+  String get local_whyNoSpace => 'Sin espacio suficiente';
 
   @override
-  String get local_whyNoSpace => 'No hay espacio suficiente para descargarlo.';
+  String get local_whyLowSpace => 'Espacio justo';
 
   @override
-  String get local_whyLowSpace => 'El almacenamiento va justo.';
+  String get local_whyLowMemory => 'Puede faltar memoria';
 
   @override
-  String get local_whyLowMemory => 'Puede faltar memoria.';
+  String get local_whyPhone => 'Pesado para un teléfono · prueba el ligero';
 
   @override
-  String get local_whyPhone =>
-      'Pesado para un teléfono; prueba primero el modelo ligero.';
-
-  @override
-  String get local_whySlowCpu =>
-      'Sin GPU se ejecuta en la CPU y puede ir lento.';
+  String get local_whySlowCpu => 'Puede ir lento en CPU';
 
   @override
   String get local_test => 'Probar';
@@ -4892,7 +4886,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'Funciona · primera ejecución $sec s ($device)';
+    return 'Prueba superada · $sec s · $device';
   }
 
   @override

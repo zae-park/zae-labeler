@@ -492,44 +492,56 @@ class _SmartOptions extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(l.segmentation_smartHint, style: hintStyle),
-        const SizedBox(height: 8),
+        // 점을 찍기 시작하면 안내문 대신 완료·취소가 그 자리에 보이게(작은 화면에서 버튼이 밀려나지 않게)
+        if (!vm.smartActive) ...[Text(l.segmentation_smartHint, style: hintStyle), const SizedBox(height: 8)],
         SegmentedButton<bool>(
           key: const Key('seg-smart-mode'),
           showSelectedIcon: false,
           style: const ButtonStyle(visualDensity: VisualDensity.compact),
           segments: [
             ButtonSegment(value: false, icon: const Icon(Icons.add_circle_outline, size: 18), label: Text(l.segmentation_smartAdd)),
-            ButtonSegment(value: true, icon: const Icon(Icons.remove_circle_outline, size: 18), label: Text(l.segmentation_smartSubtract)),
+            ButtonSegment(
+              value: true,
+              icon: const Icon(Icons.remove_circle_outline, size: 18),
+              label: Text(l.segmentation_smartSubtract),
+              tooltip: 'Shift+${l.key_click}',
+            ),
           ],
           selected: {vm.smartExclude},
           onSelectionChanged: (v) => vm.setSmartExclude(v.first),
         ),
         if (vm.smartActive) ...[
           const SizedBox(height: 8),
-          Text(l.segmentation_smartPoints(vm.smartPoints.length), style: hintStyle),
-          const SizedBox(height: 6),
+          // 단축키는 안내문 대신 버튼 툴팁으로(Enter 완료 · Esc 취소 · Backspace 마지막 점 빼기)
           Row(
             children: [
               Expanded(
-                child: FilledButton.tonalIcon(
-                  key: const Key('seg-smart-done'),
-                  onPressed: vm.smartBusy ? null : vm.finishSmart,
-                  icon: const Icon(Icons.check_rounded, size: 18),
-                  label: Text(l.segmentation_smartDone),
+                child: Tooltip(
+                  message: 'Enter',
+                  child: FilledButton.tonalIcon(
+                    key: const Key('seg-smart-done'),
+                    onPressed: vm.smartBusy ? null : vm.finishSmart,
+                    icon: const Icon(Icons.check_rounded, size: 18),
+                    label: Text(l.segmentation_smartDone),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: OutlinedButton.icon(
-                  key: const Key('seg-smart-cancel'),
-                  onPressed: vm.smartBusy ? null : vm.cancelSmart,
-                  icon: const Icon(Icons.close_rounded, size: 18),
-                  label: Text(l.segmentation_smartCancel),
+                child: Tooltip(
+                  message: 'Esc',
+                  child: OutlinedButton.icon(
+                    key: const Key('seg-smart-cancel'),
+                    onPressed: vm.smartBusy ? null : vm.cancelSmart,
+                    icon: const Icon(Icons.close_rounded, size: 18),
+                    label: Text(l.segmentation_smartCancel),
+                  ),
                 ),
               ),
             ],
           ),
+          const SizedBox(height: 4),
+          Text(l.segmentation_smartPoints(vm.smartPoints.length), style: hintStyle),
         ],
         const SizedBox(height: 8),
         Text(gpu ? l.segmentation_smartModelGpu(model) : l.segmentation_smartModel(model), style: hintStyle),

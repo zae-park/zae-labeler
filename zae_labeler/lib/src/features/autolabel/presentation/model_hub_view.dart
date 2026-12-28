@@ -385,9 +385,10 @@ class _FitLine extends StatelessWidget {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
+    // 아이콘·색이 정도를 말하고, 글은 이유만 짧게 씁니다.
     final (icon, color, label) = switch (check.fit) {
       LocalFit.ok => (Icons.check_circle_outline_rounded, const Color(0xFF15803D), l.local_fitOk),
-      LocalFit.caution => (Icons.info_outline_rounded, const Color(0xFFB45309), l.local_fitCaution),
+      LocalFit.caution => (Icons.info_outline_rounded, const Color(0xFFB45309), null),
       LocalFit.hard => (Icons.block_rounded, theme.colorScheme.error, l.local_fitHard),
     };
     final why = [
@@ -407,7 +408,7 @@ class _FitLine extends StatelessWidget {
         Icon(icon, size: 16, color: color),
         const SizedBox(width: 6),
         Expanded(
-          child: Text(why.isEmpty ? label : '$label · ${why.join(' ')}', style: theme.textTheme.bodySmall?.copyWith(color: color)),
+          child: Text([?label, ...why].join(' · '), style: theme.textTheme.bodySmall?.copyWith(color: color)),
         ),
       ],
     );
@@ -430,7 +431,7 @@ class _GpuSwitch extends ConsumerWidget {
     final facts = [
       if (device?.gpuName case final g?) l.local_deviceGpu(g),
       if (device?.memoryGb case final m?) l.local_deviceMemory(m >= 8 ? '8+' : m.toStringAsFixed(m % 1 == 0 ? 0 : 1)),
-      if (device?.freeMb case final f?) l.local_deviceFree(f >= 1024 ? '${(f / 1024).toStringAsFixed(1)} GB' : '$f MB'),
+      if (device?.freeMb case final f?) l.local_deviceFree(f >= 1024 ? '${(f / 1024).toStringAsFixed(1)}GB' : '${f}MB'),
     ];
     return Material(
       color: theme.colorScheme.surfaceContainerLow,
@@ -445,7 +446,7 @@ class _GpuSwitch extends ConsumerWidget {
           SwitchListTile(
             key: const Key('local-gpu'),
             secondary: Icon(Icons.memory_rounded, color: gpu.active ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
-            title: Text(l.local_gpuTitle),
+            title: Text(l.local_gpuTitle, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.onSurface)),
             subtitle: Text([gpu.available ? l.local_gpuDesc : l.local_gpuUnavailable, if (gpu.available && mobile) l.local_gpuPhone].join(' ')),
             value: gpu.active,
             onChanged: gpu.available ? (v) => ref.read(localGpuProvider.notifier).setOn(v) : null,
@@ -453,7 +454,8 @@ class _GpuSwitch extends ConsumerWidget {
           if (facts.isNotEmpty)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Text('${l.local_deviceTitle} ${facts.join(' · ')}', key: const Key('local-device'), style: muted),
+              // 항목 안에서는 줄을 바꾸지 않고, 항목 사이에서만 바꿉니다.
+              child: Text('${l.local_deviceTitle} ${facts.map((f) => f.replaceAll(' ', '\u00A0')).join(' · ')}', key: const Key('local-device'), style: muted),
             ),
         ],
       ),
@@ -482,7 +484,8 @@ class _OpenModelCard extends ConsumerWidget {
     final mb = (st.total / (1024 * 1024)).round();
     // GPU용 원본 파일은 CPU용(8비트)보다 약 4배 큽니다.
     final approx = ref.watch(localGpuProvider).active ? model.approxMb * 4 : model.approxMb;
-    final size = st.status == LocalModelStatus.ready && mb > 0 ? l.local_size(mb) : l.local_sizeApprox(approx);
+    // 줄이 바뀌어도 "약"과 숫자·단위가 떨어지지 않게 붙여 둡니다.
+    final size = (st.status == LocalModelStatus.ready && mb > 0 ? l.local_size(mb) : l.local_sizeApprox(approx)).replaceAll(' ', '\u00A0');
     final status = switch (st.status) {
       LocalModelStatus.ready => _Status(l.local_ready, true),
       LocalModelStatus.downloading => _Status(l.local_downloading(((st.progress ?? 0) * 100).round()), false),

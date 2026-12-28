@@ -4669,32 +4669,32 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get local_intro =>
-      'Apache और MIT लाइसेंस वाले मॉडल। चुनने पर यह इसी ब्राउज़र में डाउनलोड होकर रहता है। आपकी फ़ाइलें इस डिवाइस से बाहर नहीं जातीं।';
+      'Apache/MIT मॉडल जो इसी ब्राउज़र में डाउनलोड होते हैं। आपकी फ़ाइलें डिवाइस से बाहर नहीं जातीं।';
 
   @override
   String get local_runsHere =>
       'यह इसी डिवाइस पर चलता है और आपकी फ़ाइलें कहीं नहीं भेजता। पहली बार मॉडल डाउनलोड होने में समय लगता है।';
 
   @override
-  String get local_taskClassify => 'वर्गीकरण · क्लास नाम से';
+  String get local_taskClassify => 'वर्गीकरण';
 
   @override
-  String get local_taskDetect => 'बॉक्स · क्लास नाम से';
+  String get local_taskDetect => 'बॉक्स';
 
   @override
-  String get local_taskCoco => 'बॉक्स · 80 आम वस्तुएँ';
+  String get local_taskCoco => 'बॉक्स · 80 वस्तुएँ';
 
   @override
   String get local_descClassify =>
-      'बिना ट्रेनिंग, सिर्फ़ प्रोजेक्ट के क्लास नामों से इमेज वर्गीकृत करता है।';
+      'बिना ट्रेनिंग, सिर्फ़ क्लास नामों से इमेज वर्गीकृत करता है।';
 
   @override
   String get local_descDetect =>
-      'प्रोजेक्ट के क्लास नामों से वस्तुएँ ढूँढकर बॉक्स बनाता है।';
+      'क्लास नामों से वस्तुएँ ढूँढकर बॉक्स बनाता है।';
 
   @override
   String get local_descCoco =>
-      'लोग, कार, जानवर जैसी 80 आम वस्तुएँ ढूँढता है। क्लास नाम अंग्रेज़ी नामों (person, car, dog…) जैसे होने चाहिए।';
+      '80 आम वस्तुएँ (person, car, dog…) ढूँढता है। क्लास नाम अंग्रेज़ी में रखें।';
 
   @override
   String local_sizeApprox(int mb) {
@@ -4731,11 +4731,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      'किसी वस्तु पर क्लिक करें, AI उसका क्षेत्र चुनी गई क्लास से रंग देगा। और बिंदु जोड़कर सुधारें: जोड़ें क्षेत्र बढ़ाता है, घटाएँ (या Shift+क्लिक) उस हिस्से को हटाता है। Enter: अगली वस्तु · Esc: रद्द · Backspace: आख़िरी बिंदु हटाएँ।';
+      'वस्तु पर टैप करें, AI उसका क्षेत्र रंग देगा। सुधारने के लिए और बिंदु जोड़ें।';
 
   @override
   String segmentation_smartModel(String model) {
-    return 'इस डिवाइस पर चलता है: $model';
+    return '$model · CPU';
   }
 
   @override
@@ -4747,11 +4747,11 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get local_taskSegment => 'क्षेत्र · क्लिक से';
+  String get local_taskSegment => 'क्षेत्र';
 
   @override
   String get local_descSegment =>
-      'सेगमेंटेशन स्क्रीन के AI चयन टूल में इस्तेमाल करें: वस्तु पर क्लिक करते ही उसका क्षेत्र मिलता है।';
+      'AI चयन टूल के लिए: वस्तु पर टैप करें, क्षेत्र मिल जाएगा।';
 
   @override
   String get segmentation_smartAdd => 'जोड़ें';
@@ -4761,7 +4761,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String segmentation_smartPoints(int count) {
-    return 'इस वस्तु पर $count बिंदु';
+    return '$count बिंदु';
   }
 
   @override
@@ -4772,7 +4772,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return 'इस डिवाइस के GPU (WebGPU) पर चलता है: $model';
+    return '$model · GPU';
   }
 
   @override
@@ -4782,19 +4782,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get key_click => 'क्लिक';
 
   @override
-  String get local_gpuTitle => 'GPU से चलाएँ (WebGPU)';
+  String get local_gpuTitle => 'GPU त्वरण (WebGPU)';
 
   @override
   String get local_gpuDesc =>
-      'कहीं ज़्यादा तेज़। डाउनलोड लगभग 4 गुना बड़े होते हैं (पूरी सटीकता)। GPU विफल हो तो अपने-आप CPU पर चलता है।';
+      'तेज़, पर डाउनलोड लगभग 4 गुना बड़ा। विफल होने पर CPU पर चलता है।';
 
   @override
   String get local_gpuUnavailable =>
-      'यह ब्राउज़र WebGPU सपोर्ट नहीं करता, इसलिए मॉडल CPU पर चलते हैं।';
+      'यह ब्राउज़र समर्थित नहीं; CPU पर चलता है।';
 
   @override
-  String get local_gpuPhone =>
-      'फ़ोन पर यह शुरू में बंद रहता है: फ़ाइलें बड़ी होती हैं और मेमोरी कम पड़ सकती है।';
+  String get local_gpuPhone => 'फ़ोन पर डिफ़ॉल्ट रूप से बंद।';
 
   @override
   String get local_deviceTitle => 'यह डिवाइस:';
@@ -4806,38 +4805,34 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String local_deviceMemory(String gb) {
-    return 'मेमोरी लगभग $gb GB';
+    return '$gb GB मेमोरी';
   }
 
   @override
   String local_deviceFree(String size) {
-    return 'इस साइट के लिए $size स्टोरेज बाकी';
+    return '$size खाली';
   }
 
   @override
-  String get local_fitOk => 'इस डिवाइस पर चलना चाहिए';
+  String get local_fitOk => 'इस डिवाइस पर चलेगा';
 
   @override
-  String get local_fitCaution => 'इस डिवाइस पर धीमा या तंग हो सकता है';
+  String get local_fitHard => 'चलाना मुश्किल';
 
   @override
-  String get local_fitHard => 'इस डिवाइस पर चलाना मुश्किल है';
+  String get local_whyNoSpace => 'स्टोरेज कम है';
 
   @override
-  String get local_whyNoSpace => 'डाउनलोड के लिए पर्याप्त स्टोरेज नहीं है।';
+  String get local_whyLowSpace => 'स्टोरेज तंग है';
 
   @override
-  String get local_whyLowSpace => 'स्टोरेज कम है।';
+  String get local_whyLowMemory => 'मेमोरी कम पड़ सकती है';
 
   @override
-  String get local_whyLowMemory => 'मेमोरी कम पड़ सकती है।';
+  String get local_whyPhone => 'फ़ोन के लिए भारी · हल्का मॉडल आज़माएँ';
 
   @override
-  String get local_whyPhone => 'फ़ोन के लिए भारी है; पहले हल्का मॉडल आज़माएँ।';
-
-  @override
-  String get local_whySlowCpu =>
-      'GPU के बिना CPU पर चलता है और धीमा हो सकता है।';
+  String get local_whySlowCpu => 'CPU पर धीमा हो सकता है';
 
   @override
   String get local_test => 'टेस्ट रन';
@@ -4847,7 +4842,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'ठीक चलता है · पहला रन $sec सेकंड ($device)';
+    return 'टेस्ट पास · $sec सेकंड · $device';
   }
 
   @override

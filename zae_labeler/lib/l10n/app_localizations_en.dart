@@ -4666,32 +4666,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get local_intro =>
-      'Apache- and MIT-licensed models. When you pick one, it downloads to this browser and stays there. Your files never leave this device.';
+      'Apache/MIT models that download to this browser. Your files never leave this device.';
 
   @override
   String get local_runsHere =>
       'Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.';
 
   @override
-  String get local_taskClassify => 'Classification · by class name';
+  String get local_taskClassify => 'Classify';
 
   @override
-  String get local_taskDetect => 'Boxes · by class name';
+  String get local_taskDetect => 'Boxes';
 
   @override
-  String get local_taskCoco => 'Boxes · 80 common objects';
+  String get local_taskCoco => 'Boxes · 80 objects';
 
   @override
   String get local_descClassify =>
-      'Classifies images using only your project\'s class names, no training needed.';
+      'Classifies images by class name alone, no training.';
 
   @override
-  String get local_descDetect =>
-      'Finds objects by your project\'s class names and draws boxes.';
+  String get local_descDetect => 'Finds objects by class name and draws boxes.';
 
   @override
   String get local_descCoco =>
-      'Finds 80 common objects such as people, cars and animals. Class names must match the English names (person, car, dog…).';
+      'Finds 80 common objects (person, car, dog…). Use English class names.';
 
   @override
   String local_sizeApprox(int mb) {
@@ -4728,11 +4727,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      'Click an object and the AI paints its area with the selected class. Click more points to refine it: Add grows the area, Subtract (or Shift+click) removes a part. Enter: next object · Esc: cancel · Backspace: remove last point.';
+      'Click an object and the AI paints its region. Add more points to refine.';
 
   @override
   String segmentation_smartModel(String model) {
-    return 'Runs on this device: $model';
+    return '$model · CPU';
   }
 
   @override
@@ -4744,11 +4743,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get local_taskSegment => 'Area · by clicking';
+  String get local_taskSegment => 'Region';
 
   @override
   String get local_descSegment =>
-      'Use it with the AI select tool on the segmentation screen: click an object to get its area.';
+      'For the AI select tool: click an object to get its region.';
 
   @override
   String get segmentation_smartAdd => 'Add';
@@ -4758,7 +4757,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String segmentation_smartPoints(int count) {
-    return '$count points on this object';
+    return '$count points';
   }
 
   @override
@@ -4769,7 +4768,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return 'Runs on this device with the GPU (WebGPU): $model';
+    return '$model · GPU';
   }
 
   @override
@@ -4779,19 +4778,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get key_click => 'click';
 
   @override
-  String get local_gpuTitle => 'Use the GPU (WebGPU)';
+  String get local_gpuTitle => 'GPU acceleration (WebGPU)';
 
   @override
   String get local_gpuDesc =>
-      'Much faster. Downloads are about 4× larger (full-precision files). If the GPU fails, it switches to the CPU automatically.';
+      'Faster, but downloads are about 4× larger. Falls back to the CPU if it fails.';
 
   @override
   String get local_gpuUnavailable =>
-      'This browser does not support WebGPU, so models run on the CPU.';
+      'Not supported in this browser; runs on the CPU.';
 
   @override
-  String get local_gpuPhone =>
-      'On phones it starts off: files are larger and memory may run short.';
+  String get local_gpuPhone => 'Off by default on phones.';
 
   @override
   String get local_deviceTitle => 'This device:';
@@ -4803,39 +4801,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String local_deviceMemory(String gb) {
-    return 'memory about $gb GB';
+    return '$gb GB memory';
   }
 
   @override
   String local_deviceFree(String size) {
-    return '$size of storage left for this site';
+    return '$size free';
   }
 
   @override
-  String get local_fitOk => 'Should run on this device';
+  String get local_fitOk => 'Runs on this device';
 
   @override
-  String get local_fitCaution => 'May be slow or tight on this device';
+  String get local_fitHard => 'Hard to run';
 
   @override
-  String get local_fitHard => 'Hard to run on this device';
+  String get local_whyNoSpace => 'Not enough storage';
 
   @override
-  String get local_whyNoSpace => 'Not enough storage to download it.';
+  String get local_whyLowSpace => 'Storage is tight';
 
   @override
-  String get local_whyLowSpace => 'Storage is tight.';
+  String get local_whyLowMemory => 'May run out of memory';
 
   @override
-  String get local_whyLowMemory => 'Memory may run short.';
+  String get local_whyPhone => 'Heavy for a phone · try the lighter one';
 
   @override
-  String get local_whyPhone =>
-      'Heavy for a phone; try the lighter model first.';
-
-  @override
-  String get local_whySlowCpu =>
-      'Without the GPU it runs on the CPU and can be slow.';
+  String get local_whySlowCpu => 'May be slow on the CPU';
 
   @override
   String get local_test => 'Test run';
@@ -4845,7 +4838,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'Works · first run ${sec}s ($device)';
+    return 'Test passed · ${sec}s · $device';
   }
 
   @override

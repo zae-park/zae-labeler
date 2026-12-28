@@ -2244,8 +2244,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String local_fitOk = keepWords(_i.local_fitOk);
   @override
-  late final String local_fitCaution = keepWords(_i.local_fitCaution);
-  @override
   late final String local_fitHard = keepWords(_i.local_fitHard);
   @override
   late final String local_whyNoSpace = keepWords(_i.local_whyNoSpace);

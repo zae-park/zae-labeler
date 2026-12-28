@@ -494,7 +494,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('local-test-clip-b32')));
     await tester.pumpAndSettle();
     expect(engine.tested, ['clip-b32']);
-    expect(find.text('Works · first run 1.2s (CPU)'), findsOneWidget);
+    expect(find.text('Test passed · 1.2s · CPU'), findsOneWidget);
 
     // 박스 모델은 분류 프로젝트에 쓸 수 없음 → 고를 프로젝트 없음
     await tester.ensureVisible(find.byKey(const ValueKey('local-apply-owlvit-b32')));
