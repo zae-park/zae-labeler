@@ -2692,14 +2692,46 @@
     "hub_importPredictions": "Import predictions",
     "hub_unsupportedMode": "AI auto-labeling isn't available for this type yet",
     "hub_noProjects": "Create a project to apply AI here.",
-    "hub_soon": "Coming soon",
-    "hub_browserTitle": "Models that run in your browser",
-    "hub_browserDesc": "We are preparing models that run on this device with no server or API key.",
-    "hub_browserClassify": "Image classification",
-    "hub_browserDetect": "Object detection (boxes)",
-    "hub_browserSegment": "Segmentation",
     "hub_statusReady": "Ready",
     "hub_statusNeedsKey": "Needs a key",
     "hub_statusOff": "Not connected",
-    "hub_statusUnsupported": "Computer only"
+    "hub_statusUnsupported": "Computer only",
+    "local_title": "Open models",
+    "local_intro": "Apache- and MIT-licensed models. When you pick one, it downloads to this browser and stays there. Your files never leave this device.",
+    "local_runsHere": "Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.",
+    "local_taskClassify": "Classification · by class name",
+    "local_taskDetect": "Boxes · by class name",
+    "local_taskCoco": "Boxes · 80 common objects",
+    "local_descClassify": "Classifies images using only your project's class names, no training needed.",
+    "local_descDetect": "Finds objects by your project's class names and draws boxes.",
+    "local_descCoco": "Finds 80 common objects such as people, cars and animals. Class names must match the English names (person, car, dog…).",
+    "local_sizeApprox": "About {mb} MB",
+    "local_size": "{mb} MB",
+    "local_download": "Download",
+    "local_remove": "Delete",
+    "local_downloading": "Downloading {pct}%",
+    "local_ready": "Downloaded",
+    "local_failed": "Download failed",
+    "local_webOnly": "Available in the web app (Chrome, Edge).",
+    "@local_sizeApprox": {
+        "placeholders": {
+            "mb": {
+                "type": "int"
+            }
+        }
+    },
+    "@local_size": {
+        "placeholders": {
+            "mb": {
+                "type": "int"
+            }
+        }
+    },
+    "@local_downloading": {
+        "placeholders": {
+            "pct": {
+                "type": "int"
+            }
+        }
+    }
 }

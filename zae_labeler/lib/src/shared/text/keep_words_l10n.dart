@@ -2174,18 +2174,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String hub_noProjects = keepWords(_i.hub_noProjects);
   @override
-  late final String hub_soon = keepWords(_i.hub_soon);
-  @override
-  late final String hub_browserTitle = keepWords(_i.hub_browserTitle);
-  @override
-  late final String hub_browserDesc = keepWords(_i.hub_browserDesc);
-  @override
-  late final String hub_browserClassify = keepWords(_i.hub_browserClassify);
-  @override
-  late final String hub_browserDetect = keepWords(_i.hub_browserDetect);
-  @override
-  late final String hub_browserSegment = keepWords(_i.hub_browserSegment);
-  @override
   late final String hub_statusReady = keepWords(_i.hub_statusReady);
   @override
   late final String hub_statusNeedsKey = keepWords(_i.hub_statusNeedsKey);
@@ -2193,6 +2181,34 @@ class KeepWordsLocalizations extends AppLocalizations {
   late final String hub_statusOff = keepWords(_i.hub_statusOff);
   @override
   late final String hub_statusUnsupported = keepWords(_i.hub_statusUnsupported);
+  @override
+  late final String local_title = keepWords(_i.local_title);
+  @override
+  late final String local_intro = keepWords(_i.local_intro);
+  @override
+  late final String local_runsHere = keepWords(_i.local_runsHere);
+  @override
+  late final String local_taskClassify = keepWords(_i.local_taskClassify);
+  @override
+  late final String local_taskDetect = keepWords(_i.local_taskDetect);
+  @override
+  late final String local_taskCoco = keepWords(_i.local_taskCoco);
+  @override
+  late final String local_descClassify = keepWords(_i.local_descClassify);
+  @override
+  late final String local_descDetect = keepWords(_i.local_descDetect);
+  @override
+  late final String local_descCoco = keepWords(_i.local_descCoco);
+  @override
+  late final String local_download = keepWords(_i.local_download);
+  @override
+  late final String local_remove = keepWords(_i.local_remove);
+  @override
+  late final String local_ready = keepWords(_i.local_ready);
+  @override
+  late final String local_failed = keepWords(_i.local_failed);
+  @override
+  late final String local_webOnly = keepWords(_i.local_webOnly);
   @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
@@ -2575,6 +2591,12 @@ class KeepWordsLocalizations extends AppLocalizations {
   String todo_warnings(int count) => keepWords(_i.todo_warnings(count));
   @override
   String todo_remaining(int count) => keepWords(_i.todo_remaining(count));
+  @override
+  String local_sizeApprox(int mb) => keepWords(_i.local_sizeApprox(mb));
+  @override
+  String local_size(int mb) => keepWords(_i.local_size(mb));
+  @override
+  String local_downloading(int pct) => keepWords(_i.local_downloading(pct));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

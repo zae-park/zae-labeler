@@ -4697,25 +4697,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hub_noProjects => 'Crea un proyecto para aplicar IA aquí.';
 
   @override
-  String get hub_soon => 'Próximamente';
-
-  @override
-  String get hub_browserTitle => 'Modelos que se ejecutan en tu navegador';
-
-  @override
-  String get hub_browserDesc =>
-      'Estamos preparando modelos que se ejecutan en este dispositivo, sin servidor ni clave de API.';
-
-  @override
-  String get hub_browserClassify => 'Clasificación de imágenes';
-
-  @override
-  String get hub_browserDetect => 'Detección de objetos (cajas)';
-
-  @override
-  String get hub_browserSegment => 'Segmentación';
-
-  @override
   String get hub_statusReady => 'Listo';
 
   @override
@@ -4726,4 +4707,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hub_statusUnsupported => 'Solo en ordenador';
+
+  @override
+  String get local_title => 'Modelos abiertos';
+
+  @override
+  String get local_intro =>
+      'Modelos con licencia Apache y MIT. Al elegir uno, se descarga en este navegador y se guarda allí. Tus archivos no salen de este dispositivo.';
+
+  @override
+  String get local_runsHere =>
+      'Se ejecuta en este dispositivo y no envía tus archivos a ningún sitio. La primera vez tarda en descargar el modelo.';
+
+  @override
+  String get local_taskClassify => 'Clasificación · por nombre de clase';
+
+  @override
+  String get local_taskDetect => 'Cajas · por nombre de clase';
+
+  @override
+  String get local_taskCoco => 'Cajas · 80 objetos comunes';
+
+  @override
+  String get local_descClassify =>
+      'Clasifica imágenes solo con los nombres de clase del proyecto, sin entrenamiento.';
+
+  @override
+  String get local_descDetect =>
+      'Busca objetos por los nombres de clase del proyecto y dibuja cajas.';
+
+  @override
+  String get local_descCoco =>
+      'Encuentra 80 objetos comunes como personas, coches y animales. Los nombres de clase deben coincidir con los nombres en inglés (person, car, dog…).';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return 'Unos $mb MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get local_download => 'Descargar';
+
+  @override
+  String get local_remove => 'Eliminar';
+
+  @override
+  String local_downloading(int pct) {
+    return 'Descargando $pct %';
+  }
+
+  @override
+  String get local_ready => 'Descargado';
+
+  @override
+  String get local_failed => 'Error de descarga';
+
+  @override
+  String get local_webOnly => 'Disponible en la app web (Chrome, Edge).';
 }

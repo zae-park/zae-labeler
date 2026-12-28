@@ -4653,25 +4653,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get hub_noProjects => 'प्रोजेक्ट बनाएँ, फिर यहाँ AI लागू करें।';
 
   @override
-  String get hub_soon => 'जल्द आ रहा है';
-
-  @override
-  String get hub_browserTitle => 'ब्राउज़र में चलने वाले मॉडल';
-
-  @override
-  String get hub_browserDesc =>
-      'हम ऐसे मॉडल तैयार कर रहे हैं जो बिना सर्वर या API कुंजी के इसी डिवाइस पर चलें।';
-
-  @override
-  String get hub_browserClassify => 'इमेज वर्गीकरण';
-
-  @override
-  String get hub_browserDetect => 'वस्तु पहचान (बॉक्स)';
-
-  @override
-  String get hub_browserSegment => 'सेगमेंटेशन';
-
-  @override
   String get hub_statusReady => 'तैयार';
 
   @override
@@ -4682,4 +4663,66 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hub_statusUnsupported => 'केवल कंप्यूटर पर';
+
+  @override
+  String get local_title => 'ओपन मॉडल';
+
+  @override
+  String get local_intro =>
+      'Apache और MIT लाइसेंस वाले मॉडल। चुनने पर यह इसी ब्राउज़र में डाउनलोड होकर रहता है। आपकी फ़ाइलें इस डिवाइस से बाहर नहीं जातीं।';
+
+  @override
+  String get local_runsHere =>
+      'यह इसी डिवाइस पर चलता है और आपकी फ़ाइलें कहीं नहीं भेजता। पहली बार मॉडल डाउनलोड होने में समय लगता है।';
+
+  @override
+  String get local_taskClassify => 'वर्गीकरण · क्लास नाम से';
+
+  @override
+  String get local_taskDetect => 'बॉक्स · क्लास नाम से';
+
+  @override
+  String get local_taskCoco => 'बॉक्स · 80 आम वस्तुएँ';
+
+  @override
+  String get local_descClassify =>
+      'बिना ट्रेनिंग, सिर्फ़ प्रोजेक्ट के क्लास नामों से इमेज वर्गीकृत करता है।';
+
+  @override
+  String get local_descDetect =>
+      'प्रोजेक्ट के क्लास नामों से वस्तुएँ ढूँढकर बॉक्स बनाता है।';
+
+  @override
+  String get local_descCoco =>
+      'लोग, कार, जानवर जैसी 80 आम वस्तुएँ ढूँढता है। क्लास नाम अंग्रेज़ी नामों (person, car, dog…) जैसे होने चाहिए।';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return 'लगभग $mb MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get local_download => 'डाउनलोड';
+
+  @override
+  String get local_remove => 'हटाएँ';
+
+  @override
+  String local_downloading(int pct) {
+    return 'डाउनलोड हो रहा है $pct%';
+  }
+
+  @override
+  String get local_ready => 'डाउनलोड हुआ';
+
+  @override
+  String get local_failed => 'डाउनलोड नहीं हुआ';
+
+  @override
+  String get local_webOnly => 'वेब ऐप (Chrome, Edge) में उपलब्ध।';
 }

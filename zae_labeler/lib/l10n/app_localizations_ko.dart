@@ -4458,24 +4458,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hub_noProjects => '프로젝트를 만들면 여기서 AI를 적용할 수 있습니다.';
 
   @override
-  String get hub_soon => '준비 중';
-
-  @override
-  String get hub_browserTitle => '브라우저에서 바로 도는 모델';
-
-  @override
-  String get hub_browserDesc => '서버나 API 키 없이 이 기기에서 실행되는 모델을 준비하고 있습니다.';
-
-  @override
-  String get hub_browserClassify => '이미지 분류';
-
-  @override
-  String get hub_browserDetect => '물체 찾기(박스)';
-
-  @override
-  String get hub_browserSegment => '영역 따기(세그멘테이션)';
-
-  @override
   String get hub_statusReady => '사용 가능';
 
   @override
@@ -4486,4 +4468,64 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hub_statusUnsupported => '컴퓨터에서만';
+
+  @override
+  String get local_title => '오픈 모델';
+
+  @override
+  String get local_intro =>
+      'Apache·MIT 라이선스 모델입니다. 고르면 이 브라우저로 받아 보관하고, 파일은 이 기기 밖으로 나가지 않습니다.';
+
+  @override
+  String get local_runsHere =>
+      '이 기기에서 실행하며 파일을 어디에도 보내지 않습니다. 처음에는 모델을 받느라 시간이 걸립니다.';
+
+  @override
+  String get local_taskClassify => '분류 · 클래스 이름으로';
+
+  @override
+  String get local_taskDetect => '박스 · 클래스 이름으로';
+
+  @override
+  String get local_taskCoco => '박스 · 흔한 물체 80종';
+
+  @override
+  String get local_descClassify => '학습 없이 프로젝트 클래스 이름만으로 이미지를 분류합니다.';
+
+  @override
+  String get local_descDetect => '프로젝트 클래스 이름으로 물체를 찾아 박스를 칩니다.';
+
+  @override
+  String get local_descCoco =>
+      '사람·차·동물 등 흔한 물체 80종을 찾습니다. 클래스 이름이 영어 이름(person, car, dog…)과 같아야 합니다.';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '약 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => '받기';
+
+  @override
+  String get local_remove => '지우기';
+
+  @override
+  String local_downloading(int pct) {
+    return '받는 중 $pct%';
+  }
+
+  @override
+  String get local_ready => '받음';
+
+  @override
+  String get local_failed => '받지 못함';
+
+  @override
+  String get local_webOnly => '웹 앱(크롬·엣지)에서 쓸 수 있습니다.';
 }

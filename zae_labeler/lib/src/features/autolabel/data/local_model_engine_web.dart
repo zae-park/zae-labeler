@@ -1,0 +1,80 @@
+// lib/src/features/autolabel/data/local_model_engine_web.dart
+//
+// web/local_models.js를 처음 쓸 때 불러와서 부릅니다(앱 시작에는 아무것도 받지 않음).
+import 'dart:convert';
+import 'dart:js_interop';
+import 'dart:typed_data';
+
+import 'package:web/web.dart' as web;
+
+import '../domain/open_models.dart';
+import 'local_model_engine.dart';
+
+LocalModelEngine createEngine() => _WebEngine();
+
+extension type _Module._(JSObject _) implements JSObject {
+  external JSPromise<JSAny?> load(JSString task, JSString repo, JSFunction? onProgress);
+  external JSPromise<JSAny?> remove(JSString repo);
+  external JSPromise<JSString> classify(JSString task, JSString repo, JSUint8Array image, JSArray<JSString> labels);
+  external JSPromise<JSString> detect(JSString task, JSString repo, JSUint8Array image, JSArray<JSString>? labels, JSNumber threshold);
+}
+
+class _WebEngine implements LocalModelEngine {
+  Future<_Module>? _module;
+
+  /// 처음 부를 때 한 번만 불러옵니다. 실패하면 다음에 다시 시도합니다.
+  Future<_Module> _mod() async {
+    final f = _module ??= () async {
+      final url = Uri.parse(web.document.baseURI).resolve('local_models.js').toString();
+      return await importModule(url.toJS).toDart as _Module;
+    }();
+    try {
+      return await f;
+    } catch (_) {
+      _module = null;
+      rethrow;
+    }
+  }
+
+  @override
+  bool get supported => true;
+
+  @override
+  Future<void> load(OpenModel model, {void Function(int loaded, int total)? onProgress}) async {
+    final m = await _mod();
+    final cb = onProgress == null ? null : ((JSNumber loaded, JSNumber total) => onProgress(loaded.toDartInt, total.toDartInt)).toJS;
+    await m.load(model.task.pipeline.toJS, model.repo.toJS, cb).toDart;
+  }
+
+  @override
+  Future<void> remove(OpenModel model) async {
+    final m = await _mod();
+    await m.remove(model.repo.toJS).toDart;
+  }
+
+  @override
+  Future<List<LocalScore>> classify(OpenModel model, Uint8List image, List<String> labels) async {
+    final m = await _mod();
+    final raw = await m.classify(model.task.pipeline.toJS, model.repo.toJS, image.toJS, [for (final l in labels) l.toJS].toJS).toDart;
+    return [for (final o in jsonDecode(raw.toDart) as List) LocalScore(o['label'] as String, (o['score'] as num).toDouble())];
+  }
+
+  @override
+  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels}) async {
+    final m = await _mod();
+    final raw = await m
+        .detect(model.task.pipeline.toJS, model.repo.toJS, image.toJS, labels == null ? null : [for (final l in labels) l.toJS].toJS, model.threshold.toJS)
+        .toDart;
+    return [
+      for (final o in jsonDecode(raw.toDart) as List)
+        LocalBox(
+          o['label'] as String,
+          (o['score'] as num).toDouble(),
+          (o['box']['xmin'] as num).toDouble(),
+          (o['box']['ymin'] as num).toDouble(),
+          (o['box']['xmax'] as num).toDouble(),
+          (o['box']['ymax'] as num).toDouble(),
+        ),
+    ];
+  }
+}

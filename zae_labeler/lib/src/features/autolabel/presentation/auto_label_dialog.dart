@@ -14,15 +14,18 @@ import '../../review/review.dart';
 import '../application/auto_label_runner.dart';
 import '../data/claude_labeler.dart';
 import '../application/auto_label_provider.dart';
+import '../application/local_models_provider.dart';
+import '../domain/open_models.dart';
 
 /// 이 프로젝트에 AI 자동 라벨링을 쓸 수 있는지(라벨링 종류에 따라).
 bool canAutoLabel(Project project) => autoLabelSupportsMode(project.mode);
 
 /// AI 자동 라벨링 대화상자를 엽니다.
-Future<void> showAutoLabelDialog(BuildContext context, Project project) => showDialog<void>(
+/// [localModel]을 주면 API 키 대신 이 기기에서 오픈 모델로 라벨링합니다.
+Future<void> showAutoLabelDialog(BuildContext context, Project project, {OpenModel? localModel}) => showDialog<void>(
   context: context,
   barrierDismissible: false,
-  builder: (_) => AutoLabelDialog(project: project),
+  builder: (_) => AutoLabelDialog(project: project, localModel: localModel),
 );
 
 class AutoLabelButton extends ConsumerWidget {
@@ -43,7 +46,8 @@ class AutoLabelButton extends ConsumerWidget {
 
 class AutoLabelDialog extends ConsumerStatefulWidget {
   final Project project;
-  const AutoLabelDialog({super.key, required this.project});
+  final OpenModel? localModel;
+  const AutoLabelDialog({super.key, required this.project, this.localModel});
 
   @override
   ConsumerState<AutoLabelDialog> createState() => _AutoLabelDialogState();
@@ -91,6 +95,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   ];
 
   Future<void> _start() async {
+    if (widget.localModel case final m?) return _startLocal(m);
     final settings = ref.read(autoLabelSettingsProvider.notifier);
     await settings.save(apiKey: _key.text, model: _model);
     final key = ref.read(autoLabelSettingsProvider).apiKey;
@@ -131,6 +136,52 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     }
   }
 
+  Future<void> _startLocal(OpenModel m) async {
+    final all = _targets(_scope);
+    final ids = _limit == null ? all : all.take(_limit!).toList();
+    final project = widget.project;
+    final load = ref.read(autoLabelFileLoaderProvider);
+    final runner = AutoLabelRunner(
+      project: project,
+      loadFiles: (id) => load(project, id),
+      ask: localModelAsk(ref.read(localModelEngineProvider), m, project),
+      labels: ref.read(labelUseCasesProvider),
+      markReview: ref.read(projectListProvider.notifier).setReviewMarks,
+      source: m.name,
+      concurrency: 1,
+    );
+    setState(() {
+      _runner = runner;
+      _progress = AutoLabelProgress(total: ids.length);
+    });
+    // 아직 받지 않았으면 먼저 받습니다(진행은 모델 탭과 같은 상태로 보입니다).
+    if (!await ref.read(localModelsProvider.notifier).download(m)) {
+      if (mounted) {
+        setState(() {
+          _progress = AutoLabelProgress(total: ids.length, stopError: ref.read(localModelsProvider)[m.id]?.error ?? 'download failed');
+          _finished = true;
+        });
+      }
+      return;
+    }
+    final result = await runner.run(
+      ids,
+      onProgress: (p) {
+        if (mounted) setState(() => _progress = p);
+      },
+    );
+    if (result.saved > 0) {
+      ref.invalidate(reviewLabelsProvider(project.id));
+      ref.invalidate(projectSummaryProvider(project.id));
+    }
+    if (mounted) {
+      setState(() {
+        _progress = result;
+        _finished = true;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final running = _runner != null && !_finished;
@@ -139,7 +190,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
         children: [
           const Icon(Icons.auto_awesome_outlined),
           const SizedBox(width: 8),
-          Expanded(child: Text(context.l10n.ai_autoLabel)),
+          Expanded(child: Text(widget.localModel == null ? context.l10n.ai_autoLabel : '${context.l10n.ai_autoLabel} · ${widget.localModel!.name}')),
         ],
       ),
       content: SizedBox(width: 480, child: SingleChildScrollView(child: _runner == null ? _setup(context) : _status(context))),
@@ -151,7 +202,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
         if (_runner == null)
           FilledButton(
             key: const ValueKey('auto-label-start'),
-            onPressed: _items != null && _key.text.trim().isNotEmpty && _targets(_scope).isNotEmpty ? _start : null,
+            onPressed: _items != null && (widget.localModel != null || _key.text.trim().isNotEmpty) && _targets(_scope).isNotEmpty ? _start : null,
             child: Text(context.l10n.ai_start),
           ),
       ],
@@ -169,52 +220,57 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        TextField(
-          key: const ValueKey('auto-label-key'),
-          controller: _key,
-          obscureText: _obscure,
-          autocorrect: false,
-          enableSuggestions: false,
-          onChanged: (_) => setState(() {}),
-          decoration: InputDecoration(
-            labelText: l.ai_keyLabel,
-            hintText: 'sk-ant-…',
-            suffixIcon: IconButton(
-              icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-              onPressed: () => setState(() => _obscure = !_obscure),
+        if (widget.localModel == null) ...[
+          TextField(
+            key: const ValueKey('auto-label-key'),
+            controller: _key,
+            obscureText: _obscure,
+            autocorrect: false,
+            enableSuggestions: false,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              labelText: l.ai_keyLabel,
+              hintText: 'sk-ant-…',
+              suffixIcon: IconButton(
+                icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
+                onPressed: () => setState(() => _obscure = !_obscure),
+              ),
             ),
           ),
-        ),
-        const SizedBox(height: 6),
-        Text(l.ai_keyHelp, style: muted),
-        if (hasSavedKey)
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              icon: const Icon(Icons.key_off_outlined, size: 18),
-              label: Text(l.ai_forgetKey),
-              onPressed: () async {
-                await ref.read(autoLabelSettingsProvider.notifier).forgetKey();
-                setState(() => _key.clear());
-              },
+          const SizedBox(height: 6),
+          Text(l.ai_keyHelp, style: muted),
+          if (hasSavedKey)
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                icon: const Icon(Icons.key_off_outlined, size: 18),
+                label: Text(l.ai_forgetKey),
+                onPressed: () async {
+                  await ref.read(autoLabelSettingsProvider.notifier).forgetKey();
+                  setState(() => _key.clear());
+                },
+              ),
             ),
+          const SizedBox(height: 12),
+          Text(l.ai_model, style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 8),
+          SegmentedButton<String>(
+            key: const Key('auto-label-model'),
+            showSelectedIcon: false,
+            segments: [for (final m in autoLabelModels) ButtonSegment(value: m, label: Text(autoLabelModelName(m).replaceFirst('Claude ', '')))],
+            selected: {_model},
+            onSelectionChanged: (v) {
+              setState(() => _model = v.first);
+              ref.read(autoLabelSettingsProvider.notifier).setModel(v.first);
+            },
           ),
-        const SizedBox(height: 12),
-        Text(l.ai_model, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: 8),
-        SegmentedButton<String>(
-          key: const Key('auto-label-model'),
-          showSelectedIcon: false,
-          segments: [for (final m in autoLabelModels) ButtonSegment(value: m, label: Text(autoLabelModelName(m).replaceFirst('Claude ', '')))],
-          selected: {_model},
-          onSelectionChanged: (v) {
-            setState(() => _model = v.first);
-            ref.read(autoLabelSettingsProvider.notifier).setModel(v.first);
-          },
-        ),
-        const SizedBox(height: 6),
-        Text(l.ai_modelHint, style: muted),
-        const SizedBox(height: 12),
+          const SizedBox(height: 6),
+          Text(l.ai_modelHint, style: muted),
+          const SizedBox(height: 12),
+        ] else ...[
+          Text(l.local_runsHere, key: const ValueKey('auto-label-local'), style: muted),
+          const SizedBox(height: 12),
+        ],
         if (_items == null)
           const LinearProgressIndicator()
         else if (notApproved == 0)
@@ -245,7 +301,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           ),
         ],
         const SizedBox(height: 8),
-        Text(l.ai_privacy, style: muted),
+        if (widget.localModel == null) Text(l.ai_privacy, style: muted),
       ],
     );
   }

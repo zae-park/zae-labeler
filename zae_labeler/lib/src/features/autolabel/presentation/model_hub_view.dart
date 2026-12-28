@@ -15,6 +15,8 @@ import '../../agent/agent.dart';
 import '../../project/project.dart';
 import '../../review/review.dart';
 import '../application/auto_label_provider.dart';
+import '../application/local_models_provider.dart';
+import '../domain/open_models.dart';
 import '../data/claude_labeler.dart';
 import 'auto_label_dialog.dart';
 
@@ -111,31 +113,15 @@ class ModelHubView extends ConsumerWidget {
       ],
     );
 
-    final browserCard = _ModelCard(
-      key: const Key('hub-browser'),
-      icon: Icons.memory_rounded,
-      color: const Color(0xFF6366F1),
-      title: l.hub_browserTitle,
-      desc: l.hub_browserDesc,
-      status: _Status(l.hub_soon, false),
-      muted: true,
-      extra: Wrap(
-        spacing: 6,
-        runSpacing: 6,
-        children: [
-          for (final t in [l.hub_browserClassify, l.hub_browserDetect, l.hub_browserSegment])
-            Chip(label: Text(t), visualDensity: VisualDensity.compact, materialTapTargetSize: MaterialTapTargetSize.shrinkWrap),
-        ],
-      ),
-    );
-
-    final cards = [claude, agentCard, importCard, browserCard];
+    final engineOk = ref.watch(localModelEngineProvider).supported;
+    final cards = [claude, agentCard, importCard];
     return LayoutBuilder(
       builder: (context, box) {
-        final cols = box.maxWidth >= 900 ? 2 : 1;
         const gap = 16.0;
         final inner = (box.maxWidth.clamp(0, 1100) - 32).toDouble();
-        final w = (inner - gap * (cols - 1)) / cols;
+        double width(int cols) => (inner - gap * (cols - 1)) / cols;
+        final topCols = box.maxWidth >= 1100 ? 3 : (box.maxWidth >= 760 ? 2 : 1);
+        final modelCols = box.maxWidth >= 760 ? 2 : 1;
         return SingleChildScrollView(
           key: const Key('model-hub'),
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
@@ -146,11 +132,32 @@ class ModelHubView extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(l.hub_intro, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 20),
+                  Text(l.hub_connected, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 12),
                   Wrap(
                     spacing: gap,
                     runSpacing: gap,
-                    children: [for (final c in cards) SizedBox(width: w, child: c)],
+                    children: [for (final c in cards) SizedBox(width: width(topCols), child: c)],
+                  ),
+                  const SizedBox(height: 32),
+                  Text(l.local_title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                  const SizedBox(height: 4),
+                  Text(
+                    engineOk ? l.local_intro : '${l.local_intro} ${l.local_webOnly}',
+                    style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: gap,
+                    runSpacing: gap,
+                    children: [
+                      for (final m in openModels)
+                        SizedBox(
+                          width: width(modelCols),
+                          child: _OpenModelCard(model: m, enabled: engineOk, onApply: () => _applyLocal(context, m)),
+                        ),
+                    ],
                   ),
                 ],
               ),
@@ -159,6 +166,11 @@ class ModelHubView extends ConsumerWidget {
         );
       },
     );
+  }
+
+  Future<void> _applyLocal(BuildContext context, OpenModel m) async {
+    final p = await _pickProject(context, projects.where((p) => m.supports(p.mode)).toList());
+    if (p != null && context.mounted) await showAutoLabelDialog(context, p, localModel: m);
   }
 
   Future<void> _editKey(BuildContext context, WidgetRef ref) async {
@@ -356,6 +368,84 @@ class _KeyDialogState extends State<_KeyDialog> {
       actions: [
         TextButton(onPressed: () => Navigator.pop(context), child: Text(l.common_cancel)),
         FilledButton(key: const Key('hub-key-save'), onPressed: () => Navigator.pop(context, _ctl.text.trim()), child: Text(l.common_ok)),
+      ],
+    );
+  }
+}
+
+/// 오픈 모델 하나: 하는 일·라이선스·크기, 받기·지우기·프로젝트에 적용.
+class _OpenModelCard extends ConsumerWidget {
+  final OpenModel model;
+  final bool enabled;
+  final VoidCallback onApply;
+  const _OpenModelCard({required this.model, required this.enabled, required this.onApply});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final st = ref.watch(localModelsProvider)[model.id] ?? const LocalModelState(LocalModelStatus.none);
+    final notifier = ref.read(localModelsProvider.notifier);
+    final (icon, color, task, desc) = switch (model.task) {
+      OpenModelTask.zeroShotClassify => (Icons.label_outline_rounded, const Color(0xFF6366F1), l.local_taskClassify, l.local_descClassify),
+      OpenModelTask.zeroShotDetect => (Icons.center_focus_strong_outlined, const Color(0xFF0284C7), l.local_taskDetect, l.local_descDetect),
+      OpenModelTask.cocoDetect => (Icons.crop_free_rounded, const Color(0xFF0D9488), l.local_taskCoco, l.local_descCoco),
+    };
+    final mb = (st.total / (1024 * 1024)).round();
+    final size = st.status == LocalModelStatus.ready && mb > 0 ? l.local_size(mb) : l.local_sizeApprox(model.approxMb);
+    final status = switch (st.status) {
+      LocalModelStatus.ready => _Status(l.local_ready, true),
+      LocalModelStatus.downloading => _Status(l.local_downloading(((st.progress ?? 0) * 100).round()), false),
+      LocalModelStatus.error => _Status(l.local_failed, false),
+      LocalModelStatus.none => null,
+    };
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final busy = st.status == LocalModelStatus.downloading;
+    return _ModelCard(
+      key: ValueKey('local-${model.id}'),
+      icon: icon,
+      color: color,
+      title: model.name,
+      desc: desc,
+      status: status,
+      muted: !enabled,
+      extra: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('$task · ${model.origin} · ${model.license} · $size', style: muted),
+          if (busy) ...[const SizedBox(height: 8), LinearProgressIndicator(value: st.progress)],
+          if (st.status == LocalModelStatus.error && st.error != null) ...[
+            const SizedBox(height: 6),
+            Text(
+              st.error!,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+              style: muted?.copyWith(color: theme.colorScheme.error),
+            ),
+          ],
+        ],
+      ),
+      actions: [
+        if (st.status == LocalModelStatus.ready)
+          TextButton.icon(
+            key: ValueKey('local-remove-${model.id}'),
+            onPressed: () => notifier.remove(model),
+            icon: const Icon(Icons.delete_outline_rounded, size: 18),
+            label: Text(l.local_remove),
+          )
+        else
+          OutlinedButton.icon(
+            key: ValueKey('local-download-${model.id}'),
+            onPressed: enabled && !busy ? () => notifier.download(model) : null,
+            icon: const Icon(Icons.download_rounded, size: 18),
+            label: Text(l.local_download),
+          ),
+        FilledButton.tonalIcon(
+          key: ValueKey('local-apply-${model.id}'),
+          onPressed: enabled && !busy ? onApply : null,
+          icon: const Icon(Icons.play_arrow_rounded, size: 18),
+          label: Text(l.hub_apply),
+        ),
       ],
     );
   }

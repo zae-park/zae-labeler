@@ -4481,24 +4481,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hub_noProjects => 'プロジェクトを作るとここで AI を使えます。';
 
   @override
-  String get hub_soon => '準備中';
-
-  @override
-  String get hub_browserTitle => 'ブラウザで動くモデル';
-
-  @override
-  String get hub_browserDesc => 'サーバーや API キーなしでこの端末で動くモデルを準備しています。';
-
-  @override
-  String get hub_browserClassify => '画像分類';
-
-  @override
-  String get hub_browserDetect => '物体検出（ボックス）';
-
-  @override
-  String get hub_browserSegment => '領域抽出（セグメンテーション）';
-
-  @override
   String get hub_statusReady => '利用可能';
 
   @override
@@ -4509,4 +4491,64 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hub_statusUnsupported => 'パソコンのみ';
+
+  @override
+  String get local_title => 'オープンモデル';
+
+  @override
+  String get local_intro =>
+      'Apache・MIT ライセンスのモデルです。選ぶとこのブラウザに保存され、ファイルはこの端末の外に出ません。';
+
+  @override
+  String get local_runsHere =>
+      'この端末で実行し、ファイルはどこにも送りません。初回はモデルのダウンロードに時間がかかります。';
+
+  @override
+  String get local_taskClassify => '分類・クラス名で';
+
+  @override
+  String get local_taskDetect => 'ボックス・クラス名で';
+
+  @override
+  String get local_taskCoco => 'ボックス・よくある物体80種';
+
+  @override
+  String get local_descClassify => '学習なしで、プロジェクトのクラス名だけで画像を分類します。';
+
+  @override
+  String get local_descDetect => 'プロジェクトのクラス名で物体を探し、ボックスを付けます。';
+
+  @override
+  String get local_descCoco =>
+      '人・車・動物など、よくある物体80種を探します。クラス名は英語名（person, car, dog…）と同じにしてください。';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '約 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => 'ダウンロード';
+
+  @override
+  String get local_remove => '削除';
+
+  @override
+  String local_downloading(int pct) {
+    return 'ダウンロード中 $pct%';
+  }
+
+  @override
+  String get local_ready => 'ダウンロード済み';
+
+  @override
+  String get local_failed => 'ダウンロード失敗';
+
+  @override
+  String get local_webOnly => 'Web アプリ（Chrome・Edge）で使えます。';
 }

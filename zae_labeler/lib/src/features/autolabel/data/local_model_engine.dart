@@ -1,0 +1,26 @@
+// lib/src/features/autolabel/data/local_model_engine.dart
+//
+// 오픈 모델을 이 기기에서 돌리는 엔진. 웹은 web/local_models.js(Transformers.js)를 부르고,
+// 그 밖의 플랫폼은 아직 지원하지 않습니다.
+import 'dart:typed_data';
+
+import '../domain/open_models.dart';
+import 'local_model_engine_stub.dart' if (dart.library.js_interop) 'local_model_engine_web.dart' as impl;
+
+abstract class LocalModelEngine {
+  /// 이 플랫폼에서 돌릴 수 있는지
+  bool get supported;
+
+  /// 받아서(이미 받았으면 보관본으로) 불러옵니다. [onProgress]는 (받은 바이트, 전체 바이트).
+  Future<void> load(OpenModel model, {void Function(int loaded, int total)? onProgress});
+
+  /// 메모리에서 내리고 받아 둔 파일을 지웁니다.
+  Future<void> remove(OpenModel model);
+
+  Future<List<LocalScore>> classify(OpenModel model, Uint8List image, List<String> labels);
+
+  /// [labels]가 있으면 그 이름으로 찾고(zero-shot), 없으면 모델이 아는 물체를 찾습니다.
+  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels});
+}
+
+LocalModelEngine createLocalModelEngine() => impl.createEngine();

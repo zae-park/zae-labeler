@@ -26,6 +26,14 @@ import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import 'package:zae_labeler/src/features/cloud/data/data_drive.dart';
 import 'package:zae_labeler/src/features/cloud/presentation/drive_backup_sheet.dart';
 
+import 'package:zae_labeler/src/features/autolabel/application/auto_label_provider.dart';
+import 'package:zae_labeler/src/features/autolabel/application/local_models_provider.dart';
+import 'package:zae_labeler/src/features/autolabel/data/claude_labeler.dart';
+import 'package:zae_labeler/src/features/autolabel/domain/open_models.dart';
+
+import 'dart:typed_data';
+
+import '../autolabel/local_models_test.dart' show FakeLocalModelEngine;
 import '../../support/fake_data_drive.dart';
 import '../../support/fake_auth.dart';
 import '../../support/in_memory_storage_helper.dart';
@@ -49,6 +57,7 @@ void main() {
     Size size = const Size(1400, 900),
     bool drive = false,
     void Function(InMemoryStorageHelper)? seed,
+    List overrides = const [],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -66,6 +75,7 @@ void main() {
           sharedPreferencesProvider.overrideWithValue(prefs),
           authProvider.overrideWith(() => auth),
           dataDriveProvider.overrideWithValue(FakeDataDrive(FakeDriveCloud(), 'me@example.com', available: drive)),
+          ...overrides.cast(),
         ],
         child: MaterialApp(
           locale: const Locale('en'),
@@ -432,7 +442,7 @@ void main() {
     await pump(tester, projects: [_p('p1', 'Cats')]);
     await tester.tap(find.byKey(const Key('rail-models')));
     await tester.pumpAndSettle();
-    for (final k in ['hub-claude', 'hub-agent', 'hub-import', 'hub-browser']) {
+    for (final k in ['hub-claude', 'hub-agent', 'hub-import', 'local-clip-b32']) {
       expect(find.byKey(Key(k)), findsOneWidget, reason: k);
     }
     expect(find.byKey(const Key('project-new')), findsNothing, reason: '모델 탭에는 새 프로젝트 버튼 없음');
@@ -447,6 +457,53 @@ void main() {
     await tester.tap(find.byKey(const Key('hub-claude-apply')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('hub-pick-p1')), findsOneWidget, reason: '적용할 프로젝트 고르기');
+  });
+
+  testWidgets('오픈 모델: 받기 → 프로젝트에 적용하면 이 기기에서 라벨링해 AI 제안으로 저장', (tester) async {
+    final engine = FakeLocalModelEngine(scores: [const LocalScore('b', 0.9), const LocalScore('a', 0.1)]);
+    await pump(
+      tester,
+      projects: [_p('p1', 'Cats')],
+      overrides: [
+        localModelEngineProvider.overrideWithValue(engine),
+        autoLabelFileLoaderProvider.overrideWithValue(
+          (project, id) async => [AutoLabelFile.image(name: '$id.png', bytes: Uint8List(4), mimeType: 'image/png', width: 8, height: 8)],
+        ),
+      ],
+    );
+    await tester.tap(find.byKey(const Key('rail-models')));
+    await tester.pumpAndSettle();
+    for (final m in openModels) {
+      expect(find.byKey(ValueKey('local-${m.id}')), findsOneWidget, reason: m.id);
+    }
+
+    await tester.ensureVisible(find.byKey(const ValueKey('local-download-clip-b32')));
+    await tester.tap(find.byKey(const ValueKey('local-download-clip-b32')));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const ValueKey('local-clip-b32')), matching: find.text('Downloaded')), findsOneWidget);
+    expect(find.byKey(const ValueKey('local-remove-clip-b32')), findsOneWidget);
+
+    // 박스 모델은 분류 프로젝트에 쓸 수 없음 → 고를 프로젝트 없음
+    await tester.ensureVisible(find.byKey(const ValueKey('local-apply-owlvit-b32')));
+    await tester.tap(find.byKey(const ValueKey('local-apply-owlvit-b32')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hub-pick-p1')), findsNothing);
+    await tester.pump(const Duration(seconds: 5));
+
+    await tester.ensureVisible(find.byKey(const ValueKey('local-apply-clip-b32')));
+    await tester.tap(find.byKey(const ValueKey('local-apply-clip-b32')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('hub-pick-p1')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('auto-label-local')), findsOneWidget, reason: '키 입력 대신 이 기기에서 실행 안내');
+    expect(find.byKey(const ValueKey('auto-label-key')), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('auto-label-start')));
+    await tester.pumpAndSettle();
+    expect(find.text('2 of 2 · 2 saved'), findsOneWidget);
+    final saved = storage.projects.single.review;
+    expect(saved['p1-d0']?.status, ReviewStatus.aiSuggested);
+    expect(saved['p1-d0']?.note, 'CLIP ViT-B/32');
   });
 
   testWidgets('휴대폰: 아래 탭 막대로 모델 탭', (tester) async {

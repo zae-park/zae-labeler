@@ -7736,42 +7736,6 @@ abstract class AppLocalizations {
   /// **'Create a project to apply AI here.'**
   String get hub_noProjects;
 
-  /// No description provided for @hub_soon.
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get hub_soon;
-
-  /// No description provided for @hub_browserTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Models that run in your browser'**
-  String get hub_browserTitle;
-
-  /// No description provided for @hub_browserDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'We are preparing models that run on this device with no server or API key.'**
-  String get hub_browserDesc;
-
-  /// No description provided for @hub_browserClassify.
-  ///
-  /// In en, this message translates to:
-  /// **'Image classification'**
-  String get hub_browserClassify;
-
-  /// No description provided for @hub_browserDetect.
-  ///
-  /// In en, this message translates to:
-  /// **'Object detection (boxes)'**
-  String get hub_browserDetect;
-
-  /// No description provided for @hub_browserSegment.
-  ///
-  /// In en, this message translates to:
-  /// **'Segmentation'**
-  String get hub_browserSegment;
-
   /// No description provided for @hub_statusReady.
   ///
   /// In en, this message translates to:
@@ -7795,6 +7759,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Computer only'**
   String get hub_statusUnsupported;
+
+  /// No description provided for @local_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open models'**
+  String get local_title;
+
+  /// No description provided for @local_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Apache- and MIT-licensed models. When you pick one, it downloads to this browser and stays there. Your files never leave this device.'**
+  String get local_intro;
+
+  /// No description provided for @local_runsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.'**
+  String get local_runsHere;
+
+  /// No description provided for @local_taskClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classification · by class name'**
+  String get local_taskClassify;
+
+  /// No description provided for @local_taskDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes · by class name'**
+  String get local_taskDetect;
+
+  /// No description provided for @local_taskCoco.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes · 80 common objects'**
+  String get local_taskCoco;
+
+  /// No description provided for @local_descClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classifies images using only your project\'s class names, no training needed.'**
+  String get local_descClassify;
+
+  /// No description provided for @local_descDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds objects by your project\'s class names and draws boxes.'**
+  String get local_descDetect;
+
+  /// No description provided for @local_descCoco.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds 80 common objects such as people, cars and animals. Class names must match the English names (person, car, dog…).'**
+  String get local_descCoco;
+
+  /// No description provided for @local_sizeApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'About {mb} MB'**
+  String local_sizeApprox(int mb);
+
+  /// No description provided for @local_size.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB'**
+  String local_size(int mb);
+
+  /// No description provided for @local_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get local_download;
+
+  /// No description provided for @local_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get local_remove;
+
+  /// No description provided for @local_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {pct}%'**
+  String local_downloading(int pct);
+
+  /// No description provided for @local_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get local_ready;
+
+  /// No description provided for @local_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get local_failed;
+
+  /// No description provided for @local_webOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in the web app (Chrome, Edge).'**
+  String get local_webOnly;
 }
 
 class _AppLocalizationsDelegate

@@ -4390,24 +4390,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hub_noProjects => '创建项目后即可在此应用 AI。';
 
   @override
-  String get hub_soon => '即将推出';
-
-  @override
-  String get hub_browserTitle => '在浏览器中运行的模型';
-
-  @override
-  String get hub_browserDesc => '我们正在准备无需服务器或 API 密钥、在本设备上运行的模型。';
-
-  @override
-  String get hub_browserClassify => '图像分类';
-
-  @override
-  String get hub_browserDetect => '目标检测（框）';
-
-  @override
-  String get hub_browserSegment => '分割';
-
-  @override
   String get hub_statusReady => '可用';
 
   @override
@@ -4418,4 +4400,62 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get hub_statusUnsupported => '仅限电脑';
+
+  @override
+  String get local_title => '开源模型';
+
+  @override
+  String get local_intro => '采用 Apache、MIT 许可的模型。选择后下载到此浏览器并保存，文件不会离开本设备。';
+
+  @override
+  String get local_runsHere => '在本设备上运行，文件不会发送到任何地方。首次运行需要时间下载模型。';
+
+  @override
+  String get local_taskClassify => '分类 · 按类别名称';
+
+  @override
+  String get local_taskDetect => '框 · 按类别名称';
+
+  @override
+  String get local_taskCoco => '框 · 80 种常见物体';
+
+  @override
+  String get local_descClassify => '无需训练，仅用项目的类别名称对图像分类。';
+
+  @override
+  String get local_descDetect => '按项目的类别名称查找物体并画框。';
+
+  @override
+  String get local_descCoco =>
+      '查找人、车、动物等 80 种常见物体。类别名称须与英文名称（person、car、dog…）一致。';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '约 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => '下载';
+
+  @override
+  String get local_remove => '删除';
+
+  @override
+  String local_downloading(int pct) {
+    return '下载中 $pct%';
+  }
+
+  @override
+  String get local_ready => '已下载';
+
+  @override
+  String get local_failed => '下载失败';
+
+  @override
+  String get local_webOnly => '可在网页版（Chrome、Edge）中使用。';
 }
