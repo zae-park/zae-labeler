@@ -192,3 +192,100 @@ Map<String, dynamic> boxesToLabel(Project project, List<LocalBox> boxes) {
   if (out.isEmpty) throw const LocalModelNoResult('No matching objects found.');
   return {'boxes': out};
 }
+
+// ── 이 기기에서 쓸 수 있는지 ────────────────────────────────────────────────
+
+/// 브라우저가 알려 주는 이 기기 정보. 모르는 값은 null(Safari는 메모리를 알려 주지 않음 등).
+class LocalDeviceInfo {
+  /// WebGPU(그래픽카드)를 쓸 수 있는지
+  final bool gpu;
+
+  /// 그래픽카드 제조사·구조(예: "apple", "qualcomm · adreno-7xx")
+  final String? gpuName;
+
+  /// 대략의 기기 메모리(GB, 브라우저가 8 이상은 8로 알려 줌)
+  final double? memoryGb;
+
+  /// 이 사이트가 더 쓸 수 있는 저장 공간(MB)
+  final int? freeMb;
+
+  /// 휴대폰·태블릿
+  final bool mobile;
+
+  const LocalDeviceInfo({this.gpu = false, this.gpuName, this.memoryGb, this.freeMb, this.mobile = false});
+
+  LocalDeviceInfo withMobile(bool v) => LocalDeviceInfo(gpu: gpu, gpuName: gpuName, memoryGb: memoryGb, freeMb: freeMb, mobile: v);
+}
+
+enum LocalFit { ok, caution, hard }
+
+enum LocalCheckReason {
+  /// 받을 저장 공간이 모자람
+  noSpace,
+
+  /// 저장 공간이 빠듯함
+  lowSpace,
+
+  /// 메모리가 모자랄 수 있음
+  lowMemory,
+
+  /// 휴대폰에는 무거움(메모리를 모를 때)
+  heavyForPhone,
+
+  /// 그래픽카드 없이 CPU로 돌면 느림
+  slowOnCpu,
+}
+
+class LocalCheck {
+  final LocalFit fit;
+  final List<LocalCheckReason> reasons;
+  const LocalCheck(this.fit, this.reasons);
+}
+
+/// 받을 크기(MB): GPU용 원본 파일은 CPU용(8비트)의 약 4배.
+int openModelMb(OpenModel m, {required bool gpu}) => gpu ? m.approxMb * 4 : m.approxMb;
+
+/// 받기 전에 이 기기에서 쓸 만한지 어림합니다(실제로 돌려 보려면 시험 실행).
+/// 돌릴 때 메모리는 받는 크기의 약 3배로 봅니다.
+LocalCheck checkOpenModel(OpenModel m, LocalDeviceInfo d, {required bool gpu, bool downloaded = false}) {
+  final size = openModelMb(m, gpu: gpu);
+  final need = size * 3;
+  var fit = LocalFit.ok;
+  final reasons = <LocalCheckReason>[];
+  void flag(LocalFit f, LocalCheckReason r) {
+    if (f.index > fit.index) fit = f;
+    reasons.add(r);
+  }
+
+  if (!downloaded && d.freeMb != null) {
+    if (d.freeMb! < size * 1.2) {
+      flag(LocalFit.hard, LocalCheckReason.noSpace);
+    } else if (d.freeMb! < size * 3) {
+      flag(LocalFit.caution, LocalCheckReason.lowSpace);
+    }
+  }
+  if (d.memoryGb != null) {
+    final mb = d.memoryGb! * 1024;
+    if (need > mb * 0.5) {
+      flag(LocalFit.hard, LocalCheckReason.lowMemory);
+    } else if (need > mb * 0.25) {
+      flag(LocalFit.caution, LocalCheckReason.lowMemory);
+    }
+  } else if (d.mobile && size >= 80) {
+    flag(LocalFit.caution, LocalCheckReason.heavyForPhone);
+  }
+  // 누를 때마다 기다리는 AI 선택은 CPU에서 큰 모델이 답답합니다(일괄 라벨링은 기다릴 만함).
+  if (!gpu && m.task == OpenModelTask.pointSegment && m.approxMb >= 50) flag(LocalFit.caution, LocalCheckReason.slowOnCpu);
+  return LocalCheck(fit, reasons);
+}
+
+/// 시험 실행 결과: 작은 시험 이미지로 한 번 돌린 시간과 실제로 쓴 장치.
+class LocalSelfTest {
+  final bool ok;
+  final int ms;
+
+  /// 'webgpu' 또는 'wasm'
+  final String device;
+  final String? error;
+  const LocalSelfTest({required this.ok, this.ms = 0, this.device = 'wasm', this.error});
+}

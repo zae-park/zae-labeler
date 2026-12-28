@@ -375,6 +375,45 @@ class _KeyDialogState extends State<_KeyDialog> {
 }
 
 /// 오픈 모델 하나: 하는 일·라이선스·크기, 받기·지우기·프로젝트에 적용.
+/// 받기 전 어림: 이 기기에서 쓸 만한지와 이유.
+class _FitLine extends StatelessWidget {
+  final String modelId;
+  final LocalCheck check;
+  const _FitLine({required this.modelId, required this.check});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final (icon, color, label) = switch (check.fit) {
+      LocalFit.ok => (Icons.check_circle_outline_rounded, const Color(0xFF15803D), l.local_fitOk),
+      LocalFit.caution => (Icons.info_outline_rounded, const Color(0xFFB45309), l.local_fitCaution),
+      LocalFit.hard => (Icons.block_rounded, theme.colorScheme.error, l.local_fitHard),
+    };
+    final why = [
+      for (final r in check.reasons)
+        switch (r) {
+          LocalCheckReason.noSpace => l.local_whyNoSpace,
+          LocalCheckReason.lowSpace => l.local_whyLowSpace,
+          LocalCheckReason.lowMemory => l.local_whyLowMemory,
+          LocalCheckReason.heavyForPhone => l.local_whyPhone,
+          LocalCheckReason.slowOnCpu => l.local_whySlowCpu,
+        },
+    ];
+    return Row(
+      key: ValueKey('local-fit-$modelId-${check.fit.name}'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, size: 16, color: color),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(why.isEmpty ? label : '$label · ${why.join(' ')}', style: theme.textTheme.bodySmall?.copyWith(color: color)),
+        ),
+      ],
+    );
+  }
+}
+
 /// WebGPU(그래픽카드) 켜기. 지원하지 않는 브라우저면 꺼진 채로 이유를 보여 줍니다.
 class _GpuSwitch extends ConsumerWidget {
   const _GpuSwitch();
@@ -384,19 +423,39 @@ class _GpuSwitch extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final gpu = ref.watch(localGpuProvider);
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
+    final device = ref.watch(localDeviceProvider).value;
+    final mobile = ref.watch(localIsMobileProvider);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    // 이 기기: 그래픽카드 · 메모리 · 남은 저장 공간(아는 것만)
+    final facts = [
+      if (device?.gpuName case final g?) l.local_deviceGpu(g),
+      if (device?.memoryGb case final m?) l.local_deviceMemory(m >= 8 ? '8+' : m.toStringAsFixed(m % 1 == 0 ? 0 : 1)),
+      if (device?.freeMb case final f?) l.local_deviceFree(f >= 1024 ? '${(f / 1024).toStringAsFixed(1)} GB' : '$f MB'),
+    ];
+    return Material(
+      color: theme.colorScheme.surfaceContainerLow,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
+        side: BorderSide(color: theme.colorScheme.outlineVariant),
       ),
-      child: SwitchListTile(
-        key: const Key('local-gpu'),
-        secondary: Icon(Icons.memory_rounded, color: gpu.active ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
-        title: Text(l.local_gpuTitle),
-        subtitle: Text(gpu.available ? l.local_gpuDesc : l.local_gpuUnavailable),
-        value: gpu.active,
-        onChanged: gpu.available ? (v) => ref.read(localGpuProvider.notifier).setOn(v) : null,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwitchListTile(
+            key: const Key('local-gpu'),
+            secondary: Icon(Icons.memory_rounded, color: gpu.active ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
+            title: Text(l.local_gpuTitle),
+            subtitle: Text([gpu.available ? l.local_gpuDesc : l.local_gpuUnavailable, if (gpu.available && mobile) l.local_gpuPhone].join(' ')),
+            value: gpu.active,
+            onChanged: gpu.available ? (v) => ref.read(localGpuProvider.notifier).setOn(v) : null,
+          ),
+          if (facts.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Text('${l.local_deviceTitle} ${facts.join(' · ')}', key: const Key('local-device'), style: muted),
+            ),
+        ],
       ),
     );
   }
@@ -432,6 +491,10 @@ class _OpenModelCard extends ConsumerWidget {
     };
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final busy = st.status == LocalModelStatus.downloading;
+    final ready = st.status == LocalModelStatus.ready;
+    final device = ref.watch(localDeviceProvider).value;
+    final check = enabled && device != null ? checkOpenModel(model, device, gpu: ref.watch(localGpuProvider).active, downloaded: ready) : null;
+    final test = ref.watch(localSelfTestProvider)[model.id];
     return _ModelCard(
       key: ValueKey('local-${model.id}'),
       icon: icon,
@@ -444,6 +507,22 @@ class _OpenModelCard extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('$task · ${model.origin} · ${model.license} · $size', style: muted),
+          if (check != null) ...[const SizedBox(height: 8), _FitLine(modelId: model.id, check: check)],
+          if (test case LocalTestState(:final running, :final result)) ...[
+            const SizedBox(height: 6),
+            if (running)
+              Text(l.local_testRunning, key: ValueKey('local-test-result-${model.id}'), style: muted)
+            else if (result != null)
+              Text(
+                result.ok
+                    ? l.local_testOk((result.ms / 1000).toStringAsFixed(1), result.device == 'webgpu' ? 'GPU' : 'CPU')
+                    : l.local_testFailed(result.error ?? ''),
+                key: ValueKey('local-test-result-${model.id}'),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: muted?.copyWith(color: result.ok ? const Color(0xFF15803D) : theme.colorScheme.error),
+              ),
+          ],
           if (busy) ...[const SizedBox(height: 8), LinearProgressIndicator(value: st.progress)],
           if (st.status == LocalModelStatus.error && st.error != null) ...[
             const SizedBox(height: 6),
@@ -457,7 +536,14 @@ class _OpenModelCard extends ConsumerWidget {
         ],
       ),
       actions: [
-        if (st.status == LocalModelStatus.ready)
+        if (ready)
+          TextButton.icon(
+            key: ValueKey('local-test-${model.id}'),
+            onPressed: enabled && test?.running != true ? () => ref.read(localSelfTestProvider.notifier).run(model) : null,
+            icon: const Icon(Icons.speed_rounded, size: 18),
+            label: Text(l.local_test),
+          ),
+        if (ready)
           TextButton.icon(
             key: ValueKey('local-remove-${model.id}'),
             onPressed: () => notifier.remove(model),

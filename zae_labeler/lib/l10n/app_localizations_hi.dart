@@ -4791,4 +4791,67 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get local_gpuUnavailable =>
       'यह ब्राउज़र WebGPU सपोर्ट नहीं करता, इसलिए मॉडल CPU पर चलते हैं।';
+
+  @override
+  String get local_gpuPhone =>
+      'फ़ोन पर यह शुरू में बंद रहता है: फ़ाइलें बड़ी होती हैं और मेमोरी कम पड़ सकती है।';
+
+  @override
+  String get local_deviceTitle => 'यह डिवाइस:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return 'मेमोरी लगभग $gb GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return 'इस साइट के लिए $size स्टोरेज बाकी';
+  }
+
+  @override
+  String get local_fitOk => 'इस डिवाइस पर चलना चाहिए';
+
+  @override
+  String get local_fitCaution => 'इस डिवाइस पर धीमा या तंग हो सकता है';
+
+  @override
+  String get local_fitHard => 'इस डिवाइस पर चलाना मुश्किल है';
+
+  @override
+  String get local_whyNoSpace => 'डाउनलोड के लिए पर्याप्त स्टोरेज नहीं है।';
+
+  @override
+  String get local_whyLowSpace => 'स्टोरेज कम है।';
+
+  @override
+  String get local_whyLowMemory => 'मेमोरी कम पड़ सकती है।';
+
+  @override
+  String get local_whyPhone => 'फ़ोन के लिए भारी है; पहले हल्का मॉडल आज़माएँ।';
+
+  @override
+  String get local_whySlowCpu =>
+      'GPU के बिना CPU पर चलता है और धीमा हो सकता है।';
+
+  @override
+  String get local_test => 'टेस्ट रन';
+
+  @override
+  String get local_testRunning => 'टेस्ट चल रहा है…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'ठीक चलता है · पहला रन $sec सेकंड ($device)';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'टेस्ट विफल: $error';
+  }
 }

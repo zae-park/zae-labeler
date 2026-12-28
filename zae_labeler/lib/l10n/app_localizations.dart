@@ -7969,6 +7969,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This browser does not support WebGPU, so models run on the CPU.'**
   String get local_gpuUnavailable;
+
+  /// No description provided for @local_gpuPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'On phones it starts off: files are larger and memory may run short.'**
+  String get local_gpuPhone;
+
+  /// No description provided for @local_deviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This device:'**
+  String get local_deviceTitle;
+
+  /// No description provided for @local_deviceGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'GPU {name}'**
+  String local_deviceGpu(String name);
+
+  /// No description provided for @local_deviceMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'memory about {gb} GB'**
+  String local_deviceMemory(String gb);
+
+  /// No description provided for @local_deviceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} of storage left for this site'**
+  String local_deviceFree(String size);
+
+  /// No description provided for @local_fitOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Should run on this device'**
+  String get local_fitOk;
+
+  /// No description provided for @local_fitCaution.
+  ///
+  /// In en, this message translates to:
+  /// **'May be slow or tight on this device'**
+  String get local_fitCaution;
+
+  /// No description provided for @local_fitHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to run on this device'**
+  String get local_fitHard;
+
+  /// No description provided for @local_whyNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage to download it.'**
+  String get local_whyNoSpace;
+
+  /// No description provided for @local_whyLowSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage is tight.'**
+  String get local_whyLowSpace;
+
+  /// No description provided for @local_whyLowMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory may run short.'**
+  String get local_whyLowMemory;
+
+  /// No description provided for @local_whyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy for a phone; try the lighter model first.'**
+  String get local_whyPhone;
+
+  /// No description provided for @local_whySlowCpu.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the GPU it runs on the CPU and can be slow.'**
+  String get local_whySlowCpu;
+
+  /// No description provided for @local_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Test run'**
+  String get local_test;
+
+  /// No description provided for @local_testRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running a test…'**
+  String get local_testRunning;
+
+  /// No description provided for @local_testOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Works · first run {sec}s ({device})'**
+  String local_testOk(String sec, String device);
+
+  /// No description provided for @local_testFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed: {error}'**
+  String local_testFailed(String error);
 }
 
 class _AppLocalizationsDelegate

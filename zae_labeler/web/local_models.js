@@ -50,6 +50,57 @@ export async function setGpu(on) {
   await unload(() => true);
 }
 
+// 이 기기 정보: WebGPU, 그래픽카드 제조사·구조, 대략의 메모리(GB), 이 사이트가 더 쓸 수 있는 저장 공간(MB).
+export async function deviceInfo() {
+  const out = { gpu: await gpuAvailable(), gpuName: null, memoryGb: null, freeMb: null };
+  try {
+    if (out.gpu) {
+      const a = await navigator.gpu.requestAdapter();
+      const info = a && (a.info || (a.requestAdapterInfo && (await a.requestAdapterInfo())));
+      if (info) out.gpuName = [info.vendor, info.architecture].filter(Boolean).join(' · ') || null;
+    }
+  } catch (_) {
+    // 제조사를 몰라도 됩니다.
+  }
+  if (typeof navigator.deviceMemory === 'number') out.memoryGb = navigator.deviceMemory;
+  try {
+    if (navigator.storage && navigator.storage.estimate) {
+      const { quota, usage } = await navigator.storage.estimate();
+      if (quota) out.freeMb = Math.max(0, Math.floor((quota - (usage || 0)) / (1024 * 1024)));
+    }
+  } catch (_) {
+    // 저장 공간을 몰라도 됩니다.
+  }
+  return JSON.stringify(out);
+}
+
+// 받아 둔 모델을 작은 시험 이미지(회색 64×64)로 한 번 돌려 걸린 시간(ms)과 쓴 장치를 돌려줍니다.
+export async function selfTest(task, repo) {
+  const t = await lib();
+  const w = 64;
+  const rgb = new Uint8ClampedArray(w * w * 3).fill(128);
+  const img = new t.RawImage(rgb, w, w, 3);
+  return withDevice(async (dev) => {
+    const start = performance.now();
+    if (task === 'sam') {
+      const { model, processor } = await sam(dev, repo);
+      const inputs = await processor(img);
+      const emb = await model.get_image_embeddings(inputs);
+      const [rh, rw] = inputs.reshaped_input_sizes[0];
+      await model({
+        ...emb,
+        input_points: new t.Tensor('float32', new Float32Array([rw / 2, rh / 2]), [1, 1, 1, 2]),
+        input_labels: new t.Tensor('int64', BigInt64Array.from([1n]), [1, 1, 1]),
+      });
+    } else {
+      const p = await pipe(dev, task, repo);
+      if (task === 'object-detection') await p(img, { threshold: 0.9 });
+      else await p(img, ['cat', 'dog']);
+    }
+    return JSON.stringify({ ms: Math.round(performance.now() - start), device: dev });
+  });
+}
+
 // 지금 쓰는 장치: 'webgpu' 또는 'wasm'
 export async function device() {
   return wantGpu && (await gpuAvailable()) ? 'webgpu' : 'wasm';

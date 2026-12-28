@@ -28,6 +28,11 @@ class FakeLocalModelEngine implements LocalModelEngine {
   bool gpu = false;
   bool? gpuSet;
 
+  /// 이 기기 정보와 시험 실행 결과(테스트용)
+  LocalDeviceInfo device = const LocalDeviceInfo(freeMb: 50000);
+  LocalSelfTest Function(OpenModel m)? test;
+  final tested = <String>[];
+
   FakeLocalModelEngine({this.scores = const [], this.boxes = const [], this.loadError});
 
   @override
@@ -76,6 +81,15 @@ class FakeLocalModelEngine implements LocalModelEngine {
 
   @override
   Future<void> setGpu(bool on) async => gpuSet = on;
+
+  @override
+  Future<LocalDeviceInfo> deviceInfo() async => LocalDeviceInfo(gpu: gpu, gpuName: device.gpuName, memoryGb: device.memoryGb, freeMb: device.freeMb);
+
+  @override
+  Future<LocalSelfTest> selfTest(OpenModel model) async {
+    tested.add(model.id);
+    return test?.call(model) ?? LocalSelfTest(ok: true, ms: 1200, device: gpuSet == true && gpu ? 'webgpu' : 'wasm');
+  }
 }
 
 Project _proj(LabelingMode mode, List<String> classes) => Project(id: 'p', name: 'P', mode: mode, classes: classes);
@@ -93,6 +107,32 @@ void main() {
     expect(clip.supports(LabelingMode.boundingBox), isFalse);
     expect(openModelById('owlvit-b32')!.supports(LabelingMode.boundingBox), isTrue);
     expect(openModelById('detr-r50')!.supports(LabelingMode.polygon), isFalse);
+  });
+
+  test('이 기기에서 쓸 수 있는지: 저장 공간·메모리·휴대폰·CPU', () {
+    final sam = openModelById('sam-b')!; // 약 100MB(GPU면 400MB)
+    final slim = openModelById('slimsam')!; // 약 15MB
+    expect(checkOpenModel(slim, const LocalDeviceInfo(gpu: true, memoryGb: 8, freeMb: 50000), gpu: true).fit, LocalFit.ok);
+
+    var c = checkOpenModel(sam, const LocalDeviceInfo(freeMb: 100), gpu: false);
+    expect(c.fit, LocalFit.hard);
+    expect(c.reasons, contains(LocalCheckReason.noSpace));
+    expect(checkOpenModel(sam, const LocalDeviceInfo(freeMb: 100), gpu: false, downloaded: true).reasons, isNot(contains(LocalCheckReason.noSpace)));
+    expect(checkOpenModel(sam, const LocalDeviceInfo(freeMb: 200), gpu: false).reasons, contains(LocalCheckReason.lowSpace));
+
+    // GPU면 400MB × 3 = 1.2GB 필요: 2GB 기기는 어려움, 4GB는 주의, 8GB는 괜찮음
+    expect(checkOpenModel(sam, const LocalDeviceInfo(memoryGb: 2), gpu: true).fit, LocalFit.hard);
+    expect(checkOpenModel(sam, const LocalDeviceInfo(memoryGb: 4), gpu: true).fit, LocalFit.caution);
+    expect(checkOpenModel(sam, const LocalDeviceInfo(memoryGb: 8), gpu: true).fit, LocalFit.ok);
+
+    // 메모리를 모르는 휴대폰(iPhone Safari)은 무거운 모델만 주의
+    c = checkOpenModel(sam, const LocalDeviceInfo(mobile: true), gpu: true);
+    expect(c.fit, LocalFit.caution);
+    expect(c.reasons, [LocalCheckReason.heavyForPhone]);
+    expect(checkOpenModel(slim, const LocalDeviceInfo(mobile: true), gpu: false).fit, LocalFit.ok);
+
+    // CPU로 큰 모델은 느릴 수 있음
+    expect(checkOpenModel(sam, const LocalDeviceInfo(memoryGb: 8), gpu: false).reasons, [LocalCheckReason.slowOnCpu]);
   });
 
   test('분류 결과 → 라벨: 단일은 1등, 다중은 1등과 기준 이상, 프로젝트 클래스만', () {
@@ -136,11 +176,22 @@ void main() {
   });
 
   group('받기·지우기 상태', () {
-    Future<(ProviderContainer, FakeLocalModelEngine)> make({Map<String, Object> prefs = const {}, Object? loadError, bool gpu = false}) async {
+    Future<(ProviderContainer, FakeLocalModelEngine)> make({
+      Map<String, Object> prefs = const {},
+      Object? loadError,
+      bool gpu = false,
+      bool mobile = false,
+    }) async {
       SharedPreferences.setMockInitialValues(prefs);
       final sp = await SharedPreferences.getInstance();
       final engine = FakeLocalModelEngine(loadError: loadError)..gpu = gpu;
-      final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(sp), localModelEngineProvider.overrideWithValue(engine)]);
+      final c = ProviderContainer(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(sp),
+          localModelEngineProvider.overrideWithValue(engine),
+          localIsMobileProvider.overrideWithValue(mobile),
+        ],
+      );
       addTearDown(c.dispose);
       return (c, engine);
     }
@@ -203,6 +254,37 @@ void main() {
       await c.read(localGpuProvider.notifier).ready;
       expect(c.read(localGpuProvider).on, isTrue);
       expect(c.read(localGpuProvider).active, isFalse);
+    });
+
+    test('휴대폰은 WebGPU를 기본으로 끄고(켤 수 있음), 사용자가 고른 값이 있으면 그대로', () async {
+      final (c, engine) = await make(gpu: true, mobile: true);
+      await c.read(localGpuProvider.notifier).ready;
+      expect(c.read(localGpuProvider).available, isTrue);
+      expect(c.read(localGpuProvider).active, isFalse);
+      expect(engine.gpuSet, isFalse);
+      await c.read(localGpuProvider.notifier).setOn(true);
+      expect(c.read(localGpuProvider).active, isTrue);
+
+      final (c2, _) = await make(gpu: true, mobile: true, prefs: {'flutter.${LocalGpuNotifier.prefKey}': true});
+      await c2.read(localGpuProvider.notifier).ready;
+      expect(c2.read(localGpuProvider).active, isTrue, reason: '휴대폰에서 켜 둔 사용자');
+    });
+
+    test('기기 정보에 휴대폰 여부를 채우고, 시험 실행은 결과를 모델별로 남기고 장치를 바꾸면 비움', () async {
+      final (c, engine) = await make(gpu: true);
+      engine.device = const LocalDeviceInfo(gpuName: 'apple', memoryGb: 8, freeMb: 1234);
+      final d = await c.read(localDeviceProvider.future);
+      expect((d.gpu, d.gpuName, d.memoryGb, d.freeMb, d.mobile), (true, 'apple', 8.0, 1234, false));
+
+      c.read(localSelfTestProvider);
+      final clip = openModelById('clip-b32')!;
+      final r = await c.read(localSelfTestProvider.notifier).run(clip);
+      expect(r.ok, isTrue);
+      expect(r.device, 'webgpu');
+      expect(c.read(localSelfTestProvider)[clip.id]!.result!.ms, 1200);
+
+      await c.read(localGpuProvider.notifier).setOn(false);
+      expect(c.read(localSelfTestProvider), isEmpty, reason: '장치가 바뀌면 이전 결과는 맞지 않음');
     });
   });
 }

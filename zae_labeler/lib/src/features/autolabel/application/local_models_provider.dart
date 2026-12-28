@@ -2,6 +2,7 @@
 //
 // 오픈 모델 받기·지우기 상태와, 자동 라벨링 실행기(AutoLabelRunner)에 넘길 "묻기" 함수.
 // 받은 모델은 브라우저 저장소에 있고, 여기서는 받았다는 표시와 크기만 이 기기 설정에 남깁니다.
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
@@ -25,6 +26,17 @@ class LocalModelState {
 
 final localModelEngineProvider = Provider<LocalModelEngine>((ref) => createLocalModelEngine());
 
+/// 휴대폰·태블릿(웹에서는 브라우저가 알려 주는 기기 종류)
+final localIsMobileProvider = Provider<bool>((ref) => defaultTargetPlatform == TargetPlatform.iOS || defaultTargetPlatform == TargetPlatform.android);
+
+/// 이 기기 정보(그래픽카드·메모리·저장 공간·휴대폰 여부). 모델 탭에서 "쓸 수 있는지" 판단에 씁니다.
+final localDeviceProvider = FutureProvider<LocalDeviceInfo>((ref) async {
+  final engine = ref.read(localModelEngineProvider);
+  final mobile = ref.watch(localIsMobileProvider);
+  if (!engine.supported) return LocalDeviceInfo(mobile: mobile);
+  return (await engine.deviceInfo()).withMobile(mobile);
+});
+
 /// WebGPU(그래픽카드) 실행: 이 브라우저가 지원하는지([available])와 사용자가 켰는지([on]).
 class LocalGpuState {
   final bool available;
@@ -41,9 +53,10 @@ class LocalGpuNotifier extends Notifier<LocalGpuState> {
   /// 지원 여부를 확인하고 엔진에 설정을 알린 뒤 끝나는 Future. 모델을 쓰기 전에 기다립니다.
   late Future<void> ready;
 
+  /// 사용자가 고른 적이 없으면: 컴퓨터는 켜고, 휴대폰은 끕니다(받는 파일이 커지고 메모리가 모자랄 수 있어서).
   @override
   LocalGpuState build() {
-    final on = ref.read(sharedPreferencesProvider).getBool(prefKey) ?? true;
+    final on = ref.read(sharedPreferencesProvider).getBool(prefKey) ?? !ref.read(localIsMobileProvider);
     final engine = ref.read(localModelEngineProvider);
     ready = engine.supported
         ? () async {
@@ -129,6 +142,33 @@ class LocalModelsNotifier extends Notifier<Map<String, LocalModelState>> {
 }
 
 final localModelsProvider = NotifierProvider<LocalModelsNotifier, Map<String, LocalModelState>>(LocalModelsNotifier.new);
+
+/// 시험 실행 상태: 돌리는 중이거나 마지막 결과.
+class LocalTestState {
+  final bool running;
+  final LocalSelfTest? result;
+  const LocalTestState({this.running = false, this.result});
+}
+
+class LocalSelfTestNotifier extends Notifier<Map<String, LocalTestState>> {
+  @override
+  Map<String, LocalTestState> build() {
+    // 실행 장치를 바꾸면 이전 결과는 맞지 않으니 비웁니다.
+    ref.watch(localGpuProvider.select((s) => s.active));
+    return const {};
+  }
+
+  /// 받아 둔 모델을 작은 시험 이미지로 한 번 돌립니다.
+  Future<LocalSelfTest> run(OpenModel m) async {
+    state = {...state, m.id: const LocalTestState(running: true)};
+    await ref.read(localGpuProvider.notifier).ready;
+    final r = await ref.read(localModelEngineProvider).selfTest(m);
+    if (ref.mounted) state = {...state, m.id: LocalTestState(result: r)};
+    return r;
+  }
+}
+
+final localSelfTestProvider = NotifierProvider<LocalSelfTestNotifier, Map<String, LocalTestState>>(LocalSelfTestNotifier.new);
 
 /// 오픈 모델로 항목 하나를 라벨링하는 함수(결과는 label_codec 형식).
 AskLabel localModelAsk(LocalModelEngine engine, OpenModel model, Project project) => (files) async {

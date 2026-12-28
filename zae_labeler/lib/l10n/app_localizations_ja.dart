@@ -4615,4 +4615,66 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get local_gpuUnavailable => 'このブラウザは WebGPU に対応していないため、CPU で実行します。';
+
+  @override
+  String get local_gpuPhone =>
+      'スマートフォンでは初期設定でオフです（ファイルが大きく、メモリが足りなくなることがあるため）。';
+
+  @override
+  String get local_deviceTitle => 'この端末:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return 'メモリ約 ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return 'このサイトが使える残り容量 $size';
+  }
+
+  @override
+  String get local_fitOk => 'この端末で使えます';
+
+  @override
+  String get local_fitCaution => 'この端末では遅い・ぎりぎりの可能性があります';
+
+  @override
+  String get local_fitHard => 'この端末では使うのが難しいです';
+
+  @override
+  String get local_whyNoSpace => 'ダウンロードする容量が足りません。';
+
+  @override
+  String get local_whyLowSpace => '保存容量に余裕がありません。';
+
+  @override
+  String get local_whyLowMemory => 'メモリが足りなくなる可能性があります。';
+
+  @override
+  String get local_whyPhone => 'スマートフォンには重いです。軽いモデルから試してください。';
+
+  @override
+  String get local_whySlowCpu => 'GPU なしで CPU 実行のため遅い場合があります。';
+
+  @override
+  String get local_test => 'テスト実行';
+
+  @override
+  String get local_testRunning => 'テスト実行中…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return '正常に動作 · 初回 $sec 秒（$device）';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'テスト失敗: $error';
+  }
 }

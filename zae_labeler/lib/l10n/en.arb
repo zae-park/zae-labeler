@@ -2779,5 +2779,60 @@
                 "type": "String"
             }
         }
+    },
+    "local_gpuPhone": "On phones it starts off: files are larger and memory may run short.",
+    "local_deviceTitle": "This device:",
+    "local_deviceGpu": "GPU {name}",
+    "local_deviceMemory": "memory about {gb} GB",
+    "local_deviceFree": "{size} of storage left for this site",
+    "local_fitOk": "Should run on this device",
+    "local_fitCaution": "May be slow or tight on this device",
+    "local_fitHard": "Hard to run on this device",
+    "local_whyNoSpace": "Not enough storage to download it.",
+    "local_whyLowSpace": "Storage is tight.",
+    "local_whyLowMemory": "Memory may run short.",
+    "local_whyPhone": "Heavy for a phone; try the lighter model first.",
+    "local_whySlowCpu": "Without the GPU it runs on the CPU and can be slow.",
+    "local_test": "Test run",
+    "local_testRunning": "Running a test…",
+    "local_testOk": "Works · first run {sec}s ({device})",
+    "local_testFailed": "Test failed: {error}",
+    "@local_deviceGpu": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_deviceMemory": {
+        "placeholders": {
+            "gb": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_deviceFree": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_testOk": {
+        "placeholders": {
+            "sec": {
+                "type": "String"
+            },
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_testFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
     }
 }

@@ -2238,6 +2238,30 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String local_gpuUnavailable = keepWords(_i.local_gpuUnavailable);
   @override
+  late final String local_gpuPhone = keepWords(_i.local_gpuPhone);
+  @override
+  late final String local_deviceTitle = keepWords(_i.local_deviceTitle);
+  @override
+  late final String local_fitOk = keepWords(_i.local_fitOk);
+  @override
+  late final String local_fitCaution = keepWords(_i.local_fitCaution);
+  @override
+  late final String local_fitHard = keepWords(_i.local_fitHard);
+  @override
+  late final String local_whyNoSpace = keepWords(_i.local_whyNoSpace);
+  @override
+  late final String local_whyLowSpace = keepWords(_i.local_whyLowSpace);
+  @override
+  late final String local_whyLowMemory = keepWords(_i.local_whyLowMemory);
+  @override
+  late final String local_whyPhone = keepWords(_i.local_whyPhone);
+  @override
+  late final String local_whySlowCpu = keepWords(_i.local_whySlowCpu);
+  @override
+  late final String local_test = keepWords(_i.local_test);
+  @override
+  late final String local_testRunning = keepWords(_i.local_testRunning);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2633,6 +2657,16 @@ class KeepWordsLocalizations extends AppLocalizations {
   String segmentation_smartPoints(int count) => keepWords(_i.segmentation_smartPoints(count));
   @override
   String segmentation_smartModelGpu(String model) => keepWords(_i.segmentation_smartModelGpu(model));
+  @override
+  String local_deviceGpu(String name) => keepWords(_i.local_deviceGpu(name));
+  @override
+  String local_deviceMemory(String gb) => keepWords(_i.local_deviceMemory(gb));
+  @override
+  String local_deviceFree(String size) => keepWords(_i.local_deviceFree(size));
+  @override
+  String local_testOk(String sec, String device) => keepWords(_i.local_testOk(sec, device));
+  @override
+  String local_testFailed(String error) => keepWords(_i.local_testFailed(error));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

@@ -4593,4 +4593,65 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get local_gpuUnavailable => '이 브라우저는 WebGPU를 지원하지 않아 CPU로 돌립니다.';
+
+  @override
+  String get local_gpuPhone => '휴대폰에서는 기본으로 꺼 둡니다(받는 파일이 크고 메모리가 모자랄 수 있어서).';
+
+  @override
+  String get local_deviceTitle => '이 기기:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return '그래픽카드 $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '메모리 약 ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '이 사이트가 더 쓸 수 있는 저장 공간 $size';
+  }
+
+  @override
+  String get local_fitOk => '이 기기에서 쓸 수 있어요';
+
+  @override
+  String get local_fitCaution => '이 기기에서는 느리거나 빠듯할 수 있어요';
+
+  @override
+  String get local_fitHard => '이 기기에서는 쓰기 어려워요';
+
+  @override
+  String get local_whyNoSpace => '받을 저장 공간이 모자랍니다.';
+
+  @override
+  String get local_whyLowSpace => '저장 공간이 빠듯합니다.';
+
+  @override
+  String get local_whyLowMemory => '메모리가 모자랄 수 있습니다.';
+
+  @override
+  String get local_whyPhone => '휴대폰에는 무거워요. 가벼운 모델을 먼저 써 보세요.';
+
+  @override
+  String get local_whySlowCpu => '그래픽카드 없이 CPU로 돌아서 느릴 수 있습니다.';
+
+  @override
+  String get local_test => '시험 실행';
+
+  @override
+  String get local_testRunning => '시험 실행 중…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return '정상 동작 · 첫 실행 $sec초 ($device)';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return '시험 실행 실패: $error';
+  }
 }

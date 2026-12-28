@@ -4521,4 +4521,65 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get local_gpuUnavailable => '此浏览器不支持 WebGPU，因此在 CPU 上运行。';
+
+  @override
+  String get local_gpuPhone => '手机上默认关闭（文件更大，内存可能不足）。';
+
+  @override
+  String get local_deviceTitle => '本设备：';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '内存约 ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '本网站剩余可用存储 $size';
+  }
+
+  @override
+  String get local_fitOk => '可在本设备上运行';
+
+  @override
+  String get local_fitCaution => '在本设备上可能较慢或资源紧张';
+
+  @override
+  String get local_fitHard => '在本设备上难以运行';
+
+  @override
+  String get local_whyNoSpace => '存储空间不足，无法下载。';
+
+  @override
+  String get local_whyLowSpace => '存储空间紧张。';
+
+  @override
+  String get local_whyLowMemory => '内存可能不足。';
+
+  @override
+  String get local_whyPhone => '对手机来说较重，建议先试用轻量模型。';
+
+  @override
+  String get local_whySlowCpu => '未使用 GPU，在 CPU 上运行可能较慢。';
+
+  @override
+  String get local_test => '试运行';
+
+  @override
+  String get local_testRunning => '正在试运行…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return '运行正常 · 首次 $sec 秒（$device）';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return '试运行失败：$error';
+  }
 }

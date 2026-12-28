@@ -466,6 +466,7 @@ void main() {
       projects: [_p('p1', 'Cats')],
       overrides: [
         localModelEngineProvider.overrideWithValue(engine),
+        localIsMobileProvider.overrideWithValue(false),
         autoLabelFileLoaderProvider.overrideWithValue(
           (project, id) async => [AutoLabelFile.image(name: '$id.png', bytes: Uint8List(4), mimeType: 'image/png', width: 8, height: 8)],
         ),
@@ -482,6 +483,18 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byKey(const ValueKey('local-clip-b32')), matching: find.text('Downloaded')), findsOneWidget);
     expect(find.byKey(const ValueKey('local-remove-clip-b32')), findsOneWidget);
+
+    // 이 기기 판단(받기 전 어림): 저장 공간이 넉넉한 컴퓨터, CPU라 큰 SAM은 주의
+    expect(find.byKey(const ValueKey('local-fit-clip-b32-ok')), findsOneWidget);
+    expect(find.byKey(const ValueKey('local-fit-sam-b-caution')), findsOneWidget);
+    expect(find.byKey(const ValueKey('local-test-yolos-tiny')), findsNothing, reason: '받기 전에는 시험 실행 없음');
+
+    // 받은 모델은 시험 실행: 정상 · 걸린 시간 · 장치
+    await tester.ensureVisible(find.byKey(const ValueKey('local-test-clip-b32')));
+    await tester.tap(find.byKey(const ValueKey('local-test-clip-b32')));
+    await tester.pumpAndSettle();
+    expect(engine.tested, ['clip-b32']);
+    expect(find.text('Works · first run 1.2s (CPU)'), findsOneWidget);
 
     // 박스 모델은 분류 프로젝트에 쓸 수 없음 → 고를 프로젝트 없음
     await tester.ensureVisible(find.byKey(const ValueKey('local-apply-owlvit-b32')));

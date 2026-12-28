@@ -19,6 +19,8 @@ extension type _Module._(JSObject _) implements JSObject {
   external JSPromise<JSUint8Array> segment(JSString repo, JSUint8Array rgba, JSNumber width, JSNumber height, JSString key, JSString points, JSNumber n);
   external JSPromise<JSBoolean> gpuAvailable();
   external JSPromise<JSAny?> setGpu(JSBoolean on);
+  external JSPromise<JSString> deviceInfo();
+  external JSPromise<JSString> selfTest(JSString task, JSString repo);
   external JSPromise<JSString> detect(JSString task, JSString repo, JSUint8Array image, JSArray<JSString>? labels, JSNumber threshold);
 }
 
@@ -111,5 +113,30 @@ class _WebEngine implements LocalModelEngine {
   @override
   Future<void> setGpu(bool on) async {
     await (await _mod()).setGpu(on.toJS).toDart;
+  }
+
+  @override
+  Future<LocalDeviceInfo> deviceInfo() async {
+    try {
+      final o = jsonDecode((await (await _mod()).deviceInfo().toDart).toDart) as Map<String, dynamic>;
+      return LocalDeviceInfo(
+        gpu: o['gpu'] == true,
+        gpuName: o['gpuName'] as String?,
+        memoryGb: (o['memoryGb'] as num?)?.toDouble(),
+        freeMb: (o['freeMb'] as num?)?.toInt(),
+      );
+    } catch (_) {
+      return const LocalDeviceInfo();
+    }
+  }
+
+  @override
+  Future<LocalSelfTest> selfTest(OpenModel model) async {
+    try {
+      final o = jsonDecode((await (await _mod()).selfTest(model.task.pipeline.toJS, model.repo.toJS).toDart).toDart) as Map<String, dynamic>;
+      return LocalSelfTest(ok: true, ms: (o['ms'] as num).round(), device: o['device'] as String);
+    } catch (e) {
+      return LocalSelfTest(ok: false, error: '$e');
+    }
   }
 }

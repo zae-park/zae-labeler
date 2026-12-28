@@ -42,4 +42,10 @@ class _Unsupported implements LocalModelEngine {
 
   @override
   Future<void> setGpu(bool on) async {}
+
+  @override
+  Future<LocalDeviceInfo> deviceInfo() async => const LocalDeviceInfo();
+
+  @override
+  Future<LocalSelfTest> selfTest(OpenModel model) async => _no();
 }

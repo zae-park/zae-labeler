@@ -39,6 +39,12 @@ abstract class LocalModelEngine {
 
   /// WebGPU를 쓸지(쓸 수 있을 때). 바꾸면 불러 둔 모델을 내립니다.
   Future<void> setGpu(bool on);
+
+  /// 이 기기 정보(그래픽카드·메모리·저장 공간). 휴대폰 여부는 앱이 채웁니다.
+  Future<LocalDeviceInfo> deviceInfo();
+
+  /// 받아 둔 모델을 작은 시험 이미지로 한 번 돌려 봅니다(걸린 시간·쓴 장치).
+  Future<LocalSelfTest> selfTest(OpenModel model);
 }
 
 LocalModelEngine createLocalModelEngine() => impl.createEngine();

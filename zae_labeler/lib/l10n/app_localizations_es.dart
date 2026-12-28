@@ -4835,4 +4835,68 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get local_gpuUnavailable =>
       'Este navegador no admite WebGPU, así que los modelos se ejecutan en la CPU.';
+
+  @override
+  String get local_gpuPhone =>
+      'En teléfonos empieza desactivado: los archivos son más grandes y puede faltar memoria.';
+
+  @override
+  String get local_deviceTitle => 'Este dispositivo:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return 'memoria de unos $gb GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '$size de almacenamiento libre para este sitio';
+  }
+
+  @override
+  String get local_fitOk => 'Debería funcionar en este dispositivo';
+
+  @override
+  String get local_fitCaution => 'Puede ir lento o justo en este dispositivo';
+
+  @override
+  String get local_fitHard => 'Difícil de usar en este dispositivo';
+
+  @override
+  String get local_whyNoSpace => 'No hay espacio suficiente para descargarlo.';
+
+  @override
+  String get local_whyLowSpace => 'El almacenamiento va justo.';
+
+  @override
+  String get local_whyLowMemory => 'Puede faltar memoria.';
+
+  @override
+  String get local_whyPhone =>
+      'Pesado para un teléfono; prueba primero el modelo ligero.';
+
+  @override
+  String get local_whySlowCpu =>
+      'Sin GPU se ejecuta en la CPU y puede ir lento.';
+
+  @override
+  String get local_test => 'Probar';
+
+  @override
+  String get local_testRunning => 'Probando…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'Funciona · primera ejecución $sec s ($device)';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'La prueba falló: $error';
+  }
 }

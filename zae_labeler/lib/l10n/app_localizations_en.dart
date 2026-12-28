@@ -4788,4 +4788,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get local_gpuUnavailable =>
       'This browser does not support WebGPU, so models run on the CPU.';
+
+  @override
+  String get local_gpuPhone =>
+      'On phones it starts off: files are larger and memory may run short.';
+
+  @override
+  String get local_deviceTitle => 'This device:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return 'memory about $gb GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '$size of storage left for this site';
+  }
+
+  @override
+  String get local_fitOk => 'Should run on this device';
+
+  @override
+  String get local_fitCaution => 'May be slow or tight on this device';
+
+  @override
+  String get local_fitHard => 'Hard to run on this device';
+
+  @override
+  String get local_whyNoSpace => 'Not enough storage to download it.';
+
+  @override
+  String get local_whyLowSpace => 'Storage is tight.';
+
+  @override
+  String get local_whyLowMemory => 'Memory may run short.';
+
+  @override
+  String get local_whyPhone =>
+      'Heavy for a phone; try the lighter model first.';
+
+  @override
+  String get local_whySlowCpu =>
+      'Without the GPU it runs on the CPU and can be slow.';
+
+  @override
+  String get local_test => 'Test run';
+
+  @override
+  String get local_testRunning => 'Running a test…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'Works · first run ${sec}s ($device)';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'Test failed: $error';
+  }
 }

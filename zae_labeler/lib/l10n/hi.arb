@@ -1309,5 +1309,22 @@
     "key_click": "क्लिक",
     "local_gpuTitle": "GPU से चलाएँ (WebGPU)",
     "local_gpuDesc": "कहीं ज़्यादा तेज़। डाउनलोड लगभग 4 गुना बड़े होते हैं (पूरी सटीकता)। GPU विफल हो तो अपने-आप CPU पर चलता है।",
-    "local_gpuUnavailable": "यह ब्राउज़र WebGPU सपोर्ट नहीं करता, इसलिए मॉडल CPU पर चलते हैं।"
+    "local_gpuUnavailable": "यह ब्राउज़र WebGPU सपोर्ट नहीं करता, इसलिए मॉडल CPU पर चलते हैं।",
+    "local_gpuPhone": "फ़ोन पर यह शुरू में बंद रहता है: फ़ाइलें बड़ी होती हैं और मेमोरी कम पड़ सकती है।",
+    "local_deviceTitle": "यह डिवाइस:",
+    "local_deviceGpu": "GPU {name}",
+    "local_deviceMemory": "मेमोरी लगभग {gb} GB",
+    "local_deviceFree": "इस साइट के लिए {size} स्टोरेज बाकी",
+    "local_fitOk": "इस डिवाइस पर चलना चाहिए",
+    "local_fitCaution": "इस डिवाइस पर धीमा या तंग हो सकता है",
+    "local_fitHard": "इस डिवाइस पर चलाना मुश्किल है",
+    "local_whyNoSpace": "डाउनलोड के लिए पर्याप्त स्टोरेज नहीं है।",
+    "local_whyLowSpace": "स्टोरेज कम है।",
+    "local_whyLowMemory": "मेमोरी कम पड़ सकती है।",
+    "local_whyPhone": "फ़ोन के लिए भारी है; पहले हल्का मॉडल आज़माएँ।",
+    "local_whySlowCpu": "GPU के बिना CPU पर चलता है और धीमा हो सकता है।",
+    "local_test": "टेस्ट रन",
+    "local_testRunning": "टेस्ट चल रहा है…",
+    "local_testOk": "ठीक चलता है · पहला रन {sec} सेकंड ({device})",
+    "local_testFailed": "टेस्ट विफल: {error}"
 }

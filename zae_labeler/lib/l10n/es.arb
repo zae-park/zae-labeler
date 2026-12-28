@@ -1309,5 +1309,22 @@
     "key_click": "clic",
     "local_gpuTitle": "Usar la GPU (WebGPU)",
     "local_gpuDesc": "Mucho más rápido. Las descargas son unas 4 veces mayores (precisión completa). Si la GPU falla, cambia a la CPU automáticamente.",
-    "local_gpuUnavailable": "Este navegador no admite WebGPU, así que los modelos se ejecutan en la CPU."
+    "local_gpuUnavailable": "Este navegador no admite WebGPU, así que los modelos se ejecutan en la CPU.",
+    "local_gpuPhone": "En teléfonos empieza desactivado: los archivos son más grandes y puede faltar memoria.",
+    "local_deviceTitle": "Este dispositivo:",
+    "local_deviceGpu": "GPU {name}",
+    "local_deviceMemory": "memoria de unos {gb} GB",
+    "local_deviceFree": "{size} de almacenamiento libre para este sitio",
+    "local_fitOk": "Debería funcionar en este dispositivo",
+    "local_fitCaution": "Puede ir lento o justo en este dispositivo",
+    "local_fitHard": "Difícil de usar en este dispositivo",
+    "local_whyNoSpace": "No hay espacio suficiente para descargarlo.",
+    "local_whyLowSpace": "El almacenamiento va justo.",
+    "local_whyLowMemory": "Puede faltar memoria.",
+    "local_whyPhone": "Pesado para un teléfono; prueba primero el modelo ligero.",
+    "local_whySlowCpu": "Sin GPU se ejecuta en la CPU y puede ir lento.",
+    "local_test": "Probar",
+    "local_testRunning": "Probando…",
+    "local_testOk": "Funciona · primera ejecución {sec} s ({device})",
+    "local_testFailed": "La prueba falló: {error}"
 }
