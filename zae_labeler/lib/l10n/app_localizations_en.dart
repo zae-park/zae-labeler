@@ -4722,4 +4722,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get local_webOnly => 'Available in the web app (Chrome, Edge).';
+
+  @override
+  String get segmentation_toolSmart => 'AI select';
+
+  @override
+  String get segmentation_smartHint =>
+      'Click an object and the AI finds its area and paints it with the selected class. With the eraser on, it erases that area. Shortcut: A';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return 'Runs on this device: $model';
+  }
+
+  @override
+  String get segmentation_smartBusy => 'Finding the area…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI select failed: $error';
+  }
+
+  @override
+  String get local_taskSegment => 'Area · by clicking';
+
+  @override
+  String get local_descSegment =>
+      'Use it with the AI select tool on the segmentation screen: click an object to get its area.';
 }

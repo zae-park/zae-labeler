@@ -4528,4 +4528,31 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get local_webOnly => '웹 앱(크롬·엣지)에서 쓸 수 있습니다.';
+
+  @override
+  String get segmentation_toolSmart => 'AI 선택';
+
+  @override
+  String get segmentation_smartHint =>
+      '물체를 누르면 AI가 영역을 찾아 고른 클래스로 칠합니다. 지우개를 켜고 누르면 그 영역을 지웁니다. 단축키: A';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '이 기기에서 실행: $model';
+  }
+
+  @override
+  String get segmentation_smartBusy => '영역을 찾는 중…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI 선택 실패: $error';
+  }
+
+  @override
+  String get local_taskSegment => '영역 따기 · 누르기로';
+
+  @override
+  String get local_descSegment =>
+      '세그멘테이션 화면의 AI 선택 도구에서 씁니다. 물체를 누르면 영역을 따 줍니다.';
 }

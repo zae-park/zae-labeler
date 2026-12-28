@@ -390,6 +390,7 @@ class _OpenModelCard extends ConsumerWidget {
       OpenModelTask.zeroShotClassify => (Icons.label_outline_rounded, const Color(0xFF6366F1), l.local_taskClassify, l.local_descClassify),
       OpenModelTask.zeroShotDetect => (Icons.center_focus_strong_outlined, const Color(0xFF0284C7), l.local_taskDetect, l.local_descDetect),
       OpenModelTask.cocoDetect => (Icons.crop_free_rounded, const Color(0xFF0D9488), l.local_taskCoco, l.local_descCoco),
+      OpenModelTask.pointSegment => (Icons.touch_app_outlined, const Color(0xFFDB2777), l.local_taskSegment, l.local_descSegment),
     };
     final mb = (st.total / (1024 * 1024)).round();
     final size = st.status == LocalModelStatus.ready && mb > 0 ? l.local_size(mb) : l.local_sizeApprox(model.approxMb);
@@ -440,12 +441,13 @@ class _OpenModelCard extends ConsumerWidget {
             icon: const Icon(Icons.download_rounded, size: 18),
             label: Text(l.local_download),
           ),
-        FilledButton.tonalIcon(
-          key: ValueKey('local-apply-${model.id}'),
-          onPressed: enabled && !busy ? onApply : null,
-          icon: const Icon(Icons.play_arrow_rounded, size: 18),
-          label: Text(l.hub_apply),
-        ),
+        if (model.task.batch)
+          FilledButton.tonalIcon(
+            key: ValueKey('local-apply-${model.id}'),
+            onPressed: enabled && !busy ? onApply : null,
+            icon: const Icon(Icons.play_arrow_rounded, size: 18),
+            label: Text(l.hub_apply),
+          ),
       ],
     );
   }

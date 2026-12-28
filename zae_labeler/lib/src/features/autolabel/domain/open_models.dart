@@ -15,13 +15,19 @@ enum OpenModelTask {
   zeroShotDetect('zero-shot-object-detection'),
 
   /// 미리 배운 물체(COCO 80종) 찾기. 프로젝트 클래스 이름이 COCO 이름과 같아야 합니다.
-  cocoDetect('object-detection');
+  cocoDetect('object-detection'),
+
+  /// 누른 점의 물체 영역 따기(SAM). 라벨링 화면의 AI 선택 도구에서 씁니다.
+  pointSegment('sam');
 
   /// Transformers.js 작업 이름
   final String pipeline;
   const OpenModelTask(this.pipeline);
 
-  bool get detects => this != zeroShotClassify;
+  bool get detects => this == zeroShotDetect || this == cocoDetect;
+
+  /// 프로젝트 전체에 한꺼번에 적용할 수 있는지(영역 따기는 사람이 누르는 도구)
+  bool get batch => this != pointSegment;
 }
 
 class OpenModel {
@@ -58,6 +64,7 @@ class OpenModel {
   bool supports(LabelingMode mode) => switch (task) {
     OpenModelTask.zeroShotClassify => mode == LabelingMode.singleClassification || mode == LabelingMode.multiClassification,
     OpenModelTask.zeroShotDetect || OpenModelTask.cocoDetect => mode == LabelingMode.boundingBox,
+    OpenModelTask.pointSegment => mode == LabelingMode.singleClassSegmentation || mode == LabelingMode.multiClassSegmentation,
   };
 }
 
@@ -101,7 +108,34 @@ const openModels = <OpenModel>[
     origin: 'HUST Vision Lab',
     threshold: 0.7,
   ),
+  OpenModel(
+    id: 'slimsam',
+    repo: 'Xenova/slimsam-77-uniform',
+    name: 'SlimSAM',
+    task: OpenModelTask.pointSegment,
+    approxMb: 15,
+    license: 'Apache-2.0',
+    origin: 'NUS (SAM: Meta)',
+  ),
+  OpenModel(
+    id: 'sam-b',
+    repo: 'Xenova/sam-vit-base',
+    name: 'SAM ViT-B',
+    task: OpenModelTask.pointSegment,
+    approxMb: 100,
+    license: 'Apache-2.0',
+    origin: 'Meta',
+  ),
 ];
+
+/// AI 선택 도구에 쓸 모델: 받아 둔 것 중 정확한 것, 없으면 가벼운 것.
+OpenModel pickSegmentModel(bool Function(OpenModel) isReady) {
+  final all = openModels.where((m) => m.task == OpenModelTask.pointSegment).toList();
+  for (final m in all.reversed) {
+    if (isReady(m)) return m;
+  }
+  return all.first;
+}
 
 OpenModel? openModelById(String id) => openModels.where((m) => m.id == id).firstOrNull;
 

@@ -191,6 +191,38 @@ void main() {
       expect(vm.completeCount, 1);
     });
 
+    test('AI 선택: 누른 점(칸 가운데, 0~1)을 넘기고 받은 영역을 한 번에 칠함, 지우개면 지움, 실패는 이유만', () async {
+      expect(vm.smartAvailable, isFalse);
+      await vm.smartAt(0, 0);
+      expect(storage.saveLabelCalls, 0, reason: '모델이 없으면 아무것도 안 함');
+
+      final calls = <(double, double, int)>[];
+      vm.setSmartSegmenter((nx, ny, n) async {
+        calls.add((nx, ny, n));
+        return {(1, 1), (2, 1), (1, 2)};
+      });
+      expect(vm.smartAvailable, isTrue);
+      vm.setTool(SegTool.smart);
+      await vm.smartAt(1, 1);
+      expect(calls.single, (0.375, 0.375, 4));
+      expect(storage.saveLabelCalls, 1);
+      expect(vm.currentSegmentation.segments['road']!.indices, {(1, 1), (2, 1), (1, 2)});
+      expect(vm.canUndo, isTrue);
+
+      vm.setErasing(true);
+      vm.setSmartSegmenter((nx, ny, n) async => {(2, 1)});
+      await vm.smartAt(2, 1);
+      expect(vm.currentSegmentation.segments['road']!.indices, {(1, 1), (1, 2)});
+
+      vm.setSmartSegmenter((nx, ny, n) async => throw StateError('offline'));
+      await vm.smartAt(0, 0);
+      expect(vm.smartError, contains('offline'));
+      expect(vm.smartBusy, isFalse);
+
+      vm.setSmartSegmenter(null);
+      expect(vm.tool, SegTool.brush, reason: '모델을 못 쓰게 되면 브러시로');
+    });
+
     test('다른 클래스로 칠해도 기존 클래스의 나머지 픽셀은 유지된다 (멀티클래스 덮어쓰기 회귀)', () async {
       vm.beginStroke();
       vm.paintCell(0, 0);

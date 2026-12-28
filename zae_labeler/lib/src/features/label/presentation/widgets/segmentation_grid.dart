@@ -102,7 +102,11 @@ class _SegmentationGridState extends State<SegmentationGrid> {
         return SizedBox.fromSize(
           size: size,
           child: MouseRegion(
-            cursor: tool == SegTool.brush ? SystemMouseCursors.precise : SystemMouseCursors.click,
+            cursor: tool == SegTool.brush
+                ? SystemMouseCursors.precise
+                : tool == SegTool.smart && vm.smartBusy
+                ? SystemMouseCursors.progress
+                : SystemMouseCursors.click,
             onHover: (e) {
               if (tool == SegTool.edge) {
                 final (x, y) = cellAt(e.localPosition);
@@ -148,8 +152,10 @@ class _SegmentationGridState extends State<SegmentationGrid> {
                   case SegTool.brush:
                     vm.beginStroke();
                     paintAt(e.localPosition);
-                  case SegTool.fill || SegTool.edge when e.kind == PointerDeviceKind.touch:
+                  case SegTool.fill || SegTool.edge || SegTool.smart when e.kind == PointerDeviceKind.touch:
                     _pendingTap = (x, y);
+                  case SegTool.smart:
+                    vm.smartAt(x, y);
                   case SegTool.fill:
                     vm.fillAt(x, y);
                   case SegTool.edge:
@@ -198,7 +204,14 @@ class _SegmentationGridState extends State<SegmentationGrid> {
       final tap = _pendingTap;
       _pendingTap = null;
       if (tap != null && !cancelled) {
-        vm.tool == SegTool.fill ? vm.fillAt(tap.$1, tap.$2) : vm.edgeClick(tap.$1, tap.$2);
+        switch (vm.tool) {
+          case SegTool.fill:
+            vm.fillAt(tap.$1, tap.$2);
+          case SegTool.smart:
+            vm.smartAt(tap.$1, tap.$2);
+          default:
+            vm.edgeClick(tap.$1, tap.$2);
+        }
         return;
       }
     }

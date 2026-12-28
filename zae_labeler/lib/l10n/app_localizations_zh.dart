@@ -4458,4 +4458,30 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get local_webOnly => '可在网页版（Chrome、Edge）中使用。';
+
+  @override
+  String get segmentation_toolSmart => 'AI 选择';
+
+  @override
+  String get segmentation_smartHint =>
+      '点击物体，AI 会找到其区域并用所选类别涂色。开启橡皮擦后点击则擦除该区域。快捷键：A';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '在本设备上运行：$model';
+  }
+
+  @override
+  String get segmentation_smartBusy => '正在查找区域…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI 选择失败：$error';
+  }
+
+  @override
+  String get local_taskSegment => '区域 · 点击选取';
+
+  @override
+  String get local_descSegment => '在分割界面的 AI 选择工具中使用：点击物体即可选取区域。';
 }

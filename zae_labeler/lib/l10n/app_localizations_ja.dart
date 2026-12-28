@@ -4551,4 +4551,30 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get local_webOnly => 'Web アプリ（Chrome・Edge）で使えます。';
+
+  @override
+  String get segmentation_toolSmart => 'AI選択';
+
+  @override
+  String get segmentation_smartHint =>
+      '物体を押すと AI が領域を見つけ、選んだクラスで塗ります。消しゴムをオンにして押すとその領域を消します。ショートカット: A';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return 'この端末で実行: $model';
+  }
+
+  @override
+  String get segmentation_smartBusy => '領域を探しています…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI選択に失敗: $error';
+  }
+
+  @override
+  String get local_taskSegment => '領域抽出・クリックで';
+
+  @override
+  String get local_descSegment => 'セグメンテーション画面の AI 選択ツールで使います。物体を押すと領域を抽出します。';
 }

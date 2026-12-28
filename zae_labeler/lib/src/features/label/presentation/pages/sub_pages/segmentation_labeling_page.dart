@@ -4,7 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
+
+import '../../../../autolabel/autolabel.dart' show smartSegmenterFor, smartSegmentModelState, smartSegmentModelName, LocalModelStatus;
 
 import '../../../application/view_models/segmentation_labeling_view_model.dart';
 import '../../widgets/seg_quick_menu.dart';
@@ -30,7 +33,13 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     final image = imageProviderFor(vm.currentRenderable(), vm.currentData);
     void menu(Offset at) => showSegQuickMenu(context, vm, at);
-    final grid = SegmentationGrid(viewModel: vm, image: image, onQuickMenu: menu);
+    // AI 선택: 이 기기에서 SAM을 쓸 수 있으면(웹) 도구를 켭니다.
+    final grid = Consumer(
+      builder: (context, ref, _) {
+        vm.setSmartSegmenter(smartSegmenterFor(ref, image, '${vm.project.id}/${vm.currentIndex}'));
+        return SegmentationGrid(viewModel: vm, image: image, onQuickMenu: menu);
+      },
+    );
     final content = image != null
         ? ImageAlignedOverlay(key: ValueKey('seg-${vm.currentIndex}'), image: image, overlay: grid)
         : Center(
@@ -134,6 +143,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         ButtonSegment(value: SegTool.brush, tooltip: l.segmentation_toolBrush, label: oneLine(l.segmentation_toolBrush)),
         ButtonSegment(value: SegTool.fill, tooltip: l.segmentation_toolFill, label: oneLine(l.segmentation_toolFill)),
         ButtonSegment(value: SegTool.edge, tooltip: l.segmentation_toolEdge, label: oneLine(l.segmentation_toolEdge)),
+        if (vm.smartAvailable) ButtonSegment(value: SegTool.smart, tooltip: l.segmentation_toolSmart, label: oneLine(l.segmentation_toolSmart)),
       ],
       selected: {vm.tool},
       onSelectionChanged: (s) => vm.setTool(s.first),
@@ -167,6 +177,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
             ),
         ],
       ),
+      SegTool.smart => _SmartOptions(vm: vm, hintStyle: hintStyle),
       SegTool.edge => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -276,6 +287,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 20), tooltip: l.segmentation_toolBrush),
         ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill_rounded, size: 20), tooltip: l.segmentation_toolFill),
         ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture_rounded, size: 20), tooltip: l.segmentation_toolEdge),
+        if (vm.smartAvailable) ButtonSegment(value: SegTool.smart, icon: const Icon(Icons.auto_awesome_outlined, size: 20), tooltip: l.segmentation_toolSmart),
       ],
       selected: {vm.tool},
       onSelectionChanged: (sel) => vm.setTool(sel.first),
@@ -404,6 +416,10 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       vm.setTool(SegTool.edge);
       return true;
     }
+    if (key == LogicalKeyboardKey.keyA && vm.smartAvailable) {
+      vm.setTool(SegTool.smart);
+      return true;
+    }
     if (key == LogicalKeyboardKey.keyE) {
       vm.setErasing(!vm.isErasing);
       return true;
@@ -425,6 +441,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     (['Shift+${loc.key_wheel}'], loc.shortcut_brushWheel),
     ([loc.key_rightClick, loc.key_middleClick], loc.shortcut_quickMenu),
     (['B', 'G', 'L'], loc.shortcut_segTools),
+    (['A'], loc.segmentation_toolSmart),
     (['Enter', 'Esc'], loc.shortcut_edgeClose),
     (['E'], loc.shortcut_eraser),
     (['[', ']'], loc.shortcut_brush),
@@ -440,4 +457,43 @@ class _SettingsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => page._settingsBody(context, vm);
+}
+
+/// AI 선택 도구 안내: 쓰는 모델, 처음이면 받는 진행, 찾는 중·실패.
+class _SmartOptions extends ConsumerWidget {
+  final SegmentationLabelingViewModel vm;
+  final TextStyle? hintStyle;
+  const _SmartOptions({required this.vm, required this.hintStyle});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final st = smartSegmentModelState(ref);
+    final downloading = st.status == LocalModelStatus.downloading;
+    return Column(
+      key: const Key('seg-smart-options'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(l.segmentation_smartHint, style: hintStyle),
+        const SizedBox(height: 6),
+        Text(l.segmentation_smartModel(smartSegmentModelName(ref)), style: hintStyle),
+        if (downloading) ...[
+          const SizedBox(height: 8),
+          Text(l.local_downloading(((st.progress ?? 0) * 100).round()), style: hintStyle),
+          const SizedBox(height: 4),
+          LinearProgressIndicator(value: st.progress),
+        ] else if (vm.smartBusy) ...[
+          const SizedBox(height: 8),
+          Text(l.segmentation_smartBusy, style: hintStyle),
+          const SizedBox(height: 4),
+          const LinearProgressIndicator(),
+        ],
+        if (vm.smartError case final e?) ...[
+          const SizedBox(height: 8),
+          Text(l.segmentation_smartFailed(e), style: hintStyle?.copyWith(color: Theme.of(context).colorScheme.error)),
+        ],
+      ],
+    );
+  }
 }

@@ -16,6 +16,16 @@ extension type _Module._(JSObject _) implements JSObject {
   external JSPromise<JSAny?> load(JSString task, JSString repo, JSFunction? onProgress);
   external JSPromise<JSAny?> remove(JSString repo);
   external JSPromise<JSString> classify(JSString task, JSString repo, JSUint8Array image, JSArray<JSString> labels);
+  external JSPromise<JSUint8Array> segment(
+    JSString repo,
+    JSUint8Array rgba,
+    JSNumber width,
+    JSNumber height,
+    JSString key,
+    JSNumber nx,
+    JSNumber ny,
+    JSNumber n,
+  );
   external JSPromise<JSString> detect(JSString task, JSString repo, JSUint8Array image, JSArray<JSString>? labels, JSNumber threshold);
 }
 
@@ -76,5 +86,21 @@ class _WebEngine implements LocalModelEngine {
           (o['box']['ymax'] as num).toDouble(),
         ),
     ];
+  }
+
+  @override
+  Future<Uint8List> segmentPoint(
+    OpenModel model, {
+    required Uint8List rgba,
+    required int width,
+    required int height,
+    required String imageKey,
+    required double nx,
+    required double ny,
+    required int gridSize,
+  }) async {
+    final m = await _mod();
+    final out = await m.segment(model.repo.toJS, rgba.toJS, width.toJS, height.toJS, imageKey.toJS, nx.toJS, ny.toJS, gridSize.toJS).toDart;
+    return out.toDart;
   }
 }

@@ -20,6 +20,10 @@ class FakeLocalModelEngine implements LocalModelEngine {
   final removed = <String>[];
   List<String>? lastLabels;
 
+  /// segmentPoint가 돌려줄 n×n 마스크를 만드는 함수와 부른 기록
+  Uint8List Function(int n)? mask;
+  final segmentCalls = <(String key, double nx, double ny, int n)>[];
+
   FakeLocalModelEngine({this.scores = const [], this.boxes = const [], this.loadError});
 
   @override
@@ -47,6 +51,21 @@ class FakeLocalModelEngine implements LocalModelEngine {
   Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels}) async {
     lastLabels = labels;
     return boxes;
+  }
+
+  @override
+  Future<Uint8List> segmentPoint(
+    OpenModel model, {
+    required Uint8List rgba,
+    required int width,
+    required int height,
+    required String imageKey,
+    required double nx,
+    required double ny,
+    required int gridSize,
+  }) async {
+    segmentCalls.add((imageKey, nx, ny, gridSize));
+    return mask?.call(gridSize) ?? Uint8List(gridSize * gridSize);
   }
 }
 

@@ -1291,5 +1291,12 @@
     "local_downloading": "Descargando {pct} %",
     "local_ready": "Descargado",
     "local_failed": "Error de descarga",
-    "local_webOnly": "Disponible en la app web (Chrome, Edge)."
+    "local_webOnly": "Disponible en la app web (Chrome, Edge).",
+    "segmentation_toolSmart": "Selección IA",
+    "segmentation_smartHint": "Haz clic en un objeto y la IA encuentra su área y la pinta con la clase elegida. Con el borrador activo, la borra. Atajo: A",
+    "segmentation_smartModel": "Se ejecuta en este dispositivo: {model}",
+    "segmentation_smartBusy": "Buscando el área…",
+    "segmentation_smartFailed": "Falló la selección IA: {error}",
+    "local_taskSegment": "Área · con un clic",
+    "local_descSegment": "Úsalo con la herramienta Selección IA en la pantalla de segmentación: haz clic en un objeto para obtener su área."
 }

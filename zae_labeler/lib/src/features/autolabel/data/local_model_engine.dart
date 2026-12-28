@@ -21,6 +21,19 @@ abstract class LocalModelEngine {
 
   /// [labels]가 있으면 그 이름으로 찾고(zero-shot), 없으면 모델이 아는 물체를 찾습니다.
   Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels});
+
+  /// 이미지([rgba], [width]×[height])에서 (nx, ny) 점의 물체 영역을 [gridSize]×[gridSize] 마스크(0/1)로.
+  /// 같은 [imageKey]면 이미지 분석(무거운 부분)을 다시 하지 않습니다.
+  Future<Uint8List> segmentPoint(
+    OpenModel model, {
+    required Uint8List rgba,
+    required int width,
+    required int height,
+    required String imageKey,
+    required double nx,
+    required double ny,
+    required int gridSize,
+  });
 }
 
 LocalModelEngine createLocalModelEngine() => impl.createEngine();

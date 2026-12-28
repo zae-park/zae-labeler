@@ -4,8 +4,9 @@ import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import '../../domain/mask_tools.dart';
 import 'labeling_view_model.dart';
 
-/// 세그멘테이션 도구: 브러시, 점 기반 확산 채우기, 엣지 따기(경계를 따라가는 외곽선 → 안쪽 채우기).
-enum SegTool { brush, fill, edge }
+/// 세그멘테이션 도구: 브러시, 점 기반 확산 채우기, 엣지 따기(경계를 따라가는 외곽선 → 안쪽 채우기),
+/// AI 선택(누른 물체의 영역을 AI 모델이 찾아 줌, [smartSegmenter]가 있을 때만).
+enum SegTool { brush, fill, edge, smart }
 
 /// 세그멘테이션 라벨링 VM (그리드 픽셀 마스크).
 ///
@@ -114,8 +115,52 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
     notify();
   }
 
+  // ───────────────────────────────────────────────────────────────────────────
+  // AI 선택
+  // ───────────────────────────────────────────────────────────────────────────
+
+  PointSegmenter? _smartSegmenter;
+
+  /// 누른 점의 영역을 찾아 주는 함수(화면이 이 기기의 모델과 이어 줌). 없으면 AI 선택 도구를 숨깁니다.
+  PointSegmenter? get smartSegmenter => _smartSegmenter;
+  bool get smartAvailable => _smartSegmenter != null;
+
+  /// 화면을 그리는 중에 불러도 되도록, 쓸 수 있는지가 바뀔 때만 다음 프레임에 알립니다.
+  void setSmartSegmenter(PointSegmenter? s) {
+    final changed = (s == null) != (_smartSegmenter == null);
+    _smartSegmenter = s;
+    if (s == null && _tool == SegTool.smart) _tool = SegTool.brush;
+    if (changed) Future.microtask(notify);
+  }
+
+  bool _smartBusy = false;
+  bool get smartBusy => _smartBusy;
+  String? _smartError;
+  String? get smartError => _smartError;
+
+  /// (x, y) 칸을 누르면 그 물체 영역을 선택한 클래스로 칠합니다(지우개면 지움). 한 번에 하나씩.
+  Future<void> smartAt(int x, int y) async {
+    final seg = _smartSegmenter;
+    if (seg == null || _smartBusy || !_inBounds(x, y)) return;
+    final n = gridSize;
+    final index = currentIndex;
+    _smartBusy = true;
+    _smartError = null;
+    notify();
+    try {
+      final cells = await seg((x + 0.5) / n, (y + 0.5) / n, n);
+      if (currentIndex == index && gridSize == n) await _applyCells(cells);
+    } catch (e) {
+      _smartError = '$e';
+    } finally {
+      _smartBusy = false;
+      notify();
+    }
+  }
+
   @override
   Future<void> postMove() async {
+    _smartError = null;
     _stroke.clear();
     _last = null;
     _gridImage = null;

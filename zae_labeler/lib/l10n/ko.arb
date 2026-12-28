@@ -1309,5 +1309,12 @@
     "local_downloading": "받는 중 {pct}%",
     "local_ready": "받음",
     "local_failed": "받지 못함",
-    "local_webOnly": "웹 앱(크롬·엣지)에서 쓸 수 있습니다."
+    "local_webOnly": "웹 앱(크롬·엣지)에서 쓸 수 있습니다.",
+    "segmentation_toolSmart": "AI 선택",
+    "segmentation_smartHint": "물체를 누르면 AI가 영역을 찾아 고른 클래스로 칠합니다. 지우개를 켜고 누르면 그 영역을 지웁니다. 단축키: A",
+    "segmentation_smartModel": "이 기기에서 실행: {model}",
+    "segmentation_smartBusy": "영역을 찾는 중…",
+    "segmentation_smartFailed": "AI 선택 실패: {error}",
+    "local_taskSegment": "영역 따기 · 누르기로",
+    "local_descSegment": "세그멘테이션 화면의 AI 선택 도구에서 씁니다. 물체를 누르면 영역을 따 줍니다."
 }

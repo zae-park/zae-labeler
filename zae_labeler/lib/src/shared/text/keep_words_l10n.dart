@@ -2210,6 +2210,16 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String local_webOnly = keepWords(_i.local_webOnly);
   @override
+  late final String segmentation_toolSmart = keepWords(_i.segmentation_toolSmart);
+  @override
+  late final String segmentation_smartHint = keepWords(_i.segmentation_smartHint);
+  @override
+  late final String segmentation_smartBusy = keepWords(_i.segmentation_smartBusy);
+  @override
+  late final String local_taskSegment = keepWords(_i.local_taskSegment);
+  @override
+  late final String local_descSegment = keepWords(_i.local_descSegment);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2597,6 +2607,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   String local_size(int mb) => keepWords(_i.local_size(mb));
   @override
   String local_downloading(int pct) => keepWords(_i.local_downloading(pct));
+  @override
+  String segmentation_smartModel(String model) => keepWords(_i.segmentation_smartModel(model));
+  @override
+  String segmentation_smartFailed(String error) => keepWords(_i.segmentation_smartFailed(error));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

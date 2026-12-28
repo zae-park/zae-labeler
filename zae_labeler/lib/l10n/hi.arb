@@ -1291,5 +1291,12 @@
     "local_downloading": "डाउनलोड हो रहा है {pct}%",
     "local_ready": "डाउनलोड हुआ",
     "local_failed": "डाउनलोड नहीं हुआ",
-    "local_webOnly": "वेब ऐप (Chrome, Edge) में उपलब्ध।"
+    "local_webOnly": "वेब ऐप (Chrome, Edge) में उपलब्ध।",
+    "segmentation_toolSmart": "AI चयन",
+    "segmentation_smartHint": "किसी वस्तु पर क्लिक करें, AI उसका क्षेत्र ढूँढकर चुनी गई क्लास से रंग देगा। इरेज़र चालू हो तो वह क्षेत्र मिटेगा। शॉर्टकट: A",
+    "segmentation_smartModel": "इस डिवाइस पर चलता है: {model}",
+    "segmentation_smartBusy": "क्षेत्र ढूँढ रहे हैं…",
+    "segmentation_smartFailed": "AI चयन विफल: {error}",
+    "local_taskSegment": "क्षेत्र · क्लिक से",
+    "local_descSegment": "सेगमेंटेशन स्क्रीन के AI चयन टूल में इस्तेमाल करें: वस्तु पर क्लिक करते ही उसका क्षेत्र मिलता है।"
 }

@@ -4725,4 +4725,31 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get local_webOnly => 'वेब ऐप (Chrome, Edge) में उपलब्ध।';
+
+  @override
+  String get segmentation_toolSmart => 'AI चयन';
+
+  @override
+  String get segmentation_smartHint =>
+      'किसी वस्तु पर क्लिक करें, AI उसका क्षेत्र ढूँढकर चुनी गई क्लास से रंग देगा। इरेज़र चालू हो तो वह क्षेत्र मिटेगा। शॉर्टकट: A';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return 'इस डिवाइस पर चलता है: $model';
+  }
+
+  @override
+  String get segmentation_smartBusy => 'क्षेत्र ढूँढ रहे हैं…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI चयन विफल: $error';
+  }
+
+  @override
+  String get local_taskSegment => 'क्षेत्र · क्लिक से';
+
+  @override
+  String get local_descSegment =>
+      'सेगमेंटेशन स्क्रीन के AI चयन टूल में इस्तेमाल करें: वस्तु पर क्लिक करते ही उसका क्षेत्र मिलता है।';
 }

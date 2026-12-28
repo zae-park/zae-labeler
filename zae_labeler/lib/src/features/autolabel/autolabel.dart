@@ -7,3 +7,5 @@ export 'application/auto_label_provider.dart' show autoLabelSettingsProvider;
 export 'presentation/ask_ai_panel.dart' show AskAiButton, showAskAiPanel;
 export 'presentation/auto_label_dialog.dart' show AutoLabelButton, canAutoLabel, showAutoLabelDialog;
 export 'presentation/model_hub_view.dart' show ModelHubView;
+export 'presentation/smart_segment.dart' show smartSegmenterFor, smartSegmentModelState, smartSegmentModelName;
+export 'application/local_models_provider.dart' show LocalModelStatus, LocalModelState;

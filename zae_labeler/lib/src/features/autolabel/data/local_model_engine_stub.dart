@@ -25,4 +25,16 @@ class _Unsupported implements LocalModelEngine {
 
   @override
   Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels}) async => _no();
+
+  @override
+  Future<Uint8List> segmentPoint(
+    OpenModel model, {
+    required Uint8List rgba,
+    required int width,
+    required int height,
+    required String imageKey,
+    required double nx,
+    required double ny,
+    required int gridSize,
+  }) async => _no();
 }

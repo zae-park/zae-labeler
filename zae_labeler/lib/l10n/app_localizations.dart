@@ -7861,6 +7861,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Available in the web app (Chrome, Edge).'**
   String get local_webOnly;
+
+  /// No description provided for @segmentation_toolSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select'**
+  String get segmentation_toolSmart;
+
+  /// No description provided for @segmentation_smartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click an object and the AI finds its area and paints it with the selected class. With the eraser on, it erases that area. Shortcut: A'**
+  String get segmentation_smartHint;
+
+  /// No description provided for @segmentation_smartModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device: {model}'**
+  String segmentation_smartModel(String model);
+
+  /// No description provided for @segmentation_smartBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the area…'**
+  String get segmentation_smartBusy;
+
+  /// No description provided for @segmentation_smartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select failed: {error}'**
+  String segmentation_smartFailed(String error);
+
+  /// No description provided for @local_taskSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Area · by clicking'**
+  String get local_taskSegment;
+
+  /// No description provided for @local_descSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it with the AI select tool on the segmentation screen: click an object to get its area.'**
+  String get local_descSegment;
 }
 
 class _AppLocalizationsDelegate
