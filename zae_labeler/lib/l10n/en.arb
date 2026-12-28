@@ -2655,5 +2655,23 @@
     "todo_setup": "Finish setting up collaboration",
     "todo_empty": "Nothing to do right now.",
     "todo_emptyHint": "Start labeling a project and it will show up here so you can pick it up again.",
-    "activityFeed_hint": "Recent work across all projects"
+    "activityFeed_hint": "Recent work across all projects",
+    "todo_statToday": "Done today",
+    "todo_statActive": "In progress",
+    "todo_statAttention": "To check",
+    "todo_statOverall": "Overall",
+    "todo_remaining": "{count} left",
+    "@todo_remaining": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "todo_resume": "Continue",
+    "todo_recent": "Recent activity",
+    "todo_seeAll": "See all",
+    "todo_allClear": "Nothing to check. All clear.",
+    "todo_noContinue": "Projects you start labeling will appear here.",
+    "todo_goProjects": "Go to projects"
 }

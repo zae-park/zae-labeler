@@ -4600,4 +4600,40 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get activityFeed_hint => 'Trabajo reciente en todos los proyectos';
+
+  @override
+  String get todo_statToday => 'Hechos hoy';
+
+  @override
+  String get todo_statActive => 'En curso';
+
+  @override
+  String get todo_statAttention => 'Por revisar';
+
+  @override
+  String get todo_statOverall => 'Progreso total';
+
+  @override
+  String todo_remaining(int count) {
+    return 'Quedan $count';
+  }
+
+  @override
+  String get todo_resume => 'Continuar';
+
+  @override
+  String get todo_recent => 'Actividad reciente';
+
+  @override
+  String get todo_seeAll => 'Ver todo';
+
+  @override
+  String get todo_allClear => 'Nada que revisar.';
+
+  @override
+  String get todo_noContinue =>
+      'Aquí aparecerán los proyectos que empieces a etiquetar.';
+
+  @override
+  String get todo_goProjects => 'Ir a proyectos';
 }

@@ -1259,5 +1259,16 @@
     "todo_setup": "공동 작업 설정 마무리",
     "todo_empty": "지금 할 일이 없습니다.",
     "todo_emptyHint": "라벨링을 시작한 프로젝트가 여기에 모여, 이어서 작업할 수 있습니다.",
-    "activityFeed_hint": "모든 프로젝트의 최근 작업"
+    "activityFeed_hint": "모든 프로젝트의 최근 작업",
+    "todo_statToday": "오늘 완료",
+    "todo_statActive": "진행 중",
+    "todo_statAttention": "확인할 일",
+    "todo_statOverall": "전체 진행률",
+    "todo_remaining": "남은 항목 {count}개",
+    "todo_resume": "이어서 라벨링",
+    "todo_recent": "최근 활동",
+    "todo_seeAll": "전체 보기",
+    "todo_allClear": "확인할 일이 없습니다.",
+    "todo_noContinue": "라벨링을 시작한 프로젝트가 여기에 나타납니다.",
+    "todo_goProjects": "프로젝트로 가기"
 }

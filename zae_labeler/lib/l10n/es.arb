@@ -1241,5 +1241,16 @@
     "todo_setup": "Termina de configurar la colaboración",
     "todo_empty": "No hay nada pendiente.",
     "todo_emptyHint": "Los proyectos que empieces a etiquetar aparecerán aquí para continuar.",
-    "activityFeed_hint": "Trabajo reciente en todos los proyectos"
+    "activityFeed_hint": "Trabajo reciente en todos los proyectos",
+    "todo_statToday": "Hechos hoy",
+    "todo_statActive": "En curso",
+    "todo_statAttention": "Por revisar",
+    "todo_statOverall": "Progreso total",
+    "todo_remaining": "Quedan {count}",
+    "todo_resume": "Continuar",
+    "todo_recent": "Actividad reciente",
+    "todo_seeAll": "Ver todo",
+    "todo_allClear": "Nada que revisar.",
+    "todo_noContinue": "Aquí aparecerán los proyectos que empieces a etiquetar.",
+    "todo_goProjects": "Ir a proyectos"
 }

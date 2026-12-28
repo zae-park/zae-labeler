@@ -4556,4 +4556,40 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get activityFeed_hint => 'सभी प्रोजेक्ट का हाल का काम';
+
+  @override
+  String get todo_statToday => 'आज पूरे';
+
+  @override
+  String get todo_statActive => 'जारी';
+
+  @override
+  String get todo_statAttention => 'जाँचने को';
+
+  @override
+  String get todo_statOverall => 'कुल प्रगति';
+
+  @override
+  String todo_remaining(int count) {
+    return '$count बाकी';
+  }
+
+  @override
+  String get todo_resume => 'जारी रखें';
+
+  @override
+  String get todo_recent => 'हाल की गतिविधि';
+
+  @override
+  String get todo_seeAll => 'सब देखें';
+
+  @override
+  String get todo_allClear => 'जाँचने को कुछ नहीं है।';
+
+  @override
+  String get todo_noContinue =>
+      'जिन प्रोजेक्ट पर लेबलिंग शुरू करेंगे, वे यहाँ दिखेंगे।';
+
+  @override
+  String get todo_goProjects => 'प्रोजेक्ट पर जाएँ';
 }

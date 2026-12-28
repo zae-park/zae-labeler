@@ -112,3 +112,48 @@ class ActivityFeedView extends ConsumerWidget {
     );
   }
 }
+
+/// 오늘 늘어난 완료 수(진행 추이의 오늘 기록 − 그 전 기록). 오늘 기록이 없으면 0.
+final todayCompletedProvider = Provider.autoDispose.family<int, String>((ref, projectId) {
+  final points = ref.watch(projectActivityProvider((projectId, 2))).value?.progress ?? const [];
+  if (points.isEmpty || dayKey(points.last.day) != dayKey(DateTime.now())) return 0;
+  final before = points.length >= 2 ? points[points.length - 2].complete : 0;
+  return (points.last.complete - before).clamp(0, 1 << 30);
+});
+
+/// 할 일 탭의 "최근 활동" 미리보기(모든 프로젝트에서 최근 [limit]건).
+class RecentActivityList extends ConsumerWidget {
+  final List<Project> projects;
+  final int limit;
+  const RecentActivityList({super.key, required this.projects, this.limit = 6});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final merged = <(Project, ActivityEvent)>[];
+    for (final p in projects) {
+      final h = ref.watch(projectActivityProvider((p.id, 2))).value;
+      if (h != null) merged.addAll([for (final e in h.events.take(limit)) (p, e)]);
+    }
+    merged.sort((a, b) => b.$2.at.compareTo(a.$2.at));
+    if (merged.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        child: Text(l.activity_empty, key: const Key('recent-empty'), style: Theme.of(context).textTheme.bodySmall),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final (p, e) in merged.take(limit))
+          ActivityTile(
+            key: ValueKey('recent-${p.id}-${e.id}'),
+            event: e,
+            projectName: p.name,
+            relative: true,
+            onTap: e.itemId == null ? () => openActivityPage(context, p.id) : () => openActivityItem(context, ref, p, e.itemId!),
+          ),
+      ],
+    );
+  }
+}

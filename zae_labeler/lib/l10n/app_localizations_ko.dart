@@ -4364,4 +4364,39 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get activityFeed_hint => '모든 프로젝트의 최근 작업';
+
+  @override
+  String get todo_statToday => '오늘 완료';
+
+  @override
+  String get todo_statActive => '진행 중';
+
+  @override
+  String get todo_statAttention => '확인할 일';
+
+  @override
+  String get todo_statOverall => '전체 진행률';
+
+  @override
+  String todo_remaining(int count) {
+    return '남은 항목 $count개';
+  }
+
+  @override
+  String get todo_resume => '이어서 라벨링';
+
+  @override
+  String get todo_recent => '최근 활동';
+
+  @override
+  String get todo_seeAll => '전체 보기';
+
+  @override
+  String get todo_allClear => '확인할 일이 없습니다.';
+
+  @override
+  String get todo_noContinue => '라벨링을 시작한 프로젝트가 여기에 나타납니다.';
+
+  @override
+  String get todo_goProjects => '프로젝트로 가기';
 }

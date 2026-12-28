@@ -2118,6 +2118,26 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String activityFeed_hint = keepWords(_i.activityFeed_hint);
   @override
+  late final String todo_statToday = keepWords(_i.todo_statToday);
+  @override
+  late final String todo_statActive = keepWords(_i.todo_statActive);
+  @override
+  late final String todo_statAttention = keepWords(_i.todo_statAttention);
+  @override
+  late final String todo_statOverall = keepWords(_i.todo_statOverall);
+  @override
+  late final String todo_resume = keepWords(_i.todo_resume);
+  @override
+  late final String todo_recent = keepWords(_i.todo_recent);
+  @override
+  late final String todo_seeAll = keepWords(_i.todo_seeAll);
+  @override
+  late final String todo_allClear = keepWords(_i.todo_allClear);
+  @override
+  late final String todo_noContinue = keepWords(_i.todo_noContinue);
+  @override
+  late final String todo_goProjects = keepWords(_i.todo_goProjects);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2497,6 +2517,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String todo_conflicts(int count) => keepWords(_i.todo_conflicts(count));
   @override
   String todo_warnings(int count) => keepWords(_i.todo_warnings(count));
+  @override
+  String todo_remaining(int count) => keepWords(_i.todo_remaining(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

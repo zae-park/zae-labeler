@@ -4299,4 +4299,39 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get activityFeed_hint => '所有项目的最近工作';
+
+  @override
+  String get todo_statToday => '今日完成';
+
+  @override
+  String get todo_statActive => '进行中';
+
+  @override
+  String get todo_statAttention => '待处理';
+
+  @override
+  String get todo_statOverall => '总体进度';
+
+  @override
+  String todo_remaining(int count) {
+    return '剩余 $count 项';
+  }
+
+  @override
+  String get todo_resume => '继续标注';
+
+  @override
+  String get todo_recent => '最近动态';
+
+  @override
+  String get todo_seeAll => '查看全部';
+
+  @override
+  String get todo_allClear => '没有需要处理的事项。';
+
+  @override
+  String get todo_noContinue => '开始标注的项目会显示在这里。';
+
+  @override
+  String get todo_goProjects => '前往项目';
 }

@@ -4388,4 +4388,39 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get activityFeed_hint => 'すべてのプロジェクトの最近の作業';
+
+  @override
+  String get todo_statToday => '今日の完了';
+
+  @override
+  String get todo_statActive => '進行中';
+
+  @override
+  String get todo_statAttention => '確認事項';
+
+  @override
+  String get todo_statOverall => '全体の進捗';
+
+  @override
+  String todo_remaining(int count) {
+    return '残り $count件';
+  }
+
+  @override
+  String get todo_resume => '続ける';
+
+  @override
+  String get todo_recent => '最近のアクティビティ';
+
+  @override
+  String get todo_seeAll => 'すべて見る';
+
+  @override
+  String get todo_allClear => '確認事項はありません。';
+
+  @override
+  String get todo_noContinue => 'ラベル付けを始めたプロジェクトがここに表示されます。';
+
+  @override
+  String get todo_goProjects => 'プロジェクトへ';
 }

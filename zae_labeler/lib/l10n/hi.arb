@@ -1241,5 +1241,16 @@
     "todo_setup": "सहयोग सेटअप पूरा करें",
     "todo_empty": "अभी करने को कुछ नहीं है।",
     "todo_emptyHint": "जिन प्रोजेक्ट पर आपने लेबलिंग शुरू की है, वे यहाँ दिखेंगे ताकि आप आगे जारी रख सकें।",
-    "activityFeed_hint": "सभी प्रोजेक्ट का हाल का काम"
+    "activityFeed_hint": "सभी प्रोजेक्ट का हाल का काम",
+    "todo_statToday": "आज पूरे",
+    "todo_statActive": "जारी",
+    "todo_statAttention": "जाँचने को",
+    "todo_statOverall": "कुल प्रगति",
+    "todo_remaining": "{count} बाकी",
+    "todo_resume": "जारी रखें",
+    "todo_recent": "हाल की गतिविधि",
+    "todo_seeAll": "सब देखें",
+    "todo_allClear": "जाँचने को कुछ नहीं है।",
+    "todo_noContinue": "जिन प्रोजेक्ट पर लेबलिंग शुरू करेंगे, वे यहाँ दिखेंगे।",
+    "todo_goProjects": "प्रोजेक्ट पर जाएँ"
 }

@@ -7561,6 +7561,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recent work across all projects'**
   String get activityFeed_hint;
+
+  /// No description provided for @todo_statToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get todo_statToday;
+
+  /// No description provided for @todo_statActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get todo_statActive;
+
+  /// No description provided for @todo_statAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get todo_statAttention;
+
+  /// No description provided for @todo_statOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get todo_statOverall;
+
+  /// No description provided for @todo_remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String todo_remaining(int count);
+
+  /// No description provided for @todo_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get todo_resume;
+
+  /// No description provided for @todo_recent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get todo_recent;
+
+  /// No description provided for @todo_seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get todo_seeAll;
+
+  /// No description provided for @todo_allClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check. All clear.'**
+  String get todo_allClear;
+
+  /// No description provided for @todo_noContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects you start labeling will appear here.'**
+  String get todo_noContinue;
+
+  /// No description provided for @todo_goProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to projects'**
+  String get todo_goProjects;
 }
 
 class _AppLocalizationsDelegate

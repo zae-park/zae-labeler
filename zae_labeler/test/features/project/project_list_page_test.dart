@@ -403,6 +403,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('todo-continue-p1')), findsOneWidget, reason: '시작했지만 끝나지 않은 프로젝트');
     expect(find.byKey(const Key('todo-continue-p2')), findsNothing, reason: '시작 전은 이어서 하기에 없음');
+    expect(find.text('1'), findsWidgets, reason: '요약: 진행 중 1');
+    await tester.tap(find.byKey(const Key('todo-see-all')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('activity-feed-empty')), findsOneWidget, reason: '전체 보기 → 활동 탭');
     expect(find.byType(ProjectTile), findsNothing);
 
     await tester.tap(find.byKey(const Key('rail-activity')));

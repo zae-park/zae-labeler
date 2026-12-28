@@ -1241,5 +1241,16 @@
     "todo_setup": "完成协作设置",
     "todo_empty": "目前没有待办事项。",
     "todo_emptyHint": "开始标注的项目会显示在这里，方便继续工作。",
-    "activityFeed_hint": "所有项目的最近工作"
+    "activityFeed_hint": "所有项目的最近工作",
+    "todo_statToday": "今日完成",
+    "todo_statActive": "进行中",
+    "todo_statAttention": "待处理",
+    "todo_statOverall": "总体进度",
+    "todo_remaining": "剩余 {count} 项",
+    "todo_resume": "继续标注",
+    "todo_recent": "最近动态",
+    "todo_seeAll": "查看全部",
+    "todo_allClear": "没有需要处理的事项。",
+    "todo_noContinue": "开始标注的项目会显示在这里。",
+    "todo_goProjects": "前往项目"
 }

@@ -1241,5 +1241,16 @@
     "todo_setup": "共同作業の設定を完了",
     "todo_empty": "今やることはありません。",
     "todo_emptyHint": "ラベル付けを始めたプロジェクトがここに集まり、続きから作業できます。",
-    "activityFeed_hint": "すべてのプロジェクトの最近の作業"
+    "activityFeed_hint": "すべてのプロジェクトの最近の作業",
+    "todo_statToday": "今日の完了",
+    "todo_statActive": "進行中",
+    "todo_statAttention": "確認事項",
+    "todo_statOverall": "全体の進捗",
+    "todo_remaining": "残り {count}件",
+    "todo_resume": "続ける",
+    "todo_recent": "最近のアクティビティ",
+    "todo_seeAll": "すべて見る",
+    "todo_allClear": "確認事項はありません。",
+    "todo_noContinue": "ラベル付けを始めたプロジェクトがここに表示されます。",
+    "todo_goProjects": "プロジェクトへ"
 }

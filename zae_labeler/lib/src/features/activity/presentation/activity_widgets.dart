@@ -198,13 +198,16 @@ class ActivityTile extends StatelessWidget {
   /// 여러 프로젝트를 모아 볼 때(활동 탭) 앞에 붙일 프로젝트 이름
   final String? projectName;
 
-  const ActivityTile({super.key, required this.event, this.onTap, this.projectName});
+  /// 시각 대신 "3시간 전"처럼(날짜 묶음 없이 보여 줄 때)
+  final bool relative;
+
+  const ActivityTile({super.key, required this.event, this.onTap, this.projectName, this.relative = false});
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final time = '${event.at.hour.toString().padLeft(2, '0')}:${event.at.minute.toString().padLeft(2, '0')}';
+    final time = relative ? relativeTime(l, event.at) : '${event.at.hour.toString().padLeft(2, '0')}:${event.at.minute.toString().padLeft(2, '0')}';
     final detail = (event.detail ?? '').isEmpty ? '' : ' · ${event.detail}';
     return ListTile(
       dense: true,

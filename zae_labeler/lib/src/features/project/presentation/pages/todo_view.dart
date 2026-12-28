@@ -7,6 +7,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../label/label.dart';
 import '../../../cloud/cloud.dart';
+import '../../../activity/activity.dart';
 import '../../application/project_providers.dart';
 import '../widgets/mode_icon.dart';
 
@@ -38,10 +39,18 @@ final todoCountProvider = Provider<int>((ref) {
   return projects.fold(0, (n, p) => n + ref.watch(todoAttentionProvider(p.id)).count);
 });
 
-/// 할 일 탭: 확인할 일(충돌·경고·설정)과 이어서 할 프로젝트(시작했지만 끝나지 않은 것).
+/// 할 일 탭(작업 대시보드): 위에 요약 숫자, 왼쪽에 이어서 할 프로젝트 카드, 오른쪽에 확인할 일·최근 활동.
+/// 좁은 화면은 한 줄로 쌓습니다.
 class TodoView extends ConsumerWidget {
   final List<Project> projects;
-  const TodoView({super.key, required this.projects});
+
+  /// 활동 탭으로("전체 보기")
+  final VoidCallback? onOpenActivity;
+
+  /// 프로젝트 탭으로(아직 이어서 할 것이 없을 때)
+  final VoidCallback? onOpenProjects;
+
+  const TodoView({super.key, required this.projects, this.onOpenActivity, this.onOpenProjects});
 
   Future<void> _openLabeling(BuildContext context, WidgetRef ref, Project p) async {
     final result = await Navigator.push<bool>(
@@ -59,9 +68,12 @@ class TodoView extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final attention = <Widget>[];
-    final continuing = <(Project, double, Widget)>[];
+    final continuing = <(Project, LabelingSummary)>[];
+    var attentionCount = 0, today = 0, complete = 0, total = 0;
     for (final p in projects) {
       final a = ref.watch(todoAttentionProvider(p.id));
+      attentionCount += a.count;
+      today += ref.watch(todayCompletedProvider(p.id));
       if (a.setupPending) {
         attention.add(
           _TodoTile(
@@ -99,78 +111,317 @@ class TodoView extends ConsumerWidget {
         );
       }
       final s = ref.watch(projectSummaryProvider(p.id)).value;
-      if (s != null && s.total > 0 && s.complete + s.warning > 0 && s.complete < s.total) {
-        continuing.add((
-          p,
-          s.progress,
-          _TodoTile(
-            key: ValueKey('todo-continue-${p.id}'),
-            project: p,
-            icon: p.mode.icon,
-            color: p.mode.accentFor(theme.brightness),
-            text: l.projectTile_progress(s.complete, s.total),
-            progress: s.progress,
-            onTap: () => _openLabeling(context, ref, p),
-          ),
-        ));
-      }
+      if (s == null) continue;
+      complete += s.complete;
+      total += s.total;
+      if (s.total > 0 && s.complete + s.warning > 0 && s.complete < s.total) continuing.add((p, s));
     }
     // 거의 끝난 것부터
-    continuing.sort((a, b) => b.$2.compareTo(a.$2));
+    continuing.sort((a, b) => b.$2.progress.compareTo(a.$2.progress));
 
-    if (attention.isEmpty && continuing.isEmpty) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(32),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.task_alt_rounded, size: 48, color: theme.colorScheme.outline),
-              const SizedBox(height: 12),
-              Text(l.todo_empty, key: const Key('todo-empty'), style: theme.textTheme.titleMedium, textAlign: TextAlign.center),
-              const SizedBox(height: 6),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 360),
-                child: Text(
-                  l.todo_emptyHint,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    Widget section(String title, List<Widget> tiles) => Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
-          child: Text(title, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.primary)),
-        ),
-        for (final t in tiles) Padding(padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4), child: t),
+    final stats = _StatRow(
+      items: [
+        (Icons.today_rounded, l.todo_statToday, '$today', theme.colorScheme.primary),
+        (Icons.play_circle_outline_rounded, l.todo_statActive, '${continuing.length}', const Color(0xFF0284C7)),
+        (Icons.flag_outlined, l.todo_statAttention, '$attentionCount', attentionCount > 0 ? theme.colorScheme.error : theme.colorScheme.outline),
+        (Icons.donut_large_rounded, l.todo_statOverall, total == 0 ? '–' : '${(complete * 100 / total).floor()}%', const Color(0xFF059669)),
       ],
     );
 
-    return ListView(
-      key: const Key('todo-list'),
-      padding: const EdgeInsets.only(bottom: 24),
-      children: [
-        Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
+    final continueSection = _Section(
+      title: l.todo_continue,
+      child: continuing.isEmpty
+          ? _EmptyNote(
+              key: const Key('todo-empty'),
+              icon: Icons.task_alt_rounded,
+              text: l.todo_noContinue,
+              action: onOpenProjects == null ? null : TextButton(onPressed: onOpenProjects, child: Text(l.todo_goProjects)),
+            )
+          : LayoutBuilder(
+              builder: (context, box) {
+                final cols = (box.maxWidth / 300).floor().clamp(1, 3);
+                const gap = 12.0;
+                final w = (box.maxWidth - gap * (cols - 1)) / cols;
+                return Wrap(
+                  spacing: gap,
+                  runSpacing: gap,
+                  children: [
+                    for (final (p, s) in continuing)
+                      SizedBox(
+                        width: w,
+                        child: _ContinueCard(key: ValueKey('todo-continue-${p.id}'), project: p, summary: s, onTap: () => _openLabeling(context, ref, p)),
+                      ),
+                  ],
+                );
+              },
+            ),
+    );
+
+    final attentionSection = _Section(
+      title: l.todo_attention,
+      child: attention.isEmpty
+          ? _EmptyNote(icon: Icons.verified_outlined, text: l.todo_allClear)
+          : Column(
+              children: [for (final t in attention) Padding(padding: const EdgeInsets.only(bottom: 8), child: t)],
+            ),
+    );
+
+    final recentSection = _Section(
+      title: l.todo_recent,
+      trailing: onOpenActivity == null ? null : TextButton(key: const Key('todo-see-all'), onPressed: onOpenActivity, child: Text(l.todo_seeAll)),
+      child: _Panel(child: RecentActivityList(projects: projects, limit: 6)),
+    );
+
+    return LayoutBuilder(
+      builder: (context, box) {
+        final wide = box.maxWidth >= 1000;
+        return ListView(
+          key: const Key('todo-list'),
+          padding: EdgeInsets.fromLTRB(wide ? 28 : 16, 20, wide ? 28 : 16, 32),
+          children: [
+            Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1240),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    stats,
+                    const SizedBox(height: 8),
+                    if (wide)
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(flex: 3, child: continueSection),
+                          const SizedBox(width: 24),
+                          Expanded(
+                            flex: 2,
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [attentionSection, recentSection]),
+                          ),
+                        ],
+                      )
+                    else ...[
+                      if (attention.isNotEmpty) attentionSection,
+                      continueSection,
+                      recentSection,
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// 요약 숫자 카드 한 줄(좁으면 2×2).
+class _StatRow extends StatelessWidget {
+  final List<(IconData, String, String, Color)> items;
+  const _StatRow({required this.items});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final cols = box.maxWidth >= 640 ? items.length : 2;
+        const gap = 12.0;
+        final w = (box.maxWidth - gap * (cols - 1)) / cols;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final (icon, label, value, color) in items)
+              SizedBox(
+                width: w,
+                child: _Panel(
+                  padding: const EdgeInsets.all(16),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 40,
+                        height: 40,
+                        decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
+                        child: Icon(icon, color: color, size: 22),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(value, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.1)),
+                            Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+/// 이어서 할 프로젝트 카드: 종류 색 띠, 진행률, 남은 수, 이어서 라벨링 버튼.
+class _ContinueCard extends ConsumerWidget {
+  final Project project;
+  final LabelingSummary summary;
+  final VoidCallback onTap;
+  const _ContinueCard({super.key, required this.project, required this.summary, required this.onTap});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final accent = project.mode.accentFor(theme.brightness);
+    final last = ref.watch(projectLastActivityProvider(project.id)).value;
+    final muted = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
+    return _Panel(
+      accent: accent,
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              ModeIconBox(mode: project.mode, size: 36),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(project.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall),
+                    if (last != null) Text(l.activity_last(relativeTime(l, last.$1)), maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
+                  ],
+                ),
+              ),
+              Text(
+                '${(summary.progress * 100).floor()}%',
+                style: theme.textTheme.titleMedium?.copyWith(color: accent, fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          ClipRRect(
+            borderRadius: BorderRadius.circular(4),
+            child: LinearProgressIndicator(value: summary.progress, minHeight: 6, color: accent, backgroundColor: scheme.surfaceContainerHighest),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(child: Text(l.todo_remaining(summary.total - summary.complete), style: muted)),
+              FilledButton.tonalIcon(
+                onPressed: onTap,
+                style: FilledButton.styleFrom(visualDensity: VisualDensity.compact),
+                icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                label: Text(l.todo_resume),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Section extends StatelessWidget {
+  final String title;
+  final Widget child;
+  final Widget? trailing;
+  const _Section({required this.title, required this.child, this.trailing});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(top: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 36,
+            child: Row(
               children: [
-                if (attention.isNotEmpty) section(l.todo_attention, attention),
-                if (continuing.isNotEmpty) section(l.todo_continue, [for (final c in continuing) c.$3]),
+                Expanded(
+                  child: Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                ),
+                ?trailing,
               ],
             ),
           ),
+          const SizedBox(height: 6),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+/// 카드 바탕(테두리·둥근 모서리, 선택적으로 위쪽 색 띠와 누르기).
+class _Panel extends StatelessWidget {
+  final Widget child;
+  final Color? accent;
+  final VoidCallback? onTap;
+  final EdgeInsets padding;
+  const _Panel({required this.child, this.accent, this.onTap, this.padding = const EdgeInsets.symmetric(vertical: 4)});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final radius = BorderRadius.circular(16);
+    return Material(
+      color: theme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainer,
+      shape: RoundedRectangleBorder(
+        borderRadius: radius,
+        side: BorderSide(color: scheme.outlineVariant),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Stack(
+          children: [
+            Padding(padding: padding, child: child),
+            if (accent != null) Positioned(left: 0, right: 0, top: 0, height: 3, child: ColoredBox(color: accent!)),
+          ],
         ),
-      ],
+      ),
+    );
+  }
+}
+
+class _EmptyNote extends StatelessWidget {
+  final IconData icon;
+  final String text;
+  final Widget? action;
+  const _EmptyNote({super.key, required this.icon, required this.text, this.action});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return _Panel(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+      child: Row(
+        children: [
+          Icon(icon, color: theme.colorScheme.outline),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+          ),
+          ?action,
+        ],
+      ),
     );
   }
 }
@@ -180,9 +431,8 @@ class _TodoTile extends StatelessWidget {
   final IconData icon;
   final Color color;
   final String text;
-  final double? progress;
   final VoidCallback onTap;
-  const _TodoTile({super.key, required this.project, required this.icon, required this.color, required this.text, required this.onTap, this.progress});
+  const _TodoTile({super.key, required this.project, required this.icon, required this.color, required this.text, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -220,13 +470,6 @@ class _TodoTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                       style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                     ),
-                    if (progress != null) ...[
-                      const SizedBox(height: 8),
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(3),
-                        child: LinearProgressIndicator(value: progress, minHeight: 5, color: color, backgroundColor: scheme.surfaceContainerHighest),
-                      ),
-                    ],
                   ],
                 ),
               ),

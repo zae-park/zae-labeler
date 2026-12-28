@@ -4554,4 +4554,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get activityFeed_hint => 'Recent work across all projects';
+
+  @override
+  String get todo_statToday => 'Done today';
+
+  @override
+  String get todo_statActive => 'In progress';
+
+  @override
+  String get todo_statAttention => 'To check';
+
+  @override
+  String get todo_statOverall => 'Overall';
+
+  @override
+  String todo_remaining(int count) {
+    return '$count left';
+  }
+
+  @override
+  String get todo_resume => 'Continue';
+
+  @override
+  String get todo_recent => 'Recent activity';
+
+  @override
+  String get todo_seeAll => 'See all';
+
+  @override
+  String get todo_allClear => 'Nothing to check. All clear.';
+
+  @override
+  String get todo_noContinue => 'Projects you start labeling will appear here.';
+
+  @override
+  String get todo_goProjects => 'Go to projects';
 }

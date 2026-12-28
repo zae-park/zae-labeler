@@ -313,7 +313,14 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
 
   /// 할 일·활동 탭 본문
   Widget _otherTab(AsyncValue<List<Project>> projects) => switch (projects) {
-    AsyncValue(:final value?) => _tab == _HomeTab.todo ? TodoView(projects: value) : ActivityFeedView(projects: value),
+    AsyncValue(:final value?) =>
+      _tab == _HomeTab.todo
+          ? TodoView(
+              projects: value,
+              onOpenActivity: () => setState(() => _tab = _HomeTab.activity),
+              onOpenProjects: () => setState(() => _tab = _HomeTab.projects),
+            )
+          : ActivityFeedView(projects: value),
     AsyncError(:final error) => Center(child: Text(context.l10n.projectList_loadFailed('$error'))),
     _ => const Center(child: CircularProgressIndicator()),
   };
