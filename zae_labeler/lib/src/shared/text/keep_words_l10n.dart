@@ -2220,6 +2220,24 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String local_descSegment = keepWords(_i.local_descSegment);
   @override
+  late final String segmentation_smartAdd = keepWords(_i.segmentation_smartAdd);
+  @override
+  late final String segmentation_smartSubtract = keepWords(_i.segmentation_smartSubtract);
+  @override
+  late final String segmentation_smartDone = keepWords(_i.segmentation_smartDone);
+  @override
+  late final String segmentation_smartCancel = keepWords(_i.segmentation_smartCancel);
+  @override
+  late final String shortcut_smartSubtract = keepWords(_i.shortcut_smartSubtract);
+  @override
+  late final String key_click = keepWords(_i.key_click);
+  @override
+  late final String local_gpuTitle = keepWords(_i.local_gpuTitle);
+  @override
+  late final String local_gpuDesc = keepWords(_i.local_gpuDesc);
+  @override
+  late final String local_gpuUnavailable = keepWords(_i.local_gpuUnavailable);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2611,6 +2629,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   String segmentation_smartModel(String model) => keepWords(_i.segmentation_smartModel(model));
   @override
   String segmentation_smartFailed(String error) => keepWords(_i.segmentation_smartFailed(error));
+  @override
+  String segmentation_smartPoints(int count) => keepWords(_i.segmentation_smartPoints(count));
+  @override
+  String segmentation_smartModelGpu(String model) => keepWords(_i.segmentation_smartModelGpu(model));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

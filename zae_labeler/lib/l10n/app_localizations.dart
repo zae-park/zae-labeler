@@ -7871,7 +7871,7 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_smartHint.
   ///
   /// In en, this message translates to:
-  /// **'Click an object and the AI finds its area and paints it with the selected class. With the eraser on, it erases that area. Shortcut: A'**
+  /// **'Click an object and the AI paints its area with the selected class. Click more points to refine it: Add grows the area, Subtract (or Shift+click) removes a part. Enter: next object · Esc: cancel · Backspace: remove last point.'**
   String get segmentation_smartHint;
 
   /// No description provided for @segmentation_smartModel.
@@ -7903,6 +7903,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use it with the AI select tool on the segmentation screen: click an object to get its area.'**
   String get local_descSegment;
+
+  /// No description provided for @segmentation_smartAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get segmentation_smartAdd;
+
+  /// No description provided for @segmentation_smartSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get segmentation_smartSubtract;
+
+  /// No description provided for @segmentation_smartPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points on this object'**
+  String segmentation_smartPoints(int count);
+
+  /// No description provided for @segmentation_smartDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get segmentation_smartDone;
+
+  /// No description provided for @segmentation_smartCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get segmentation_smartCancel;
+
+  /// No description provided for @segmentation_smartModelGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device with the GPU (WebGPU): {model}'**
+  String segmentation_smartModelGpu(String model);
+
+  /// No description provided for @shortcut_smartSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select: subtract a part'**
+  String get shortcut_smartSubtract;
+
+  /// No description provided for @key_click.
+  ///
+  /// In en, this message translates to:
+  /// **'click'**
+  String get key_click;
+
+  /// No description provided for @local_gpuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the GPU (WebGPU)'**
+  String get local_gpuTitle;
+
+  /// No description provided for @local_gpuDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Much faster. Downloads are about 4× larger (full-precision files). If the GPU fails, it switches to the CPU automatically.'**
+  String get local_gpuDesc;
+
+  /// No description provided for @local_gpuUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This browser does not support WebGPU, so models run on the CPU.'**
+  String get local_gpuUnavailable;
 }
 
 class _AppLocalizationsDelegate

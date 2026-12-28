@@ -7,7 +7,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
-import '../../../../autolabel/autolabel.dart' show smartSegmenterFor, smartSegmentModelState, smartSegmentModelName, LocalModelStatus;
+import '../../../../autolabel/autolabel.dart' show smartSegmenterFor, smartSegmentModelState, smartSegmentModelName, smartSegmentOnGpu, LocalModelStatus;
 
 import '../../../application/view_models/segmentation_labeling_view_model.dart';
 import '../../widgets/seg_quick_menu.dart';
@@ -393,6 +393,20 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       return true;
     }
     if (mod) return false;
+    if (vm.tool == SegTool.smart && vm.smartActive) {
+      if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
+        vm.finishSmart();
+        return true;
+      }
+      if (key == LogicalKeyboardKey.escape) {
+        vm.cancelSmart();
+        return true;
+      }
+      if (key == LogicalKeyboardKey.backspace) {
+        vm.smartUndoPoint();
+        return true;
+      }
+    }
     if (vm.tool == SegTool.edge && vm.isTracing) {
       if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
         vm.closeEdge();
@@ -442,6 +456,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     ([loc.key_rightClick, loc.key_middleClick], loc.shortcut_quickMenu),
     (['B', 'G', 'L'], loc.shortcut_segTools),
     (['A'], loc.segmentation_toolSmart),
+    (['Shift+${loc.key_click}'], loc.shortcut_smartSubtract),
     (['Enter', 'Esc'], loc.shortcut_edgeClose),
     (['E'], loc.shortcut_eraser),
     (['[', ']'], loc.shortcut_brush),
@@ -470,14 +485,54 @@ class _SmartOptions extends ConsumerWidget {
     final l = context.l10n;
     final st = smartSegmentModelState(ref);
     final downloading = st.status == LocalModelStatus.downloading;
+    final gpu = smartSegmentOnGpu(ref);
+    final model = smartSegmentModelName(ref);
     return Column(
       key: const Key('seg-smart-options'),
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(l.segmentation_smartHint, style: hintStyle),
-        const SizedBox(height: 6),
-        Text(l.segmentation_smartModel(smartSegmentModelName(ref)), style: hintStyle),
+        const SizedBox(height: 8),
+        SegmentedButton<bool>(
+          key: const Key('seg-smart-mode'),
+          showSelectedIcon: false,
+          style: const ButtonStyle(visualDensity: VisualDensity.compact),
+          segments: [
+            ButtonSegment(value: false, icon: const Icon(Icons.add_circle_outline, size: 18), label: Text(l.segmentation_smartAdd)),
+            ButtonSegment(value: true, icon: const Icon(Icons.remove_circle_outline, size: 18), label: Text(l.segmentation_smartSubtract)),
+          ],
+          selected: {vm.smartExclude},
+          onSelectionChanged: (v) => vm.setSmartExclude(v.first),
+        ),
+        if (vm.smartActive) ...[
+          const SizedBox(height: 8),
+          Text(l.segmentation_smartPoints(vm.smartPoints.length), style: hintStyle),
+          const SizedBox(height: 6),
+          Row(
+            children: [
+              Expanded(
+                child: FilledButton.tonalIcon(
+                  key: const Key('seg-smart-done'),
+                  onPressed: vm.smartBusy ? null : vm.finishSmart,
+                  icon: const Icon(Icons.check_rounded, size: 18),
+                  label: Text(l.segmentation_smartDone),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton.icon(
+                  key: const Key('seg-smart-cancel'),
+                  onPressed: vm.smartBusy ? null : vm.cancelSmart,
+                  icon: const Icon(Icons.close_rounded, size: 18),
+                  label: Text(l.segmentation_smartCancel),
+                ),
+              ),
+            ],
+          ),
+        ],
+        const SizedBox(height: 8),
+        Text(gpu ? l.segmentation_smartModelGpu(model) : l.segmentation_smartModel(model), style: hintStyle),
         if (downloading) ...[
           const SizedBox(height: 8),
           Text(l.local_downloading(((st.progress ?? 0) * 100).round()), style: hintStyle),

@@ -4728,7 +4728,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      'Click an object and the AI finds its area and paints it with the selected class. With the eraser on, it erases that area. Shortcut: A';
+      'Click an object and the AI paints its area with the selected class. Click more points to refine it: Add grows the area, Subtract (or Shift+click) removes a part. Enter: next object · Esc: cancel · Backspace: remove last point.';
 
   @override
   String segmentation_smartModel(String model) {
@@ -4749,4 +4749,43 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get local_descSegment =>
       'Use it with the AI select tool on the segmentation screen: click an object to get its area.';
+
+  @override
+  String get segmentation_smartAdd => 'Add';
+
+  @override
+  String get segmentation_smartSubtract => 'Subtract';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count points on this object';
+  }
+
+  @override
+  String get segmentation_smartDone => 'Done';
+
+  @override
+  String get segmentation_smartCancel => 'Cancel';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return 'Runs on this device with the GPU (WebGPU): $model';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI select: subtract a part';
+
+  @override
+  String get key_click => 'click';
+
+  @override
+  String get local_gpuTitle => 'Use the GPU (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      'Much faster. Downloads are about 4× larger (full-precision files). If the GPU fails, it switches to the CPU automatically.';
+
+  @override
+  String get local_gpuUnavailable =>
+      'This browser does not support WebGPU, so models run on the CPU.';
 }

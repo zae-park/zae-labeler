@@ -8,8 +8,11 @@ import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
-/// 누른 점(이미지 크기 대비 0~1)의 물체 영역을 [gridSize]×[gridSize] 칸으로 돌려줍니다(AI 선택 도구).
-typedef PointSegmenter = Future<Set<(int, int)>> Function(double nx, double ny, int gridSize);
+/// AI 선택에서 누른 점: 이미지 크기 대비 0~1 좌표와 포함(true)·제외(false).
+typedef SmartPoint = ({double x, double y, bool include});
+
+/// 누른 점들이 가리키는 물체 영역을 [gridSize]×[gridSize] 칸으로 돌려줍니다(AI 선택 도구).
+typedef PointSegmenter = Future<Set<(int, int)>> Function(List<SmartPoint> points, int gridSize);
 
 /// n×n 마스크(0/1, 행 우선)를 칸 집합으로.
 Set<(int, int)> cellsOfMask(Uint8List mask, int n) => {

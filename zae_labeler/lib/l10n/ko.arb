@@ -1311,10 +1311,21 @@
     "local_failed": "받지 못함",
     "local_webOnly": "웹 앱(크롬·엣지)에서 쓸 수 있습니다.",
     "segmentation_toolSmart": "AI 선택",
-    "segmentation_smartHint": "물체를 누르면 AI가 영역을 찾아 고른 클래스로 칠합니다. 지우개를 켜고 누르면 그 영역을 지웁니다. 단축키: A",
+    "segmentation_smartHint": "물체를 누르면 AI가 영역을 찾아 고른 클래스로 칠합니다. 점을 더 눌러 다듬으세요: 더하기는 영역을 넓히고, 빼기(또는 Shift+클릭)는 그 부분을 뺍니다. Enter: 다음 물체 · Esc: 취소 · Backspace: 마지막 점 빼기.",
     "segmentation_smartModel": "이 기기에서 실행: {model}",
     "segmentation_smartBusy": "영역을 찾는 중…",
     "segmentation_smartFailed": "AI 선택 실패: {error}",
     "local_taskSegment": "영역 따기 · 누르기로",
-    "local_descSegment": "세그멘테이션 화면의 AI 선택 도구에서 씁니다. 물체를 누르면 영역을 따 줍니다."
+    "local_descSegment": "세그멘테이션 화면의 AI 선택 도구에서 씁니다. 물체를 누르면 영역을 따 줍니다.",
+    "segmentation_smartAdd": "더하기",
+    "segmentation_smartSubtract": "빼기",
+    "segmentation_smartPoints": "이 물체에 점 {count}개",
+    "segmentation_smartDone": "완료",
+    "segmentation_smartCancel": "취소",
+    "segmentation_smartModelGpu": "이 기기 그래픽카드(WebGPU)로 실행: {model}",
+    "shortcut_smartSubtract": "AI 선택: 그 부분 빼기",
+    "key_click": "클릭",
+    "local_gpuTitle": "그래픽카드로 실행 (WebGPU)",
+    "local_gpuDesc": "훨씬 빠릅니다. 받는 파일이 약 4배 커집니다(원본 정밀도). 그래픽카드에서 실패하면 자동으로 CPU로 돌립니다.",
+    "local_gpuUnavailable": "이 브라우저는 WebGPU를 지원하지 않아 CPU로 돌립니다."
 }

@@ -21,8 +21,12 @@ class FakeLocalModelEngine implements LocalModelEngine {
   List<String>? lastLabels;
 
   /// segmentPoint가 돌려줄 n×n 마스크를 만드는 함수와 부른 기록
-  Uint8List Function(int n)? mask;
-  final segmentCalls = <(String key, double nx, double ny, int n)>[];
+  Uint8List Function(int n, List<(double, double, bool)> points)? mask;
+  final segmentCalls = <(String key, List<(double, double, bool)> points, int n)>[];
+
+  /// WebGPU 지원 여부(테스트용)와 엔진에 알린 설정
+  bool gpu = false;
+  bool? gpuSet;
 
   FakeLocalModelEngine({this.scores = const [], this.boxes = const [], this.loadError});
 
@@ -54,19 +58,24 @@ class FakeLocalModelEngine implements LocalModelEngine {
   }
 
   @override
-  Future<Uint8List> segmentPoint(
+  Future<Uint8List> segmentPoints(
     OpenModel model, {
     required Uint8List rgba,
     required int width,
     required int height,
     required String imageKey,
-    required double nx,
-    required double ny,
+    required List<(double, double, bool)> points,
     required int gridSize,
   }) async {
-    segmentCalls.add((imageKey, nx, ny, gridSize));
-    return mask?.call(gridSize) ?? Uint8List(gridSize * gridSize);
+    segmentCalls.add((imageKey, points, gridSize));
+    return mask?.call(gridSize, points) ?? Uint8List(gridSize * gridSize);
   }
+
+  @override
+  Future<bool> gpuAvailable() async => gpu;
+
+  @override
+  Future<void> setGpu(bool on) async => gpuSet = on;
 }
 
 Project _proj(LabelingMode mode, List<String> classes) => Project(id: 'p', name: 'P', mode: mode, classes: classes);
@@ -127,10 +136,10 @@ void main() {
   });
 
   group('받기·지우기 상태', () {
-    Future<(ProviderContainer, FakeLocalModelEngine)> make({Map<String, Object> prefs = const {}, Object? loadError}) async {
+    Future<(ProviderContainer, FakeLocalModelEngine)> make({Map<String, Object> prefs = const {}, Object? loadError, bool gpu = false}) async {
       SharedPreferences.setMockInitialValues(prefs);
       final sp = await SharedPreferences.getInstance();
-      final engine = FakeLocalModelEngine(loadError: loadError);
+      final engine = FakeLocalModelEngine(loadError: loadError)..gpu = gpu;
       final c = ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(sp), localModelEngineProvider.overrideWithValue(engine)]);
       addTearDown(c.dispose);
       return (c, engine);
@@ -163,6 +172,37 @@ void main() {
       final st = c.read(localModelsProvider)['clip-b32']!;
       expect(st.status, LocalModelStatus.error);
       expect(st.error, contains('offline'));
+    });
+
+    test('WebGPU: 지원하면 기본으로 켜고, 받은 표시는 CPU용·GPU용을 따로 둠, 끄면 엔진에 알림', () async {
+      final (c, engine) = await make(gpu: true, prefs: {'flutter.${LocalModelsNotifier.prefKey('clip-b32')}': 7});
+      c.read(localModelsProvider);
+      await c.read(localGpuProvider.notifier).ready;
+      expect(c.read(localGpuProvider).active, isTrue);
+      expect(engine.gpuSet, isTrue);
+      expect(c.read(localModelsProvider)['clip-b32']!.status, LocalModelStatus.none, reason: 'CPU용만 받아 둠');
+
+      final clip = openModelById('clip-b32')!;
+      expect(await c.read(localModelsProvider.notifier).download(clip), isTrue);
+      final sp = c.read(sharedPreferencesProvider);
+      expect(sp.getInt(LocalModelsNotifier.prefKey(clip.id, gpu: true)), 2 * 1024 * 1024);
+      expect(sp.getInt(LocalModelsNotifier.prefKey(clip.id)), 7, reason: 'CPU용 표시는 그대로');
+
+      await c.read(localGpuProvider.notifier).setOn(false);
+      expect(engine.gpuSet, isFalse);
+      expect(sp.getBool(LocalGpuNotifier.prefKey), isFalse);
+      expect(c.read(localModelsProvider)['clip-b32']!.total, 7, reason: 'CPU로 바꾸면 CPU용 표시');
+
+      await c.read(localModelsProvider.notifier).remove(clip);
+      expect(sp.getInt(LocalModelsNotifier.prefKey(clip.id)), isNull);
+      expect(sp.getInt(LocalModelsNotifier.prefKey(clip.id, gpu: true)), isNull, reason: '지우면 둘 다');
+    });
+
+    test('WebGPU를 지원하지 않으면 켜져 있어도 CPU', () async {
+      final (c, _) = await make();
+      await c.read(localGpuProvider.notifier).ready;
+      expect(c.read(localGpuProvider).on, isTrue);
+      expect(c.read(localGpuProvider).active, isFalse);
     });
   });
 }

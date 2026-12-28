@@ -87,6 +87,7 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
     if (_tool == t) return;
     _tool = t;
     _clearEdge();
+    _endSmart();
     notify();
   }
 
@@ -138,18 +139,86 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
   String? _smartError;
   String? get smartError => _smartError;
 
-  /// (x, y) 칸을 누르면 그 물체 영역을 선택한 클래스로 칠합니다(지우개면 지움). 한 번에 하나씩.
-  Future<void> smartAt(int x, int y) async {
+  /// 지금 다듬는 물체의 점들. 점을 더할 때마다 같은 물체 영역을 다시 찾아 바꿔 칠합니다.
+  final List<SmartPoint> _smartPoints = [];
+  List<SmartPoint> get smartPoints => List.unmodifiable(_smartPoints);
+
+  /// 첫 점을 누르기 전의 상태(이 물체를 다시 칠할 때 여기서 시작). null이면 다듬는 물체 없음.
+  SegmentationData? _smartBase;
+  bool get smartActive => _smartBase != null;
+
+  /// 터치용: 누르는 점을 "빼기"로(데스크톱은 Shift·Alt+클릭).
+  bool _smartExclude = false;
+  bool get smartExclude => _smartExclude;
+  void setSmartExclude(bool v) {
+    _smartExclude = v;
+    notify();
+  }
+
+  /// (x, y) 칸을 누릅니다. 첫 점은 물체를 찾아 선택한 클래스로 칠하고(지우개면 지움),
+  /// 다음 점부터는 포함(더하기)·제외(빼기) 점을 더해 같은 물체를 다시 찾아 바꿔 칠합니다.
+  /// [exclude]가 null이면 [smartExclude]를 따릅니다. 첫 점은 항상 포함.
+  Future<void> smartAt(int x, int y, {bool? exclude}) async {
+    if (!_inBounds(x, y)) return;
+    final n = gridSize;
+    final include = _smartBase == null || !(exclude ?? _smartExclude);
+    await _runSmart([..._smartPoints, (x: (x + 0.5) / n, y: (y + 0.5) / n, include: include)]);
+  }
+
+  /// 마지막 점을 뺍니다. 점이 하나뿐이면 이 물체를 취소합니다.
+  Future<void> smartUndoPoint() async {
+    if (_smartPoints.length <= 1) return cancelSmart();
+    await _runSmart(_smartPoints.sublist(0, _smartPoints.length - 1));
+  }
+
+  /// 이 물체를 확정하고 다음 물체로(칠한 것은 그대로).
+  void finishSmart() {
+    if (_smartBase == null) return;
+    _endSmart();
+    notify();
+  }
+
+  /// 이 물체를 칠하기 전으로 되돌립니다.
+  Future<void> cancelSmart() async {
+    final base = _smartBase;
+    if (base == null || _smartBusy) return;
+    _endSmart();
+    if (_undo.isNotEmpty) _undo.removeLast();
+    await applyInput(base);
+  }
+
+  void _endSmart() {
+    _smartPoints.clear();
+    _smartBase = null;
+  }
+
+  Future<void> _runSmart(List<SmartPoint> points) async {
     final seg = _smartSegmenter;
-    if (seg == null || _smartBusy || !_inBounds(x, y)) return;
+    if (seg == null || _smartBusy || points.isEmpty) return;
     final n = gridSize;
     final index = currentIndex;
+    final base = _smartBase ?? currentSegmentation;
+    final fresh = _smartBase == null;
     _smartBusy = true;
     _smartError = null;
     notify();
     try {
-      final cells = await seg((x + 0.5) / n, (y + 0.5) / n, n);
-      if (currentIndex == index && gridSize == n) await _applyCells(cells);
+      final cells = await seg(points, n);
+      // 기다리는 사이 항목·해상도가 바뀌었거나 다른 편집으로 끝났으면 버립니다.
+      if (currentIndex != index || gridSize != n || (!fresh && _smartBase != base) || (fresh && _smartBase != null)) return;
+      if (!_isErasing && _selectedClass == null) return;
+      final cleared = base.removePixels(cells);
+      final next = _isErasing ? cleared : cleared.addPixels(cells, _selectedClass!);
+      if (fresh) {
+        if (cells.isEmpty) return;
+        _undo.add(currentSegmentation);
+        _smartBase = base;
+      }
+      _redo.clear();
+      _smartPoints
+        ..clear()
+        ..addAll(points);
+      await applyInput(next);
     } catch (e) {
       _smartError = '$e';
     } finally {
@@ -161,6 +230,7 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
   @override
   Future<void> postMove() async {
     _smartError = null;
+    _endSmart();
     _stroke.clear();
     _last = null;
     _gridImage = null;
@@ -176,11 +246,13 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
   void setSelectedClass(String classLabel) {
     _selectedClass = classLabel;
     _isErasing = false;
+    _endSmart();
     notify();
   }
 
   void setErasing(bool value) {
     _isErasing = value;
+    _endSmart();
     notify();
   }
 
@@ -447,18 +519,21 @@ class SegmentationLabelingViewModel extends LabelingViewModel {
 
   Future<void> undo() async {
     if (_undo.isEmpty) return;
+    _endSmart();
     _redo.add(currentSegmentation);
     await applyInput(_undo.removeLast());
   }
 
   Future<void> redo() async {
     if (_redo.isEmpty) return;
+    _endSmart();
     _undo.add(currentSegmentation);
     await applyInput(_redo.removeLast());
   }
 
   /// 편집 전 상태를 기록한 뒤 반영합니다. 새 편집은 다시 실행 기록을 지웁니다.
   Future<void> _applyEdit(SegmentationData next) async {
+    _endSmart();
     _undo.add(currentSegmentation);
     _redo.clear();
     await applyInput(next);

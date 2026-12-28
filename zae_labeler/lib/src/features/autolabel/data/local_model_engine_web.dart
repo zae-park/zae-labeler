@@ -16,16 +16,9 @@ extension type _Module._(JSObject _) implements JSObject {
   external JSPromise<JSAny?> load(JSString task, JSString repo, JSFunction? onProgress);
   external JSPromise<JSAny?> remove(JSString repo);
   external JSPromise<JSString> classify(JSString task, JSString repo, JSUint8Array image, JSArray<JSString> labels);
-  external JSPromise<JSUint8Array> segment(
-    JSString repo,
-    JSUint8Array rgba,
-    JSNumber width,
-    JSNumber height,
-    JSString key,
-    JSNumber nx,
-    JSNumber ny,
-    JSNumber n,
-  );
+  external JSPromise<JSUint8Array> segment(JSString repo, JSUint8Array rgba, JSNumber width, JSNumber height, JSString key, JSString points, JSNumber n);
+  external JSPromise<JSBoolean> gpuAvailable();
+  external JSPromise<JSAny?> setGpu(JSBoolean on);
   external JSPromise<JSString> detect(JSString task, JSString repo, JSUint8Array image, JSArray<JSString>? labels, JSNumber threshold);
 }
 
@@ -89,18 +82,34 @@ class _WebEngine implements LocalModelEngine {
   }
 
   @override
-  Future<Uint8List> segmentPoint(
+  Future<Uint8List> segmentPoints(
     OpenModel model, {
     required Uint8List rgba,
     required int width,
     required int height,
     required String imageKey,
-    required double nx,
-    required double ny,
+    required List<(double, double, bool)> points,
     required int gridSize,
   }) async {
     final m = await _mod();
-    final out = await m.segment(model.repo.toJS, rgba.toJS, width.toJS, height.toJS, imageKey.toJS, nx.toJS, ny.toJS, gridSize.toJS).toDart;
+    final pts = jsonEncode([
+      for (final (x, y, include) in points) [x, y, include ? 1 : 0],
+    ]);
+    final out = await m.segment(model.repo.toJS, rgba.toJS, width.toJS, height.toJS, imageKey.toJS, pts.toJS, gridSize.toJS).toDart;
     return out.toDart;
+  }
+
+  @override
+  Future<bool> gpuAvailable() async {
+    try {
+      return (await (await _mod()).gpuAvailable().toDart).toDart;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  @override
+  Future<void> setGpu(bool on) async {
+    await (await _mod()).setGpu(on.toJS).toDart;
   }
 }

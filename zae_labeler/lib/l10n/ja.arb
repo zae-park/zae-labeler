@@ -1293,10 +1293,21 @@
     "local_failed": "ダウンロード失敗",
     "local_webOnly": "Web アプリ（Chrome・Edge）で使えます。",
     "segmentation_toolSmart": "AI選択",
-    "segmentation_smartHint": "物体を押すと AI が領域を見つけ、選んだクラスで塗ります。消しゴムをオンにして押すとその領域を消します。ショートカット: A",
+    "segmentation_smartHint": "物体を押すと AI が領域を見つけ、選んだクラスで塗ります。点を追加して調整: 追加は領域を広げ、除外（または Shift+クリック）はその部分を外します。Enter: 次の物体 · Esc: 取り消し · Backspace: 最後の点を削除。",
     "segmentation_smartModel": "この端末で実行: {model}",
     "segmentation_smartBusy": "領域を探しています…",
     "segmentation_smartFailed": "AI選択に失敗: {error}",
     "local_taskSegment": "領域抽出・クリックで",
-    "local_descSegment": "セグメンテーション画面の AI 選択ツールで使います。物体を押すと領域を抽出します。"
+    "local_descSegment": "セグメンテーション画面の AI 選択ツールで使います。物体を押すと領域を抽出します。",
+    "segmentation_smartAdd": "追加",
+    "segmentation_smartSubtract": "除外",
+    "segmentation_smartPoints": "この物体の点: {count}",
+    "segmentation_smartDone": "完了",
+    "segmentation_smartCancel": "取り消し",
+    "segmentation_smartModelGpu": "この端末の GPU（WebGPU）で実行: {model}",
+    "shortcut_smartSubtract": "AI選択: その部分を除外",
+    "key_click": "クリック",
+    "local_gpuTitle": "GPU で実行（WebGPU）",
+    "local_gpuDesc": "ずっと速くなります。ダウンロードは約 4 倍になります（元の精度）。GPU で失敗すると自動で CPU に切り替えます。",
+    "local_gpuUnavailable": "このブラウザは WebGPU に対応していないため、CPU で実行します。"
 }

@@ -1293,10 +1293,21 @@
     "local_failed": "डाउनलोड नहीं हुआ",
     "local_webOnly": "वेब ऐप (Chrome, Edge) में उपलब्ध।",
     "segmentation_toolSmart": "AI चयन",
-    "segmentation_smartHint": "किसी वस्तु पर क्लिक करें, AI उसका क्षेत्र ढूँढकर चुनी गई क्लास से रंग देगा। इरेज़र चालू हो तो वह क्षेत्र मिटेगा। शॉर्टकट: A",
+    "segmentation_smartHint": "किसी वस्तु पर क्लिक करें, AI उसका क्षेत्र चुनी गई क्लास से रंग देगा। और बिंदु जोड़कर सुधारें: जोड़ें क्षेत्र बढ़ाता है, घटाएँ (या Shift+क्लिक) उस हिस्से को हटाता है। Enter: अगली वस्तु · Esc: रद्द · Backspace: आख़िरी बिंदु हटाएँ।",
     "segmentation_smartModel": "इस डिवाइस पर चलता है: {model}",
     "segmentation_smartBusy": "क्षेत्र ढूँढ रहे हैं…",
     "segmentation_smartFailed": "AI चयन विफल: {error}",
     "local_taskSegment": "क्षेत्र · क्लिक से",
-    "local_descSegment": "सेगमेंटेशन स्क्रीन के AI चयन टूल में इस्तेमाल करें: वस्तु पर क्लिक करते ही उसका क्षेत्र मिलता है।"
+    "local_descSegment": "सेगमेंटेशन स्क्रीन के AI चयन टूल में इस्तेमाल करें: वस्तु पर क्लिक करते ही उसका क्षेत्र मिलता है।",
+    "segmentation_smartAdd": "जोड़ें",
+    "segmentation_smartSubtract": "घटाएँ",
+    "segmentation_smartPoints": "इस वस्तु पर {count} बिंदु",
+    "segmentation_smartDone": "पूरा",
+    "segmentation_smartCancel": "रद्द करें",
+    "segmentation_smartModelGpu": "इस डिवाइस के GPU (WebGPU) पर चलता है: {model}",
+    "shortcut_smartSubtract": "AI चयन: हिस्सा घटाएँ",
+    "key_click": "क्लिक",
+    "local_gpuTitle": "GPU से चलाएँ (WebGPU)",
+    "local_gpuDesc": "कहीं ज़्यादा तेज़। डाउनलोड लगभग 4 गुना बड़े होते हैं (पूरी सटीकता)। GPU विफल हो तो अपने-आप CPU पर चलता है।",
+    "local_gpuUnavailable": "यह ब्राउज़र WebGPU सपोर्ट नहीं करता, इसलिए मॉडल CPU पर चलते हैं।"
 }

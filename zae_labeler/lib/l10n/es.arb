@@ -1293,10 +1293,21 @@
     "local_failed": "Error de descarga",
     "local_webOnly": "Disponible en la app web (Chrome, Edge).",
     "segmentation_toolSmart": "Selección IA",
-    "segmentation_smartHint": "Haz clic en un objeto y la IA encuentra su área y la pinta con la clase elegida. Con el borrador activo, la borra. Atajo: A",
+    "segmentation_smartHint": "Haz clic en un objeto y la IA pinta su área con la clase elegida. Añade puntos para ajustarla: Añadir amplía el área, Quitar (o Mayús+clic) elimina una parte. Enter: siguiente objeto · Esc: cancelar · Retroceso: quitar el último punto.",
     "segmentation_smartModel": "Se ejecuta en este dispositivo: {model}",
     "segmentation_smartBusy": "Buscando el área…",
     "segmentation_smartFailed": "Falló la selección IA: {error}",
     "local_taskSegment": "Área · con un clic",
-    "local_descSegment": "Úsalo con la herramienta Selección IA en la pantalla de segmentación: haz clic en un objeto para obtener su área."
+    "local_descSegment": "Úsalo con la herramienta Selección IA en la pantalla de segmentación: haz clic en un objeto para obtener su área.",
+    "segmentation_smartAdd": "Añadir",
+    "segmentation_smartSubtract": "Quitar",
+    "segmentation_smartPoints": "{count} puntos en este objeto",
+    "segmentation_smartDone": "Listo",
+    "segmentation_smartCancel": "Cancelar",
+    "segmentation_smartModelGpu": "Se ejecuta con la GPU de este dispositivo (WebGPU): {model}",
+    "shortcut_smartSubtract": "Selección IA: quitar una parte",
+    "key_click": "clic",
+    "local_gpuTitle": "Usar la GPU (WebGPU)",
+    "local_gpuDesc": "Mucho más rápido. Las descargas son unas 4 veces mayores (precisión completa). Si la GPU falla, cambia a la CPU automáticamente.",
+    "local_gpuUnavailable": "Este navegador no admite WebGPU, así que los modelos se ejecutan en la CPU."
 }

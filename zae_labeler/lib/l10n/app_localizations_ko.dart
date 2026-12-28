@@ -4534,7 +4534,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      '물체를 누르면 AI가 영역을 찾아 고른 클래스로 칠합니다. 지우개를 켜고 누르면 그 영역을 지웁니다. 단축키: A';
+      '물체를 누르면 AI가 영역을 찾아 고른 클래스로 칠합니다. 점을 더 눌러 다듬으세요: 더하기는 영역을 넓히고, 빼기(또는 Shift+클릭)는 그 부분을 뺍니다. Enter: 다음 물체 · Esc: 취소 · Backspace: 마지막 점 빼기.';
 
   @override
   String segmentation_smartModel(String model) {
@@ -4555,4 +4555,42 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get local_descSegment =>
       '세그멘테이션 화면의 AI 선택 도구에서 씁니다. 물체를 누르면 영역을 따 줍니다.';
+
+  @override
+  String get segmentation_smartAdd => '더하기';
+
+  @override
+  String get segmentation_smartSubtract => '빼기';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '이 물체에 점 $count개';
+  }
+
+  @override
+  String get segmentation_smartDone => '완료';
+
+  @override
+  String get segmentation_smartCancel => '취소';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '이 기기 그래픽카드(WebGPU)로 실행: $model';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI 선택: 그 부분 빼기';
+
+  @override
+  String get key_click => '클릭';
+
+  @override
+  String get local_gpuTitle => '그래픽카드로 실행 (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      '훨씬 빠릅니다. 받는 파일이 약 4배 커집니다(원본 정밀도). 그래픽카드에서 실패하면 자동으로 CPU로 돌립니다.';
+
+  @override
+  String get local_gpuUnavailable => '이 브라우저는 WebGPU를 지원하지 않아 CPU로 돌립니다.';
 }

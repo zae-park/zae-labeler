@@ -4464,7 +4464,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      '点击物体，AI 会找到其区域并用所选类别涂色。开启橡皮擦后点击则擦除该区域。快捷键：A';
+      '点击物体，AI 会找到区域并用所选类别涂色。继续点击以调整：添加会扩大区域，排除（或 Shift+点击）会去掉该部分。Enter：下一个物体 · Esc：取消 · Backspace：删除最后一个点。';
 
   @override
   String segmentation_smartModel(String model) {
@@ -4484,4 +4484,41 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get local_descSegment => '在分割界面的 AI 选择工具中使用：点击物体即可选取区域。';
+
+  @override
+  String get segmentation_smartAdd => '添加';
+
+  @override
+  String get segmentation_smartSubtract => '排除';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '此物体上 $count 个点';
+  }
+
+  @override
+  String get segmentation_smartDone => '完成';
+
+  @override
+  String get segmentation_smartCancel => '取消';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '使用本设备 GPU（WebGPU）运行：$model';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI 选择：排除该部分';
+
+  @override
+  String get key_click => '点击';
+
+  @override
+  String get local_gpuTitle => '使用 GPU 运行（WebGPU）';
+
+  @override
+  String get local_gpuDesc => '速度快得多。下载文件约大 4 倍（原始精度）。GPU 失败时会自动改用 CPU。';
+
+  @override
+  String get local_gpuUnavailable => '此浏览器不支持 WebGPU，因此在 CPU 上运行。';
 }

@@ -18,17 +18,27 @@ import '../domain/open_models.dart';
 /// [imageKey]는 항목마다 달라야 합니다(같은 이미지는 분석을 다시 하지 않음).
 PointSegmenter? smartSegmenterFor(WidgetRef ref, ImageProvider? image, String imageKey) {
   if (image == null || !ref.read(localModelEngineProvider).supported) return null;
-  return (nx, ny, n) async {
+  return (points, n) async {
     final models = ref.read(localModelsProvider.notifier);
+    await ref.read(localGpuProvider.notifier).ready;
     final model = pickSegmentModel((m) => ref.read(localModelsProvider)[m.id]?.status == LocalModelStatus.ready);
     if (ref.read(localModelsProvider)[model.id]?.status != LocalModelStatus.ready) {
       if (!await models.download(model)) throw StateError(ref.read(localModelsProvider)[model.id]?.error ?? 'download failed');
     }
-    final px = await _pixels(image, imageKey);
+    final key = '$imageKey#${_fingerprint(image)}';
+    final px = await _pixels(image, key);
     if (px == null) throw StateError('Could not read the image.');
     final mask = await ref
         .read(localModelEngineProvider)
-        .segmentPoint(model, rgba: px.rgba, width: px.width, height: px.height, imageKey: imageKey, nx: nx, ny: ny, gridSize: n);
+        .segmentPoints(
+          model,
+          rgba: px.rgba,
+          width: px.width,
+          height: px.height,
+          imageKey: key,
+          points: [for (final p in points) (p.x, p.y, p.include)],
+          gridSize: n,
+        );
     return cellsOfMask(mask, n);
   };
 }
@@ -45,16 +55,46 @@ String smartSegmentModelName(WidgetRef ref) {
   return pickSegmentModel((m) => all[m.id]?.status == LocalModelStatus.ready).name;
 }
 
+/// WebGPU(그래픽카드)로 돌리는지
+bool smartSegmentOnGpu(WidgetRef ref) => ref.watch(localGpuProvider).active;
+
 typedef _Px = ({Uint8List rgba, int width, int height});
+
+// 화면은 그릴 때마다 이미지 객체를 새로 만들므로, 내용으로 같은 이미지인지 봅니다(바이트 일부를 훑는 가벼운 지문).
+String _fingerprint(ImageProvider image) {
+  if (image is NetworkImage) return image.url;
+  if (image is MemoryImage) {
+    final b = image.bytes;
+    var h = b.length;
+    final step = b.length > 4096 ? b.length ~/ 4096 : 1;
+    for (var i = 0; i < b.length; i += step) {
+      h = (h * 31 + b[i]) & 0x3fffffff;
+    }
+    return '${b.length}-$h';
+  }
+  return '${identityHashCode(image)}';
+}
 
 // 마지막 이미지 하나만 기억합니다.
 String? _lastKey;
 Future<_Px?>? _last;
 
+/// 테스트마다 기억한 이미지를 비웁니다(테스트끼리 렌더링 환경이 달라서).
+@visibleForTesting
+void resetSmartSegmentCache() {
+  _lastKey = null;
+  _last = null;
+}
+
 Future<_Px?> _pixels(ImageProvider image, String key) {
   if (_lastKey == key && _last != null) return _last!;
   _lastKey = key;
-  return _last = _render(image, 1024);
+  final f = _last = _render(image, 1024);
+  // 읽지 못했으면 다음에 다시 시도합니다.
+  f.then((px) {
+    if (px == null && identical(_last, f)) resetSmartSegmentCache();
+  });
+  return f;
 }
 
 Future<_Px?> _render(ImageProvider provider, int maxSide) async {

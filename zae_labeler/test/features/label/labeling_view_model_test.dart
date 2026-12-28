@@ -12,6 +12,7 @@ import 'package:zae_labeler/src/features/label/application/view_models/classific
 import 'package:zae_labeler/src/features/label/application/view_models/labeling_data_manager.dart';
 import 'package:zae_labeler/src/infra/repositories/project_repository.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/segmentation_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/domain/mask_tools.dart' show SmartPoint;
 
 import '../../support/in_memory_storage_helper.dart';
 
@@ -196,31 +197,97 @@ void main() {
       await vm.smartAt(0, 0);
       expect(storage.saveLabelCalls, 0, reason: '모델이 없으면 아무것도 안 함');
 
-      final calls = <(double, double, int)>[];
-      vm.setSmartSegmenter((nx, ny, n) async {
-        calls.add((nx, ny, n));
+      final calls = <List<SmartPoint>>[];
+      vm.setSmartSegmenter((points, n) async {
+        calls.add(points);
         return {(1, 1), (2, 1), (1, 2)};
       });
       expect(vm.smartAvailable, isTrue);
       vm.setTool(SegTool.smart);
       await vm.smartAt(1, 1);
-      expect(calls.single, (0.375, 0.375, 4));
+      expect(calls.single, [(x: 0.375, y: 0.375, include: true)]);
       expect(storage.saveLabelCalls, 1);
       expect(vm.currentSegmentation.segments['road']!.indices, {(1, 1), (2, 1), (1, 2)});
       expect(vm.canUndo, isTrue);
+      vm.finishSmart();
 
       vm.setErasing(true);
-      vm.setSmartSegmenter((nx, ny, n) async => {(2, 1)});
+      vm.setSmartSegmenter((points, n) async => {(2, 1)});
       await vm.smartAt(2, 1);
       expect(vm.currentSegmentation.segments['road']!.indices, {(1, 1), (1, 2)});
 
-      vm.setSmartSegmenter((nx, ny, n) async => throw StateError('offline'));
+      vm.setSmartSegmenter((points, n) async => throw StateError('offline'));
+      vm.finishSmart();
       await vm.smartAt(0, 0);
       expect(vm.smartError, contains('offline'));
       expect(vm.smartBusy, isFalse);
 
       vm.setSmartSegmenter(null);
       expect(vm.tool, SegTool.brush, reason: '모델을 못 쓰게 되면 브러시로');
+    });
+
+    test('AI 선택 여러 점: 점을 더하면 같은 물체를 다시 칠하고(이전 결과는 바꿈), 실행 취소 한 번에 물체 전체가 되돌아감', () async {
+      // 미리 칠해 둔 칸(3,3)은 AI 선택과 관계없이 남아야 합니다.
+      vm.beginStroke();
+      vm.paintCell(3, 3);
+      await vm.endStroke();
+
+      final calls = <List<SmartPoint>>[];
+      // 포함 점이 2개 이상이면 넓은 영역, 제외 점이 있으면 (0,0)을 뺌
+      vm.setSmartSegmenter((points, n) async {
+        calls.add(points);
+        final cells = <(int, int)>{(0, 0), (1, 0)};
+        if (points.where((p) => p.include).length > 1) cells.addAll({(0, 1), (1, 1)});
+        if (points.any((p) => !p.include)) cells.remove((0, 0));
+        return cells;
+      });
+      vm.setTool(SegTool.smart);
+      final undoBefore = vm.canUndo;
+
+      await vm.smartAt(0, 0);
+      expect(vm.smartActive, isTrue);
+      expect(vm.currentSegmentation.segments['road']!.indices, {(3, 3), (0, 0), (1, 0)});
+
+      await vm.smartAt(1, 1);
+      expect(calls.last.length, 2);
+      expect(vm.currentSegmentation.segments['road']!.indices, {(3, 3), (0, 0), (1, 0), (0, 1), (1, 1)});
+
+      // Shift+클릭처럼 제외 점: 같은 물체에서 (0,0)이 빠짐(이전 결과를 바꿔 칠함)
+      await vm.smartAt(0, 0, exclude: true);
+      expect(calls.last.last.include, isFalse);
+      expect(vm.currentSegmentation.segments['road']!.indices, {(3, 3), (1, 0), (0, 1), (1, 1)});
+      expect(vm.smartPoints.length, 3);
+
+      // 마지막 점 빼기 → 두 점 결과로
+      await vm.smartUndoPoint();
+      expect(vm.smartPoints.length, 2);
+      expect(vm.currentSegmentation.segments['road']!.indices, {(3, 3), (0, 0), (1, 0), (0, 1), (1, 1)});
+
+      // 실행 취소 한 번 → 이 물체 전체가 사라지고 미리 칠한 칸만 남음
+      await vm.undo();
+      expect(vm.smartActive, isFalse);
+      expect(vm.currentSegmentation.segments['road']!.indices, {(3, 3)});
+      expect(vm.canUndo, undoBefore);
+
+      // 취소(Esc): 칠하기 전으로, 기록도 남지 않음
+      await vm.smartAt(0, 0);
+      await vm.cancelSmart();
+      expect(vm.currentSegmentation.segments['road']!.indices, {(3, 3)});
+      expect(vm.canUndo, undoBefore);
+
+      // 완료(Enter) 뒤 다음 누름은 새 물체(첫 점은 늘 포함)
+      vm.setSmartExclude(true);
+      await vm.smartAt(0, 0);
+      expect(calls.last.single.include, isTrue);
+      vm.finishSmart();
+      await vm.smartAt(1, 1);
+      expect(calls.last.single.include, isTrue, reason: '새 물체의 첫 점');
+      await vm.smartAt(0, 0);
+      expect(calls.last.last.include, isFalse, reason: '빼기 모드라 두 번째 점은 제외');
+
+      // 클래스를 바꾸면 물체가 확정되어 다음 누름은 새 물체
+      vm.setSelectedClass('car');
+      expect(vm.smartActive, isFalse);
     });
 
     test('다른 클래스로 칠해도 기존 클래스의 나머지 픽셀은 유지된다 (멀티클래스 덮어쓰기 회귀)', () async {

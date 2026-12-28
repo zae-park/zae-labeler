@@ -30,6 +30,7 @@ import 'package:zae_labeler/src/features/label/application/view_models/segmentat
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import 'package:zae_labeler/src/features/autolabel/application/local_models_provider.dart';
+import 'package:zae_labeler/src/features/autolabel/presentation/smart_segment.dart' show resetSmartSegmentCache;
 
 import '../autolabel/local_models_test.dart' show FakeLocalModelEngine;
 import '../../support/in_memory_storage_helper.dart';
@@ -47,6 +48,8 @@ void main() {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
   }
+
+  setUp(resetSmartSegmentCache);
 
   Future<Object> pumpMode(WidgetTester tester, LabelingMode mode, {Size size = const Size(1400, 1000), List overrides = const []}) async {
     tester.view.physicalSize = size;
@@ -100,11 +103,13 @@ void main() {
     expect(find.text('AI select'), findsNothing);
   });
 
-  testWidgets('AI 선택: 처음 누르면 모델을 받고, 누른 물체 영역을 칠함(A 단축키)', (tester) async {
+  testWidgets('AI 선택: 처음 누르면 모델을 받아 칠하고, Shift+클릭은 빼기 점, Enter는 다음 물체(A 단축키)', (tester) async {
+    // 왼쪽 위 1/4 영역. 제외 점이 있으면 맨 윗줄을 뺍니다.
     final engine = FakeLocalModelEngine()
-      ..mask = (n) {
+      ..mask = (n, points) {
         final m = Uint8List(n * n);
-        for (var y = 0; y < n ~/ 2; y++) {
+        final skipTop = points.any((p) => !p.$3);
+        for (var y = skipTop ? 1 : 0; y < n ~/ 2; y++) {
           for (var x = 0; x < n ~/ 2; x++) {
             m[y * n + x] = 1;
           }
@@ -121,21 +126,78 @@ void main() {
     expect(vm.tool, SegTool.smart);
     expect(find.byKey(const Key('seg-smart-options')), findsOneWidget);
     expect(find.textContaining('SlimSAM'), findsOneWidget, reason: '받은 모델이 없으면 가벼운 모델');
+    expect(find.textContaining('WebGPU'), findsNothing, reason: 'WebGPU를 못 쓰면 CPU 안내');
+
+    Future<void> settle() async {
+      for (var i = 0; i < 40 && vm.smartBusy || i == 0; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump();
+      }
+    }
 
     final rect = tester.getRect(find.byType(SegmentationGrid));
     await tester.tapAt(rect.topLeft + Offset(rect.width * 0.25, rect.height * 0.25));
-    for (var i = 0; i < 40 && vm.smartBusy || i == 0; i++) {
-      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
-      await tester.pump();
-    }
+    await settle();
     expect(engine.loaded, ['slimsam'], reason: '처음 쓸 때 받음');
-    final (key, nx, ny, n) = engine.segmentCalls.single;
-    expect(key, 'p/0');
-    expect(nx, closeTo(0.25, 0.05));
-    expect(ny, closeTo(0.25, 0.05));
-    final painted = vm.currentSegmentation.segments['road']!.indices;
-    expect(painted.length, (n ~/ 2) * (n ~/ 2));
+    final (key, points, n) = engine.segmentCalls.single;
+    expect(key, startsWith('p/0#'));
+    expect(points.single.$1, closeTo(0.25, 0.05));
+    expect(points.single.$2, closeTo(0.25, 0.05));
+    expect(points.single.$3, isTrue);
+    expect(vm.currentSegmentation.segments['road']!.indices.length, (n ~/ 2) * (n ~/ 2));
+    expect(find.byKey(const Key('seg-smart-done')), findsOneWidget);
+
+    // Shift+클릭 → 제외 점을 더해 같은 물체를 다시 칠함(맨 윗줄 빠짐)
+    await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+    await tester.tapAt(rect.topLeft + Offset(rect.width * 0.1, rect.height * 0.01), kind: PointerDeviceKind.mouse);
+    await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+    await settle();
+    expect(engine.segmentCalls.last.$2.map((p) => p.$3), [true, false]);
+    expect(vm.currentSegmentation.segments['road']!.indices.length, (n ~/ 2 - 1) * (n ~/ 2));
+    expect(vm.smartPoints.length, 2);
+
+    // Enter → 이 물체 확정, 칠한 것은 그대로
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(vm.smartActive, isFalse);
+    expect(find.byKey(const Key('seg-smart-done')), findsNothing);
+    expect(vm.currentSegmentation.segments['road']!.indices.length, (n ~/ 2 - 1) * (n ~/ 2));
     expect(vm.smartError, isNull);
+  });
+
+  testWidgets('AI 선택: 터치는 빼기 버튼으로 제외 점, Esc(취소 버튼)는 물체를 칠하기 전으로', (tester) async {
+    final engine = FakeLocalModelEngine()..mask = (n, points) => Uint8List(n * n)..fillRange(0, n * (points.every((p) => p.$3) ? 2 : 1), 1);
+    final vm = await pump(tester, overrides: [localModelEngineProvider.overrideWithValue(engine)]);
+    await tester.pump();
+    vm.setTool(SegTool.smart);
+    await tester.pump();
+    Future<void> settle() async {
+      for (var i = 0; i < 40 && vm.smartBusy || i == 0; i++) {
+        await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+        await tester.pump();
+      }
+    }
+
+    final rect = tester.getRect(find.byType(SegmentationGrid));
+    final g = await tester.startGesture(rect.center, kind: PointerDeviceKind.touch);
+    await g.up();
+    await settle();
+    final n = vm.gridSize;
+    expect(vm.currentSegmentation.segments['road']!.indices.length, 2 * n);
+
+    await tester.tap(find.text('Subtract'));
+    await tester.pump();
+    expect(vm.smartExclude, isTrue);
+    final g2 = await tester.startGesture(rect.center, kind: PointerDeviceKind.touch);
+    await g2.up();
+    await settle();
+    expect(engine.segmentCalls.last.$2.map((p) => p.$3), [true, false]);
+    expect(vm.currentSegmentation.segments['road']!.indices.length, n);
+
+    await tester.tap(find.byKey(const Key('seg-smart-cancel')));
+    await settle();
+    expect(vm.currentSegmentation.segments, isEmpty);
+    expect(vm.canUndo, isFalse);
   });
 
   testWidgets('데스크톱: 휠은 확대(배율 표시 → 누르면 원래대로), Shift+휠은 브러시 크기, 오른쪽 클릭은 빠른 메뉴', (tester) async {

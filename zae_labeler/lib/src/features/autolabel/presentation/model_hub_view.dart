@@ -147,6 +147,7 @@ class ModelHubView extends ConsumerWidget {
                     engineOk ? l.local_intro : '${l.local_intro} ${l.local_webOnly}',
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
+                  if (engineOk) ...[const SizedBox(height: 12), const _GpuSwitch()],
                   const SizedBox(height: 12),
                   Wrap(
                     spacing: gap,
@@ -374,6 +375,33 @@ class _KeyDialogState extends State<_KeyDialog> {
 }
 
 /// 오픈 모델 하나: 하는 일·라이선스·크기, 받기·지우기·프로젝트에 적용.
+/// WebGPU(그래픽카드) 켜기. 지원하지 않는 브라우저면 꺼진 채로 이유를 보여 줍니다.
+class _GpuSwitch extends ConsumerWidget {
+  const _GpuSwitch();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final gpu = ref.watch(localGpuProvider);
+    return Container(
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+      ),
+      child: SwitchListTile(
+        key: const Key('local-gpu'),
+        secondary: Icon(Icons.memory_rounded, color: gpu.active ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
+        title: Text(l.local_gpuTitle),
+        subtitle: Text(gpu.available ? l.local_gpuDesc : l.local_gpuUnavailable),
+        value: gpu.active,
+        onChanged: gpu.available ? (v) => ref.read(localGpuProvider.notifier).setOn(v) : null,
+      ),
+    );
+  }
+}
+
 class _OpenModelCard extends ConsumerWidget {
   final OpenModel model;
   final bool enabled;
@@ -393,7 +421,9 @@ class _OpenModelCard extends ConsumerWidget {
       OpenModelTask.pointSegment => (Icons.touch_app_outlined, const Color(0xFFDB2777), l.local_taskSegment, l.local_descSegment),
     };
     final mb = (st.total / (1024 * 1024)).round();
-    final size = st.status == LocalModelStatus.ready && mb > 0 ? l.local_size(mb) : l.local_sizeApprox(model.approxMb);
+    // GPU용 원본 파일은 CPU용(8비트)보다 약 4배 큽니다.
+    final approx = ref.watch(localGpuProvider).active ? model.approxMb * 4 : model.approxMb;
+    final size = st.status == LocalModelStatus.ready && mb > 0 ? l.local_size(mb) : l.local_sizeApprox(approx);
     final status = switch (st.status) {
       LocalModelStatus.ready => _Status(l.local_ready, true),
       LocalModelStatus.downloading => _Status(l.local_downloading(((st.progress ?? 0) * 100).round()), false),

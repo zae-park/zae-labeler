@@ -25,15 +25,59 @@ class LocalModelState {
 
 final localModelEngineProvider = Provider<LocalModelEngine>((ref) => createLocalModelEngine());
 
+/// WebGPU(그래픽카드) 실행: 이 브라우저가 지원하는지([available])와 사용자가 켰는지([on]).
+class LocalGpuState {
+  final bool available;
+  final bool on;
+  const LocalGpuState({this.available = false, this.on = true});
+
+  /// 실제로 WebGPU로 돌리는지
+  bool get active => available && on;
+}
+
+class LocalGpuNotifier extends Notifier<LocalGpuState> {
+  static const prefKey = 'localmodel_gpu';
+
+  /// 지원 여부를 확인하고 엔진에 설정을 알린 뒤 끝나는 Future. 모델을 쓰기 전에 기다립니다.
+  late Future<void> ready;
+
+  @override
+  LocalGpuState build() {
+    final on = ref.read(sharedPreferencesProvider).getBool(prefKey) ?? true;
+    final engine = ref.read(localModelEngineProvider);
+    ready = engine.supported
+        ? () async {
+            final available = await engine.gpuAvailable();
+            await engine.setGpu(on);
+            if (ref.mounted) state = LocalGpuState(available: available, on: on);
+          }()
+        : Future.value();
+    return LocalGpuState(on: on);
+  }
+
+  Future<void> setOn(bool on) async {
+    await ready;
+    await ref.read(sharedPreferencesProvider).setBool(prefKey, on);
+    await ref.read(localModelEngineProvider).setGpu(on);
+    if (ref.mounted) state = LocalGpuState(available: state.available, on: on);
+  }
+}
+
+final localGpuProvider = NotifierProvider<LocalGpuNotifier, LocalGpuState>(LocalGpuNotifier.new);
+
 class LocalModelsNotifier extends Notifier<Map<String, LocalModelState>> {
-  static String prefKey(String id) => 'localmodel_ready_$id';
+  /// 받았다는 표시. CPU용(8비트)과 GPU용(원본) 파일이 달라 따로 둡니다.
+  static String prefKey(String id, {bool gpu = false}) => gpu ? 'localmodel_ready_${id}_gpu' : 'localmodel_ready_$id';
+
+  bool get _gpu => ref.read(localGpuProvider).active;
 
   @override
   Map<String, LocalModelState> build() {
     final prefs = ref.read(sharedPreferencesProvider);
+    final gpu = ref.watch(localGpuProvider.select((s) => s.active));
     return {
       for (final m in openModels)
-        m.id: switch (prefs.getInt(prefKey(m.id))) {
+        m.id: switch (prefs.getInt(prefKey(m.id, gpu: gpu))) {
           final size? => LocalModelState(LocalModelStatus.ready, loaded: size, total: size),
           null => const LocalModelState(LocalModelStatus.none),
         },
@@ -45,6 +89,8 @@ class LocalModelsNotifier extends Notifier<Map<String, LocalModelState>> {
   /// 받아서 불러옵니다. 이미 받았으면 보관본으로 바로 불러옵니다.
   Future<bool> download(OpenModel m) async {
     final engine = ref.read(localModelEngineProvider);
+    await ref.read(localGpuProvider.notifier).ready;
+    final gpu = _gpu;
     final before = state[m.id];
     if (before?.status == LocalModelStatus.downloading) return false;
     _set(m.id, LocalModelState(LocalModelStatus.downloading, loaded: before?.loaded ?? 0, total: before?.total ?? 0));
@@ -61,7 +107,7 @@ class LocalModelsNotifier extends Notifier<Map<String, LocalModelState>> {
       );
       final size = state[m.id]?.total ?? 0;
       final keep = size > 0 ? size : (before?.total ?? 0);
-      await ref.read(sharedPreferencesProvider).setInt(prefKey(m.id), keep);
+      await ref.read(sharedPreferencesProvider).setInt(prefKey(m.id, gpu: gpu), keep);
       _set(m.id, LocalModelState(LocalModelStatus.ready, loaded: keep, total: keep));
       return true;
     } catch (e) {
@@ -74,7 +120,9 @@ class LocalModelsNotifier extends Notifier<Map<String, LocalModelState>> {
     try {
       await ref.read(localModelEngineProvider).remove(m);
     } finally {
-      await ref.read(sharedPreferencesProvider).remove(prefKey(m.id));
+      final prefs = ref.read(sharedPreferencesProvider);
+      await prefs.remove(prefKey(m.id));
+      await prefs.remove(prefKey(m.id, gpu: true));
       _set(m.id, const LocalModelState(LocalModelStatus.none));
     }
   }

@@ -4731,7 +4731,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      'किसी वस्तु पर क्लिक करें, AI उसका क्षेत्र ढूँढकर चुनी गई क्लास से रंग देगा। इरेज़र चालू हो तो वह क्षेत्र मिटेगा। शॉर्टकट: A';
+      'किसी वस्तु पर क्लिक करें, AI उसका क्षेत्र चुनी गई क्लास से रंग देगा। और बिंदु जोड़कर सुधारें: जोड़ें क्षेत्र बढ़ाता है, घटाएँ (या Shift+क्लिक) उस हिस्से को हटाता है। Enter: अगली वस्तु · Esc: रद्द · Backspace: आख़िरी बिंदु हटाएँ।';
 
   @override
   String segmentation_smartModel(String model) {
@@ -4752,4 +4752,43 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get local_descSegment =>
       'सेगमेंटेशन स्क्रीन के AI चयन टूल में इस्तेमाल करें: वस्तु पर क्लिक करते ही उसका क्षेत्र मिलता है।';
+
+  @override
+  String get segmentation_smartAdd => 'जोड़ें';
+
+  @override
+  String get segmentation_smartSubtract => 'घटाएँ';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return 'इस वस्तु पर $count बिंदु';
+  }
+
+  @override
+  String get segmentation_smartDone => 'पूरा';
+
+  @override
+  String get segmentation_smartCancel => 'रद्द करें';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return 'इस डिवाइस के GPU (WebGPU) पर चलता है: $model';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI चयन: हिस्सा घटाएँ';
+
+  @override
+  String get key_click => 'क्लिक';
+
+  @override
+  String get local_gpuTitle => 'GPU से चलाएँ (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      'कहीं ज़्यादा तेज़। डाउनलोड लगभग 4 गुना बड़े होते हैं (पूरी सटीकता)। GPU विफल हो तो अपने-आप CPU पर चलता है।';
+
+  @override
+  String get local_gpuUnavailable =>
+      'यह ब्राउज़र WebGPU सपोर्ट नहीं करता, इसलिए मॉडल CPU पर चलते हैं।';
 }

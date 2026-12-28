@@ -2735,7 +2735,7 @@
         }
     },
     "segmentation_toolSmart": "AI select",
-    "segmentation_smartHint": "Click an object and the AI finds its area and paints it with the selected class. With the eraser on, it erases that area. Shortcut: A",
+    "segmentation_smartHint": "Click an object and the AI paints its area with the selected class. Click more points to refine it: Add grows the area, Subtract (or Shift+click) removes a part. Enter: next object · Esc: cancel · Backspace: remove last point.",
     "segmentation_smartModel": "Runs on this device: {model}",
     "segmentation_smartBusy": "Finding the area…",
     "segmentation_smartFailed": "AI select failed: {error}",
@@ -2751,6 +2751,31 @@
     "@segmentation_smartFailed": {
         "placeholders": {
             "error": {
+                "type": "String"
+            }
+        }
+    },
+    "segmentation_smartAdd": "Add",
+    "segmentation_smartSubtract": "Subtract",
+    "segmentation_smartPoints": "{count} points on this object",
+    "segmentation_smartDone": "Done",
+    "segmentation_smartCancel": "Cancel",
+    "segmentation_smartModelGpu": "Runs on this device with the GPU (WebGPU): {model}",
+    "shortcut_smartSubtract": "AI select: subtract a part",
+    "key_click": "click",
+    "local_gpuTitle": "Use the GPU (WebGPU)",
+    "local_gpuDesc": "Much faster. Downloads are about 4× larger (full-precision files). If the GPU fails, it switches to the CPU automatically.",
+    "local_gpuUnavailable": "This browser does not support WebGPU, so models run on the CPU.",
+    "@segmentation_smartPoints": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "@segmentation_smartModelGpu": {
+        "placeholders": {
+            "model": {
                 "type": "String"
             }
         }

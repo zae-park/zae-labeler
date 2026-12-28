@@ -4557,7 +4557,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get segmentation_smartHint =>
-      '物体を押すと AI が領域を見つけ、選んだクラスで塗ります。消しゴムをオンにして押すとその領域を消します。ショートカット: A';
+      '物体を押すと AI が領域を見つけ、選んだクラスで塗ります。点を追加して調整: 追加は領域を広げ、除外（または Shift+クリック）はその部分を外します。Enter: 次の物体 · Esc: 取り消し · Backspace: 最後の点を削除。';
 
   @override
   String segmentation_smartModel(String model) {
@@ -4577,4 +4577,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get local_descSegment => 'セグメンテーション画面の AI 選択ツールで使います。物体を押すと領域を抽出します。';
+
+  @override
+  String get segmentation_smartAdd => '追加';
+
+  @override
+  String get segmentation_smartSubtract => '除外';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return 'この物体の点: $count';
+  }
+
+  @override
+  String get segmentation_smartDone => '完了';
+
+  @override
+  String get segmentation_smartCancel => '取り消し';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return 'この端末の GPU（WebGPU）で実行: $model';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI選択: その部分を除外';
+
+  @override
+  String get key_click => 'クリック';
+
+  @override
+  String get local_gpuTitle => 'GPU で実行（WebGPU）';
+
+  @override
+  String get local_gpuDesc =>
+      'ずっと速くなります。ダウンロードは約 4 倍になります（元の精度）。GPU で失敗すると自動で CPU に切り替えます。';
+
+  @override
+  String get local_gpuUnavailable => 'このブラウザは WebGPU に対応していないため、CPU で実行します。';
 }
