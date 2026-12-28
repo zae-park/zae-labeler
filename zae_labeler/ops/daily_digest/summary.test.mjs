@@ -11,6 +11,10 @@ import {
   weeklyTitle,
   weeklyBody,
   gaSummary,
+  weeklyFirebase,
+  weeklyDev,
+  weeklyInsights,
+  readStats,
   sourceGroup,
   publicPath,
 } from './summary.mjs';
@@ -128,6 +132,7 @@ test('주간 정리: 7일 주제별 순위, 처리 전 의견 수와 가장 오�
   const b = weeklyBody(w, now, 'me');
   assert.match(b, /\| 1 \| 기능 요청 · 내보내기 형식 \| 2 \|/);
   assert.match(b, /가장 오래된 것 20일 전/);
+  assert.match(b, /- \[ \] 처리 전 의견 4건 중 가장 오래된 것이 20일/, '오래된 처리 전 의견은 할 일로');
   assert.doesNotMatch(b, /@/.test('') ? /x/ : /이메일/);
   assert.ok(!hasWeekly(weeklySummary([], now)));
 });
@@ -158,11 +163,79 @@ test('주간 방문: 출처 묶음(AI·검색·GitHub·직접), 공개해도 되
 
   const w = weeklySummary([], now);
   assert.ok(hasWeekly(w, ga), '의견이 없어도 방문이 있으면 보냄');
-  assert.equal(weeklyTitle(w, now, ga), '[주간 정리] 2026-12-21 · 방문자 12 · 의견 0 · 처리 전 0');
+  assert.equal(weeklyTitle(w, now, ga), '[주간 정리] 2026-12-21 · 방문자 12(+4) · 의견 0 · 처리 전 0');
   const b = weeklyBody(w, now, '', ga);
   assert.match(b, /방문자 12명\(그 전 주 8명, \+50%\)/);
+  assert.match(b, /## 한눈에/);
+  assert.doesNotMatch(b, /## 의견/, '의견이 없으면 의견 표를 숨김');
   assert.match(b, /\| AI 답변 \| 4 \|/);
   assert.match(b, /AI 답변에서 온 방문: chatgpt\.com 3, perplexity\.ai 1/);
   assert.doesNotMatch(b, /XYZ/);
   assert.match(weeklyBody(w, now, '', { error: 'x' }), /방문 수를 읽지 못했어요/);
+});
+
+test('주간 한눈에: 4주 흐름·신규/재방문·머문 시간, 가입 전환, 개발, 숨긴 숫자로 스타 변화', () => {
+  const d = (n) => new Date(now.getTime() - n * 24 * 3600 * 1000);
+  const ga = gaSummary({
+    users: 6,
+    views: 9,
+    newUsers: 5,
+    sessions: 7,
+    engagementSec: 60,
+    engagementRate: 0.4,
+    trend: [0, 2, 1, 6],
+    pages: [['/', 9]],
+    sources: [['(direct)', 7]],
+    devices: [['desktop', 4], ['mobile', 2]],
+    countries: [['South Korea', 5], ['(not set)', 1]],
+  });
+  assert.equal(ga.prevUsers, 1);
+  assert.equal(ga.avgEngageSec, 10);
+  const fb = weeklyFirebase(
+    { users: [d(1), d(10), d(30)], shared: [d(2)], invites: [], requests: [{ feature: 'x', at: d(3) }] },
+    now,
+  );
+  assert.deepEqual(fb, { signups: 1, prevSignups: 1, totalUsers: 3, shared: 1, invites: 0, requests: 1 });
+  const iso = (n) => d(n).toISOString();
+  const dev = weeklyDev(
+    [
+      { number: 3, title: '모델 탭', base: 'dev', merged_at: iso(1) },
+      { number: 2, title: '사이드 메뉴', base: 'dev', merged_at: iso(2) },
+      { number: 4, title: '배포', base: 'release', merged_at: iso(1) },
+      { number: 1, title: '닫기만', base: 'dev', merged_at: null },
+      { number: 0, title: '옛날', base: 'dev', merged_at: iso(20) },
+    ],
+    now,
+    { stars: 12, forks: 1 },
+  );
+  assert.deepEqual(dev.toDev.map((p) => p.number), [2, 3]);
+  assert.equal(dev.deploys, 1);
+
+  const w = weeklySummary([], now);
+  const { summary, actions } = weeklyInsights({ w, ga, fb, dev, prev: { stars: 10 } });
+  const text = summary.join('\n');
+  assert.match(text, /4주 흐름: 0 → 2 → 1 → 6/);
+  assert.match(text, /수가 작아/);
+  assert.match(text, /처음 온 사람 5명, 다시 온 사람 1명/);
+  assert.match(text, /머문 시간 평균 10초/);
+  assert.match(text, /가장 많이 들어온 길: 직접 방문\(100%\)/);
+  assert.match(text, /새 가입 \*\*1명\*\*.*처음 온 5명 중 가입 1명/);
+  assert.match(text, /공유 프로젝트 1개, 기능 요청 1건/);
+  assert.match(text, /운영 배포 1번 · GitHub 스타 12\(\+2\)/);
+  assert.ok(actions.some((a) => /Search Console/.test(a)), '검색·AI 유입이 없으면 색인 확인');
+  assert.ok(actions.some((a) => /머문 시간/.test(a)), '머문 시간이 짧으면 첫 화면 개선');
+  assert.ok(actions.length <= 3);
+
+  const b = weeklyBody(w, now, '', ga, { fb, dev, prev: { stars: 10 } });
+  assert.match(b, /- 기기: 컴퓨터 4, 휴대폰 2/);
+  assert.match(b, /나라: South Korea 5$/m);
+  assert.match(b, /- #2 사이드 메뉴\n- #3 모델 탭/);
+  assert.deepEqual(readStats(b), { users: 3, stars: 12, forks: 1 });
+  assert.equal(readStats('없음'), null);
+  assert.equal(weeklyTitle(w, now, ga, fb), '[주간 정리] 2026-12-21 · 방문자 6(+5) · 가입 1 · 의견 0 · 처리 전 0');
+  assert.ok(hasWeekly(w, null, { dev }), '방문·의견이 없어도 개발 변경이 있으면 보냄');
+
+  // 처음 온 사람이 많은데 가입이 없으면 할 일로
+  const noJoin = weeklyInsights({ w, ga: { ...ga, newUsers: 8 }, fb: { ...fb, signups: 0 } });
+  assert.ok(noJoin.actions.some((a) => /가입은 없었어요/.test(a)));
 });
