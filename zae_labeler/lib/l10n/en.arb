@@ -553,7 +553,7 @@
     "data_dropHere": "Drop to add data",
     "data_dropHint": "You can also drag files, a folder or a ZIP here.",
     "predict_import": "Import labels",
-    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
+    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
     "predict_found": "Labels that match your data: {count}",
     "@predict_found": {
         "placeholders": {

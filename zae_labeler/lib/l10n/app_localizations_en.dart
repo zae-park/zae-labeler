@@ -1190,7 +1190,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them';
 
   @override
   String predict_found(int count) {

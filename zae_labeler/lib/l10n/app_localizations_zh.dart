@@ -1133,7 +1133,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 或它们的 ZIP';
+      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 或它们的 ZIP';
 
   @override
   String predict_found(int count) {

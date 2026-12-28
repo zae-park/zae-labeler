@@ -346,7 +346,7 @@
     "data_dropHere": "डेटा जोड़ने के लिए छोड़ें",
     "data_dropHint": "आप फ़ाइलें, फ़ोल्डर या ZIP यहाँ खींचकर भी ला सकते हैं।",
     "predict_import": "लेबल आयात करें",
-    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio या इनका ZIP",
+    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio या इनका ZIP",
     "predict_found": "आपके डेटा से मेल खाते लेबल: {count}",
     "predict_existing": "जिन आइटम पर पहले से लेबल है: {count}",
     "predict_overwrite": "मौजूदा लेबल बदलें",

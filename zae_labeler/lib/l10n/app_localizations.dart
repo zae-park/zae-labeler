@@ -2189,7 +2189,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_formats.
   ///
   /// In en, this message translates to:
-  /// **'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them'**
+  /// **'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them'**
   String get predict_formats;
 
   /// No description provided for @predict_found.

@@ -346,7 +346,7 @@
     "data_dropHere": "Suelta para añadir datos",
     "data_dropHint": "También puedes arrastrar aquí archivos, una carpeta o un ZIP.",
     "predict_import": "Importar etiquetas",
-    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos",
+    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos",
     "predict_found": "Etiquetas que coinciden con tus datos: {count}",
     "predict_existing": "Elementos que ya tienen etiqueta: {count}",
     "predict_overwrite": "Reemplazar etiquetas existentes",

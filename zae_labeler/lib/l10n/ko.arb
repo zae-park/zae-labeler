@@ -354,7 +354,7 @@
     "data_dropHere": "놓으면 데이터에 추가합니다",
     "data_dropHint": "파일·폴더·ZIP을 여기로 끌어다 놓아도 됩니다.",
     "predict_import": "라벨 가져오기",
-    "predict_formats": "JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP",
+    "predict_formats": "JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP",
     "predict_found": "데이터와 맞는 라벨: {count}개",
     "predict_existing": "이미 라벨이 있는 항목: {count}개",
     "predict_overwrite": "기존 라벨도 바꾸기",

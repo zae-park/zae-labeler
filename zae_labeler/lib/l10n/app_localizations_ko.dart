@@ -1135,7 +1135,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
+      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
 
   @override
   String predict_found(int count) {

@@ -346,7 +346,7 @@
     "data_dropHere": "ドロップしてデータを追加",
     "data_dropHint": "ファイル、フォルダ、ZIP をここにドラッグすることもできます。",
     "predict_import": "ラベルを読み込む",
-    "predict_formats": "JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio またはそれらのZIP",
+    "predict_formats": "JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio またはそれらのZIP",
     "predict_found": "データと一致するラベル: {count}件",
     "predict_existing": "すでにラベルがある項目: {count}件",
     "predict_overwrite": "既存のラベルを置き換える",
