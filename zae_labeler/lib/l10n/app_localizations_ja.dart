@@ -4337,4 +4337,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get nav_label => 'メインメニュー';
+
+  @override
+  String get projectTile_notStarted => '未着手';
+
+  @override
+  String projectTile_members(int count) {
+    return 'メンバー $count人';
+  }
 }

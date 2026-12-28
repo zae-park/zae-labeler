@@ -1226,5 +1226,7 @@
     "nav_guide": "ガイド",
     "nav_feedback": "ご意見",
     "nav_admin": "運営",
-    "nav_label": "メインメニュー"
+    "nav_label": "メインメニュー",
+    "projectTile_notStarted": "未着手",
+    "projectTile_members": "メンバー {count}人"
 }

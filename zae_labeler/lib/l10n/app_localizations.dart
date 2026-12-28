@@ -7471,6 +7471,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Main menu'**
   String get nav_label;
+
+  /// No description provided for @projectTile_notStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get projectTile_notStarted;
+
+  /// No description provided for @projectTile_members.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String projectTile_members(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -1226,5 +1226,7 @@
     "nav_guide": "指南",
     "nav_feedback": "反馈",
     "nav_admin": "运营",
-    "nav_label": "主菜单"
+    "nav_label": "主菜单",
+    "projectTile_notStarted": "未开始",
+    "projectTile_members": "{count} 位成员"
 }

@@ -300,7 +300,12 @@ void main() {
 
   testWidgets('로그아웃 상태: 앱바의 로그인 버튼 → 로그인 대화상자로 로그인', (tester) async {
     await pump(tester, projects: [_p('p1', 'A')]);
-    expect(find.byTooltip('Account'), findsNothing, reason: '넓은 화면 로그인 전: 계정 메뉴 항목은 사이드 메뉴에 있어 로그인 버튼만');
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Not signed in'), findsOneWidget);
+    expect(find.byKey(const Key('account-settings')), findsOneWidget, reason: '로그인 전에도 설정은 계정 메뉴에');
+    await tester.tapAt(const Offset(5, 500)); // 메뉴 닫기
+    await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('appbar-sign-in')));
     await tester.pumpAndSettle();
@@ -319,15 +324,17 @@ void main() {
     await pump(tester, projects: [_p('p1', 'A')], fakeAuth: FakeAuth(FakeUser()));
     await tester.tap(find.byTooltip('Account'));
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('account-my-page')), findsNothing, reason: '넓은 화면 계정 메뉴는 계정 정보·로그아웃만');
+    expect(find.byKey(const Key('account-my-page')), findsOneWidget, reason: '마이페이지·설정·로그아웃은 계정 메뉴에');
+    expect(find.byKey(const Key('account-feedback')), findsNothing, reason: '넓은 화면: 의견은 사이드 메뉴에');
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
     await tester.pumpAndSettle();
     expect(auth.signOutCalls, 1);
 
-    // 넓은 화면: 설정은 사이드 메뉴에서
-    await tester.tap(find.byKey(const Key('rail-settings')));
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('account-settings')));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
   });
@@ -335,10 +342,11 @@ void main() {
   testWidgets('사이드 메뉴: 넓은 화면에만, 가이드·의견을 연다 / 좁은 화면은 계정 메뉴에', (tester) async {
     await pump(tester, projects: [_p('p1', 'A')]);
     expect(find.byType(NavigationRail), findsOneWidget);
-    for (final k in ['rail-projects', 'rail-my-page', 'rail-guide', 'rail-feedback', 'rail-settings']) {
+    for (final k in ['rail-projects', 'rail-guide', 'rail-feedback']) {
       expect(find.byKey(Key(k)), findsOneWidget, reason: k);
     }
     expect(find.byKey(const Key('rail-admin')), findsNothing, reason: '운영자만');
+    expect(find.byKey(const Key('rail-my-page')), findsNothing, reason: '마이페이지는 계정 메뉴에');
     await tester.tap(find.byKey(const Key('rail-guide')));
     await tester.pumpAndSettle();
     expect(find.byType(Dialog), findsOneWidget, reason: '시작 안내');
@@ -356,5 +364,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
     expect(find.byKey(const Key('account-my-page')), findsOneWidget);
+  });
+
+  testWidgets('카드: 라벨이 없으면 "Not started", 계정 사진이 있으면 아바타에 사진', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], fakeAuth: FakeAuth(FakeUser(photoURL: 'https://example.com/me.png')));
+    expect(find.byKey(const Key('project-not-started')), findsOneWidget);
+    final avatar = tester.widget<CircleAvatar>(find.descendant(of: find.byTooltip('Account'), matching: find.byType(CircleAvatar)).first);
+    expect(avatar.foregroundImage, isA<NetworkImage>());
   });
 }

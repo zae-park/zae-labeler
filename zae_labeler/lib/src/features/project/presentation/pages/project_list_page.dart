@@ -276,7 +276,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppSideRail(onOpenMyPage: () => openMyPage(context), onShowHelp: _showOnboarding, onOpenSettings: _openSettings),
+        AppSideRail(onShowHelp: _showOnboarding),
         const VerticalDivider(width: 1),
         Expanded(child: body),
       ],

@@ -120,8 +120,9 @@ void main() {
     testWidgets('계정 메뉴에서 열고, 기록이 없으면 안내한다(로그인 전)', (tester) async {
       await pump(tester, const ProjectListPage(), projects: const []);
       await settle(tester);
-      // 넓은 화면은 사이드 메뉴에서 엽니다.
-      await tester.tap(find.byKey(const Key('rail-my-page')));
+      await tester.tap(find.byTooltip('Account'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('account-my-page')));
       await settle(tester);
       expect(find.byType(MyPage), findsOneWidget);
       expect(find.text('Not signed in'), findsWidgets);

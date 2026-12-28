@@ -2619,5 +2619,14 @@
     "nav_guide": "Guide",
     "nav_feedback": "Feedback",
     "nav_admin": "Operator",
-    "nav_label": "Main menu"
+    "nav_label": "Main menu",
+    "projectTile_notStarted": "Not started",
+    "projectTile_members": "{count} members",
+    "@projectTile_members": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

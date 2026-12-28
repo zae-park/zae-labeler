@@ -1244,5 +1244,7 @@
     "nav_guide": "가이드",
     "nav_feedback": "의견",
     "nav_admin": "운영자",
-    "nav_label": "주 메뉴"
+    "nav_label": "주 메뉴",
+    "projectTile_notStarted": "시작 전",
+    "projectTile_members": "멤버 {count}명"
 }

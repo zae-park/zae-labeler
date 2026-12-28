@@ -1226,5 +1226,7 @@
     "nav_guide": "गाइड",
     "nav_feedback": "राय",
     "nav_admin": "संचालक",
-    "nav_label": "मुख्य मेनू"
+    "nav_label": "मुख्य मेनू",
+    "projectTile_notStarted": "शुरू नहीं",
+    "projectTile_members": "{count} सदस्य"
 }

@@ -2094,6 +2094,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String nav_label = keepWords(_i.nav_label);
   @override
+  late final String projectTile_notStarted = keepWords(_i.projectTile_notStarted);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2467,6 +2469,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String timeSpan_formatSkipped(int count) => keepWords(_i.timeSpan_formatSkipped(count));
   @override
   String timeSpan_formatRagged(int count) => keepWords(_i.timeSpan_formatRagged(count));
+  @override
+  String projectTile_members(int count) => keepWords(_i.projectTile_members(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

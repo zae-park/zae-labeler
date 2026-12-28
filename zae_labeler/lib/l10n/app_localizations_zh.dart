@@ -4248,4 +4248,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get nav_label => '主菜单';
+
+  @override
+  String get projectTile_notStarted => '未开始';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count 位成员';
+  }
 }

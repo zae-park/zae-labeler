@@ -1226,5 +1226,7 @@
     "nav_guide": "Guía",
     "nav_feedback": "Opinión",
     "nav_admin": "Operador",
-    "nav_label": "Menú principal"
+    "nav_label": "Menú principal",
+    "projectTile_notStarted": "Sin empezar",
+    "projectTile_members": "{count} miembros"
 }

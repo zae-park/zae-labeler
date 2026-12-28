@@ -4313,4 +4313,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get nav_label => '주 메뉴';
+
+  @override
+  String get projectTile_notStarted => '시작 전';
+
+  @override
+  String projectTile_members(int count) {
+    return '멤버 $count명';
+  }
 }

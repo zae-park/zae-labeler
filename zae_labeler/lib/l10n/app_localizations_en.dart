@@ -4502,4 +4502,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nav_label => 'Main menu';
+
+  @override
+  String get projectTile_notStarted => 'Not started';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count members';
+  }
 }

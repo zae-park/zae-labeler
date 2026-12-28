@@ -4548,4 +4548,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get nav_label => 'Menú principal';
+
+  @override
+  String get projectTile_notStarted => 'Sin empezar';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count miembros';
+  }
 }

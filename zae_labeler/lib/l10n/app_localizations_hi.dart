@@ -4504,4 +4504,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get nav_label => 'मुख्य मेनू';
+
+  @override
+  String get projectTile_notStarted => 'शुरू नहीं';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count सदस्य';
+  }
 }
