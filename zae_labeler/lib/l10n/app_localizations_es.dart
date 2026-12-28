@@ -4636,4 +4636,94 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'Ir a proyectos';
+
+  @override
+  String get nav_models => 'Modelos';
+
+  @override
+  String get hub_title => 'Modelos de IA';
+
+  @override
+  String get hub_intro =>
+      'Conecta una IA que te ayude a etiquetar y aplícala a un proyecto.';
+
+  @override
+  String get hub_connected => 'IA conectada';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'Mira imágenes y texto y sugiere etiquetas. Se llama desde este dispositivo con tu propia clave de API.';
+
+  @override
+  String get hub_keySet => 'Añadir clave';
+
+  @override
+  String get hub_keyChange => 'Cambiar clave';
+
+  @override
+  String get hub_agentTitle => 'Agente de PC (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Deja que un agente que ya usas (Claude Desktop, Cursor y más) vea tus datos y sugiera etiquetas.';
+
+  @override
+  String get hub_agentOpen => 'Ajustes de conexión';
+
+  @override
+  String get hub_importTitle => 'Predicciones de tu modelo';
+
+  @override
+  String get hub_importDesc =>
+      'Importa resultados de un modelo que ejecutaste (COCO, YOLO, JSON y más) y revísalos en la pantalla de revisión.';
+
+  @override
+  String get hub_pickProject => 'Elegir proyecto';
+
+  @override
+  String get hub_apply => 'Aplicar a un proyecto';
+
+  @override
+  String get hub_importPredictions => 'Importar predicciones';
+
+  @override
+  String get hub_unsupportedMode =>
+      'Este tipo aún no admite etiquetado automático con IA';
+
+  @override
+  String get hub_noProjects => 'Crea un proyecto para aplicar IA aquí.';
+
+  @override
+  String get hub_soon => 'Próximamente';
+
+  @override
+  String get hub_browserTitle => 'Modelos que se ejecutan en tu navegador';
+
+  @override
+  String get hub_browserDesc =>
+      'Estamos preparando modelos que se ejecutan en este dispositivo, sin servidor ni clave de API.';
+
+  @override
+  String get hub_browserClassify => 'Clasificación de imágenes';
+
+  @override
+  String get hub_browserDetect => 'Detección de objetos (cajas)';
+
+  @override
+  String get hub_browserSegment => 'Segmentación';
+
+  @override
+  String get hub_statusReady => 'Listo';
+
+  @override
+  String get hub_statusNeedsKey => 'Falta la clave';
+
+  @override
+  String get hub_statusOff => 'Sin conectar';
+
+  @override
+  String get hub_statusUnsupported => 'Solo en ordenador';
 }

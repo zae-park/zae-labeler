@@ -4589,4 +4589,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'Go to projects';
+
+  @override
+  String get nav_models => 'Models';
+
+  @override
+  String get hub_title => 'AI models';
+
+  @override
+  String get hub_intro =>
+      'Connect AI that helps you label, then apply it to a project.';
+
+  @override
+  String get hub_connected => 'Connected AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'Looks at images and text and suggests labels. Called from this device with your own API key.';
+
+  @override
+  String get hub_keySet => 'Add key';
+
+  @override
+  String get hub_keyChange => 'Change key';
+
+  @override
+  String get hub_agentTitle => 'PC agent (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Let an agent you already use (Claude Desktop, Cursor and more) look at your data and suggest labels.';
+
+  @override
+  String get hub_agentOpen => 'Connection settings';
+
+  @override
+  String get hub_importTitle => 'Your model\'s predictions';
+
+  @override
+  String get hub_importDesc =>
+      'Bring in results from a model you ran yourself (COCO, YOLO, JSON and more) and check them on the review screen.';
+
+  @override
+  String get hub_pickProject => 'Choose a project';
+
+  @override
+  String get hub_apply => 'Apply to a project';
+
+  @override
+  String get hub_importPredictions => 'Import predictions';
+
+  @override
+  String get hub_unsupportedMode =>
+      'AI auto-labeling isn\'t available for this type yet';
+
+  @override
+  String get hub_noProjects => 'Create a project to apply AI here.';
+
+  @override
+  String get hub_soon => 'Coming soon';
+
+  @override
+  String get hub_browserTitle => 'Models that run in your browser';
+
+  @override
+  String get hub_browserDesc =>
+      'We are preparing models that run on this device with no server or API key.';
+
+  @override
+  String get hub_browserClassify => 'Image classification';
+
+  @override
+  String get hub_browserDetect => 'Object detection (boxes)';
+
+  @override
+  String get hub_browserSegment => 'Segmentation';
+
+  @override
+  String get hub_statusReady => 'Ready';
+
+  @override
+  String get hub_statusNeedsKey => 'Needs a key';
+
+  @override
+  String get hub_statusOff => 'Not connected';
+
+  @override
+  String get hub_statusUnsupported => 'Computer only';
 }

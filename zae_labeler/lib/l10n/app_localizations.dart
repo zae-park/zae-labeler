@@ -7627,6 +7627,174 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to projects'**
   String get todo_goProjects;
+
+  /// No description provided for @nav_models.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get nav_models;
+
+  /// No description provided for @hub_title.
+  ///
+  /// In en, this message translates to:
+  /// **'AI models'**
+  String get hub_title;
+
+  /// No description provided for @hub_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect AI that helps you label, then apply it to a project.'**
+  String get hub_intro;
+
+  /// No description provided for @hub_connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected AI'**
+  String get hub_connected;
+
+  /// No description provided for @hub_claudeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude (Anthropic API)'**
+  String get hub_claudeTitle;
+
+  /// No description provided for @hub_claudeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at images and text and suggests labels. Called from this device with your own API key.'**
+  String get hub_claudeDesc;
+
+  /// No description provided for @hub_keySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add key'**
+  String get hub_keySet;
+
+  /// No description provided for @hub_keyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change key'**
+  String get hub_keyChange;
+
+  /// No description provided for @hub_agentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent (MCP)'**
+  String get hub_agentTitle;
+
+  /// No description provided for @hub_agentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Let an agent you already use (Claude Desktop, Cursor and more) look at your data and suggest labels.'**
+  String get hub_agentDesc;
+
+  /// No description provided for @hub_agentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection settings'**
+  String get hub_agentOpen;
+
+  /// No description provided for @hub_importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your model\'s predictions'**
+  String get hub_importTitle;
+
+  /// No description provided for @hub_importDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in results from a model you ran yourself (COCO, YOLO, JSON and more) and check them on the review screen.'**
+  String get hub_importDesc;
+
+  /// No description provided for @hub_pickProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get hub_pickProject;
+
+  /// No description provided for @hub_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to a project'**
+  String get hub_apply;
+
+  /// No description provided for @hub_importPredictions.
+  ///
+  /// In en, this message translates to:
+  /// **'Import predictions'**
+  String get hub_importPredictions;
+
+  /// No description provided for @hub_unsupportedMode.
+  ///
+  /// In en, this message translates to:
+  /// **'AI auto-labeling isn\'t available for this type yet'**
+  String get hub_unsupportedMode;
+
+  /// No description provided for @hub_noProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project to apply AI here.'**
+  String get hub_noProjects;
+
+  /// No description provided for @hub_soon.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get hub_soon;
+
+  /// No description provided for @hub_browserTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Models that run in your browser'**
+  String get hub_browserTitle;
+
+  /// No description provided for @hub_browserDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'We are preparing models that run on this device with no server or API key.'**
+  String get hub_browserDesc;
+
+  /// No description provided for @hub_browserClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Image classification'**
+  String get hub_browserClassify;
+
+  /// No description provided for @hub_browserDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Object detection (boxes)'**
+  String get hub_browserDetect;
+
+  /// No description provided for @hub_browserSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Segmentation'**
+  String get hub_browserSegment;
+
+  /// No description provided for @hub_statusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get hub_statusReady;
+
+  /// No description provided for @hub_statusNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a key'**
+  String get hub_statusNeedsKey;
+
+  /// No description provided for @hub_statusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get hub_statusOff;
+
+  /// No description provided for @hub_statusUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer only'**
+  String get hub_statusUnsupported;
 }
 
 class _AppLocalizationsDelegate

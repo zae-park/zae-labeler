@@ -4423,4 +4423,90 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'プロジェクトへ';
+
+  @override
+  String get nav_models => 'モデル';
+
+  @override
+  String get hub_title => 'AI モデル';
+
+  @override
+  String get hub_intro => 'ラベル付けを手伝う AI をつなぎ、プロジェクトにすぐ使えます。';
+
+  @override
+  String get hub_connected => 'つないだ AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc => '画像やテキストを見てラベルを提案します。自分の API キーでこの端末から直接呼び出します。';
+
+  @override
+  String get hub_keySet => 'キーを入力';
+
+  @override
+  String get hub_keyChange => 'キーを変更';
+
+  @override
+  String get hub_agentTitle => 'PC エージェント (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Claude Desktop や Cursor など、使っているエージェントがデータを見てラベルを提案します。';
+
+  @override
+  String get hub_agentOpen => '接続設定';
+
+  @override
+  String get hub_importTitle => '自分のモデルの予測';
+
+  @override
+  String get hub_importDesc =>
+      '自分で動かしたモデルの結果（COCO・YOLO・JSON など）を取り込み、検収画面で確認します。';
+
+  @override
+  String get hub_pickProject => 'プロジェクトを選ぶ';
+
+  @override
+  String get hub_apply => 'プロジェクトに使う';
+
+  @override
+  String get hub_importPredictions => '予測を取り込む';
+
+  @override
+  String get hub_unsupportedMode => 'この種類はまだ AI 自動ラベル付けに対応していません';
+
+  @override
+  String get hub_noProjects => 'プロジェクトを作るとここで AI を使えます。';
+
+  @override
+  String get hub_soon => '準備中';
+
+  @override
+  String get hub_browserTitle => 'ブラウザで動くモデル';
+
+  @override
+  String get hub_browserDesc => 'サーバーや API キーなしでこの端末で動くモデルを準備しています。';
+
+  @override
+  String get hub_browserClassify => '画像分類';
+
+  @override
+  String get hub_browserDetect => '物体検出（ボックス）';
+
+  @override
+  String get hub_browserSegment => '領域抽出（セグメンテーション）';
+
+  @override
+  String get hub_statusReady => '利用可能';
+
+  @override
+  String get hub_statusNeedsKey => 'キーが必要';
+
+  @override
+  String get hub_statusOff => '未接続';
+
+  @override
+  String get hub_statusUnsupported => 'パソコンのみ';
 }

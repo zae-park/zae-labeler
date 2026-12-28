@@ -4399,4 +4399,91 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get todo_goProjects => '프로젝트로 가기';
+
+  @override
+  String get nav_models => '모델';
+
+  @override
+  String get hub_title => 'AI 모델';
+
+  @override
+  String get hub_intro => '라벨링을 도와줄 AI를 연결하고 프로젝트에 바로 적용합니다.';
+
+  @override
+  String get hub_connected => '연결한 AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      '이미지와 글을 보고 라벨을 제안합니다. 내 API 키로 이 기기에서 바로 호출합니다.';
+
+  @override
+  String get hub_keySet => '키 입력';
+
+  @override
+  String get hub_keyChange => '키 바꾸기';
+
+  @override
+  String get hub_agentTitle => 'PC 에이전트 (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Claude Desktop·Cursor 등 이미 쓰는 에이전트가 데이터를 보고 라벨을 제안합니다.';
+
+  @override
+  String get hub_agentOpen => '연결 설정';
+
+  @override
+  String get hub_importTitle => '내 모델 예측 가져오기';
+
+  @override
+  String get hub_importDesc =>
+      '직접 돌린 모델의 결과(COCO·YOLO·JSON 등)를 가져와 검수 화면에서 확인합니다.';
+
+  @override
+  String get hub_pickProject => '프로젝트 고르기';
+
+  @override
+  String get hub_apply => '프로젝트에 적용';
+
+  @override
+  String get hub_importPredictions => '예측 가져오기';
+
+  @override
+  String get hub_unsupportedMode => '이 종류는 아직 AI 자동 라벨링을 지원하지 않습니다';
+
+  @override
+  String get hub_noProjects => '프로젝트를 만들면 여기서 AI를 적용할 수 있습니다.';
+
+  @override
+  String get hub_soon => '준비 중';
+
+  @override
+  String get hub_browserTitle => '브라우저에서 바로 도는 모델';
+
+  @override
+  String get hub_browserDesc => '서버나 API 키 없이 이 기기에서 실행되는 모델을 준비하고 있습니다.';
+
+  @override
+  String get hub_browserClassify => '이미지 분류';
+
+  @override
+  String get hub_browserDetect => '물체 찾기(박스)';
+
+  @override
+  String get hub_browserSegment => '영역 따기(세그멘테이션)';
+
+  @override
+  String get hub_statusReady => '사용 가능';
+
+  @override
+  String get hub_statusNeedsKey => '키 필요';
+
+  @override
+  String get hub_statusOff => '연결 안 됨';
+
+  @override
+  String get hub_statusUnsupported => '컴퓨터에서만';
 }

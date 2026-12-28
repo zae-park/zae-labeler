@@ -2138,6 +2138,62 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String todo_goProjects = keepWords(_i.todo_goProjects);
   @override
+  late final String nav_models = keepWords(_i.nav_models);
+  @override
+  late final String hub_title = keepWords(_i.hub_title);
+  @override
+  late final String hub_intro = keepWords(_i.hub_intro);
+  @override
+  late final String hub_connected = keepWords(_i.hub_connected);
+  @override
+  late final String hub_claudeTitle = keepWords(_i.hub_claudeTitle);
+  @override
+  late final String hub_claudeDesc = keepWords(_i.hub_claudeDesc);
+  @override
+  late final String hub_keySet = keepWords(_i.hub_keySet);
+  @override
+  late final String hub_keyChange = keepWords(_i.hub_keyChange);
+  @override
+  late final String hub_agentTitle = keepWords(_i.hub_agentTitle);
+  @override
+  late final String hub_agentDesc = keepWords(_i.hub_agentDesc);
+  @override
+  late final String hub_agentOpen = keepWords(_i.hub_agentOpen);
+  @override
+  late final String hub_importTitle = keepWords(_i.hub_importTitle);
+  @override
+  late final String hub_importDesc = keepWords(_i.hub_importDesc);
+  @override
+  late final String hub_pickProject = keepWords(_i.hub_pickProject);
+  @override
+  late final String hub_apply = keepWords(_i.hub_apply);
+  @override
+  late final String hub_importPredictions = keepWords(_i.hub_importPredictions);
+  @override
+  late final String hub_unsupportedMode = keepWords(_i.hub_unsupportedMode);
+  @override
+  late final String hub_noProjects = keepWords(_i.hub_noProjects);
+  @override
+  late final String hub_soon = keepWords(_i.hub_soon);
+  @override
+  late final String hub_browserTitle = keepWords(_i.hub_browserTitle);
+  @override
+  late final String hub_browserDesc = keepWords(_i.hub_browserDesc);
+  @override
+  late final String hub_browserClassify = keepWords(_i.hub_browserClassify);
+  @override
+  late final String hub_browserDetect = keepWords(_i.hub_browserDetect);
+  @override
+  late final String hub_browserSegment = keepWords(_i.hub_browserSegment);
+  @override
+  late final String hub_statusReady = keepWords(_i.hub_statusReady);
+  @override
+  late final String hub_statusNeedsKey = keepWords(_i.hub_statusNeedsKey);
+  @override
+  late final String hub_statusOff = keepWords(_i.hub_statusOff);
+  @override
+  late final String hub_statusUnsupported = keepWords(_i.hub_statusUnsupported);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

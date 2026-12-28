@@ -42,7 +42,14 @@ void main() {
   late InMemoryStorageHelper storage;
   late FakeAuth auth;
 
-  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900), bool drive = false, void Function(InMemoryStorageHelper)? seed}) async {
+  Future<void> pump(
+    WidgetTester tester, {
+    List<Project> projects = const [],
+    FakeAuth? fakeAuth,
+    Size size = const Size(1400, 900),
+    bool drive = false,
+    void Function(InMemoryStorageHelper)? seed,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -416,9 +423,37 @@ void main() {
     expect(find.byKey(const Key('activity-feed-empty')), findsOneWidget);
   });
 
-  testWidgets('아무것도 시작하지 않았으면 작업 요약 없음, 휴대폰에 아래 탭 막대 없음', (tester) async {
+  testWidgets('아무것도 시작하지 않았으면 작업 요약 없음', (tester) async {
     await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
     expect(find.byKey(const Key('project-dashboard')), findsNothing);
-    expect(find.byType(NavigationBar), findsNothing);
+  });
+
+  testWidgets('모델 탭: AI 모음, 키 저장하면 사용 가능, 프로젝트 골라 적용', (tester) async {
+    await pump(tester, projects: [_p('p1', 'Cats')]);
+    await tester.tap(find.byKey(const Key('rail-models')));
+    await tester.pumpAndSettle();
+    for (final k in ['hub-claude', 'hub-agent', 'hub-import', 'hub-browser']) {
+      expect(find.byKey(Key(k)), findsOneWidget, reason: k);
+    }
+    expect(find.byKey(const Key('project-new')), findsNothing, reason: '모델 탭에는 새 프로젝트 버튼 없음');
+
+    await tester.tap(find.byKey(const Key('hub-claude-key')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('hub-key-field')), 'sk-ant-test');
+    await tester.tap(find.byKey(const Key('hub-key-save')));
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: find.byKey(const Key('hub-claude')), matching: find.text('Ready')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('hub-claude-apply')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('hub-pick-p1')), findsOneWidget, reason: '적용할 프로젝트 고르기');
+  });
+
+  testWidgets('휴대폰: 아래 탭 막대로 모델 탭', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
+    await tester.tap(find.byKey(const ValueKey('nav-models')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('model-hub')), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing);
   });
 }

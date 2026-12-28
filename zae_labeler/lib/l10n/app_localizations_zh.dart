@@ -4334,4 +4334,88 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get todo_goProjects => '前往项目';
+
+  @override
+  String get nav_models => '模型';
+
+  @override
+  String get hub_title => 'AI 模型';
+
+  @override
+  String get hub_intro => '连接帮助标注的 AI，并直接应用到项目。';
+
+  @override
+  String get hub_connected => '已连接的 AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc => '查看图片和文本并建议标注。使用你自己的 API 密钥从本设备直接调用。';
+
+  @override
+  String get hub_keySet => '输入密钥';
+
+  @override
+  String get hub_keyChange => '更换密钥';
+
+  @override
+  String get hub_agentTitle => 'PC 智能体 (MCP)';
+
+  @override
+  String get hub_agentDesc => '让你已在用的智能体（Claude Desktop、Cursor 等）查看数据并建议标注。';
+
+  @override
+  String get hub_agentOpen => '连接设置';
+
+  @override
+  String get hub_importTitle => '导入自己模型的预测';
+
+  @override
+  String get hub_importDesc => '导入自己运行的模型结果（COCO、YOLO、JSON 等），在审核页面查看。';
+
+  @override
+  String get hub_pickProject => '选择项目';
+
+  @override
+  String get hub_apply => '应用到项目';
+
+  @override
+  String get hub_importPredictions => '导入预测';
+
+  @override
+  String get hub_unsupportedMode => '此类型暂不支持 AI 自动标注';
+
+  @override
+  String get hub_noProjects => '创建项目后即可在此应用 AI。';
+
+  @override
+  String get hub_soon => '即将推出';
+
+  @override
+  String get hub_browserTitle => '在浏览器中运行的模型';
+
+  @override
+  String get hub_browserDesc => '我们正在准备无需服务器或 API 密钥、在本设备上运行的模型。';
+
+  @override
+  String get hub_browserClassify => '图像分类';
+
+  @override
+  String get hub_browserDetect => '目标检测（框）';
+
+  @override
+  String get hub_browserSegment => '分割';
+
+  @override
+  String get hub_statusReady => '可用';
+
+  @override
+  String get hub_statusNeedsKey => '需要密钥';
+
+  @override
+  String get hub_statusOff => '未连接';
+
+  @override
+  String get hub_statusUnsupported => '仅限电脑';
 }

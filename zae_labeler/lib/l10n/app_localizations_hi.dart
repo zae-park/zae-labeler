@@ -4592,4 +4592,94 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'प्रोजेक्ट पर जाएँ';
+
+  @override
+  String get nav_models => 'मॉडल';
+
+  @override
+  String get hub_title => 'AI मॉडल';
+
+  @override
+  String get hub_intro =>
+      'लेबलिंग में मदद करने वाला AI जोड़ें और उसे प्रोजेक्ट पर लागू करें।';
+
+  @override
+  String get hub_connected => 'जुड़ा हुआ AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'इमेज और टेक्स्ट देखकर लेबल सुझाता है। आपकी API कुंजी से इसी डिवाइस से सीधे चलता है।';
+
+  @override
+  String get hub_keySet => 'कुंजी जोड़ें';
+
+  @override
+  String get hub_keyChange => 'कुंजी बदलें';
+
+  @override
+  String get hub_agentTitle => 'PC एजेंट (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'आप जो एजेंट पहले से इस्तेमाल करते हैं (Claude Desktop, Cursor आदि) वह डेटा देखकर लेबल सुझाए।';
+
+  @override
+  String get hub_agentOpen => 'कनेक्शन सेटिंग';
+
+  @override
+  String get hub_importTitle => 'अपने मॉडल की भविष्यवाणियाँ';
+
+  @override
+  String get hub_importDesc =>
+      'खुद चलाए मॉडल के नतीजे (COCO, YOLO, JSON आदि) लाएँ और समीक्षा स्क्रीन पर जाँचें।';
+
+  @override
+  String get hub_pickProject => 'प्रोजेक्ट चुनें';
+
+  @override
+  String get hub_apply => 'प्रोजेक्ट पर लागू करें';
+
+  @override
+  String get hub_importPredictions => 'भविष्यवाणियाँ लाएँ';
+
+  @override
+  String get hub_unsupportedMode =>
+      'इस प्रकार के लिए अभी AI ऑटो-लेबलिंग उपलब्ध नहीं है';
+
+  @override
+  String get hub_noProjects => 'प्रोजेक्ट बनाएँ, फिर यहाँ AI लागू करें।';
+
+  @override
+  String get hub_soon => 'जल्द आ रहा है';
+
+  @override
+  String get hub_browserTitle => 'ब्राउज़र में चलने वाले मॉडल';
+
+  @override
+  String get hub_browserDesc =>
+      'हम ऐसे मॉडल तैयार कर रहे हैं जो बिना सर्वर या API कुंजी के इसी डिवाइस पर चलें।';
+
+  @override
+  String get hub_browserClassify => 'इमेज वर्गीकरण';
+
+  @override
+  String get hub_browserDetect => 'वस्तु पहचान (बॉक्स)';
+
+  @override
+  String get hub_browserSegment => 'सेगमेंटेशन';
+
+  @override
+  String get hub_statusReady => 'तैयार';
+
+  @override
+  String get hub_statusNeedsKey => 'कुंजी चाहिए';
+
+  @override
+  String get hub_statusOff => 'जुड़ा नहीं';
+
+  @override
+  String get hub_statusUnsupported => 'केवल कंप्यूटर पर';
 }
