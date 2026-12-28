@@ -2138,6 +2138,128 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String todo_goProjects = keepWords(_i.todo_goProjects);
   @override
+  late final String nav_models = keepWords(_i.nav_models);
+  @override
+  late final String hub_title = keepWords(_i.hub_title);
+  @override
+  late final String hub_intro = keepWords(_i.hub_intro);
+  @override
+  late final String hub_connected = keepWords(_i.hub_connected);
+  @override
+  late final String hub_claudeTitle = keepWords(_i.hub_claudeTitle);
+  @override
+  late final String hub_claudeDesc = keepWords(_i.hub_claudeDesc);
+  @override
+  late final String hub_keySet = keepWords(_i.hub_keySet);
+  @override
+  late final String hub_keyChange = keepWords(_i.hub_keyChange);
+  @override
+  late final String hub_agentTitle = keepWords(_i.hub_agentTitle);
+  @override
+  late final String hub_agentDesc = keepWords(_i.hub_agentDesc);
+  @override
+  late final String hub_agentOpen = keepWords(_i.hub_agentOpen);
+  @override
+  late final String hub_importTitle = keepWords(_i.hub_importTitle);
+  @override
+  late final String hub_importDesc = keepWords(_i.hub_importDesc);
+  @override
+  late final String hub_pickProject = keepWords(_i.hub_pickProject);
+  @override
+  late final String hub_apply = keepWords(_i.hub_apply);
+  @override
+  late final String hub_importPredictions = keepWords(_i.hub_importPredictions);
+  @override
+  late final String hub_unsupportedMode = keepWords(_i.hub_unsupportedMode);
+  @override
+  late final String hub_noProjects = keepWords(_i.hub_noProjects);
+  @override
+  late final String hub_statusReady = keepWords(_i.hub_statusReady);
+  @override
+  late final String hub_statusNeedsKey = keepWords(_i.hub_statusNeedsKey);
+  @override
+  late final String hub_statusOff = keepWords(_i.hub_statusOff);
+  @override
+  late final String hub_statusUnsupported = keepWords(_i.hub_statusUnsupported);
+  @override
+  late final String local_title = keepWords(_i.local_title);
+  @override
+  late final String local_intro = keepWords(_i.local_intro);
+  @override
+  late final String local_runsHere = keepWords(_i.local_runsHere);
+  @override
+  late final String local_taskClassify = keepWords(_i.local_taskClassify);
+  @override
+  late final String local_taskDetect = keepWords(_i.local_taskDetect);
+  @override
+  late final String local_taskCoco = keepWords(_i.local_taskCoco);
+  @override
+  late final String local_descClassify = keepWords(_i.local_descClassify);
+  @override
+  late final String local_descDetect = keepWords(_i.local_descDetect);
+  @override
+  late final String local_descCoco = keepWords(_i.local_descCoco);
+  @override
+  late final String local_download = keepWords(_i.local_download);
+  @override
+  late final String local_remove = keepWords(_i.local_remove);
+  @override
+  late final String local_ready = keepWords(_i.local_ready);
+  @override
+  late final String local_failed = keepWords(_i.local_failed);
+  @override
+  late final String local_webOnly = keepWords(_i.local_webOnly);
+  @override
+  late final String segmentation_toolSmart = keepWords(_i.segmentation_toolSmart);
+  @override
+  late final String segmentation_smartHint = keepWords(_i.segmentation_smartHint);
+  @override
+  late final String segmentation_smartBusy = keepWords(_i.segmentation_smartBusy);
+  @override
+  late final String local_taskSegment = keepWords(_i.local_taskSegment);
+  @override
+  late final String local_descSegment = keepWords(_i.local_descSegment);
+  @override
+  late final String segmentation_smartAdd = keepWords(_i.segmentation_smartAdd);
+  @override
+  late final String segmentation_smartSubtract = keepWords(_i.segmentation_smartSubtract);
+  @override
+  late final String segmentation_smartDone = keepWords(_i.segmentation_smartDone);
+  @override
+  late final String segmentation_smartCancel = keepWords(_i.segmentation_smartCancel);
+  @override
+  late final String shortcut_smartSubtract = keepWords(_i.shortcut_smartSubtract);
+  @override
+  late final String key_click = keepWords(_i.key_click);
+  @override
+  late final String local_gpuTitle = keepWords(_i.local_gpuTitle);
+  @override
+  late final String local_gpuDesc = keepWords(_i.local_gpuDesc);
+  @override
+  late final String local_gpuUnavailable = keepWords(_i.local_gpuUnavailable);
+  @override
+  late final String local_gpuPhone = keepWords(_i.local_gpuPhone);
+  @override
+  late final String local_deviceTitle = keepWords(_i.local_deviceTitle);
+  @override
+  late final String local_fitOk = keepWords(_i.local_fitOk);
+  @override
+  late final String local_fitHard = keepWords(_i.local_fitHard);
+  @override
+  late final String local_whyNoSpace = keepWords(_i.local_whyNoSpace);
+  @override
+  late final String local_whyLowSpace = keepWords(_i.local_whyLowSpace);
+  @override
+  late final String local_whyLowMemory = keepWords(_i.local_whyLowMemory);
+  @override
+  late final String local_whyPhone = keepWords(_i.local_whyPhone);
+  @override
+  late final String local_whySlowCpu = keepWords(_i.local_whySlowCpu);
+  @override
+  late final String local_test = keepWords(_i.local_test);
+  @override
+  late final String local_testRunning = keepWords(_i.local_testRunning);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2519,6 +2641,30 @@ class KeepWordsLocalizations extends AppLocalizations {
   String todo_warnings(int count) => keepWords(_i.todo_warnings(count));
   @override
   String todo_remaining(int count) => keepWords(_i.todo_remaining(count));
+  @override
+  String local_sizeApprox(int mb) => keepWords(_i.local_sizeApprox(mb));
+  @override
+  String local_size(int mb) => keepWords(_i.local_size(mb));
+  @override
+  String local_downloading(int pct) => keepWords(_i.local_downloading(pct));
+  @override
+  String segmentation_smartModel(String model) => keepWords(_i.segmentation_smartModel(model));
+  @override
+  String segmentation_smartFailed(String error) => keepWords(_i.segmentation_smartFailed(error));
+  @override
+  String segmentation_smartPoints(int count) => keepWords(_i.segmentation_smartPoints(count));
+  @override
+  String segmentation_smartModelGpu(String model) => keepWords(_i.segmentation_smartModelGpu(model));
+  @override
+  String local_deviceGpu(String name) => keepWords(_i.local_deviceGpu(name));
+  @override
+  String local_deviceMemory(String gb) => keepWords(_i.local_deviceMemory(gb));
+  @override
+  String local_deviceFree(String size) => keepWords(_i.local_deviceFree(size));
+  @override
+  String local_testOk(String sec, String device) => keepWords(_i.local_testOk(sec, device));
+  @override
+  String local_testFailed(String error) => keepWords(_i.local_testFailed(error));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {
@@ -2530,7 +2676,6 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
     final inner = await AppLocalizations.delegate.load(locale);
     return locale.languageCode == 'ko' ? KeepWordsLocalizations(inner) : inner;
   }
-
   @override
   bool shouldReload(_Delegate old) => false;
 }

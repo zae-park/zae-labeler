@@ -1190,7 +1190,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them';
 
   @override
   String predict_found(int count) {
@@ -4589,4 +4589,260 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'Go to projects';
+
+  @override
+  String get nav_models => 'Models';
+
+  @override
+  String get hub_title => 'AI models';
+
+  @override
+  String get hub_intro =>
+      'Connect AI that helps you label, then apply it to a project.';
+
+  @override
+  String get hub_connected => 'Connected AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'Looks at images and text and suggests labels. Called from this device with your own API key.';
+
+  @override
+  String get hub_keySet => 'Add key';
+
+  @override
+  String get hub_keyChange => 'Change key';
+
+  @override
+  String get hub_agentTitle => 'PC agent (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Let an agent you already use (Claude Desktop, Cursor and more) look at your data and suggest labels.';
+
+  @override
+  String get hub_agentOpen => 'Connection settings';
+
+  @override
+  String get hub_importTitle => 'Your model\'s predictions';
+
+  @override
+  String get hub_importDesc =>
+      'Bring in results from a model you ran yourself (COCO, YOLO, JSON and more) and check them on the review screen.';
+
+  @override
+  String get hub_pickProject => 'Choose a project';
+
+  @override
+  String get hub_apply => 'Apply to a project';
+
+  @override
+  String get hub_importPredictions => 'Import predictions';
+
+  @override
+  String get hub_unsupportedMode =>
+      'AI auto-labeling isn\'t available for this type yet';
+
+  @override
+  String get hub_noProjects => 'Create a project to apply AI here.';
+
+  @override
+  String get hub_statusReady => 'Ready';
+
+  @override
+  String get hub_statusNeedsKey => 'Needs a key';
+
+  @override
+  String get hub_statusOff => 'Not connected';
+
+  @override
+  String get hub_statusUnsupported => 'Computer only';
+
+  @override
+  String get local_title => 'Open models';
+
+  @override
+  String get local_intro =>
+      'Apache/MIT models that download to this browser. Your files never leave this device.';
+
+  @override
+  String get local_runsHere =>
+      'Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.';
+
+  @override
+  String get local_taskClassify => 'Classify';
+
+  @override
+  String get local_taskDetect => 'Boxes';
+
+  @override
+  String get local_taskCoco => 'Boxes · 80 objects';
+
+  @override
+  String get local_descClassify =>
+      'Classifies images by class name alone, no training.';
+
+  @override
+  String get local_descDetect => 'Finds objects by class name and draws boxes.';
+
+  @override
+  String get local_descCoco =>
+      'Finds 80 common objects (person, car, dog…). Use English class names.';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return 'About $mb MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get local_download => 'Download';
+
+  @override
+  String get local_remove => 'Delete';
+
+  @override
+  String local_downloading(int pct) {
+    return 'Downloading $pct%';
+  }
+
+  @override
+  String get local_ready => 'Downloaded';
+
+  @override
+  String get local_failed => 'Download failed';
+
+  @override
+  String get local_webOnly => 'Available in the web app (Chrome, Edge).';
+
+  @override
+  String get segmentation_toolSmart => 'AI select';
+
+  @override
+  String get segmentation_smartHint =>
+      'Click an object and the AI paints its region. Add more points to refine.';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model · CPU';
+  }
+
+  @override
+  String get segmentation_smartBusy => 'Finding the area…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI select failed: $error';
+  }
+
+  @override
+  String get local_taskSegment => 'Region';
+
+  @override
+  String get local_descSegment =>
+      'For the AI select tool: click an object to get its region.';
+
+  @override
+  String get segmentation_smartAdd => 'Add';
+
+  @override
+  String get segmentation_smartSubtract => 'Subtract';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count points';
+  }
+
+  @override
+  String get segmentation_smartDone => 'Done';
+
+  @override
+  String get segmentation_smartCancel => 'Cancel';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model · GPU';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI select: subtract a part';
+
+  @override
+  String get key_click => 'click';
+
+  @override
+  String get local_gpuTitle => 'GPU acceleration (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      'Faster, but downloads are about 4× larger. Falls back to the CPU if it fails.';
+
+  @override
+  String get local_gpuUnavailable =>
+      'Not supported in this browser; runs on the CPU.';
+
+  @override
+  String get local_gpuPhone => 'Off by default on phones.';
+
+  @override
+  String get local_deviceTitle => 'This device:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '$gb GB memory';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '$size free';
+  }
+
+  @override
+  String get local_fitOk => 'Runs on this device';
+
+  @override
+  String get local_fitHard => 'Hard to run';
+
+  @override
+  String get local_whyNoSpace => 'Not enough storage';
+
+  @override
+  String get local_whyLowSpace => 'Storage is tight';
+
+  @override
+  String get local_whyLowMemory => 'May run out of memory';
+
+  @override
+  String get local_whyPhone => 'Heavy for a phone · try the lighter one';
+
+  @override
+  String get local_whySlowCpu => 'May be slow on the CPU';
+
+  @override
+  String get local_test => 'Test run';
+
+  @override
+  String get local_testRunning => 'Running a test…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'Test passed · ${sec}s · $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'Test failed: $error';
+  }
 }

@@ -2189,7 +2189,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_formats.
   ///
   /// In en, this message translates to:
-  /// **'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them'**
+  /// **'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them'**
   String get predict_formats;
 
   /// No description provided for @predict_found.
@@ -7627,6 +7627,444 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go to projects'**
   String get todo_goProjects;
+
+  /// No description provided for @nav_models.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get nav_models;
+
+  /// No description provided for @hub_title.
+  ///
+  /// In en, this message translates to:
+  /// **'AI models'**
+  String get hub_title;
+
+  /// No description provided for @hub_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect AI that helps you label, then apply it to a project.'**
+  String get hub_intro;
+
+  /// No description provided for @hub_connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected AI'**
+  String get hub_connected;
+
+  /// No description provided for @hub_claudeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude (Anthropic API)'**
+  String get hub_claudeTitle;
+
+  /// No description provided for @hub_claudeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at images and text and suggests labels. Called from this device with your own API key.'**
+  String get hub_claudeDesc;
+
+  /// No description provided for @hub_keySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add key'**
+  String get hub_keySet;
+
+  /// No description provided for @hub_keyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change key'**
+  String get hub_keyChange;
+
+  /// No description provided for @hub_agentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent (MCP)'**
+  String get hub_agentTitle;
+
+  /// No description provided for @hub_agentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Let an agent you already use (Claude Desktop, Cursor and more) look at your data and suggest labels.'**
+  String get hub_agentDesc;
+
+  /// No description provided for @hub_agentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection settings'**
+  String get hub_agentOpen;
+
+  /// No description provided for @hub_importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your model\'s predictions'**
+  String get hub_importTitle;
+
+  /// No description provided for @hub_importDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in results from a model you ran yourself (COCO, YOLO, JSON and more) and check them on the review screen.'**
+  String get hub_importDesc;
+
+  /// No description provided for @hub_pickProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get hub_pickProject;
+
+  /// No description provided for @hub_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to a project'**
+  String get hub_apply;
+
+  /// No description provided for @hub_importPredictions.
+  ///
+  /// In en, this message translates to:
+  /// **'Import predictions'**
+  String get hub_importPredictions;
+
+  /// No description provided for @hub_unsupportedMode.
+  ///
+  /// In en, this message translates to:
+  /// **'AI auto-labeling isn\'t available for this type yet'**
+  String get hub_unsupportedMode;
+
+  /// No description provided for @hub_noProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project to apply AI here.'**
+  String get hub_noProjects;
+
+  /// No description provided for @hub_statusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get hub_statusReady;
+
+  /// No description provided for @hub_statusNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a key'**
+  String get hub_statusNeedsKey;
+
+  /// No description provided for @hub_statusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get hub_statusOff;
+
+  /// No description provided for @hub_statusUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer only'**
+  String get hub_statusUnsupported;
+
+  /// No description provided for @local_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open models'**
+  String get local_title;
+
+  /// No description provided for @local_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Apache/MIT models that download to this browser. Your files never leave this device.'**
+  String get local_intro;
+
+  /// No description provided for @local_runsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.'**
+  String get local_runsHere;
+
+  /// No description provided for @local_taskClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classify'**
+  String get local_taskClassify;
+
+  /// No description provided for @local_taskDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes'**
+  String get local_taskDetect;
+
+  /// No description provided for @local_taskCoco.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes · 80 objects'**
+  String get local_taskCoco;
+
+  /// No description provided for @local_descClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classifies images by class name alone, no training.'**
+  String get local_descClassify;
+
+  /// No description provided for @local_descDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds objects by class name and draws boxes.'**
+  String get local_descDetect;
+
+  /// No description provided for @local_descCoco.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds 80 common objects (person, car, dog…). Use English class names.'**
+  String get local_descCoco;
+
+  /// No description provided for @local_sizeApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'About {mb} MB'**
+  String local_sizeApprox(int mb);
+
+  /// No description provided for @local_size.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB'**
+  String local_size(int mb);
+
+  /// No description provided for @local_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get local_download;
+
+  /// No description provided for @local_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get local_remove;
+
+  /// No description provided for @local_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {pct}%'**
+  String local_downloading(int pct);
+
+  /// No description provided for @local_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get local_ready;
+
+  /// No description provided for @local_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get local_failed;
+
+  /// No description provided for @local_webOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in the web app (Chrome, Edge).'**
+  String get local_webOnly;
+
+  /// No description provided for @segmentation_toolSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select'**
+  String get segmentation_toolSmart;
+
+  /// No description provided for @segmentation_smartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click an object and the AI paints its region. Add more points to refine.'**
+  String get segmentation_smartHint;
+
+  /// No description provided for @segmentation_smartModel.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} · CPU'**
+  String segmentation_smartModel(String model);
+
+  /// No description provided for @segmentation_smartBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the area…'**
+  String get segmentation_smartBusy;
+
+  /// No description provided for @segmentation_smartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select failed: {error}'**
+  String segmentation_smartFailed(String error);
+
+  /// No description provided for @local_taskSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get local_taskSegment;
+
+  /// No description provided for @local_descSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'For the AI select tool: click an object to get its region.'**
+  String get local_descSegment;
+
+  /// No description provided for @segmentation_smartAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get segmentation_smartAdd;
+
+  /// No description provided for @segmentation_smartSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get segmentation_smartSubtract;
+
+  /// No description provided for @segmentation_smartPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points'**
+  String segmentation_smartPoints(int count);
+
+  /// No description provided for @segmentation_smartDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get segmentation_smartDone;
+
+  /// No description provided for @segmentation_smartCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get segmentation_smartCancel;
+
+  /// No description provided for @segmentation_smartModelGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} · GPU'**
+  String segmentation_smartModelGpu(String model);
+
+  /// No description provided for @shortcut_smartSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select: subtract a part'**
+  String get shortcut_smartSubtract;
+
+  /// No description provided for @key_click.
+  ///
+  /// In en, this message translates to:
+  /// **'click'**
+  String get key_click;
+
+  /// No description provided for @local_gpuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GPU acceleration (WebGPU)'**
+  String get local_gpuTitle;
+
+  /// No description provided for @local_gpuDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster, but downloads are about 4× larger. Falls back to the CPU if it fails.'**
+  String get local_gpuDesc;
+
+  /// No description provided for @local_gpuUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not supported in this browser; runs on the CPU.'**
+  String get local_gpuUnavailable;
+
+  /// No description provided for @local_gpuPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default on phones.'**
+  String get local_gpuPhone;
+
+  /// No description provided for @local_deviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This device:'**
+  String get local_deviceTitle;
+
+  /// No description provided for @local_deviceGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'GPU {name}'**
+  String local_deviceGpu(String name);
+
+  /// No description provided for @local_deviceMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'{gb} GB memory'**
+  String local_deviceMemory(String gb);
+
+  /// No description provided for @local_deviceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} free'**
+  String local_deviceFree(String size);
+
+  /// No description provided for @local_fitOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device'**
+  String get local_fitOk;
+
+  /// No description provided for @local_fitHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to run'**
+  String get local_fitHard;
+
+  /// No description provided for @local_whyNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage'**
+  String get local_whyNoSpace;
+
+  /// No description provided for @local_whyLowSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage is tight'**
+  String get local_whyLowSpace;
+
+  /// No description provided for @local_whyLowMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'May run out of memory'**
+  String get local_whyLowMemory;
+
+  /// No description provided for @local_whyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Heavy for a phone · try the lighter one'**
+  String get local_whyPhone;
+
+  /// No description provided for @local_whySlowCpu.
+  ///
+  /// In en, this message translates to:
+  /// **'May be slow on the CPU'**
+  String get local_whySlowCpu;
+
+  /// No description provided for @local_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Test run'**
+  String get local_test;
+
+  /// No description provided for @local_testRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running a test…'**
+  String get local_testRunning;
+
+  /// No description provided for @local_testOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Test passed · {sec}s · {device}'**
+  String local_testOk(String sec, String device);
+
+  /// No description provided for @local_testFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed: {error}'**
+  String local_testFailed(String error);
 }
 
 class _AppLocalizationsDelegate

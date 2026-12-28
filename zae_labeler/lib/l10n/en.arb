@@ -553,7 +553,7 @@
     "data_dropHere": "Drop to add data",
     "data_dropHint": "You can also drag files, a folder or a ZIP here.",
     "predict_import": "Import labels",
-    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
+    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
     "predict_found": "Labels that match your data: {count}",
     "@predict_found": {
         "placeholders": {
@@ -2673,5 +2673,165 @@
     "todo_seeAll": "See all",
     "todo_allClear": "Nothing to check. All clear.",
     "todo_noContinue": "Projects you start labeling will appear here.",
-    "todo_goProjects": "Go to projects"
+    "todo_goProjects": "Go to projects",
+    "nav_models": "Models",
+    "hub_title": "AI models",
+    "hub_intro": "Connect AI that helps you label, then apply it to a project.",
+    "hub_connected": "Connected AI",
+    "hub_claudeTitle": "Claude (Anthropic API)",
+    "hub_claudeDesc": "Looks at images and text and suggests labels. Called from this device with your own API key.",
+    "hub_keySet": "Add key",
+    "hub_keyChange": "Change key",
+    "hub_agentTitle": "PC agent (MCP)",
+    "hub_agentDesc": "Let an agent you already use (Claude Desktop, Cursor and more) look at your data and suggest labels.",
+    "hub_agentOpen": "Connection settings",
+    "hub_importTitle": "Your model's predictions",
+    "hub_importDesc": "Bring in results from a model you ran yourself (COCO, YOLO, JSON and more) and check them on the review screen.",
+    "hub_pickProject": "Choose a project",
+    "hub_apply": "Apply to a project",
+    "hub_importPredictions": "Import predictions",
+    "hub_unsupportedMode": "AI auto-labeling isn't available for this type yet",
+    "hub_noProjects": "Create a project to apply AI here.",
+    "hub_statusReady": "Ready",
+    "hub_statusNeedsKey": "Needs a key",
+    "hub_statusOff": "Not connected",
+    "hub_statusUnsupported": "Computer only",
+    "local_title": "Open models",
+    "local_intro": "Apache/MIT models that download to this browser. Your files never leave this device.",
+    "local_runsHere": "Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.",
+    "local_taskClassify": "Classify",
+    "local_taskDetect": "Boxes",
+    "local_taskCoco": "Boxes · 80 objects",
+    "local_descClassify": "Classifies images by class name alone, no training.",
+    "local_descDetect": "Finds objects by class name and draws boxes.",
+    "local_descCoco": "Finds 80 common objects (person, car, dog…). Use English class names.",
+    "local_sizeApprox": "About {mb} MB",
+    "local_size": "{mb} MB",
+    "local_download": "Download",
+    "local_remove": "Delete",
+    "local_downloading": "Downloading {pct}%",
+    "local_ready": "Downloaded",
+    "local_failed": "Download failed",
+    "local_webOnly": "Available in the web app (Chrome, Edge).",
+    "@local_sizeApprox": {
+        "placeholders": {
+            "mb": {
+                "type": "int"
+            }
+        }
+    },
+    "@local_size": {
+        "placeholders": {
+            "mb": {
+                "type": "int"
+            }
+        }
+    },
+    "@local_downloading": {
+        "placeholders": {
+            "pct": {
+                "type": "int"
+            }
+        }
+    },
+    "segmentation_toolSmart": "AI select",
+    "segmentation_smartHint": "Click an object and the AI paints its region. Add more points to refine.",
+    "segmentation_smartModel": "{model} · CPU",
+    "segmentation_smartBusy": "Finding the area…",
+    "segmentation_smartFailed": "AI select failed: {error}",
+    "local_taskSegment": "Region",
+    "local_descSegment": "For the AI select tool: click an object to get its region.",
+    "@segmentation_smartModel": {
+        "placeholders": {
+            "model": {
+                "type": "String"
+            }
+        }
+    },
+    "@segmentation_smartFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    },
+    "segmentation_smartAdd": "Add",
+    "segmentation_smartSubtract": "Subtract",
+    "segmentation_smartPoints": "{count} points",
+    "segmentation_smartDone": "Done",
+    "segmentation_smartCancel": "Cancel",
+    "segmentation_smartModelGpu": "{model} · GPU",
+    "shortcut_smartSubtract": "AI select: subtract a part",
+    "key_click": "click",
+    "local_gpuTitle": "GPU acceleration (WebGPU)",
+    "local_gpuDesc": "Faster, but downloads are about 4× larger. Falls back to the CPU if it fails.",
+    "local_gpuUnavailable": "Not supported in this browser; runs on the CPU.",
+    "@segmentation_smartPoints": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "@segmentation_smartModelGpu": {
+        "placeholders": {
+            "model": {
+                "type": "String"
+            }
+        }
+    },
+    "local_gpuPhone": "Off by default on phones.",
+    "local_deviceTitle": "This device:",
+    "local_deviceGpu": "GPU {name}",
+    "local_deviceMemory": "{gb} GB memory",
+    "local_deviceFree": "{size} free",
+    "local_fitOk": "Runs on this device",
+    "local_fitHard": "Hard to run",
+    "local_whyNoSpace": "Not enough storage",
+    "local_whyLowSpace": "Storage is tight",
+    "local_whyLowMemory": "May run out of memory",
+    "local_whyPhone": "Heavy for a phone · try the lighter one",
+    "local_whySlowCpu": "May be slow on the CPU",
+    "local_test": "Test run",
+    "local_testRunning": "Running a test…",
+    "local_testOk": "Test passed · {sec}s · {device}",
+    "local_testFailed": "Test failed: {error}",
+    "@local_deviceGpu": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_deviceMemory": {
+        "placeholders": {
+            "gb": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_deviceFree": {
+        "placeholders": {
+            "size": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_testOk": {
+        "placeholders": {
+            "sec": {
+                "type": "String"
+            },
+            "device": {
+                "type": "String"
+            }
+        }
+    },
+    "@local_testFailed": {
+        "placeholders": {
+            "error": {
+                "type": "String"
+            }
+        }
+    }
 }

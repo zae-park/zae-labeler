@@ -1135,7 +1135,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
+      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
 
   @override
   String predict_found(int count) {
@@ -4399,4 +4399,253 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get todo_goProjects => '프로젝트로 가기';
+
+  @override
+  String get nav_models => '모델';
+
+  @override
+  String get hub_title => 'AI 모델';
+
+  @override
+  String get hub_intro => '라벨링을 도와줄 AI를 연결하고 프로젝트에 바로 적용합니다.';
+
+  @override
+  String get hub_connected => '연결한 AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      '이미지와 글을 보고 라벨을 제안합니다. 내 API 키로 이 기기에서 바로 호출합니다.';
+
+  @override
+  String get hub_keySet => '키 입력';
+
+  @override
+  String get hub_keyChange => '키 바꾸기';
+
+  @override
+  String get hub_agentTitle => 'PC 에이전트 (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Claude Desktop·Cursor 등 이미 쓰는 에이전트가 데이터를 보고 라벨을 제안합니다.';
+
+  @override
+  String get hub_agentOpen => '연결 설정';
+
+  @override
+  String get hub_importTitle => '내 모델 예측 가져오기';
+
+  @override
+  String get hub_importDesc =>
+      '직접 돌린 모델의 결과(COCO·YOLO·JSON 등)를 가져와 검수 화면에서 확인합니다.';
+
+  @override
+  String get hub_pickProject => '프로젝트 고르기';
+
+  @override
+  String get hub_apply => '프로젝트에 적용';
+
+  @override
+  String get hub_importPredictions => '예측 가져오기';
+
+  @override
+  String get hub_unsupportedMode => '이 종류는 아직 AI 자동 라벨링을 지원하지 않습니다';
+
+  @override
+  String get hub_noProjects => '프로젝트를 만들면 여기서 AI를 적용할 수 있습니다.';
+
+  @override
+  String get hub_statusReady => '사용 가능';
+
+  @override
+  String get hub_statusNeedsKey => '키 필요';
+
+  @override
+  String get hub_statusOff => '연결 안 됨';
+
+  @override
+  String get hub_statusUnsupported => '컴퓨터에서만';
+
+  @override
+  String get local_title => '오픈 모델';
+
+  @override
+  String get local_intro =>
+      'Apache·MIT 라이선스 모델을 이 브라우저에 받아 씁니다. 파일은 기기 밖으로 나가지 않습니다.';
+
+  @override
+  String get local_runsHere =>
+      '이 기기에서 실행하며 파일을 어디에도 보내지 않습니다. 처음에는 모델을 받느라 시간이 걸립니다.';
+
+  @override
+  String get local_taskClassify => '분류';
+
+  @override
+  String get local_taskDetect => '박스';
+
+  @override
+  String get local_taskCoco => '박스 · 80종';
+
+  @override
+  String get local_descClassify => '학습 없이 클래스 이름만으로 이미지를 분류합니다.';
+
+  @override
+  String get local_descDetect => '클래스 이름으로 물체를 찾아 박스를 칩니다.';
+
+  @override
+  String get local_descCoco =>
+      '흔한 물체 80종(person, car, dog…)을 찾습니다. 클래스 이름을 영어로 맞춰 주세요.';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '약 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => '받기';
+
+  @override
+  String get local_remove => '지우기';
+
+  @override
+  String local_downloading(int pct) {
+    return '받는 중 $pct%';
+  }
+
+  @override
+  String get local_ready => '받음';
+
+  @override
+  String get local_failed => '받지 못함';
+
+  @override
+  String get local_webOnly => '웹 앱(크롬·엣지)에서 쓸 수 있습니다.';
+
+  @override
+  String get segmentation_toolSmart => 'AI 선택';
+
+  @override
+  String get segmentation_smartHint => '물체를 누르면 AI가 영역을 칠합니다. 점을 더 찍어 다듬으세요.';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model · CPU';
+  }
+
+  @override
+  String get segmentation_smartBusy => '영역을 찾는 중…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI 선택 실패: $error';
+  }
+
+  @override
+  String get local_taskSegment => '영역';
+
+  @override
+  String get local_descSegment => '‘AI 선택’ 도구용입니다. 물체를 누르면 영역을 따 줍니다.';
+
+  @override
+  String get segmentation_smartAdd => '더하기';
+
+  @override
+  String get segmentation_smartSubtract => '빼기';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '점 $count개';
+  }
+
+  @override
+  String get segmentation_smartDone => '완료';
+
+  @override
+  String get segmentation_smartCancel => '취소';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model · GPU';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI 선택: 그 부분 빼기';
+
+  @override
+  String get key_click => '클릭';
+
+  @override
+  String get local_gpuTitle => '그래픽카드 가속 (WebGPU)';
+
+  @override
+  String get local_gpuDesc => '더 빠르지만 받는 파일이 약 4배 큽니다. 안 되면 CPU로 돌립니다.';
+
+  @override
+  String get local_gpuUnavailable => '이 브라우저는 지원하지 않아 CPU로 돌립니다.';
+
+  @override
+  String get local_gpuPhone => '휴대폰은 기본으로 꺼 둡니다.';
+
+  @override
+  String get local_deviceTitle => '이 기기:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '메모리 ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '남은 공간 $size';
+  }
+
+  @override
+  String get local_fitOk => '이 기기에서 사용 가능';
+
+  @override
+  String get local_fitHard => '쓰기 어려움';
+
+  @override
+  String get local_whyNoSpace => '저장 공간 부족';
+
+  @override
+  String get local_whyLowSpace => '저장 공간 빠듯';
+
+  @override
+  String get local_whyLowMemory => '메모리 부족 우려';
+
+  @override
+  String get local_whyPhone => '휴대폰엔 무거움 · 가벼운 모델 권장';
+
+  @override
+  String get local_whySlowCpu => 'CPU라 느릴 수 있음';
+
+  @override
+  String get local_test => '시험 실행';
+
+  @override
+  String get local_testRunning => '시험 실행 중…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return '시험 통과 · $sec초 · $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return '시험 실패: $error';
+  }
 }

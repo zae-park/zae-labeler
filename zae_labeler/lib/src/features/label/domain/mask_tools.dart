@@ -8,6 +8,18 @@ import 'dart:collection';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+/// AI 선택에서 누른 점: 이미지 크기 대비 0~1 좌표와 포함(true)·제외(false).
+typedef SmartPoint = ({double x, double y, bool include});
+
+/// 누른 점들이 가리키는 물체 영역을 [gridSize]×[gridSize] 칸으로 돌려줍니다(AI 선택 도구).
+typedef PointSegmenter = Future<Set<(int, int)>> Function(List<SmartPoint> points, int gridSize);
+
+/// n×n 마스크(0/1, 행 우선)를 칸 집합으로.
+Set<(int, int)> cellsOfMask(Uint8List mask, int n) => {
+  for (var i = 0; i < mask.length && i < n * n; i++)
+    if (mask[i] != 0) (i % n, i ~/ n),
+};
+
 /// 마스크 해상도(size×size)로 줄인 이미지. 칸마다 RGB 한 개.
 class GridImage {
   final int size;

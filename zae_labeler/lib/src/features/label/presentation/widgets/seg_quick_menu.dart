@@ -71,6 +71,7 @@ class _SegQuickMenu extends StatelessWidget {
                     toolButton(SegTool.brush, Icons.brush_outlined, l.segmentation_toolBrush),
                     toolButton(SegTool.fill, Icons.format_color_fill_rounded, l.segmentation_toolFill),
                     toolButton(SegTool.edge, Icons.gesture_rounded, l.segmentation_toolEdge),
+                    if (vm.smartAvailable) toolButton(SegTool.smart, Icons.auto_awesome_outlined, l.segmentation_toolSmart),
                   ],
                 ),
                 const Divider(height: 20),

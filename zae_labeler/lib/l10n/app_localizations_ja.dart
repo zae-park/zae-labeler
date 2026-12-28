@@ -1150,7 +1150,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio またはそれらのZIP';
+      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio またはそれらのZIP';
 
   @override
   String predict_found(int count) {
@@ -4423,4 +4423,252 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'プロジェクトへ';
+
+  @override
+  String get nav_models => 'モデル';
+
+  @override
+  String get hub_title => 'AI モデル';
+
+  @override
+  String get hub_intro => 'ラベル付けを手伝う AI をつなぎ、プロジェクトにすぐ使えます。';
+
+  @override
+  String get hub_connected => 'つないだ AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc => '画像やテキストを見てラベルを提案します。自分の API キーでこの端末から直接呼び出します。';
+
+  @override
+  String get hub_keySet => 'キーを入力';
+
+  @override
+  String get hub_keyChange => 'キーを変更';
+
+  @override
+  String get hub_agentTitle => 'PC エージェント (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Claude Desktop や Cursor など、使っているエージェントがデータを見てラベルを提案します。';
+
+  @override
+  String get hub_agentOpen => '接続設定';
+
+  @override
+  String get hub_importTitle => '自分のモデルの予測';
+
+  @override
+  String get hub_importDesc =>
+      '自分で動かしたモデルの結果（COCO・YOLO・JSON など）を取り込み、検収画面で確認します。';
+
+  @override
+  String get hub_pickProject => 'プロジェクトを選ぶ';
+
+  @override
+  String get hub_apply => 'プロジェクトに使う';
+
+  @override
+  String get hub_importPredictions => '予測を取り込む';
+
+  @override
+  String get hub_unsupportedMode => 'この種類はまだ AI 自動ラベル付けに対応していません';
+
+  @override
+  String get hub_noProjects => 'プロジェクトを作るとここで AI を使えます。';
+
+  @override
+  String get hub_statusReady => '利用可能';
+
+  @override
+  String get hub_statusNeedsKey => 'キーが必要';
+
+  @override
+  String get hub_statusOff => '未接続';
+
+  @override
+  String get hub_statusUnsupported => 'パソコンのみ';
+
+  @override
+  String get local_title => 'オープンモデル';
+
+  @override
+  String get local_intro =>
+      'Apache・MIT ライセンスのモデルをこのブラウザに取り込んで使います。ファイルは端末の外に出ません。';
+
+  @override
+  String get local_runsHere =>
+      'この端末で実行し、ファイルはどこにも送りません。初回はモデルのダウンロードに時間がかかります。';
+
+  @override
+  String get local_taskClassify => '分類';
+
+  @override
+  String get local_taskDetect => 'ボックス';
+
+  @override
+  String get local_taskCoco => 'ボックス · 80種';
+
+  @override
+  String get local_descClassify => '学習なしでクラス名だけで画像を分類します。';
+
+  @override
+  String get local_descDetect => 'クラス名で物体を探してボックスを付けます。';
+
+  @override
+  String get local_descCoco =>
+      'よくある物体80種（person, car, dog…）を探します。クラス名は英語にしてください。';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '約 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => 'ダウンロード';
+
+  @override
+  String get local_remove => '削除';
+
+  @override
+  String local_downloading(int pct) {
+    return 'ダウンロード中 $pct%';
+  }
+
+  @override
+  String get local_ready => 'ダウンロード済み';
+
+  @override
+  String get local_failed => 'ダウンロード失敗';
+
+  @override
+  String get local_webOnly => 'Web アプリ（Chrome・Edge）で使えます。';
+
+  @override
+  String get segmentation_toolSmart => 'AI選択';
+
+  @override
+  String get segmentation_smartHint => '物体を押すと AI が領域を塗ります。点を追加して調整します。';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model · CPU';
+  }
+
+  @override
+  String get segmentation_smartBusy => '領域を探しています…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI選択に失敗: $error';
+  }
+
+  @override
+  String get local_taskSegment => '領域';
+
+  @override
+  String get local_descSegment => '「AI 選択」ツール用です。物体を押すと領域を切り出します。';
+
+  @override
+  String get segmentation_smartAdd => '追加';
+
+  @override
+  String get segmentation_smartSubtract => '除外';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '点 $count 個';
+  }
+
+  @override
+  String get segmentation_smartDone => '完了';
+
+  @override
+  String get segmentation_smartCancel => '取り消し';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model · GPU';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI選択: その部分を除外';
+
+  @override
+  String get key_click => 'クリック';
+
+  @override
+  String get local_gpuTitle => 'GPU アクセラレーション (WebGPU)';
+
+  @override
+  String get local_gpuDesc => '高速ですが、ダウンロードが約4倍になります。失敗時は CPU で実行します。';
+
+  @override
+  String get local_gpuUnavailable => 'このブラウザは非対応のため CPU で実行します。';
+
+  @override
+  String get local_gpuPhone => 'スマートフォンでは初期設定でオフです。';
+
+  @override
+  String get local_deviceTitle => 'この端末:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return 'メモリ ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '空き $size';
+  }
+
+  @override
+  String get local_fitOk => 'この端末で使えます';
+
+  @override
+  String get local_fitHard => '使うのは難しい';
+
+  @override
+  String get local_whyNoSpace => '容量不足';
+
+  @override
+  String get local_whyLowSpace => '容量に余裕なし';
+
+  @override
+  String get local_whyLowMemory => 'メモリ不足のおそれ';
+
+  @override
+  String get local_whyPhone => 'スマホには重い · 軽いモデル推奨';
+
+  @override
+  String get local_whySlowCpu => 'CPU では遅いかも';
+
+  @override
+  String get local_test => 'テスト実行';
+
+  @override
+  String get local_testRunning => 'テスト実行中…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'テスト成功 · $sec秒 · $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'テスト失敗: $error';
+  }
 }

@@ -1200,7 +1200,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos';
 
   @override
   String predict_found(int count) {
@@ -4636,4 +4636,261 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'Ir a proyectos';
+
+  @override
+  String get nav_models => 'Modelos';
+
+  @override
+  String get hub_title => 'Modelos de IA';
+
+  @override
+  String get hub_intro =>
+      'Conecta una IA que te ayude a etiquetar y aplícala a un proyecto.';
+
+  @override
+  String get hub_connected => 'IA conectada';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'Mira imágenes y texto y sugiere etiquetas. Se llama desde este dispositivo con tu propia clave de API.';
+
+  @override
+  String get hub_keySet => 'Añadir clave';
+
+  @override
+  String get hub_keyChange => 'Cambiar clave';
+
+  @override
+  String get hub_agentTitle => 'Agente de PC (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Deja que un agente que ya usas (Claude Desktop, Cursor y más) vea tus datos y sugiera etiquetas.';
+
+  @override
+  String get hub_agentOpen => 'Ajustes de conexión';
+
+  @override
+  String get hub_importTitle => 'Predicciones de tu modelo';
+
+  @override
+  String get hub_importDesc =>
+      'Importa resultados de un modelo que ejecutaste (COCO, YOLO, JSON y más) y revísalos en la pantalla de revisión.';
+
+  @override
+  String get hub_pickProject => 'Elegir proyecto';
+
+  @override
+  String get hub_apply => 'Aplicar a un proyecto';
+
+  @override
+  String get hub_importPredictions => 'Importar predicciones';
+
+  @override
+  String get hub_unsupportedMode =>
+      'Este tipo aún no admite etiquetado automático con IA';
+
+  @override
+  String get hub_noProjects => 'Crea un proyecto para aplicar IA aquí.';
+
+  @override
+  String get hub_statusReady => 'Listo';
+
+  @override
+  String get hub_statusNeedsKey => 'Falta la clave';
+
+  @override
+  String get hub_statusOff => 'Sin conectar';
+
+  @override
+  String get hub_statusUnsupported => 'Solo en ordenador';
+
+  @override
+  String get local_title => 'Modelos abiertos';
+
+  @override
+  String get local_intro =>
+      'Modelos Apache/MIT que se descargan en este navegador. Tus archivos no salen del dispositivo.';
+
+  @override
+  String get local_runsHere =>
+      'Se ejecuta en este dispositivo y no envía tus archivos a ningún sitio. La primera vez tarda en descargar el modelo.';
+
+  @override
+  String get local_taskClassify => 'Clasificación';
+
+  @override
+  String get local_taskDetect => 'Cajas';
+
+  @override
+  String get local_taskCoco => 'Cajas · 80 objetos';
+
+  @override
+  String get local_descClassify =>
+      'Clasifica imágenes solo con los nombres de clase, sin entrenar.';
+
+  @override
+  String get local_descDetect =>
+      'Busca objetos por nombre de clase y dibuja cajas.';
+
+  @override
+  String get local_descCoco =>
+      'Busca 80 objetos comunes (person, car, dog…). Usa nombres de clase en inglés.';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return 'Unos $mb MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get local_download => 'Descargar';
+
+  @override
+  String get local_remove => 'Eliminar';
+
+  @override
+  String local_downloading(int pct) {
+    return 'Descargando $pct %';
+  }
+
+  @override
+  String get local_ready => 'Descargado';
+
+  @override
+  String get local_failed => 'Error de descarga';
+
+  @override
+  String get local_webOnly => 'Disponible en la app web (Chrome, Edge).';
+
+  @override
+  String get segmentation_toolSmart => 'Selección IA';
+
+  @override
+  String get segmentation_smartHint =>
+      'Toca un objeto y la IA pinta su región. Añade puntos para afinarla.';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model · CPU';
+  }
+
+  @override
+  String get segmentation_smartBusy => 'Buscando el área…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'Falló la selección IA: $error';
+  }
+
+  @override
+  String get local_taskSegment => 'Región';
+
+  @override
+  String get local_descSegment =>
+      'Para la herramienta Selección IA: toca un objeto para obtener su región.';
+
+  @override
+  String get segmentation_smartAdd => 'Añadir';
+
+  @override
+  String get segmentation_smartSubtract => 'Quitar';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count puntos';
+  }
+
+  @override
+  String get segmentation_smartDone => 'Listo';
+
+  @override
+  String get segmentation_smartCancel => 'Cancelar';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model · GPU';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'Selección IA: quitar una parte';
+
+  @override
+  String get key_click => 'clic';
+
+  @override
+  String get local_gpuTitle => 'Aceleración por GPU (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      'Más rápido, pero las descargas son unas 4 veces mayores. Si falla, usa la CPU.';
+
+  @override
+  String get local_gpuUnavailable =>
+      'Este navegador no es compatible; se usa la CPU.';
+
+  @override
+  String get local_gpuPhone => 'Desactivado por defecto en teléfonos.';
+
+  @override
+  String get local_deviceTitle => 'Este dispositivo:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '$gb GB de memoria';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '$size libres';
+  }
+
+  @override
+  String get local_fitOk => 'Funciona en este dispositivo';
+
+  @override
+  String get local_fitHard => 'Difícil de usar';
+
+  @override
+  String get local_whyNoSpace => 'Sin espacio suficiente';
+
+  @override
+  String get local_whyLowSpace => 'Espacio justo';
+
+  @override
+  String get local_whyLowMemory => 'Puede faltar memoria';
+
+  @override
+  String get local_whyPhone => 'Pesado para un teléfono · prueba el ligero';
+
+  @override
+  String get local_whySlowCpu => 'Puede ir lento en CPU';
+
+  @override
+  String get local_test => 'Probar';
+
+  @override
+  String get local_testRunning => 'Probando…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'Prueba superada · $sec s · $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'La prueba falló: $error';
+  }
 }

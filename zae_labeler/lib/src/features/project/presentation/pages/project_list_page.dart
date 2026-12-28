@@ -12,6 +12,7 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../onboarding/onboarding.dart';
+import '../../../autolabel/autolabel.dart' show ModelHubView;
 import '../../../agent/agent.dart';
 import '../../../auth/auth.dart';
 import '../../../settings/settings.dart';
@@ -41,7 +42,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   final _search = TextEditingController();
   ProjectSort _sort = ProjectSort.original;
 
-  /// 지금 보는 탭(프로젝트·할 일·활동)
+  /// 지금 보는 탭(프로젝트·모델)
   _HomeTab _tab = _HomeTab.projects;
 
   List<AppRailDestination> _destinations(BuildContext context) {
@@ -53,6 +54,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         selectedIcon: Icons.folder_copy_rounded,
         label: l.projectList_title,
       ),
+      AppRailDestination(key: const Key('rail-models'), icon: Icons.auto_awesome_outlined, selectedIcon: Icons.auto_awesome, label: l.nav_models),
     ];
   }
 
@@ -143,6 +145,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           Flexible(
             child: Text(switch (_tab) {
               _HomeTab.projects => l.projectList_title,
+              _HomeTab.models => l.hub_title,
             }, overflow: TextOverflow.ellipsis),
           ),
         ],
@@ -197,7 +200,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       appBar: _appBar(context),
       // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
       // 좁은 화면: 사이드 메뉴 대신 아래 탭 막대
-      bottomNavigationBar: _hasRail(context) || _destinations(context).length < 2
+      bottomNavigationBar: _hasRail(context) || false
           ? null
           : NavigationBar(
               height: 64,
@@ -311,8 +314,8 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     );
   }
 
-  /// 프로젝트 외 탭 본문(지금은 없음)
-  Widget _otherTab(AsyncValue<List<Project>> projects) => const SizedBox.shrink();
+  /// 프로젝트 외 탭 본문
+  Widget _otherTab(AsyncValue<List<Project>> projects) => ModelHubView(projects: projects.value ?? const []);
 
   Widget _withRail(BuildContext context, Widget body) {
     if (!_hasRail(context)) return body;
@@ -395,7 +398,7 @@ class _EmptyState extends StatelessWidget {
 enum _ListAction { import, join, agent }
 
 /// 좁은 화면의 더보기 메뉴: 가져오기·초대로 참여·에이전트 연결·새로고침 (정렬은 목록 머리말에)
-enum _HomeTab { projects }
+enum _HomeTab { projects, models }
 
 class _OverflowMenu extends StatelessWidget {
   /// 없으면 메뉴에 넣지 않음(앱바에 아이콘이 있는 폭)

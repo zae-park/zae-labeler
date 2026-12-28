@@ -1193,7 +1193,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio या इनका ZIP';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio या इनका ZIP';
 
   @override
   String predict_found(int count) {
@@ -4592,4 +4592,261 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get todo_goProjects => 'प्रोजेक्ट पर जाएँ';
+
+  @override
+  String get nav_models => 'मॉडल';
+
+  @override
+  String get hub_title => 'AI मॉडल';
+
+  @override
+  String get hub_intro =>
+      'लेबलिंग में मदद करने वाला AI जोड़ें और उसे प्रोजेक्ट पर लागू करें।';
+
+  @override
+  String get hub_connected => 'जुड़ा हुआ AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'इमेज और टेक्स्ट देखकर लेबल सुझाता है। आपकी API कुंजी से इसी डिवाइस से सीधे चलता है।';
+
+  @override
+  String get hub_keySet => 'कुंजी जोड़ें';
+
+  @override
+  String get hub_keyChange => 'कुंजी बदलें';
+
+  @override
+  String get hub_agentTitle => 'PC एजेंट (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'आप जो एजेंट पहले से इस्तेमाल करते हैं (Claude Desktop, Cursor आदि) वह डेटा देखकर लेबल सुझाए।';
+
+  @override
+  String get hub_agentOpen => 'कनेक्शन सेटिंग';
+
+  @override
+  String get hub_importTitle => 'अपने मॉडल की भविष्यवाणियाँ';
+
+  @override
+  String get hub_importDesc =>
+      'खुद चलाए मॉडल के नतीजे (COCO, YOLO, JSON आदि) लाएँ और समीक्षा स्क्रीन पर जाँचें।';
+
+  @override
+  String get hub_pickProject => 'प्रोजेक्ट चुनें';
+
+  @override
+  String get hub_apply => 'प्रोजेक्ट पर लागू करें';
+
+  @override
+  String get hub_importPredictions => 'भविष्यवाणियाँ लाएँ';
+
+  @override
+  String get hub_unsupportedMode =>
+      'इस प्रकार के लिए अभी AI ऑटो-लेबलिंग उपलब्ध नहीं है';
+
+  @override
+  String get hub_noProjects => 'प्रोजेक्ट बनाएँ, फिर यहाँ AI लागू करें।';
+
+  @override
+  String get hub_statusReady => 'तैयार';
+
+  @override
+  String get hub_statusNeedsKey => 'कुंजी चाहिए';
+
+  @override
+  String get hub_statusOff => 'जुड़ा नहीं';
+
+  @override
+  String get hub_statusUnsupported => 'केवल कंप्यूटर पर';
+
+  @override
+  String get local_title => 'ओपन मॉडल';
+
+  @override
+  String get local_intro =>
+      'Apache/MIT मॉडल जो इसी ब्राउज़र में डाउनलोड होते हैं। आपकी फ़ाइलें डिवाइस से बाहर नहीं जातीं।';
+
+  @override
+  String get local_runsHere =>
+      'यह इसी डिवाइस पर चलता है और आपकी फ़ाइलें कहीं नहीं भेजता। पहली बार मॉडल डाउनलोड होने में समय लगता है।';
+
+  @override
+  String get local_taskClassify => 'वर्गीकरण';
+
+  @override
+  String get local_taskDetect => 'बॉक्स';
+
+  @override
+  String get local_taskCoco => 'बॉक्स · 80 वस्तुएँ';
+
+  @override
+  String get local_descClassify =>
+      'बिना ट्रेनिंग, सिर्फ़ क्लास नामों से इमेज वर्गीकृत करता है।';
+
+  @override
+  String get local_descDetect =>
+      'क्लास नामों से वस्तुएँ ढूँढकर बॉक्स बनाता है।';
+
+  @override
+  String get local_descCoco =>
+      '80 आम वस्तुएँ (person, car, dog…) ढूँढता है। क्लास नाम अंग्रेज़ी में रखें।';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return 'लगभग $mb MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get local_download => 'डाउनलोड';
+
+  @override
+  String get local_remove => 'हटाएँ';
+
+  @override
+  String local_downloading(int pct) {
+    return 'डाउनलोड हो रहा है $pct%';
+  }
+
+  @override
+  String get local_ready => 'डाउनलोड हुआ';
+
+  @override
+  String get local_failed => 'डाउनलोड नहीं हुआ';
+
+  @override
+  String get local_webOnly => 'वेब ऐप (Chrome, Edge) में उपलब्ध।';
+
+  @override
+  String get segmentation_toolSmart => 'AI चयन';
+
+  @override
+  String get segmentation_smartHint =>
+      'वस्तु पर टैप करें, AI उसका क्षेत्र रंग देगा। सुधारने के लिए और बिंदु जोड़ें।';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model · CPU';
+  }
+
+  @override
+  String get segmentation_smartBusy => 'क्षेत्र ढूँढ रहे हैं…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI चयन विफल: $error';
+  }
+
+  @override
+  String get local_taskSegment => 'क्षेत्र';
+
+  @override
+  String get local_descSegment =>
+      'AI चयन टूल के लिए: वस्तु पर टैप करें, क्षेत्र मिल जाएगा।';
+
+  @override
+  String get segmentation_smartAdd => 'जोड़ें';
+
+  @override
+  String get segmentation_smartSubtract => 'घटाएँ';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count बिंदु';
+  }
+
+  @override
+  String get segmentation_smartDone => 'पूरा';
+
+  @override
+  String get segmentation_smartCancel => 'रद्द करें';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model · GPU';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI चयन: हिस्सा घटाएँ';
+
+  @override
+  String get key_click => 'क्लिक';
+
+  @override
+  String get local_gpuTitle => 'GPU त्वरण (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      'तेज़, पर डाउनलोड लगभग 4 गुना बड़ा। विफल होने पर CPU पर चलता है।';
+
+  @override
+  String get local_gpuUnavailable =>
+      'यह ब्राउज़र समर्थित नहीं; CPU पर चलता है।';
+
+  @override
+  String get local_gpuPhone => 'फ़ोन पर डिफ़ॉल्ट रूप से बंद।';
+
+  @override
+  String get local_deviceTitle => 'यह डिवाइस:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '$gb GB मेमोरी';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '$size खाली';
+  }
+
+  @override
+  String get local_fitOk => 'इस डिवाइस पर चलेगा';
+
+  @override
+  String get local_fitHard => 'चलाना मुश्किल';
+
+  @override
+  String get local_whyNoSpace => 'स्टोरेज कम है';
+
+  @override
+  String get local_whyLowSpace => 'स्टोरेज तंग है';
+
+  @override
+  String get local_whyLowMemory => 'मेमोरी कम पड़ सकती है';
+
+  @override
+  String get local_whyPhone => 'फ़ोन के लिए भारी · हल्का मॉडल आज़माएँ';
+
+  @override
+  String get local_whySlowCpu => 'CPU पर धीमा हो सकता है';
+
+  @override
+  String get local_test => 'टेस्ट रन';
+
+  @override
+  String get local_testRunning => 'टेस्ट चल रहा है…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'टेस्ट पास · $sec सेकंड · $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'टेस्ट विफल: $error';
+  }
 }

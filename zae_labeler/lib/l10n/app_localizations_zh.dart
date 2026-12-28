@@ -1133,7 +1133,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 或它们的 ZIP';
+      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 或它们的 ZIP';
 
   @override
   String predict_found(int count) {
@@ -4334,4 +4334,247 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get todo_goProjects => '前往项目';
+
+  @override
+  String get nav_models => '模型';
+
+  @override
+  String get hub_title => 'AI 模型';
+
+  @override
+  String get hub_intro => '连接帮助标注的 AI，并直接应用到项目。';
+
+  @override
+  String get hub_connected => '已连接的 AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc => '查看图片和文本并建议标注。使用你自己的 API 密钥从本设备直接调用。';
+
+  @override
+  String get hub_keySet => '输入密钥';
+
+  @override
+  String get hub_keyChange => '更换密钥';
+
+  @override
+  String get hub_agentTitle => 'PC 智能体 (MCP)';
+
+  @override
+  String get hub_agentDesc => '让你已在用的智能体（Claude Desktop、Cursor 等）查看数据并建议标注。';
+
+  @override
+  String get hub_agentOpen => '连接设置';
+
+  @override
+  String get hub_importTitle => '导入自己模型的预测';
+
+  @override
+  String get hub_importDesc => '导入自己运行的模型结果（COCO、YOLO、JSON 等），在审核页面查看。';
+
+  @override
+  String get hub_pickProject => '选择项目';
+
+  @override
+  String get hub_apply => '应用到项目';
+
+  @override
+  String get hub_importPredictions => '导入预测';
+
+  @override
+  String get hub_unsupportedMode => '此类型暂不支持 AI 自动标注';
+
+  @override
+  String get hub_noProjects => '创建项目后即可在此应用 AI。';
+
+  @override
+  String get hub_statusReady => '可用';
+
+  @override
+  String get hub_statusNeedsKey => '需要密钥';
+
+  @override
+  String get hub_statusOff => '未连接';
+
+  @override
+  String get hub_statusUnsupported => '仅限电脑';
+
+  @override
+  String get local_title => '开源模型';
+
+  @override
+  String get local_intro => 'Apache·MIT 许可的模型，下载到此浏览器使用。文件不会离开本设备。';
+
+  @override
+  String get local_runsHere => '在本设备上运行，文件不会发送到任何地方。首次运行需要时间下载模型。';
+
+  @override
+  String get local_taskClassify => '分类';
+
+  @override
+  String get local_taskDetect => '边框';
+
+  @override
+  String get local_taskCoco => '边框 · 80 类';
+
+  @override
+  String get local_descClassify => '无需训练，仅凭类别名称分类图像。';
+
+  @override
+  String get local_descDetect => '按类别名称查找物体并画框。';
+
+  @override
+  String get local_descCoco => '查找 80 类常见物体（person, car, dog…）。类别名称请用英文。';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '约 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => '下载';
+
+  @override
+  String get local_remove => '删除';
+
+  @override
+  String local_downloading(int pct) {
+    return '下载中 $pct%';
+  }
+
+  @override
+  String get local_ready => '已下载';
+
+  @override
+  String get local_failed => '下载失败';
+
+  @override
+  String get local_webOnly => '可在网页版（Chrome、Edge）中使用。';
+
+  @override
+  String get segmentation_toolSmart => 'AI 选择';
+
+  @override
+  String get segmentation_smartHint => '点击物体，AI 会涂出区域。添加更多点来微调。';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model · CPU';
+  }
+
+  @override
+  String get segmentation_smartBusy => '正在查找区域…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI 选择失败：$error';
+  }
+
+  @override
+  String get local_taskSegment => '区域';
+
+  @override
+  String get local_descSegment => '用于“AI 选择”工具：点击物体即可取出区域。';
+
+  @override
+  String get segmentation_smartAdd => '添加';
+
+  @override
+  String get segmentation_smartSubtract => '排除';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count 个点';
+  }
+
+  @override
+  String get segmentation_smartDone => '完成';
+
+  @override
+  String get segmentation_smartCancel => '取消';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model · GPU';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI 选择：排除该部分';
+
+  @override
+  String get key_click => '点击';
+
+  @override
+  String get local_gpuTitle => 'GPU 加速 (WebGPU)';
+
+  @override
+  String get local_gpuDesc => '更快，但下载约大 4 倍。失败时改用 CPU。';
+
+  @override
+  String get local_gpuUnavailable => '此浏览器不支持，改用 CPU 运行。';
+
+  @override
+  String get local_gpuPhone => '手机上默认关闭。';
+
+  @override
+  String get local_deviceTitle => '本设备：';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '内存 ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '剩余 $size';
+  }
+
+  @override
+  String get local_fitOk => '可在本设备运行';
+
+  @override
+  String get local_fitHard => '难以运行';
+
+  @override
+  String get local_whyNoSpace => '存储空间不足';
+
+  @override
+  String get local_whyLowSpace => '存储空间紧张';
+
+  @override
+  String get local_whyLowMemory => '内存可能不足';
+
+  @override
+  String get local_whyPhone => '对手机较重 · 建议轻量模型';
+
+  @override
+  String get local_whySlowCpu => 'CPU 上可能较慢';
+
+  @override
+  String get local_test => '试运行';
+
+  @override
+  String get local_testRunning => '正在试运行…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return '测试通过 · $sec 秒 · $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return '测试失败：$error';
+  }
 }
