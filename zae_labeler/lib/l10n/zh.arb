@@ -1231,5 +1231,15 @@
     "projectTile_members": "{count} 位成员",
     "nav_agent": "PC 连接",
     "projectList_newMenu": "更多添加方式",
-    "projectList_createNew": "新建"
+    "projectList_createNew": "新建",
+    "nav_todo": "待办",
+    "nav_activity": "动态",
+    "todo_attention": "需要处理",
+    "todo_continue": "继续上次的工作",
+    "todo_conflicts": "{count} 处标注冲突",
+    "todo_warnings": "{count} 项有警告",
+    "todo_setup": "完成协作设置",
+    "todo_empty": "目前没有待办事项。",
+    "todo_emptyHint": "开始标注的项目会显示在这里，方便继续工作。",
+    "activityFeed_hint": "所有项目的最近工作"
 }

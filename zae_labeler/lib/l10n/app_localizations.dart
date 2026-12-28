@@ -7501,6 +7501,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create new'**
   String get projectList_createNew;
+
+  /// No description provided for @nav_todo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get nav_todo;
+
+  /// No description provided for @nav_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get nav_activity;
+
+  /// No description provided for @todo_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get todo_attention;
+
+  /// No description provided for @todo_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up where you left off'**
+  String get todo_continue;
+
+  /// No description provided for @todo_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} label conflicts'**
+  String todo_conflicts(int count);
+
+  /// No description provided for @todo_warnings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items with warnings'**
+  String todo_warnings(int count);
+
+  /// No description provided for @todo_setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up collaboration'**
+  String get todo_setup;
+
+  /// No description provided for @todo_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do right now.'**
+  String get todo_empty;
+
+  /// No description provided for @todo_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start labeling a project and it will show up here so you can pick it up again.'**
+  String get todo_emptyHint;
+
+  /// No description provided for @activityFeed_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent work across all projects'**
+  String get activityFeed_hint;
 }
 
 class _AppLocalizationsDelegate

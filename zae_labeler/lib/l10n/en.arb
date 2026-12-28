@@ -2631,5 +2631,29 @@
     },
     "nav_agent": "PC agent",
     "projectList_newMenu": "More ways to add a project",
-    "projectList_createNew": "Create new"
+    "projectList_createNew": "Create new",
+    "nav_todo": "To do",
+    "nav_activity": "Activity",
+    "todo_attention": "Needs attention",
+    "todo_continue": "Pick up where you left off",
+    "todo_conflicts": "{count} label conflicts",
+    "@todo_conflicts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "todo_warnings": "{count} items with warnings",
+    "@todo_warnings": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "todo_setup": "Finish setting up collaboration",
+    "todo_empty": "Nothing to do right now.",
+    "todo_emptyHint": "Start labeling a project and it will show up here so you can pick it up again.",
+    "activityFeed_hint": "Recent work across all projects"
 }

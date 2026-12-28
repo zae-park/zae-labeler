@@ -1231,5 +1231,15 @@
     "projectTile_members": "{count} miembros",
     "nav_agent": "Agente PC",
     "projectList_newMenu": "Más formas de añadir",
-    "projectList_createNew": "Crear nuevo"
+    "projectList_createNew": "Crear nuevo",
+    "nav_todo": "Pendientes",
+    "nav_activity": "Actividad",
+    "todo_attention": "Requiere atención",
+    "todo_continue": "Continuar donde lo dejaste",
+    "todo_conflicts": "{count} conflictos de etiquetas",
+    "todo_warnings": "{count} elementos con advertencias",
+    "todo_setup": "Termina de configurar la colaboración",
+    "todo_empty": "No hay nada pendiente.",
+    "todo_emptyHint": "Los proyectos que empieces a etiquetar aparecerán aquí para continuar.",
+    "activityFeed_hint": "Trabajo reciente en todos los proyectos"
 }

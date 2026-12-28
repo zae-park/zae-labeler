@@ -4354,4 +4354,38 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectList_createNew => '新規作成';
+
+  @override
+  String get nav_todo => 'やること';
+
+  @override
+  String get nav_activity => 'アクティビティ';
+
+  @override
+  String get todo_attention => '確認が必要';
+
+  @override
+  String get todo_continue => '続きから';
+
+  @override
+  String todo_conflicts(int count) {
+    return 'ラベルの食い違い $count件';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '警告 $count件';
+  }
+
+  @override
+  String get todo_setup => '共同作業の設定を完了';
+
+  @override
+  String get todo_empty => '今やることはありません。';
+
+  @override
+  String get todo_emptyHint => 'ラベル付けを始めたプロジェクトがここに集まり、続きから作業できます。';
+
+  @override
+  String get activityFeed_hint => 'すべてのプロジェクトの最近の作業';
 }

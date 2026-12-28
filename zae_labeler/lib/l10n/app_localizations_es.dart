@@ -4565,4 +4565,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectList_createNew => 'Crear nuevo';
+
+  @override
+  String get nav_todo => 'Pendientes';
+
+  @override
+  String get nav_activity => 'Actividad';
+
+  @override
+  String get todo_attention => 'Requiere atención';
+
+  @override
+  String get todo_continue => 'Continuar donde lo dejaste';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count conflictos de etiquetas';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count elementos con advertencias';
+  }
+
+  @override
+  String get todo_setup => 'Termina de configurar la colaboración';
+
+  @override
+  String get todo_empty => 'No hay nada pendiente.';
+
+  @override
+  String get todo_emptyHint =>
+      'Los proyectos que empieces a etiquetar aparecerán aquí para continuar.';
+
+  @override
+  String get activityFeed_hint => 'Trabajo reciente en todos los proyectos';
 }

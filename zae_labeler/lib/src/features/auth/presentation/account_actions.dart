@@ -284,39 +284,58 @@ class AccountMenuButton extends ConsumerWidget {
 int _adminCount(WidgetRef ref, bool isAdmin) =>
     isAdmin ? (ref.watch(featureRequestsProvider).value?.length ?? 0) + (ref.watch(feedbackListProvider).value?.where((e) => e.isNew).length ?? 0) : 0;
 
+/// 사이드 메뉴(좁은 화면은 아래 탭 막대)의 탭 하나.
+class AppRailDestination {
+  final Key key;
+  final IconData icon;
+  final IconData selectedIcon;
+  final String label;
+
+  /// 처리할 일 수(0이면 배지 없음)
+  final int badge;
+  const AppRailDestination({required this.key, required this.icon, required this.selectedIcon, required this.label, this.badge = 0});
+}
+
 /// 넓은 화면 왼쪽 사이드 메뉴.
-/// 위: 주요 화면(프로젝트). 아래: 가이드·의견(·운영자)을 작게. 마이페이지·설정은 계정 메뉴(프로필 사진)에.
-/// 지금 화면은 프로젝트 목록뿐이라 프로젝트가 늘 골라져 있고, 나머지는 눌러서 엽니다.
+/// 위: 주요 탭(프로젝트·할 일·활동). 아래: PC 연결·가이드·의견(·운영자)을 작게. 마이페이지·설정은 계정 메뉴(프로필 사진)에.
 class AppSideRail extends ConsumerWidget {
+  /// 위쪽 주요 탭(프로젝트·할 일·활동 등)
+  final List<AppRailDestination> destinations;
+  final int selectedIndex;
+  final ValueChanged<int> onSelect;
   final VoidCallback onShowHelp;
 
   /// 아래쪽 맨 위에 붙는 앱 전체 도구(예: PC 에이전트 연결)
   final List<Widget> tools;
-  const AppSideRail({super.key, required this.onShowHelp, this.tools = const []});
+  const AppSideRail({
+    super.key,
+    required this.destinations,
+    required this.selectedIndex,
+    required this.onSelect,
+    required this.onShowHelp,
+    this.tools = const [],
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final isAdmin = ref.watch(isAdminProvider);
     final count = _adminCount(ref, isAdmin);
-    final main = <(Key, IconData, IconData, String, VoidCallback?)>[
-      (const Key('rail-projects'), Icons.folder_copy_outlined, Icons.folder_copy_rounded, l.projectList_title, null),
-    ];
     return Semantics(
       label: l.nav_label,
       container: true,
       child: NavigationRail(
-        selectedIndex: 0,
+        selectedIndex: selectedIndex,
         labelType: NavigationRailLabelType.all,
         groupAlignment: -1,
         minWidth: 76,
-        onDestinationSelected: (i) => main[i].$5?.call(),
+        onDestinationSelected: onSelect,
         destinations: [
-          for (final (key, icon, selected, label, _) in main)
+          for (final d in destinations)
             NavigationRailDestination(
-              icon: Icon(icon),
-              selectedIcon: Icon(selected),
-              label: Text(label, key: key, textAlign: TextAlign.center),
+              icon: Badge(isLabelVisible: d.badge > 0, label: Text('${d.badge}'), child: Icon(d.icon)),
+              selectedIcon: Badge(isLabelVisible: d.badge > 0, label: Text('${d.badge}'), child: Icon(d.selectedIcon)),
+              label: Text(d.label, key: d.key, textAlign: TextAlign.center),
             ),
         ],
         trailingAtBottom: true,

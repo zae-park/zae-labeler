@@ -4330,4 +4330,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get projectList_createNew => '새로 만들기';
+
+  @override
+  String get nav_todo => '할 일';
+
+  @override
+  String get nav_activity => '활동';
+
+  @override
+  String get todo_attention => '확인할 일';
+
+  @override
+  String get todo_continue => '이어서 하기';
+
+  @override
+  String todo_conflicts(int count) {
+    return '라벨 충돌 $count건';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '경고 표시 $count개';
+  }
+
+  @override
+  String get todo_setup => '공동 작업 설정 마무리';
+
+  @override
+  String get todo_empty => '지금 할 일이 없습니다.';
+
+  @override
+  String get todo_emptyHint => '라벨링을 시작한 프로젝트가 여기에 모여, 이어서 작업할 수 있습니다.';
+
+  @override
+  String get activityFeed_hint => '모든 프로젝트의 최근 작업';
 }

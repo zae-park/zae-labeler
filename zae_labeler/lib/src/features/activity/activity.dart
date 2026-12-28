@@ -7,3 +7,4 @@ export 'application/activity_providers.dart'
     show ActivityRecording, ActivityRecordingWidget, activityActorProvider, activityLogProvider, projectActorNamesProvider, projectLastActivityProvider;
 export 'presentation/activity_page.dart' show ActivitySummaryCard, openActivityPage;
 export 'presentation/activity_widgets.dart' show actorLabel, relativeTime;
+export 'presentation/activity_feed_view.dart' show ActivityFeedView;

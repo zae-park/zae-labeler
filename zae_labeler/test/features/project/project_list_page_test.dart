@@ -42,13 +42,14 @@ void main() {
   late InMemoryStorageHelper storage;
   late FakeAuth auth;
 
-  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900), bool drive = false}) async {
+  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900), bool drive = false, void Function(InMemoryStorageHelper)? seed}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'has_seen_onboarding': true});
     final prefs = await SharedPreferences.getInstance();
     storage = InMemoryStorageHelper()..projects = [...projects];
+    seed?.call(storage);
     auth = fakeAuth ?? FakeAuth();
     await tester.pumpWidget(
       ProviderScope(
@@ -170,7 +171,7 @@ void main() {
   testWidgets('휴대폰 폭: 제목이 보이고 가져오기 등은 더보기 메뉴로(정렬은 머리말에만), 빈 화면에는 떠 있는 버튼 없음', (tester) async {
     await pump(tester, size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsNothing);
-    expect(find.text('Projects'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Projects')), findsOneWidget);
     expect(find.byIcon(Icons.refresh_rounded), findsNothing);
 
     await pump(tester, projects: [_p('p1', 'B'), _p('p2', 'A')], size: const Size(390, 844));
@@ -390,5 +391,33 @@ void main() {
     await tester.tap(find.byKey(const Key('project-new-create')));
     await tester.pumpAndSettle();
     expect(find.byType(ConfigureProjectPage), findsOneWidget);
+  });
+
+  testWidgets('탭: 할 일(이어서 하기)·활동, 넓은 화면은 사이드 메뉴 / 좁은 화면은 아래 탭 막대', (tester) async {
+    await pump(
+      tester,
+      projects: [_p('p1', 'Started'), _p('p2', 'Fresh')],
+      seed: (s) => s.seed('p1', [SingleClassificationLabelModel(dataId: 'p1-d0', label: 'a', labeledAt: DateTime(2026))]),
+    );
+    await tester.tap(find.byKey(const Key('rail-todo')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('todo-continue-p1')), findsOneWidget, reason: '시작했지만 끝나지 않은 프로젝트');
+    expect(find.byKey(const Key('todo-continue-p2')), findsNothing, reason: '시작 전은 이어서 하기에 없음');
+    expect(find.byType(ProjectTile), findsNothing);
+
+    await tester.tap(find.byKey(const Key('rail-activity')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('activity-feed-empty')), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('rail-projects')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ProjectTile), findsNWidgets(2));
+
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
+    expect(find.byType(NavigationRail), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('nav-todo')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('todo-empty')), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsNothing, reason: '새 프로젝트 버튼은 프로젝트 탭에만');
   });
 }

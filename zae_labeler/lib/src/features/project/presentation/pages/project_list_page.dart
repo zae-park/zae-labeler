@@ -21,6 +21,7 @@ import '../../domain/project_search.dart';
 import '../../application/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
+import 'todo_view.dart';
 import 'my_page.dart';
 
 enum ProjectSort { original, name }
@@ -39,6 +40,29 @@ class ProjectListPage extends ConsumerStatefulWidget {
 class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   final _search = TextEditingController();
   ProjectSort _sort = ProjectSort.original;
+
+  /// 지금 보는 탭(프로젝트·할 일·활동)
+  _HomeTab _tab = _HomeTab.projects;
+
+  List<AppRailDestination> _destinations(BuildContext context) {
+    final l = context.l10n;
+    return [
+      AppRailDestination(
+        key: const Key('rail-projects'),
+        icon: Icons.folder_copy_outlined,
+        selectedIcon: Icons.folder_copy_rounded,
+        label: l.projectList_title,
+      ),
+      AppRailDestination(
+        key: const Key('rail-todo'),
+        icon: Icons.task_alt_outlined,
+        selectedIcon: Icons.task_alt_rounded,
+        label: l.nav_todo,
+        badge: ref.watch(todoCountProvider),
+      ),
+      AppRailDestination(key: const Key('rail-activity'), icon: Icons.history_rounded, selectedIcon: Icons.history_toggle_off_rounded, label: l.nav_activity),
+    ];
+  }
 
   @override
   void dispose() {
@@ -124,7 +148,13 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         children: [
           const _AppMark(),
           const SizedBox(width: 10),
-          Flexible(child: Text(l.projectList_title, overflow: TextOverflow.ellipsis)),
+          Flexible(
+            child: Text(switch (_tab) {
+              _HomeTab.projects => l.projectList_title,
+              _HomeTab.todo => l.nav_todo,
+              _HomeTab.activity => l.nav_activity,
+            }, overflow: TextOverflow.ellipsis),
+          ),
         ],
       ),
       actions: [
@@ -133,7 +163,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         // PC 에이전트: 넓은 화면은 사이드 메뉴에, 중간 폭은 아이콘, 좁은 화면은 더보기에
         if (!_hasRail(context) && !compact) const AgentConnectButton(),
         // 새 프로젝트 버튼이 머리말에 없는 폭(떠 있는 버튼)은 가져오기·참여를 더보기로
-        if (MediaQuery.sizeOf(context).width < _ListHeader.splitMinWidth)
+        if (_tab == _HomeTab.projects && MediaQuery.sizeOf(context).width < _ListHeader.splitMinWidth)
           _OverflowMenu(onAgent: compact ? () => showAgentConnectDialog(context) : null, onImport: _importProject, onJoin: () => showJoinDialog(context, ref)),
         AccountMenuButton(
           onOpenSettings: _openSettings,
@@ -176,98 +206,130 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     return Scaffold(
       appBar: _appBar(context),
       // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
-      floatingActionButton: (projects.value?.isEmpty ?? true) || MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth
+      // 좁은 화면: 사이드 메뉴 대신 아래 탭 막대
+      bottomNavigationBar: _hasRail(context)
+          ? null
+          : NavigationBar(
+              height: 64,
+              selectedIndex: _tab.index,
+              onDestinationSelected: (i) => setState(() => _tab = _HomeTab.values[i]),
+              destinations: [
+                for (final d in _destinations(context))
+                  NavigationDestination(
+                    key: ValueKey('nav-${(d.key as ValueKey<String>).value.substring(5)}'),
+                    icon: Badge(isLabelVisible: d.badge > 0, label: Text('${d.badge}'), child: Icon(d.icon)),
+                    selectedIcon: Icon(d.selectedIcon),
+                    label: d.label,
+                  ),
+              ],
+            ),
+      floatingActionButton: _tab != _HomeTab.projects || (projects.value?.isEmpty ?? true) || MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth
           ? null
           : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
       body: _withRail(
         context,
-        projects.when(
-          data: (all) {
-            if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
-            final list = _visible(all);
-            return RefreshIndicator(
-              onRefresh: _refresh,
-              child: LayoutBuilder(
-                builder: (context, constraints) {
-                  final wide = constraints.maxWidth >= 760;
-                  final split = MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth;
-                  final header = _ListHeader(
-                    projects: all,
-                    search: _search,
-                    onSearch: () => setState(() {}),
-                    sort: _sort,
-                    onSort: (s) => setState(() => _sort = s),
-                    onCreate: split ? _createProject : null,
-                    onImport: _importProject,
-                    onJoin: () => showJoinDialog(context, ref),
-                  );
-                  final noMatch = Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 48),
-                    child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
-                  );
-                  const padding = EdgeInsets.fromLTRB(16, 4, 16, 96);
-                  if (!wide) {
-                    return ListView.separated(
-                      padding: padding,
-                      itemCount: list.length + 1,
-                      separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
-                      itemBuilder: (_, i) => i == 0 ? (list.isEmpty ? Column(children: [header, noMatch]) : header) : _tile(list[i - 1]),
-                    );
-                  }
-                  // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
-                  final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
-                  final cells = <Widget>[for (final e in list) _tile(e), if (_search.text.trim().isEmpty) _NewProjectCard(onTap: _createProject)];
-                  final rows = (cells.length / columns).ceil();
-                  return ListView.separated(
-                    padding: padding,
-                    itemCount: rows + 1,
-                    separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
-                    itemBuilder: (_, r) {
-                      if (r == 0) return list.isEmpty ? Column(children: [header, noMatch]) : header;
-                      final row = r - 1;
-                      return IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (var c = 0; c < columns; c++) ...[
-                              if (c > 0) const SizedBox(width: 12),
-                              Expanded(child: row * columns + c < cells.length ? cells[row * columns + c] : const SizedBox.shrink()),
-                            ],
-                          ],
-                        ),
-                      );
-                    },
+        _tab != _HomeTab.projects
+            ? _otherTab(projects)
+            : projects.when(
+                data: (all) {
+                  if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
+                  final list = _visible(all);
+                  return RefreshIndicator(
+                    onRefresh: _refresh,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final wide = constraints.maxWidth >= 760;
+                        final split = MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth;
+                        final header = _ListHeader(
+                          projects: all,
+                          search: _search,
+                          onSearch: () => setState(() {}),
+                          sort: _sort,
+                          onSort: (s) => setState(() => _sort = s),
+                          onCreate: split ? _createProject : null,
+                          onImport: _importProject,
+                          onJoin: () => showJoinDialog(context, ref),
+                        );
+                        final noMatch = Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 48),
+                          child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
+                        );
+                        const padding = EdgeInsets.fromLTRB(16, 4, 16, 96);
+                        if (!wide) {
+                          return ListView.separated(
+                            padding: padding,
+                            itemCount: list.length + 1,
+                            separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
+                            itemBuilder: (_, i) => i == 0 ? (list.isEmpty ? Column(children: [header, noMatch]) : header) : _tile(list[i - 1]),
+                          );
+                        }
+                        // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
+                        final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
+                        final cells = <Widget>[for (final e in list) _tile(e), if (_search.text.trim().isEmpty) _NewProjectCard(onTap: _createProject)];
+                        final rows = (cells.length / columns).ceil();
+                        return ListView.separated(
+                          padding: padding,
+                          itemCount: rows + 1,
+                          separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
+                          itemBuilder: (_, r) {
+                            if (r == 0) return list.isEmpty ? Column(children: [header, noMatch]) : header;
+                            final row = r - 1;
+                            return IntrinsicHeight(
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  for (var c = 0; c < columns; c++) ...[
+                                    if (c > 0) const SizedBox(width: 12),
+                                    Expanded(child: row * columns + c < cells.length ? cells[row * columns + c] : const SizedBox.shrink()),
+                                  ],
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      },
+                    ),
                   );
                 },
-              ),
-            );
-          },
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (e, _) => Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
-                const SizedBox(height: 12),
-                FilledButton.icon(
-                  onPressed: () => ref.read(projectListProvider.notifier).reload(),
-                  icon: const Icon(Icons.refresh_rounded),
-                  label: Text(l.common_retry),
+                loading: () => const Center(child: CircularProgressIndicator()),
+                error: (e, _) => Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
+                      const SizedBox(height: 12),
+                      FilledButton.icon(
+                        onPressed: () => ref.read(projectListProvider.notifier).reload(),
+                        icon: const Icon(Icons.refresh_rounded),
+                        label: Text(l.common_retry),
+                      ),
+                    ],
+                  ),
                 ),
-              ],
-            ),
-          ),
-        ),
+              ),
       ),
     );
   }
+
+  /// 할 일·활동 탭 본문
+  Widget _otherTab(AsyncValue<List<Project>> projects) => switch (projects) {
+    AsyncValue(:final value?) => _tab == _HomeTab.todo ? TodoView(projects: value) : ActivityFeedView(projects: value),
+    AsyncError(:final error) => Center(child: Text(context.l10n.projectList_loadFailed('$error'))),
+    _ => const Center(child: CircularProgressIndicator()),
+  };
 
   Widget _withRail(BuildContext context, Widget body) {
     if (!_hasRail(context)) return body;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppSideRail(onShowHelp: _showOnboarding, tools: const [AgentRailItem()]),
+        AppSideRail(
+          destinations: _destinations(context),
+          selectedIndex: _tab.index,
+          onSelect: (i) => setState(() => _tab = _HomeTab.values[i]),
+          onShowHelp: _showOnboarding,
+          tools: const [AgentRailItem()],
+        ),
         const VerticalDivider(width: 1),
         Expanded(child: body),
       ],
@@ -337,6 +399,8 @@ class _EmptyState extends StatelessWidget {
 enum _ListAction { import, join, agent }
 
 /// 좁은 화면의 더보기 메뉴: 가져오기·초대로 참여·에이전트 연결·새로고침 (정렬은 목록 머리말에)
+enum _HomeTab { projects, todo, activity }
+
 class _OverflowMenu extends StatelessWidget {
   /// 없으면 메뉴에 넣지 않음(앱바에 아이콘이 있는 폭)
   final VoidCallback? onAgent;

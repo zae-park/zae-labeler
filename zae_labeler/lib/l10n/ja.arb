@@ -1231,5 +1231,15 @@
     "projectTile_members": "メンバー {count}人",
     "nav_agent": "PC 連携",
     "projectList_newMenu": "ほかの追加方法",
-    "projectList_createNew": "新規作成"
+    "projectList_createNew": "新規作成",
+    "nav_todo": "やること",
+    "nav_activity": "アクティビティ",
+    "todo_attention": "確認が必要",
+    "todo_continue": "続きから",
+    "todo_conflicts": "ラベルの食い違い {count}件",
+    "todo_warnings": "警告 {count}件",
+    "todo_setup": "共同作業の設定を完了",
+    "todo_empty": "今やることはありません。",
+    "todo_emptyHint": "ラベル付けを始めたプロジェクトがここに集まり、続きから作業できます。",
+    "activityFeed_hint": "すべてのプロジェクトの最近の作業"
 }

@@ -4519,4 +4519,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectList_createNew => 'Create new';
+
+  @override
+  String get nav_todo => 'To do';
+
+  @override
+  String get nav_activity => 'Activity';
+
+  @override
+  String get todo_attention => 'Needs attention';
+
+  @override
+  String get todo_continue => 'Pick up where you left off';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count label conflicts';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count items with warnings';
+  }
+
+  @override
+  String get todo_setup => 'Finish setting up collaboration';
+
+  @override
+  String get todo_empty => 'Nothing to do right now.';
+
+  @override
+  String get todo_emptyHint =>
+      'Start labeling a project and it will show up here so you can pick it up again.';
+
+  @override
+  String get activityFeed_hint => 'Recent work across all projects';
 }

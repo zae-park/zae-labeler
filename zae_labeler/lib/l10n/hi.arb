@@ -1231,5 +1231,15 @@
     "projectTile_members": "{count} सदस्य",
     "nav_agent": "PC एजेंट",
     "projectList_newMenu": "प्रोजेक्ट जोड़ने के और तरीके",
-    "projectList_createNew": "नया बनाएँ"
+    "projectList_createNew": "नया बनाएँ",
+    "nav_todo": "करने को",
+    "nav_activity": "गतिविधि",
+    "todo_attention": "ध्यान दें",
+    "todo_continue": "जहाँ छोड़ा था वहीं से",
+    "todo_conflicts": "{count} लेबल टकराव",
+    "todo_warnings": "{count} आइटम पर चेतावनी",
+    "todo_setup": "सहयोग सेटअप पूरा करें",
+    "todo_empty": "अभी करने को कुछ नहीं है।",
+    "todo_emptyHint": "जिन प्रोजेक्ट पर आपने लेबलिंग शुरू की है, वे यहाँ दिखेंगे ताकि आप आगे जारी रख सकें।",
+    "activityFeed_hint": "सभी प्रोजेक्ट का हाल का काम"
 }

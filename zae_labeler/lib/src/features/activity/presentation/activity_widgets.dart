@@ -195,7 +195,10 @@ class ActivityTile extends StatelessWidget {
   final ActivityEvent event;
   final VoidCallback? onTap;
 
-  const ActivityTile({super.key, required this.event, this.onTap});
+  /// 여러 프로젝트를 모아 볼 때(활동 탭) 앞에 붙일 프로젝트 이름
+  final String? projectName;
+
+  const ActivityTile({super.key, required this.event, this.onTap, this.projectName});
 
   @override
   Widget build(BuildContext context) {
@@ -212,7 +215,11 @@ class ActivityTile extends StatelessWidget {
         child: Icon(eventIcon(event.type), size: 18, color: theme.colorScheme.onSecondaryContainer),
       ),
       title: Text(eventText(l, event), maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text('${actorLabel(l, event.actor)} · $time$detail', maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(
+        '${projectName == null ? '' : '$projectName · '}${actorLabel(l, event.actor)} · $time$detail',
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
       trailing: onTap == null ? null : const Icon(Icons.chevron_right_rounded, size: 18),
     );
   }

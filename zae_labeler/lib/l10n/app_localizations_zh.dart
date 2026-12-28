@@ -4265,4 +4265,38 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get projectList_createNew => '新建';
+
+  @override
+  String get nav_todo => '待办';
+
+  @override
+  String get nav_activity => '动态';
+
+  @override
+  String get todo_attention => '需要处理';
+
+  @override
+  String get todo_continue => '继续上次的工作';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count 处标注冲突';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count 项有警告';
+  }
+
+  @override
+  String get todo_setup => '完成协作设置';
+
+  @override
+  String get todo_empty => '目前没有待办事项。';
+
+  @override
+  String get todo_emptyHint => '开始标注的项目会显示在这里，方便继续工作。';
+
+  @override
+  String get activityFeed_hint => '所有项目的最近工作';
 }
