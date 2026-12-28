@@ -4536,4 +4536,104 @@ class AppLocalizationsEs extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '$count filas tienen otro número de celdas';
   }
+
+  @override
+  String get nav_guide => 'Guía';
+
+  @override
+  String get nav_feedback => 'Opinión';
+
+  @override
+  String get nav_admin => 'Operador';
+
+  @override
+  String get nav_label => 'Menú principal';
+
+  @override
+  String get projectTile_notStarted => 'Sin empezar';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count miembros';
+  }
+
+  @override
+  String get nav_agent => 'Agente PC';
+
+  @override
+  String get projectList_newMenu => 'Más formas de añadir';
+
+  @override
+  String get projectList_createNew => 'Crear nuevo';
+
+  @override
+  String get nav_todo => 'Pendientes';
+
+  @override
+  String get nav_activity => 'Actividad';
+
+  @override
+  String get todo_attention => 'Requiere atención';
+
+  @override
+  String get todo_continue => 'Continuar donde lo dejaste';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count conflictos de etiquetas';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count elementos con advertencias';
+  }
+
+  @override
+  String get todo_setup => 'Termina de configurar la colaboración';
+
+  @override
+  String get todo_empty => 'No hay nada pendiente.';
+
+  @override
+  String get todo_emptyHint =>
+      'Los proyectos que empieces a etiquetar aparecerán aquí para continuar.';
+
+  @override
+  String get activityFeed_hint => 'Trabajo reciente en todos los proyectos';
+
+  @override
+  String get todo_statToday => 'Hechos hoy';
+
+  @override
+  String get todo_statActive => 'En curso';
+
+  @override
+  String get todo_statAttention => 'Por revisar';
+
+  @override
+  String get todo_statOverall => 'Progreso total';
+
+  @override
+  String todo_remaining(int count) {
+    return 'Quedan $count';
+  }
+
+  @override
+  String get todo_resume => 'Continuar';
+
+  @override
+  String get todo_recent => 'Actividad reciente';
+
+  @override
+  String get todo_seeAll => 'Ver todo';
+
+  @override
+  String get todo_allClear => 'Nada que revisar.';
+
+  @override
+  String get todo_noContinue =>
+      'Aquí aparecerán los proyectos que empieces a etiquetar.';
+
+  @override
+  String get todo_goProjects => 'Ir a proyectos';
 }

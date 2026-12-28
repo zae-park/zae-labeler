@@ -119,6 +119,7 @@ class ProjectTile extends ConsumerWidget {
     final started = summary != null && summary.complete + summary.warning > 0;
 
     return _HoverCard(
+      accent: project.mode.accentFor(theme.brightness),
       onTap: () => _openLabelingPage(context, ref),
       onMenu: (at) => _showActions(context, ref, at: at),
       child: Padding(
@@ -149,7 +150,7 @@ class ProjectTile extends ConsumerWidget {
                         children: [
                           Text(
                             project.mode.label(l),
-                            style: muted?.copyWith(color: theme.colorScheme.primary, fontWeight: FontWeight.w600),
+                            style: muted?.copyWith(color: project.mode.accentFor(theme.brightness), fontWeight: FontWeight.w600),
                           ),
                           Text('·', style: muted),
                           Text('${l.projectTile_dataCount(project.dataInfos.length)} · ${l.projectTile_classCount(project.classes.length)}', style: muted),
@@ -232,13 +233,15 @@ class ProjectTile extends ConsumerWidget {
                   children: [
                     Expanded(child: _ProgressBar(summary: summary)),
                     const SizedBox(width: 10),
-                    SizedBox(
-                      width: 40,
-                      child: Text(
-                        percent == null ? '–' : '$percent%',
-                        textAlign: TextAlign.end,
-                        style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-                      ),
+                    ConstrainedBox(
+                      constraints: const BoxConstraints(minWidth: 40),
+                      child: summary != null && summary.total > 0 && !started
+                          ? Text(l.projectTile_notStarted, key: const Key('project-not-started'), textAlign: TextAlign.end, style: muted)
+                          : Text(
+                              percent == null ? '–' : '$percent%',
+                              textAlign: TextAlign.end,
+                              style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                            ),
                     ),
                   ],
                 ),
@@ -252,6 +255,10 @@ class ProjectTile extends ConsumerWidget {
                         children: [
                           Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
                           _LastActivity(projectId: project.id, style: muted),
+                          if (shared != null && shared.roles.length > 1) ...[
+                            const SizedBox(height: 6),
+                            _MemberStack(names: [for (final uid in shared.roles.keys) shared.names[uid] ?? shared.emails[uid] ?? '?']),
+                          ],
                         ],
                       ),
                     ),
@@ -492,10 +499,13 @@ class _ActionSheetState extends State<_ActionSheet> {
 class _HoverCard extends StatefulWidget {
   final VoidCallback onTap;
 
+  /// 카드 위쪽 가는 띠 색(라벨링 종류)
+  final Color accent;
+
   /// 길게 누르기·오른쪽 클릭(누른 위치)
   final ValueChanged<Offset> onMenu;
   final Widget child;
-  const _HoverCard({required this.onTap, required this.onMenu, required this.child});
+  const _HoverCard({required this.accent, required this.onTap, required this.onMenu, required this.child});
 
   @override
   State<_HoverCard> createState() => _HoverCardState();
@@ -516,7 +526,17 @@ class _HoverCardState extends State<_HoverCard> {
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 160),
         curve: Curves.easeOut,
-        transform: Matrix4.translationValues(0, _hover ? -2 : 0, 0),
+        transform: Matrix4.translationValues(0, _hover ? -3 : 0, 0),
+        clipBehavior: Clip.antiAlias,
+        foregroundDecoration: BoxDecoration(
+          borderRadius: radius,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: const [0, 0.012, 0.012],
+            colors: [widget.accent, widget.accent, widget.accent.withValues(alpha: 0)],
+          ),
+        ),
         decoration: BoxDecoration(
           color: light ? scheme.surfaceContainerLowest : scheme.surfaceContainer,
           borderRadius: radius,
@@ -542,6 +562,57 @@ class _HoverCardState extends State<_HoverCard> {
               },
               child: widget.child,
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 공동 작업 멤버를 겹친 작은 동그라미로(최대 4명 + 나머지 수).
+class _MemberStack extends StatelessWidget {
+  final List<String> names;
+  const _MemberStack({required this.names});
+
+  static const _max = 4;
+  static const _size = 22.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final shown = names.take(_max).toList();
+    final extra = names.length - shown.length;
+    final count = shown.length + (extra > 0 ? 1 : 0);
+    Widget dot(String text, Color bg, Color fg) => Container(
+      width: _size,
+      height: _size,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: bg,
+        shape: BoxShape.circle,
+        border: Border.all(color: theme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainer, width: 2),
+      ),
+      child: Text(
+        text,
+        style: theme.textTheme.labelSmall?.copyWith(fontSize: 9.5, fontWeight: FontWeight.w600, color: fg),
+      ),
+    );
+    String initial(String n) => n.trim().isEmpty ? '?' : n.trim().characters.first.toUpperCase();
+    return Tooltip(
+      message: names.join(', '),
+      child: Semantics(
+        label: context.l10n.projectTile_members(names.length),
+        child: SizedBox(
+          key: const Key('project-members'),
+          height: _size,
+          width: _size + (count - 1) * (_size - 6),
+          child: Stack(
+            children: [
+              for (var i = 0; i < shown.length; i++)
+                Positioned(left: i * (_size - 6), child: dot(initial(shown[i]), scheme.secondaryContainer, scheme.onSecondaryContainer)),
+              if (extra > 0) Positioned(left: shown.length * (_size - 6), child: dot('+$extra', scheme.surfaceContainerHighest, scheme.onSurfaceVariant)),
+            ],
           ),
         ),
       ),

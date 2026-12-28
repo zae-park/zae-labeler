@@ -4325,4 +4325,102 @@ class AppLocalizationsJa extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return 'セル数が異なる行が $count 行あります';
   }
+
+  @override
+  String get nav_guide => 'ガイド';
+
+  @override
+  String get nav_feedback => 'ご意見';
+
+  @override
+  String get nav_admin => '運営';
+
+  @override
+  String get nav_label => 'メインメニュー';
+
+  @override
+  String get projectTile_notStarted => '未着手';
+
+  @override
+  String projectTile_members(int count) {
+    return 'メンバー $count人';
+  }
+
+  @override
+  String get nav_agent => 'PC 連携';
+
+  @override
+  String get projectList_newMenu => 'ほかの追加方法';
+
+  @override
+  String get projectList_createNew => '新規作成';
+
+  @override
+  String get nav_todo => 'やること';
+
+  @override
+  String get nav_activity => 'アクティビティ';
+
+  @override
+  String get todo_attention => '確認が必要';
+
+  @override
+  String get todo_continue => '続きから';
+
+  @override
+  String todo_conflicts(int count) {
+    return 'ラベルの食い違い $count件';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '警告 $count件';
+  }
+
+  @override
+  String get todo_setup => '共同作業の設定を完了';
+
+  @override
+  String get todo_empty => '今やることはありません。';
+
+  @override
+  String get todo_emptyHint => 'ラベル付けを始めたプロジェクトがここに集まり、続きから作業できます。';
+
+  @override
+  String get activityFeed_hint => 'すべてのプロジェクトの最近の作業';
+
+  @override
+  String get todo_statToday => '今日の完了';
+
+  @override
+  String get todo_statActive => '進行中';
+
+  @override
+  String get todo_statAttention => '確認事項';
+
+  @override
+  String get todo_statOverall => '全体の進捗';
+
+  @override
+  String todo_remaining(int count) {
+    return '残り $count件';
+  }
+
+  @override
+  String get todo_resume => '続ける';
+
+  @override
+  String get todo_recent => '最近のアクティビティ';
+
+  @override
+  String get todo_seeAll => 'すべて見る';
+
+  @override
+  String get todo_allClear => '確認事項はありません。';
+
+  @override
+  String get todo_noContinue => 'ラベル付けを始めたプロジェクトがここに表示されます。';
+
+  @override
+  String get todo_goProjects => 'プロジェクトへ';
 }

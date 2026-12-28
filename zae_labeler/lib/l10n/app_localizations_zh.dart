@@ -4236,4 +4236,102 @@ class AppLocalizationsZh extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '有 $count 行的单元格数量不同';
   }
+
+  @override
+  String get nav_guide => '指南';
+
+  @override
+  String get nav_feedback => '反馈';
+
+  @override
+  String get nav_admin => '运营';
+
+  @override
+  String get nav_label => '主菜单';
+
+  @override
+  String get projectTile_notStarted => '未开始';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count 位成员';
+  }
+
+  @override
+  String get nav_agent => 'PC 连接';
+
+  @override
+  String get projectList_newMenu => '更多添加方式';
+
+  @override
+  String get projectList_createNew => '新建';
+
+  @override
+  String get nav_todo => '待办';
+
+  @override
+  String get nav_activity => '动态';
+
+  @override
+  String get todo_attention => '需要处理';
+
+  @override
+  String get todo_continue => '继续上次的工作';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count 处标注冲突';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count 项有警告';
+  }
+
+  @override
+  String get todo_setup => '完成协作设置';
+
+  @override
+  String get todo_empty => '目前没有待办事项。';
+
+  @override
+  String get todo_emptyHint => '开始标注的项目会显示在这里，方便继续工作。';
+
+  @override
+  String get activityFeed_hint => '所有项目的最近工作';
+
+  @override
+  String get todo_statToday => '今日完成';
+
+  @override
+  String get todo_statActive => '进行中';
+
+  @override
+  String get todo_statAttention => '待处理';
+
+  @override
+  String get todo_statOverall => '总体进度';
+
+  @override
+  String todo_remaining(int count) {
+    return '剩余 $count 项';
+  }
+
+  @override
+  String get todo_resume => '继续标注';
+
+  @override
+  String get todo_recent => '最近动态';
+
+  @override
+  String get todo_seeAll => '查看全部';
+
+  @override
+  String get todo_allClear => '没有需要处理的事项。';
+
+  @override
+  String get todo_noContinue => '开始标注的项目会显示在这里。';
+
+  @override
+  String get todo_goProjects => '前往项目';
 }

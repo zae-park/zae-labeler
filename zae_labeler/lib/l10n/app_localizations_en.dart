@@ -4490,4 +4490,103 @@ class AppLocalizationsEn extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '$count rows have a different number of cells';
   }
+
+  @override
+  String get nav_guide => 'Guide';
+
+  @override
+  String get nav_feedback => 'Feedback';
+
+  @override
+  String get nav_admin => 'Operator';
+
+  @override
+  String get nav_label => 'Main menu';
+
+  @override
+  String get projectTile_notStarted => 'Not started';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count members';
+  }
+
+  @override
+  String get nav_agent => 'PC agent';
+
+  @override
+  String get projectList_newMenu => 'More ways to add a project';
+
+  @override
+  String get projectList_createNew => 'Create new';
+
+  @override
+  String get nav_todo => 'To do';
+
+  @override
+  String get nav_activity => 'Activity';
+
+  @override
+  String get todo_attention => 'Needs attention';
+
+  @override
+  String get todo_continue => 'Pick up where you left off';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count label conflicts';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count items with warnings';
+  }
+
+  @override
+  String get todo_setup => 'Finish setting up collaboration';
+
+  @override
+  String get todo_empty => 'Nothing to do right now.';
+
+  @override
+  String get todo_emptyHint =>
+      'Start labeling a project and it will show up here so you can pick it up again.';
+
+  @override
+  String get activityFeed_hint => 'Recent work across all projects';
+
+  @override
+  String get todo_statToday => 'Done today';
+
+  @override
+  String get todo_statActive => 'In progress';
+
+  @override
+  String get todo_statAttention => 'To check';
+
+  @override
+  String get todo_statOverall => 'Overall';
+
+  @override
+  String todo_remaining(int count) {
+    return '$count left';
+  }
+
+  @override
+  String get todo_resume => 'Continue';
+
+  @override
+  String get todo_recent => 'Recent activity';
+
+  @override
+  String get todo_seeAll => 'See all';
+
+  @override
+  String get todo_allClear => 'Nothing to check. All clear.';
+
+  @override
+  String get todo_noContinue => 'Projects you start labeling will appear here.';
+
+  @override
+  String get todo_goProjects => 'Go to projects';
 }

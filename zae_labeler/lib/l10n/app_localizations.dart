@@ -7447,6 +7447,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} rows have a different number of cells'**
   String timeSpan_formatRagged(int count);
+
+  /// No description provided for @nav_guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get nav_guide;
+
+  /// No description provided for @nav_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get nav_feedback;
+
+  /// No description provided for @nav_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator'**
+  String get nav_admin;
+
+  /// No description provided for @nav_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Main menu'**
+  String get nav_label;
+
+  /// No description provided for @projectTile_notStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get projectTile_notStarted;
+
+  /// No description provided for @projectTile_members.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String projectTile_members(int count);
+
+  /// No description provided for @nav_agent.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent'**
+  String get nav_agent;
+
+  /// No description provided for @projectList_newMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More ways to add a project'**
+  String get projectList_newMenu;
+
+  /// No description provided for @projectList_createNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new'**
+  String get projectList_createNew;
+
+  /// No description provided for @nav_todo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get nav_todo;
+
+  /// No description provided for @nav_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get nav_activity;
+
+  /// No description provided for @todo_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get todo_attention;
+
+  /// No description provided for @todo_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up where you left off'**
+  String get todo_continue;
+
+  /// No description provided for @todo_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} label conflicts'**
+  String todo_conflicts(int count);
+
+  /// No description provided for @todo_warnings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items with warnings'**
+  String todo_warnings(int count);
+
+  /// No description provided for @todo_setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up collaboration'**
+  String get todo_setup;
+
+  /// No description provided for @todo_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do right now.'**
+  String get todo_empty;
+
+  /// No description provided for @todo_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start labeling a project and it will show up here so you can pick it up again.'**
+  String get todo_emptyHint;
+
+  /// No description provided for @activityFeed_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent work across all projects'**
+  String get activityFeed_hint;
+
+  /// No description provided for @todo_statToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Done today'**
+  String get todo_statToday;
+
+  /// No description provided for @todo_statActive.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get todo_statActive;
+
+  /// No description provided for @todo_statAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'To check'**
+  String get todo_statAttention;
+
+  /// No description provided for @todo_statOverall.
+  ///
+  /// In en, this message translates to:
+  /// **'Overall'**
+  String get todo_statOverall;
+
+  /// No description provided for @todo_remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String todo_remaining(int count);
+
+  /// No description provided for @todo_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get todo_resume;
+
+  /// No description provided for @todo_recent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get todo_recent;
+
+  /// No description provided for @todo_seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get todo_seeAll;
+
+  /// No description provided for @todo_allClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check. All clear.'**
+  String get todo_allClear;
+
+  /// No description provided for @todo_noContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects you start labeling will appear here.'**
+  String get todo_noContinue;
+
+  /// No description provided for @todo_goProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to projects'**
+  String get todo_goProjects;
 }
 
 class _AppLocalizationsDelegate

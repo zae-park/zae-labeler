@@ -4301,4 +4301,102 @@ class AppLocalizationsKo extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '칸 수가 다른 줄이 $count개 있습니다';
   }
+
+  @override
+  String get nav_guide => '가이드';
+
+  @override
+  String get nav_feedback => '의견';
+
+  @override
+  String get nav_admin => '운영자';
+
+  @override
+  String get nav_label => '주 메뉴';
+
+  @override
+  String get projectTile_notStarted => '시작 전';
+
+  @override
+  String projectTile_members(int count) {
+    return '멤버 $count명';
+  }
+
+  @override
+  String get nav_agent => 'PC 연결';
+
+  @override
+  String get projectList_newMenu => '프로젝트 추가 방법 더 보기';
+
+  @override
+  String get projectList_createNew => '새로 만들기';
+
+  @override
+  String get nav_todo => '할 일';
+
+  @override
+  String get nav_activity => '활동';
+
+  @override
+  String get todo_attention => '확인할 일';
+
+  @override
+  String get todo_continue => '이어서 하기';
+
+  @override
+  String todo_conflicts(int count) {
+    return '라벨 충돌 $count건';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '경고 표시 $count개';
+  }
+
+  @override
+  String get todo_setup => '공동 작업 설정 마무리';
+
+  @override
+  String get todo_empty => '지금 할 일이 없습니다.';
+
+  @override
+  String get todo_emptyHint => '라벨링을 시작한 프로젝트가 여기에 모여, 이어서 작업할 수 있습니다.';
+
+  @override
+  String get activityFeed_hint => '모든 프로젝트의 최근 작업';
+
+  @override
+  String get todo_statToday => '오늘 완료';
+
+  @override
+  String get todo_statActive => '진행 중';
+
+  @override
+  String get todo_statAttention => '확인할 일';
+
+  @override
+  String get todo_statOverall => '전체 진행률';
+
+  @override
+  String todo_remaining(int count) {
+    return '남은 항목 $count개';
+  }
+
+  @override
+  String get todo_resume => '이어서 라벨링';
+
+  @override
+  String get todo_recent => '최근 활동';
+
+  @override
+  String get todo_seeAll => '전체 보기';
+
+  @override
+  String get todo_allClear => '확인할 일이 없습니다.';
+
+  @override
+  String get todo_noContinue => '라벨링을 시작한 프로젝트가 여기에 나타납니다.';
+
+  @override
+  String get todo_goProjects => '프로젝트로 가기';
 }

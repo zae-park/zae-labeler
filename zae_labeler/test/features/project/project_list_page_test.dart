@@ -42,13 +42,14 @@ void main() {
   late InMemoryStorageHelper storage;
   late FakeAuth auth;
 
-  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900), bool drive = false}) async {
+  Future<void> pump(WidgetTester tester, {List<Project> projects = const [], FakeAuth? fakeAuth, Size size = const Size(1400, 900), bool drive = false, void Function(InMemoryStorageHelper)? seed}) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'has_seen_onboarding': true});
     final prefs = await SharedPreferences.getInstance();
     storage = InMemoryStorageHelper()..projects = [...projects];
+    seed?.call(storage);
     auth = fakeAuth ?? FakeAuth();
     await tester.pumpWidget(
       ProviderScope(
@@ -170,7 +171,7 @@ void main() {
   testWidgets('휴대폰 폭: 제목이 보이고 가져오기 등은 더보기 메뉴로(정렬은 머리말에만), 빈 화면에는 떠 있는 버튼 없음', (tester) async {
     await pump(tester, size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsNothing);
-    expect(find.text('Projects'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AppBar), matching: find.text('Projects')), findsOneWidget);
     expect(find.byIcon(Icons.refresh_rounded), findsNothing);
 
     await pump(tester, projects: [_p('p1', 'B'), _p('p2', 'A')], size: const Size(390, 844));
@@ -303,6 +304,7 @@ void main() {
     await tester.tap(find.byTooltip('Account'));
     await tester.pumpAndSettle();
     expect(find.text('Not signed in'), findsOneWidget);
+    expect(find.byKey(const Key('account-settings')), findsOneWidget, reason: '로그인 전에도 설정은 계정 메뉴에');
     await tester.tapAt(const Offset(5, 500)); // 메뉴 닫기
     await tester.pumpAndSettle();
 
@@ -323,6 +325,8 @@ void main() {
     await pump(tester, projects: [_p('p1', 'A')], fakeAuth: FakeAuth(FakeUser()));
     await tester.tap(find.byTooltip('Account'));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('account-my-page')), findsOneWidget, reason: '마이페이지·설정·로그아웃은 계정 메뉴에');
+    expect(find.byKey(const Key('account-feedback')), findsNothing, reason: '넓은 화면: 의견은 사이드 메뉴에');
     await tester.tap(find.text('Sign out'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Sign out'));
@@ -331,8 +335,90 @@ void main() {
 
     await tester.tap(find.byTooltip('Account'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.byKey(const Key('account-settings')));
     await tester.pumpAndSettle();
     expect(find.byType(SettingsPage), findsOneWidget);
+  });
+
+  testWidgets('사이드 메뉴: 넓은 화면에만, 가이드·의견을 연다 / 좁은 화면은 계정 메뉴에', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')]);
+    expect(find.byType(NavigationRail), findsOneWidget);
+    for (final k in ['rail-projects', 'rail-guide', 'rail-feedback']) {
+      expect(find.byKey(Key(k)), findsOneWidget, reason: k);
+    }
+    expect(find.byKey(const Key('rail-admin')), findsNothing, reason: '운영자만');
+    expect(find.byKey(const Key('rail-my-page')), findsNothing, reason: '마이페이지는 계정 메뉴에');
+    await tester.tap(find.byKey(const Key('rail-guide')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget, reason: '시작 안내');
+    await tester.tapAt(const Offset(5, 5));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('rail-feedback')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget, reason: '의견 보내기');
+  });
+
+  testWidgets('좁은 화면(900px)에는 사이드 메뉴가 없고 계정 메뉴에 설정이 있다', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], fakeAuth: FakeAuth(FakeUser()), size: const Size(900, 900));
+    expect(find.byType(NavigationRail), findsNothing);
+    await tester.tap(find.byTooltip('Account'));
+    await tester.pumpAndSettle();
+    expect(find.text('Settings'), findsOneWidget);
+    expect(find.byKey(const Key('account-my-page')), findsOneWidget);
+  });
+
+  testWidgets('카드: 라벨이 없으면 "Not started", 계정 사진이 있으면 아바타에 사진', (tester) async {
+    await pump(
+      tester,
+      projects: [_p('p1', 'A')],
+      fakeAuth: FakeAuth(FakeUser(photoURL: 'https://example.com/me.png')),
+    );
+    expect(find.byKey(const Key('project-not-started')), findsOneWidget);
+    final avatar = tester.widget<CircleAvatar>(find.descendant(of: find.byTooltip('Account'), matching: find.byType(CircleAvatar)).first);
+    expect(avatar.foregroundImage, isA<NetworkImage>());
+  });
+
+  testWidgets('헤더 정리: 넓은 화면은 가져오기·참여가 새 프로젝트 ▾ 메뉴에, 에이전트는 사이드 메뉴에', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')]);
+    expect(find.byKey(const Key('project-refresh')), findsNothing, reason: '새로고침은 동기화 버튼과 겹쳐 뺌');
+    expect(find.byKey(const Key('project-list-more')), findsNothing);
+    expect(find.text('Import Project'), findsNothing);
+    await tester.tap(find.byKey(const Key('project-new-menu')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-new-create')), findsOneWidget);
+    expect(find.byKey(const Key('project-import')), findsOneWidget);
+    expect(find.byKey(const Key('project-join')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('project-new-create')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfigureProjectPage), findsOneWidget);
+  });
+
+  testWidgets('프로젝트 위 작업 요약: 시작한 프로젝트만 이어서 하기, 검색하면 숨김, 최근 활동 화면', (tester) async {
+    await pump(
+      tester,
+      projects: [_p('p1', 'Started'), _p('p2', 'Fresh')],
+      seed: (s) => s.seed('p1', [SingleClassificationLabelModel(dataId: 'p1-d0', label: 'a', labeledAt: DateTime(2026))]),
+    );
+    expect(find.byKey(const Key('project-dashboard')), findsOneWidget);
+    expect(find.byKey(const Key('todo-continue-p1')), findsOneWidget, reason: '시작했지만 끝나지 않은 프로젝트');
+    expect(find.byKey(const Key('todo-continue-p2')), findsNothing, reason: '시작 전은 이어서 하기에 없음');
+    expect(find.byType(ProjectTile), findsNWidgets(2), reason: '목록은 그대로 아래에');
+    expect(find.byKey(const Key('rail-todo')), findsNothing, reason: '할 일·활동 탭은 프로젝트 탭에 합침');
+
+    await tester.enterText(find.byType(TextField).first, 'Fresh');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-dashboard')), findsNothing, reason: '검색 중에는 요약 숨김');
+    await tester.enterText(find.byType(TextField).first, '');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('dashboard-activity')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('activity-feed-empty')), findsOneWidget);
+  });
+
+  testWidgets('아무것도 시작하지 않았으면 작업 요약 없음, 휴대폰에 아래 탭 막대 없음', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
+    expect(find.byKey(const Key('project-dashboard')), findsNothing);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 }

@@ -6,6 +6,7 @@ import 'dart:async';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/rail_small_item.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../project/project.dart';
@@ -42,6 +43,30 @@ class AgentConnectButton extends ConsumerWidget {
         child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined),
       ),
       onPressed: () => showAgentConnectDialog(context),
+    );
+  }
+}
+
+/// 사이드 메뉴용 작은 항목(연결되면 초록 점). 지원하지 않는 환경에서는 숨깁니다.
+class AgentRailItem extends ConsumerWidget {
+  const AgentRailItem({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(agentBridgeProvider.select((s) => s.status));
+    if (status == AgentBridgeStatus.unsupported) return const SizedBox.shrink();
+    final connected = status == AgentBridgeStatus.connected;
+    return RailSmallItem(
+      key: const Key('rail-agent'),
+      icon: Badge(
+        isLabelVisible: connected,
+        smallSize: 8,
+        backgroundColor: Colors.green.shade600,
+        child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined, size: 20),
+      ),
+      label: context.l10n.nav_agent,
+      tooltip: context.l10n.agent_title,
+      onTap: () => showAgentConnectDialog(context),
     );
   }
 }

@@ -11,8 +11,10 @@ class FakeUser implements User {
   final String? displayName;
   @override
   final String? email;
+  @override
+  final String? photoURL;
 
-  FakeUser({this.uid = 'u1', this.displayName = 'Zae Park', this.email = 'zae@example.com'});
+  FakeUser({this.uid = 'u1', this.displayName = 'Zae Park', this.email = 'zae@example.com', this.photoURL});
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

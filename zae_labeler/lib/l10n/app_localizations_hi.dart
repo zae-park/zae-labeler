@@ -4492,4 +4492,104 @@ class AppLocalizationsHi extends AppLocalizations {
   String timeSpan_formatRagged(int count) {
     return '$count पंक्तियों में सेल की संख्या अलग है';
   }
+
+  @override
+  String get nav_guide => 'गाइड';
+
+  @override
+  String get nav_feedback => 'राय';
+
+  @override
+  String get nav_admin => 'संचालक';
+
+  @override
+  String get nav_label => 'मुख्य मेनू';
+
+  @override
+  String get projectTile_notStarted => 'शुरू नहीं';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count सदस्य';
+  }
+
+  @override
+  String get nav_agent => 'PC एजेंट';
+
+  @override
+  String get projectList_newMenu => 'प्रोजेक्ट जोड़ने के और तरीके';
+
+  @override
+  String get projectList_createNew => 'नया बनाएँ';
+
+  @override
+  String get nav_todo => 'करने को';
+
+  @override
+  String get nav_activity => 'गतिविधि';
+
+  @override
+  String get todo_attention => 'ध्यान दें';
+
+  @override
+  String get todo_continue => 'जहाँ छोड़ा था वहीं से';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count लेबल टकराव';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count आइटम पर चेतावनी';
+  }
+
+  @override
+  String get todo_setup => 'सहयोग सेटअप पूरा करें';
+
+  @override
+  String get todo_empty => 'अभी करने को कुछ नहीं है।';
+
+  @override
+  String get todo_emptyHint =>
+      'जिन प्रोजेक्ट पर आपने लेबलिंग शुरू की है, वे यहाँ दिखेंगे ताकि आप आगे जारी रख सकें।';
+
+  @override
+  String get activityFeed_hint => 'सभी प्रोजेक्ट का हाल का काम';
+
+  @override
+  String get todo_statToday => 'आज पूरे';
+
+  @override
+  String get todo_statActive => 'जारी';
+
+  @override
+  String get todo_statAttention => 'जाँचने को';
+
+  @override
+  String get todo_statOverall => 'कुल प्रगति';
+
+  @override
+  String todo_remaining(int count) {
+    return '$count बाकी';
+  }
+
+  @override
+  String get todo_resume => 'जारी रखें';
+
+  @override
+  String get todo_recent => 'हाल की गतिविधि';
+
+  @override
+  String get todo_seeAll => 'सब देखें';
+
+  @override
+  String get todo_allClear => 'जाँचने को कुछ नहीं है।';
+
+  @override
+  String get todo_noContinue =>
+      'जिन प्रोजेक्ट पर लेबलिंग शुरू करेंगे, वे यहाँ दिखेंगे।';
+
+  @override
+  String get todo_goProjects => 'प्रोजेक्ट पर जाएँ';
 }
