@@ -21,7 +21,7 @@ import '../../domain/project_search.dart';
 import '../../application/project_providers.dart';
 import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
-import 'todo_view.dart';
+import 'project_dashboard.dart';
 import 'my_page.dart';
 
 enum ProjectSort { original, name }
@@ -53,14 +53,6 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         selectedIcon: Icons.folder_copy_rounded,
         label: l.projectList_title,
       ),
-      AppRailDestination(
-        key: const Key('rail-todo'),
-        icon: Icons.task_alt_outlined,
-        selectedIcon: Icons.task_alt_rounded,
-        label: l.nav_todo,
-        badge: ref.watch(todoCountProvider),
-      ),
-      AppRailDestination(key: const Key('rail-activity'), icon: Icons.history_rounded, selectedIcon: Icons.history_toggle_off_rounded, label: l.nav_activity),
     ];
   }
 
@@ -151,8 +143,6 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           Flexible(
             child: Text(switch (_tab) {
               _HomeTab.projects => l.projectList_title,
-              _HomeTab.todo => l.nav_todo,
-              _HomeTab.activity => l.nav_activity,
             }, overflow: TextOverflow.ellipsis),
           ),
         ],
@@ -207,7 +197,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       appBar: _appBar(context),
       // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
       // 좁은 화면: 사이드 메뉴 대신 아래 탭 막대
-      bottomNavigationBar: _hasRail(context)
+      bottomNavigationBar: _hasRail(context) || _destinations(context).length < 2
           ? null
           : NavigationBar(
               height: 64,
@@ -240,7 +230,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                       builder: (context, constraints) {
                         final wide = constraints.maxWidth >= 760;
                         final split = MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth;
-                        final header = _ListHeader(
+                        final listHeader = _ListHeader(
                           projects: all,
                           search: _search,
                           onSearch: () => setState(() {}),
@@ -250,6 +240,16 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                           onImport: _importProject,
                           onJoin: () => showJoinDialog(context, ref),
                         );
+                        // 검색 중이 아니면 목록 위에 작업 요약(이어서 하기·확인할 일)
+                        final header = _search.text.trim().isNotEmpty
+                            ? listHeader
+                            : Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  ProjectDashboard(projects: all, onOpenActivity: () => openActivityFeedPage(context, all)),
+                                  listHeader,
+                                ],
+                              );
                         final noMatch = Padding(
                           padding: const EdgeInsets.symmetric(vertical: 48),
                           child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
@@ -311,19 +311,8 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     );
   }
 
-  /// 할 일·활동 탭 본문
-  Widget _otherTab(AsyncValue<List<Project>> projects) => switch (projects) {
-    AsyncValue(:final value?) =>
-      _tab == _HomeTab.todo
-          ? TodoView(
-              projects: value,
-              onOpenActivity: () => setState(() => _tab = _HomeTab.activity),
-              onOpenProjects: () => setState(() => _tab = _HomeTab.projects),
-            )
-          : ActivityFeedView(projects: value),
-    AsyncError(:final error) => Center(child: Text(context.l10n.projectList_loadFailed('$error'))),
-    _ => const Center(child: CircularProgressIndicator()),
-  };
+  /// 프로젝트 외 탭 본문(지금은 없음)
+  Widget _otherTab(AsyncValue<List<Project>> projects) => const SizedBox.shrink();
 
   Widget _withRail(BuildContext context, Widget body) {
     if (!_hasRail(context)) return body;
@@ -406,7 +395,7 @@ class _EmptyState extends StatelessWidget {
 enum _ListAction { import, join, agent }
 
 /// 좁은 화면의 더보기 메뉴: 가져오기·초대로 참여·에이전트 연결·새로고침 (정렬은 목록 머리말에)
-enum _HomeTab { projects, todo, activity }
+enum _HomeTab { projects }
 
 class _OverflowMenu extends StatelessWidget {
   /// 없으면 메뉴에 넣지 않음(앱바에 아이콘이 있는 폭)

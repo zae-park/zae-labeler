@@ -393,35 +393,32 @@ void main() {
     expect(find.byType(ConfigureProjectPage), findsOneWidget);
   });
 
-  testWidgets('탭: 할 일(이어서 하기)·활동, 넓은 화면은 사이드 메뉴 / 좁은 화면은 아래 탭 막대', (tester) async {
+  testWidgets('프로젝트 위 작업 요약: 시작한 프로젝트만 이어서 하기, 검색하면 숨김, 최근 활동 화면', (tester) async {
     await pump(
       tester,
       projects: [_p('p1', 'Started'), _p('p2', 'Fresh')],
       seed: (s) => s.seed('p1', [SingleClassificationLabelModel(dataId: 'p1-d0', label: 'a', labeledAt: DateTime(2026))]),
     );
-    await tester.tap(find.byKey(const Key('rail-todo')));
-    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-dashboard')), findsOneWidget);
     expect(find.byKey(const Key('todo-continue-p1')), findsOneWidget, reason: '시작했지만 끝나지 않은 프로젝트');
     expect(find.byKey(const Key('todo-continue-p2')), findsNothing, reason: '시작 전은 이어서 하기에 없음');
-    expect(find.text('1'), findsWidgets, reason: '요약: 진행 중 1');
-    await tester.tap(find.byKey(const Key('todo-see-all')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('activity-feed-empty')), findsOneWidget, reason: '전체 보기 → 활동 탭');
-    expect(find.byType(ProjectTile), findsNothing);
+    expect(find.byType(ProjectTile), findsNWidgets(2), reason: '목록은 그대로 아래에');
+    expect(find.byKey(const Key('rail-todo')), findsNothing, reason: '할 일·활동 탭은 프로젝트 탭에 합침');
 
-    await tester.tap(find.byKey(const Key('rail-activity')));
+    await tester.enterText(find.byType(TextField).first, 'Fresh');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-dashboard')), findsNothing, reason: '검색 중에는 요약 숨김');
+    await tester.enterText(find.byType(TextField).first, '');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byKey(const Key('dashboard-activity')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('activity-feed-empty')), findsOneWidget);
+  });
 
-    await tester.tap(find.byKey(const Key('rail-projects')));
-    await tester.pumpAndSettle();
-    expect(find.byType(ProjectTile), findsNWidgets(2));
-
+  testWidgets('아무것도 시작하지 않았으면 작업 요약 없음, 휴대폰에 아래 탭 막대 없음', (tester) async {
     await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
-    expect(find.byType(NavigationRail), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('nav-todo')));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('todo-empty')), findsOneWidget);
-    expect(find.byType(FloatingActionButton), findsNothing, reason: '새 프로젝트 버튼은 프로젝트 탭에만');
+    expect(find.byKey(const Key('project-dashboard')), findsNothing);
+    expect(find.byType(NavigationBar), findsNothing);
   });
 }

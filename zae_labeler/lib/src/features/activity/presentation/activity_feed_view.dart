@@ -157,3 +157,15 @@ class RecentActivityList extends ConsumerWidget {
     );
   }
 }
+
+/// 모든 프로젝트의 최근 활동 화면을 엽니다.
+Future<void> openActivityFeedPage(BuildContext context, List<Project> projects) => Navigator.push(
+  context,
+  MaterialPageRoute(
+    settings: const RouteSettings(name: '/activity'),
+    builder: (c) => Scaffold(
+      appBar: AppBar(title: Text(c.l10n.nav_activity)),
+      body: ActivityFeedView(projects: projects),
+    ),
+  ),
+);

@@ -1,4 +1,4 @@
-// lib/src/features/project/presentation/pages/todo_view.dart
+// lib/src/features/project/presentation/pages/project_dashboard.dart
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -39,18 +39,18 @@ final todoCountProvider = Provider<int>((ref) {
   return projects.fold(0, (n, p) => n + ref.watch(todoAttentionProvider(p.id)).count);
 });
 
-/// 할 일 탭(작업 대시보드): 위에 요약 숫자, 왼쪽에 이어서 할 프로젝트 카드, 오른쪽에 확인할 일·최근 활동.
-/// 좁은 화면은 한 줄로 쌓습니다.
-class TodoView extends ConsumerWidget {
+/// 프로젝트 목록 위 작업 요약: 요약 숫자, 이어서 할 프로젝트(최대 3개), 확인할 일(있을 때만).
+/// 시작한 프로젝트도 확인할 일도 없으면 아무것도 그리지 않습니다.
+class ProjectDashboard extends ConsumerWidget {
   final List<Project> projects;
 
-  /// 활동 탭으로("전체 보기")
+  /// 모든 프로젝트의 최근 활동 화면 열기
   final VoidCallback? onOpenActivity;
 
-  /// 프로젝트 탭으로(아직 이어서 할 것이 없을 때)
-  final VoidCallback? onOpenProjects;
+  const ProjectDashboard({super.key, required this.projects, this.onOpenActivity});
 
-  const TodoView({super.key, required this.projects, this.onOpenActivity, this.onOpenProjects});
+  /// 이어서 하기에 보여 줄 최대 수
+  static const maxContinue = 3;
 
   Future<void> _openLabeling(BuildContext context, WidgetRef ref, Project p) async {
     final result = await Navigator.push<bool>(
@@ -128,25 +128,30 @@ class TodoView extends ConsumerWidget {
       ],
     );
 
+    if (continuing.isEmpty && attention.isEmpty) return const SizedBox.shrink(key: Key('dashboard-hidden'));
+
     final continueSection = _Section(
       title: l.todo_continue,
+      trailing: onOpenActivity == null
+          ? null
+          : TextButton.icon(
+              key: const Key('dashboard-activity'),
+              onPressed: onOpenActivity,
+              icon: const Icon(Icons.history_rounded, size: 18),
+              label: Text(l.todo_recent),
+            ),
       child: continuing.isEmpty
-          ? _EmptyNote(
-              key: const Key('todo-empty'),
-              icon: Icons.task_alt_rounded,
-              text: l.todo_noContinue,
-              action: onOpenProjects == null ? null : TextButton(onPressed: onOpenProjects, child: Text(l.todo_goProjects)),
-            )
+          ? _EmptyNote(icon: Icons.task_alt_rounded, text: l.todo_noContinue)
           : LayoutBuilder(
               builder: (context, box) {
-                final cols = (box.maxWidth / 300).floor().clamp(1, 3);
+                final cols = (box.maxWidth / 300).floor().clamp(1, maxContinue);
                 const gap = 12.0;
                 final w = (box.maxWidth - gap * (cols - 1)) / cols;
                 return Wrap(
                   spacing: gap,
                   runSpacing: gap,
                   children: [
-                    for (final (p, s) in continuing)
+                    for (final (p, s) in continuing.take(cols))
                       SizedBox(
                         width: w,
                         child: _ContinueCard(key: ValueKey('todo-continue-${p.id}'), project: p, summary: s, onTap: () => _openLabeling(context, ref, p)),
@@ -159,56 +164,36 @@ class TodoView extends ConsumerWidget {
 
     final attentionSection = _Section(
       title: l.todo_attention,
-      child: attention.isEmpty
-          ? _EmptyNote(icon: Icons.verified_outlined, text: l.todo_allClear)
-          : Column(
-              children: [for (final t in attention) Padding(padding: const EdgeInsets.only(bottom: 8), child: t)],
-            ),
-    );
-
-    final recentSection = _Section(
-      title: l.todo_recent,
-      trailing: onOpenActivity == null ? null : TextButton(key: const Key('todo-see-all'), onPressed: onOpenActivity, child: Text(l.todo_seeAll)),
-      child: _Panel(child: RecentActivityList(projects: projects, limit: 6)),
+      child: Column(
+        children: [for (final t in attention) Padding(padding: const EdgeInsets.only(bottom: 8), child: t)],
+      ),
     );
 
     return LayoutBuilder(
       builder: (context, box) {
-        final wide = box.maxWidth >= 1000;
-        return ListView(
-          key: const Key('todo-list'),
-          padding: EdgeInsets.fromLTRB(wide ? 28 : 16, 20, wide ? 28 : 16, 32),
-          children: [
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1240),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+        final wide = box.maxWidth >= 1000 && attention.isNotEmpty;
+        return Padding(
+          key: const Key('project-dashboard'),
+          padding: const EdgeInsets.only(top: 8, bottom: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              stats,
+              if (wide)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    stats,
-                    const SizedBox(height: 8),
-                    if (wide)
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(flex: 3, child: continueSection),
-                          const SizedBox(width: 24),
-                          Expanded(
-                            flex: 2,
-                            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [attentionSection, recentSection]),
-                          ),
-                        ],
-                      )
-                    else ...[
-                      if (attention.isNotEmpty) attentionSection,
-                      continueSection,
-                      recentSection,
-                    ],
+                    Expanded(flex: 3, child: continueSection),
+                    const SizedBox(width: 24),
+                    Expanded(flex: 2, child: attentionSection),
                   ],
-                ),
-              ),
-            ),
-          ],
+                )
+              else ...[
+                if (attention.isNotEmpty) attentionSection,
+                continueSection,
+              ],
+            ],
+          ),
         );
       },
     );
@@ -404,8 +389,7 @@ class _Panel extends StatelessWidget {
 class _EmptyNote extends StatelessWidget {
   final IconData icon;
   final String text;
-  final Widget? action;
-  const _EmptyNote({super.key, required this.icon, required this.text, this.action});
+  const _EmptyNote({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -419,7 +403,6 @@ class _EmptyNote extends StatelessWidget {
           Expanded(
             child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
           ),
-          ?action,
         ],
       ),
     );
