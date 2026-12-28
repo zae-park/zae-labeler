@@ -99,7 +99,8 @@ void main() {
   bool anyPainted(SegmentationLabelingViewModel vm) => vm.labelGrid.any((r) => r.any((c) => c != SegmentationLabelingViewModel.emptyCell));
 
   testWidgets('AI 선택: 웹(모델 사용 가능)이 아니면 도구가 없음', (tester) async {
-    await pump(tester);
+    // 브라우저에서 도는 테스트는 실제 엔진이 지원으로 잡히므로 지원 안 함을 직접 넣습니다.
+    await pump(tester, overrides: [localModelEngineProvider.overrideWithValue(FakeLocalModelEngine()..isSupported = false)]);
     expect(find.text('AI select'), findsNothing);
   });
 

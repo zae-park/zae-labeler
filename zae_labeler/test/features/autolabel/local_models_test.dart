@@ -35,8 +35,11 @@ class FakeLocalModelEngine implements LocalModelEngine {
 
   FakeLocalModelEngine({this.scores = const [], this.boxes = const [], this.loadError});
 
+  /// false면 이 환경에서 오픈 모델을 쓸 수 없는 것처럼 동작(웹이 아닌 앱 등)
+  bool isSupported = true;
+
   @override
-  bool get supported => true;
+  bool get supported => isSupported;
 
   @override
   Future<void> load(OpenModel model, {void Function(int loaded, int total)? onProgress}) async {
