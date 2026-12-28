@@ -7483,6 +7483,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} members'**
   String projectTile_members(int count);
+
+  /// No description provided for @nav_agent.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent'**
+  String get nav_agent;
+
+  /// No description provided for @projectList_newMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More ways to add a project'**
+  String get projectList_newMenu;
+
+  /// No description provided for @projectList_createNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new'**
+  String get projectList_createNew;
 }
 
 class _AppLocalizationsDelegate

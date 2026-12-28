@@ -1228,5 +1228,8 @@
     "nav_admin": "Operador",
     "nav_label": "Menú principal",
     "projectTile_notStarted": "Sin empezar",
-    "projectTile_members": "{count} miembros"
+    "projectTile_members": "{count} miembros",
+    "nav_agent": "Agente PC",
+    "projectList_newMenu": "Más formas de añadir",
+    "projectList_createNew": "Crear nuevo"
 }

@@ -2628,5 +2628,8 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "nav_agent": "PC agent",
+    "projectList_newMenu": "More ways to add a project",
+    "projectList_createNew": "Create new"
 }

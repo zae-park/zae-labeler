@@ -4512,4 +4512,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String projectTile_members(int count) {
     return '$count सदस्य';
   }
+
+  @override
+  String get nav_agent => 'PC एजेंट';
+
+  @override
+  String get projectList_newMenu => 'प्रोजेक्ट जोड़ने के और तरीके';
+
+  @override
+  String get projectList_createNew => 'नया बनाएँ';
 }

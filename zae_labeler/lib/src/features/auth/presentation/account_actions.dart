@@ -7,6 +7,7 @@ import '../../admin/admin.dart';
 
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/rail_small_item.dart';
 
 import '../../../core/di/providers.dart';
 import '../application/auth_provider.dart';
@@ -288,7 +289,10 @@ int _adminCount(WidgetRef ref, bool isAdmin) =>
 /// 지금 화면은 프로젝트 목록뿐이라 프로젝트가 늘 골라져 있고, 나머지는 눌러서 엽니다.
 class AppSideRail extends ConsumerWidget {
   final VoidCallback onShowHelp;
-  const AppSideRail({super.key, required this.onShowHelp});
+
+  /// 아래쪽 맨 위에 붙는 앱 전체 도구(예: PC 에이전트 연결)
+  final List<Widget> tools;
+  const AppSideRail({super.key, required this.onShowHelp, this.tools = const []});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -321,65 +325,22 @@ class AppSideRail extends ConsumerWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              ...tools,
               if (isAdmin)
-                _RailSmallItem(
+                RailSmallItem(
                   key: const Key('rail-admin'),
                   icon: Badge(isLabelVisible: count > 0, label: Text('$count'), child: const Icon(Icons.admin_panel_settings_outlined, size: 20)),
                   label: l.nav_admin,
                   onTap: () => openAdminPage(context),
                 ),
-              _RailSmallItem(key: const Key('rail-guide'), icon: const Icon(Icons.menu_book_outlined, size: 20), label: l.nav_guide, onTap: onShowHelp),
-              _RailSmallItem(
+              RailSmallItem(key: const Key('rail-guide'), icon: const Icon(Icons.menu_book_outlined, size: 20), label: l.nav_guide, onTap: onShowHelp),
+              RailSmallItem(
                 key: const Key('rail-feedback'),
                 icon: const Icon(Icons.rate_review_outlined, size: 20),
                 label: l.nav_feedback,
                 onTap: () => showFeedbackDialog(context),
               ),
             ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-/// 사이드 메뉴 아래쪽의 작은 항목(아이콘 + 작은 글씨).
-class _RailSmallItem extends StatelessWidget {
-  final Widget icon;
-  final String label;
-  final VoidCallback onTap;
-  const _RailSmallItem({super.key, required this.icon, required this.label, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final color = theme.colorScheme.onSurfaceVariant;
-    return Tooltip(
-      message: label,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
-        child: SizedBox(
-          width: 64,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 6),
-            child: IconTheme.merge(
-              data: IconThemeData(color: color),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  icon,
-                  const SizedBox(height: 2),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.labelSmall?.copyWith(color: color, fontSize: 10.5),
-                  ),
-                ],
-              ),
-            ),
           ),
         ),
       ),

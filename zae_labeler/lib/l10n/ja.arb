@@ -1228,5 +1228,8 @@
     "nav_admin": "運営",
     "nav_label": "メインメニュー",
     "projectTile_notStarted": "未着手",
-    "projectTile_members": "メンバー {count}人"
+    "projectTile_members": "メンバー {count}人",
+    "nav_agent": "PC 連携",
+    "projectList_newMenu": "ほかの追加方法",
+    "projectList_createNew": "新規作成"
 }

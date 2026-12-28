@@ -1246,5 +1246,8 @@
     "nav_admin": "운영자",
     "nav_label": "주 메뉴",
     "projectTile_notStarted": "시작 전",
-    "projectTile_members": "멤버 {count}명"
+    "projectTile_members": "멤버 {count}명",
+    "nav_agent": "PC 연결",
+    "projectList_newMenu": "프로젝트 추가 방법 더 보기",
+    "projectList_createNew": "새로 만들기"
 }

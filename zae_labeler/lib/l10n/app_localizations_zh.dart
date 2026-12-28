@@ -4256,4 +4256,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String projectTile_members(int count) {
     return '$count 位成员';
   }
+
+  @override
+  String get nav_agent => 'PC 连接';
+
+  @override
+  String get projectList_newMenu => '更多添加方式';
+
+  @override
+  String get projectList_createNew => '新建';
 }

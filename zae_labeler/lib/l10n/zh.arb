@@ -1228,5 +1228,8 @@
     "nav_admin": "运营",
     "nav_label": "主菜单",
     "projectTile_notStarted": "未开始",
-    "projectTile_members": "{count} 位成员"
+    "projectTile_members": "{count} 位成员",
+    "nav_agent": "PC 连接",
+    "projectList_newMenu": "更多添加方式",
+    "projectList_createNew": "新建"
 }

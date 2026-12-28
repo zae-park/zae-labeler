@@ -367,9 +367,28 @@ void main() {
   });
 
   testWidgets('카드: 라벨이 없으면 "Not started", 계정 사진이 있으면 아바타에 사진', (tester) async {
-    await pump(tester, projects: [_p('p1', 'A')], fakeAuth: FakeAuth(FakeUser(photoURL: 'https://example.com/me.png')));
+    await pump(
+      tester,
+      projects: [_p('p1', 'A')],
+      fakeAuth: FakeAuth(FakeUser(photoURL: 'https://example.com/me.png')),
+    );
     expect(find.byKey(const Key('project-not-started')), findsOneWidget);
     final avatar = tester.widget<CircleAvatar>(find.descendant(of: find.byTooltip('Account'), matching: find.byType(CircleAvatar)).first);
     expect(avatar.foregroundImage, isA<NetworkImage>());
+  });
+
+  testWidgets('헤더 정리: 넓은 화면은 가져오기·참여가 새 프로젝트 ▾ 메뉴에, 에이전트는 사이드 메뉴에', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')]);
+    expect(find.byKey(const Key('project-refresh')), findsNothing, reason: '새로고침은 동기화 버튼과 겹쳐 뺌');
+    expect(find.byKey(const Key('project-list-more')), findsNothing);
+    expect(find.text('Import Project'), findsNothing);
+    await tester.tap(find.byKey(const Key('project-new-menu')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-new-create')), findsOneWidget);
+    expect(find.byKey(const Key('project-import')), findsOneWidget);
+    expect(find.byKey(const Key('project-join')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('project-new-create')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfigureProjectPage), findsOneWidget);
   });
 }

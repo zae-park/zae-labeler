@@ -4321,4 +4321,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String projectTile_members(int count) {
     return '멤버 $count명';
   }
+
+  @override
+  String get nav_agent => 'PC 연결';
+
+  @override
+  String get projectList_newMenu => '프로젝트 추가 방법 더 보기';
+
+  @override
+  String get projectList_createNew => '새로 만들기';
 }

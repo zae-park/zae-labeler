@@ -2096,6 +2096,12 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectTile_notStarted = keepWords(_i.projectTile_notStarted);
   @override
+  late final String nav_agent = keepWords(_i.nav_agent);
+  @override
+  late final String projectList_newMenu = keepWords(_i.projectList_newMenu);
+  @override
+  late final String projectList_createNew = keepWords(_i.projectList_createNew);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

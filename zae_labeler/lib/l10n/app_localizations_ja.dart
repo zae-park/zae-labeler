@@ -4345,4 +4345,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String projectTile_members(int count) {
     return 'メンバー $count人';
   }
+
+  @override
+  String get nav_agent => 'PC 連携';
+
+  @override
+  String get projectList_newMenu => 'ほかの追加方法';
+
+  @override
+  String get projectList_createNew => '新規作成';
 }

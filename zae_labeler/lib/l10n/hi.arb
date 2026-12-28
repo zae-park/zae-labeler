@@ -1228,5 +1228,8 @@
     "nav_admin": "संचालक",
     "nav_label": "मुख्य मेनू",
     "projectTile_notStarted": "शुरू नहीं",
-    "projectTile_members": "{count} सदस्य"
+    "projectTile_members": "{count} सदस्य",
+    "nav_agent": "PC एजेंट",
+    "projectList_newMenu": "प्रोजेक्ट जोड़ने के और तरीके",
+    "projectList_createNew": "नया बनाएँ"
 }

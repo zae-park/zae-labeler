@@ -4556,4 +4556,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String projectTile_members(int count) {
     return '$count miembros';
   }
+
+  @override
+  String get nav_agent => 'Agente PC';
+
+  @override
+  String get projectList_newMenu => 'Más formas de añadir';
+
+  @override
+  String get projectList_createNew => 'Crear nuevo';
 }

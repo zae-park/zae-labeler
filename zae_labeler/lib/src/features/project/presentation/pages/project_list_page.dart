@@ -53,6 +53,12 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     await ref.read(userPreferenceServiceProvider).setHasSeenOnboarding(true);
   }
 
+  /// 동기화 버튼으로 동기화한 뒤 목록·요약을 다시 읽습니다.
+  void _reloadAfterSync() {
+    ref.read(projectListProvider.notifier).reload();
+    ref.invalidate(projectSummaryProvider);
+  }
+
   Future<void> _refresh() async {
     // 공동 작업 프로젝트가 있으면 다른 사람의 변경도 받아 옵니다.
     if (ref.read(cloudSyncProvider).visible) await ref.read(cloudSyncProvider.notifier).syncAll();
@@ -122,31 +128,13 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         ],
       ),
       actions: [
-        const SyncStatusButton(),
-        if (!compact) ...[
-          // 넓은 화면은 여백이 넉넉하므로 더보기 메뉴 없이 바로 보이는 버튼으로
-          IconButton(key: const Key('project-refresh'), tooltip: context.l10n.appbar_refresh, icon: const Icon(Icons.refresh_rounded), onPressed: _refresh),
-          TextButton.icon(
-            key: const Key('project-import'),
-            onPressed: _importProject,
-            icon: const Icon(Icons.file_upload_outlined, size: 18),
-            label: Text(context.l10n.appbar_project_import),
-          ),
-          TextButton.icon(
-            key: const Key('project-join'),
-            onPressed: () => showJoinDialog(context, ref),
-            icon: const Icon(Icons.group_add_outlined, size: 18),
-            label: Text(context.l10n.collab_joinMenu),
-          ),
-          const SizedBox(width: 4),
-          const AgentConnectButton(),
-        ] else
-          _OverflowMenu(
-            onAgent: () => showAgentConnectDialog(context),
-            onRefresh: _refresh,
-            onImport: _importProject,
-            onJoin: () => showJoinDialog(context, ref),
-          ),
+        // 동기화를 켰을 때만 보임. 누르면 바로 동기화(새로고침 겸용)
+        SyncStatusButton(onSynced: _reloadAfterSync),
+        // PC 에이전트: 넓은 화면은 사이드 메뉴에, 중간 폭은 아이콘, 좁은 화면은 더보기에
+        if (!_hasRail(context) && !compact) const AgentConnectButton(),
+        // 새 프로젝트 버튼이 머리말에 없는 폭(떠 있는 버튼)은 가져오기·참여를 더보기로
+        if (MediaQuery.sizeOf(context).width < _ListHeader.splitMinWidth)
+          _OverflowMenu(onAgent: compact ? () => showAgentConnectDialog(context) : null, onImport: _importProject, onJoin: () => showJoinDialog(context, ref)),
         AccountMenuButton(
           onOpenSettings: _openSettings,
           onShowHelp: _showOnboarding,
@@ -188,7 +176,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     return Scaffold(
       appBar: _appBar(context),
       // 빈 화면에는 가운데에 같은 버튼이 있으므로 띄우지 않습니다.
-      floatingActionButton: (projects.value?.isEmpty ?? true) || MediaQuery.sizeOf(context).width >= 760
+      floatingActionButton: (projects.value?.isEmpty ?? true) || MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth
           ? null
           : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
       body: _withRail(
@@ -202,13 +190,16 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
               child: LayoutBuilder(
                 builder: (context, constraints) {
                   final wide = constraints.maxWidth >= 760;
+                  final split = MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth;
                   final header = _ListHeader(
                     projects: all,
                     search: _search,
                     onSearch: () => setState(() {}),
                     sort: _sort,
                     onSort: (s) => setState(() => _sort = s),
-                    onCreate: wide ? _createProject : null,
+                    onCreate: split ? _createProject : null,
+                    onImport: _importProject,
+                    onJoin: () => showJoinDialog(context, ref),
                   );
                   final noMatch = Padding(
                     padding: const EdgeInsets.symmetric(vertical: 48),
@@ -276,7 +267,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppSideRail(onShowHelp: _showOnboarding),
+        AppSideRail(onShowHelp: _showOnboarding, tools: const [AgentRailItem()]),
         const VerticalDivider(width: 1),
         Expanded(child: body),
       ],
@@ -343,16 +334,16 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-enum _ListAction { agent, refresh, import, join }
+enum _ListAction { import, join, agent }
 
 /// 좁은 화면의 더보기 메뉴: 가져오기·초대로 참여·에이전트 연결·새로고침 (정렬은 목록 머리말에)
 class _OverflowMenu extends StatelessWidget {
-  final VoidCallback onAgent;
-  final VoidCallback onRefresh;
+  /// 없으면 메뉴에 넣지 않음(앱바에 아이콘이 있는 폭)
+  final VoidCallback? onAgent;
   final VoidCallback onImport;
   final VoidCallback onJoin;
 
-  const _OverflowMenu({required this.onAgent, required this.onRefresh, required this.onImport, required this.onJoin});
+  const _OverflowMenu({this.onAgent, required this.onImport, required this.onJoin});
 
   @override
   Widget build(BuildContext context) {
@@ -366,16 +357,74 @@ class _OverflowMenu extends StatelessWidget {
       tooltip: l.common_more,
       icon: const Icon(Icons.more_horiz_rounded),
       onSelected: (a) => switch (a) {
-        _ListAction.agent => onAgent(),
-        _ListAction.refresh => onRefresh(),
+        _ListAction.agent => onAgent?.call(),
         _ListAction.import => onImport(),
         _ListAction.join => onJoin(),
       },
       itemBuilder: (_) => [
         item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
         item(_ListAction.join, Icons.group_add_outlined, l.collab_joinMenu),
-        item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
-        item(_ListAction.refresh, Icons.refresh_rounded, l.appbar_refresh),
+        if (onAgent != null) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
+      ],
+    );
+  }
+}
+
+/// 새 프로젝트 나눔 버튼: 왼쪽은 바로 만들기, 오른쪽 ▾는 만들기·가져오기·초대로 참여 메뉴.
+class _NewProjectButton extends StatelessWidget {
+  final VoidCallback onCreate;
+  final VoidCallback onImport;
+  final VoidCallback onJoin;
+  const _NewProjectButton({required this.onCreate, required this.onImport, required this.onJoin});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    const r = Radius.circular(12);
+    PopupMenuItem<VoidCallback> item(Key key, IconData icon, String text, VoidCallback v) => PopupMenuItem(
+      key: key,
+      value: v,
+      child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text)),
+    );
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FilledButton.icon(
+          key: const ValueKey('project-new'),
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 42),
+            shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: r)),
+          ),
+          onPressed: onCreate,
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l.projectList_new),
+        ),
+        const SizedBox(width: 2),
+        PopupMenuButton<VoidCallback>(
+          key: const Key('project-new-menu'),
+          tooltip: l.projectList_newMenu,
+          position: PopupMenuPosition.under,
+          onSelected: (f) => f(),
+          itemBuilder: (_) => [
+            item(const Key('project-new-create'), Icons.add_rounded, l.projectList_createNew, onCreate),
+            item(const Key('project-import'), Icons.file_upload_outlined, l.appbar_project_import, onImport),
+            item(const Key('project-join'), Icons.group_add_outlined, l.collab_joinMenu, onJoin),
+          ],
+          child: Builder(
+            builder: (context) {
+              final scheme = Theme.of(context).colorScheme;
+              return Container(
+                height: 42,
+                width: 38,
+                decoration: BoxDecoration(
+                  color: scheme.primary,
+                  borderRadius: const BorderRadius.horizontal(right: r),
+                ),
+                child: Icon(Icons.expand_more_rounded, color: scheme.onPrimary, size: 20),
+              );
+            },
+          ),
+        ),
       ],
     );
   }
@@ -405,7 +454,21 @@ class _ListHeader extends ConsumerWidget {
   final ProjectSort sort;
   final ValueChanged<ProjectSort> onSort;
   final VoidCallback? onCreate;
-  const _ListHeader({required this.projects, required this.search, required this.onSearch, required this.sort, required this.onSort, this.onCreate});
+  final VoidCallback onImport;
+  final VoidCallback onJoin;
+
+  /// 이 폭부터 머리말에 새 프로젝트(▾ 가져오기·참여) 버튼, 더 좁으면 떠 있는 버튼 + 더보기 메뉴
+  static const splitMinWidth = 760.0;
+  const _ListHeader({
+    required this.projects,
+    required this.search,
+    required this.onSearch,
+    required this.sort,
+    required this.onSort,
+    required this.onImport,
+    required this.onJoin,
+    this.onCreate,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -498,16 +561,7 @@ class _ListHeader extends ConsumerWidget {
               Expanded(child: searchField),
               const SizedBox(width: 8),
               sortButton,
-              if (onCreate != null) ...[
-                const SizedBox(width: 8),
-                FilledButton.icon(
-                  key: const ValueKey('project-new'),
-                  style: FilledButton.styleFrom(minimumSize: const Size(0, 42)),
-                  onPressed: onCreate,
-                  icon: const Icon(Icons.add_rounded),
-                  label: Text(l.projectList_new),
-                ),
-              ],
+              if (onCreate != null) ...[const SizedBox(width: 8), _NewProjectButton(onCreate: onCreate!, onImport: onImport, onJoin: onJoin)],
             ],
           );
           return Column(
