@@ -4447,6 +4447,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get local_webOnly => '可在网页版（Chrome、Edge）中使用。';
 
   @override
+  String get local_desktopHint => '在那里预标注后，标签会同步到此应用和手机；开启 Drive 备份后文件也会同步过来。';
+
+  @override
   String get segmentation_toolSmart => 'AI 选择';
 
   @override

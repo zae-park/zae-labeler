@@ -4715,6 +4715,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get local_webOnly => 'वेब ऐप (Chrome, Edge) में उपलब्ध।';
 
   @override
+  String get local_desktopHint =>
+      'वहाँ प्री-लेबल करें, लेबल इस ऐप और फ़ोन में सिंक हो जाएँगे; फ़ाइलें भी लाने के लिए Drive बैकअप चालू करें।';
+
+  @override
   String get segmentation_toolSmart => 'AI चयन';
 
   @override

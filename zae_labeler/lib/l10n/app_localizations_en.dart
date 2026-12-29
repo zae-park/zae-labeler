@@ -4711,6 +4711,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get local_webOnly => 'Available in the web app (Chrome, Edge).';
 
   @override
+  String get local_desktopHint =>
+      'Pre-label there and the labels sync to this app and your phone; turn on Drive backup to bring the files too.';
+
+  @override
   String get segmentation_toolSmart => 'AI select';
 
   @override

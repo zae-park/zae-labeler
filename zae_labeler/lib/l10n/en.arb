@@ -2709,6 +2709,7 @@
     "local_ready": "Downloaded",
     "local_failed": "Download failed",
     "local_webOnly": "Available in the web app (Chrome, Edge).",
+    "local_desktopHint": "Pre-label there and the labels sync to this app and your phone; turn on Drive backup to bring the files too.",
     "@local_sizeApprox": {
         "placeholders": {
             "mb": {

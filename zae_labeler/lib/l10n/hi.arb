@@ -1288,6 +1288,7 @@
     "local_ready": "डाउनलोड हुआ",
     "local_failed": "डाउनलोड नहीं हुआ",
     "local_webOnly": "वेब ऐप (Chrome, Edge) में उपलब्ध।",
+    "local_desktopHint": "वहाँ प्री-लेबल करें, लेबल इस ऐप और फ़ोन में सिंक हो जाएँगे; फ़ाइलें भी लाने के लिए Drive बैकअप चालू करें।",
     "segmentation_toolSmart": "AI चयन",
     "segmentation_smartHint": "वस्तु पर टैप करें, AI उसका क्षेत्र रंग देगा। सुधारने के लिए और बिंदु जोड़ें।",
     "segmentation_smartModel": "{model} · CPU",

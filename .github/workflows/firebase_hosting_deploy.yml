@@ -186,11 +186,16 @@ jobs:
       - name: Build desktop
         shell: bash
         working-directory: ./zae_labeler
+        # 데스크톱 Google 로그인·Drive 연결용 "데스크톱 앱" OAuth 클라이언트. 저장소 시크릿이 없으면 빈 값이라 그 기능만 숨겨집니다.
+        env:
+          GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
         run: |
+          DEFINES=(--dart-define=FLAVOR=production --dart-define=GOOGLE_DESKTOP_CLIENT_ID="$GOOGLE_DESKTOP_CLIENT_ID" --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET="$GOOGLE_DESKTOP_CLIENT_SECRET")
           case "$RUNNER_OS" in
-            Windows) flutter build windows --release --dart-define=FLAVOR=production ;;
-            macOS)   flutter build macos   --release --dart-define=FLAVOR=production ;;
-            Linux)   flutter build linux   --release --dart-define=FLAVOR=production ;;
+            Windows) flutter build windows --release "${DEFINES[@]}" ;;
+            macOS)   flutter build macos   --release "${DEFINES[@]}" ;;
+            Linux)   flutter build linux   --release "${DEFINES[@]}" ;;
           esac
 
       - name: Package artifact

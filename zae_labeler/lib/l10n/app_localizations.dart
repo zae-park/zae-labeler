@@ -7838,6 +7838,12 @@ abstract class AppLocalizations {
   /// **'Available in the web app (Chrome, Edge).'**
   String get local_webOnly;
 
+  /// No description provided for @local_desktopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pre-label there and the labels sync to this app and your phone; turn on Drive backup to bring the files too.'**
+  String get local_desktopHint;
+
   /// No description provided for @segmentation_toolSmart.
   ///
   /// In en, this message translates to:
