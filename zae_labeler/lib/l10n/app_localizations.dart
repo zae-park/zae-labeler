@@ -473,31 +473,31 @@ abstract class AppLocalizations {
   /// No description provided for @mode_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Classification (pick one)'**
+  /// **'Classify each item (pick one)'**
   String get mode_singleClassification;
 
   /// No description provided for @mode_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Classification (multiple)'**
+  /// **'Classify each item (multiple)'**
   String get mode_multiClassification;
 
   /// No description provided for @mode_crossClassification.
   ///
   /// In en, this message translates to:
-  /// **'Cross classification'**
+  /// **'Compare pairs'**
   String get mode_crossClassification;
 
   /// No description provided for @mode_singleClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Segmentation (binary)'**
+  /// **'Paint areas (yes/no)'**
   String get mode_singleClassSegmentation;
 
   /// No description provided for @mode_multiClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Segmentation (several classes)'**
+  /// **'Paint areas (several classes)'**
   String get mode_multiClassSegmentation;
 
   /// No description provided for @projectList_loadFailed.
@@ -1667,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_boundingBox.
   ///
   /// In en, this message translates to:
-  /// **'Bounding box'**
+  /// **'Boxes'**
   String get mode_boundingBox;
 
   /// No description provided for @mode_desc_boundingBox.
@@ -2369,7 +2369,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_polygon.
   ///
   /// In en, this message translates to:
-  /// **'Polygon'**
+  /// **'Polygons'**
   String get mode_polygon;
 
   /// No description provided for @mode_desc_polygon.
@@ -2591,7 +2591,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_textSpan.
   ///
   /// In en, this message translates to:
-  /// **'Text spans (NER)'**
+  /// **'Text ranges'**
   String get mode_textSpan;
 
   /// No description provided for @mode_desc_textSpan.
@@ -4769,7 +4769,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_timeSeriesSpan.
   ///
   /// In en, this message translates to:
-  /// **'Time-series ranges'**
+  /// **'Time ranges'**
   String get mode_timeSeriesSpan;
 
   /// No description provided for @mode_desc_timeSeriesSpan.
@@ -5573,19 +5573,19 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featClassify.
   ///
   /// In en, this message translates to:
-  /// **'Tag images'**
+  /// **'Classify items'**
   String get splash_featClassify;
 
   /// No description provided for @splash_featBox.
   ///
   /// In en, this message translates to:
-  /// **'Draw boxes around objects'**
+  /// **'Draw boxes'**
   String get splash_featBox;
 
   /// No description provided for @splash_featSeg.
   ///
   /// In en, this message translates to:
-  /// **'Paint regions'**
+  /// **'Paint areas'**
   String get splash_featSeg;
 
   /// No description provided for @splash_featAgent.
@@ -5609,19 +5609,19 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featPolygon.
   ///
   /// In en, this message translates to:
-  /// **'Outline shapes'**
+  /// **'Polygon outlines'**
   String get splash_featPolygon;
 
   /// No description provided for @splash_featKeypoint.
   ///
   /// In en, this message translates to:
-  /// **'Mark points (landmarks)'**
+  /// **'Place keypoints'**
   String get splash_featKeypoint;
 
   /// No description provided for @splash_featTimeseries.
   ///
   /// In en, this message translates to:
-  /// **'Mark ranges in graphs & text'**
+  /// **'Text & time ranges'**
   String get splash_featTimeseries;
 
   /// No description provided for @splash_featCollab.
@@ -8075,19 +8075,19 @@ abstract class AppLocalizations {
   /// No description provided for @local_groupClassify.
   ///
   /// In en, this message translates to:
-  /// **'Image classification'**
+  /// **'Classify items'**
   String get local_groupClassify;
 
   /// No description provided for @local_groupBox.
   ///
   /// In en, this message translates to:
-  /// **'Object boxes'**
+  /// **'Boxes'**
   String get local_groupBox;
 
   /// No description provided for @local_groupRegion.
   ///
   /// In en, this message translates to:
-  /// **'Region select (segmentation)'**
+  /// **'Paint areas & polygons'**
   String get local_groupRegion;
 
   /// No description provided for @local_groupFits.
@@ -8113,6 +8113,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last used: {project} · {count} suggestions · {when}'**
   String hub_lastUse(String project, int count, String when);
+
+  /// No description provided for @configPage_defaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get configPage_defaultName;
+
+  /// No description provided for @configPage_classExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {examples}'**
+  String configPage_classExamples(String examples);
+
+  /// No description provided for @configPage_useExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these examples'**
+  String get configPage_useExamples;
+
+  /// No description provided for @configPage_needClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one class to create the project.'**
+  String get configPage_needClass;
+
+  /// No description provided for @configPage_noDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without data?'**
+  String get configPage_noDataTitle;
+
+  /// No description provided for @configPage_noDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no files to label yet. You can add them later in project settings.'**
+  String get configPage_noDataBody;
+
+  /// No description provided for @configPage_addDataNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data'**
+  String get configPage_addDataNow;
+
+  /// No description provided for @configPage_skipData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add later'**
+  String get configPage_skipData;
+
+  /// No description provided for @projectTile_addData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data'**
+  String get projectTile_addData;
+
+  /// No description provided for @projectTile_noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get projectTile_noData;
+
+  /// No description provided for @projectList_trySample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a sample'**
+  String get projectList_trySample;
+
+  /// No description provided for @projectList_trySampleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Label 9 shape images right away to see how it works.'**
+  String get projectList_trySampleHint;
+
+  /// No description provided for @sample_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample: shapes'**
+  String get sample_name;
+
+  /// No description provided for @sample_circle.
+  ///
+  /// In en, this message translates to:
+  /// **'circle'**
+  String get sample_circle;
+
+  /// No description provided for @sample_square.
+  ///
+  /// In en, this message translates to:
+  /// **'square'**
+  String get sample_square;
+
+  /// No description provided for @sample_triangle.
+  ///
+  /// In en, this message translates to:
+  /// **'triangle'**
+  String get sample_triangle;
 }
 
 class _AppLocalizationsDelegate

@@ -197,19 +197,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get theme_dark => '深色';
 
   @override
-  String get mode_singleClassification => '分类（单选）';
+  String get mode_singleClassification => '逐项分类（单选）';
 
   @override
-  String get mode_multiClassification => '分类（多选）';
+  String get mode_multiClassification => '逐项分类（多选）';
 
   @override
-  String get mode_crossClassification => '交叉分类';
+  String get mode_crossClassification => '配对比较';
 
   @override
-  String get mode_singleClassSegmentation => '分割（二值）';
+  String get mode_singleClassSegmentation => '涂抹区域（二值）';
 
   @override
-  String get mode_multiClassSegmentation => '分割（多类别）';
+  String get mode_multiClassSegmentation => '涂抹区域（多类别）';
 
   @override
   String projectList_loadFailed(String error) {
@@ -831,7 +831,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get folder_unknown => '已关联的文件夹';
 
   @override
-  String get mode_boundingBox => '边界框';
+  String get mode_boundingBox => '框';
 
   @override
   String get mode_desc_boundingBox => '用框圈出物体，并为每个框指定类别。';
@@ -1377,7 +1377,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fileType_text => '文本';
 
   @override
-  String get mode_textSpan => '文本片段（NER）';
+  String get mode_textSpan => '文本范围';
 
   @override
   String get mode_desc_textSpan => '在 .txt / .md 文档中选择词语并标注类别（命名实体、关键词、个人信息等）。';
@@ -2682,7 +2682,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get taxo_fixed => '每个标注一个类别。';
 
   @override
-  String get mode_timeSeriesSpan => '时间序列范围';
+  String get mode_timeSeriesSpan => '时间范围';
 
   @override
   String get mode_desc_timeSeriesSpan => '在 .csv 序列上拖动，为范围（事件、异常、活动）标注类别。';
@@ -3136,10 +3136,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_stepPermissionAsk => '浏览器询问时点击“允许”';
 
   @override
-  String get splash_featClassify => '给图片分类';
+  String get splash_featClassify => '逐项分类';
 
   @override
-  String get splash_featBox => '用框圈出物体';
+  String get splash_featBox => '画框';
 
   @override
   String get splash_featSeg => '涂抹区域';
@@ -3154,13 +3154,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_subline => '数据不会上传到服务器，只保存在你的设备上。';
 
   @override
-  String get splash_featPolygon => '勾勒形状';
+  String get splash_featPolygon => '多边形轮廓';
 
   @override
-  String get splash_featKeypoint => '标记点（特征点）';
+  String get splash_featKeypoint => '标关键点';
 
   @override
-  String get splash_featTimeseries => '图表与文本区间标注';
+  String get splash_featTimeseries => '文本·时间范围';
 
   @override
   String get splash_featCollab => '多人协作标注';
@@ -4586,13 +4586,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get local_groupClassify => '图像分类';
+  String get local_groupClassify => '逐项分类';
 
   @override
-  String get local_groupBox => '物体边框';
+  String get local_groupBox => '框';
 
   @override
-  String get local_groupRegion => '区域选择（分割）';
+  String get local_groupRegion => '涂抹区域·多边形';
 
   @override
   String local_groupFits(int count) {
@@ -4609,4 +4609,54 @@ class AppLocalizationsZh extends AppLocalizations {
   String hub_lastUse(String project, int count, String when) {
     return '最近应用：$project · $count 条建议 · $when';
   }
+
+  @override
+  String get configPage_defaultName => '新项目';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return '例如：$examples';
+  }
+
+  @override
+  String get configPage_useExamples => '填入示例';
+
+  @override
+  String get configPage_needClass => '至少添加一个类别后即可创建。';
+
+  @override
+  String get configPage_noDataTitle => '不添加数据继续吗？';
+
+  @override
+  String get configPage_noDataBody => '还没有要标注的文件。之后可以在项目设置中添加。';
+
+  @override
+  String get configPage_addDataNow => '添加数据';
+
+  @override
+  String get configPage_skipData => '稍后添加';
+
+  @override
+  String get projectTile_addData => '添加数据';
+
+  @override
+  String get projectTile_noData => '暂无数据';
+
+  @override
+  String get projectList_trySample => '用示例试试';
+
+  @override
+  String get projectList_trySampleHint => '用 9 张图形图片马上体验分类标注。';
+
+  @override
+  String get sample_name => '示例：图形分类';
+
+  @override
+  String get sample_circle => '圆形';
+
+  @override
+  String get sample_square => '方形';
+
+  @override
+  String get sample_triangle => '三角形';
 }

@@ -98,6 +98,37 @@ void main() {
     expect(find.byType(ConfigureProjectPage), findsOneWidget);
   });
 
+  testWidgets('빈 상태: 예제로 체험하기는 도형 9장짜리 분류 프로젝트를 만든다', (tester) async {
+    await pump(tester);
+    await tester.runAsync(() async {
+      await tester.tap(find.byKey(const Key('project-try-sample')));
+      // 그림 그리기(toImage)는 실제 비동기라 runAsync 안에서 기다립니다.
+      for (var i = 0; i < 50 && storage.projects.isEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+    });
+    await tester.pumpAndSettle();
+    final saved = storage.projects.single;
+    expect(saved.name, 'Sample: shapes');
+    expect(saved.classes, ['circle', 'square', 'triangle']);
+    expect(saved.dataInfos, hasLength(9));
+    expect(find.byType(ProjectTile), findsOneWidget);
+  });
+
+  testWidgets('카드: 데이터가 없으면 라벨링 대신 데이터 추가로 안내한다', (tester) async {
+    await pump(tester, projects: [_p('p0', '', data: 0)]);
+    expect(
+      find.descendant(of: find.byType(ProjectTile), matching: find.text('New project')),
+      findsOneWidget,
+      reason: '이름이 비면 기본 이름',
+    );
+    expect(find.byKey(const Key('project-no-data')), findsOneWidget);
+    expect(find.text('Labeling'), findsNothing);
+    await tester.tap(find.byKey(const Key('project-add-data')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfigureProjectPage), findsOneWidget);
+  });
+
   testWidgets('카드: 모드·데이터 수·클래스 미리보기·진행률', (tester) async {
     storage = InMemoryStorageHelper();
     await pump(
@@ -106,7 +137,7 @@ void main() {
         _p('p1', 'Cats', data: 3, classes: const ['c1', 'c2', 'c3', 'c4', 'c5', 'c6']),
       ],
     );
-    expect(find.text('Classification (pick one)'), findsOneWidget);
+    expect(find.text('Classify each item (pick one)'), findsOneWidget);
     expect(find.text('3 items · 6 classes'), findsOneWidget);
     expect(find.text('c4'), findsOneWidget);
     expect(find.text('c5'), findsNothing);

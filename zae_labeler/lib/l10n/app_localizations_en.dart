@@ -200,19 +200,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get theme_dark => 'Dark';
 
   @override
-  String get mode_singleClassification => 'Classification (pick one)';
+  String get mode_singleClassification => 'Classify each item (pick one)';
 
   @override
-  String get mode_multiClassification => 'Classification (multiple)';
+  String get mode_multiClassification => 'Classify each item (multiple)';
 
   @override
-  String get mode_crossClassification => 'Cross classification';
+  String get mode_crossClassification => 'Compare pairs';
 
   @override
-  String get mode_singleClassSegmentation => 'Segmentation (binary)';
+  String get mode_singleClassSegmentation => 'Paint areas (yes/no)';
 
   @override
-  String get mode_multiClassSegmentation => 'Segmentation (several classes)';
+  String get mode_multiClassSegmentation => 'Paint areas (several classes)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -872,7 +872,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get folder_unknown => 'Linked folder';
 
   @override
-  String get mode_boundingBox => 'Bounding box';
+  String get mode_boundingBox => 'Boxes';
 
   @override
   String get mode_desc_boundingBox =>
@@ -1310,7 +1310,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ai_nothing => 'There is nothing to label.';
 
   @override
-  String get mode_polygon => 'Polygon';
+  String get mode_polygon => 'Polygons';
 
   @override
   String get mode_desc_polygon =>
@@ -1446,7 +1446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileType_text => 'Text';
 
   @override
-  String get mode_textSpan => 'Text spans (NER)';
+  String get mode_textSpan => 'Text ranges';
 
   @override
   String get mode_desc_textSpan =>
@@ -2830,7 +2830,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxo_fixed => 'One class per label.';
 
   @override
-  String get mode_timeSeriesSpan => 'Time-series ranges';
+  String get mode_timeSeriesSpan => 'Time ranges';
 
   @override
   String get mode_desc_timeSeriesSpan =>
@@ -3313,13 +3313,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_stepPermissionAsk => 'Press Allow when the browser asks';
 
   @override
-  String get splash_featClassify => 'Tag images';
+  String get splash_featClassify => 'Classify items';
 
   @override
-  String get splash_featBox => 'Draw boxes around objects';
+  String get splash_featBox => 'Draw boxes';
 
   @override
-  String get splash_featSeg => 'Paint regions';
+  String get splash_featSeg => 'Paint areas';
 
   @override
   String get splash_featAgent => 'AI auto-labeling';
@@ -3331,13 +3331,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splash_subline => 'Your data never leaves your device.';
 
   @override
-  String get splash_featPolygon => 'Outline shapes';
+  String get splash_featPolygon => 'Polygon outlines';
 
   @override
-  String get splash_featKeypoint => 'Mark points (landmarks)';
+  String get splash_featKeypoint => 'Place keypoints';
 
   @override
-  String get splash_featTimeseries => 'Mark ranges in graphs & text';
+  String get splash_featTimeseries => 'Text & time ranges';
 
   @override
   String get splash_featCollab => 'Label together';
@@ -4855,13 +4855,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get local_groupClassify => 'Image classification';
+  String get local_groupClassify => 'Classify items';
 
   @override
-  String get local_groupBox => 'Object boxes';
+  String get local_groupBox => 'Boxes';
 
   @override
-  String get local_groupRegion => 'Region select (segmentation)';
+  String get local_groupRegion => 'Paint areas & polygons';
 
   @override
   String local_groupFits(int count) {
@@ -4878,4 +4878,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String hub_lastUse(String project, int count, String when) {
     return 'Last used: $project · $count suggestions · $when';
   }
+
+  @override
+  String get configPage_defaultName => 'New project';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return 'e.g. $examples';
+  }
+
+  @override
+  String get configPage_useExamples => 'Use these examples';
+
+  @override
+  String get configPage_needClass =>
+      'Add at least one class to create the project.';
+
+  @override
+  String get configPage_noDataTitle => 'Continue without data?';
+
+  @override
+  String get configPage_noDataBody =>
+      'There are no files to label yet. You can add them later in project settings.';
+
+  @override
+  String get configPage_addDataNow => 'Add data';
+
+  @override
+  String get configPage_skipData => 'Add later';
+
+  @override
+  String get projectTile_addData => 'Add data';
+
+  @override
+  String get projectTile_noData => 'No data yet';
+
+  @override
+  String get projectList_trySample => 'Try a sample';
+
+  @override
+  String get projectList_trySampleHint =>
+      'Label 9 shape images right away to see how it works.';
+
+  @override
+  String get sample_name => 'Sample: shapes';
+
+  @override
+  String get sample_circle => 'circle';
+
+  @override
+  String get sample_square => 'square';
+
+  @override
+  String get sample_triangle => 'triangle';
 }

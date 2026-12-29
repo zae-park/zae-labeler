@@ -197,19 +197,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get theme_dark => 'ダーク';
 
   @override
-  String get mode_singleClassification => '分類（1つ選択）';
+  String get mode_singleClassification => '項目ごとに分類（1つ選択）';
 
   @override
-  String get mode_multiClassification => '分類（複数選択）';
+  String get mode_multiClassification => '項目ごとに分類（複数選択）';
 
   @override
-  String get mode_crossClassification => 'ペア分類';
+  String get mode_crossClassification => 'ペアを比較';
 
   @override
-  String get mode_singleClassSegmentation => 'セグメンテーション（2値）';
+  String get mode_singleClassSegmentation => '領域を塗る（2値）';
 
   @override
-  String get mode_multiClassSegmentation => 'セグメンテーション（複数クラス）';
+  String get mode_multiClassSegmentation => '領域を塗る（複数クラス）';
 
   @override
   String projectList_loadFailed(String error) {
@@ -841,7 +841,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get folder_unknown => 'リンクしたフォルダ';
 
   @override
-  String get mode_boundingBox => 'バウンディングボックス';
+  String get mode_boundingBox => 'ボックス';
 
   @override
   String get mode_desc_boundingBox => '物体を箱で囲み、それぞれにクラスを付けます。';
@@ -1396,7 +1396,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fileType_text => 'テキスト';
 
   @override
-  String get mode_textSpan => 'テキスト範囲（NER）';
+  String get mode_textSpan => 'テキスト範囲';
 
   @override
   String get mode_desc_textSpan =>
@@ -2731,7 +2731,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get taxo_fixed => 'ラベルごとにクラス1つ。';
 
   @override
-  String get mode_timeSeriesSpan => '時系列の範囲';
+  String get mode_timeSeriesSpan => '時間範囲';
 
   @override
   String get mode_desc_timeSeriesSpan =>
@@ -3198,10 +3198,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agent_stepPermissionAsk => 'ブラウザに聞かれたら「許可」を押してください';
 
   @override
-  String get splash_featClassify => '画像に分類を付ける';
+  String get splash_featClassify => '項目の分類';
 
   @override
-  String get splash_featBox => '物体を箱で囲む';
+  String get splash_featBox => 'ボックスを描く';
 
   @override
   String get splash_featSeg => '領域を塗る';
@@ -3216,13 +3216,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_subline => 'データはサーバーにアップロードされず、端末の中だけに保存されます。';
 
   @override
-  String get splash_featPolygon => '形を囲む';
+  String get splash_featPolygon => 'ポリゴンで囲む';
 
   @override
-  String get splash_featKeypoint => '点を打つ（ランドマーク）';
+  String get splash_featKeypoint => 'キーポイントを打つ';
 
   @override
-  String get splash_featTimeseries => 'グラフ・テキストの区間指定';
+  String get splash_featTimeseries => 'テキスト・時間範囲';
 
   @override
   String get splash_featCollab => 'みんなでラベリング';
@@ -4681,13 +4681,13 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get local_groupClassify => '画像分類';
+  String get local_groupClassify => '項目ごとに分類';
 
   @override
-  String get local_groupBox => '物体ボックス';
+  String get local_groupBox => 'ボックス';
 
   @override
-  String get local_groupRegion => '領域選択（セグメンテーション）';
+  String get local_groupRegion => '領域を塗る・ポリゴン';
 
   @override
   String local_groupFits(int count) {
@@ -4704,4 +4704,55 @@ class AppLocalizationsJa extends AppLocalizations {
   String hub_lastUse(String project, int count, String when) {
     return '最近の適用: $project · 提案 $count 件 · $when';
   }
+
+  @override
+  String get configPage_defaultName => '新しいプロジェクト';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return '例: $examples';
+  }
+
+  @override
+  String get configPage_useExamples => '例を入れる';
+
+  @override
+  String get configPage_needClass => 'クラスを1つ以上追加すると作成できます。';
+
+  @override
+  String get configPage_noDataTitle => 'データなしで進みますか？';
+
+  @override
+  String get configPage_noDataBody =>
+      'ラベル付けするファイルがまだありません。あとでプロジェクト設定から追加できます。';
+
+  @override
+  String get configPage_addDataNow => 'データを入れる';
+
+  @override
+  String get configPage_skipData => 'あとで入れる';
+
+  @override
+  String get projectTile_addData => 'データを追加';
+
+  @override
+  String get projectTile_noData => 'データなし';
+
+  @override
+  String get projectList_trySample => 'サンプルで試す';
+
+  @override
+  String get projectList_trySampleHint => '図形画像9枚ですぐに分類ラベル付けを試せます。';
+
+  @override
+  String get sample_name => 'サンプル: 図形の分類';
+
+  @override
+  String get sample_circle => '丸';
+
+  @override
+  String get sample_square => '四角';
+
+  @override
+  String get sample_triangle => '三角';
 }

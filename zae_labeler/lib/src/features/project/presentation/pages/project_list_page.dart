@@ -24,6 +24,7 @@ import '../widgets/project_tile.dart';
 import 'configuration_page.dart';
 import 'project_dashboard.dart';
 import 'my_page.dart';
+import '../sample_project.dart';
 
 enum ProjectSort { original, name }
 
@@ -93,6 +94,23 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
       builder: (_) => const SettingsPage(),
     ),
   );
+
+  bool _makingSample = false;
+
+  /// 예제 프로젝트(도형 9장)를 만들어 목록에 넣습니다.
+  Future<void> _trySample() async {
+    if (_makingSample) return;
+    setState(() => _makingSample = true);
+    try {
+      final project = await buildSampleProject(context.l10n);
+      await ref.read(projectListProvider.notifier).upsert(project);
+      if (mounted) GlobalAlertManager.show(context, context.l10n.configPage_created(project.name), type: AlertType.success);
+    } catch (e) {
+      if (mounted) GlobalAlertManager.show(context, '$e', type: AlertType.error);
+    } finally {
+      if (mounted) setState(() => _makingSample = false);
+    }
+  }
 
   Future<void> _importProject() async {
     try {
@@ -225,7 +243,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             ? _otherTab(projects)
             : projects.when(
                 data: (all) {
-                  if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject);
+                  if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject, onSample: _makingSample ? null : _trySample);
                   final list = _visible(all);
                   return RefreshIndicator(
                     onRefresh: _refresh,
@@ -339,7 +357,10 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
 class _EmptyState extends StatelessWidget {
   final VoidCallback onCreate;
   final VoidCallback onImport;
-  const _EmptyState({required this.onCreate, required this.onImport});
+
+  /// 예제로 체험하기(만드는 중이면 null)
+  final VoidCallback? onSample;
+  const _EmptyState({required this.onCreate, required this.onImport, required this.onSample});
 
   @override
   Widget build(BuildContext context) {
@@ -387,6 +408,19 @@ class _EmptyState extends StatelessWidget {
                 FilledButton.icon(onPressed: onCreate, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
                 OutlinedButton.icon(onPressed: onImport, icon: const Icon(Icons.file_upload_outlined), label: Text(l.appbar_project_import)),
               ],
+            ),
+            const SizedBox(height: 28),
+            // 자기 데이터 없이 바로 써 보기
+            TextButton.icon(
+              key: const Key('project-try-sample'),
+              onPressed: onSample,
+              icon: const Icon(Icons.category_outlined),
+              label: Text(l.projectList_trySample),
+            ),
+            Text(
+              l.projectList_trySampleHint,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
             ),
           ],
         ),

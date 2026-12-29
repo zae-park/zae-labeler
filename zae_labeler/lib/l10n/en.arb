@@ -68,11 +68,11 @@
     "theme_system": "System",
     "theme_light": "Light",
     "theme_dark": "Dark",
-    "mode_singleClassification": "Classification (pick one)",
-    "mode_multiClassification": "Classification (multiple)",
-    "mode_crossClassification": "Cross classification",
-    "mode_singleClassSegmentation": "Segmentation (binary)",
-    "mode_multiClassSegmentation": "Segmentation (several classes)",
+    "mode_singleClassification": "Classify each item (pick one)",
+    "mode_multiClassification": "Classify each item (multiple)",
+    "mode_crossClassification": "Compare pairs",
+    "mode_singleClassSegmentation": "Paint areas (yes/no)",
+    "mode_multiClassSegmentation": "Paint areas (several classes)",
     "projectList_loadFailed": "Couldn't load projects: {error}",
     "@projectList_loadFailed": {
         "placeholders": {
@@ -399,7 +399,7 @@
     "folder_continue": "Continue without them",
     "folder_ready": "Ready",
     "folder_unknown": "Linked folder",
-    "mode_boundingBox": "Bounding box",
+    "mode_boundingBox": "Boxes",
     "mode_desc_boundingBox": "Draw boxes around objects and give each a class.",
     "fmt_yolo": "YOLO",
     "fmt_yolo_desc": "One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.",
@@ -680,7 +680,7 @@
         }
     },
     "ai_nothing": "There is nothing to label.",
-    "mode_polygon": "Polygon",
+    "mode_polygon": "Polygons",
     "mode_desc_polygon": "Outline objects with polygons and give each a class.",
     "mode_keypoint": "Keypoints",
     "mode_desc_keypoint": "Place named points (e.g. joints, landmarks) on each object. The classes are the point names.",
@@ -748,7 +748,7 @@
     "agent_skillDesc": "Installs a labeling guide as a Claude Code skill (~/.claude/skills/zae-labeler), so Claude follows the same steps and rules every time. Run in a terminal:",
     "agent_promptsHint": "Agents that support MCP prompts also offer “label_project”, “fix_flagged”, “project_status” and “review_disputes” (for example /mcp__zae-labeler__label_project in Claude Code). They carry the full guide.",
     "fileType_text": "Text",
-    "mode_textSpan": "Text spans (NER)",
+    "mode_textSpan": "Text ranges",
     "mode_desc_textSpan": "Select words in .txt / .md documents and tag them with a class (named entities, keywords, PII…).",
     "textSpan_notText": "This item is not a text file. Text span labeling works with .txt and .md files.",
     "textSpan_hint": "Drag over words in the text, then click a class (or press 1–9 / Enter). Click a tagged span to select it; click another class to change it or press Delete to remove it.",
@@ -1657,7 +1657,7 @@
     "taxo_classes_binary_hint": "One class; mark where it is (binary).",
     "taxo_fixed_attrs": "One class per mark, plus optional tags.",
     "taxo_fixed": "One class per label.",
-    "mode_timeSeriesSpan": "Time-series ranges",
+    "mode_timeSeriesSpan": "Time ranges",
     "mode_desc_timeSeriesSpan": "Drag across a .csv series to mark ranges (events, anomalies, activities) with a class.",
     "timeSpan_notSeries": "This item is not a time series. Time-range labeling works with .csv files.",
     "timeSpan_hint": "Drag across the chart to mark a range with the selected class (1–9 picks a class). Click a range to select it; click another class to change it or press Delete to remove it.",
@@ -1912,15 +1912,15 @@
     "agent_stepAskDone": "Your agent is working",
     "agent_allDone": "All set",
     "agent_stepPermissionAsk": "Press Allow when the browser asks",
-    "splash_featClassify": "Tag images",
-    "splash_featBox": "Draw boxes around objects",
-    "splash_featSeg": "Paint regions",
+    "splash_featClassify": "Classify items",
+    "splash_featBox": "Draw boxes",
+    "splash_featSeg": "Paint areas",
     "splash_featAgent": "AI auto-labeling",
     "splash_or": "or",
     "splash_subline": "Your data never leaves your device.",
-    "splash_featPolygon": "Outline shapes",
-    "splash_featKeypoint": "Mark points (landmarks)",
-    "splash_featTimeseries": "Mark ranges in graphs & text",
+    "splash_featPolygon": "Polygon outlines",
+    "splash_featKeypoint": "Place keypoints",
+    "splash_featTimeseries": "Text & time ranges",
     "splash_featCollab": "Label together",
     "splash_featReview": "Review & compare",
     "splash_featExport": "Export to COCO & YOLO",
@@ -2849,9 +2849,9 @@
             }
         }
     },
-    "local_groupClassify": "Image classification",
-    "local_groupBox": "Object boxes",
-    "local_groupRegion": "Region select (segmentation)",
+    "local_groupClassify": "Classify items",
+    "local_groupBox": "Boxes",
+    "local_groupRegion": "Paint areas & polygons",
     "local_groupFits": "Fits {count} of your projects",
     "local_groupNoFit": "No matching project yet",
     "local_recommended": "Try first",
@@ -2875,5 +2875,28 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "configPage_defaultName": "New project",
+    "configPage_classExamples": "e.g. {examples}",
+    "@configPage_classExamples": {
+        "placeholders": {
+            "examples": {
+                "type": "String"
+            }
+        }
+    },
+    "configPage_useExamples": "Use these examples",
+    "configPage_needClass": "Add at least one class to create the project.",
+    "configPage_noDataTitle": "Continue without data?",
+    "configPage_noDataBody": "There are no files to label yet. You can add them later in project settings.",
+    "configPage_addDataNow": "Add data",
+    "configPage_skipData": "Add later",
+    "projectTile_addData": "Add data",
+    "projectTile_noData": "No data yet",
+    "projectList_trySample": "Try a sample",
+    "projectList_trySampleHint": "Label 9 shape images right away to see how it works.",
+    "sample_name": "Sample: shapes",
+    "sample_circle": "circle",
+    "sample_square": "square",
+    "sample_triangle": "triangle"
 }

@@ -17,10 +17,11 @@ class ProjectValidator {
   static final RegExp _allowedName = RegExp(r"^[\p{L}\p{N}\s\-\._\(\)\[\]\{\}!@#\$%&\+]+$", unicode: true);
 
   /// ✅ 저장 직전 전체 검증 (ID/이름/클래스/데이터)
-  static void validate(Project project) {
+  /// [draft]: 만드는 중인 새 프로젝트. 이름·클래스가 비어 있어도 됩니다(만들 때 다시 검증).
+  static void validate(Project project, {bool draft = false}) {
     checkProjectId(project.id);
-    checkProjectName(project.name);
-    checkClasses(project.classes);
+    if (!draft || project.name.trim().isNotEmpty) checkProjectName(project.name);
+    checkClasses(project.classes, allowEmpty: draft);
     checkDataInfos(project.dataInfos);
   }
 
@@ -50,7 +51,8 @@ class ProjectValidator {
   }
 
   /// 🔹 클래스 목록: 비어있지 않음, 공백/중복/길이/문자 제한
-  static void checkClasses(List<String> classes) {
+  static void checkClasses(List<String> classes, {bool allowEmpty = false}) {
+    if (classes.isEmpty && allowEmpty) return;
     if (classes.isEmpty) {
       throw ArgumentError('❌ 클래스 목록이 비어 있습니다.');
     }

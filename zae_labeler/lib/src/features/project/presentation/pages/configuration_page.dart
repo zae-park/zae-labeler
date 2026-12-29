@@ -39,7 +39,7 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
   ProjectEditorNotifier get _editor => ref.read(projectEditorProvider(widget.project).notifier);
 
   Future<void> _confirm(bool isNewProject) async {
-    final saved = await _editor.confirm();
+    final saved = await _editor.confirm(defaultName: context.l10n.configPage_defaultName);
     if (!mounted) return;
     final l = context.l10n;
     if (saved == null) {
@@ -48,6 +48,26 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
     }
     GlobalAlertManager.show(context, isNewProject ? l.configPage_created(saved.name) : l.configPage_updated(saved.name), type: AlertType.success);
     Navigator.pop(context, saved);
+  }
+
+  /// 다음 단계로. 데이터 단계에서 데이터가 하나도 없으면 한 번 묻습니다(데이터 없는 프로젝트가 생기지 않게).
+  Future<void> _next(ProjectEditorState state) async {
+    if (_step == 1 && state.project.dataInfos.isEmpty) {
+      final l = context.l10n;
+      final skip = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.configPage_noDataTitle),
+          content: Text(l.configPage_noDataBody),
+          actions: [
+            TextButton(key: const Key('config-skip-data'), onPressed: () => Navigator.pop(ctx, true), child: Text(l.configPage_skipData)),
+            FilledButton(key: const Key('config-add-data'), onPressed: () => Navigator.pop(ctx, false), child: Text(l.configPage_addDataNow)),
+          ],
+        ),
+      );
+      if (skip != true || !mounted) return;
+    }
+    setState(() => _step++);
   }
 
   @override
@@ -76,8 +96,8 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
       if (state.isEditing) {
         _confirm(false);
       } else if (_step < last) {
-        setState(() => _step++);
-      } else {
+        _next(state);
+      } else if (state.project.classes.isNotEmpty) {
         _confirm(true);
       }
     }
@@ -130,20 +150,31 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
             children: [
               if (_step > 0)
                 OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left_rounded), label: Text(l.common_back)),
-              const Spacer(),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _step == last && state.project.classes.isEmpty
+                    ? Text(
+                        l.configPage_needClass,
+                        key: const Key('config-need-class'),
+                        textAlign: TextAlign.end,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                      )
+                    : const SizedBox.shrink(),
+              ),
+              const SizedBox(width: 12),
               _withShortcutTip(
                 context,
                 _step < last
                     ? FilledButton.icon(
                         key: const Key('config-next'),
-                        onPressed: () => setState(() => _step++),
+                        onPressed: () => _next(state),
                         icon: const Icon(Icons.chevron_right_rounded),
                         iconAlignment: IconAlignment.end,
                         label: Text(l.navigation_next),
                       )
                     : FilledButton.icon(
                         key: const Key('config-create'),
-                        onPressed: state.isBusy ? null : () => _confirm(true),
+                        onPressed: state.isBusy || state.project.classes.isEmpty ? null : () => _confirm(true),
                         icon: const Icon(Icons.check_rounded),
                         label: Text(state.isBusy ? l.configPage_saving : l.configPage_create),
                       ),
