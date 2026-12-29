@@ -13,6 +13,31 @@ on:
   workflow_dispatch:
 
 jobs:
+  oauth:
+    # 데스크톱 Google 로그인·Drive용 OAuth 클라이언트 시크릿이 있고, Google이 그 클라이언트를 아는지 확인합니다.
+    # 값은 출력하지 않습니다. 틀린 코드로 토큰을 요청해 "invalid_grant"(클라이언트는 맞음)인지 "invalid_client"인지만 봅니다.
+    name: Desktop OAuth client
+    runs-on: ubuntu-latest
+    env:
+      CID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+      CSECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
+    steps:
+      - name: Check secrets and client
+        run: |
+          [ -n "$CID" ] || { echo "::error::GOOGLE_DESKTOP_CLIENT_ID 시크릿이 없습니다"; exit 1; }
+          [ -n "$CSECRET" ] || { echo "::error::GOOGLE_DESKTOP_CLIENT_SECRET 시크릿이 없습니다"; exit 1; }
+          case "$CID" in *.apps.googleusercontent.com) echo "클라이언트 ID 형식 확인" ;; *) echo "::error::클라이언트 ID가 ...apps.googleusercontent.com 형식이 아닙니다(앞뒤 공백?)"; exit 1 ;; esac
+          case "$CID" in 481999041784-*) echo "Firebase 프로젝트(zae-labeler)와 같은 프로젝트" ;; *) echo "::error::클라이언트가 zae-labeler 프로젝트(481999041784)가 아닌 다른 프로젝트에 있습니다"; exit 1 ;; esac
+          ERR=$(curl -s -X POST https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$CID" --data-urlencode "client_secret=$CSECRET" \
+            -d code=probe -d grant_type=authorization_code -d redirect_uri=http://127.0.0.1 | jq -r '.error // "none"')
+          echo "Google 응답: $ERR"
+          case "$ERR" in
+            invalid_grant) echo "클라이언트 ID·보안 비밀 확인(Google이 받아 줌)" ;;
+            invalid_client|unauthorized_client) echo "::error::Google이 이 클라이언트 ID·보안 비밀을 받지 않습니다($ERR). 값이나 유형(데스크톱 앱)을 확인하세요"; exit 1 ;;
+            *) echo "::warning::예상과 다른 응답($ERR)" ;;
+          esac
+
   macos:
     name: macOS build (macos-15-intel)
     runs-on: macos-15-intel
@@ -46,7 +71,10 @@ jobs:
 
       - name: Build
         working-directory: ./zae_labeler
-        run: flutter build macos --release --dart-define=FLAVOR=production
+        run: flutter build macos --release --dart-define=FLAVOR=production --dart-define=GOOGLE_DESKTOP_CLIENT_ID="$CID" --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET="$CSECRET"
+        env:
+          CID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          CSECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
 
       - name: Check universal binary (Apple silicon + Intel)
         working-directory: ./zae_labeler
