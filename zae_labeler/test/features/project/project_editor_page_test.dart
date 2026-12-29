@@ -231,9 +231,24 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
 
+      // 데이터 없이 다음: 한 번 묻고, "데이터 넣기"면 그대로 머묾
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();
+      expect(find.text('Continue without data?'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('config-add-data')));
+      await tester.pumpAndSettle();
+      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('config-skip-data')));
+      await tester.pumpAndSettle();
       expect(find.text('Add data first and we\'ll suggest classes from folder and file names.'), findsOneWidget);
+
+      // 클래스는 비어서 시작: 예시만 보이고, 비어 있으면 만들 수 없음
+      expect(find.byKey(const Key('no-classes')), findsOneWidget);
+      expect(find.text('e.g. ${LabelingMode.multiClassification.defaultClasses.join(', ')}'), findsOneWidget);
+      expect(find.byKey(const Key('config-need-class')), findsOneWidget);
+      expect(tester.widget<FilledButton>(find.byKey(const Key('config-create'))).onPressed, isNull);
       await tester.enterText(find.byKey(const ValueKey('class-input')), 'crow');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
@@ -248,8 +263,8 @@ void main() {
       final saved = storage.projects.single;
       expect(saved.name, 'Birds');
       expect(saved.mode, LabelingMode.multiClassification);
-      // 클래스를 손대지 않고 모드를 바꾸면 새 모드의 예시 클래스로 바뀝니다.
-      expect(saved.classes, [...LabelingMode.multiClassification.defaultClasses, 'crow', 'owl', 'hawk']);
+      // 예시 클래스를 미리 채우지 않습니다.
+      expect(saved.classes, ['crow', 'owl', 'hawk']);
       await tester.pump(const Duration(seconds: 3));
     });
 
@@ -318,7 +333,28 @@ void main() {
       await ctrlEnter();
       expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget, reason: '데이터 단계로');
       await ctrlEnter();
+      await tester.tap(find.byKey(const Key('config-skip-data')));
+      await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey('class-input')), findsOneWidget, reason: '클래스 단계로');
+    });
+
+    testWidgets('새 프로젝트: 이름을 비워 두면 언어에 맞는 기본 이름, 예시로 채우기', (tester) async {
+      await pump(tester, null);
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, 'Next'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('config-skip-data')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('use-example-classes')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('no-classes')), findsNothing);
+      await tester.tap(find.byKey(const Key('config-create')));
+      await tester.pumpAndSettle();
+      final saved = storage.projects.single;
+      expect(saved.name, 'New project');
+      expect(saved.classes, LabelingMode.singleClassification.defaultClasses);
+      await tester.pump(const Duration(seconds: 3));
     });
 
     testWidgets('수정 화면 Ctrl+Enter: 저장하고 닫힘', (tester) async {

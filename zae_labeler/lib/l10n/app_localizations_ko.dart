@@ -197,19 +197,19 @@ class AppLocalizationsKo extends AppLocalizations {
   String get theme_dark => '다크';
 
   @override
-  String get mode_singleClassification => '분류 (하나만)';
+  String get mode_singleClassification => '항목 분류 (하나만)';
 
   @override
-  String get mode_multiClassification => '분류 (여러 개)';
+  String get mode_multiClassification => '항목 분류 (여러 개)';
 
   @override
-  String get mode_crossClassification => '교차 분류';
+  String get mode_crossClassification => '두 항목 비교';
 
   @override
-  String get mode_singleClassSegmentation => '세그멘테이션 (있다/없다)';
+  String get mode_singleClassSegmentation => '영역 칠하기 (있다/없다)';
 
   @override
-  String get mode_multiClassSegmentation => '세그멘테이션 (여러 클래스)';
+  String get mode_multiClassSegmentation => '영역 칠하기 (여러 클래스)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -842,7 +842,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get folder_unknown => '연결한 폴더';
 
   @override
-  String get mode_boundingBox => '바운딩 박스';
+  String get mode_boundingBox => '박스';
 
   @override
   String get mode_desc_boundingBox => '객체에 사각형을 그리고 클래스를 붙입니다.';
@@ -1253,7 +1253,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ai_nothing => '라벨링할 항목이 없습니다.';
 
   @override
-  String get mode_polygon => '폴리곤';
+  String get mode_polygon => '다각형';
 
   @override
   String get mode_desc_polygon => '객체의 윤곽을 다각형으로 따고 클래스를 붙입니다.';
@@ -1378,7 +1378,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fileType_text => '텍스트';
 
   @override
-  String get mode_textSpan => '텍스트 구간 (개체명)';
+  String get mode_textSpan => '텍스트 구간';
 
   @override
   String get mode_desc_textSpan =>
@@ -3184,10 +3184,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_stepPermissionAsk => '브라우저가 물으면 허용을 누르세요';
 
   @override
-  String get splash_featClassify => '이미지 분류';
+  String get splash_featClassify => '항목 분류';
 
   @override
-  String get splash_featBox => '사물에 박스 그리기';
+  String get splash_featBox => '박스 그리기';
 
   @override
   String get splash_featSeg => '영역 칠하기';
@@ -3202,13 +3202,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splash_subline => '데이터는 서버에 올리지 않고 내 기기에만 저장됩니다.';
 
   @override
-  String get splash_featPolygon => '윤곽선 따기';
+  String get splash_featPolygon => '다각형 윤곽';
 
   @override
-  String get splash_featKeypoint => '점 찍기(랜드마크)';
+  String get splash_featKeypoint => '키포인트 찍기';
 
   @override
-  String get splash_featTimeseries => '그래프·텍스트 구간 표시';
+  String get splash_featTimeseries => '텍스트·시계열 구간';
 
   @override
   String get splash_featCollab => '함께 라벨링';
@@ -4658,13 +4658,13 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get local_groupClassify => '이미지 분류';
+  String get local_groupClassify => '항목 분류';
 
   @override
-  String get local_groupBox => '물체 박스';
+  String get local_groupBox => '박스';
 
   @override
-  String get local_groupRegion => '영역 선택 (세그멘테이션)';
+  String get local_groupRegion => '영역 칠하기·다각형';
 
   @override
   String local_groupFits(int count) {
@@ -4681,4 +4681,55 @@ class AppLocalizationsKo extends AppLocalizations {
   String hub_lastUse(String project, int count, String when) {
     return '최근 적용: $project · 제안 $count개 · $when';
   }
+
+  @override
+  String get configPage_defaultName => '새 프로젝트';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return '예: $examples';
+  }
+
+  @override
+  String get configPage_useExamples => '예시로 채우기';
+
+  @override
+  String get configPage_needClass => '클래스를 하나 이상 넣으면 만들 수 있어요.';
+
+  @override
+  String get configPage_noDataTitle => '데이터 없이 넘어갈까요?';
+
+  @override
+  String get configPage_noDataBody =>
+      '라벨링할 파일이 아직 없습니다. 나중에 프로젝트 설정에서 추가할 수 있어요.';
+
+  @override
+  String get configPage_addDataNow => '데이터 넣기';
+
+  @override
+  String get configPage_skipData => '나중에 넣기';
+
+  @override
+  String get projectTile_addData => '데이터 추가';
+
+  @override
+  String get projectTile_noData => '데이터 없음';
+
+  @override
+  String get projectList_trySample => '예제로 체험하기';
+
+  @override
+  String get projectList_trySampleHint => '도형 이미지 9장으로 분류 라벨링을 바로 해 볼 수 있어요.';
+
+  @override
+  String get sample_name => '예제: 도형 분류';
+
+  @override
+  String get sample_circle => '동그라미';
+
+  @override
+  String get sample_square => '네모';
+
+  @override
+  String get sample_triangle => '세모';
 }

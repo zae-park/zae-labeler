@@ -68,7 +68,13 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
         TextFormField(
           key: const ValueKey('project-name'),
           initialValue: state.project.name,
-          decoration: InputDecoration(labelText: l.project_name, errorText: state.error, errorMaxLines: 3),
+          decoration: InputDecoration(
+            labelText: l.project_name,
+            hintText: l.configPage_defaultName,
+            floatingLabelBehavior: FloatingLabelBehavior.always,
+            errorText: state.error,
+            errorMaxLines: 3,
+          ),
           onChanged: editor.setName,
         ),
         const SizedBox(height: 24),

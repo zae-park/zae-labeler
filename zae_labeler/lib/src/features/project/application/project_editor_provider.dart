@@ -92,7 +92,9 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
 
     _latest =
         initial ??
-        Project(id: const Uuid().v4(), name: 'New Project', mode: LabelingMode.singleClassification, classes: LabelingMode.singleClassification.defaultClasses);
+        // 새 프로젝트: 이름은 비워 두고(화면이 언어에 맞는 기본 이름을 보여 줌), 클래스도 비워 둡니다.
+        // 예시 클래스를 미리 채우면 지우지 않고 넘어가 쓰지 않는 클래스가 남기 쉽습니다(화면에서 "예시로 채우기"로 넣을 수 있음).
+        Project(id: const Uuid().v4(), name: '', mode: LabelingMode.singleClassification, classes: const []);
     return ProjectEditorState(project: _latest, isEditing: initial != null);
   }
 
@@ -121,7 +123,10 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   /// 사용자에게 보여줄 오류 문장(앞의 기호 표시는 뗍니다).
   static String _messageOf(Object e) => (e is ArgumentError ? '${e.message}' : '$e').replaceFirst(RegExp(r'^[❌⚠️\s]+'), '');
 
-  EditProjectUseCase get _editor => ref.read(projectUseCasesProvider).editor;
+  EditProjectUseCase get _editor {
+    final editor = ref.read(projectUseCasesProvider).editor;
+    return state.isEditing ? editor : editor.forDraft;
+  }
 
   /// 화면에는 즉시 반영하고, 저장은 [renameDebounce] 뒤 한 번만 합니다.
   void setName(String name) {
@@ -143,12 +148,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   /// 모드를 바꾸면 기존 라벨은 삭제됩니다(EditProjectUseCase 기본 정책).
   Future<bool> setLabelingMode(LabelingMode mode) async {
     if (state.project.mode == mode) return true;
-    // 새 프로젝트에서 클래스를 아직 손대지 않았다면 새 모드의 예시 클래스로 바꿉니다.
-    final untouched = !state.isEditing && listEquals(state.project.classes, state.project.mode.defaultClasses);
-    return _apply((p) async {
-      final changed = await _editor.changeMode(p, mode);
-      return untouched ? _editor.setClasses(changed, mode.defaultClasses) : changed;
-    });
+    return _apply((p) => _editor.changeMode(p, mode));
   }
 
   Future<bool> addClass(String className) async {
@@ -452,7 +452,9 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
 
   /// 확정: 목록에 반영하고 목록 전체를 저장합니다.
   /// 검증에 실패하면 저장하지 않고 null을 돌려줍니다(이유는 [ProjectEditorState.error]).
-  Future<Project?> confirm() async {
+  /// [defaultName]: 이름을 비워 뒀을 때 쓸 이름(화면 언어에 맞춘 "새 프로젝트").
+  Future<Project?> confirm({String? defaultName}) async {
+    if (defaultName != null && state.project.name.trim().isEmpty) setName(defaultName);
     if (!await flushPendingName()) return null;
     final project = state.project;
     try {

@@ -82,9 +82,9 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
         if (_suggestable(widget.state.project.mode)) ...[const SizedBox(height: 12), _SuggestionPanel(state: widget.state, editor: widget.editor)],
         const SizedBox(height: 16),
         if (classes.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Text(l.configPage_noClasses, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+          _NoClasses(
+            examples: widget.state.project.mode.defaultClasses,
+            onUse: () => widget.editor.addClasses(widget.state.project.mode.defaultClasses.join('\n')),
           )
         else ...[
           Text(l.configPage_classOrderHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
@@ -305,6 +305,42 @@ class _ShortcutBadge extends StatelessWidget {
       child: Text(
         index < 9 ? '${index + 1}' : '',
         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color != null ? Colors.white : scheme.onSurfaceVariant),
+      ),
+    );
+  }
+}
+
+/// 클래스가 없을 때: 이 라벨링 종류의 예시를 흐리게 보여 주고, 원하면 한 번에 채웁니다.
+class _NoClasses extends StatelessWidget {
+  final List<String> examples;
+  final VoidCallback onUse;
+  const _NoClasses({required this.examples, required this.onUse});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Container(
+      key: const Key('no-classes'),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        children: [
+          Text(l.configPage_noClasses, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+          if (examples.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              l.configPage_classExamples(examples.join(', ')),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 4),
+            TextButton(key: const Key('use-example-classes'), onPressed: onUse, child: Text(l.configPage_useExamples)),
+          ],
+        ],
       ),
     );
   }

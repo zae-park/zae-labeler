@@ -2268,6 +2268,36 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String local_recommended = keepWords(_i.local_recommended);
   @override
+  late final String configPage_defaultName = keepWords(_i.configPage_defaultName);
+  @override
+  late final String configPage_useExamples = keepWords(_i.configPage_useExamples);
+  @override
+  late final String configPage_needClass = keepWords(_i.configPage_needClass);
+  @override
+  late final String configPage_noDataTitle = keepWords(_i.configPage_noDataTitle);
+  @override
+  late final String configPage_noDataBody = keepWords(_i.configPage_noDataBody);
+  @override
+  late final String configPage_addDataNow = keepWords(_i.configPage_addDataNow);
+  @override
+  late final String configPage_skipData = keepWords(_i.configPage_skipData);
+  @override
+  late final String projectTile_addData = keepWords(_i.projectTile_addData);
+  @override
+  late final String projectTile_noData = keepWords(_i.projectTile_noData);
+  @override
+  late final String projectList_trySample = keepWords(_i.projectList_trySample);
+  @override
+  late final String projectList_trySampleHint = keepWords(_i.projectList_trySampleHint);
+  @override
+  late final String sample_name = keepWords(_i.sample_name);
+  @override
+  late final String sample_circle = keepWords(_i.sample_circle);
+  @override
+  late final String sample_square = keepWords(_i.sample_square);
+  @override
+  late final String sample_triangle = keepWords(_i.sample_triangle);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2681,6 +2711,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String local_groupFits(int count) => keepWords(_i.local_groupFits(count));
   @override
   String hub_lastUse(String project, int count, String when) => keepWords(_i.hub_lastUse(project, count, when));
+  @override
+  String configPage_classExamples(String examples) => keepWords(_i.configPage_classExamples(examples));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

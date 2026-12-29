@@ -117,10 +117,13 @@ class ProjectTile extends ConsumerWidget {
     final percent = summary == null || summary.total == 0 ? null : (summary.complete * 100 / summary.total).floor();
     final hint = match == null ? null : _matchText(l, match!);
     final started = summary != null && summary.complete + summary.warning > 0;
+    // 데이터가 없으면 라벨링 대신 데이터 추가(설정 화면)로 안내합니다.
+    final noData = project.dataInfos.isEmpty;
+    void primary() => noData ? _openEditPage(context) : _openLabelingPage(context, ref);
 
     return _HoverCard(
       accent: project.mode.accentFor(theme.brightness),
-      onTap: () => _openLabelingPage(context, ref),
+      onTap: primary,
       onMenu: (at) => _showActions(context, ref, at: at),
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -138,7 +141,7 @@ class ProjectTile extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        project.name,
+                        project.name.trim().isEmpty ? l.configPage_defaultName : project.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
@@ -229,22 +232,23 @@ class ProjectTile extends ConsumerWidget {
                 const SizedBox(height: 14),
                 _ClassPreview(classes: project.classes),
                 const SizedBox(height: 18),
-                Row(
-                  children: [
-                    Expanded(child: _ProgressBar(summary: summary)),
-                    const SizedBox(width: 10),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(minWidth: 40),
-                      child: summary != null && summary.total > 0 && !started
-                          ? Text(l.projectTile_notStarted, key: const Key('project-not-started'), textAlign: TextAlign.end, style: muted)
-                          : Text(
-                              percent == null ? '–' : '$percent%',
-                              textAlign: TextAlign.end,
-                              style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-                            ),
-                    ),
-                  ],
-                ),
+                if (!noData)
+                  Row(
+                    children: [
+                      Expanded(child: _ProgressBar(summary: summary)),
+                      const SizedBox(width: 10),
+                      ConstrainedBox(
+                        constraints: const BoxConstraints(minWidth: 40),
+                        child: summary != null && summary.total > 0 && !started
+                            ? Text(l.projectTile_notStarted, key: const Key('project-not-started'), textAlign: TextAlign.end, style: muted)
+                            : Text(
+                                percent == null ? '–' : '$percent%',
+                                textAlign: TextAlign.end,
+                                style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+                              ),
+                      ),
+                    ],
+                  ),
                 const SizedBox(height: 10),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -253,7 +257,15 @@ class ProjectTile extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(summary == null ? '…' : l.projectTile_progress(summary.complete, summary.total), style: muted),
+                          Text(
+                            noData
+                                ? l.projectTile_noData
+                                : summary == null
+                                ? '…'
+                                : l.projectTile_progress(summary.complete, summary.total),
+                            key: noData ? const Key('project-no-data') : null,
+                            style: muted,
+                          ),
                           _LastActivity(projectId: project.id, style: muted),
                           if (shared != null && shared.roles.length > 1) ...[
                             const SizedBox(height: 6),
@@ -285,13 +297,20 @@ class ProjectTile extends ConsumerWidget {
                     if (MediaQuery.sizeOf(context).width < 360)
                       (started ? IconButton.filled : IconButton.filledTonal)(
                         key: const Key('project-label-compact'),
-                        tooltip: l.projectTile_label,
-                        onPressed: () => _openLabelingPage(context, ref),
-                        icon: const Icon(Icons.play_arrow_rounded),
+                        tooltip: noData ? l.projectTile_addData : l.projectTile_label,
+                        onPressed: primary,
+                        icon: Icon(noData ? Icons.add_photo_alternate_outlined : Icons.play_arrow_rounded),
+                      )
+                    else if (noData)
+                      FilledButton.tonalIcon(
+                        key: const Key('project-add-data'),
+                        onPressed: primary,
+                        icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
+                        label: Text(l.projectTile_addData),
                       )
                     else
                       (started ? FilledButton.icon : FilledButton.tonalIcon)(
-                        onPressed: () => _openLabelingPage(context, ref),
+                        onPressed: primary,
                         icon: const Icon(Icons.play_arrow_rounded, size: 18),
                         label: Text(l.projectTile_label),
                       ),

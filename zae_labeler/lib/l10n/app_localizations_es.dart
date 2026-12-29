@@ -200,19 +200,20 @@ class AppLocalizationsEs extends AppLocalizations {
   String get theme_dark => 'Oscuro';
 
   @override
-  String get mode_singleClassification => 'Clasificación (una opción)';
+  String get mode_singleClassification =>
+      'Clasificar cada elemento (una opción)';
 
   @override
-  String get mode_multiClassification => 'Clasificación (varias)';
+  String get mode_multiClassification => 'Clasificar cada elemento (varias)';
 
   @override
-  String get mode_crossClassification => 'Clasificación cruzada';
+  String get mode_crossClassification => 'Comparar pares';
 
   @override
-  String get mode_singleClassSegmentation => 'Segmentación (binaria)';
+  String get mode_singleClassSegmentation => 'Pintar zonas (sí/no)';
 
   @override
-  String get mode_multiClassSegmentation => 'Segmentación (varias clases)';
+  String get mode_multiClassSegmentation => 'Pintar zonas (varias clases)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -879,7 +880,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get folder_unknown => 'Carpeta vinculada';
 
   @override
-  String get mode_boundingBox => 'Cuadro delimitador';
+  String get mode_boundingBox => 'Cajas';
 
   @override
   String get mode_desc_boundingBox =>
@@ -1320,7 +1321,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ai_nothing => 'No hay nada que etiquetar.';
 
   @override
-  String get mode_polygon => 'Polígono';
+  String get mode_polygon => 'Polígonos';
 
   @override
   String get mode_desc_polygon =>
@@ -1460,7 +1461,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fileType_text => 'Texto';
 
   @override
-  String get mode_textSpan => 'Fragmentos de texto (NER)';
+  String get mode_textSpan => 'Rangos de texto';
 
   @override
   String get mode_desc_textSpan =>
@@ -2861,7 +2862,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get taxo_fixed => 'Una clase por etiqueta.';
 
   @override
-  String get mode_timeSeriesSpan => 'Rangos de series temporales';
+  String get mode_timeSeriesSpan => 'Rangos de tiempo';
 
   @override
   String get mode_desc_timeSeriesSpan =>
@@ -3351,13 +3352,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pulsa Permitir cuando el navegador lo pida';
 
   @override
-  String get splash_featClassify => 'Etiquetar imágenes';
+  String get splash_featClassify => 'Clasificar elementos';
 
   @override
-  String get splash_featBox => 'Dibujar cajas en objetos';
+  String get splash_featBox => 'Dibujar cajas';
 
   @override
-  String get splash_featSeg => 'Pintar regiones';
+  String get splash_featSeg => 'Pintar zonas';
 
   @override
   String get splash_featAgent => 'Etiquetado automático con IA';
@@ -3369,13 +3370,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get splash_subline => 'Tus datos nunca salen de tu dispositivo.';
 
   @override
-  String get splash_featPolygon => 'Contornear formas';
+  String get splash_featPolygon => 'Contornos con polígonos';
 
   @override
-  String get splash_featKeypoint => 'Marcar puntos (referencias)';
+  String get splash_featKeypoint => 'Marcar puntos clave';
 
   @override
-  String get splash_featTimeseries => 'Marcar rangos en gráficas y texto';
+  String get splash_featTimeseries => 'Rangos de texto y tiempo';
 
   @override
   String get splash_featCollab => 'Etiquetar en equipo';
@@ -4903,13 +4904,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get local_groupClassify => 'Clasificación de imágenes';
+  String get local_groupClassify => 'Clasificar cada elemento';
 
   @override
-  String get local_groupBox => 'Cajas de objetos';
+  String get local_groupBox => 'Cajas';
 
   @override
-  String get local_groupRegion => 'Selección de región (segmentación)';
+  String get local_groupRegion => 'Pintar zonas y polígonos';
 
   @override
   String local_groupFits(int count) {
@@ -4926,4 +4927,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String hub_lastUse(String project, int count, String when) {
     return 'Último uso: $project · $count sugerencias · $when';
   }
+
+  @override
+  String get configPage_defaultName => 'Proyecto nuevo';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return 'p. ej. $examples';
+  }
+
+  @override
+  String get configPage_useExamples => 'Usar estos ejemplos';
+
+  @override
+  String get configPage_needClass =>
+      'Añade al menos una clase para crear el proyecto.';
+
+  @override
+  String get configPage_noDataTitle => '¿Continuar sin datos?';
+
+  @override
+  String get configPage_noDataBody =>
+      'Aún no hay archivos para etiquetar. Puedes añadirlos luego en los ajustes del proyecto.';
+
+  @override
+  String get configPage_addDataNow => 'Añadir datos';
+
+  @override
+  String get configPage_skipData => 'Añadir luego';
+
+  @override
+  String get projectTile_addData => 'Añadir datos';
+
+  @override
+  String get projectTile_noData => 'Sin datos';
+
+  @override
+  String get projectList_trySample => 'Probar un ejemplo';
+
+  @override
+  String get projectList_trySampleHint =>
+      'Etiqueta 9 imágenes de figuras para ver cómo funciona.';
+
+  @override
+  String get sample_name => 'Ejemplo: figuras';
+
+  @override
+  String get sample_circle => 'círculo';
+
+  @override
+  String get sample_square => 'cuadrado';
+
+  @override
+  String get sample_triangle => 'triángulo';
 }

@@ -200,19 +200,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get theme_dark => 'डार्क';
 
   @override
-  String get mode_singleClassification => 'वर्गीकरण (एक चुनें)';
+  String get mode_singleClassification => 'हर आइटम का वर्गीकरण (एक चुनें)';
 
   @override
-  String get mode_multiClassification => 'वर्गीकरण (कई)';
+  String get mode_multiClassification => 'हर आइटम का वर्गीकरण (कई)';
 
   @override
-  String get mode_crossClassification => 'क्रॉस वर्गीकरण';
+  String get mode_crossClassification => 'जोड़ियों की तुलना';
 
   @override
-  String get mode_singleClassSegmentation => 'सेगमेंटेशन (बाइनरी)';
+  String get mode_singleClassSegmentation => 'क्षेत्र रंगें (हाँ/नहीं)';
 
   @override
-  String get mode_multiClassSegmentation => 'सेगमेंटेशन (कई क्लास)';
+  String get mode_multiClassSegmentation => 'क्षेत्र रंगें (कई क्लास)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -873,7 +873,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get folder_unknown => 'लिंक किया गया फ़ोल्डर';
 
   @override
-  String get mode_boundingBox => 'बाउंडिंग बॉक्स';
+  String get mode_boundingBox => 'बॉक्स';
 
   @override
   String get mode_desc_boundingBox =>
@@ -1449,7 +1449,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fileType_text => 'टेक्स्ट';
 
   @override
-  String get mode_textSpan => 'टेक्स्ट अंश (NER)';
+  String get mode_textSpan => 'टेक्स्ट दायरे';
 
   @override
   String get mode_desc_textSpan =>
@@ -2832,7 +2832,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get taxo_fixed => 'हर लेबल पर एक क्लास।';
 
   @override
-  String get mode_timeSeriesSpan => 'टाइम सीरीज़ दायरे';
+  String get mode_timeSeriesSpan => 'समय दायरे';
 
   @override
   String get mode_desc_timeSeriesSpan =>
@@ -3313,10 +3313,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get agent_stepPermissionAsk => 'ब्राउज़र पूछे तो अनुमति दें दबाएँ';
 
   @override
-  String get splash_featClassify => 'छवियों को टैग करें';
+  String get splash_featClassify => 'आइटम वर्गीकरण';
 
   @override
-  String get splash_featBox => 'वस्तुओं के चारों ओर बॉक्स';
+  String get splash_featBox => 'बॉक्स बनाएँ';
 
   @override
   String get splash_featSeg => 'क्षेत्र रंगें';
@@ -3331,13 +3331,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splash_subline => 'आपका डेटा कभी आपके डिवाइस से बाहर नहीं जाता।';
 
   @override
-  String get splash_featPolygon => 'आकार की रूपरेखा';
+  String get splash_featPolygon => 'पॉलीगॉन आउटलाइन';
 
   @override
-  String get splash_featKeypoint => 'बिंदु लगाएँ (लैंडमार्क)';
+  String get splash_featKeypoint => 'कीपॉइंट लगाएँ';
 
   @override
-  String get splash_featTimeseries => 'ग्राफ़ और टेक्स्ट में रेंज चिह्नित करें';
+  String get splash_featTimeseries => 'टेक्स्ट·समय दायरे';
 
   @override
   String get splash_featCollab => 'साथ मिलकर लेबल करें';
@@ -4859,13 +4859,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get local_groupClassify => 'इमेज वर्गीकरण';
+  String get local_groupClassify => 'हर आइटम का वर्गीकरण';
 
   @override
-  String get local_groupBox => 'वस्तु बॉक्स';
+  String get local_groupBox => 'बॉक्स';
 
   @override
-  String get local_groupRegion => 'क्षेत्र चयन (सेगमेंटेशन)';
+  String get local_groupRegion => 'क्षेत्र रंगें·पॉलीगॉन';
 
   @override
   String local_groupFits(int count) {
@@ -4882,4 +4882,57 @@ class AppLocalizationsHi extends AppLocalizations {
   String hub_lastUse(String project, int count, String when) {
     return 'पिछला उपयोग: $project · $count सुझाव · $when';
   }
+
+  @override
+  String get configPage_defaultName => 'नया प्रोजेक्ट';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return 'जैसे: $examples';
+  }
+
+  @override
+  String get configPage_useExamples => 'ये उदाहरण भरें';
+
+  @override
+  String get configPage_needClass =>
+      'प्रोजेक्ट बनाने के लिए कम से कम एक क्लास जोड़ें।';
+
+  @override
+  String get configPage_noDataTitle => 'बिना डेटा के आगे बढ़ें?';
+
+  @override
+  String get configPage_noDataBody =>
+      'अभी लेबल करने के लिए कोई फ़ाइल नहीं है। आप बाद में प्रोजेक्ट सेटिंग में जोड़ सकते हैं।';
+
+  @override
+  String get configPage_addDataNow => 'डेटा जोड़ें';
+
+  @override
+  String get configPage_skipData => 'बाद में जोड़ें';
+
+  @override
+  String get projectTile_addData => 'डेटा जोड़ें';
+
+  @override
+  String get projectTile_noData => 'अभी डेटा नहीं';
+
+  @override
+  String get projectList_trySample => 'नमूने से आज़माएँ';
+
+  @override
+  String get projectList_trySampleHint =>
+      '9 आकृति चित्रों से तुरंत वर्गीकरण लेबलिंग आज़माएँ।';
+
+  @override
+  String get sample_name => 'नमूना: आकृतियाँ';
+
+  @override
+  String get sample_circle => 'वृत्त';
+
+  @override
+  String get sample_square => 'वर्ग';
+
+  @override
+  String get sample_triangle => 'त्रिभुज';
 }
