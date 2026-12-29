@@ -2,6 +2,9 @@
 //
 // 데스크톱 Google 로그인(루프백 + PKCE): 브라우저가 돌아온 코드를 토큰으로 바꾸고,
 // 거부·시간 초과·다른 요청을 가려내며, Drive 연결은 앱을 켜 둔 동안 갱신 토큰으로 브라우저 없이 다시 연결한다.
+@TestOn('vm') // 데스크톱 앱 전용(브라우저는 웹 로그인 경로)
+library;
+
 import 'dart:convert';
 import 'dart:io';
 

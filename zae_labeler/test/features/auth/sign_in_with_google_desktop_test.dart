@@ -2,6 +2,9 @@
 //
 // 데스크톱 앱 Google 로그인: 브라우저 로그인으로 받은 ID 토큰으로 Firebase에 로그인하고,
 // 창을 닫으면 웹 팝업을 닫은 것과 같은 오류로 바꾼다.
+@TestOn('vm') // 데스크톱 앱 전용(브라우저는 웹 로그인 경로)
+library;
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter_test/flutter_test.dart';
 
