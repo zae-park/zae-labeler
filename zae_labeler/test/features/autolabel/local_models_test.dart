@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/core/models/label/label_types.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
+import 'package:zae_labeler/src/features/autolabel/application/ai_usage_provider.dart';
 import 'package:zae_labeler/src/features/autolabel/application/local_models_provider.dart';
 import 'package:zae_labeler/src/features/autolabel/data/claude_labeler.dart';
 import 'package:zae_labeler/src/features/autolabel/data/local_model_engine.dart';
@@ -100,6 +101,32 @@ Project _proj(LabelingMode mode, List<String> classes) => Project(id: 'p', name:
 final _img = AutoLabelFile.image(name: 'a.png', bytes: Uint8List(4), mimeType: 'image/png', width: 10, height: 10);
 
 void main() {
+  test('모델 묶음: 내 프로젝트에 쓸 수 있는 묶음 먼저, 묶음마다 추천 하나', () {
+    expect(orderedOpenModelGroups(const []).map((g) => g.$1), OpenModelGroup.values, reason: '프로젝트가 없으면 원래 순서');
+    final g = orderedOpenModelGroups(const [LabelingMode.multiClassSegmentation, LabelingMode.boundingBox, LabelingMode.boundingBox]);
+    expect(g, [(OpenModelGroup.box, 2), (OpenModelGroup.region, 1), (OpenModelGroup.classify, 0)]);
+    for (final group in OpenModelGroup.values) {
+      expect(openModels.where((m) => m.task.group == group && m.recommended).length, 1, reason: group.name);
+    }
+  });
+
+  test('최근 적용 기록은 출처별로 덮어쓰고 기기에 남음', () async {
+    SharedPreferences.setMockInitialValues({});
+    final sp = await SharedPreferences.getInstance();
+    ProviderContainer make() => ProviderContainer(overrides: [sharedPreferencesProvider.overrideWithValue(sp)]);
+    final c = make();
+    addTearDown(c.dispose);
+    final n = c.read(aiUsageProvider.notifier);
+    await n.record('clip-b32', projectName: 'A', saved: 3, at: DateTime(2026, 1, 1));
+    await n.record('clip-b32', projectName: 'B', saved: 5, at: DateTime(2026, 1, 2));
+    await n.record(AiUsageNotifier.claude, projectName: 'C', saved: 1, at: DateTime(2026, 1, 3));
+    final c2 = make();
+    addTearDown(c2.dispose);
+    final u = c2.read(aiUsageProvider);
+    expect((u['clip-b32']!.projectName, u['clip-b32']!.saved, u['clip-b32']!.at), ('B', 5, DateTime(2026, 1, 2)));
+    expect(u[AiUsageNotifier.claude]!.projectName, 'C');
+  });
+
   test('목록: Apache·MIT 모델만, 모드별 지원', () {
     for (final m in openModels) {
       expect(['Apache-2.0', 'MIT'], contains(m.license), reason: m.id);

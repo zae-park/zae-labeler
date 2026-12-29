@@ -117,50 +117,59 @@ class LabelingTaskHeader extends StatelessWidget {
       LabelStatus.warning => (colors.warning, Icons.error_outline_rounded, l.status_warning),
       LabelStatus.incomplete => (scheme.onSurfaceVariant, Icons.radio_button_unchecked_rounded, l.status_incomplete),
     };
-    // 한 줄로 짧게: 종류·고르는 법·상태. 항목마다 같은 내용이라 공간을 적게 씁니다.
-    return Container(
-      key: const Key('task-header'),
-      padding: const EdgeInsets.fromLTRB(10, 8, 8, 8),
-      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
-      child: Row(
-        children: [
-          ModeIconBox(mode: mode, size: 28),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(kindLabel(l, t.kind), style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
-                Text(
-                  hint,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+    // 한 줄: 종류 · (고르는 법) · 상태. 그리기 종류는 도구가 설명하므로 설명은 툴팁으로만 둡니다.
+    final inlineHint = t.kind == LabelKind.item || t.kind == LabelKind.pair;
+    return Tooltip(
+      message: hint,
+      child: Container(
+        key: const Key('task-header'),
+        padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
+        decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(10)),
+        child: Row(
+          children: [
+            ModeIconBox(mode: mode, size: 24),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: kindLabel(l, t.kind),
+                      style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                    ),
+                    if (inlineHint)
+                      TextSpan(
+                        text: '  $hint',
+                        style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                      ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 6),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            child: Container(
-              key: ValueKey(status),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(icon, size: 14, color: c),
-                  const SizedBox(width: 4),
-                  Text(
-                    text,
-                    style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
-                  ),
-                ],
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
-          ),
-        ],
+            const SizedBox(width: 6),
+            AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              child: Container(
+                key: ValueKey(status),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(icon, size: 14, color: c),
+                    const SizedBox(width: 4),
+                    Text(
+                      text,
+                      style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

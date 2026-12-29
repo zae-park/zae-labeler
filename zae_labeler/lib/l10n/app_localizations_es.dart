@@ -1200,7 +1200,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos';
 
   @override
   String predict_found(int count) {
@@ -4602,18 +4602,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get activityFeed_hint => 'Trabajo reciente en todos los proyectos';
 
   @override
-  String get todo_statToday => 'Hechos hoy';
-
-  @override
-  String get todo_statActive => 'En curso';
-
-  @override
-  String get todo_statAttention => 'Por revisar';
-
-  @override
-  String get todo_statOverall => 'Progreso total';
-
-  @override
   String todo_remaining(int count) {
     return 'Quedan $count';
   }
@@ -4892,5 +4880,46 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String local_testFailed(String error) {
     return 'La prueba falló: $error';
+  }
+
+  @override
+  String get projectList_statToday => 'hoy';
+
+  @override
+  String get projectList_statAttention => 'por revisar';
+
+  @override
+  String todo_todayDone(int count) {
+    return '$count hechos hoy';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return '$count más en curso';
+  }
+
+  @override
+  String get local_groupClassify => 'Clasificación de imágenes';
+
+  @override
+  String get local_groupBox => 'Cajas de objetos';
+
+  @override
+  String get local_groupRegion => 'Selección de región (segmentación)';
+
+  @override
+  String local_groupFits(int count) {
+    return 'Sirve para $count de tus proyectos';
+  }
+
+  @override
+  String get local_groupNoFit => 'Aún no hay proyectos que encajen';
+
+  @override
+  String get local_recommended => 'Recomendado';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return 'Último uso: $project · $count sugerencias · $when';
   }
 }

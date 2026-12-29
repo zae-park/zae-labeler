@@ -1150,7 +1150,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio またはそれらのZIP';
+      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio またはそれらのZIP';
 
   @override
   String predict_found(int count) {
@@ -4390,18 +4390,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get activityFeed_hint => 'すべてのプロジェクトの最近の作業';
 
   @override
-  String get todo_statToday => '今日の完了';
-
-  @override
-  String get todo_statActive => '進行中';
-
-  @override
-  String get todo_statAttention => '確認事項';
-
-  @override
-  String get todo_statOverall => '全体の進捗';
-
-  @override
   String todo_remaining(int count) {
     return '残り $count件';
   }
@@ -4670,5 +4658,46 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String local_testFailed(String error) {
     return 'テスト失敗: $error';
+  }
+
+  @override
+  String get projectList_statToday => '今日完了';
+
+  @override
+  String get projectList_statAttention => '要確認';
+
+  @override
+  String todo_todayDone(int count) {
+    return '今日 $count 件完了';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return 'ほかに進行中 $count 件';
+  }
+
+  @override
+  String get local_groupClassify => '画像分類';
+
+  @override
+  String get local_groupBox => '物体ボックス';
+
+  @override
+  String get local_groupRegion => '領域選択（セグメンテーション）';
+
+  @override
+  String local_groupFits(int count) {
+    return 'あなたのプロジェクト $count 件で使えます';
+  }
+
+  @override
+  String get local_groupNoFit => 'まだ合うプロジェクトはありません';
+
+  @override
+  String get local_recommended => 'おすすめ';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return '最近の適用: $project · 提案 $count 件 · $when';
   }
 }

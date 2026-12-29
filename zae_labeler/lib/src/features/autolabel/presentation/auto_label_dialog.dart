@@ -14,6 +14,7 @@ import '../../review/review.dart';
 import '../application/auto_label_runner.dart';
 import '../data/claude_labeler.dart';
 import '../application/auto_label_provider.dart';
+import '../application/ai_usage_provider.dart';
 import '../application/local_models_provider.dart';
 import '../domain/open_models.dart';
 
@@ -125,6 +126,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
       },
     );
     if (result.saved > 0) {
+      if (mounted) await ref.read(aiUsageProvider.notifier).record(AiUsageNotifier.claude, projectName: project.name, saved: result.saved);
       ref.invalidate(reviewLabelsProvider(project.id));
       ref.invalidate(projectSummaryProvider(project.id));
     }
@@ -171,6 +173,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
       },
     );
     if (result.saved > 0) {
+      if (mounted) await ref.read(aiUsageProvider.notifier).record(m.id, projectName: project.name, saved: result.saved);
       ref.invalidate(reviewLabelsProvider(project.id));
       ref.invalidate(projectSummaryProvider(project.id));
     }

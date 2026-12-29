@@ -2118,14 +2118,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String activityFeed_hint = keepWords(_i.activityFeed_hint);
   @override
-  late final String todo_statToday = keepWords(_i.todo_statToday);
-  @override
-  late final String todo_statActive = keepWords(_i.todo_statActive);
-  @override
-  late final String todo_statAttention = keepWords(_i.todo_statAttention);
-  @override
-  late final String todo_statOverall = keepWords(_i.todo_statOverall);
-  @override
   late final String todo_resume = keepWords(_i.todo_resume);
   @override
   late final String todo_recent = keepWords(_i.todo_recent);
@@ -2259,6 +2251,20 @@ class KeepWordsLocalizations extends AppLocalizations {
   late final String local_test = keepWords(_i.local_test);
   @override
   late final String local_testRunning = keepWords(_i.local_testRunning);
+  @override
+  late final String projectList_statToday = keepWords(_i.projectList_statToday);
+  @override
+  late final String projectList_statAttention = keepWords(_i.projectList_statAttention);
+  @override
+  late final String local_groupClassify = keepWords(_i.local_groupClassify);
+  @override
+  late final String local_groupBox = keepWords(_i.local_groupBox);
+  @override
+  late final String local_groupRegion = keepWords(_i.local_groupRegion);
+  @override
+  late final String local_groupNoFit = keepWords(_i.local_groupNoFit);
+  @override
+  late final String local_recommended = keepWords(_i.local_recommended);
   @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
@@ -2665,6 +2671,14 @@ class KeepWordsLocalizations extends AppLocalizations {
   String local_testOk(String sec, String device) => keepWords(_i.local_testOk(sec, device));
   @override
   String local_testFailed(String error) => keepWords(_i.local_testFailed(error));
+  @override
+  String todo_todayDone(int count) => keepWords(_i.todo_todayDone(count));
+  @override
+  String todo_moreActive(int count) => keepWords(_i.todo_moreActive(count));
+  @override
+  String local_groupFits(int count) => keepWords(_i.local_groupFits(count));
+  @override
+  String hub_lastUse(String project, int count, String when) => keepWords(_i.hub_lastUse(project, count, when));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {
@@ -2676,6 +2690,7 @@ class _Delegate extends LocalizationsDelegate<AppLocalizations> {
     final inner = await AppLocalizations.delegate.load(locale);
     return locale.languageCode == 'ko' ? KeepWordsLocalizations(inner) : inner;
   }
+
   @override
   bool shouldReload(_Delegate old) => false;
 }

@@ -15,16 +15,6 @@ import '../../label/label.dart';
 import '../../project/project.dart';
 import '../domain/activity_event.dart';
 
-/// "방금 / n분 전 / n시간 전 / n일 전 / 날짜"
-String relativeTime(AppLocalizations l, DateTime at, {DateTime? now}) {
-  final d = (now ?? DateTime.now()).difference(at);
-  if (d.inMinutes < 1) return l.activity_justNow;
-  if (d.inHours < 1) return l.activity_minutesAgo(d.inMinutes);
-  if (d.inDays < 1) return l.activity_hoursAgo(d.inHours);
-  if (d.inDays < 7) return l.activity_daysAgo(d.inDays);
-  return dayKey(at);
-}
-
 String actorLabel(AppLocalizations l, ActivityActor a) {
   if (a.isLocal) return l.activity_me;
   if (a.isAgent) return l.activity_agent;

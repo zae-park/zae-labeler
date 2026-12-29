@@ -2189,7 +2189,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_formats.
   ///
   /// In en, this message translates to:
-  /// **'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them'**
+  /// **'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them'**
   String get predict_formats;
 
   /// No description provided for @predict_found.
@@ -7562,30 +7562,6 @@ abstract class AppLocalizations {
   /// **'Recent work across all projects'**
   String get activityFeed_hint;
 
-  /// No description provided for @todo_statToday.
-  ///
-  /// In en, this message translates to:
-  /// **'Done today'**
-  String get todo_statToday;
-
-  /// No description provided for @todo_statActive.
-  ///
-  /// In en, this message translates to:
-  /// **'In progress'**
-  String get todo_statActive;
-
-  /// No description provided for @todo_statAttention.
-  ///
-  /// In en, this message translates to:
-  /// **'To check'**
-  String get todo_statAttention;
-
-  /// No description provided for @todo_statOverall.
-  ///
-  /// In en, this message translates to:
-  /// **'Overall'**
-  String get todo_statOverall;
-
   /// No description provided for @todo_remaining.
   ///
   /// In en, this message translates to:
@@ -8065,6 +8041,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test failed: {error}'**
   String local_testFailed(String error);
+
+  /// No description provided for @projectList_statToday.
+  ///
+  /// In en, this message translates to:
+  /// **'done today'**
+  String get projectList_statToday;
+
+  /// No description provided for @projectList_statAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'to check'**
+  String get projectList_statAttention;
+
+  /// No description provided for @todo_todayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} done today'**
+  String todo_todayDone(int count);
+
+  /// No description provided for @todo_moreActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more in progress'**
+  String todo_moreActive(int count);
+
+  /// No description provided for @local_groupClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Image classification'**
+  String get local_groupClassify;
+
+  /// No description provided for @local_groupBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Object boxes'**
+  String get local_groupBox;
+
+  /// No description provided for @local_groupRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Region select (segmentation)'**
+  String get local_groupRegion;
+
+  /// No description provided for @local_groupFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits {count} of your projects'**
+  String local_groupFits(int count);
+
+  /// No description provided for @local_groupNoFit.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching project yet'**
+  String get local_groupNoFit;
+
+  /// No description provided for @local_recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Try first'**
+  String get local_recommended;
+
+  /// No description provided for @hub_lastUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used: {project} · {count} suggestions · {when}'**
+  String hub_lastUse(String project, int count, String when);
 }
 
 class _AppLocalizationsDelegate

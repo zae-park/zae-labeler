@@ -1133,7 +1133,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 或它们的 ZIP';
+      'JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 或它们的 ZIP';
 
   @override
   String predict_found(int count) {
@@ -4301,18 +4301,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get activityFeed_hint => '所有项目的最近工作';
 
   @override
-  String get todo_statToday => '今日完成';
-
-  @override
-  String get todo_statActive => '进行中';
-
-  @override
-  String get todo_statAttention => '待处理';
-
-  @override
-  String get todo_statOverall => '总体进度';
-
-  @override
   String todo_remaining(int count) {
     return '剩余 $count 项';
   }
@@ -4576,5 +4564,46 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String local_testFailed(String error) {
     return '测试失败：$error';
+  }
+
+  @override
+  String get projectList_statToday => '今日完成';
+
+  @override
+  String get projectList_statAttention => '待处理';
+
+  @override
+  String todo_todayDone(int count) {
+    return '今日完成 $count 项';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return '另有 $count 个进行中';
+  }
+
+  @override
+  String get local_groupClassify => '图像分类';
+
+  @override
+  String get local_groupBox => '物体边框';
+
+  @override
+  String get local_groupRegion => '区域选择（分割）';
+
+  @override
+  String local_groupFits(int count) {
+    return '适用于你的 $count 个项目';
+  }
+
+  @override
+  String get local_groupNoFit => '暂无匹配的项目';
+
+  @override
+  String get local_recommended => '推荐';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return '最近应用：$project · $count 条建议 · $when';
   }
 }
