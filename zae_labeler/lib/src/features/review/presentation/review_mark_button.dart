@@ -4,21 +4,26 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
+import '../../../core/models/label/label_fingerprint.dart';
+import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
+import '../../cloud/cloud.dart';
 import '../../project/project.dart';
 import '../application/review_providers.dart';
 
 enum _MarkAction { approve, needsFix, clear }
 
-/// 검수 표시 아이콘(색·모양).
+/// 검수 표시 아이콘(색·모양). [changed]: 확인했지만 그 뒤 라벨이 바뀜.
 class ReviewMarkIcon extends StatelessWidget {
   final ReviewMark? mark;
   final double? size;
-  const ReviewMarkIcon({super.key, required this.mark, this.size});
+  final bool changed;
+  const ReviewMarkIcon({super.key, required this.mark, this.size, this.changed = false});
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    if (changed) return Icon(Icons.published_with_changes_rounded, size: size, color: Colors.orange.shade700);
     return switch (mark?.status) {
       ReviewStatus.approved => Icon(Icons.verified_rounded, size: size, color: Colors.green.shade600),
       ReviewStatus.needsFix => Icon(Icons.flag_rounded, size: size, color: scheme.error),
@@ -55,11 +60,17 @@ Future<String?> showNeedsFixNoteDialog(BuildContext context, {String initial = '
   );
 }
 
+/// 확인 표시(지금 라벨의 지문과 함께). [label]이 없으면 저장할 때 기기의 라벨로 채웁니다.
+ReviewMark approvalFor(LabelModel? label) => ReviewMark.approved(label == null ? '' : labelFingerprint(label));
+
 /// 같은 표시를 다시 누르면 지우는 토글. 단축키(A / F)에서 씁니다.
-Future<void> toggleReviewMark(ProviderContainer container, String projectId, String itemId, ReviewStatus status) async {
+/// [label]: 지금 화면의 라벨(확인 뒤 바뀌었는지 판단·확인 지문). 확인할 권한이 없으면 확인은 하지 않습니다.
+Future<void> toggleReviewMark(ProviderContainer container, String projectId, String itemId, ReviewStatus status, {LabelModel? label}) async {
   if (itemId.isEmpty) return;
-  final current = container.read(reviewMarkProvider((projectId, itemId)));
-  final next = current?.status == status ? null : ReviewMark(status);
+  if (status == ReviewStatus.approved && !container.read(canApproveProvider(projectId))) return;
+  final review = container.read(projectByIdProvider(projectId))?.review;
+  final current = label == null ? review?.marks[itemId] : review?.effectiveMark(itemId, label);
+  final next = current?.status == status ? null : (status == ReviewStatus.approved ? approvalFor(label) : ReviewMark(status));
   await container.read(projectListProvider.notifier).setReviewMark(projectId, itemId, next);
 }
 
@@ -67,27 +78,37 @@ Future<void> toggleReviewMark(ProviderContainer container, String projectId, Str
 class ReviewMarkButton extends ConsumerWidget {
   final String projectId;
   final String itemId;
-  const ReviewMarkButton({super.key, required this.projectId, required this.itemId});
+
+  /// 지금 화면의 라벨. 주면 "확인 뒤 바뀜"을 보여 주고 확인할 때 지문을 함께 남깁니다.
+  final LabelModel? label;
+  const ReviewMarkButton({super.key, required this.projectId, required this.itemId, this.label});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final mark = ref.watch(reviewMarkProvider((projectId, itemId)));
+    final raw = ref.watch(reviewMarkProvider((projectId, itemId)));
+    final review = ref.watch(projectByIdProvider(projectId))?.review;
+    final changed = label != null && (review?.isChangedSinceApproval(itemId, label) ?? false);
+    final mark = changed ? null : raw;
+    final canApprove = ref.watch(canApproveProvider(projectId));
     final notifier = ref.read(projectListProvider.notifier);
-    final tooltip = switch (mark?.status) {
-      ReviewStatus.approved => l.review_approved,
-      ReviewStatus.needsFix => mark!.note.isEmpty ? l.review_needsFix : '${l.review_needsFix}: ${mark.note}',
-      ReviewStatus.aiSuggested => mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} (${mark.note})',
-      null => l.review_markTooltip,
-    };
+    final tooltip = changed
+        ? l.review_changedSinceApproval
+        : switch (mark?.status) {
+            ReviewStatus.approved => l.review_approved,
+            ReviewStatus.needsFix => mark!.note.isEmpty ? l.review_needsFix : '${l.review_needsFix}: ${mark.note}',
+            ReviewStatus.aiSuggested => mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} (${mark.note})',
+            null => l.review_markTooltip,
+          };
     return PopupMenuButton<_MarkAction>(
+      key: const Key('review-mark-button'),
       tooltip: tooltip,
       enabled: itemId.isNotEmpty,
-      icon: ReviewMarkIcon(mark: mark),
+      icon: ReviewMarkIcon(mark: mark, changed: changed),
       onSelected: (a) async {
         switch (a) {
           case _MarkAction.approve:
-            await notifier.setReviewMark(projectId, itemId, const ReviewMark.approved());
+            await notifier.setReviewMark(projectId, itemId, approvalFor(label));
           case _MarkAction.needsFix:
             final note = await showNeedsFixNoteDialog(context, initial: mark?.note ?? '');
             if (note != null) await notifier.setReviewMark(projectId, itemId, ReviewMark(ReviewStatus.needsFix, note));
@@ -96,15 +117,16 @@ class ReviewMarkButton extends ConsumerWidget {
         }
       },
       itemBuilder: (_) => [
-        PopupMenuItem(
-          value: _MarkAction.approve,
-          child: ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const ReviewMarkIcon(mark: ReviewMark.approved()),
-            title: Text(l.review_approve),
-            trailing: const Text('A'),
+        if (canApprove)
+          PopupMenuItem(
+            value: _MarkAction.approve,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const ReviewMarkIcon(mark: ReviewMark.approved()),
+              title: Text(l.review_approve),
+              trailing: const Text('A'),
+            ),
           ),
-        ),
         PopupMenuItem(
           value: _MarkAction.needsFix,
           child: ListTile(
@@ -114,7 +136,7 @@ class ReviewMarkButton extends ConsumerWidget {
             trailing: const Text('F'),
           ),
         ),
-        if (mark != null)
+        if (raw != null)
           PopupMenuItem(
             value: _MarkAction.clear,
             child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.close_rounded), title: Text(l.review_clear)),

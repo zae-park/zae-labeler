@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:zae_labeler/src/core/models/label/label_fingerprint.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -201,6 +202,23 @@ void main() {
     expect(approved, contains('img_1.png'));
     expect(approved, isNot(contains('img_0.png')));
     expect(approved, isNot(contains('img_2.png')));
+  });
+
+  test('내보내기·통계: 확인한 뒤 라벨이 바뀐 항목은 확인으로 치지 않음', () async {
+    final labels = {for (final m in _bboxLabels()) m.dataId: m};
+    // d1은 확인할 때와 지금 라벨이 다름(지문 불일치), d2는 확인할 때 그대로
+    final review = ProjectReview.empty.set('d1', const ReviewMark.approved('stale000000')).set('d2', ReviewMark.approved(labelFingerprint(labels['d2'])));
+    final p = _bboxProject(review: review);
+    final exporter = LabelExporter(project: p, labels: labels, readData: (_) async => null);
+    final approved = utf8.decode((await exporter.build(const ExportOptions(formats: {ExportFormat.csv}, approvedOnly: true))).bytes);
+    expect(approved, contains('img_2.png'));
+    expect(approved, isNot(contains('img_1.png')));
+
+    final items = computeProjectStats(p, labels.values.toList()).items;
+    final d1 = items.firstWhere((i) => i.id == 'd1');
+    expect(d1.mark, isNull);
+    expect(d1.changedSinceApproval, isTrue);
+    expect([for (final i in filterReviewItems(items, review: ReviewFilter.unreviewed)) i.id], contains('d1'), reason: '다시 검수할 목록에 들어감');
   });
 
   test('내보내기: 검수 대기 항목 빼기(라벨 없이 남기지 않고 항목째)', () async {

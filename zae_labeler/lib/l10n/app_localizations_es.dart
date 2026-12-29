@@ -124,10 +124,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get configPage_confirm => 'Confirmar';
 
   @override
-  String get progressBar_complete => 'completado';
+  String get progressBar_complete => 'etiquetado';
 
   @override
-  String get progressBar_incomplete => 'pendiente';
+  String get progressBar_incomplete => 'sin etiqueta';
 
   @override
   String get progressBar_warning => 'advertencia';
@@ -138,7 +138,7 @@ class AppLocalizationsEs extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'Hechos: $complete  |  Advertencias: $warning  |  Pendientes: $incomplete';
+    return 'Etiquetados: $complete  |  Advertencias: $warning  |  Sin etiqueta: $incomplete';
   }
 
   @override
@@ -327,7 +327,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labeling_autoAdvance => 'Pasar al siguiente tras etiquetar';
 
   @override
-  String get labeling_nextIncomplete => 'Siguiente pendiente';
+  String get labeling_nextIncomplete => 'Siguiente sin etiqueta';
 
   @override
   String get labeling_allComplete => 'Todos los elementos están etiquetados.';
@@ -357,7 +357,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shortcut_firstLast => 'Primer / último elemento';
 
   @override
-  String get shortcut_nextIncomplete => 'Siguiente elemento pendiente';
+  String get shortcut_nextIncomplete => 'Siguiente elemento sin etiqueta';
 
   @override
   String get shortcut_selectClass => 'Elegir clase 1–9';
@@ -486,7 +486,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total hechos';
+    return 'Etiquetados $complete / $total';
   }
 
   @override
@@ -1037,13 +1037,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get review_clearFilters => 'Quitar filtros';
 
   @override
-  String get status_complete => 'Hecho';
+  String get status_complete => 'Etiquetado';
 
   @override
   String get status_warning => 'Advertencia';
 
   @override
-  String get status_incomplete => 'Pendiente';
+  String get status_incomplete => 'Sin etiqueta';
 
   @override
   String get shortcut_reviewApprove =>
@@ -3154,7 +3154,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get quality_assignedHint =>
-      'Completados / asignados con la asignación de elementos';
+      'Etiquetados / asignados con la asignación de elementos';
 
   @override
   String get agent_setupTitle => 'Todas las apps a la vez';
@@ -3398,7 +3398,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return 'hechos ($percent %)';
+    return 'etiquetado ($percent%)';
   }
 
   @override
@@ -3697,7 +3697,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'Se guardan como etiquetas terminadas (sin marca de sugerencia de IA). Las etiquetas aprobadas no cambian.';
+      'Se guardan como etiquetas normales (sin marca de sugerencia de IA). Las etiquetas aprobadas no cambian.';
 
   @override
   String get export_preview => 'Vista previa';
@@ -3839,7 +3839,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      'Usa ← → para moverte y N para el siguiente sin terminar. Pulsa ? para ver todos los atajos. Todo se guarda solo.';
+      'Usa ← → para moverte y N para el siguiente sin etiqueta. Pulsa ? para ver todos los atajos. Todo se guarda solo.';
 
   @override
   String get guide_poly1_t => 'Haz clic en puntos para contornear';
@@ -3964,7 +3964,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_rv1_b =>
-      'Revisa hechos / advertencias / pendientes y la mezcla de clases, y acota la lista con los filtros de estado, revisión y clase.';
+      'Revisa etiquetados / advertencias / sin etiqueta y la mezcla de clases, y acota la lista con los filtros de estado, revisión y clase.';
 
   @override
   String get guide_rv2_t => 'Aprobar o marcar';
@@ -4209,7 +4209,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total hechos';
+    return 'Etiquetados $done/$total';
   }
 
   @override
@@ -4888,14 +4888,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get projectList_statToday => 'hoy';
+  String get projectList_statToday => 'etiquetados hoy';
 
   @override
   String get projectList_statAttention => 'por revisar';
 
   @override
   String todo_todayDone(int count) {
-    return '$count hechos hoy';
+    return '$count etiquetados hoy';
   }
 
   @override
@@ -4980,4 +4980,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get sample_triangle => 'triángulo';
+
+  @override
+  String get review_changedSinceApproval =>
+      'La etiqueta cambió después de aprobarse. Revísala de nuevo.';
+
+  @override
+  String get review_changedShort => 'Cambió tras aprobar';
+
+  @override
+  String projectTile_approved(int approved) {
+    return 'Aprobados $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '$count cambiados tras aprobar';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return 'aprobado ($percent%)';
+  }
 }

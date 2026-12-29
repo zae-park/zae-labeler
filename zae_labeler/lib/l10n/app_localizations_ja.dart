@@ -122,10 +122,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get configPage_confirm => '確認';
 
   @override
-  String get progressBar_complete => '完了';
+  String get progressBar_complete => 'ラベルあり';
 
   @override
-  String get progressBar_incomplete => '未完了';
+  String get progressBar_incomplete => 'ラベルなし';
 
   @override
   String get progressBar_warning => '警告';
@@ -136,7 +136,7 @@ class AppLocalizationsJa extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return '完了: $complete  |  警告: $warning  |  未完了: $incomplete';
+    return 'ラベルあり: $complete  |  警告: $warning  |  ラベルなし: $incomplete';
   }
 
   @override
@@ -320,7 +320,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labeling_autoAdvance => 'ラベル付け後に次へ移動';
 
   @override
-  String get labeling_nextIncomplete => '次の未完了';
+  String get labeling_nextIncomplete => '次の未ラベル';
 
   @override
   String get labeling_allComplete => 'すべての項目にラベルが付きました。';
@@ -350,7 +350,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortcut_firstLast => '最初 / 最後の項目';
 
   @override
-  String get shortcut_nextIncomplete => '次の未完了項目';
+  String get shortcut_nextIncomplete => 'ラベルのない次の項目';
 
   @override
   String get shortcut_selectClass => 'クラス 1〜9 を選択';
@@ -473,7 +473,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total 完了';
+    return 'ラベル $complete / $total';
   }
 
   @override
@@ -991,13 +991,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_clearFilters => '絞り込みを解除';
 
   @override
-  String get status_complete => '完了';
+  String get status_complete => 'ラベルあり';
 
   @override
   String get status_warning => '警告';
 
   @override
-  String get status_incomplete => '未完了';
+  String get status_incomplete => 'ラベルなし';
 
   @override
   String get shortcut_reviewApprove => '確認済みにする（もう一度押すと解除）';
@@ -3009,7 +3009,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quality_assigned => '割り当て';
 
   @override
-  String get quality_assignedHint => '項目割り当てでの完了 / 割り当て件数';
+  String get quality_assignedHint => '項目割り当てでのラベル済み / 割り当て件数';
 
   @override
   String get agent_setupTitle => 'すべてのアプリに一度に';
@@ -3244,7 +3244,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return '完了（$percent%）';
+    return 'ラベル済み ($percent%)';
   }
 
   @override
@@ -3529,7 +3529,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      '完成したラベルとして保存します（AI提案の印なし）。確認済みのラベルは変わりません。';
+      '通常のラベルとして保存します（AI提案の印なし）。確認済みのラベルは変わりません。';
 
   @override
   String get export_preview => 'プレビュー';
@@ -3667,7 +3667,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      '← → で移動、N で次の未完了の項目へ。? ですべてのショートカットを表示。すべて自動で保存されます。';
+      '← → で移動、N でラベルのない次の項目へ。? ですべてのショートカットを表示。すべて自動で保存されます。';
 
   @override
   String get guide_poly1_t => '点をクリックして囲む';
@@ -3781,7 +3781,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_rv1_t => 'ひと目で把握';
 
   @override
-  String get guide_rv1_b => '完了・警告・未完了とクラスの分布を見て、状態・レビュー・クラスの絞り込みで一覧を絞ります。';
+  String get guide_rv1_b =>
+      'ラベルあり・警告・ラベルなしとクラスの分布を見て、状態・レビュー・クラスの絞り込みで一覧を絞ります。';
 
   @override
   String get guide_rv2_t => '確認 / 要修正の印';
@@ -4015,7 +4016,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total 完了';
+    return 'ラベル $done/$total';
   }
 
   @override
@@ -4665,14 +4666,14 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get projectList_statToday => '今日完了';
+  String get projectList_statToday => '今日のラベル';
 
   @override
   String get projectList_statAttention => '要確認';
 
   @override
   String todo_todayDone(int count) {
-    return '今日 $count 件完了';
+    return '今日 $count 件ラベル';
   }
 
   @override
@@ -4755,4 +4756,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get sample_triangle => '三角';
+
+  @override
+  String get review_changedSinceApproval => '確認後にラベルが変わりました。もう一度確認してください。';
+
+  @override
+  String get review_changedShort => '確認後に変更';
+
+  @override
+  String projectTile_approved(int approved) {
+    return '確認 $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '確認後に変更 $count';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return '確認済み ($percent%)';
+  }
 }

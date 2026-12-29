@@ -213,13 +213,17 @@ void main() {
 
       await tester.enterText(find.byKey(const Key('item-search')), '');
       await tester.pump();
-      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-complete')), matching: find.text('Done 1')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-incomplete')), matching: find.text('Not done 39')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-complete')), matching: find.text('Labeled 1')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-incomplete')), matching: find.text('Not labeled 39')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('item-filter-complete')));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('item-filter-complete')));
       await tester.pump();
       expect(find.byKey(const ValueKey('item-row-0')), findsOneWidget);
       expect(find.byKey(const ValueKey('item-row-1')), findsNothing);
 
+      await tester.ensureVisible(find.byKey(const ValueKey('item-filter-incomplete')));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('item-filter-incomplete')));
       await tester.pump();
       expect(find.byKey(const ValueKey('item-row-0')), findsNothing);

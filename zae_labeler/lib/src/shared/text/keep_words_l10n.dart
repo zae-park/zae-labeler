@@ -2298,6 +2298,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String sample_triangle = keepWords(_i.sample_triangle);
   @override
+  late final String review_changedSinceApproval = keepWords(_i.review_changedSinceApproval);
+  @override
+  late final String review_changedShort = keepWords(_i.review_changedShort);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2713,6 +2717,12 @@ class KeepWordsLocalizations extends AppLocalizations {
   String hub_lastUse(String project, int count, String when) => keepWords(_i.hub_lastUse(project, count, when));
   @override
   String configPage_classExamples(String examples) => keepWords(_i.configPage_classExamples(examples));
+  @override
+  String projectTile_approved(int approved) => keepWords(_i.projectTile_approved(approved));
+  @override
+  String projectTile_changed(int count) => keepWords(_i.projectTile_changed(count));
+  @override
+  String projectList_statApproved(int percent) => keepWords(_i.projectList_statApproved(percent));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

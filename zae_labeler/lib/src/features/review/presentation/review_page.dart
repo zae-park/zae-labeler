@@ -13,7 +13,7 @@ import '../domain/project_stats.dart';
 import '../application/review_providers.dart';
 import 'prediction_import_dialog.dart';
 import 'quality_card.dart';
-import 'review_mark_button.dart' show showNeedsFixNoteDialog;
+import 'review_mark_button.dart' show approvalFor, showNeedsFixNoteDialog;
 import '../../autolabel/autolabel.dart';
 import '../../activity/activity.dart';
 import '../../cloud/cloud.dart';
@@ -60,6 +60,17 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   String get _id => widget.projectId;
 
   @override
+  void initState() {
+    super.initState();
+    // 지문 없이 남은 예전 확인에 지금 라벨의 지문을 채웁니다(확인할 수 있는 사람만, 한 번).
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || !ref.read(canApproveProvider(_id))) return;
+      final n = await ref.read(projectListProvider.notifier).fillApprovalFingerprints(_id);
+      if (n > 0 && mounted) ref.invalidate(projectSummaryProvider(_id));
+    });
+  }
+
+  @override
   void dispose() {
     _search.dispose();
     _tabs.dispose();
@@ -72,9 +83,10 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     if (_tabs.index != 0) _tabs.animateTo(0);
   }
 
-  Future<void> _toggleApprove(Project project, ReviewItem item) {
+  Future<void> _toggleApprove(Project project, ReviewItem item) async {
+    if (!ref.read(canApproveProvider(project.id))) return;
     final approved = item.mark?.status == ReviewStatus.approved;
-    return ref.read(projectListProvider.notifier).setReviewMark(project.id, item.id, approved ? null : const ReviewMark.approved());
+    await ref.read(projectListProvider.notifier).setReviewMark(project.id, item.id, approved ? null : approvalFor(item.label));
   }
 
   Future<void> _toggleNeedsFix(Project project, ReviewItem item) async {
@@ -155,9 +167,10 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
 
   Future<void> _approveShown(List<ReviewItem> shown) async {
     final l = context.l10n;
+    if (!ref.read(canApproveProvider(_id))) return;
     final targets = [
       for (final i in shown)
-        if (ProjectStats.awaitsApproval(i)) i.id,
+        if (ProjectStats.awaitsApproval(i)) i,
     ];
     if (targets.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.review_nothingToApprove)));
@@ -175,7 +188,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
       ),
     );
     if (ok != true) return;
-    await ref.read(projectListProvider.notifier).setReviewMarks(_id, {for (final id in targets) id: const ReviewMark.approved()});
+    await ref.read(projectListProvider.notifier).setReviewMarks(_id, {for (final i in targets) i.id: approvalFor(i.label)});
   }
 
   /// Drive에서 파일을 받은 뒤: 못 불러왔다고 기억한 썸네일을 잊고 목록을 다시 그립니다.
@@ -413,11 +426,12 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                   ? IconButton(tooltip: l.review_clearFilters, onPressed: _clearFilters, icon: const Icon(Icons.filter_alt_off_outlined))
                   : TextButton.icon(onPressed: _clearFilters, icon: const Icon(Icons.filter_alt_off_outlined, size: 18), label: Text(l.review_clearFilters)),
             const SizedBox(width: 4),
-            OutlinedButton.icon(
-              onPressed: () => _approveShown(shown),
-              icon: const Icon(Icons.done_all_rounded, size: 18),
-              label: Text(l.review_approveShown, maxLines: 1, overflow: TextOverflow.ellipsis),
-            ),
+            if (ref.watch(canApproveProvider(_id)))
+              OutlinedButton.icon(
+                onPressed: () => _approveShown(shown),
+                icon: const Icon(Icons.done_all_rounded, size: 18),
+                label: Text(l.review_approveShown, maxLines: 1, overflow: TextOverflow.ellipsis),
+              ),
           ],
         ),
         const SizedBox(height: 12),

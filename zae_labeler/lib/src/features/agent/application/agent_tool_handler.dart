@@ -411,6 +411,8 @@ class AgentToolHandler {
         ReviewStatus.needsFix => 'needs_fix',
         ReviewStatus.aiSuggested => 'ai_suggested',
       },
+    // 사람이 확인한 뒤 라벨이 바뀌어 다시 검수가 필요함(확인으로 치지 않음)
+    if (i.changedSinceApproval) 'review': 'changed_after_approval',
     if (i.mark case ReviewMark(status: ReviewStatus.needsFix, :final note) when note.isNotEmpty) 'reviewer_note': note,
     if (i.aiDraft case final d?) 'ai_draft': {'by': d.by, 'corrected_by_person': d.edited, 'confirmed': !d.pending && i.mark?.status == ReviewStatus.approved},
   };

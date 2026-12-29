@@ -125,10 +125,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configPage_confirm => 'Confirm';
 
   @override
-  String get progressBar_complete => 'complete';
+  String get progressBar_complete => 'labeled';
 
   @override
-  String get progressBar_incomplete => 'incomplete';
+  String get progressBar_incomplete => 'not labeled';
 
   @override
   String get progressBar_warning => 'warning';
@@ -139,7 +139,7 @@ class AppLocalizationsEn extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'Done: $complete  |  Warning: $warning  |  Incomplete: $incomplete';
+    return 'Labeled: $complete  |  Warning: $warning  |  Not labeled: $incomplete';
   }
 
   @override
@@ -325,7 +325,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labeling_autoAdvance => 'Go to next after labeling';
 
   @override
-  String get labeling_nextIncomplete => 'Next incomplete';
+  String get labeling_nextIncomplete => 'Next unlabeled';
 
   @override
   String get labeling_allComplete => 'Every item is labeled.';
@@ -355,7 +355,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_firstLast => 'First / last item';
 
   @override
-  String get shortcut_nextIncomplete => 'Next incomplete item';
+  String get shortcut_nextIncomplete => 'Next item without a label';
 
   @override
   String get shortcut_selectClass => 'Select class 1–9';
@@ -480,7 +480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total done';
+    return 'Labeled $complete / $total';
   }
 
   @override
@@ -1028,13 +1028,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get review_clearFilters => 'Clear filters';
 
   @override
-  String get status_complete => 'Done';
+  String get status_complete => 'Labeled';
 
   @override
   String get status_warning => 'Warning';
 
   @override
-  String get status_incomplete => 'Not done';
+  String get status_incomplete => 'Not labeled';
 
   @override
   String get shortcut_reviewApprove => 'Mark approved (press again to clear)';
@@ -3118,7 +3118,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quality_assignedHint =>
-      'Completed / assigned items under item assignment';
+      'Labeled / assigned items under item assignment';
 
   @override
   String get agent_setupTitle => 'All apps at once';
@@ -3359,7 +3359,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return 'done ($percent%)';
+    return 'labeled ($percent%)';
   }
 
   @override
@@ -3654,7 +3654,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.';
+      'Saved as regular labels (no AI-suggestion mark). Labels you approved are not changed.';
 
   @override
   String get export_preview => 'Preview';
@@ -3796,7 +3796,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      'Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.';
+      'Use ← → to move and N for the next item without a label. Press ? for every shortcut. Everything saves automatically.';
 
   @override
   String get guide_poly1_t => 'Click points to outline';
@@ -3921,7 +3921,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_rv1_b =>
-      'Check done / warning / not done and the class mix, then narrow the list with the status, review and class filters.';
+      'Check labeled / warning / not labeled and the class mix, then narrow the list with the status, review and class filters.';
 
   @override
   String get guide_rv2_t => 'Approve or flag';
@@ -4164,7 +4164,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total done';
+    return 'Labeled $done/$total';
   }
 
   @override
@@ -4839,14 +4839,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get projectList_statToday => 'done today';
+  String get projectList_statToday => 'labeled today';
 
   @override
   String get projectList_statAttention => 'to check';
 
   @override
   String todo_todayDone(int count) {
-    return '$count done today';
+    return '$count labeled today';
   }
 
   @override
@@ -4931,4 +4931,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sample_triangle => 'triangle';
+
+  @override
+  String get review_changedSinceApproval =>
+      'The label changed after it was approved. Please review it again.';
+
+  @override
+  String get review_changedShort => 'Changed after approval';
+
+  @override
+  String projectTile_approved(int approved) {
+    return 'Approved $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '$count changed after approval';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return 'approved ($percent%)';
+  }
 }

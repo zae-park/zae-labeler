@@ -32,6 +32,9 @@ class ReviewItem {
   /// 저장된 라벨(썸네일 겹침용). 없으면 null.
   final LabelModel? label;
 
+  /// 확인했지만 그 뒤에 라벨이 바뀜(다시 검수 필요). 이때 [mark]는 null입니다.
+  final bool changedSinceApproval;
+
   const ReviewItem({
     required this.index,
     required this.id,
@@ -42,6 +45,7 @@ class ReviewItem {
     required this.mark,
     this.aiDraft,
     this.label,
+    this.changedSinceApproval = false,
   });
 }
 
@@ -132,9 +136,10 @@ ReviewItem reviewItemOf(Project project, int index, String id, String name, Labe
     status: LabelValidator.getStatus(project, label),
     classes: counts.keys.toSet(),
     counts: counts,
-    mark: project.review[id],
+    mark: project.review.effectiveMark(id, label),
     aiDraft: project.review.aiDraftOf(id),
     label: label,
+    changedSinceApproval: project.review.isChangedSinceApproval(id, label),
   );
 }
 

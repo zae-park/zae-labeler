@@ -303,7 +303,7 @@ class _ProjectRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final summary = ref.watch(projectSummaryProvider(project.id)).value;
+    final summary = ref.watch(projectProgressProvider(project.id)).value;
     final meta = ref.watch(sharedMetaProvider(project.id));
     final role = meta?.roleOf(ref.watch(currentUidProvider));
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);

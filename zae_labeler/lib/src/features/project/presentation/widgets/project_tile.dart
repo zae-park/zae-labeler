@@ -107,7 +107,7 @@ class ProjectTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final summary = ref.watch(projectSummaryProvider(project.id)).value;
+    final summary = ref.watch(projectProgressProvider(project.id)).value;
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final shared = ref.watch(sharedMetaProvider(project.id));
     final myRole = shared?.roleOf(ref.watch(currentUidProvider));
@@ -262,7 +262,11 @@ class ProjectTile extends ConsumerWidget {
                                 ? l.projectTile_noData
                                 : summary == null
                                 ? '…'
-                                : l.projectTile_progress(summary.complete, summary.total),
+                                : [
+                                    l.projectTile_progress(summary.complete, summary.total),
+                                    if (summary.approved > 0) l.projectTile_approved(summary.approved),
+                                    if (summary.changedSinceApproval > 0) l.projectTile_changed(summary.changedSinceApproval),
+                                  ].join(' · '),
                             key: noData ? const Key('project-no-data') : null,
                             style: muted,
                           ),
@@ -672,12 +676,37 @@ class _ClassPreview extends StatelessWidget {
 }
 
 /// 완료(초록)·경고(주황)·미완료(회색)로 나뉜 진행률 막대.
+/// 두 단계 진행률: 위는 라벨링(라벨 있음·주의·없음), 아래 얇은 줄은 검수 확인.
 class _ProgressBar extends StatelessWidget {
   final LabelingSummary? summary;
   const _ProgressBar({required this.summary});
 
   @override
   Widget build(BuildContext context) {
+    final s = summary;
+    if (s == null || s.approved == 0 || s.total == 0) return _labelingBar(context);
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      key: const Key('project-approved-bar'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _labelingBar(context),
+        const SizedBox(height: 3),
+        ClipRRect(
+          borderRadius: BorderRadius.circular(2),
+          child: LinearProgressIndicator(
+            value: s.approved / s.total,
+            minHeight: 4,
+            color: Colors.green.shade600,
+            backgroundColor: scheme.surfaceContainerHighest,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _labelingBar(BuildContext context) {
     final colors = StatusColors.of(context);
     final s = summary;
     final rest = s == null ? 1 : s.total - s.complete - s.warning;

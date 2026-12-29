@@ -47,7 +47,7 @@ ProjectMatch? matchProject(Project p, String query, {Iterable<String> actors = c
   final notes = <(String, String)>[];
   var noteCount = 0;
   for (final e in p.review.marks.entries) {
-    final note = e.value.note.trim();
+    final note = e.value.displayNote.trim();
     if (note.isEmpty || !hit(note)) continue;
     noteCount++;
     if (notes.length < maxFiles) notes.add((names[e.key] ?? e.key, note));
