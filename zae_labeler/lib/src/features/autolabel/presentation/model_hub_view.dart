@@ -14,6 +14,7 @@ import '../../../core/models/project/project_model.dart';
 import '../../agent/agent.dart';
 import '../../project/project.dart';
 import '../../review/review.dart';
+import '../application/ai_usage_provider.dart';
 import '../application/auto_label_provider.dart';
 import '../application/local_models_provider.dart';
 import '../domain/open_models.dart';
@@ -38,18 +39,24 @@ class ModelHubView extends ConsumerWidget {
       title: l.hub_claudeTitle,
       desc: l.hub_claudeDesc,
       status: ai.hasKey ? _Status(l.hub_statusReady, true) : _Status(l.hub_statusNeedsKey, false),
-      extra: Row(
+      extra: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l.ai_model, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-          const SizedBox(width: 8),
-          Flexible(
-            child: MenuChip<String>(
-              key: const Key('hub-claude-model'),
-              value: ai.model,
-              items: {for (final m in autoLabelModels) m: autoLabelModelName(m)},
-              onChanged: (v) => ref.read(autoLabelSettingsProvider.notifier).setModel(v),
-            ),
+          Row(
+            children: [
+              Text(l.ai_model, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+              const SizedBox(width: 8),
+              Flexible(
+                child: MenuChip<String>(
+                  key: const Key('hub-claude-model'),
+                  value: ai.model,
+                  items: {for (final m in autoLabelModels) m: autoLabelModelName(m)},
+                  onChanged: (v) => ref.read(autoLabelSettingsProvider.notifier).setModel(v),
+                ),
+              ),
+            ],
           ),
+          ?_UsageLine.of(context, ref.watch(aiUsageProvider)[AiUsageNotifier.claude], key: const Key('hub-usage-claude')),
         ],
       ),
       actions: [
@@ -148,18 +155,23 @@ class ModelHubView extends ConsumerWidget {
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
                   if (engineOk) ...[const SizedBox(height: 12), const _GpuSwitch()],
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: gap,
-                    runSpacing: gap,
-                    children: [
-                      for (final m in openModels)
-                        SizedBox(
-                          width: width(modelCols),
-                          child: _OpenModelCard(model: m, enabled: engineOk, onApply: () => _applyLocal(context, m)),
-                        ),
-                    ],
-                  ),
+                  // 하는 일별로 묶고, 내 프로젝트에 쓸 수 있는 묶음을 먼저 보여 줍니다.
+                  for (final (group, fits) in orderedOpenModelGroups(projects.map((p) => p.mode))) ...[
+                    const SizedBox(height: 20),
+                    _GroupHeader(group: group, fits: fits),
+                    const SizedBox(height: 10),
+                    Wrap(
+                      spacing: gap,
+                      runSpacing: gap,
+                      children: [
+                        for (final m in openModels.where((m) => m.task.group == group))
+                          SizedBox(
+                            width: width(modelCols),
+                            child: _OpenModelCard(model: m, enabled: engineOk, onApply: () => _applyLocal(context, m)),
+                          ),
+                      ],
+                    ),
+                  ],
                 ],
               ),
             ),
@@ -210,6 +222,71 @@ class ModelHubView extends ConsumerWidget {
   }
 }
 
+/// 오픈 모델 묶음 머리말: 묶음 이름과 내 프로젝트 중 쓸 수 있는 수.
+class _GroupHeader extends StatelessWidget {
+  final OpenModelGroup group;
+  final int fits;
+  const _GroupHeader({required this.group, required this.fits});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final title = switch (group) {
+      OpenModelGroup.classify => l.local_groupClassify,
+      OpenModelGroup.box => l.local_groupBox,
+      OpenModelGroup.region => l.local_groupRegion,
+    };
+    // 좁으면 설명이 제목 아래로 내려갑니다.
+    return Wrap(
+      key: ValueKey('local-group-${group.name}'),
+      spacing: 10,
+      runSpacing: 2,
+      crossAxisAlignment: WrapCrossAlignment.end,
+      children: [
+        Text(title, style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700)),
+        Text(
+          fits > 0 ? l.local_groupFits(fits) : l.local_groupNoFit,
+          style: theme.textTheme.bodySmall?.copyWith(color: fits > 0 ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
+        ),
+      ],
+    );
+  }
+}
+
+/// "최근 적용: 프로젝트 · 제안 n개 · 언제" 한 줄(기록이 없으면 그리지 않음).
+class _UsageLine extends StatelessWidget {
+  final AiUsage usage;
+  const _UsageLine({super.key, required this.usage});
+
+  static Widget? of(BuildContext context, AiUsage? usage, {Key? key}) => usage == null
+      ? null
+      : Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: _UsageLine(key: key, usage: usage),
+        );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Icon(Icons.history_rounded, size: 14, color: theme.colorScheme.onSurfaceVariant),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            l.hub_lastUse(usage.projectName, usage.saved, relativeTime(l, usage.at)),
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _Status {
   final String text;
   final bool ok;
@@ -222,6 +299,9 @@ class _ModelCard extends StatelessWidget {
   final String title;
   final String desc;
   final _Status? status;
+
+  /// 제목 옆 작은 표시(예: 추천)
+  final String? badge;
   final Widget? extra;
   final List<Widget> actions;
   final bool muted;
@@ -232,6 +312,7 @@ class _ModelCard extends StatelessWidget {
     required this.title,
     required this.desc,
     this.status,
+    this.badge,
     this.extra,
     this.actions = const [],
     this.muted = false,
@@ -277,7 +358,27 @@ class _ModelCard extends StatelessWidget {
               ),
               const SizedBox(width: 14),
               Expanded(
-                child: Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                child: Row(
+                  children: [
+                    Flexible(
+                      child: Text(title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                    ),
+                    if (badge case final b?) ...[
+                      const SizedBox(width: 8),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: accent.withValues(alpha: dark ? 0.25 : 0.12),
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          b,
+                          style: theme.textTheme.labelSmall?.copyWith(color: accent, fontWeight: FontWeight.w700),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
               if (s != null) _StatusPill(status: s),
             ],
@@ -505,11 +606,13 @@ class _OpenModelCard extends ConsumerWidget {
       title: model.name,
       desc: desc,
       status: status,
+      badge: model.recommended ? l.local_recommended : null,
       muted: !enabled,
       extra: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('$task · ${model.origin} · ${model.license} · $size', style: muted),
+          ?_UsageLine.of(context, ref.watch(aiUsageProvider)[model.id], key: ValueKey('local-usage-${model.id}')),
           if (check != null) ...[const SizedBox(height: 8), _FitLine(modelId: model.id, check: check)],
           if (test case LocalTestState(:final running, :final result)) ...[
             const SizedBox(height: 6),

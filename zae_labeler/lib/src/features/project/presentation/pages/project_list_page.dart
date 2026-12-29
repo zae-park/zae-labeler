@@ -538,8 +538,10 @@ class _ListHeader extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    var done = 0, total = 0, active = 0;
+    var done = 0, total = 0, active = 0, today = 0, attention = 0;
     for (final p in projects) {
+      today += ref.watch(todayCompletedProvider(p.id));
+      attention += ref.watch(todoAttentionProvider(p.id)).count;
       final s = ref.watch(projectSummaryProvider(p.id)).value;
       if (s == null) continue;
       done += s.complete;
@@ -617,6 +619,9 @@ class _ListHeader extends ConsumerWidget {
               stat(Icons.folder_outlined, '${projects.length}', l.projectList_statProjects),
               stat(Icons.pending_actions_rounded, '$active', l.projectList_statActive),
               stat(Icons.check_circle_outline_rounded, '$done/$total', l.projectList_statDone(percent), color: StatusColors.of(context).complete),
+              // 오늘 한 것·확인할 일은 있을 때만(0을 크게 보여 주지 않음)
+              if (today > 0) stat(Icons.today_rounded, '+$today', l.projectList_statToday, color: scheme.primary),
+              if (attention > 0) stat(Icons.flag_outlined, '$attention', l.projectList_statAttention, color: scheme.error),
             ],
           );
           final tools = Row(

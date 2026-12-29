@@ -553,7 +553,7 @@
     "data_dropHere": "Drop to add data",
     "data_dropHint": "You can also drag files, a folder or a ZIP here.",
     "predict_import": "Import labels",
-    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
+    "predict_formats": "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio or a ZIP of them",
     "predict_found": "Labels that match your data: {count}",
     "@predict_found": {
         "placeholders": {
@@ -2656,10 +2656,6 @@
     "todo_empty": "Nothing to do right now.",
     "todo_emptyHint": "Start labeling a project and it will show up here so you can pick it up again.",
     "activityFeed_hint": "Recent work across all projects",
-    "todo_statToday": "Done today",
-    "todo_statActive": "In progress",
-    "todo_statAttention": "To check",
-    "todo_statOverall": "Overall",
     "todo_remaining": "{count} left",
     "@todo_remaining": {
         "placeholders": {
@@ -2830,6 +2826,51 @@
     "@local_testFailed": {
         "placeholders": {
             "error": {
+                "type": "String"
+            }
+        }
+    },
+    "projectList_statToday": "done today",
+    "projectList_statAttention": "to check",
+    "todo_todayDone": "{count} done today",
+    "todo_moreActive": "{count} more in progress",
+    "@todo_todayDone": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "@todo_moreActive": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "local_groupClassify": "Image classification",
+    "local_groupBox": "Object boxes",
+    "local_groupRegion": "Region select (segmentation)",
+    "local_groupFits": "Fits {count} of your projects",
+    "local_groupNoFit": "No matching project yet",
+    "local_recommended": "Try first",
+    "hub_lastUse": "Last used: {project} · {count} suggestions · {when}",
+    "@local_groupFits": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "@hub_lastUse": {
+        "placeholders": {
+            "project": {
+                "type": "String"
+            },
+            "count": {
+                "type": "int"
+            },
+            "when": {
                 "type": "String"
             }
         }

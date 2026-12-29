@@ -1193,7 +1193,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio या इनका ZIP';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio या इनका ZIP';
 
   @override
   String predict_found(int count) {
@@ -4558,18 +4558,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get activityFeed_hint => 'सभी प्रोजेक्ट का हाल का काम';
 
   @override
-  String get todo_statToday => 'आज पूरे';
-
-  @override
-  String get todo_statActive => 'जारी';
-
-  @override
-  String get todo_statAttention => 'जाँचने को';
-
-  @override
-  String get todo_statOverall => 'कुल प्रगति';
-
-  @override
   String todo_remaining(int count) {
     return '$count बाकी';
   }
@@ -4848,5 +4836,46 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String local_testFailed(String error) {
     return 'टेस्ट विफल: $error';
+  }
+
+  @override
+  String get projectList_statToday => 'आज पूरे';
+
+  @override
+  String get projectList_statAttention => 'जाँचने हैं';
+
+  @override
+  String todo_todayDone(int count) {
+    return 'आज $count पूरे';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return '$count और जारी';
+  }
+
+  @override
+  String get local_groupClassify => 'इमेज वर्गीकरण';
+
+  @override
+  String get local_groupBox => 'वस्तु बॉक्स';
+
+  @override
+  String get local_groupRegion => 'क्षेत्र चयन (सेगमेंटेशन)';
+
+  @override
+  String local_groupFits(int count) {
+    return 'आपके $count प्रोजेक्ट में काम आएगा';
+  }
+
+  @override
+  String get local_groupNoFit => 'अभी कोई मेल खाता प्रोजेक्ट नहीं';
+
+  @override
+  String get local_recommended => 'सुझाया गया';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return 'पिछला उपयोग: $project · $count सुझाव · $when';
   }
 }

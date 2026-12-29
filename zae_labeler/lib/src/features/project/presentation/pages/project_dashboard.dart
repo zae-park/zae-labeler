@@ -39,7 +39,8 @@ final todoCountProvider = Provider<int>((ref) {
   return projects.fold(0, (n, p) => n + ref.watch(todoAttentionProvider(p.id)).count);
 });
 
-/// 프로젝트 목록 위 작업 요약: 요약 숫자, 이어서 할 프로젝트(최대 3개), 확인할 일(있을 때만).
+/// 프로젝트 목록 위 작업 요약: 가장 최근에 하던 프로젝트 하나(이어서 하기), 확인할 일(있을 때만).
+/// 요약 숫자는 목록 머리말 한 줄에 있습니다(같은 숫자를 두 번 보여 주지 않음).
 /// 시작한 프로젝트도 확인할 일도 없으면 아무것도 그리지 않습니다.
 class ProjectDashboard extends ConsumerWidget {
   final List<Project> projects;
@@ -48,9 +49,6 @@ class ProjectDashboard extends ConsumerWidget {
   final VoidCallback? onOpenActivity;
 
   const ProjectDashboard({super.key, required this.projects, this.onOpenActivity});
-
-  /// 이어서 하기에 보여 줄 최대 수
-  static const maxContinue = 3;
 
   Future<void> _openLabeling(BuildContext context, WidgetRef ref, Project p) async {
     final result = await Navigator.push<bool>(
@@ -68,12 +66,9 @@ class ProjectDashboard extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final attention = <Widget>[];
-    final continuing = <(Project, LabelingSummary)>[];
-    var attentionCount = 0, today = 0, complete = 0, total = 0;
+    final continuing = <(Project, LabelingSummary, DateTime?)>[];
     for (final p in projects) {
       final a = ref.watch(todoAttentionProvider(p.id));
-      attentionCount += a.count;
-      today += ref.watch(todayCompletedProvider(p.id));
       if (a.setupPending) {
         attention.add(
           _TodoTile(
@@ -112,21 +107,17 @@ class ProjectDashboard extends ConsumerWidget {
       }
       final s = ref.watch(projectSummaryProvider(p.id)).value;
       if (s == null) continue;
-      complete += s.complete;
-      total += s.total;
-      if (s.total > 0 && s.complete + s.warning > 0 && s.complete < s.total) continuing.add((p, s));
+      if (s.total > 0 && s.complete + s.warning > 0 && s.complete < s.total) {
+        continuing.add((p, s, ref.watch(projectLastActivityProvider(p.id)).value?.$1));
+      }
     }
-    // 거의 끝난 것부터
-    continuing.sort((a, b) => b.$2.progress.compareTo(a.$2.progress));
-
-    final stats = _StatRow(
-      items: [
-        (Icons.today_rounded, l.todo_statToday, '$today', theme.colorScheme.primary),
-        (Icons.play_circle_outline_rounded, l.todo_statActive, '${continuing.length}', const Color(0xFF0284C7)),
-        (Icons.flag_outlined, l.todo_statAttention, '$attentionCount', attentionCount > 0 ? theme.colorScheme.error : theme.colorScheme.outline),
-        (Icons.donut_large_rounded, l.todo_statOverall, total == 0 ? '–' : '${(complete * 100 / total).floor()}%', const Color(0xFF059669)),
-      ],
-    );
+    // 가장 최근에 작업한 것(기록이 없으면 거의 끝난 것)
+    continuing.sort((a, b) {
+      final (ta, tb) = (a.$3, b.$3);
+      if (ta != null && tb != null && ta != tb) return tb.compareTo(ta);
+      if ((ta == null) != (tb == null)) return ta == null ? 1 : -1;
+      return b.$2.progress.compareTo(a.$2.progress);
+    });
 
     if (continuing.isEmpty && attention.isEmpty) return const SizedBox.shrink(key: Key('dashboard-hidden'));
 
@@ -142,23 +133,12 @@ class ProjectDashboard extends ConsumerWidget {
             ),
       child: continuing.isEmpty
           ? _EmptyNote(icon: Icons.task_alt_rounded, text: l.todo_noContinue)
-          : LayoutBuilder(
-              builder: (context, box) {
-                final cols = (box.maxWidth / 300).floor().clamp(1, maxContinue);
-                const gap = 12.0;
-                final w = (box.maxWidth - gap * (cols - 1)) / cols;
-                return Wrap(
-                  spacing: gap,
-                  runSpacing: gap,
-                  children: [
-                    for (final (p, s) in continuing.take(cols))
-                      SizedBox(
-                        width: w,
-                        child: _ContinueCard(key: ValueKey('todo-continue-${p.id}'), project: p, summary: s, onTap: () => _openLabeling(context, ref, p)),
-                      ),
-                  ],
-                );
-              },
+          : _ContinueCard(
+              key: ValueKey('todo-continue-${continuing.first.$1.id}'),
+              project: continuing.first.$1,
+              summary: continuing.first.$2,
+              others: continuing.length - 1,
+              onTap: () => _openLabeling(context, ref, continuing.first.$1),
             ),
     );
 
@@ -178,7 +158,6 @@ class ProjectDashboard extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              stats,
               if (wide)
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -200,68 +179,16 @@ class ProjectDashboard extends ConsumerWidget {
   }
 }
 
-/// 요약 숫자 카드 한 줄(좁으면 2×2).
-class _StatRow extends StatelessWidget {
-  final List<(IconData, String, String, Color)> items;
-  const _StatRow({required this.items});
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final cols = box.maxWidth >= 640 ? items.length : 2;
-        const gap = 12.0;
-        final w = (box.maxWidth - gap * (cols - 1)) / cols;
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final (icon, label, value, color) in items)
-              SizedBox(
-                width: w,
-                child: _Panel(
-                  padding: const EdgeInsets.all(16),
-                  child: Row(
-                    children: [
-                      Container(
-                        width: 40,
-                        height: 40,
-                        decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(12)),
-                        child: Icon(icon, color: color, size: 22),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(value, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700, height: 1.1)),
-                            Text(
-                              label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
-}
-
-/// 이어서 할 프로젝트 카드: 종류 색 띠, 진행률, 남은 수, 이어서 라벨링 버튼.
+/// 이어서 할 프로젝트 카드: 아래 목록 카드에 없는 것(마지막 작업·남은 수·오늘 한 수)을 보여 줍니다.
+/// 넓으면 한 줄, 좁으면 세로로 쌓습니다.
 class _ContinueCard extends ConsumerWidget {
   final Project project;
   final LabelingSummary summary;
+
+  /// 이 밖에 진행 중인 프로젝트 수
+  final int others;
   final VoidCallback onTap;
-  const _ContinueCard({super.key, required this.project, required this.summary, required this.onTap});
+  const _ContinueCard({super.key, required this.project, required this.summary, required this.others, required this.onTap});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -270,51 +197,74 @@ class _ContinueCard extends ConsumerWidget {
     final scheme = theme.colorScheme;
     final accent = project.mode.accentFor(theme.brightness);
     final last = ref.watch(projectLastActivityProvider(project.id)).value;
+    final today = ref.watch(todayCompletedProvider(project.id));
     final muted = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
-    return _Panel(
-      accent: accent,
-      onTap: onTap,
-      padding: const EdgeInsets.fromLTRB(16, 18, 16, 14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    final facts = [
+      if (last != null) l.activity_last(relativeTime(l, last.$1)),
+      l.todo_remaining(summary.total - summary.complete),
+      if (today > 0) l.todo_todayDone(today),
+      if (others > 0) l.todo_moreActive(others),
+    ].join(' · ');
+    final title = Row(
+      children: [
+        ModeIconBox(mode: project.mode, size: 36),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              ModeIconBox(mode: project.mode, size: 36),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(project.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall),
-                    if (last != null) Text(l.activity_last(relativeTime(l, last.$1)), maxLines: 1, overflow: TextOverflow.ellipsis, style: muted),
-                  ],
-                ),
-              ),
-              Text(
-                '${(summary.progress * 100).floor()}%',
-                style: theme.textTheme.titleMedium?.copyWith(color: accent, fontWeight: FontWeight.w700),
-              ),
+              Text(project.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleSmall),
+              Text(facts, maxLines: 2, overflow: TextOverflow.ellipsis, style: muted),
             ],
           ),
-          const SizedBox(height: 14),
-          ClipRRect(
+        ),
+      ],
+    );
+    final progress = Row(
+      children: [
+        Expanded(
+          child: ClipRRect(
             borderRadius: BorderRadius.circular(4),
             child: LinearProgressIndicator(value: summary.progress, minHeight: 6, color: accent, backgroundColor: scheme.surfaceContainerHighest),
           ),
-          const SizedBox(height: 10),
-          Row(
-            children: [
-              Expanded(child: Text(l.todo_remaining(summary.total - summary.complete), style: muted)),
-              FilledButton.tonalIcon(
-                onPressed: onTap,
-                style: FilledButton.styleFrom(visualDensity: VisualDensity.compact),
-                icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                label: Text(l.todo_resume),
+        ),
+        const SizedBox(width: 10),
+        Text(
+          '${(summary.progress * 100).floor()}%',
+          style: theme.textTheme.titleSmall?.copyWith(color: accent, fontWeight: FontWeight.w700),
+        ),
+      ],
+    );
+    final button = FilledButton.icon(onPressed: onTap, icon: const Icon(Icons.play_arrow_rounded, size: 18), label: Text(l.todo_resume));
+    return _Panel(
+      accent: accent,
+      onTap: onTap,
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 14),
+      child: LayoutBuilder(
+        builder: (context, box) => box.maxWidth >= 640
+            ? Row(
+                children: [
+                  Expanded(flex: 5, child: title),
+                  const SizedBox(width: 24),
+                  Expanded(flex: 3, child: progress),
+                  const SizedBox(width: 24),
+                  button,
+                ],
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  title,
+                  const SizedBox(height: 10),
+                  Row(
+                    children: [
+                      Expanded(child: progress),
+                      const SizedBox(width: 12),
+                      button,
+                    ],
+                  ),
+                ],
               ),
-            ],
-          ),
-        ],
       ),
     );
   }

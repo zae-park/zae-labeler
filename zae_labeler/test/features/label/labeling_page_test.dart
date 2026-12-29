@@ -177,7 +177,10 @@ void main() {
   testWidgets('작업 안내 카드: 라벨링 종류·고르는 방법·이 항목 상태', (tester) async {
     await pumpPage(tester, _project());
     expect(find.byKey(const Key('task-header')), findsOneWidget);
-    expect(find.descendant(of: find.byKey(const Key('task-header')), matching: find.text('Exactly one class per label.')), findsOneWidget);
+    expect(
+      find.descendant(of: find.byKey(const Key('task-header')), matching: find.textContaining('Exactly one class per label.', findRichText: true)),
+      findsOneWidget,
+    );
     await tester.sendKeyEvent(LogicalKeyboardKey.digit1);
     await tester.pumpAndSettle();
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);

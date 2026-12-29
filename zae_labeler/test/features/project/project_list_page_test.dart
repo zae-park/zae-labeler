@@ -421,6 +421,9 @@ void main() {
     expect(find.byKey(const Key('todo-continue-p2')), findsNothing, reason: '시작 전은 이어서 하기에 없음');
     expect(find.byType(ProjectTile), findsNWidgets(2), reason: '목록은 그대로 아래에');
     expect(find.byKey(const Key('rail-todo')), findsNothing, reason: '할 일·활동 탭은 프로젝트 탭에 합침');
+    expect(find.text('Done today'), findsNothing, reason: '요약 숫자 카드는 목록 머리말 한 줄로 합침');
+    expect(find.text('done today'), findsNothing, reason: '오늘 한 것이 없으면 0을 보여 주지 않음');
+    expect(find.text('to check'), findsNothing);
 
     await tester.enterText(find.byType(TextField).first, 'Fresh');
     await tester.pumpAndSettle();
@@ -431,6 +434,19 @@ void main() {
     await tester.tap(find.byKey(const Key('dashboard-activity')));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('activity-feed-empty')), findsOneWidget);
+  });
+
+  testWidgets('이어서 하기는 하나만, 나머지 진행 중 수를 함께', (tester) async {
+    await pump(
+      tester,
+      projects: [_p('p1', 'Near done', data: 4), _p('p2', 'Half', data: 4)],
+      seed: (s) => s
+        ..seed('p1', [for (var i = 0; i < 3; i++) SingleClassificationLabelModel(dataId: 'p1-d$i', label: 'a', labeledAt: DateTime(2026))])
+        ..seed('p2', [SingleClassificationLabelModel(dataId: 'p2-d0', label: 'a', labeledAt: DateTime(2026))]),
+    );
+    expect(find.byKey(const Key('todo-continue-p1')), findsOneWidget, reason: '기록이 없으면 거의 끝난 것');
+    expect(find.byKey(const Key('todo-continue-p2')), findsNothing);
+    expect(find.textContaining('1 more in progress'), findsOneWidget);
   });
 
   testWidgets('아무것도 시작하지 않았으면 작업 요약 없음', (tester) async {
@@ -477,6 +493,13 @@ void main() {
     for (final m in openModels) {
       expect(find.byKey(ValueKey('local-${m.id}')), findsOneWidget, reason: m.id);
     }
+    // 분류 프로젝트만 있으면 분류 묶음이 맨 위이고 쓸 수 있는 수를 보여 줌, 묶음마다 추천 하나
+    final groupTop = {for (final g in OpenModelGroup.values) g: tester.getTopLeft(find.byKey(ValueKey('local-group-${g.name}'))).dy};
+    expect(groupTop[OpenModelGroup.classify]!, lessThan(groupTop[OpenModelGroup.box]!));
+    expect(find.text('Fits 1 of your projects'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('local-clip-b32')), matching: find.text('Try first')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('local-sam-b')), matching: find.text('Try first')), findsNothing);
+    expect(find.byKey(const ValueKey('local-usage-clip-b32')), findsNothing, reason: '적용 전에는 기록 없음');
 
     await tester.ensureVisible(find.byKey(const ValueKey('local-download-clip-b32')));
     await tester.tap(find.byKey(const ValueKey('local-download-clip-b32')));
@@ -517,6 +540,14 @@ void main() {
     final saved = storage.projects.single.review;
     expect(saved['p1-d0']?.status, ReviewStatus.aiSuggested);
     expect(saved['p1-d0']?.note, 'CLIP ViT-B/32');
+
+    // 대화상자를 닫으면 카드에 최근 적용 기록
+    await tester.tap(find.text('Close'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: find.byKey(const ValueKey('local-usage-clip-b32')), matching: find.text('Last used: Cats · 2 suggestions · just now')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('휴대폰: 아래 탭 막대로 모델 탭', (tester) async {

@@ -1135,7 +1135,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get predict_formats =>
-      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
+      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
 
   @override
   String predict_found(int count) {
@@ -4366,18 +4366,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get activityFeed_hint => '모든 프로젝트의 최근 작업';
 
   @override
-  String get todo_statToday => '오늘 완료';
-
-  @override
-  String get todo_statActive => '진행 중';
-
-  @override
-  String get todo_statAttention => '확인할 일';
-
-  @override
-  String get todo_statOverall => '전체 진행률';
-
-  @override
   String todo_remaining(int count) {
     return '남은 항목 $count개';
   }
@@ -4647,5 +4635,46 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String local_testFailed(String error) {
     return '시험 실패: $error';
+  }
+
+  @override
+  String get projectList_statToday => '오늘 완료';
+
+  @override
+  String get projectList_statAttention => '확인할 일';
+
+  @override
+  String todo_todayDone(int count) {
+    return '오늘 $count개 완료';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return '진행 중 $count개 더';
+  }
+
+  @override
+  String get local_groupClassify => '이미지 분류';
+
+  @override
+  String get local_groupBox => '물체 박스';
+
+  @override
+  String get local_groupRegion => '영역 선택 (세그멘테이션)';
+
+  @override
+  String local_groupFits(int count) {
+    return '내 프로젝트 $count개에 쓸 수 있음';
+  }
+
+  @override
+  String get local_groupNoFit => '아직 맞는 프로젝트 없음';
+
+  @override
+  String get local_recommended => '추천';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return '최근 적용: $project · 제안 $count개 · $when';
   }
 }

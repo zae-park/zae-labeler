@@ -28,6 +28,23 @@ enum OpenModelTask {
 
   /// 프로젝트 전체에 한꺼번에 적용할 수 있는지(영역 따기는 사람이 누르는 도구)
   bool get batch => this != pointSegment;
+
+  /// 모델 탭에서 묶어 보여 줄 무리
+  OpenModelGroup get group => switch (this) {
+    zeroShotClassify => OpenModelGroup.classify,
+    zeroShotDetect || cocoDetect => OpenModelGroup.box,
+    pointSegment => OpenModelGroup.region,
+  };
+}
+
+/// 모델 탭의 묶음(하는 일 기준)
+enum OpenModelGroup { classify, box, region }
+
+/// 묶음 순서: 내 프로젝트에 쓸 수 있는 묶음을 먼저(같으면 원래 순서). 묶음마다 쓸 수 있는 프로젝트 수도 돌려줍니다.
+List<(OpenModelGroup, int)> orderedOpenModelGroups(Iterable<LabelingMode> projectModes) {
+  final modes = projectModes.toList();
+  final groups = [for (final g in OpenModelGroup.values) (g, modes.where((mode) => openModels.any((m) => m.task.group == g && m.supports(mode))).length)];
+  return [...groups.where((g) => g.$2 > 0), ...groups.where((g) => g.$2 == 0)];
 }
 
 class OpenModel {
@@ -57,7 +74,11 @@ class OpenModel {
     required this.license,
     required this.origin,
     this.threshold = 0.5,
+    this.recommended = false,
   });
+
+  /// 묶음에서 먼저 써 보기를 권하는 모델(어떤 클래스 이름에도 쓸 수 있고 가벼운 쪽)
+  final bool recommended;
 
   String get pageUrl => 'https://huggingface.co/$repo';
 
@@ -77,6 +98,7 @@ const openModels = <OpenModel>[
     approxMb: 150,
     license: 'MIT',
     origin: 'OpenAI',
+    recommended: true,
   ),
   OpenModel(
     id: 'owlvit-b32',
@@ -87,6 +109,7 @@ const openModels = <OpenModel>[
     license: 'Apache-2.0',
     origin: 'Google',
     threshold: 0.1,
+    recommended: true,
   ),
   OpenModel(
     id: 'detr-r50',
@@ -116,6 +139,7 @@ const openModels = <OpenModel>[
     approxMb: 15,
     license: 'Apache-2.0',
     origin: 'NUS (SAM: Meta)',
+    recommended: true,
   ),
   OpenModel(
     id: 'sam-b',
