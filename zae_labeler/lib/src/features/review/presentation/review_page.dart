@@ -178,6 +178,12 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     await ref.read(projectListProvider.notifier).setReviewMarks(_id, {for (final id in targets) id: const ReviewMark.approved()});
   }
 
+  /// Drive에서 파일을 받은 뒤: 못 불러왔다고 기억한 썸네일을 잊고 목록을 다시 그립니다.
+  Future<void> _filesArrived() async {
+    ref.invalidate(appThumbnailsProvider);
+    if (mounted) setState(_rowKeys.clear);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -221,11 +227,20 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
           const SizedBox(width: 4),
         ],
       ),
-      body: switch (stats) {
-        AsyncData(:final value) when project != null => _body(context, project, value),
-        AsyncError(:final error) => Center(child: Text('$error')),
-        _ => const Center(child: CircularProgressIndicator()),
-      },
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          // 다른 기기에서 초벌한 프로젝트: 이 기기에 없는 파일을 Drive에서 받으라고 알림(검수 화면만 열어도 보이게)
+          if (project != null) DriveSyncBanner(project: project, onDownloaded: _filesArrived, padding: const EdgeInsets.fromLTRB(12, 8, 12, 4)),
+          Expanded(
+            child: switch (stats) {
+              AsyncData(:final value) when project != null => _body(context, project, value),
+              AsyncError(:final error) => Center(child: Text('$error')),
+              _ => const Center(child: CircularProgressIndicator()),
+            },
+          ),
+        ],
+      ),
     );
   }
 
