@@ -1,6 +1,7 @@
 // lib/src/features/cloud/data/data_drive.dart
 //
-// 데이터 파일 보관소: 사용자 Google Drive(웹 전용, `drive.file` 권한).
+// 데이터 파일 보관소: 사용자 Google Drive(웹·데스크톱 앱, `drive.file` 권한).
+// - 같은 Google Cloud 프로젝트의 웹·데스크톱 클라이언트는 `drive.file`로 서로 올린 파일을 함께 봅니다.
 // - 개인 프로젝트: 내 Drive "ZAE Labeler/<프로젝트>" 폴더에 올리고, 다른 기기에서 받습니다.
 // - 공동 작업: 소유자 Drive 폴더를 멤버 이메일(보기)로 공유하거나, 소유자가 켜면 "링크가 있는 사람 보기"로 엽니다.
 //   이메일 공유는 멤버가 피커로 파일을 한 번 골라야 앱이 읽을 수 있습니다(`drive.file` 규칙).
@@ -12,8 +13,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../datasource/datasource.dart';
 
 abstract class DataDrive {
-  /// 이 기기에서 쓸 수 있는지(웹 + 운영자 설정)
+  /// 이 기기에서 쓸 수 있는지(웹·데스크톱 앱 + 운영자 설정)
   bool get available;
+
+  /// 공유받은 폴더에서 파일 고르기(Google Picker, 웹 전용)까지 되는지. 공동 작업 데이터 공유에 필요합니다.
+  bool get canPick;
 
   /// Google 스크립트를 미리 불러옵니다(버튼을 누르기 전에 불러 둬야 팝업이 막히지 않음).
   Future<void> prepare();
@@ -61,7 +65,10 @@ class GoogleDataDrive implements DataDrive {
   String? _email;
 
   @override
-  bool get available => kIsWeb && gateway.supported && config.ready;
+  bool get available => gateway.supported && config.ready;
+
+  @override
+  bool get canPick => kIsWeb && available;
 
   @override
   String? get email => _fresh ? _email : null;

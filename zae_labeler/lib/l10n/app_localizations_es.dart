@@ -4759,6 +4759,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get local_webOnly => 'Disponible en la app web (Chrome, Edge).';
 
   @override
+  String get local_desktopHint =>
+      'Preetiqueta allí y las etiquetas se sincronizan con esta app y tu móvil; activa la copia en Drive para traer también los archivos.';
+
+  @override
   String get segmentation_toolSmart => 'Selección IA';
 
   @override

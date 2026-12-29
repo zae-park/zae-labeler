@@ -1288,6 +1288,7 @@
     "local_ready": "ダウンロード済み",
     "local_failed": "ダウンロード失敗",
     "local_webOnly": "Web アプリ（Chrome・Edge）で使えます。",
+    "local_desktopHint": "そこで下書きするとラベルはこのアプリとスマホに同期され、Drive保管をオンにするとファイルも届きます。",
     "segmentation_toolSmart": "AI選択",
     "segmentation_smartHint": "物体を押すと AI が領域を塗ります。点を追加して調整します。",
     "segmentation_smartModel": "{model} · CPU",

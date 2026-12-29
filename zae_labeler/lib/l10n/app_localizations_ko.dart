@@ -4518,6 +4518,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get local_webOnly => '웹 앱(크롬·엣지)에서 쓸 수 있습니다.';
 
   @override
+  String get local_desktopHint =>
+      '거기서 초벌하면 라벨은 이 앱과 휴대폰으로 동기화되고, Drive 보관을 켜면 파일도 따라옵니다.';
+
+  @override
   String get segmentation_toolSmart => 'AI 선택';
 
   @override

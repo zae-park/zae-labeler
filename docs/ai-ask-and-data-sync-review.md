@@ -138,7 +138,7 @@ features/assistant/domain/assistant_tools.dart   ← 읽기 전용 도구(순수
 |---|---|---|
 | 0 ✅ | `collabData` 설명 고치기 | 완료 |
 | 1 ✅ | 웹 자동 동기화: Drive 보관 시트의 "자동 보관" 스위치(프로젝트 JSON `drive_backup`, 클라우드 동기화로 다른 기기에 전달), 연결된 동안 항목이 늘면 뒤에서 올리기, 라벨링 화면 알림(없는 파일 받기·연결하고 올리기·진행 표시), 보고 있는 항목부터 받기 | 완료 |
-| 2 | 데스크톱 Drive | 나중에, 중간~큼 + Google 콘솔 작업 |
+| 2 ✅ | 데스크톱 Drive: 시스템 브라우저 루프백 로그인(PKCE, `infra/google/desktop_oauth.dart`), 앱을 켜 둔 동안 갱신 토큰으로 다시 연결(기기에 저장 안 함), 데스크톱 Google 로그인도 같은 방식. 피커가 필요한 공동 작업 데이터 공유는 웹만 | 코드 완료, 운영자 설정 필요(아래) |
 
 ### 정해 주셔야 할 것
 
@@ -153,3 +153,14 @@ features/assistant/domain/assistant_tools.dart   ← 읽기 전용 도구(순수
 2. **데이터 동기화 1단계(웹 자동 동기화)**: 이미 있는 Drive 기능을 자동으로 만드는 일이라 위험이 적습니다.
 3. AI 2·3단계(앱 안 대화, 사용법 지식)
 4. 데스크톱 Drive, AI 쓰기 동작은 사용량을 보고 정합니다.
+
+## 데스크톱 Drive·Google 로그인 운영자 설정
+
+1. Google Cloud 콘솔에서 웹 클라이언트와 **같은 프로젝트**에 OAuth 클라이언트를 만듭니다. 유형은 "데스크톱 앱"입니다.
+   - 같은 프로젝트여야 `drive.file` 권한으로 웹에서 올린 파일을 데스크톱에서도 봅니다.
+   - 같은 프로젝트여야 Firebase가 이 클라이언트의 ID 토큰을 받아 줍니다.
+2. 저장소 시크릿 두 개를 넣습니다: `GOOGLE_DESKTOP_CLIENT_ID`, `GOOGLE_DESKTOP_CLIENT_SECRET`.
+   - 데스크톱 클라이언트의 보안 비밀은 Google이 비밀로 보지 않습니다. 그래도 저장소에는 넣지 않습니다.
+3. 배포 워크플로가 이 값을 `--dart-define`으로 넣습니다. 값이 없으면 데스크톱의 Drive·Google 로그인은 예전과 같습니다(Drive 숨김).
+4. 직접 빌드할 때는 다음처럼 넣습니다.
+   `flutter build windows --dart-define=GOOGLE_DESKTOP_CLIENT_ID=... --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET=...`

@@ -1288,6 +1288,7 @@
     "local_ready": "Descargado",
     "local_failed": "Error de descarga",
     "local_webOnly": "Disponible en la app web (Chrome, Edge).",
+    "local_desktopHint": "Preetiqueta allí y las etiquetas se sincronizan con esta app y tu móvil; activa la copia en Drive para traer también los archivos.",
     "segmentation_toolSmart": "Selección IA",
     "segmentation_smartHint": "Toca un objeto y la IA pinta su región. Añade puntos para afinarla.",
     "segmentation_smartModel": "{model} · CPU",

@@ -5,6 +5,7 @@
 // - PC 에이전트(MCP): 연결 상태, 연결 설정
 // - 내 모델 예측 가져오기: 프로젝트를 골라 가져오기
 // - 브라우저에서 도는 모델: 준비 중 안내
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
@@ -151,7 +152,7 @@ class ModelHubView extends ConsumerWidget {
                   Text(l.local_title, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text(
-                    engineOk ? l.local_intro : '${l.local_intro} ${l.local_webOnly}',
+                    engineOk ? l.local_intro : [l.local_intro, l.local_webOnly, if (_desktopApp) l.local_desktopHint].join(' '),
                     style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                   ),
                   if (engineOk) ...[const SizedBox(height: 12), const _GpuSwitch()],
@@ -674,3 +675,8 @@ class _OpenModelCard extends ConsumerWidget {
     );
   }
 }
+
+/// 데스크톱 앱(Windows·macOS·Linux): 오픈 모델은 같은 PC의 브라우저에서 돌리고 결과를 동기화·Drive로 가져옵니다.
+bool get _desktopApp =>
+    !kIsWeb &&
+    (defaultTargetPlatform == TargetPlatform.windows || defaultTargetPlatform == TargetPlatform.macOS || defaultTargetPlatform == TargetPlatform.linux);

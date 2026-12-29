@@ -57,8 +57,8 @@ final appFeaturesProvider = FutureProvider<AppFeatures>((ref) async {
 });
 
 /// 공동 작업 데이터 공유를 쓸 수 있는지(읽는 중이면 false)
-/// 데이터 파일 주고받기(Google Drive)를 이 기기에서 쓸 수 있는지(웹 + Drive 설정)
-final collabDataEnabledProvider = Provider<bool>((ref) => ref.watch(dataDriveProvider).available);
+/// 데이터 파일 주고받기(Google Drive)를 이 기기에서 쓸 수 있는지(웹 + Drive 설정, 멤버가 피커로 파일을 골라야 함)
+final collabDataEnabledProvider = Provider<bool>((ref) => ref.watch(dataDriveProvider).canPick);
 
 /// 지금 사용자가 운영자인지
 final isAdminProvider = Provider<bool>((ref) {

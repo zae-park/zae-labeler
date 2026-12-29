@@ -2202,6 +2202,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String local_webOnly = keepWords(_i.local_webOnly);
   @override
+  late final String local_desktopHint = keepWords(_i.local_desktopHint);
+  @override
   late final String segmentation_toolSmart = keepWords(_i.segmentation_toolSmart);
   @override
   late final String segmentation_smartHint = keepWords(_i.segmentation_smartHint);

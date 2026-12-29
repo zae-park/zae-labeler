@@ -4541,6 +4541,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get local_webOnly => 'Web アプリ（Chrome・Edge）で使えます。';
 
   @override
+  String get local_desktopHint =>
+      'そこで下書きするとラベルはこのアプリとスマホに同期され、Drive保管をオンにするとファイルも届きます。';
+
+  @override
   String get segmentation_toolSmart => 'AI選択';
 
   @override

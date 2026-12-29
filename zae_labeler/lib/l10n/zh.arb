@@ -1288,6 +1288,7 @@
     "local_ready": "已下载",
     "local_failed": "下载失败",
     "local_webOnly": "可在网页版（Chrome、Edge）中使用。",
+    "local_desktopHint": "在那里预标注后，标签会同步到此应用和手机；开启 Drive 备份后文件也会同步过来。",
     "segmentation_toolSmart": "AI 选择",
     "segmentation_smartHint": "点击物体，AI 会涂出区域。添加更多点来微调。",
     "segmentation_smartModel": "{model} · CPU",
