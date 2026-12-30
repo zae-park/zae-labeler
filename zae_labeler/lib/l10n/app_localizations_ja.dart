@@ -4837,4 +4837,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get activity_trendSoon => '2日以上記録されると推移の線が表示されます。';
+
+  @override
+  String get common_undo => '元に戻す';
+
+  @override
+  String review_approvedOne(String name) {
+    return '確認しました: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '$count件を確認しました';
+  }
 }

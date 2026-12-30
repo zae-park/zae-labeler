@@ -1372,5 +1372,8 @@
     "review_submittedBy": "{name}が提出",
     "labeling_export": "書き出し",
     "projectTile_continue": "続ける",
-    "activity_trendSoon": "2日以上記録されると推移の線が表示されます。"
+    "activity_trendSoon": "2日以上記録されると推移の線が表示されます。",
+    "common_undo": "元に戻す",
+    "review_approvedOne": "確認しました: {name}",
+    "review_approvedMany": "{count}件を確認しました"
 }

@@ -97,12 +97,43 @@ class ReviewItemTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            labelText,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: item.counts.isEmpty ? TextStyle(color: theme.colorScheme.onSurfaceVariant, fontStyle: FontStyle.italic) : null,
-          ),
+          // 라벨은 클래스 색 점과 함께(라벨링 화면과 같은 색): 잘못 단 것이 눈에 띄게
+          if (item.counts.isEmpty)
+            Text(
+              labelText,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontStyle: FontStyle.italic),
+            )
+          else
+            Text.rich(
+              key: ValueKey('review-label-${item.id}'),
+              TextSpan(
+                children: [
+                  for (final (i, e) in item.counts.entries.indexed) ...[
+                    if (i > 0) const TextSpan(text: '   '),
+                    WidgetSpan(
+                      alignment: PlaceholderAlignment.middle,
+                      child: Container(
+                        width: 10,
+                        height: 10,
+                        margin: const EdgeInsets.only(right: 5),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: project.classes.contains(e.key) ? segmentationColorFor(project.classes.indexOf(e.key)) : colors.warning,
+                        ),
+                      ),
+                    ),
+                    TextSpan(
+                      text: instances ? '${e.key} ×${e.value}' : e.key,
+                      style: const TextStyle(fontWeight: FontWeight.w600),
+                    ),
+                  ],
+                ],
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           if (mark?.status == ReviewStatus.needsFix && mark!.note.isNotEmpty)
             Text(
               mark.note,
@@ -182,9 +213,17 @@ class ReviewItemTile extends ConsumerWidget {
             IconButton(
               key: ValueKey('review-approve-${item.id}'),
               tooltip: l.review_approve,
-              isSelected: mark?.status == ReviewStatus.approved,
-              icon: const Icon(Icons.check_circle_outline),
-              selectedIcon: Icon(Icons.verified_rounded, color: Colors.green.shade600),
+              // 확인하면 아이콘이 톡 튀며 바뀝니다
+              icon: AnimatedSwitcher(
+                duration: const Duration(milliseconds: 220),
+                transitionBuilder: (child, anim) => ScaleTransition(
+                  scale: CurvedAnimation(parent: anim, curve: Curves.easeOutBack),
+                  child: child,
+                ),
+                child: mark?.status == ReviewStatus.approved
+                    ? Icon(Icons.verified_rounded, key: const ValueKey('on'), color: Colors.green.shade600)
+                    : const Icon(Icons.check_circle_outline, key: ValueKey('off')),
+              ),
               onPressed: onApprove,
             ),
           IconButton(

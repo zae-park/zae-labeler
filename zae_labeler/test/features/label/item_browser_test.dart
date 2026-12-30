@@ -149,6 +149,8 @@ void main() {
           storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
           localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
           sharedPreferencesProvider.overrideWithValue(prefs),
+          // 테스트는 VM을 직접 부르므로 자동 넘김을 바로 합니다
+          labelAdvanceDelayProvider.overrideWithValue(Duration.zero),
           if (uid != null) currentUidProvider.overrideWithValue(uid),
         ],
       );

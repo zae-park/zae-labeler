@@ -1,6 +1,8 @@
 // lib/src/features/label/presentation/widgets/labeling_page_parts.dart
 //
 // 라벨링 기본 화면의 조각: 첫 사용 팁, 좁은 화면 진행 막대, 작업 머리글, 맞지 않는 데이터 안내, AI 초벌 카드.
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
@@ -15,6 +17,7 @@ import '../../../review/review.dart';
 import '../../../settings/settings.dart';
 import '../../application/view_models/labeling_view_model.dart';
 import 'guide/labeling_guide.dart' show showLabelingGuide;
+import 'classification_label_selector.dart' show classColorFor;
 import 'quick_menu.dart' show isTouchPlatform;
 
 /// 그 라벨링 종류를 처음 쓸 때만 보이는 띠: "사용법 보기"로 안내를 열거나 닫습니다. 둘 중 하나를 하면 다시 보이지 않습니다.
@@ -81,7 +84,12 @@ class LabelingCompactProgress extends StatelessWidget {
             const SizedBox(height: 4),
             ClipRRect(
               borderRadius: BorderRadius.circular(2),
-              child: LinearProgressIndicator(value: vm.completeCount / total, minHeight: 4, color: colors.complete, backgroundColor: colors.incomplete),
+              child: TweenAnimationBuilder<double>(
+                tween: Tween(end: vm.completeCount / total),
+                duration: const Duration(milliseconds: 400),
+                curve: Curves.easeOutCubic,
+                builder: (context, v, _) => LinearProgressIndicator(value: v, minHeight: 4, color: colors.complete, backgroundColor: colors.incomplete),
+              ),
             ),
           ],
         ),
@@ -119,60 +127,59 @@ class LabelingTaskHeader extends StatelessWidget {
     };
     // 한 줄: 종류 · (고르는 법) · 상태. 그리기 종류는 도구가 설명하므로 설명은 툴팁으로만 둡니다.
     final inlineHint = t.kind == LabelKind.item || t.kind == LabelKind.pair;
-    return Tooltip(
-      message: hint,
-      child: Container(
-        key: const Key('task-header'),
-        padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
-        decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(10)),
-        child: Row(
-          children: [
-            ModeIconBox(mode: mode, size: 24),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text.rich(
-                TextSpan(
-                  children: [
+    final header = Container(
+      key: const Key('task-header'),
+      padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(10)),
+      child: Row(
+        children: [
+          ModeIconBox(mode: mode, size: 24),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: kindLabel(l, t.kind),
+                    style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                  ),
+                  if (inlineHint)
                     TextSpan(
-                      text: kindLabel(l, t.kind),
-                      style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                      text: '  $hint',
+                      style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                     ),
-                    if (inlineHint)
-                      TextSpan(
-                        text: '  $hint',
-                        style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-                      ),
-                  ],
-                ),
-                // 설명이 잘리지 않게 두 줄까지
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+                ],
+              ),
+              // 설명이 잘리지 않게 두 줄까지
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 6),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 200),
+            child: Container(
+              key: ValueKey(status),
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+              decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, size: 14, color: c),
+                  const SizedBox(width: 4),
+                  Text(
+                    text,
+                    style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(width: 6),
-            AnimatedSwitcher(
-              duration: const Duration(milliseconds: 200),
-              child: Container(
-                key: ValueKey(status),
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(icon, size: 14, color: c),
-                    const SizedBox(width: 4),
-                    Text(
-                      text,
-                      style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
+    // 고르는 법이 이미 글로 보이면 말풍선은 띄우지 않습니다(그리기 종류만 말풍선으로 설명)
+    return inlineHint ? header : Tooltip(message: hint, child: header);
   }
 }
 
@@ -283,4 +290,200 @@ class LabelingAiDraftCard extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// 방금 고른 라벨을 그림 위에 잠깐 띄웁니다: 튀어나오듯 커졌다가 0.9초 뒤 사라집니다. "동작 줄이기"면 바로 보였다 사라집니다.
+class LabelPickToast extends StatefulWidget {
+  final LabelingViewModel vm;
+  const LabelPickToast({super.key, required this.vm});
+
+  @override
+  State<LabelPickToast> createState() => _LabelPickToastState();
+}
+
+class _LabelPickToastState extends State<LabelPickToast> {
+  LabelPick? _pick;
+  bool _visible = false;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.vm.lastPick.addListener(_onPick);
+  }
+
+  @override
+  void didUpdateWidget(covariant LabelPickToast old) {
+    super.didUpdateWidget(old);
+    if (old.vm != widget.vm) {
+      old.vm.lastPick.removeListener(_onPick);
+      widget.vm.lastPick.addListener(_onPick);
+    }
+  }
+
+  void _onPick() {
+    final p = widget.vm.lastPick.value;
+    if (p == null || !mounted) return;
+    _timer?.cancel();
+    setState(() {
+      _pick = p;
+      _visible = true;
+    });
+    _timer = Timer(const Duration(milliseconds: 900), () {
+      if (mounted) setState(() => _visible = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    widget.vm.lastPick.removeListener(_onPick);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = _pick;
+    if (p == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final reduce = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+    final color = p.classIndex == null ? theme.colorScheme.primary : classColorFor(p.classIndex!);
+    return AnimatedOpacity(
+      opacity: _visible ? 1 : 0,
+      duration: reduce ? Duration.zero : const Duration(milliseconds: 220),
+      child: TweenAnimationBuilder<double>(
+        // seq가 바뀔 때마다 처음부터 다시 튀어나옵니다.
+        key: ValueKey(p.seq),
+        tween: Tween(begin: reduce ? 1 : 0.7, end: 1),
+        duration: reduce ? Duration.zero : const Duration(milliseconds: 260),
+        curve: Curves.easeOutBack,
+        builder: (context, s, child) => Transform.scale(scale: s, child: child),
+        child: Container(
+          key: const Key('label-pick-toast'),
+          padding: const EdgeInsets.fromLTRB(10, 6, 14, 6),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.surface.withValues(alpha: 0.95),
+            borderRadius: BorderRadius.circular(999),
+            border: Border.all(color: color, width: 1.5),
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 12, offset: const Offset(0, 3))],
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.check_circle_rounded, size: 18, color: color),
+              const SizedBox(width: 6),
+              Text(p.text, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// 마지막 항목까지 라벨을 달면(완료 수가 전체에 처음 닿는 순간) 한 번 축하 알림을 띄웁니다.
+/// 화면을 열 때 이미 다 되어 있었으면 띄우지 않습니다.
+class LabelingCompletionWatcher extends StatefulWidget {
+  final LabelingViewModel vm;
+  final void Function(BuildContext context) onComplete;
+  const LabelingCompletionWatcher({super.key, required this.vm, required this.onComplete});
+
+  @override
+  State<LabelingCompletionWatcher> createState() => _LabelingCompletionWatcherState();
+}
+
+class _LabelingCompletionWatcherState extends State<LabelingCompletionWatcher> {
+  bool? _wasDone;
+  int _lastTotal = -1;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.vm.addListener(_check);
+    _check();
+  }
+
+  @override
+  void didUpdateWidget(covariant LabelingCompletionWatcher old) {
+    super.didUpdateWidget(old);
+    if (old.vm != widget.vm) {
+      old.vm.removeListener(_check);
+      widget.vm.addListener(_check);
+      _wasDone = null;
+      _check();
+    }
+  }
+
+  void _check() {
+    final vm = widget.vm;
+    final done = vm.totalCount > 0 && vm.completeCount >= vm.totalCount;
+    final was = _wasDone;
+    // 목록을 처음 읽어 오는 중(항목 수가 바뀜)에는 비교하지 않습니다: 열 때 이미 다 되어 있으면 알리지 않게
+    final sameList = vm.totalCount == _lastTotal;
+    _wasDone = done;
+    _lastTotal = vm.totalCount;
+    if (sameList && was == false && done && mounted) widget.onComplete(context);
+  }
+
+  @override
+  void dispose() {
+    widget.vm.removeListener(_check);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
+}
+
+/// 현재 항목이 바뀔 때마다 앞뒤 그림을 미리 풀어 그림 캐시에 넣습니다(화면에는 아무것도 그리지 않음).
+class NeighborImagePrecache extends StatefulWidget {
+  final LabelingViewModel vm;
+  final ImageProvider? Function(Object source) providerFor;
+  const NeighborImagePrecache({super.key, required this.vm, required this.providerFor});
+
+  @override
+  State<NeighborImagePrecache> createState() => _NeighborImagePrecacheState();
+}
+
+class _NeighborImagePrecacheState extends State<NeighborImagePrecache> {
+  final Set<Object> _done = {};
+
+  @override
+  void initState() {
+    super.initState();
+    widget.vm.addListener(_schedule);
+    _schedule();
+  }
+
+  @override
+  void didUpdateWidget(covariant NeighborImagePrecache old) {
+    super.didUpdateWidget(old);
+    if (old.vm != widget.vm) {
+      old.vm.removeListener(_schedule);
+      widget.vm.addListener(_schedule);
+      _done.clear();
+    }
+  }
+
+  void _schedule() => WidgetsBinding.instance.addPostFrameCallback((_) => _precache());
+
+  void _precache() {
+    if (!mounted) return;
+    for (final source in widget.vm.neighborImageSources()) {
+      if (!_done.add(source)) continue;
+      // 오래된 기억은 버립니다(같은 소스를 다시 풀어도 그림 캐시가 막아 줌)
+      if (_done.length > 16) _done.remove(_done.first);
+      final provider = widget.providerFor(source);
+      if (provider != null) precacheImage(provider, context, onError: (_, _) {});
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.vm.removeListener(_schedule);
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }

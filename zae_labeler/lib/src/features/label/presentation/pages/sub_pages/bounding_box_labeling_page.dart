@@ -17,6 +17,10 @@ import 'base_labeling_page.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 
 class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewModel> {
+  /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
+  @override
+  ImageProvider? viewerProviderFor(Object source) => rawImageProvider(source);
+
   const BoundingBoxLabelingPage({super.key, required super.viewModel});
 
   /// 끌기가 그리기이므로 확대/이동은 끕니다.

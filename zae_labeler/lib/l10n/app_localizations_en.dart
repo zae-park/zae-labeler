@@ -5015,4 +5015,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get activity_trendSoon =>
       'The trend line appears after two days of records.';
+
+  @override
+  String get common_undo => 'Undo';
+
+  @override
+  String review_approvedOne(String name) {
+    return 'Approved: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return 'Approved $count items';
+  }
 }

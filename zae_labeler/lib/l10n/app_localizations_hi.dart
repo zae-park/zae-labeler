@@ -5020,4 +5020,17 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get activity_trendSoon =>
       'दो दिन का रिकॉर्ड होने पर रुझान रेखा दिखेगी।';
+
+  @override
+  String get common_undo => 'पूर्ववत करें';
+
+  @override
+  String review_approvedOne(String name) {
+    return 'स्वीकृत: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '$count आइटम स्वीकृत';
+  }
 }

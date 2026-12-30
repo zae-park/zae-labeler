@@ -16,6 +16,10 @@ import 'base_labeling_page.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 
 class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
+  /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
+  @override
+  ImageProvider? viewerProviderFor(Object source) => rawImageProvider(source);
+
   const KeypointLabelingPage({super.key, required super.viewModel});
 
   /// 누르기·끌기가 점 찍기/옮기기이므로 확대/이동은 끕니다.

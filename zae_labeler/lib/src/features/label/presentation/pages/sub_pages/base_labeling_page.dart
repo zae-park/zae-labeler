@@ -22,6 +22,8 @@ import '../../../../../core/models/project/project_review.dart';
 import '../../../application/view_models/labeling_view_model.dart';
 import '../../dialogs/export_dialog.dart';
 import '../../widgets/item_browser.dart';
+import '../../widgets/animated_segment_bar.dart';
+import '../../widgets/classification_label_selector.dart' show classColorFor;
 import '../../widgets/labeling_status_strip.dart';
 import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
@@ -69,6 +71,11 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   /// 항목을 넘길 때 옆으로 밀려 바뀌는 전환을 쓸지(좌우 밀기로 넘기는 분류 화면).
   bool get animatesNavigation => zoomable;
 
+  /// 뷰어가 그림을 그릴 때 쓰는 이미지 공급자(다음·이전 그림 미리 풀기에 같은 것을 씁니다).
+  /// 그리기 화면은 원본 크기 그대로([rawImageProvider])를 씁니다.
+  @protected
+  ImageProvider? viewerProviderFor(Object source) => viewerImageProvider(source);
+
   @override
   Widget build(BuildContext context) {
     return PopScope(
@@ -110,8 +117,12 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         final inner = incompatible
             ? LabelingIncompatibleItem(vm: vm)
             : animatesNavigation
-            ? SlideSwitcher(index: vm.currentIndex, child: buildViewer(context, vm))
-            : ClipRect(child: buildViewer(context, vm));
+            // 그림·그리기 층은 따로 그립니다(저장 표시·패널이 바뀌어도 다시 그리지 않게).
+            ? SlideSwitcher(
+                index: vm.currentIndex,
+                child: RepaintBoundary(child: buildViewer(context, vm)),
+              )
+            : ClipRect(child: RepaintBoundary(child: buildViewer(context, vm)));
         final showHint = !incompatible && zoomable && vm.currentData.fileType == FileType.image;
         final loc = AppLocalizations.of(context)!;
         // 작업 공간은 틀(머리말·패널·하단 막대)보다 한 단계 어둡게 깔아 영역이 갈리게 합니다.
@@ -142,6 +153,46 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                     ),
                   ),
                 ),
+              // 다음·이전 그림을 미리 풀어 두어 넘길 때 비어 보이지 않게
+              // (보이지 않는 도우미는 Positioned로: 겹침 영역의 크기를 바꾸지 않게)
+              Positioned(
+                left: 0,
+                top: 0,
+                child: NeighborImagePrecache(vm: vm, providerFor: viewerProviderFor),
+              ),
+              // 마지막 항목까지 끝내면 한 번 알려 줍니다
+              Positioned(
+                left: 0,
+                top: 0,
+                child: LabelingCompletionWatcher(
+                  vm: vm,
+                  onComplete: (ctx) => ScaffoldMessenger.maybeOf(ctx)
+                    ?..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        key: const Key('labeling-all-done'),
+                        behavior: SnackBarBehavior.floating,
+                        width: 360,
+                        content: Row(
+                          children: [
+                            const Icon(Icons.celebration_rounded, color: Colors.amber),
+                            const SizedBox(width: 10),
+                            Expanded(child: Text(AppLocalizations.of(ctx)!.labeling_allComplete)),
+                          ],
+                        ),
+                      ),
+                    ),
+                ),
+              ),
+              // 방금 고른 라벨을 잠깐 보여 줍니다(자동으로 넘겨도 무엇을 골랐는지 보이게).
+              Positioned(
+                left: 0,
+                right: 0,
+                top: compact ? 12 : 26,
+                child: IgnorePointer(
+                  child: Center(child: LabelPickToast(vm: vm)),
+                ),
+              ),
               if (showHint)
                 Positioned(
                   left: 0,
@@ -238,6 +289,10 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                                   currentIndex: vm.currentIndex,
                                   statusAt: vm.statusAt,
                                   isAiDraft: vm.isAiDraftAt,
+                                  classColorAt: (i) {
+                                    final c = vm.classIndexAt(i);
+                                    return c == null ? null : classColorFor(c);
+                                  },
                                   onTap: vm.jumpTo,
                                 ),
                               ),
@@ -427,38 +482,26 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                   Expanded(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(4),
-                      child: SizedBox(
-                        height: 8,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (human > 0)
-                              Expanded(
-                                flex: human,
-                                child: ColoredBox(color: colors.complete),
-                              ),
-                            if (ai > 0)
-                              Expanded(
-                                flex: ai,
-                                child: ColoredBox(color: aiDraftColor(context)),
-                              ),
-                            if (vm.warningCount > 0)
-                              Expanded(
-                                flex: vm.warningCount,
-                                child: ColoredBox(color: colors.warning),
-                              ),
-                            if (total - vm.completeCount - vm.warningCount > 0)
-                              Expanded(
-                                flex: total - vm.completeCount - vm.warningCount,
-                                child: ColoredBox(color: colors.incomplete),
-                              ),
-                          ],
-                        ),
+                      // 라벨을 달면 막대가 부드럽게 차오릅니다
+                      child: AnimatedSegmentBar(
+                        key: const Key('labeling-progress-bar'),
+                        segments: [
+                          (count: human, color: colors.complete),
+                          (count: ai, color: aiDraftColor(context)),
+                          (count: vm.warningCount, color: colors.warning),
+                          (count: total - vm.completeCount - vm.warningCount, color: colors.incomplete),
+                        ],
                       ),
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text('$percent%', style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                  // 숫자도 함께 올라갑니다
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: percent.toDouble()),
+                    duration: const Duration(milliseconds: 400),
+                    builder: (context, v, _) =>
+                        Text('${v.round()}%', style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                  ),
                 ],
               ),
               if (roomy) const SizedBox(height: 6),

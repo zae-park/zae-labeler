@@ -2332,6 +2332,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String activity_trendSoon = keepWords(_i.activity_trendSoon);
   @override
+  late final String common_undo = keepWords(_i.common_undo);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2759,6 +2761,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   String submit_done(int count) => keepWords(_i.submit_done(count));
   @override
   String review_submittedBy(String name) => keepWords(_i.review_submittedBy(name));
+  @override
+  String review_approvedOne(String name) => keepWords(_i.review_approvedOne(name));
+  @override
+  String review_approvedMany(int count) => keepWords(_i.review_approvedMany(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

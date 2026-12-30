@@ -1372,5 +1372,8 @@
     "review_submittedBy": "{name} ने जमा किया",
     "labeling_export": "निर्यात",
     "projectTile_continue": "जारी रखें",
-    "activity_trendSoon": "दो दिन का रिकॉर्ड होने पर रुझान रेखा दिखेगी।"
+    "activity_trendSoon": "दो दिन का रिकॉर्ड होने पर रुझान रेखा दिखेगी।",
+    "common_undo": "पूर्ववत करें",
+    "review_approvedOne": "स्वीकृत: {name}",
+    "review_approvedMany": "{count} आइटम स्वीकृत"
 }

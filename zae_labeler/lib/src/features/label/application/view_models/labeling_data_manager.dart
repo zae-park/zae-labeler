@@ -219,6 +219,16 @@ class LabelingDataManager {
     return FileTypeX.fromFilename(info.fileName) == FileType.image;
   }
 
+  /// [index]번째 항목의 이미지 렌더 소스(URL 또는 바이트). 아직 준비되지 않았거나 이미지가 아니면 null.
+  /// 다음·이전 그림을 미리 풀어 두는 데 씁니다.
+  Object? imageSourceAt(int index) {
+    if (index < 0 || index >= _infos.length) return null;
+    final id = _infos[index].id;
+    final url = _urlCache[id];
+    if (url != null && url.isNotEmpty) return url;
+    return _bytesCache[id];
+  }
+
   /// 현재 항목이 렌더 준비 완료인지 판별합니다.
   bool isCurrentReady() => currentRenderable() != null;
 
