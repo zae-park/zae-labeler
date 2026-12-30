@@ -8347,6 +8347,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The trend line appears after two days of records.'**
   String get activity_trendSoon;
+
+  /// No description provided for @common_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get common_undo;
+
+  /// No description provided for @review_approvedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved: {name}'**
+  String review_approvedOne(String name);
+
+  /// No description provided for @review_approvedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved {count} items'**
+  String review_approvedMany(int count);
 }
 
 class _AppLocalizationsDelegate

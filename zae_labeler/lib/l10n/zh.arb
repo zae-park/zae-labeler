@@ -1372,5 +1372,8 @@
     "review_submittedBy": "{name} 已提交",
     "labeling_export": "导出",
     "projectTile_continue": "继续",
-    "activity_trendSoon": "记录满两天后会显示趋势线。"
+    "activity_trendSoon": "记录满两天后会显示趋势线。",
+    "common_undo": "撤销",
+    "review_approvedOne": "已确认：{name}",
+    "review_approvedMany": "已确认 {count} 项"
 }

@@ -11,6 +11,21 @@ import 'object_viewer.dart';
 import 'text_viewer.dart';
 import 'time_series_viewer.dart';
 
+/// 분류 뷰어가 그림을 그릴 때 쓰는 이미지 공급자. 미리 풀어 두기([precacheImage])도 같은 것을 써야 캐시가 맞습니다.
+/// 아주 큰 사진(긴 변 4096px 넘음)은 그 크기로 줄여 풀어 메모리를 아낍니다(작은 그림은 그대로).
+ImageProvider? viewerImageProvider(Object? source) {
+  final ImageProvider? base = switch (source) {
+    final String s when s.isNotEmpty => NetworkImage(s),
+    final Uint8List b => MemoryImage(b),
+    _ => null,
+  };
+  if (base == null) return null;
+  return ResizeImage(base, width: kViewerMaxDecode, height: kViewerMaxDecode, policy: ResizeImagePolicy.fit, allowUpscaling: false);
+}
+
+/// 뷰어가 그림을 푸는 최대 변 길이(px).
+const int kViewerMaxDecode = 4096;
+
 class ViewerBuilder extends StatelessWidget {
   /// 렌더 소스 (옵션)
   /// - String: Blob/HTTP URL
@@ -48,12 +63,10 @@ class ViewerBuilder extends StatelessWidget {
         // 1) source가 있으면 최우선 사용
         if (source != null) {
           final s = source;
-          if (s is String) {
-            // Blob/HTTP URL
-            // (이미 ImageViewer가 URL 입력용 생성자가 없다면 직접 렌더)
-            return Image.network(s, fit: BoxFit.contain);
-          } else if (s is Uint8List) {
-            return Image.memory(s, fit: BoxFit.contain);
+          final provider = viewerImageProvider(s);
+          if (provider != null) {
+            // gaplessPlayback: 같은 자리에서 그림이 바뀔 때 잠깐 비는 일이 없게
+            return Image(image: provider, fit: BoxFit.contain, gaplessPlayback: true, filterQuality: FilterQuality.medium);
           } else {
             // 예상 외 타입 → 안전한 플레이스홀더
             return const Center(child: CircularProgressIndicator());

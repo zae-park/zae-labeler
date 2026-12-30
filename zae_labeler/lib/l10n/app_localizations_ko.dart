@@ -4814,4 +4814,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get activity_trendSoon => '이틀 이상 기록되면 추이 선이 보여요.';
+
+  @override
+  String get common_undo => '되돌리기';
+
+  @override
+  String review_approvedOne(String name) {
+    return '확인했어요: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '$count개를 확인했어요';
+  }
 }

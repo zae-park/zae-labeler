@@ -1390,5 +1390,8 @@
     "review_submittedBy": "{name} 제출",
     "labeling_export": "내보내기",
     "projectTile_continue": "이어서",
-    "activity_trendSoon": "이틀 이상 기록되면 추이 선이 보여요."
+    "activity_trendSoon": "이틀 이상 기록되면 추이 선이 보여요.",
+    "common_undo": "되돌리기",
+    "review_approvedOne": "확인했어요: {name}",
+    "review_approvedMany": "{count}개를 확인했어요"
 }

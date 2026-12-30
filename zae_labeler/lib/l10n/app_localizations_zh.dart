@@ -4740,4 +4740,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get activity_trendSoon => '记录满两天后会显示趋势线。';
+
+  @override
+  String get common_undo => '撤销';
+
+  @override
+  String review_approvedOne(String name) {
+    return '已确认：$name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '已确认 $count 项';
+  }
 }

@@ -29,7 +29,9 @@ final labelingViewModelProvider = FutureProvider.autoDispose.family<LabelingView
     labelUseCases: ref.watch(labelUseCasesProvider),
     files: ref.watch(localFileStoreProvider),
   );
-  final vm = createLabelingViewModel(project.mode, deps)..autoAdvance = ref.read(autoAdvanceProvider);
+  final vm = createLabelingViewModel(project.mode, deps)
+    ..autoAdvance = ref.read(autoAdvanceProvider)
+    ..advanceDelay = ref.read(labelAdvanceDelayProvider);
   // 작업 이력·진행 추이 기록
   final activity = ref.read(activityLogProvider);
   ReviewMark? markOf(String itemId) => ref.read(projectListProvider).value?.where((p) => p.id == project.id).firstOrNull?.review[itemId];
@@ -64,3 +66,6 @@ final labelingViewModelProvider = FutureProvider.autoDispose.family<LabelingView
   await vm.initialize();
   return vm;
 }, retry: (_, __) => null);
+
+/// 라벨을 고른 뒤 자동으로 넘기기 전 잠깐 기다리는 시간(고른 것이 눈에 보이게).
+final labelAdvanceDelayProvider = Provider<Duration>((ref) => const Duration(milliseconds: 180));

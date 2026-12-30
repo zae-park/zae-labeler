@@ -53,6 +53,10 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   (ProjectStats, ProjectSubmissions)? _submittedOf;
   String? _class;
   String _query = '';
+
+  /// 거르기가 바뀐 때(목록 첫 화면이 살짝 떠오르며 바뀌게). 스크롤로 새로 그려지는 줄은 움직이지 않습니다.
+  Object? _lastFilterKey;
+  DateTime _filterChangedAt = DateTime.now();
   final _search = TextEditingController();
 
   /// 휴대폰 탭: 0 = 항목, 1 = 요약
@@ -100,7 +104,30 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   Future<void> _toggleApprove(Project project, ReviewItem item) async {
     if (!ref.read(canApproveProvider(project.id)) || !ProjectStats.canBeApproved(item)) return;
     final approved = item.mark?.status == ReviewStatus.approved;
+    final before = item.mark;
     await ref.read(projectListProvider.notifier).setReviewMark(project.id, item.id, approved ? null : approvalFor(item.label));
+    if (!approved && mounted) _showUndo(context.l10n.review_approvedOne(item.name), {item.id: before});
+  }
+
+  /// 확인한 뒤 잠깐 "되돌리기"를 보여 줍니다(잘못 누른 확인을 바로 되돌리게).
+  void _showUndo(String message, Map<String, ReviewMark?> before) {
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          key: const Key('review-undo-snack'),
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 4),
+          width: MediaQuery.sizeOf(context).width >= 600 ? 440 : null,
+          content: Text(message),
+          action: SnackBarAction(
+            key: const Key('review-undo'),
+            label: context.l10n.common_undo,
+            onPressed: () => ref.read(projectListProvider.notifier).setReviewMarks(_id, before),
+          ),
+        ),
+      );
   }
 
   Future<void> _toggleNeedsFix(Project project, ReviewItem item) async {
@@ -147,7 +174,13 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
       _open(project, item);
     } else if (key == LogicalKeyboardKey.keyA) {
+      final approving = item.mark?.status != ReviewStatus.approved && ProjectStats.canBeApproved(item);
       _toggleApprove(project, item);
+      // 확인하면 다음에 확인할 항목으로 바로 옮깁니다
+      if (approving) {
+        final next = items.indexWhere(ProjectStats.awaitsApproval, at + 1);
+        if (next >= 0) moveTo(next);
+      }
     } else if (key == LogicalKeyboardKey.keyF) {
       _toggleNeedsFix(project, item);
     } else {
@@ -204,6 +237,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     );
     if (ok != true) return;
     await ref.read(projectListProvider.notifier).setReviewMarks(_id, {for (final i in targets) i.id: approvalFor(i.label)});
+    if (mounted) _showUndo(l.review_approvedMany(targets.length), {for (final i in targets) i.id: i.mark});
   }
 
   /// Drive에서 파일을 받은 뒤: 못 불러왔다고 기억한 썸네일을 잊고 목록을 다시 그립니다.
@@ -352,6 +386,13 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   }) {
     final filters = _filters(context, project, stats, shown, phone: phone, touch: touch);
     _rowKeys.removeWhere((id, _) => !shown.any((i) => i.id == id));
+    final filterKey = Object.hash(_status, _review, _class, _query);
+    if (filterKey != _lastFilterKey) {
+      _lastFilterKey = filterKey;
+      _filterChangedAt = DateTime.now();
+    }
+    final entering =
+        DateTime.now().difference(_filterChangedAt) < const Duration(milliseconds: 500) && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
     final list = shown.isEmpty
         ? SliverToBoxAdapter(
             child: Padding(
@@ -363,7 +404,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
             itemCount: shown.length,
             itemBuilder: (context, i) {
               final item = shown[i];
-              return ReviewItemTile(
+              final tile = ReviewItemTile(
                 key: _rowKeys.putIfAbsent(item.id, () => GlobalKey(debugLabel: 'review-row')),
                 item: item,
                 project: project,
@@ -374,6 +415,8 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                 onApprove: () => _toggleApprove(project, item),
                 onNeedsFix: () => _toggleNeedsFix(project, item),
               );
+              // 첫 화면 줄만 차례로 떠오릅니다
+              return _RowEntrance(key: ValueKey('enter-$filterKey-${item.id}'), animate: entering && i < 12, delay: i, child: tile);
             },
           );
     if (phone) {
@@ -576,6 +619,29 @@ class _ReviewMoreMenu extends ConsumerWidget {
         if (canAutoLabel(project)) item(_ReviewAction.autoLabel, Icons.auto_awesome_outlined, l.ai_autoLabel),
         if (canImportPredictions(project)) item(_ReviewAction.importPredictions, Icons.move_to_inbox_outlined, l.predict_import),
       ],
+    );
+  }
+}
+
+/// 목록 줄이 살짝 아래에서 떠오르며 나타납니다([animate]가 아니면 그대로).
+class _RowEntrance extends StatelessWidget {
+  final bool animate;
+  final int delay;
+  final Widget child;
+  const _RowEntrance({super.key, required this.animate, required this.delay, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!animate) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: Duration(milliseconds: 180 + delay * 25),
+      curve: Interval(delay * 25 / (180 + delay * 25), 1, curve: Curves.easeOutCubic),
+      builder: (context, v, child) => Opacity(
+        opacity: v,
+        child: Transform.translate(offset: Offset(0, 8 * (1 - v)), child: child),
+      ),
+      child: child,
     );
   }
 }

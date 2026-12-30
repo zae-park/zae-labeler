@@ -5064,4 +5064,17 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get activity_trendSoon =>
       'La línea de tendencia aparece tras dos días de registros.';
+
+  @override
+  String get common_undo => 'Deshacer';
+
+  @override
+  String review_approvedOne(String name) {
+    return 'Aprobado: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '$count elementos aprobados';
+  }
 }

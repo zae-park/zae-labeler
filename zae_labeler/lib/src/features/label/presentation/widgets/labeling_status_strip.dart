@@ -15,7 +15,18 @@ class LabelingStatusStrip extends StatefulWidget {
   /// AI 초벌(확인 대기) 항목은 따로 색칠합니다.
   final bool Function(int index)? isAiDraft;
 
-  const LabelingStatusStrip({super.key, required this.count, required this.currentIndex, required this.statusAt, required this.onTap, this.isAiDraft});
+  /// 항목에 단 클래스의 색(분류처럼 클래스 하나로 말할 수 있을 때). 칸 아래에 띠로 칠합니다.
+  final Color? Function(int index)? classColorAt;
+
+  const LabelingStatusStrip({
+    super.key,
+    required this.count,
+    required this.currentIndex,
+    required this.statusAt,
+    required this.onTap,
+    this.isAiDraft,
+    this.classColorAt,
+  });
 
   static const double tileWidth = 36;
   static const double gap = 4;
@@ -79,6 +90,7 @@ class _LabelingStatusStripState extends State<LabelingStatusStrip> {
                   LabelStatus.incomplete => colors.incomplete,
                 };
           final onFill = status == LabelStatus.incomplete ? scheme.onSurfaceVariant : scheme.surface;
+          final classColor = status == LabelStatus.incomplete ? null : widget.classColorAt?.call(i);
           return Semantics(
             button: true,
             selected: current,
@@ -87,17 +99,35 @@ class _LabelingStatusStripState extends State<LabelingStatusStrip> {
               key: ValueKey('strip-$i'),
               onTap: () => widget.onTap(i),
               borderRadius: BorderRadius.circular(6),
-              child: Container(
+              // 라벨을 달면 색이 부드럽게 바뀝니다
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                curve: Curves.easeOut,
                 width: LabelingStatusStrip.tileWidth,
-                alignment: Alignment.center,
+                clipBehavior: Clip.antiAlias,
                 decoration: BoxDecoration(
                   color: fill,
                   borderRadius: BorderRadius.circular(6),
                   border: current ? Border.all(color: scheme.primary, width: 2.5) : null,
                 ),
-                child: Text(
-                  '${i + 1}',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(color: onFill, fontWeight: current ? FontWeight.w700 : null),
+                child: Stack(
+                  children: [
+                    Center(
+                      child: Text(
+                        '${i + 1}',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(color: onFill, fontWeight: current ? FontWeight.w700 : null),
+                      ),
+                    ),
+                    if (classColor != null)
+                      Positioned(
+                        key: ValueKey('strip-class-$i'),
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        height: 5,
+                        child: ColoredBox(color: classColor),
+                      ),
+                  ],
                 ),
               ),
             ),

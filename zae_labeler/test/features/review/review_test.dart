@@ -313,7 +313,7 @@ void main() {
       await pump(tester, const ReviewPage(projectId: 'p'));
       expect(find.text('Review & stats'), findsOneWidget);
       expect(find.text('img_0.png'), findsOneWidget);
-      expect(find.text('car ×2'), findsOneWidget);
+      expect(find.textContaining('car ×2', findRichText: true), findsOneWidget);
       expect(find.text('1 item · 2 boxes'), findsOneWidget);
       expect(find.text('No label'), findsOneWidget);
 
@@ -350,6 +350,24 @@ void main() {
       expect(find.byKey(const ValueKey('review-approve-d0')), findsOneWidget);
       expect(find.byKey(const ValueKey('review-approve-d3')), findsNothing);
       expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Approve shown')).onPressed, isNull);
+
+      // 일괄 확인도 되돌리기로 한 번에 되돌림(이미 있던 수정 필요 표시는 그대로)
+      expect(find.text('Approved 2 items'), findsWidgets);
+      await tester.tap(find.byKey(const Key('review-undo')).first);
+      await tester.pumpAndSettle();
+      final undone = (await storage.loadProjectList()).single.review;
+      expect(undone['d0'], isNull);
+      expect(undone['d2'], isNull);
+      expect(undone['d1']?.status, ReviewStatus.needsFix);
+
+      // 줄의 확인 버튼 → 되돌리기
+      await tester.tap(find.byKey(const ValueKey('review-approve-d0')));
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
+      expect(find.text('Approved: img_0.png'), findsWidgets);
+      await tester.tap(find.byKey(const Key('review-undo')).first);
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d0'], isNull);
     });
 
     testWidgets('데스크톱 키보드: J/K·↑↓로 줄을 고르고 A로 확인, F로 수정 필요 메모 창', (tester) async {
@@ -366,9 +384,9 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
         await tester.pumpAndSettle();
         expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
+        expect(find.byKey(const Key('review-undo-snack')), findsWidgets, reason: '확인 뒤 되돌리기');
 
-        await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
-        await tester.pumpAndSettle();
+        // 확인하면 다음에 확인할 줄로 바로 옮겨짐
         expect(tileOf('img_1.png').selected, isTrue);
         expect(tileOf('img_0.png').selected, isFalse);
         await tester.sendKeyEvent(LogicalKeyboardKey.keyF);

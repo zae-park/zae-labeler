@@ -2963,5 +2963,22 @@
     },
     "labeling_export": "Export",
     "projectTile_continue": "Continue",
-    "activity_trendSoon": "The trend line appears after two days of records."
+    "activity_trendSoon": "The trend line appears after two days of records.",
+    "common_undo": "Undo",
+    "review_approvedOne": "Approved: {name}",
+    "@review_approvedOne": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "review_approvedMany": "Approved {count} items",
+    "@review_approvedMany": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

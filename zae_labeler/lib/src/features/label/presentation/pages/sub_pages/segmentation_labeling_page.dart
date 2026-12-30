@@ -19,6 +19,10 @@ import '../../widgets/panel_kit.dart';
 import 'base_labeling_page.dart';
 
 class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingViewModel> {
+  /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
+  @override
+  ImageProvider? viewerProviderFor(Object source) => rawImageProvider(source);
+
   const SegmentationLabelingPage({super.key, required super.viewModel});
 
   /// 드래그가 그리기이므로 확대/이동은 끕니다.

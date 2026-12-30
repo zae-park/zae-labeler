@@ -7,20 +7,35 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 
+/// 렌더 소스(Uint8List / URL) 그대로의 이미지 공급자(줄이지 않음: 그리기 좌표가 원본 크기 기준).
+ImageProvider? rawImageProvider(Object? source) => switch (source) {
+  final Uint8List b => MemoryImage(b),
+  final String s when s.isNotEmpty => NetworkImage(s),
+  _ => null,
+};
+
 /// 렌더 소스(Uint8List / URL) 또는 데이터의 base64로 이미지 공급자를 만듭니다. 이미지가 아니면 null.
 ImageProvider? imageProviderFor(Object? source, UnifiedData data) {
   if (data.fileType != FileType.image) return null;
-  if (source is Uint8List) return MemoryImage(source);
-  if (source is String && source.isNotEmpty) return NetworkImage(source);
+  final raw = rawImageProvider(source);
+  if (raw != null) return raw;
   final b64 = data.imageBase64;
   if (b64 == null || b64.isEmpty) return null;
+  // 다시 그릴 때마다 풀면 매번 새 그림으로 여겨 다시 디코딩합니다: 마지막 결과를 기억합니다.
+  final hit = _recentImages.remove(b64);
+  if (hit != null) return _recentImages[b64] = hit;
   try {
     final raw = b64.startsWith('data:') && b64.contains(',') ? b64.substring(b64.indexOf(',') + 1) : b64;
-    return MemoryImage(base64Decode(raw));
+    final image = MemoryImage(base64Decode(raw));
+    _recentImages[b64] = image;
+    if (_recentImages.length > 4) _recentImages.remove(_recentImages.keys.first);
+    return image;
   } catch (_) {
     return null;
   }
 }
+
+final Map<String, MemoryImage> _recentImages = {};
 
 /// 이미지를 비율 그대로 가능한 한 크게 그리고, [overlay]를 **이미지가 그려진 영역과 정확히 같은 크기**로 겹칩니다.
 /// (세그멘테이션 격자가 이미지 좌표와 맞도록. 이미지 크기를 알기 전에는 로딩 표시)

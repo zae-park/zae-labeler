@@ -1372,5 +1372,8 @@
     "review_submittedBy": "Enviado por {name}",
     "labeling_export": "Exportar",
     "projectTile_continue": "Continuar",
-    "activity_trendSoon": "La línea de tendencia aparece tras dos días de registros."
+    "activity_trendSoon": "La línea de tendencia aparece tras dos días de registros.",
+    "common_undo": "Deshacer",
+    "review_approvedOne": "Aprobado: {name}",
+    "review_approvedMany": "{count} elementos aprobados"
 }
