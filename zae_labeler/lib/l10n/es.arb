@@ -1382,5 +1382,7 @@
     "review_previewEmpty": "Elige un elemento para verlo aquí en grande",
     "review_openInLabeling": "Abrir en etiquetado",
     "review_noPreview": "Este elemento no tiene imagen. Ábrelo en etiquetado para ver los datos.",
-    "review_position": "{index} de {total}"
+    "review_position": "{index} de {total}",
+    "dispute_compare": "Superponer",
+    "dispute_compareHint": "Cada persona en un color. Toca un nombre para mostrarlo u ocultarlo."
 }

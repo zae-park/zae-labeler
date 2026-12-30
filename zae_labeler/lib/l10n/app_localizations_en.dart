@@ -5052,4 +5052,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String review_position(int index, int total) {
     return '$index of $total';
   }
+
+  @override
+  String get dispute_compare => 'Overlay';
+
+  @override
+  String get dispute_compareHint =>
+      'Each person in a different color. Tap a name to show or hide.';
 }

@@ -178,9 +178,13 @@ class _LabelThumbnailState extends ConsumerState<LabelThumbnail> {
 class LabelOverlayPainter extends CustomPainter {
   final LabelModel label;
   final List<String> classes;
-  LabelOverlayPainter(this.label, this.classes);
+
+  /// 주면 클래스 색 대신 이 색 하나로 그립니다(여러 사람의 라벨을 겹쳐 비교할 때 사람마다 다른 색).
+  final Color? tint;
+  LabelOverlayPainter(this.label, this.classes, {this.tint});
 
   Color _colorOf(String c) {
+    if (tint case final t?) return t;
     final i = classes.indexOf(c);
     return segmentationColorFor(i < 0 ? (c.hashCode & 0x7fffffff) : i);
   }
@@ -212,7 +216,7 @@ class LabelOverlayPainter extends CustomPainter {
           canvas.drawPath(path, line(c));
         }
       case KeypointLabelModel(:final instances):
-        final c = segmentationColorFor(0);
+        final c = tint ?? segmentationColorFor(0);
         for (final inst in instances) {
           for (final k in inst.points) {
             if (!k.visible) continue;
@@ -234,7 +238,7 @@ class LabelOverlayPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(LabelOverlayPainter old) => old.label != label || old.classes != classes;
+  bool shouldRepaint(LabelOverlayPainter old) => old.label != label || old.classes != classes || old.tint != tint;
 }
 
 /// 검수 미리보기처럼 크게 보여 줄 때: 원본을 읽어(보기용으로 긴 변 [maxDecode]까지) 라벨을 겹칩니다.
@@ -245,7 +249,10 @@ class LabelPreview extends ConsumerStatefulWidget {
   final List<String> classes;
   final double size;
   final int maxDecode;
-  const LabelPreview({super.key, required this.info, this.label, this.classes = const [], required this.size, this.maxDecode = 1600});
+
+  /// 주면 [label] 대신 이 라벨들을 각자의 색으로 겹칩니다(의견 불일치 비교).
+  final List<(LabelModel, Color)> overlays;
+  const LabelPreview({super.key, required this.info, this.label, this.classes = const [], required this.size, this.maxDecode = 1600, this.overlays = const []});
 
   @override
   ConsumerState<LabelPreview> createState() => _LabelPreviewState();
@@ -294,7 +301,13 @@ class _LabelPreviewState extends ConsumerState<LabelPreview> {
   Widget build(BuildContext context) {
     final img = _img;
     if (img == null) {
-      return LabelThumbnail(info: widget.info, label: widget.label, classes: widget.classes, size: widget.size, borderRadius: BorderRadius.circular(12));
+      return LabelThumbnail(
+        info: widget.info,
+        label: widget.overlays.isEmpty ? widget.label : null,
+        classes: widget.classes,
+        size: widget.size,
+        borderRadius: BorderRadius.circular(12),
+      );
     }
     final (bytes, (w, h)) = img;
     return ClipRRect(
@@ -323,7 +336,9 @@ class _LabelPreviewState extends ConsumerState<LabelPreview> {
                     gaplessPlayback: true,
                     filterQuality: FilterQuality.medium,
                   ),
-                  if (widget.label case final label?) CustomPaint(painter: LabelOverlayPainter(label, widget.classes)),
+                  if (widget.overlays.isEmpty)
+                    if (widget.label case final label?) CustomPaint(painter: LabelOverlayPainter(label, widget.classes)),
+                  for (final (label, color) in widget.overlays) CustomPaint(painter: LabelOverlayPainter(label, widget.classes, tint: color)),
                 ],
               ),
             ),

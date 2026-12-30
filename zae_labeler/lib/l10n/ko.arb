@@ -1400,5 +1400,7 @@
     "review_previewEmpty": "항목을 고르면 여기서 크게 보여요",
     "review_openInLabeling": "라벨링 화면에서 열기",
     "review_noPreview": "그림이 없는 항목이에요. 라벨링 화면에서 데이터를 보세요.",
-    "review_position": "{index} / {total}"
+    "review_position": "{index} / {total}",
+    "dispute_compare": "겹쳐 보기",
+    "dispute_compareHint": "사람마다 다른 색으로 겹쳤어요. 이름을 눌러 켜고 끌 수 있어요."
 }

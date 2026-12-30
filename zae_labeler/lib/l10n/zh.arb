@@ -1382,5 +1382,7 @@
     "review_previewEmpty": "选择一个项目即可在此放大查看",
     "review_openInLabeling": "在标注界面打开",
     "review_noPreview": "此项目没有图片。请在标注界面查看数据。",
-    "review_position": "第 {index} / {total} 项"
+    "review_position": "第 {index} / {total} 项",
+    "dispute_compare": "叠加对比",
+    "dispute_compareHint": "每个人用不同颜色叠加。点按名字可显示或隐藏。"
 }

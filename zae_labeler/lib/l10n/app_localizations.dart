@@ -8407,6 +8407,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{index} of {total}'**
   String review_position(int index, int total);
+
+  /// No description provided for @dispute_compare.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlay'**
+  String get dispute_compare;
+
+  /// No description provided for @dispute_compareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person in a different color. Tap a name to show or hide.'**
+  String get dispute_compareHint;
 }
 
 class _AppLocalizationsDelegate

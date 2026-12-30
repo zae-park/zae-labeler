@@ -4850,4 +4850,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String review_position(int index, int total) {
     return '$index / $total';
   }
+
+  @override
+  String get dispute_compare => '겹쳐 보기';
+
+  @override
+  String get dispute_compareHint => '사람마다 다른 색으로 겹쳤어요. 이름을 눌러 켜고 끌 수 있어요.';
 }
