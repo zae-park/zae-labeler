@@ -20,7 +20,7 @@ import 'package:zae_labeler/src/core/logic/label_validator.dart';
 /// - 검증/상태 및 요약 계산은 여기서 수행 (Repo는 IO만 담당)
 ///
 /// 구버전 매핑:
-///  - SingleLabelUseCase.load/save/delete → loadOrCreate / save / deleteByDataId
+///  - SingleLabelUseCase.load/save → loadOrCreate / save
 ///  - BatchLabelUseCase.loadAll/saveAll/clear → loadAll / saveAll / clearAll
 ///  - LabelIoUseCase.export/import → exportProjectLabels / importLabelsAndSaveAll
 ///  - ValidateLabelUseCase.isValid/status → isValid / statusOf
@@ -50,12 +50,6 @@ class LabelUseCases {
   /// 단일 라벨 저장/갱신.
   Future<void> save({required String projectId, required String dataId, String dataPath = '', required LabelModel model}) {
     return labelRepo.saveLabel(projectId: projectId, dataId: dataId, dataPath: dataPath, labelModel: model);
-  }
-
-  /// 단일 라벨 삭제.
-  /// - StorageHelper에 단건 삭제 API가 없으므로 전체 로드→필터→재저장 방식으로 위임 처리.
-  Future<void> deleteByDataId({required String projectId, required String dataId}) {
-    return labelRepo.deleteLabelByDataId(projectId: projectId, dataId: dataId);
   }
 
   // ===========================================================================

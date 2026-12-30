@@ -5,7 +5,6 @@ import '../../core/models/label/label_model.dart';
 import '../storage/interface_storage_helper.dart';
 
 // (임시) 검증 로직은 향후 UseCase/Service로 이전 예정
-import 'package:zae_labeler/src/core/logic/label_validator.dart';
 
 /// {@template label_repository}
 /// ✅ LabelRepository
@@ -43,16 +42,6 @@ class LabelRepository {
     } catch (_) {
       return LabelModelFactory.createNew(mode, dataId: dataId);
     }
-  }
-
-  /// (임시) 특정 dataId의 라벨만 제거.
-  /// - 단건 삭제 API가 StorageHelper에 없다면, 전체 로드→필터→일괄 저장으로 우회합니다.
-  /// - TODO: 필요 시 `StorageHelperInterface.deleteLabel(projectId, dataId)`를 추가해
-  ///         본 메서드를 네이티브 삭제 호출로 교체(대용량 최적화).
-  Future<void> deleteLabelByDataId({required String projectId, required String dataId}) async {
-    final all = await loadAllLabels(projectId);
-    final filtered = all.where((e) => e.dataId != dataId).toList();
-    await saveAllLabels(projectId, filtered);
   }
 
   // ─────────────────────────────────────────────────────────────────────────────
@@ -94,36 +83,10 @@ class LabelRepository {
   Future<List<LabelModel>> importLabels() => storageHelper.importAllLabels();
 
   // ─────────────────────────────────────────────────────────────────────────────
-  // 📌 유효성 검사 / 상태 (→ UseCase/Service로 이전 예정)
+  // 📌 상태
   // ─────────────────────────────────────────────────────────────────────────────
 
-  /// 🔕 Repo 책임이 아님: UseCase/Service로 이전 권장.
-  @Deprecated('Use LabelValidationUseCase/Service 레이어에서 처리하세요.')
-  bool isValid(Project project, LabelModel labelModel) => LabelValidator.isValid(labelModel, project);
-
-  /// 🔕 Repo 책임이 아님: UseCase/Service로 이전 권장.
-  @Deprecated('Use LabelValidationUseCase/Service 레이어에서 처리하세요.')
-  LabelStatus getStatus(Project project, LabelModel? labelModel) => LabelValidator.getStatus(project, labelModel);
-
-  /// 🔕 Repo 책임이 아님: UseCase/Service로 이전 권장.
-  @Deprecated('Use LabelValidationUseCase/Service 레이어에서 처리하세요.')
-  bool isLabeled(LabelModel labelModel) => labelModel.isLabeled;
-
-  /// 프로젝트에 라벨이 하나라도 있는지 **경량하게 확인**합니다.
-  /// - 현재 구현은 `loadAllLabels()` 기반으로 간이 체크합니다.
-  /// - TODO: 대용량 최적화를 위해 `StorageHelperInterface.hasAnyProjectLabels(projectId)`를
-  ///         도입하고, 내부 구현을 해당 호출로 교체하세요.
-  Future<bool> hasAny(String projectId) async {
-    final labels = await loadAllLabels(projectId);
-    return labels.isNotEmpty;
-  }
-
-  /// 프로젝트의 라벨 개수를 반환합니다.
-  /// - 현재 구현은 `loadAllLabels()` 기반으로 간이 카운트합니다.
-  /// - TODO: 대용량에서 효율적인 `StorageHelperInterface.countProjectLabels(projectId)`가
-  ///         추가되면 내부 구현을 교체하세요.
-  Future<int> count(String projectId) async {
-    final labels = await loadAllLabels(projectId);
-    return labels.length;
-  }
+  /// 프로젝트에 라벨이 하나라도 있는지(모드를 바꿀 때 한 번 확인).
+  /// 드물게 부르는 곳뿐이라 전체를 읽습니다. 자주 부르게 되면 저장소에 개수 조회를 추가하세요.
+  Future<bool> hasAny(String projectId) async => (await loadAllLabels(projectId)).isNotEmpty;
 }
