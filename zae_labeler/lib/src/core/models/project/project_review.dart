@@ -135,6 +135,30 @@ class ProjectReview {
 
   int count(ReviewStatus s) => marks.values.where((m) => m.status == s).length;
 
+  /// [other]와 검수 기록(표시·검수한 사람·AI 초벌 기록)이 다른 항목들.
+  Set<String> changedIds(ProjectReview other) => {
+    for (final id in {...marks.keys, ...other.marks.keys, ...reviewers.keys, ...other.reviewers.keys, ...aiHistory.keys, ...other.aiHistory.keys})
+      if (marks[id] != other.marks[id] || reviewers[id] != other.reviewers[id] || aiHistory[id] != other.aiHistory[id]) id,
+  };
+
+  /// [ids] 항목만 [mine]의 기록으로 바꿉니다(없으면 지움). 동기화에서 원격 검수 위에 이 기기에서 바꾼 항목만 얹을 때 씁니다.
+  ProjectReview overlay(ProjectReview mine, Iterable<String> ids) {
+    final next = Map<String, ReviewMark>.of(marks);
+    final who = Map<String, String>.of(reviewers);
+    final history = Map<String, AiDraft>.of(aiHistory);
+    void put<V>(Map<String, V> to, Map<String, V> from, String id) {
+      final v = from[id];
+      v == null ? to.remove(id) : to[id] = v;
+    }
+
+    for (final id in ids) {
+      put(next, mine.marks, id);
+      put(who, mine.reviewers, id);
+      put(history, mine.aiHistory, id);
+    }
+    return next.isEmpty && history.isEmpty ? empty : ProjectReview(Map.unmodifiable(next), Map.unmodifiable(who), Map.unmodifiable(history));
+  }
+
   Map<String, dynamic> toJson() {
     final approved = <String>[];
     final fingerprints = <String, String>{};

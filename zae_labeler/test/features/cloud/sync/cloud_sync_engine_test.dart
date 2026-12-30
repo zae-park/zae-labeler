@@ -206,4 +206,98 @@ void main() {
     expect(again.deleted, {'p4'});
     expect(again.pendingCount, 4);
   });
+
+  group('검수 표시: 여러 검수자가 함께 표시해도 서로 덮어쓰지 않는다', () {
+    Future<Project> projectOf(_Device d) async => (await d.local.loadProjectList()).single;
+    Future<void> mark(_Device d, String id, ReviewMark? m, {String? by}) async {
+      final p = await projectOf(d);
+      await d.app.saveProject(p.copyWith(review: p.review.set(id, m, by: by)));
+    }
+
+    Future<(_Device, _Device)> twoSynced() async {
+      final a = await device();
+      await a.app.saveProjectList([_project()]);
+      await a.engine.syncAll();
+      final b = await device();
+      await b.engine.syncAll();
+      return (a, b);
+    }
+
+    test('검수 표시만 바꾸면 프로젝트 정보가 아니라 그 항목만 기록한다', () async {
+      final (a, _) = await twoSynced();
+      await mark(a, 'd0', const ReviewMark.approved(), by: 'u1');
+      expect(a.tracker.infoDirty, isEmpty);
+      expect(a.tracker.reviewDirty['p1'], {'d0'});
+      expect(a.tracker.hasPending, isTrue);
+      await a.engine.syncPending();
+      expect(a.tracker.reviewDirty, isEmpty);
+      expect(ProjectReview.fromJson(remote.projects['p1']!['review'])['d0']?.status, ReviewStatus.approved);
+    });
+
+    test('A는 d0을 확인, B는 d1을 수정 필요로 → 둘 다 남는다', () async {
+      final (a, b) = await twoSynced();
+      await mark(a, 'd0', const ReviewMark.approved(), by: 'u1');
+      await mark(b, 'd1', const ReviewMark(ReviewStatus.needsFix, '다시'), by: 'u2');
+      await a.engine.syncPending();
+      await b.engine.syncPending();
+      await a.engine.syncAll();
+
+      final onRemote = ProjectReview.fromJson(remote.projects['p1']!['review']);
+      expect(onRemote['d0']?.status, ReviewStatus.approved);
+      expect(onRemote['d1']?.note, '다시');
+      expect(onRemote.reviewers, {'d0': 'u1', 'd1': 'u2'});
+      for (final d in [a, b]) {
+        final r = (await projectOf(d)).review;
+        expect((r['d0']?.status, r['d1']?.status), (ReviewStatus.approved, ReviewStatus.needsFix));
+      }
+    });
+
+    test('표시를 지운 것도 항목 단위로 전해진다(다른 검수자의 새 표시는 그대로)', () async {
+      final (a, b) = await twoSynced();
+      await mark(a, 'd0', const ReviewMark.approved(), by: 'u1');
+      await a.engine.syncPending();
+      await b.engine.syncAll();
+      expect((await projectOf(b)).review['d0'], isNotNull);
+
+      await mark(b, 'd0', null);
+      await mark(a, 'd2', const ReviewMark.approved(), by: 'u1');
+      await a.engine.syncPending();
+      await b.engine.syncPending();
+      await a.engine.syncAll();
+
+      final onRemote = ProjectReview.fromJson(remote.projects['p1']!['review']);
+      expect(onRemote['d0'], isNull, reason: 'B가 지움');
+      expect(onRemote['d2']?.status, ReviewStatus.approved, reason: 'A의 새 표시');
+      expect((await projectOf(a)).review['d0'], isNull);
+    });
+
+    test('프로젝트 이름도 바꾼 기기: 이름은 그 기기 것, 검수 표시는 둘 다', () async {
+      final (a, b) = await twoSynced();
+      await mark(b, 'd1', const ReviewMark.approved(), by: 'u2');
+      await b.engine.syncPending();
+      final p = await projectOf(a);
+      await a.app.saveProject(
+        p.copyWith(
+          name: 'Renamed',
+          review: p.review.set('d0', const ReviewMark.approved(), by: 'u1'),
+        ),
+      );
+      expect(a.tracker.infoDirty, {'p1'});
+      await a.engine.syncPending();
+
+      expect(remote.projects['p1']!['name'], 'Renamed');
+      final onRemote = ProjectReview.fromJson(remote.projects['p1']!['review']);
+      expect(onRemote.marks.keys.toSet(), {'d0', 'd1'});
+    });
+
+    test('바꾼 것이 원격과 이미 같으면 프로젝트 문서를 다시 쓰지 않는다', () async {
+      final (a, b) = await twoSynced();
+      await mark(a, 'd0', const ReviewMark.approved(), by: 'u1');
+      await mark(b, 'd0', const ReviewMark.approved(), by: 'u1');
+      await a.engine.syncPending();
+      remote.writes = 0;
+      await b.engine.syncPending();
+      expect(remote.writes, 0);
+    });
+  });
 }

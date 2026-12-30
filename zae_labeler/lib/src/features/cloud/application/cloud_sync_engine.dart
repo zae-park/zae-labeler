@@ -219,16 +219,30 @@ class CloudSyncEngine {
     final canWrite = !(readOnly?.call(pid) ?? false);
 
     // 1) 프로젝트 정보
+    // 검수 표시는 항목 단위로 합칩니다: 원격(다른 검수자) 표시 위에 이 기기에서 바꾼 항목만 얹어, 서로 덮어쓰지 않게.
+    final reviewIds = canWrite ? (tracker.reviewDirty[pid] ?? const <String>{}) : const <String>{};
     var project = localProject;
-    var pushProject = canWrite && (rp == null || infoDirty);
-    if (rp != null && (!infoDirty || !canWrite) && !newlyPulled && _canon(rp.json) != _canon(projectJson(localProject))) {
-      // 원격이 바뀜 → 받기. 이 기기에만 있는 데이터 정보(데스크톱 파일 경로 등)는 유지
+    var pushProject = canWrite && (rp == null || infoDirty || reviewIds.isNotEmpty);
+    if (rp != null && !newlyPulled && _canon(rp.json) != _canon(projectJson(localProject))) {
       final pulled = Project.fromJson(rp.json);
-      final mine = {for (final d in localProject.dataInfos) d.id: d};
-      project = pulled.copyWith(dataInfos: [for (final d in pulled.dataInfos) mine[d.id] ?? d]);
-      await local.saveProject(project);
-      report.projectsDown++;
+      if (!infoDirty || !canWrite) {
+        // 원격이 바뀜 → 받기. 이 기기에만 있는 데이터 정보(데스크톱 파일 경로 등)는 유지
+        final mine = {for (final d in localProject.dataInfos) d.id: d};
+        project = pulled.copyWith(
+          dataInfos: [for (final d in pulled.dataInfos) mine[d.id] ?? d],
+          review: pulled.review.overlay(localProject.review, reviewIds),
+        );
+      } else {
+        // 이 기기에서 프로젝트 정보도 바꿈: 정보는 이 기기 것을 쓰되, 검수 표시는 원격 위에 바꾼 항목만
+        project = localProject.copyWith(review: pulled.review.overlay(localProject.review, reviewIds));
+      }
+      if (_canon(projectJson(project)) != _canon(projectJson(localProject))) {
+        await local.saveProject(project);
+        report.projectsDown++;
+      }
     }
+    // 합친 결과가 원격과 같으면 다시 쓰지 않습니다
+    if (rp != null && _canon(projectJson(project)) == _canon(rp.json)) pushProject = false;
 
     // 2) 라벨 합치기
     final remoteEntries = <String, Map<String, dynamic>>{};
