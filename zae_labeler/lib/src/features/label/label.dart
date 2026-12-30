@@ -8,5 +8,5 @@ export 'presentation/pages/labeling_page.dart' show LabelingPage;
 export 'presentation/widgets/quick_menu.dart' show isTouchPlatform;
 export 'presentation/widgets/segmentation_grid.dart' show segmentationColorFor;
 export 'application/label_use_cases.dart' show LabelUseCases, LabelingSummary;
-export 'presentation/widgets/label_thumbnail.dart' show LabelThumbnail, LabelOverlayPainter, appThumbnailsProvider, isImageData;
+export 'presentation/widgets/label_thumbnail.dart' show LabelThumbnail, LabelPreview, LabelOverlayPainter, appThumbnailsProvider, isImageData;
 export 'domain/mask_tools.dart' show PointSegmenter, SmartPoint, cellsOfMask;

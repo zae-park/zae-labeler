@@ -5028,4 +5028,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String review_approvedMany(int count) {
     return 'Approved $count items';
   }
+
+  @override
+  String get review_viewList => 'List';
+
+  @override
+  String get review_viewGrid => 'Grid';
+
+  @override
+  String get review_viewByClass => 'By class';
+
+  @override
+  String get review_previewEmpty => 'Pick an item to see it large here';
+
+  @override
+  String get review_openInLabeling => 'Open in labeling';
+
+  @override
+  String get review_noPreview =>
+      'No picture for this item. Open it in labeling to see the data.';
+
+  @override
+  String review_position(int index, int total) {
+    return '$index of $total';
+  }
 }

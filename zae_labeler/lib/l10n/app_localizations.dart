@@ -8365,6 +8365,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Approved {count} items'**
   String review_approvedMany(int count);
+
+  /// No description provided for @review_viewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get review_viewList;
+
+  /// No description provided for @review_viewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get review_viewGrid;
+
+  /// No description provided for @review_viewByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get review_viewByClass;
+
+  /// No description provided for @review_previewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an item to see it large here'**
+  String get review_previewEmpty;
+
+  /// No description provided for @review_openInLabeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in labeling'**
+  String get review_openInLabeling;
+
+  /// No description provided for @review_noPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'No picture for this item. Open it in labeling to see the data.'**
+  String get review_noPreview;
+
+  /// No description provided for @review_position.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {total}'**
+  String review_position(int index, int total);
 }
 
 class _AppLocalizationsDelegate

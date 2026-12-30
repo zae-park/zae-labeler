@@ -1375,5 +1375,12 @@
     "activity_trendSoon": "2日以上記録されると推移の線が表示されます。",
     "common_undo": "元に戻す",
     "review_approvedOne": "確認しました: {name}",
-    "review_approvedMany": "{count}件を確認しました"
+    "review_approvedMany": "{count}件を確認しました",
+    "review_viewList": "リスト",
+    "review_viewGrid": "グリッド",
+    "review_viewByClass": "クラス別",
+    "review_previewEmpty": "項目を選ぶとここに大きく表示されます",
+    "review_openInLabeling": "ラベリング画面で開く",
+    "review_noPreview": "画像のない項目です。ラベリング画面でデータを確認してください。",
+    "review_position": "{index} / {total}"
 }

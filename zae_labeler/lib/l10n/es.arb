@@ -1375,5 +1375,12 @@
     "activity_trendSoon": "La línea de tendencia aparece tras dos días de registros.",
     "common_undo": "Deshacer",
     "review_approvedOne": "Aprobado: {name}",
-    "review_approvedMany": "{count} elementos aprobados"
+    "review_approvedMany": "{count} elementos aprobados",
+    "review_viewList": "Lista",
+    "review_viewGrid": "Cuadrícula",
+    "review_viewByClass": "Por clase",
+    "review_previewEmpty": "Elige un elemento para verlo aquí en grande",
+    "review_openInLabeling": "Abrir en etiquetado",
+    "review_noPreview": "Este elemento no tiene imagen. Ábrelo en etiquetado para ver los datos.",
+    "review_position": "{index} de {total}"
 }

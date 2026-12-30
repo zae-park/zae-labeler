@@ -1393,5 +1393,12 @@
     "activity_trendSoon": "이틀 이상 기록되면 추이 선이 보여요.",
     "common_undo": "되돌리기",
     "review_approvedOne": "확인했어요: {name}",
-    "review_approvedMany": "{count}개를 확인했어요"
+    "review_approvedMany": "{count}개를 확인했어요",
+    "review_viewList": "목록",
+    "review_viewGrid": "격자",
+    "review_viewByClass": "클래스별",
+    "review_previewEmpty": "항목을 고르면 여기서 크게 보여요",
+    "review_openInLabeling": "라벨링 화면에서 열기",
+    "review_noPreview": "그림이 없는 항목이에요. 라벨링 화면에서 데이터를 보세요.",
+    "review_position": "{index} / {total}"
 }

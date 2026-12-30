@@ -1375,5 +1375,12 @@
     "activity_trendSoon": "记录满两天后会显示趋势线。",
     "common_undo": "撤销",
     "review_approvedOne": "已确认：{name}",
-    "review_approvedMany": "已确认 {count} 项"
+    "review_approvedMany": "已确认 {count} 项",
+    "review_viewList": "列表",
+    "review_viewGrid": "网格",
+    "review_viewByClass": "按类别",
+    "review_previewEmpty": "选择一个项目即可在此放大查看",
+    "review_openInLabeling": "在标注界面打开",
+    "review_noPreview": "此项目没有图片。请在标注界面查看数据。",
+    "review_position": "第 {index} / {total} 项"
 }

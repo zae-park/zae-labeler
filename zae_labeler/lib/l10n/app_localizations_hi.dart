@@ -5033,4 +5033,28 @@ class AppLocalizationsHi extends AppLocalizations {
   String review_approvedMany(int count) {
     return '$count आइटम स्वीकृत';
   }
+
+  @override
+  String get review_viewList => 'सूची';
+
+  @override
+  String get review_viewGrid => 'ग्रिड';
+
+  @override
+  String get review_viewByClass => 'वर्ग के अनुसार';
+
+  @override
+  String get review_previewEmpty => 'किसी आइटम को चुनें, वह यहाँ बड़ा दिखेगा';
+
+  @override
+  String get review_openInLabeling => 'लेबलिंग में खोलें';
+
+  @override
+  String get review_noPreview =>
+      'इस आइटम में चित्र नहीं है। डेटा देखने के लिए इसे लेबलिंग में खोलें।';
+
+  @override
+  String review_position(int index, int total) {
+    return '$total में से $index';
+  }
 }
