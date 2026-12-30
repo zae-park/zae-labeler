@@ -11,7 +11,7 @@ import '../../cloud/cloud.dart';
 import '../../project/project.dart';
 import '../application/review_providers.dart';
 
-enum _MarkAction { approve, needsFix, clear }
+enum _MarkAction { approve, needsFix, note, clear }
 
 /// 검수 표시 아이콘(색·모양). [changed]: 확인했지만 그 뒤 라벨이 바뀜.
 class ReviewMarkIcon extends StatelessWidget {
@@ -33,7 +33,46 @@ class ReviewMarkIcon extends StatelessWidget {
   }
 }
 
-/// "수정 필요" 메모 입력. 취소하면 null.
+/// 수정 필요로 바로 표시하고, 잠깐 "메모 달기"를 보여 줍니다(메모는 선택).
+/// 메모를 다는 사이에 표시가 바뀌었으면(지웠거나 확인함) 메모를 저장하지 않습니다.
+Future<void> flagNeedsFix(BuildContext context, WidgetRef ref, String projectId, String itemId) async {
+  final l = context.l10n;
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  final wide = MediaQuery.sizeOf(context).width >= 600;
+  await ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, const ReviewMark(ReviewStatus.needsFix));
+  messenger
+    ?..hideCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        key: const Key('review-flag-snack'),
+        behavior: SnackBarBehavior.floating,
+        duration: const Duration(seconds: 5),
+        width: wide ? 440 : null,
+        content: Text(l.review_flagged),
+        action: SnackBarAction(
+          key: const Key('review-flag-note'),
+          label: l.review_addNote,
+          onPressed: () async {
+            if (!context.mounted) return;
+            await editNeedsFixNote(context, ref, projectId, itemId);
+          },
+        ),
+      ),
+    );
+}
+
+/// 수정 필요 표시의 메모를 달거나 고칩니다. 지금 수정 필요가 아니면 아무것도 하지 않습니다.
+Future<void> editNeedsFixNote(BuildContext context, WidgetRef ref, String projectId, String itemId) async {
+  final current = ref.read(projectByIdProvider(projectId))?.review.marks[itemId];
+  if (current?.status != ReviewStatus.needsFix) return;
+  final note = await showNeedsFixNoteDialog(context, initial: current!.note);
+  if (note == null) return;
+  final now = ref.read(projectByIdProvider(projectId))?.review.marks[itemId];
+  if (now?.status != ReviewStatus.needsFix) return;
+  await ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, ReviewMark(ReviewStatus.needsFix, note));
+}
+
+/// "수정 필요" 메모 입력(선택). 취소하면 null.
 Future<String?> showNeedsFixNoteDialog(BuildContext context, {String initial = ''}) {
   final controller = TextEditingController(text: initial);
   final l = context.l10n;
@@ -129,8 +168,9 @@ class ReviewMarkButton extends ConsumerWidget {
           case _MarkAction.approve:
             await notifier.setReviewMark(projectId, itemId, approvalFor(label));
           case _MarkAction.needsFix:
-            final note = await showNeedsFixNoteDialog(context, initial: mark?.note ?? '');
-            if (note != null) await notifier.setReviewMark(projectId, itemId, ReviewMark(ReviewStatus.needsFix, note));
+            if (context.mounted) await flagNeedsFix(context, ref, projectId, itemId);
+          case _MarkAction.note:
+            if (context.mounted) await editNeedsFixNote(context, ref, projectId, itemId);
           case _MarkAction.clear:
             await notifier.setReviewMark(projectId, itemId, null);
         }
@@ -148,15 +188,26 @@ class ReviewMarkButton extends ConsumerWidget {
               trailing: const Text('A'),
             ),
           ),
-        PopupMenuItem(
-          value: _MarkAction.needsFix,
-          child: ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const ReviewMarkIcon(mark: ReviewMark(ReviewStatus.needsFix)),
-            title: Text(l.review_markNeedsFix),
-            trailing: const Text('F'),
+        if (raw?.status == ReviewStatus.needsFix)
+          PopupMenuItem(
+            key: const Key('review-note-menu'),
+            value: _MarkAction.note,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.edit_note_rounded),
+              title: Text(raw!.note.isEmpty ? l.review_addNote : l.review_editNote),
+            ),
+          )
+        else
+          PopupMenuItem(
+            value: _MarkAction.needsFix,
+            child: ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const ReviewMarkIcon(mark: ReviewMark(ReviewStatus.needsFix)),
+              title: Text(l.review_markNeedsFix),
+              trailing: const Text('F'),
+            ),
           ),
-        ),
         if (raw != null)
           PopupMenuItem(
             value: _MarkAction.clear,

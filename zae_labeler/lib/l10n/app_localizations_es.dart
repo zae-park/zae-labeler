@@ -939,7 +939,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get review_approve => 'Aprobar';
 
   @override
-  String get review_markNeedsFix => 'Por corregir…';
+  String get review_markNeedsFix => 'Por corregir';
 
   @override
   String get review_clear => 'Quitar marca';
@@ -5118,4 +5118,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectTile_submittedTip =>
       'Etiquetas enviadas a revisión que nadie ha aprobado aún';
+
+  @override
+  String get review_flagged => 'Devuelto para corregir';
+
+  @override
+  String get review_addNote => 'Añadir nota';
+
+  @override
+  String get review_editNote => 'Editar nota';
 }

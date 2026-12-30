@@ -277,7 +277,7 @@
     "review_noteHint": "¿Qué hay que corregir? (opcional)",
     "review_approved": "Aprobado",
     "review_approve": "Aprobar",
-    "review_markNeedsFix": "Por corregir…",
+    "review_markNeedsFix": "Por corregir",
     "review_clear": "Quitar marca",
     "review_markTooltip": "Marca de revisión",
     "review_unreviewed": "Sin revisar",
@@ -1386,5 +1386,8 @@
     "dispute_compare": "Superponer",
     "dispute_compareHint": "Cada persona en un color. Toca un nombre para mostrarlo u ocultarlo.",
     "projectTile_submitted": "{count} enviados",
-    "projectTile_submittedTip": "Etiquetas enviadas a revisión que nadie ha aprobado aún"
+    "projectTile_submittedTip": "Etiquetas enviadas a revisión que nadie ha aprobado aún",
+    "review_flagged": "Devuelto para corregir",
+    "review_addNote": "Añadir nota",
+    "review_editNote": "Editar nota"
 }

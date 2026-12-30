@@ -898,7 +898,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get review_approve => '확인';
 
   @override
-  String get review_markNeedsFix => '수정 필요…';
+  String get review_markNeedsFix => '수정 필요';
 
   @override
   String get review_clear => '표시 지우기';
@@ -4864,4 +4864,13 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get projectTile_submittedTip => '작업자가 검수에 냈지만 아직 확인하지 않은 라벨';
+
+  @override
+  String get review_flagged => '수정 필요로 보냈어요';
+
+  @override
+  String get review_addNote => '메모 달기';
+
+  @override
+  String get review_editNote => '메모 고치기';
 }

@@ -417,7 +417,7 @@
     "review_noteHint": "What needs fixing? (optional)",
     "review_approved": "Approved",
     "review_approve": "Approve",
-    "review_markNeedsFix": "Needs fix…",
+    "review_markNeedsFix": "Needs fix",
     "review_clear": "Clear mark",
     "review_markTooltip": "Review mark",
     "review_unreviewed": "Unreviewed",
@@ -3008,5 +3008,8 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "review_flagged": "Sent back as needs fix",
+    "review_addNote": "Add note",
+    "review_editNote": "Edit note"
 }

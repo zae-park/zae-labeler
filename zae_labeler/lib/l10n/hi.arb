@@ -277,7 +277,7 @@
     "review_noteHint": "क्या सुधारना है? (वैकल्पिक)",
     "review_approved": "स्वीकृत",
     "review_approve": "स्वीकृत करें",
-    "review_markNeedsFix": "सुधार चाहिए…",
+    "review_markNeedsFix": "सुधार चाहिए",
     "review_clear": "निशान हटाएँ",
     "review_markTooltip": "समीक्षा निशान",
     "review_unreviewed": "बिना समीक्षा",
@@ -1386,5 +1386,8 @@
     "dispute_compare": "एक साथ देखें",
     "dispute_compareHint": "हर व्यक्ति अलग रंग में। दिखाने या छिपाने के लिए नाम पर टैप करें।",
     "projectTile_submitted": "{count} जमा",
-    "projectTile_submittedTip": "समीक्षा के लिए भेजे गए लेबल जिन्हें अभी किसी ने स्वीकृत नहीं किया"
+    "projectTile_submittedTip": "समीक्षा के लिए भेजे गए लेबल जिन्हें अभी किसी ने स्वीकृत नहीं किया",
+    "review_flagged": "सुधार के लिए वापस भेजा",
+    "review_addNote": "नोट जोड़ें",
+    "review_editNote": "नोट बदलें"
 }

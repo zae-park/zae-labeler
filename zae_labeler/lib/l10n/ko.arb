@@ -285,7 +285,7 @@
     "review_noteHint": "무엇을 고쳐야 하나요? (선택)",
     "review_approved": "확인됨",
     "review_approve": "확인",
-    "review_markNeedsFix": "수정 필요…",
+    "review_markNeedsFix": "수정 필요",
     "review_clear": "표시 지우기",
     "review_markTooltip": "검수 표시",
     "review_unreviewed": "미검수",
@@ -1404,5 +1404,8 @@
     "dispute_compare": "겹쳐 보기",
     "dispute_compareHint": "사람마다 다른 색으로 겹쳤어요. 이름을 눌러 켜고 끌 수 있어요.",
     "projectTile_submitted": "제출 {count}",
-    "projectTile_submittedTip": "작업자가 검수에 냈지만 아직 확인하지 않은 라벨"
+    "projectTile_submittedTip": "작업자가 검수에 냈지만 아직 확인하지 않은 라벨",
+    "review_flagged": "수정 필요로 보냈어요",
+    "review_addNote": "메모 달기",
+    "review_editNote": "메모 고치기"
 }

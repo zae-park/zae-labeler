@@ -15,7 +15,7 @@ import '../domain/project_stats.dart';
 import '../application/review_providers.dart';
 import 'prediction_import_dialog.dart';
 import 'quality_card.dart';
-import 'review_mark_button.dart' show approvalFor, showNeedsFixNoteDialog;
+import 'review_mark_button.dart' show approvalFor, flagNeedsFix;
 import '../../autolabel/autolabel.dart';
 import '../../activity/activity.dart';
 import '../../cloud/cloud.dart';
@@ -161,8 +161,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
       await notifier.setReviewMark(project.id, item.id, null);
       return;
     }
-    final note = await showNeedsFixNoteDialog(context);
-    if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
+    await flagNeedsFix(context, ref, project.id, item.id);
   }
 
   /// 확인(또는 해제)하고, 확인했으면 다음에 확인할 항목으로 바로 옮깁니다.

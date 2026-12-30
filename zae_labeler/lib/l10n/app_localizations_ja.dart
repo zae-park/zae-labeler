@@ -897,7 +897,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_approve => '確認';
 
   @override
-  String get review_markNeedsFix => '要修正…';
+  String get review_markNeedsFix => '要修正';
 
   @override
   String get review_clear => 'マークを外す';
@@ -4887,4 +4887,13 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectTile_submittedTip => 'レビューに提出され、まだ確認されていないラベル';
+
+  @override
+  String get review_flagged => '要修正として差し戻しました';
+
+  @override
+  String get review_addNote => 'メモを追加';
+
+  @override
+  String get review_editNote => 'メモを編集';
 }

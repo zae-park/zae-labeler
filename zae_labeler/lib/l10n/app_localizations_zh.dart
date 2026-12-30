@@ -886,7 +886,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_approve => '确认';
 
   @override
-  String get review_markNeedsFix => '需修改…';
+  String get review_markNeedsFix => '需修改';
 
   @override
   String get review_clear => '清除标记';
@@ -4790,4 +4790,13 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get projectTile_submittedTip => '已提交审核但尚未确认的标注';
+
+  @override
+  String get review_flagged => '已退回为需修改';
+
+  @override
+  String get review_addNote => '添加备注';
+
+  @override
+  String get review_editNote => '编辑备注';
 }

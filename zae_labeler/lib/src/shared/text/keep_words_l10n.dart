@@ -2352,6 +2352,12 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectTile_submittedTip = keepWords(_i.projectTile_submittedTip);
   @override
+  late final String review_flagged = keepWords(_i.review_flagged);
+  @override
+  late final String review_addNote = keepWords(_i.review_addNote);
+  @override
+  late final String review_editNote = keepWords(_i.review_editNote);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

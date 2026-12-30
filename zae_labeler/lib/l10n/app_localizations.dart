@@ -1775,7 +1775,7 @@ abstract class AppLocalizations {
   /// No description provided for @review_markNeedsFix.
   ///
   /// In en, this message translates to:
-  /// **'Needs fix…'**
+  /// **'Needs fix'**
   String get review_markNeedsFix;
 
   /// No description provided for @review_clear.
@@ -8431,6 +8431,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Labels sent for review that no one has approved yet'**
   String get projectTile_submittedTip;
+
+  /// No description provided for @review_flagged.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent back as needs fix'**
+  String get review_flagged;
+
+  /// No description provided for @review_addNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get review_addNote;
+
+  /// No description provided for @review_editNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get review_editNote;
 }
 
 class _AppLocalizationsDelegate

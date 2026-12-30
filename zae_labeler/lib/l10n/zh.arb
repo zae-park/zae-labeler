@@ -277,7 +277,7 @@
     "review_noteHint": "需要修改什么？（可选）",
     "review_approved": "已确认",
     "review_approve": "确认",
-    "review_markNeedsFix": "需修改…",
+    "review_markNeedsFix": "需修改",
     "review_clear": "清除标记",
     "review_markTooltip": "审核标记",
     "review_unreviewed": "未审核",
@@ -1386,5 +1386,8 @@
     "dispute_compare": "叠加对比",
     "dispute_compareHint": "每个人用不同颜色叠加。点按名字可显示或隐藏。",
     "projectTile_submitted": "已提交 {count}",
-    "projectTile_submittedTip": "已提交审核但尚未确认的标注"
+    "projectTile_submittedTip": "已提交审核但尚未确认的标注",
+    "review_flagged": "已退回为需修改",
+    "review_addNote": "添加备注",
+    "review_editNote": "编辑备注"
 }

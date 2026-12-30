@@ -931,7 +931,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get review_approve => 'स्वीकृत करें';
 
   @override
-  String get review_markNeedsFix => 'सुधार चाहिए…';
+  String get review_markNeedsFix => 'सुधार चाहिए';
 
   @override
   String get review_clear => 'निशान हटाएँ';
@@ -5073,4 +5073,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get projectTile_submittedTip =>
       'समीक्षा के लिए भेजे गए लेबल जिन्हें अभी किसी ने स्वीकृत नहीं किया';
+
+  @override
+  String get review_flagged => 'सुधार के लिए वापस भेजा';
+
+  @override
+  String get review_addNote => 'नोट जोड़ें';
+
+  @override
+  String get review_editNote => 'नोट बदलें';
 }
