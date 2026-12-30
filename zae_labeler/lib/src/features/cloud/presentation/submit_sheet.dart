@@ -188,7 +188,10 @@ class SubmitButton extends ConsumerWidget {
   final Project project;
   final String itemId;
   final LabelModel? label;
-  const SubmitButton({super.key, required this.project, required this.itemId, this.label});
+
+  /// 넓은 화면: 아이콘 옆에 "제출"을 함께 씁니다.
+  final bool showLabel;
+  const SubmitButton({super.key, required this.project, required this.itemId, this.label, this.showLabel = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -208,7 +211,20 @@ class SubmitButton extends ConsumerWidget {
     return PopupMenuButton<String>(
       key: const Key('submit-button'),
       tooltip: tip,
-      icon: Icon(icon, color: color),
+      icon: showLabel ? null : Icon(icon, color: color),
+      child: showLabel
+          ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(icon, color: color, size: 20),
+                  const SizedBox(width: 6),
+                  Text(l.submit_action, style: Theme.of(context).textTheme.labelLarge),
+                ],
+              ),
+            )
+          : null,
       onSelected: (v) async {
         switch (v) {
           case 'one':

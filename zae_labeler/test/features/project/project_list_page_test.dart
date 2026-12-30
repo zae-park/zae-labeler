@@ -441,6 +441,18 @@ void main() {
     expect(find.byType(ConfigureProjectPage), findsOneWidget);
   });
 
+  testWidgets('프로젝트가 하나면 이어서 하기 띠 없이 카드만, 하던 중이면 카드 버튼이 "Continue", 검수 버튼은 이름과 함께', (tester) async {
+    await pump(
+      tester,
+      projects: [_p('p1', 'Started')],
+      seed: (s) => s.seed('p1', [SingleClassificationLabelModel(dataId: 'p1-d0', label: 'a', labeledAt: DateTime(2026))]),
+    );
+    expect(find.byKey(const Key('todo-continue-p1')), findsNothing, reason: '카드와 같은 내용이라 띄우지 않음');
+    expect(find.widgetWithText(FilledButton, 'Continue'), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('project-review')), matching: find.text('Review')), findsOneWidget);
+    expect(find.byKey(const ValueKey('project-new-card')), findsNothing, reason: '새 프로젝트는 머리말 버튼으로만');
+  });
+
   testWidgets('프로젝트 위 작업 요약: 시작한 프로젝트만 이어서 하기, 검색하면 숨김, 최근 활동 화면', (tester) async {
     await pump(
       tester,

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 // test/features/label/labeling_page_test.dart
 //
 // 라벨링 화면(2단계 개편): 패널 배치, 상태 줄 이동, 단축키, 자동 다음 설정, 저장 실패 표시.
@@ -68,7 +69,9 @@ void main() {
 
   setUp(() => storage = InMemoryStorageHelper());
 
-  testWidgets('넓은 화면: 클래스는 옆 패널에 단축키 번호와 함께, 위치는 앱바에 표시', (tester) async {
+  testWidgets('넓은 화면(데스크톱): 클래스는 옆 패널에 단축키 번호와 함께, 위치는 앱바에 표시', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    addTearDown(() => debugDefaultTargetPlatformOverride = null);
     final project = _project();
     await pumpPage(tester, project);
 
@@ -78,6 +81,12 @@ void main() {
     expect(find.textContaining('1 / 4 · f0.json'), findsOneWidget);
     expect(find.text('Go to next after labeling'), findsOneWidget);
     expect(find.byKey(const ValueKey('ask-ai')), findsOneWidget, reason: '라벨링 중에도 AI에게 묻기');
+  });
+
+  testWidgets('터치 기기: 숫자 키가 없으니 클래스 버튼에 단축키 번호를 표시하지 않는다', (tester) async {
+    await pumpPage(tester, _project());
+    expect(find.byType(LabelButton), findsNWidgets(2));
+    expect(find.descendant(of: find.byType(LabelButton), matching: find.text('1')), findsNothing);
   });
 
   testWidgets('좁은 화면: 패널 제목 없이 아래쪽에 배치', (tester) async {

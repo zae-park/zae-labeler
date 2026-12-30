@@ -3101,7 +3101,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_searchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search names, files, classes, people, notes'**
+  /// **'Name, file, class, worker, note'**
   String get projectList_searchHint;
 
   /// No description provided for @projectList_matchClass.
@@ -8329,6 +8329,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Submitted by {name}'**
   String review_submittedBy(String name);
+
+  /// No description provided for @labeling_export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get labeling_export;
+
+  /// No description provided for @projectTile_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get projectTile_continue;
+
+  /// No description provided for @activity_trendSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The trend line appears after two days of records.'**
+  String get activity_trendSoon;
 }
 
 class _AppLocalizationsDelegate

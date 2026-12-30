@@ -149,7 +149,8 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     return list;
   }
 
-  Widget _tile((Project, ProjectMatch) e) => ProjectTile(key: ValueKey(e.$1.id), project: e.$1, match: _search.text.trim().isEmpty ? null : e.$2);
+  Widget _tile((Project, ProjectMatch) e, {double? width}) =>
+      ProjectTile(key: ValueKey(e.$1.id), project: e.$1, match: _search.text.trim().isEmpty ? null : e.$2, width: width);
 
   PreferredSizeWidget _appBar(BuildContext context) {
     final l = context.l10n;
@@ -286,7 +287,9 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                         }
                         // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
                         final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
-                        final cells = <Widget>[for (final e in list) _tile(e), if (_search.text.trim().isEmpty) _NewProjectCard(onTap: _createProject)];
+                        // 새 프로젝트는 머리말 버튼(넓은 화면)·떠 있는 버튼(휴대폰)으로만(목록 안 카드와 겹치지 않게)
+                        final cellWidth = (constraints.maxWidth - 32 - 12 * (columns - 1)) / columns;
+                        final cells = <Widget>[for (final e in list) _tile(e, width: cellWidth)];
                         final rows = (cells.length / columns).ceil();
                         return ListView.separated(
                           padding: padding,
@@ -606,7 +609,8 @@ class _ListHeader extends ConsumerWidget {
       controller: search,
       onChanged: (_) => onSearch(),
       decoration: InputDecoration(
-        hintText: l.projectList_searchHint,
+        // 좁은 화면은 짧게(잘리지 않게), 무엇으로 찾는지는 넓은 화면에서
+        hintText: MediaQuery.sizeOf(context).width < 600 ? l.projectList_search : l.projectList_searchHint,
         prefixIcon: const Icon(Icons.search_rounded, size: 20),
         suffixIcon: search.text.isEmpty
             ? null
@@ -678,7 +682,8 @@ class _ListHeader extends ConsumerWidget {
                   children: [
                     Expanded(child: stats),
                     const SizedBox(width: 16),
-                    SizedBox(width: 520, child: tools),
+                    // 검색 안내가 잘리지 않을 만큼(넓은 화면은 조금 더 넓게)
+                    SizedBox(width: c.maxWidth >= 1100 ? 600 : 520, child: tools),
                   ],
                 )
               else ...[
@@ -689,65 +694,6 @@ class _ListHeader extends ConsumerWidget {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-/// 그리드 끝의 새 프로젝트 칸.
-class _NewProjectCard extends StatefulWidget {
-  final VoidCallback onTap;
-  const _NewProjectCard({required this.onTap});
-
-  @override
-  State<_NewProjectCard> createState() => _NewProjectCardState();
-}
-
-class _NewProjectCardState extends State<_NewProjectCard> {
-  bool _hover = false;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hover = true),
-      onExit: (_) => setState(() => _hover = false),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 160),
-        constraints: const BoxConstraints(minHeight: 180),
-        decoration: BoxDecoration(
-          color: _hover ? scheme.primaryContainer.withValues(alpha: 0.35) : Colors.transparent,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: _hover ? scheme.primary.withValues(alpha: 0.5) : scheme.outlineVariant, width: 1.5),
-        ),
-        child: Material(
-          type: MaterialType.transparency,
-          child: InkWell(
-            key: const ValueKey('project-new-card'),
-            borderRadius: BorderRadius.circular(18),
-            onTap: widget.onTap,
-            child: Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  AnimatedScale(
-                    scale: _hover ? 1.08 : 1,
-                    duration: const Duration(milliseconds: 160),
-                    child: Container(
-                      width: 44,
-                      height: 44,
-                      decoration: BoxDecoration(shape: BoxShape.circle, color: scheme.primaryContainer),
-                      child: Icon(Icons.add_rounded, color: scheme.primary),
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Text(context.l10n.projectList_new, style: theme.textTheme.titleSmall?.copyWith(color: scheme.primary)),
-                ],
-              ),
-            ),
-          ),
-        ),
       ),
     );
   }

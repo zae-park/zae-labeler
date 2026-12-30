@@ -90,10 +90,15 @@ class ProgressTrendChart extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = StatusColors.of(context);
     final shown = points.length > maxDays ? points.sublist(points.length - maxDays) : points;
-    if (shown.isEmpty) {
+    // 하루치만 있으면 선이 아니라 덩어리 하나라 뜻이 없습니다: 이틀 이상 쌓이면 그립니다.
+    if (shown.length < 2) {
       return Padding(
+        key: const Key('progress-trend-empty'),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Text(l.activity_noProgress, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        child: Text(
+          shown.isEmpty ? l.activity_noProgress : l.activity_trendSoon,
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
       );
     }
     final last = shown.last;

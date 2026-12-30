@@ -178,11 +178,13 @@ class AccountMenuButton extends ConsumerWidget {
     final isAdmin = ref.watch(isAdminProvider);
     final requestCount = railMode ? 0 : _adminCount(ref, isAdmin);
     final menu = PopupMenuButton<_AccountAction>(
+      key: const Key('account-menu'),
+      // 로그인 전에는 로그인 버튼에 붙은 ▾(설정·도움말)로 보입니다(빈 계정 그림이 하나 더 있는 것처럼 보이지 않게).
       tooltip: l.account_menu,
       icon: Badge(
         isLabelVisible: requestCount > 0,
         label: Text('$requestCount'),
-        child: AccountAvatar(auth: auth),
+        child: auth.isSignedIn ? AccountAvatar(auth: auth) : const Icon(Icons.expand_more_rounded),
       ),
       onSelected: (action) async {
         switch (action) {
@@ -273,7 +275,6 @@ class AccountMenuButton extends ConsumerWidget {
             label: Text(l.account_signIn),
             onPressed: () => showSignInDialog(context, ref),
           ),
-        const SizedBox(width: 4),
         menu,
       ],
     );

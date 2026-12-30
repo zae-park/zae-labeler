@@ -99,7 +99,8 @@ void main() {
       final review = ProjectReview.empty.set('d0', const ReviewMark.approved()).set('d2', const ReviewMark(ReviewStatus.needsFix));
       final s = computeProjectStats(_bboxProject(review: review), _bboxLabels());
       expect((s.total, s.complete, s.warning, s.incomplete), (4, 2, 1, 1));
-      expect((s.approved, s.needsFix, s.unreviewed, s.labeledUnreviewed), (1, 1, 2, 1));
+      // 미검수는 라벨이 있는 것만 셉니다(라벨 없는 항목은 검수할 것이 없음)
+      expect((s.approved, s.needsFix, s.unreviewed, s.labeledUnreviewed), (1, 1, 1, 1));
       final byName = {for (final c in s.classes) c.name: c};
       expect((byName['car']!.items, byName['car']!.instances), (1, 2));
       expect((byName['person']!.items, byName['person']!.instances), (1, 1));
@@ -345,6 +346,10 @@ void main() {
       expect(review['d2']?.status, ReviewStatus.approved);
       expect(review['d1']?.status, ReviewStatus.needsFix, reason: '이미 표시한 항목은 그대로');
       expect(review['d3'], isNull, reason: '라벨 없는 항목은 확인하지 않음');
+      // 라벨 없는 줄에는 확인 버튼이 없고, 확인할 것이 남지 않으면 일괄 확인도 꺼짐
+      expect(find.byKey(const ValueKey('review-approve-d0')), findsOneWidget);
+      expect(find.byKey(const ValueKey('review-approve-d3')), findsNothing);
+      expect(tester.widget<OutlinedButton>(find.widgetWithText(OutlinedButton, 'Approve shown')).onPressed, isNull);
     });
 
     testWidgets('데스크톱 키보드: J/K·↑↓로 줄을 고르고 A로 확인, F로 수정 필요 메모 창', (tester) async {

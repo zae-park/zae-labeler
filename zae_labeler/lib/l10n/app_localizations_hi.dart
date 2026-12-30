@@ -1765,7 +1765,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get agent_noNodeNeeded => 'और कुछ इंस्टॉल करने की ज़रूरत नहीं।';
 
   @override
-  String get projectList_searchHint => 'नाम, फ़ाइल, क्लास, लोग, नोट खोजें';
+  String get projectList_searchHint => 'नाम, फ़ाइल, क्लास, कार्यकर्ता, नोट';
 
   @override
   String projectList_matchClass(String names) {
@@ -5010,4 +5010,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String review_submittedBy(String name) {
     return '$name ने जमा किया';
   }
+
+  @override
+  String get labeling_export => 'निर्यात';
+
+  @override
+  String get projectTile_continue => 'जारी रखें';
+
+  @override
+  String get activity_trendSoon =>
+      'दो दिन का रिकॉर्ड होने पर रुझान रेखा दिखेगी।';
 }

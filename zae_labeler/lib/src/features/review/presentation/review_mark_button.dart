@@ -28,7 +28,7 @@ class ReviewMarkIcon extends StatelessWidget {
       ReviewStatus.approved => Icon(Icons.verified_rounded, size: size, color: Colors.green.shade600),
       ReviewStatus.needsFix => Icon(Icons.flag_rounded, size: size, color: scheme.error),
       ReviewStatus.aiSuggested => Icon(Icons.smart_toy_outlined, size: size, color: scheme.tertiary),
-      null => Icon(Icons.rate_review_outlined, size: size, color: scheme.onSurfaceVariant),
+      null => Icon(Icons.fact_check_outlined, size: size, color: scheme.onSurfaceVariant),
     };
   }
 }
@@ -68,8 +68,11 @@ ReviewMark approvalFor(LabelModel? label) => ReviewMark.approved(label == null ?
 Future<void> toggleReviewMark(ProviderContainer container, String projectId, String itemId, ReviewStatus status, {LabelModel? label}) async {
   if (itemId.isEmpty) return;
   if (status == ReviewStatus.approved && !container.read(canApproveProvider(projectId))) return;
+  // 라벨 없는 항목은 확인하지 않음(이미 확인한 것을 해제하는 것은 됨)
+  final labeled = label?.isLabeled ?? true;
   final review = container.read(projectByIdProvider(projectId))?.review;
   final current = label == null ? review?.marks[itemId] : review?.effectiveMark(itemId, label);
+  if (status == ReviewStatus.approved && !labeled && current?.status != ReviewStatus.approved) return;
   final next = current?.status == status ? null : (status == ReviewStatus.approved ? approvalFor(label) : ReviewMark(status));
   await container.read(projectListProvider.notifier).setReviewMark(projectId, itemId, next);
 }
@@ -81,7 +84,10 @@ class ReviewMarkButton extends ConsumerWidget {
 
   /// 지금 화면의 라벨. 주면 "확인 뒤 바뀜"을 보여 주고 확인할 때 지문을 함께 남깁니다.
   final LabelModel? label;
-  const ReviewMarkButton({super.key, required this.projectId, required this.itemId, this.label});
+
+  /// 넓은 화면: 아이콘 옆에 "검수"를 함께 씁니다(무슨 버튼인지 보이게).
+  final bool showLabel;
+  const ReviewMarkButton({super.key, required this.projectId, required this.itemId, this.label, this.showLabel = false});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -104,7 +110,20 @@ class ReviewMarkButton extends ConsumerWidget {
       key: const Key('review-mark-button'),
       tooltip: tooltip,
       enabled: itemId.isNotEmpty,
-      icon: ReviewMarkIcon(mark: mark, changed: changed),
+      icon: showLabel ? null : ReviewMarkIcon(mark: mark, changed: changed),
+      child: showLabel
+          ? Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ReviewMarkIcon(mark: mark, changed: changed, size: 20),
+                  const SizedBox(width: 6),
+                  Text(l.review_reviewFilter, style: Theme.of(context).textTheme.labelLarge),
+                ],
+              ),
+            )
+          : null,
       onSelected: (a) async {
         switch (a) {
           case _MarkAction.approve:
@@ -120,6 +139,8 @@ class ReviewMarkButton extends ConsumerWidget {
         if (canApprove)
           PopupMenuItem(
             value: _MarkAction.approve,
+            // 라벨이 없으면 확인할 것이 없음
+            enabled: label?.isLabeled ?? true,
             child: ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const ReviewMarkIcon(mark: ReviewMark.approved()),

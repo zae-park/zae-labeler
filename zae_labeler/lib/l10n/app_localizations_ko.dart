@@ -1684,7 +1684,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_noNodeNeeded => '다른 설치는 필요 없습니다.';
 
   @override
-  String get projectList_searchHint => '이름·파일·클래스·작업자·메모로 찾기';
+  String get projectList_searchHint => '이름·파일·클래스·작업자·메모';
 
   @override
   String projectList_matchClass(String names) {
@@ -4805,4 +4805,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String review_submittedBy(String name) {
     return '$name 제출';
   }
+
+  @override
+  String get labeling_export => '내보내기';
+
+  @override
+  String get projectTile_continue => '이어서';
+
+  @override
+  String get activity_trendSoon => '이틀 이상 기록되면 추이 선이 보여요.';
 }

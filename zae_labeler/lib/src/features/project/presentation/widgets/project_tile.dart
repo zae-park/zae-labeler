@@ -32,7 +32,10 @@ class ProjectTile extends ConsumerWidget {
   /// 검색 중이면 맞은 곳(이름 외에 파일·클래스·작업자가 맞았으면 카드에 알려 줍니다).
   final ProjectMatch? match;
 
-  const ProjectTile({super.key, required this.project, this.match});
+  /// 카드 폭(목록이 알려 줌). 좁으면 검수 버튼을 아이콘만으로 줄입니다.
+  final double? width;
+
+  const ProjectTile({super.key, required this.project, this.match, this.width});
 
   Future<void> _openLabelingPage(BuildContext context, WidgetRef ref) async {
     final result = await Navigator.push<bool>(
@@ -114,11 +117,12 @@ class ProjectTile extends ConsumerWidget {
     final setupPending = shared != null && ref.watch(collabSetupProvider.select((s) => s.contains(project.id)));
     final conflicts = shared == null ? 0 : ref.watch(openDisputesProvider(project.id)).length;
 
-    final percent = summary == null || summary.total == 0 ? null : (summary.complete * 100 / summary.total).floor();
     final hint = match == null ? null : _matchText(l, match!);
     final started = summary != null && summary.complete + summary.warning > 0;
     // 데이터가 없으면 라벨링 대신 데이터 추가(설정 화면)로 안내합니다.
     final noData = project.dataInfos.isEmpty;
+    // 카드 폭이 좁으면 검수 버튼은 아이콘만(버튼 줄이 넘치지 않게)
+    final roomy = (width ?? MediaQuery.sizeOf(context).width) >= 400;
     void primary() => noData ? _openEditPage(context) : _openLabelingPage(context, ref);
 
     return _HoverCard(
@@ -232,23 +236,8 @@ class ProjectTile extends ConsumerWidget {
                 const SizedBox(height: 14),
                 _ClassPreview(classes: project.classes),
                 const SizedBox(height: 18),
-                if (!noData)
-                  Row(
-                    children: [
-                      Expanded(child: _ProgressBar(summary: summary)),
-                      const SizedBox(width: 10),
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(minWidth: 40),
-                        child: summary != null && summary.total > 0 && !started
-                            ? Text(l.projectTile_notStarted, key: const Key('project-not-started'), textAlign: TextAlign.end, style: muted)
-                            : Text(
-                                percent == null ? '–' : '$percent%',
-                                textAlign: TextAlign.end,
-                                style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
-                              ),
-                      ),
-                    ],
-                  ),
+                // 진행 막대만(숫자는 아래 줄 "라벨 n / 전체"에 한 번만)
+                if (!noData) _ProgressBar(summary: summary),
                 const SizedBox(height: 10),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -267,7 +256,9 @@ class ProjectTile extends ConsumerWidget {
                                     if (summary.approved > 0) l.projectTile_approved(summary.approved),
                                     if (summary.changedSinceApproval > 0) l.projectTile_changed(summary.changedSinceApproval),
                                   ].join(' · '),
-                            key: noData ? const Key('project-no-data') : null,
+                            key: noData
+                                ? const Key('project-no-data')
+                                : (summary != null && summary.total > 0 && !started ? const Key('project-not-started') : null),
                             style: muted,
                           ),
                           _LastActivity(projectId: project.id, style: muted),
@@ -279,15 +270,26 @@ class ProjectTile extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    IconButton(
-                      key: const Key('project-review'),
-                      tooltip: l.review_title,
-                      icon: const Icon(Icons.insights_outlined),
-                      onPressed: () => _openReviewPage(context, ref),
-                    ),
+                    // 검수·통계: 무엇인지 보이게 글자와 함께(좁은 카드는 아이콘)
+                    if (!roomy)
+                      IconButton(
+                        key: const Key('project-review'),
+                        tooltip: l.review_title,
+                        icon: const Icon(Icons.insights_outlined),
+                        onPressed: () => _openReviewPage(context, ref),
+                      )
+                    else
+                      TextButton.icon(
+                        key: const Key('project-review'),
+                        style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
+                        onPressed: () => _openReviewPage(context, ref),
+                        icon: const Icon(Icons.insights_outlined, size: 18),
+                        label: Text(l.review_reviewFilter),
+                      ),
                     Builder(
                       builder: (b) => IconButton(
                         key: const Key('project-more'),
+                        visualDensity: VisualDensity.compact,
                         tooltip: l.projectTile_more,
                         icon: const Icon(Icons.more_horiz_rounded),
                         onPressed: () {
@@ -316,7 +318,8 @@ class ProjectTile extends ConsumerWidget {
                       (started ? FilledButton.icon : FilledButton.tonalIcon)(
                         onPressed: primary,
                         icon: const Icon(Icons.play_arrow_rounded, size: 18),
-                        label: Text(l.projectTile_label),
+                        // 하던 중이면 "이어서"
+                        label: Text(started && summary.incomplete > 0 ? l.projectTile_continue : l.projectTile_label),
                       ),
                   ],
                 ),

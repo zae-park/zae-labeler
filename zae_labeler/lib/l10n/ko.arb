@@ -516,7 +516,7 @@
     "agent_withSkill": "라벨링 작업 지침(스킬)도 함께 설치",
     "agent_afterAdd": "추가한 뒤 필요하면 앱을 다시 시작하세요. 위 상태가 \"연결됨\"으로 바뀝니다.",
     "agent_noNodeNeeded": "다른 설치는 필요 없습니다.",
-    "projectList_searchHint": "이름·파일·클래스·작업자·메모로 찾기",
+    "projectList_searchHint": "이름·파일·클래스·작업자·메모",
     "projectList_matchClass": "클래스: {names}",
     "projectList_matchFile": "{count, plural, =1{파일: {name}} other{파일 {count}개: {name} 등}}",
     "projectList_matchActor": "작업자: {names}",
@@ -1387,5 +1387,8 @@
     "submit_withdraw": "제출 취소",
     "submit_current": "이 항목 제출",
     "review_submitted": "제출됨",
-    "review_submittedBy": "{name} 제출"
+    "review_submittedBy": "{name} 제출",
+    "labeling_export": "내보내기",
+    "projectTile_continue": "이어서",
+    "activity_trendSoon": "이틀 이상 기록되면 추이 선이 보여요."
 }

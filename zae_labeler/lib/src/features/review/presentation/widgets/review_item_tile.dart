@@ -57,7 +57,8 @@ class ReviewItemTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = StatusColors.of(context);
     final mark = item.mark;
-    final canApprove = ref.watch(canApproveProvider(project.id));
+    // 라벨 없는 항목은 확인할 것이 없음
+    final canApprove = ref.watch(canApproveProvider(project.id)) && ProjectStats.canBeApproved(item);
     final instances = ProjectStats.countsInstances(project.mode);
     final labelText = item.counts.isEmpty ? l.review_noLabel : [for (final e in item.counts.entries) instances ? '${e.key} ×${e.value}' : e.key].join(', ');
     final statusColor = switch (item.status) {
@@ -179,6 +180,7 @@ class ReviewItemTile extends ConsumerWidget {
             ),
           if (canApprove)
             IconButton(
+              key: ValueKey('review-approve-${item.id}'),
               tooltip: l.review_approve,
               isSelected: mark?.status == ReviewStatus.approved,
               icon: const Icon(Icons.check_circle_outline),

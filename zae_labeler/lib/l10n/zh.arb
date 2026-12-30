@@ -498,7 +498,7 @@
     "agent_withSkill": "同时安装标注指南（技能）",
     "agent_afterAdd": "添加后如有需要请重启应用，上方状态会变为“已连接”。",
     "agent_noNodeNeeded": "无需安装其他内容。",
-    "projectList_searchHint": "搜索名称、文件、类别、成员、备注",
+    "projectList_searchHint": "名称、文件、类别、标注者、备注",
     "projectList_matchClass": "类别：{names}",
     "projectList_matchFile": "{count, plural, =1{文件：{name}} other{{count} 个文件：{name} …}}",
     "projectList_matchActor": "参与者：{names}",
@@ -1369,5 +1369,8 @@
     "submit_withdraw": "撤回提交",
     "submit_current": "提交此项",
     "review_submitted": "已提交",
-    "review_submittedBy": "{name} 已提交"
+    "review_submittedBy": "{name} 已提交",
+    "labeling_export": "导出",
+    "projectTile_continue": "继续",
+    "activity_trendSoon": "记录满两天后会显示趋势线。"
 }

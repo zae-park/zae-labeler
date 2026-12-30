@@ -965,7 +965,7 @@
     "agent_withSkill": "Also install the labeling guide (skill)",
     "agent_afterAdd": "After adding, restart the app if needed — the status above turns to \"Connected\".",
     "agent_noNodeNeeded": "No other install needed.",
-    "projectList_searchHint": "Search names, files, classes, people, notes",
+    "projectList_searchHint": "Name, file, class, worker, note",
     "projectList_matchClass": "Class: {names}",
     "@projectList_matchClass": {
         "placeholders": {
@@ -2960,5 +2960,8 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "labeling_export": "Export",
+    "projectTile_continue": "Continue",
+    "activity_trendSoon": "The trend line appears after two days of records."
 }
