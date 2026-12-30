@@ -1372,5 +1372,20 @@
     "review_changedShort": "확인 뒤 바뀜",
     "projectTile_approved": "확인 {approved}",
     "projectTile_changed": "확인 뒤 바뀜 {count}",
-    "projectList_statApproved": "확인 ({percent}%)"
+    "projectList_statApproved": "확인 ({percent}%)",
+    "submit_action": "제출",
+    "submit_title": "검수에 제출",
+    "submit_hint": "검수자는 제출한 라벨만 봅니다. 제출한 뒤 고치면 다시 제출하세요.",
+    "submit_selectAll": "모두 선택",
+    "submit_button": "{count}개 제출",
+    "submit_none": "새로 제출할 라벨이 없습니다",
+    "submit_done": "{count}개를 제출했습니다",
+    "submit_failed": "제출하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
+    "submit_warning": "문제 있음",
+    "submit_resubmit": "제출 뒤 고침",
+    "submit_submitted": "제출됨",
+    "submit_withdraw": "제출 취소",
+    "submit_current": "이 항목 제출",
+    "review_submitted": "제출됨",
+    "review_submittedBy": "{name} 제출"
 }

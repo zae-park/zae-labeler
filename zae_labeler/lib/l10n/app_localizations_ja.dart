@@ -4777,4 +4777,55 @@ class AppLocalizationsJa extends AppLocalizations {
   String projectList_statApproved(int percent) {
     return '確認済み ($percent%)';
   }
+
+  @override
+  String get submit_action => '提出';
+
+  @override
+  String get submit_title => 'レビューに提出';
+
+  @override
+  String get submit_hint => 'レビュアーには提出したラベルだけが表示されます。提出後に直したら、もう一度提出してください。';
+
+  @override
+  String get submit_selectAll => 'すべて選択';
+
+  @override
+  String submit_button(int count) {
+    return '$count件を提出';
+  }
+
+  @override
+  String get submit_none => '新しく提出するラベルはありません';
+
+  @override
+  String submit_done(int count) {
+    return '$count件を提出しました';
+  }
+
+  @override
+  String get submit_failed => '提出できませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
+  String get submit_warning => '問題あり';
+
+  @override
+  String get submit_resubmit => '提出後に修正';
+
+  @override
+  String get submit_submitted => '提出済み';
+
+  @override
+  String get submit_withdraw => '提出を取り消す';
+
+  @override
+  String get submit_current => 'この項目を提出';
+
+  @override
+  String get review_submitted => '提出済み';
+
+  @override
+  String review_submittedBy(String name) {
+    return '$nameが提出';
+  }
 }

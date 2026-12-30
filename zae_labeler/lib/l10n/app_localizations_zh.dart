@@ -4680,4 +4680,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String projectList_statApproved(int percent) {
     return '已确认 ($percent%)';
   }
+
+  @override
+  String get submit_action => '提交';
+
+  @override
+  String get submit_title => '提交审核';
+
+  @override
+  String get submit_hint => '审核者只能看到你提交的标注。提交后再修改，需要重新提交。';
+
+  @override
+  String get submit_selectAll => '全选';
+
+  @override
+  String submit_button(int count) {
+    return '提交 $count 项';
+  }
+
+  @override
+  String get submit_none => '没有需要提交的新标注';
+
+  @override
+  String submit_done(int count) {
+    return '已提交 $count 项';
+  }
+
+  @override
+  String get submit_failed => '提交失败。请检查网络后重试。';
+
+  @override
+  String get submit_warning => '有问题';
+
+  @override
+  String get submit_resubmit => '提交后已修改';
+
+  @override
+  String get submit_submitted => '已提交';
+
+  @override
+  String get submit_withdraw => '撤回提交';
+
+  @override
+  String get submit_current => '提交此项';
+
+  @override
+  String get review_submitted => '已提交';
+
+  @override
+  String review_submittedBy(String name) {
+    return '$name 已提交';
+  }
 }

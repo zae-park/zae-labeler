@@ -2302,6 +2302,30 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String review_changedShort = keepWords(_i.review_changedShort);
   @override
+  late final String submit_action = keepWords(_i.submit_action);
+  @override
+  late final String submit_title = keepWords(_i.submit_title);
+  @override
+  late final String submit_hint = keepWords(_i.submit_hint);
+  @override
+  late final String submit_selectAll = keepWords(_i.submit_selectAll);
+  @override
+  late final String submit_none = keepWords(_i.submit_none);
+  @override
+  late final String submit_failed = keepWords(_i.submit_failed);
+  @override
+  late final String submit_warning = keepWords(_i.submit_warning);
+  @override
+  late final String submit_resubmit = keepWords(_i.submit_resubmit);
+  @override
+  late final String submit_submitted = keepWords(_i.submit_submitted);
+  @override
+  late final String submit_withdraw = keepWords(_i.submit_withdraw);
+  @override
+  late final String submit_current = keepWords(_i.submit_current);
+  @override
+  late final String review_submitted = keepWords(_i.review_submitted);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2723,6 +2747,12 @@ class KeepWordsLocalizations extends AppLocalizations {
   String projectTile_changed(int count) => keepWords(_i.projectTile_changed(count));
   @override
   String projectList_statApproved(int percent) => keepWords(_i.projectList_statApproved(percent));
+  @override
+  String submit_button(int count) => keepWords(_i.submit_button(count));
+  @override
+  String submit_done(int count) => keepWords(_i.submit_done(count));
+  @override
+  String review_submittedBy(String name) => keepWords(_i.review_submittedBy(name));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

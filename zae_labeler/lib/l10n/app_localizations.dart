@@ -8239,6 +8239,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'approved ({percent}%)'**
   String projectList_statApproved(int percent);
+
+  /// No description provided for @submit_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit_action;
+
+  /// No description provided for @submit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get submit_title;
+
+  /// No description provided for @submit_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewers only see what you submit. If you edit a label after submitting, submit it again.'**
+  String get submit_hint;
+
+  /// No description provided for @submit_selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get submit_selectAll;
+
+  /// No description provided for @submit_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit {count}'**
+  String submit_button(int count);
+
+  /// No description provided for @submit_none.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new to submit'**
+  String get submit_none;
+
+  /// No description provided for @submit_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted {count}'**
+  String submit_done(int count);
+
+  /// No description provided for @submit_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t submit. Check your connection and try again.'**
+  String get submit_failed;
+
+  /// No description provided for @submit_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Has problems'**
+  String get submit_warning;
+
+  /// No description provided for @submit_resubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited after submitting'**
+  String get submit_resubmit;
+
+  /// No description provided for @submit_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get submit_submitted;
+
+  /// No description provided for @submit_withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get submit_withdraw;
+
+  /// No description provided for @submit_current.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit this item'**
+  String get submit_current;
+
+  /// No description provided for @review_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get review_submitted;
+
+  /// No description provided for @review_submittedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by {name}'**
+  String review_submittedBy(String name);
 }
 
 class _AppLocalizationsDelegate

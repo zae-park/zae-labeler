@@ -130,6 +130,14 @@ abstract class SharedProjectsRemote implements CloudSyncRemote {
   /// 소유자·검수자: 불일치 기록을 지웁니다.
   Future<void> deleteDispute(String projectId, String itemId);
 
+  // ── 제출(작업자마다 자기 문서. 서로 덮어쓰지 않음) ──
+
+  /// uid → 항목 id → 낼 때의 라벨 지문
+  Future<Map<String, Map<String, String>>> getSubmissions(String projectId);
+
+  /// 내 제출 기록을 바꿉니다(값이 null이면 그 항목의 제출을 거둠).
+  Future<void> putMySubmissions(String projectId, Map<String, String?> changes);
+
   // ── 데이터 파일(소유자 Google Drive 폴더, data_drive.dart) ──
 
   /// 소유자: Drive 폴더·링크 공유·공유한 이메일·올린 파일(dataId → 크기)을 기록합니다. 준 값만 바꿉니다.

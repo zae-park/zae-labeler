@@ -1354,5 +1354,20 @@
     "review_changedShort": "確認後に変更",
     "projectTile_approved": "確認 {approved}",
     "projectTile_changed": "確認後に変更 {count}",
-    "projectList_statApproved": "確認済み ({percent}%)"
+    "projectList_statApproved": "確認済み ({percent}%)",
+    "submit_action": "提出",
+    "submit_title": "レビューに提出",
+    "submit_hint": "レビュアーには提出したラベルだけが表示されます。提出後に直したら、もう一度提出してください。",
+    "submit_selectAll": "すべて選択",
+    "submit_button": "{count}件を提出",
+    "submit_none": "新しく提出するラベルはありません",
+    "submit_done": "{count}件を提出しました",
+    "submit_failed": "提出できませんでした。接続を確認して、もう一度お試しください。",
+    "submit_warning": "問題あり",
+    "submit_resubmit": "提出後に修正",
+    "submit_submitted": "提出済み",
+    "submit_withdraw": "提出を取り消す",
+    "submit_current": "この項目を提出",
+    "review_submitted": "提出済み",
+    "review_submittedBy": "{name}が提出"
 }

@@ -12,7 +12,7 @@ import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 
 import '../../../../autolabel/autolabel.dart' show AskAiButton;
-import '../../../../cloud/cloud.dart' show canApproveProvider;
+import '../../../../cloud/cloud.dart' show SubmitButton, canApproveProvider;
 import '../../../../project/project.dart';
 import '../../../../review/review.dart';
 import '../../../../settings/settings.dart';
@@ -310,6 +310,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       actions: [
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
+        if (vm.totalCount > 0) SubmitButton(project: vm.project, itemId: vm.currentItemId, label: vm.currentLabel),
         if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId, label: vm.currentLabel),
         GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
         AskAiButton(project: vm.project),

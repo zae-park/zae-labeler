@@ -5002,4 +5002,57 @@ class AppLocalizationsEs extends AppLocalizations {
   String projectList_statApproved(int percent) {
     return 'aprobado ($percent%)';
   }
+
+  @override
+  String get submit_action => 'Enviar';
+
+  @override
+  String get submit_title => 'Enviar a revisión';
+
+  @override
+  String get submit_hint =>
+      'Los revisores solo ven lo que envías. Si editas una etiqueta después de enviarla, vuelve a enviarla.';
+
+  @override
+  String get submit_selectAll => 'Seleccionar todo';
+
+  @override
+  String submit_button(int count) {
+    return 'Enviar $count';
+  }
+
+  @override
+  String get submit_none => 'No hay nada nuevo que enviar';
+
+  @override
+  String submit_done(int count) {
+    return 'Enviados: $count';
+  }
+
+  @override
+  String get submit_failed =>
+      'No se pudo enviar. Revisa la conexión e inténtalo de nuevo.';
+
+  @override
+  String get submit_warning => 'Con problemas';
+
+  @override
+  String get submit_resubmit => 'Editado tras enviar';
+
+  @override
+  String get submit_submitted => 'Enviado';
+
+  @override
+  String get submit_withdraw => 'Retirar';
+
+  @override
+  String get submit_current => 'Enviar este elemento';
+
+  @override
+  String get review_submitted => 'Enviados';
+
+  @override
+  String review_submittedBy(String name) {
+    return 'Enviado por $name';
+  }
 }

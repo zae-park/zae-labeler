@@ -1354,5 +1354,20 @@
     "review_changedShort": "मंज़ूरी के बाद बदला",
     "projectTile_approved": "स्वीकृत {approved}",
     "projectTile_changed": "मंज़ूरी के बाद बदले {count}",
-    "projectList_statApproved": "स्वीकृत ({percent}%)"
+    "projectList_statApproved": "स्वीकृत ({percent}%)",
+    "submit_action": "जमा करें",
+    "submit_title": "समीक्षा के लिए जमा करें",
+    "submit_hint": "समीक्षक केवल वही देखते हैं जो आप जमा करते हैं। जमा करने के बाद लेबल बदलें तो फिर से जमा करें।",
+    "submit_selectAll": "सभी चुनें",
+    "submit_button": "{count} जमा करें",
+    "submit_none": "जमा करने के लिए कुछ नया नहीं है",
+    "submit_done": "{count} जमा किए",
+    "submit_failed": "जमा नहीं हो सका। कनेक्शन जाँचें और फिर से कोशिश करें।",
+    "submit_warning": "समस्या है",
+    "submit_resubmit": "जमा करने के बाद बदला",
+    "submit_submitted": "जमा किया",
+    "submit_withdraw": "वापस लें",
+    "submit_current": "यह आइटम जमा करें",
+    "review_submitted": "जमा किए गए",
+    "review_submittedBy": "{name} ने जमा किया"
 }
