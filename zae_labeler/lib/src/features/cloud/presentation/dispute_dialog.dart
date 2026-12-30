@@ -9,7 +9,10 @@ import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 
+import '../../../core/models/data/data_info.dart';
 import '../../../core/models/label/label_model.dart';
+import '../../label/label.dart' show LabelPreview, LabelThumbnail, isImageData;
+import '../application/cloud_sync_engine.dart';
 import '../../../core/models/project/project_model.dart';
 import '../application/collab_providers.dart';
 import '../application/dispute_service.dart';
@@ -36,6 +39,16 @@ String disputeSummary(AppLocalizations l, Map<String, dynamic> entry) {
   }
   return l.dispute_noPreview;
 }
+
+/// 그림 위에 표시를 그리는 모드(겹쳐 비교할 수 있음)
+bool _isSpatial(LabelingMode m) => switch (m) {
+  LabelingMode.boundingBox || LabelingMode.polygon || LabelingMode.keypoint => true,
+  LabelingMode.singleClassSegmentation || LabelingMode.multiClassSegmentation => true,
+  _ => false,
+};
+
+/// 후보마다 쓰는 비교 색(클래스 색과 헷갈리지 않게 뚜렷한 색)
+const disputeCandidateColors = [Color(0xFF1E88E5), Color(0xFFF4511E), Color(0xFF8E24AA), Color(0xFF00897B), Color(0xFFFDD835)];
 
 /// 불일치를 보여 주고, 확정하면 true. [current]는 이 기기의 지금 값(동기화 엔트리), [save]는 열린 라벨링 화면에 저장할 때.
 Future<bool> showDisputeDialog(
@@ -65,6 +78,9 @@ class _DisputeDialog extends ConsumerStatefulWidget {
 class _DisputeDialogState extends ConsumerState<_DisputeDialog> {
   final _note = TextEditingController();
   bool _busy = false;
+
+  /// 겹쳐 보기에서 끈 후보(uid, 지금 값은 '')
+  final _hidden = <String>{};
 
   @override
   void dispose() {
@@ -104,7 +120,34 @@ class _DisputeDialogState extends ConsumerState<_DisputeDialog> {
     final cur = widget.current;
     final curChosen = cur == null ? null : DisputeService.chosenFor(d, cur);
 
-    Widget candidate({required Key key, required String who, required String when, required Map<String, dynamic> entry, required bool isCurrent}) => Card(
+    // 이미지 항목이면 그림으로 보여 줍니다. 그림 위 표시(상자·다각형·점·칠한 칸)는 사람마다 다른 색으로 겹쳐 비교.
+    final project = widget.project;
+    final DataInfo? info = project.mode == LabelingMode.crossClassification
+        ? null
+        : project.dataInfos.where((x) => x.id == d.itemId && isImageData(x)).firstOrNull;
+    final spatial = info != null && _isSpatial(project.mode);
+    final showCurrent = cur != null && d.open && curChosen == LabelDispute.custom;
+    final people = [
+      for (final e in d.ordered) (id: e.key, name: disputeMemberName(l, names, me, e.key), entry: e.value),
+      if (showCurrent) (id: '', name: l.dispute_current, entry: cur),
+    ];
+    final colorOf = {for (final (i, p) in people.indexed) p.id: disputeCandidateColors[i % disputeCandidateColors.length]};
+    LabelModel? modelOf(Map<String, dynamic> e) {
+      try {
+        return CloudSyncEngine.modelOf(e, project.mode);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    Widget candidate({
+      required Key key,
+      required String id,
+      required String who,
+      required String when,
+      required Map<String, dynamic> entry,
+      required bool isCurrent,
+    }) => Card(
       key: key,
       margin: const EdgeInsets.only(bottom: 8),
       color: isCurrent ? cs.secondaryContainer : null,
@@ -112,11 +155,27 @@ class _DisputeDialogState extends ConsumerState<_DisputeDialog> {
         padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
         child: Row(
           children: [
+            if (spatial) ...[
+              LabelThumbnail(key: ValueKey('dispute-thumb-$id'), info: info, label: modelOf(entry), classes: project.classes, size: 64),
+              const SizedBox(width: 12),
+            ],
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(who, style: theme.textTheme.titleSmall),
+                  Row(
+                    children: [
+                      if (spatial) ...[
+                        Container(
+                          width: 10,
+                          height: 10,
+                          decoration: BoxDecoration(color: colorOf[id], shape: BoxShape.circle),
+                        ),
+                        const SizedBox(width: 6),
+                      ],
+                      Flexible(child: Text(who, style: theme.textTheme.titleSmall)),
+                    ],
+                  ),
                   const SizedBox(height: 2),
                   Text(disputeSummary(l, entry), style: theme.textTheme.bodyMedium, maxLines: 3, overflow: TextOverflow.ellipsis),
                   if (when.isNotEmpty) Text(when, style: muted),
@@ -163,16 +222,60 @@ class _DisputeDialogState extends ConsumerState<_DisputeDialog> {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Text(l.dispute_intro, style: muted),
                 ),
+              if (info != null) ...[
+                if (spatial) ...[
+                  Text(l.dispute_compare, style: theme.textTheme.titleSmall),
+                  const SizedBox(height: 2),
+                  Text(l.dispute_compareHint, style: muted),
+                  const SizedBox(height: 8),
+                ],
+                LayoutBuilder(
+                  builder: (context, c) => Center(
+                    child: LabelPreview(
+                      key: const Key('dispute-compare'),
+                      info: info,
+                      classes: project.classes,
+                      size: c.maxWidth.clamp(0, spatial ? 360 : 200).toDouble(),
+                      overlays: [
+                        if (spatial)
+                          for (final p in people)
+                            if (!_hidden.contains(p.id))
+                              if (modelOf(p.entry) case final m?) (m, colorOf[p.id]!),
+                      ],
+                    ),
+                  ),
+                ),
+                if (spatial)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 8),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        for (final p in people)
+                          FilterChip(
+                            key: ValueKey('dispute-toggle-${p.id}'),
+                            avatar: CircleAvatar(backgroundColor: colorOf[p.id], radius: 6),
+                            label: Text(p.name),
+                            selected: !_hidden.contains(p.id),
+                            showCheckmark: false,
+                            onSelected: (on) => setState(() => on ? _hidden.remove(p.id) : _hidden.add(p.id)),
+                          ),
+                      ],
+                    ),
+                  ),
+                const SizedBox(height: 12),
+              ],
               for (final e in d.ordered)
                 candidate(
                   key: ValueKey('dispute-candidate-${e.key}'),
+                  id: e.key,
                   who: disputeMemberName(l, names, me, e.key),
                   when: timeOf(e.value),
                   entry: e.value,
                   isCurrent: false,
                 ),
-              if (cur != null && d.open && curChosen == LabelDispute.custom)
-                candidate(key: const ValueKey('dispute-current'), who: l.dispute_current, when: '', entry: cur, isCurrent: true),
+              if (showCurrent) candidate(key: const ValueKey('dispute-current'), id: '', who: l.dispute_current, when: '', entry: cur, isCurrent: true),
               if (canResolve) ...[
                 const SizedBox(height: 4),
                 TextField(

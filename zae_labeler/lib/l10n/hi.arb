@@ -1382,5 +1382,7 @@
     "review_previewEmpty": "किसी आइटम को चुनें, वह यहाँ बड़ा दिखेगा",
     "review_openInLabeling": "लेबलिंग में खोलें",
     "review_noPreview": "इस आइटम में चित्र नहीं है। डेटा देखने के लिए इसे लेबलिंग में खोलें।",
-    "review_position": "{total} में से {index}"
+    "review_position": "{total} में से {index}",
+    "dispute_compare": "एक साथ देखें",
+    "dispute_compareHint": "हर व्यक्ति अलग रंग में। दिखाने या छिपाने के लिए नाम पर टैप करें।"
 }

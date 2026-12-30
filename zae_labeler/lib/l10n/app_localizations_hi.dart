@@ -5057,4 +5057,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String review_position(int index, int total) {
     return '$total में से $index';
   }
+
+  @override
+  String get dispute_compare => 'एक साथ देखें';
+
+  @override
+  String get dispute_compareHint =>
+      'हर व्यक्ति अलग रंग में। दिखाने या छिपाने के लिए नाम पर टैप करें।';
 }

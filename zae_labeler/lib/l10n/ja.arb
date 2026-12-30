@@ -1382,5 +1382,7 @@
     "review_previewEmpty": "項目を選ぶとここに大きく表示されます",
     "review_openInLabeling": "ラベリング画面で開く",
     "review_noPreview": "画像のない項目です。ラベリング画面でデータを確認してください。",
-    "review_position": "{index} / {total}"
+    "review_position": "{index} / {total}",
+    "dispute_compare": "重ねて表示",
+    "dispute_compareHint": "人ごとに色を変えて重ねています。名前をタップで表示を切り替え。"
 }

@@ -4873,4 +4873,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String review_position(int index, int total) {
     return '$index / $total';
   }
+
+  @override
+  String get dispute_compare => '重ねて表示';
+
+  @override
+  String get dispute_compareHint => '人ごとに色を変えて重ねています。名前をタップで表示を切り替え。';
 }

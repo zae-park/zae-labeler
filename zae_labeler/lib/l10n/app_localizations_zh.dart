@@ -4776,4 +4776,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String review_position(int index, int total) {
     return '第 $index / $total 项';
   }
+
+  @override
+  String get dispute_compare => '叠加对比';
+
+  @override
+  String get dispute_compareHint => '每个人用不同颜色叠加。点按名字可显示或隐藏。';
 }

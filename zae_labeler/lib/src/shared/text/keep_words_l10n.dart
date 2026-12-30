@@ -2346,6 +2346,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String review_noPreview = keepWords(_i.review_noPreview);
   @override
+  late final String dispute_compare = keepWords(_i.dispute_compare);
+  @override
+  late final String dispute_compareHint = keepWords(_i.dispute_compareHint);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

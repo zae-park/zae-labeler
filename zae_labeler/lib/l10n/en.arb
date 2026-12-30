@@ -2997,5 +2997,7 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "dispute_compare": "Overlay",
+    "dispute_compareHint": "Each person in a different color. Tap a name to show or hide."
 }
