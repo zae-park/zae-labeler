@@ -28,6 +28,9 @@ class ReviewItemTile extends ConsumerWidget {
   /// 좌우로 밀어 확인/수정 필요(터치)
   final bool swipeActions;
 
+  /// 지금 라벨 그대로 검수에 낸 사람(uid). 공동 작업에서만.
+  final String? submittedBy;
+
   const ReviewItemTile({
     super.key,
     required this.item,
@@ -37,6 +40,7 @@ class ReviewItemTile extends ConsumerWidget {
     required this.onNeedsFix,
     this.highlighted = false,
     this.swipeActions = false,
+    this.submittedBy,
   });
 
   /// 썸네일로 보여 줄 데이터(이미지 항목만). 교차 분류처럼 짝을 이룬 항목은 번호만.
@@ -104,6 +108,25 @@ class ReviewItemTile extends ConsumerWidget {
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(color: theme.colorScheme.error),
+            ),
+          if (submittedBy case final who? when mark?.status != ReviewStatus.approved)
+            Row(
+              key: ValueKey('review-submitted-${item.id}'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.outbox_rounded, size: 14, color: theme.colorScheme.primary),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    l.review_submittedBy(
+                      disputeMemberName(l, ref.watch(sharedMetaProvider(project.id))?.names ?? const {}, ref.watch(currentUidProvider), who),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: theme.colorScheme.primary),
+                  ),
+                ),
+              ],
             ),
           if (item.changedSinceApproval)
             Row(

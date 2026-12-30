@@ -208,6 +208,9 @@ enum ReviewFilter {
 
   /// 공동 작업에서 의견이 갈려 검수 대기 중인 항목
   disputed,
+
+  /// 공동 작업에서 작업자가 낸 그대로이고 아직 확인하지 않은 항목(검수 대기열)
+  submitted,
 }
 
 /// 검수 목록 거르기. [classFilter]가 있으면 그 클래스가 쓰인 항목만. [disputed]: 검수 대기 중인 항목 id.
@@ -218,6 +221,7 @@ List<ReviewItem> filterReviewItems(
   String? classFilter,
   String query = '',
   Set<String> disputed = const {},
+  Set<String> submitted = const {},
 }) {
   final q = query.trim().toLowerCase();
   return [
@@ -236,6 +240,7 @@ List<ReviewItem> filterReviewItems(
             ReviewFilter.aiSuggested => it.mark?.status == ReviewStatus.aiSuggested,
             ReviewFilter.aiEdited => it.aiDraft?.edited ?? false,
             ReviewFilter.disputed => disputed.contains(it.id),
+            ReviewFilter.submitted => submitted.contains(it.id) && it.mark?.status != ReviewStatus.approved,
           } &&
           (classFilter == null || it.classes.contains(classFilter)) &&
           (q.isEmpty || it.name.toLowerCase().contains(q)))

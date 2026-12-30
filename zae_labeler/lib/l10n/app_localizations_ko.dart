@@ -4754,4 +4754,55 @@ class AppLocalizationsKo extends AppLocalizations {
   String projectList_statApproved(int percent) {
     return '확인 ($percent%)';
   }
+
+  @override
+  String get submit_action => '제출';
+
+  @override
+  String get submit_title => '검수에 제출';
+
+  @override
+  String get submit_hint => '검수자는 제출한 라벨만 봅니다. 제출한 뒤 고치면 다시 제출하세요.';
+
+  @override
+  String get submit_selectAll => '모두 선택';
+
+  @override
+  String submit_button(int count) {
+    return '$count개 제출';
+  }
+
+  @override
+  String get submit_none => '새로 제출할 라벨이 없습니다';
+
+  @override
+  String submit_done(int count) {
+    return '$count개를 제출했습니다';
+  }
+
+  @override
+  String get submit_failed => '제출하지 못했습니다. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get submit_warning => '문제 있음';
+
+  @override
+  String get submit_resubmit => '제출 뒤 고침';
+
+  @override
+  String get submit_submitted => '제출됨';
+
+  @override
+  String get submit_withdraw => '제출 취소';
+
+  @override
+  String get submit_current => '이 항목 제출';
+
+  @override
+  String get review_submitted => '제출됨';
+
+  @override
+  String review_submittedBy(String name) {
+    return '$name 제출';
+  }
 }

@@ -4957,4 +4957,57 @@ class AppLocalizationsHi extends AppLocalizations {
   String projectList_statApproved(int percent) {
     return 'स्वीकृत ($percent%)';
   }
+
+  @override
+  String get submit_action => 'जमा करें';
+
+  @override
+  String get submit_title => 'समीक्षा के लिए जमा करें';
+
+  @override
+  String get submit_hint =>
+      'समीक्षक केवल वही देखते हैं जो आप जमा करते हैं। जमा करने के बाद लेबल बदलें तो फिर से जमा करें।';
+
+  @override
+  String get submit_selectAll => 'सभी चुनें';
+
+  @override
+  String submit_button(int count) {
+    return '$count जमा करें';
+  }
+
+  @override
+  String get submit_none => 'जमा करने के लिए कुछ नया नहीं है';
+
+  @override
+  String submit_done(int count) {
+    return '$count जमा किए';
+  }
+
+  @override
+  String get submit_failed =>
+      'जमा नहीं हो सका। कनेक्शन जाँचें और फिर से कोशिश करें।';
+
+  @override
+  String get submit_warning => 'समस्या है';
+
+  @override
+  String get submit_resubmit => 'जमा करने के बाद बदला';
+
+  @override
+  String get submit_submitted => 'जमा किया';
+
+  @override
+  String get submit_withdraw => 'वापस लें';
+
+  @override
+  String get submit_current => 'यह आइटम जमा करें';
+
+  @override
+  String get review_submitted => 'जमा किए गए';
+
+  @override
+  String review_submittedBy(String name) {
+    return '$name ने जमा किया';
+  }
 }

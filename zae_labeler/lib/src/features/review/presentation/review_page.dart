@@ -1,4 +1,6 @@
 // lib/src/features/review/presentation/review_page.dart
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,6 +44,13 @@ class ReviewPage extends ConsumerStatefulWidget {
 class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProviderStateMixin {
   StatusFilter _status = StatusFilter.all;
   ReviewFilter _review = ReviewFilter.all;
+
+  /// 검수 필터를 직접 바꿨는지(안 바꿨으면 제출된 항목이 있을 때 "제출됨"으로 엽니다)
+  bool _reviewTouched = false;
+
+  /// 지금 라벨 그대로 제출된 항목 → 낸 사람(통계·제출 기록이 바뀔 때만 다시 셈)
+  Map<String, String> _submitted = const {};
+  (ProjectStats, ProjectSubmissions)? _submittedOf;
   String? _class;
   String _query = '';
   final _search = TextEditingController();
@@ -64,6 +73,11 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     super.initState();
     // 지문 없이 남은 예전 확인에 지금 라벨의 지문을 채웁니다(확인할 수 있는 사람만, 한 번).
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 공동 작업: 최근 제출 기록을 받습니다(읽기 1번 × 멤버 수).
+      if (ref.read(sharedMetaProvider(_id)) != null) {
+        final remote = ref.read(sharedRemoteProvider);
+        if (remote != null) unawaited(ref.read(submissionServiceProvider).refresh(remote, _id));
+      }
       if (!mounted || !ref.read(canApproveProvider(_id))) return;
       final n = await ref.read(projectListProvider.notifier).fillApprovalFingerprints(_id);
       if (n > 0 && mounted) ref.invalidate(projectSummaryProvider(_id));
@@ -147,6 +161,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   void _clearFilters() => setState(() {
     _status = StatusFilter.all;
     _review = ReviewFilter.all;
+    _reviewTouched = true;
     _class = null;
     _query = '';
     _search.clear();
@@ -260,7 +275,34 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   Widget _body(BuildContext context, Project project, ProjectStats stats) {
     final disputes = ref.watch(openDisputesProvider(project.id));
     if (_review == ReviewFilter.disputed && disputes.isEmpty) _review = ReviewFilter.all;
-    final shown = filterReviewItems(stats.items, status: _status, review: _review, classFilter: _class, query: _query, disputed: disputes.keys.toSet());
+    final subs = ref.watch(projectSubmissionsProvider(project.id));
+    if (_submittedOf?.$1 != stats || _submittedOf?.$2 != subs) {
+      _submittedOf = (stats, subs);
+      _submitted = subs.isEmpty
+          ? const {}
+          : {
+              for (final i in stats.items)
+                if (subs.submitterOf(i.id, i.label) case final who?) i.id: who,
+            };
+    }
+    final waiting = {
+      for (final i in stats.items)
+        if (_submitted.containsKey(i.id) && i.mark?.status != ReviewStatus.approved) i.id,
+    };
+    if (_review == ReviewFilter.submitted && _submitted.isEmpty) _review = ReviewFilter.all;
+    // 검수자가 처음 열면 작업자가 낸 것부터
+    if (!_reviewTouched && _review == ReviewFilter.all && waiting.isNotEmpty && ref.watch(canApproveProvider(project.id))) {
+      _review = ReviewFilter.submitted;
+    }
+    final shown = filterReviewItems(
+      stats.items,
+      status: _status,
+      review: _review,
+      classFilter: _class,
+      query: _query,
+      disputed: disputes.keys.toSet(),
+      submitted: _submitted.keys.toSet(),
+    );
     _shown = shown;
     final touch = isTouchPlatform(context);
 
@@ -281,7 +323,10 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
             ReviewOverview(
               stats: stats,
               onStatus: (s) => pick(() => _status = _status == s ? StatusFilter.all : s),
-              onReview: (r) => pick(() => _review = _review == r ? ReviewFilter.all : r),
+              onReview: (r) => pick(() {
+                _reviewTouched = true;
+                _review = _review == r ? ReviewFilter.all : r;
+              }),
               status: _status,
               review: _review,
               disputed: disputes.length,
@@ -325,6 +370,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                 key: _rowKeys.putIfAbsent(item.id, () => GlobalKey(debugLabel: 'review-row')),
                 item: item,
                 project: project,
+                submittedBy: _submitted[item.id],
                 highlighted: !touch && item.id == _cursor,
                 swipeActions: touch || phone,
                 onOpen: () => _open(project, item),
@@ -474,8 +520,12 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                 ReviewFilter.aiSuggested: l.review_aiSuggested,
                 if (stats.aiEditedAll > 0) ReviewFilter.aiEdited: l.review_aiEdited,
                 if (ref.watch(openDisputesProvider(_id)).isNotEmpty) ReviewFilter.disputed: l.review_disputed,
+                if (_submitted.isNotEmpty) ReviewFilter.submitted: l.review_submitted,
               },
-              onChanged: (v) => setState(() => _review = v),
+              onChanged: (v) => setState(() {
+                _reviewTouched = true;
+                _review = v;
+              }),
             ),
             MenuChip<String?>(
               key: const Key('filter-class'),

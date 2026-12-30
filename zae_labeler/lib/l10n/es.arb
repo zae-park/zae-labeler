@@ -1354,5 +1354,20 @@
     "review_changedShort": "Cambió tras aprobar",
     "projectTile_approved": "Aprobados {approved}",
     "projectTile_changed": "{count} cambiados tras aprobar",
-    "projectList_statApproved": "aprobado ({percent}%)"
+    "projectList_statApproved": "aprobado ({percent}%)",
+    "submit_action": "Enviar",
+    "submit_title": "Enviar a revisión",
+    "submit_hint": "Los revisores solo ven lo que envías. Si editas una etiqueta después de enviarla, vuelve a enviarla.",
+    "submit_selectAll": "Seleccionar todo",
+    "submit_button": "Enviar {count}",
+    "submit_none": "No hay nada nuevo que enviar",
+    "submit_done": "Enviados: {count}",
+    "submit_failed": "No se pudo enviar. Revisa la conexión e inténtalo de nuevo.",
+    "submit_warning": "Con problemas",
+    "submit_resubmit": "Editado tras enviar",
+    "submit_submitted": "Enviado",
+    "submit_withdraw": "Retirar",
+    "submit_current": "Enviar este elemento",
+    "review_submitted": "Enviados",
+    "review_submittedBy": "Enviado por {name}"
 }

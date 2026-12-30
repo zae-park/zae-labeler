@@ -2924,5 +2924,41 @@
                 "type": "int"
             }
         }
+    },
+    "submit_action": "Submit",
+    "submit_title": "Submit for review",
+    "submit_hint": "Reviewers only see what you submit. If you edit a label after submitting, submit it again.",
+    "submit_selectAll": "Select all",
+    "submit_button": "Submit {count}",
+    "@submit_button": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "submit_none": "Nothing new to submit",
+    "submit_done": "Submitted {count}",
+    "@submit_done": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "submit_failed": "Couldn't submit. Check your connection and try again.",
+    "submit_warning": "Has problems",
+    "submit_resubmit": "Edited after submitting",
+    "submit_submitted": "Submitted",
+    "submit_withdraw": "Withdraw",
+    "submit_current": "Submit this item",
+    "review_submitted": "Submitted",
+    "review_submittedBy": "Submitted by {name}",
+    "@review_submittedBy": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
     }
 }

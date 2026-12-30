@@ -4953,4 +4953,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String projectList_statApproved(int percent) {
     return 'approved ($percent%)';
   }
+
+  @override
+  String get submit_action => 'Submit';
+
+  @override
+  String get submit_title => 'Submit for review';
+
+  @override
+  String get submit_hint =>
+      'Reviewers only see what you submit. If you edit a label after submitting, submit it again.';
+
+  @override
+  String get submit_selectAll => 'Select all';
+
+  @override
+  String submit_button(int count) {
+    return 'Submit $count';
+  }
+
+  @override
+  String get submit_none => 'Nothing new to submit';
+
+  @override
+  String submit_done(int count) {
+    return 'Submitted $count';
+  }
+
+  @override
+  String get submit_failed =>
+      'Couldn\'t submit. Check your connection and try again.';
+
+  @override
+  String get submit_warning => 'Has problems';
+
+  @override
+  String get submit_resubmit => 'Edited after submitting';
+
+  @override
+  String get submit_submitted => 'Submitted';
+
+  @override
+  String get submit_withdraw => 'Withdraw';
+
+  @override
+  String get submit_current => 'Submit this item';
+
+  @override
+  String get review_submitted => 'Submitted';
+
+  @override
+  String review_submittedBy(String name) {
+    return 'Submitted by $name';
+  }
 }
