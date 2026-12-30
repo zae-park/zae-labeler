@@ -1762,8 +1762,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_noNodeNeeded => 'No other install needed.';
 
   @override
-  String get projectList_searchHint =>
-      'Search names, files, classes, people, notes';
+  String get projectList_searchHint => 'Name, file, class, worker, note';
 
   @override
   String projectList_matchClass(String names) {
@@ -5006,4 +5005,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String review_submittedBy(String name) {
     return 'Submitted by $name';
   }
+
+  @override
+  String get labeling_export => 'Export';
+
+  @override
+  String get projectTile_continue => 'Continue';
+
+  @override
+  String get activity_trendSoon =>
+      'The trend line appears after two days of records.';
 }

@@ -498,7 +498,7 @@
     "agent_withSkill": "लेबलिंग गाइड (स्किल) भी इंस्टॉल करें",
     "agent_afterAdd": "जोड़ने के बाद ज़रूरत हो तो ऐप फिर से शुरू करें — ऊपर की स्थिति \"जुड़ा है\" हो जाएगी।",
     "agent_noNodeNeeded": "और कुछ इंस्टॉल करने की ज़रूरत नहीं।",
-    "projectList_searchHint": "नाम, फ़ाइल, क्लास, लोग, नोट खोजें",
+    "projectList_searchHint": "नाम, फ़ाइल, क्लास, कार्यकर्ता, नोट",
     "projectList_matchClass": "क्लास: {names}",
     "projectList_matchFile": "{count, plural, =1{फ़ाइल: {name}} other{{count} फ़ाइलें: {name} …}}",
     "projectList_matchActor": "{names} ने काम किया",
@@ -1369,5 +1369,8 @@
     "submit_withdraw": "वापस लें",
     "submit_current": "यह आइटम जमा करें",
     "review_submitted": "जमा किए गए",
-    "review_submittedBy": "{name} ने जमा किया"
+    "review_submittedBy": "{name} ने जमा किया",
+    "labeling_export": "निर्यात",
+    "projectTile_continue": "जारी रखें",
+    "activity_trendSoon": "दो दिन का रिकॉर्ड होने पर रुझान रेखा दिखेगी।"
 }

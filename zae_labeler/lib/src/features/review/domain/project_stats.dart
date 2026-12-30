@@ -99,8 +99,11 @@ class ProjectStats {
 
   int get total => items.length;
 
-  /// 아무 표시가 없는 항목(AI 제안은 따로 셈)
-  int get unreviewed => total - approved - needsFix - aiSuggested;
+  /// 라벨이 있는데 아무 표시가 없는 항목(AI 제안은 따로, 라벨 없는 항목은 검수할 것이 없어 뺌)
+  int get unreviewed => items.where((i) => i.status != LabelStatus.incomplete && i.mark == null).length;
+
+  /// 확인할 수 있는 항목인지: 라벨이 있어야 확인합니다(이미 확인한 것은 해제할 수 있게 둠).
+  static bool canBeApproved(ReviewItem i) => i.status != LabelStatus.incomplete || i.mark?.status == ReviewStatus.approved;
 
   /// 사람이 아직 확인하지 않은 라벨(표시 없음 또는 AI 제안). "보이는 항목 확인"의 대상입니다.
   static bool awaitsApproval(ReviewItem i) => i.status != LabelStatus.incomplete && (i.mark == null || i.mark!.status == ReviewStatus.aiSuggested);
@@ -234,7 +237,7 @@ List<ReviewItem> filterReviewItems(
           } &&
           switch (review) {
             ReviewFilter.all => true,
-            ReviewFilter.unreviewed => it.mark == null,
+            ReviewFilter.unreviewed => it.status != LabelStatus.incomplete && it.mark == null,
             ReviewFilter.approved => it.mark?.status == ReviewStatus.approved,
             ReviewFilter.needsFix => it.mark?.status == ReviewStatus.needsFix,
             ReviewFilter.aiSuggested => it.mark?.status == ReviewStatus.aiSuggested,

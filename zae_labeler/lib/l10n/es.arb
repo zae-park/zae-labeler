@@ -498,7 +498,7 @@
     "agent_withSkill": "Instalar también la guía de etiquetado (skill)",
     "agent_afterAdd": "Tras añadirlo, reinicia la app si hace falta: el estado de arriba cambiará a «Conectado».",
     "agent_noNodeNeeded": "No hace falta instalar nada más.",
-    "projectList_searchHint": "Busca nombres, archivos, clases, personas, notas",
+    "projectList_searchHint": "Nombre, archivo, clase, autor, nota",
     "projectList_matchClass": "Clase: {names}",
     "projectList_matchFile": "{count, plural, =1{Archivo: {name}} other{{count} archivos: {name} …}}",
     "projectList_matchActor": "Trabajado por {names}",
@@ -1369,5 +1369,8 @@
     "submit_withdraw": "Retirar",
     "submit_current": "Enviar este elemento",
     "review_submitted": "Enviados",
-    "review_submittedBy": "Enviado por {name}"
+    "review_submittedBy": "Enviado por {name}",
+    "labeling_export": "Exportar",
+    "projectTile_continue": "Continuar",
+    "activity_trendSoon": "La línea de tendencia aparece tras dos días de registros."
 }

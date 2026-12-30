@@ -475,7 +475,8 @@ void main() {
         SingleClassificationLabelModel(dataId: 'd1', label: 'dog', labeledAt: _t),
       ]);
       expect(stats.aiSuggested, 1);
-      expect(stats.unreviewed, 1);
+      // 미검수는 라벨이 있는 것만(라벨 없는 d2는 검수할 것이 없음)
+      expect(stats.unreviewed, 0);
       // AI 제안은 아직 사람이 확인하지 않은 라벨
       expect(stats.labeledUnreviewed, 1);
       expect(filterReviewItems(stats.items, review: ReviewFilter.aiSuggested).single.id, 'd0');

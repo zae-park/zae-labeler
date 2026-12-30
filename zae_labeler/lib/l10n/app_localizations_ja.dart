@@ -1702,7 +1702,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agent_noNodeNeeded => '他にインストールは不要です。';
 
   @override
-  String get projectList_searchHint => '名前・ファイル・クラス・作業者・メモで検索';
+  String get projectList_searchHint => '名前・ファイル・クラス・作業者・メモ';
 
   @override
   String projectList_matchClass(String names) {
@@ -4828,4 +4828,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String review_submittedBy(String name) {
     return '$nameが提出';
   }
+
+  @override
+  String get labeling_export => '書き出し';
+
+  @override
+  String get projectTile_continue => '続ける';
+
+  @override
+  String get activity_trendSoon => '2日以上記録されると推移の線が表示されます。';
 }

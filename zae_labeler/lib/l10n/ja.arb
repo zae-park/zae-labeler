@@ -498,7 +498,7 @@
     "agent_withSkill": "ラベリングガイド（スキル）も入れる",
     "agent_afterAdd": "追加したら必要に応じてアプリを再起動してください。上の状態が「接続しました」に変わります。",
     "agent_noNodeNeeded": "他にインストールは不要です。",
-    "projectList_searchHint": "名前・ファイル・クラス・作業者・メモで検索",
+    "projectList_searchHint": "名前・ファイル・クラス・作業者・メモ",
     "projectList_matchClass": "クラス: {names}",
     "projectList_matchFile": "{count, plural, other{ファイル: {name}（{count}件）}}",
     "projectList_matchActor": "作業者: {names}",
@@ -1369,5 +1369,8 @@
     "submit_withdraw": "提出を取り消す",
     "submit_current": "この項目を提出",
     "review_submitted": "提出済み",
-    "review_submittedBy": "{name}が提出"
+    "review_submittedBy": "{name}が提出",
+    "labeling_export": "書き出し",
+    "projectTile_continue": "続ける",
+    "activity_trendSoon": "2日以上記録されると推移の線が表示されます。"
 }

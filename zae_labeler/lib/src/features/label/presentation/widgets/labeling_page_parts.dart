@@ -144,7 +144,8 @@ class LabelingTaskHeader extends StatelessWidget {
                       ),
                   ],
                 ),
-                maxLines: 1,
+                // 설명이 잘리지 않게 두 줄까지
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
             ),

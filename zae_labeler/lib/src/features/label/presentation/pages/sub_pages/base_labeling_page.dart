@@ -1,4 +1,6 @@
 // lib/src/features/label/presentation/pages/sub_pages/base_labeling_page.dart
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -147,13 +149,16 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                   bottom: compact ? 14 : 24,
                   child: IgnorePointer(
                     child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(999)),
-                        child: Text(
-                          isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
-                          key: const Key('viewer-input-hint'),
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white),
+                      // 몇 초 보여 준 뒤 사라집니다(계속 그림을 가리지 않게)
+                      child: _FadingHint(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(999)),
+                          child: Text(
+                            isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
+                            key: const Key('viewer-input-hint'),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white),
+                          ),
                         ),
                       ),
                     ),
@@ -286,6 +291,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final position = vm.totalCount == 0 ? '0 / 0' : '${vm.currentIndex + 1} / ${vm.totalCount}';
+    final labeledActions = MediaQuery.sizeOf(context).width >= 1100;
     return AppBar(
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -307,16 +313,25 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
             ),
         ],
       ),
+      // 넓은 화면은 자주 쓰는 버튼(검수·AI에게 묻기·내보내기)에 이름을 함께 씁니다.
       actions: [
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
-        if (vm.totalCount > 0) SubmitButton(project: vm.project, itemId: vm.currentItemId, label: vm.currentLabel),
-        if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId, label: vm.currentLabel),
+        if (vm.totalCount > 0) SubmitButton(project: vm.project, itemId: vm.currentItemId, label: vm.currentLabel, showLabel: labeledActions),
+        if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId, label: vm.currentLabel, showLabel: labeledActions),
+        AskAiButton(project: vm.project, showLabel: labeledActions),
+        if (labeledActions)
+          TextButton.icon(
+            key: const Key('labeling-export'),
+            icon: const Icon(Icons.file_download_outlined, size: 20),
+            label: Text(loc.labeling_export),
+            onPressed: () => showExportDialog(context, vm.project),
+          )
+        else
+          IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
         GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
-        AskAiButton(project: vm.project),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
           IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
-        IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
         const SizedBox(width: 4),
       ],
     );
@@ -608,4 +623,35 @@ class _CurrentStatus extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 화면에 처음 보일 때 몇 초 보였다가 서서히 사라지는 안내.
+class _FadingHint extends StatefulWidget {
+  final Widget child;
+  const _FadingHint({required this.child});
+
+  @override
+  State<_FadingHint> createState() => _FadingHintState();
+}
+
+class _FadingHintState extends State<_FadingHint> {
+  bool _visible = true;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => _visible = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedOpacity(opacity: _visible ? 1 : 0, duration: const Duration(milliseconds: 400), child: widget.child);
 }

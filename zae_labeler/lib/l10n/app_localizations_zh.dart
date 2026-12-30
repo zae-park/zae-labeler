@@ -1676,7 +1676,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_noNodeNeeded => '无需安装其他内容。';
 
   @override
-  String get projectList_searchHint => '搜索名称、文件、类别、成员、备注';
+  String get projectList_searchHint => '名称、文件、类别、标注者、备注';
 
   @override
   String projectList_matchClass(String names) {
@@ -4731,4 +4731,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String review_submittedBy(String name) {
     return '$name 已提交';
   }
+
+  @override
+  String get labeling_export => '导出';
+
+  @override
+  String get projectTile_continue => '继续';
+
+  @override
+  String get activity_trendSoon => '记录满两天后会显示趋势线。';
 }

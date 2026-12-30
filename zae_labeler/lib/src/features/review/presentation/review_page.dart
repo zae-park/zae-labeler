@@ -98,7 +98,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   }
 
   Future<void> _toggleApprove(Project project, ReviewItem item) async {
-    if (!ref.read(canApproveProvider(project.id))) return;
+    if (!ref.read(canApproveProvider(project.id)) || !ProjectStats.canBeApproved(item)) return;
     final approved = item.mark?.status == ReviewStatus.approved;
     await ref.read(projectListProvider.notifier).setReviewMark(project.id, item.id, approved ? null : approvalFor(item.label));
   }
@@ -232,25 +232,22 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               ),
           ],
         ),
+        // 좁은 화면: 아이콘만. 넓은 화면: AI에게 묻기·내보내기에 이름을 함께 쓰고, 나머지(작업 이력·AI 자동 라벨링·예측 가져오기)는 더보기 메뉴로.
         actions: [
           GuideButton(onPressed: () => showReviewGuide(context)),
-          if (project != null && MediaQuery.sizeOf(context).width < 600) ...[
+          if (project != null && MediaQuery.sizeOf(context).width < 900) ...[
             AskAiButton(project: project),
             IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
             _ReviewMoreMenu(project: project),
-          ] else ...[
-            if (project != null)
-              IconButton(
-                key: const Key('review-activity'),
-                icon: const Icon(Icons.timeline_rounded),
-                tooltip: l.activity_title,
-                onPressed: () => openActivityPage(context, project.id),
-              ),
-            if (project != null) AutoLabelButton(project: project),
-            if (project != null) AskAiButton(project: project),
-            if (project != null) PredictionImportButton(project: project),
-            if (project != null)
-              IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
+          ] else if (project != null) ...[
+            AskAiButton(project: project, showLabel: true),
+            TextButton.icon(
+              key: const Key('review-export'),
+              icon: const Icon(Icons.file_download_outlined, size: 20),
+              label: Text(l.labeling_export),
+              onPressed: () => showExportDialog(context, project),
+            ),
+            _ReviewMoreMenu(project: project),
           ],
           const SizedBox(width: 4),
         ],
@@ -474,7 +471,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
             const SizedBox(width: 4),
             if (ref.watch(canApproveProvider(_id)))
               OutlinedButton.icon(
-                onPressed: () => _approveShown(shown),
+                onPressed: shown.any(ProjectStats.awaitsApproval) ? () => _approveShown(shown) : null,
                 icon: const Icon(Icons.done_all_rounded, size: 18),
                 label: Text(l.review_approveShown, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),

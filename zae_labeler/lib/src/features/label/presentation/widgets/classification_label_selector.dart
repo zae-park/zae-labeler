@@ -1,6 +1,8 @@
 // lib/src/features/label/presentation/widgets/classification_label_selector.dart
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../shared/ui/platform.dart';
+
 import 'segmentation_grid.dart' show segmentationColorFor;
 
 /// 클래스 순서에 따른 색(세그멘테이션·박스와 같은 색표)
@@ -132,7 +134,8 @@ class LabelButton extends StatelessWidget {
                       padding: const EdgeInsets.only(right: 6),
                       child: Icon(Icons.check_circle_rounded, size: 18, color: accent),
                     ),
-                  if (shortcut != null) _KeyCap(shortcut!),
+                  // 터치 기기는 숫자 키가 없으니 단축키 표시를 뺍니다.
+                  if (shortcut != null && !isTouchPlatform(context)) _KeyCap(shortcut!),
                 ],
               ),
             ),

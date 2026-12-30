@@ -19,15 +19,25 @@ import 'auto_label_dialog.dart' show showAutoLabelDialog;
 
 class AskAiButton extends StatelessWidget {
   final Project project;
-  const AskAiButton({super.key, required this.project});
+
+  /// 넓은 화면: 아이콘 옆에 이름을 함께 씁니다.
+  final bool showLabel;
+  const AskAiButton({super.key, required this.project, this.showLabel = false});
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    key: const ValueKey('ask-ai'),
-    icon: const Icon(Icons.forum_outlined),
-    tooltip: context.l10n.askAi_title,
-    onPressed: () => showAskAiPanel(context, project),
-  );
+  Widget build(BuildContext context) => showLabel
+      ? TextButton.icon(
+          key: const ValueKey('ask-ai'),
+          icon: const Icon(Icons.forum_outlined, size: 20),
+          label: Text(context.l10n.askAi_title),
+          onPressed: () => showAskAiPanel(context, project),
+        )
+      : IconButton(
+          key: const ValueKey('ask-ai'),
+          icon: const Icon(Icons.forum_outlined),
+          tooltip: context.l10n.askAi_title,
+          onPressed: () => showAskAiPanel(context, project),
+        );
 }
 
 /// 넓은 화면(가로 900 이상)은 오른쪽 옆 패널로, 그 밖은 아래 시트로 엽니다.

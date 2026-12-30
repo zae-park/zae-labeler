@@ -119,6 +119,8 @@ class ProjectDashboard extends ConsumerWidget {
       return b.$2.progress.compareTo(a.$2.progress);
     });
 
+    // 프로젝트가 하나면 바로 아래 카드와 같은 내용이라 "이어서 하기"를 띄우지 않습니다.
+    if (projects.length < 2) continuing.clear();
     if (continuing.isEmpty && attention.isEmpty) return const SizedBox.shrink(key: Key('dashboard-hidden'));
 
     final continueSection = _Section(
@@ -151,7 +153,7 @@ class ProjectDashboard extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, box) {
-        final wide = box.maxWidth >= 1000 && attention.isNotEmpty;
+        final wide = box.maxWidth >= 1000 && attention.isNotEmpty && continuing.isNotEmpty;
         return Padding(
           key: const Key('project-dashboard'),
           padding: const EdgeInsets.only(top: 8, bottom: 12),
@@ -169,7 +171,7 @@ class ProjectDashboard extends ConsumerWidget {
                 )
               else ...[
                 if (attention.isNotEmpty) attentionSection,
-                continueSection,
+                if (continuing.isNotEmpty) continueSection,
               ],
             ],
           ),
