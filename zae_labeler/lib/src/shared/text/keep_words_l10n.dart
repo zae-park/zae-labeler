@@ -2350,6 +2350,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String dispute_compareHint = keepWords(_i.dispute_compareHint);
   @override
+  late final String projectTile_submittedTip = keepWords(_i.projectTile_submittedTip);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2783,6 +2785,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String review_approvedMany(int count) => keepWords(_i.review_approvedMany(count));
   @override
   String review_position(int index, int total) => keepWords(_i.review_position(index, total));
+  @override
+  String projectTile_submitted(int count) => keepWords(_i.projectTile_submitted(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

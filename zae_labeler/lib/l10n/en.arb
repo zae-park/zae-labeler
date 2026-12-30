@@ -2999,5 +2999,14 @@
         }
     },
     "dispute_compare": "Overlay",
-    "dispute_compareHint": "Each person in a different color. Tap a name to show or hide."
+    "dispute_compareHint": "Each person in a different color. Tap a name to show or hide.",
+    "projectTile_submitted": "{count} submitted",
+    "projectTile_submittedTip": "Labels sent for review that no one has approved yet",
+    "@projectTile_submitted": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

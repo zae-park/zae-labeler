@@ -1402,5 +1402,7 @@
     "review_noPreview": "그림이 없는 항목이에요. 라벨링 화면에서 데이터를 보세요.",
     "review_position": "{index} / {total}",
     "dispute_compare": "겹쳐 보기",
-    "dispute_compareHint": "사람마다 다른 색으로 겹쳤어요. 이름을 눌러 켜고 끌 수 있어요."
+    "dispute_compareHint": "사람마다 다른 색으로 겹쳤어요. 이름을 눌러 켜고 끌 수 있어요.",
+    "projectTile_submitted": "제출 {count}",
+    "projectTile_submittedTip": "작업자가 검수에 냈지만 아직 확인하지 않은 라벨"
 }

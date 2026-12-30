@@ -1384,5 +1384,7 @@
     "review_noPreview": "此项目没有图片。请在标注界面查看数据。",
     "review_position": "第 {index} / {total} 项",
     "dispute_compare": "叠加对比",
-    "dispute_compareHint": "每个人用不同颜色叠加。点按名字可显示或隐藏。"
+    "dispute_compareHint": "每个人用不同颜色叠加。点按名字可显示或隐藏。",
+    "projectTile_submitted": "已提交 {count}",
+    "projectTile_submittedTip": "已提交审核但尚未确认的标注"
 }

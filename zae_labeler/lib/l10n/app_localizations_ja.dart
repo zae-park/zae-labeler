@@ -4879,4 +4879,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get dispute_compareHint => '人ごとに色を変えて重ねています。名前をタップで表示を切り替え。';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '提出 $count';
+  }
+
+  @override
+  String get projectTile_submittedTip => 'レビューに提出され、まだ確認されていないラベル';
 }

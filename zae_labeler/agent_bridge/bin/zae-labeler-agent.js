@@ -91,7 +91,8 @@ const TOOLS = [
       'filter: "unlabeled" (default), "all", "labeled_with_problems", "not_reviewed" (labeled, no review mark yet), "approved", ' +
       '"needs_fix" (marked for fixing by a reviewer, with a note), "ai_suggested" (AI labels waiting for review), ' +
       '"corrected" (AI labels a person corrected — compare them with what you would have labeled to avoid repeating mistakes) ' +
-      'or "disputed" (team projects: members labeled the item differently and a reviewer has not settled it). ' +
+      '"disputed" (team projects: members labeled the item differently and a reviewer has not settled it) ' +
+      'or "submitted" (team projects: a member submitted the label for review and no one has approved it yet). ' +
       'class: only items that use this class.',
     inputSchema: {
       type: 'object',
@@ -99,7 +100,7 @@ const TOOLS = [
         project_id: { type: 'string' },
         filter: {
           type: 'string',
-          enum: ['unlabeled', 'all', 'labeled_with_problems', 'not_reviewed', 'approved', 'needs_fix', 'ai_suggested', 'corrected', 'disputed'],
+          enum: ['unlabeled', 'all', 'labeled_with_problems', 'not_reviewed', 'approved', 'needs_fix', 'ai_suggested', 'corrected', 'disputed', 'submitted'],
         },
         class: { type: 'string', description: 'Only items with this class (one of the project classes).' },
         offset: { type: 'integer', minimum: 0 },

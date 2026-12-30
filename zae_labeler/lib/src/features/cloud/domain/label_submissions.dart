@@ -44,6 +44,9 @@ class ProjectSubmissions {
       if (submitterOf(e.key, e.value) case final who?) e.key: who,
   };
 
+  /// 누군가 낸 항목 id 전체
+  Set<String> get itemIds => {for (final m in byUser.values) ...m.keys};
+
   ProjectSubmissions withUser(String uid, Map<String, String?> changes) {
     final mine = {...?byUser[uid]};
     changes.forEach((id, fp) => fp == null ? mine.remove(id) : mine[id] = fp);

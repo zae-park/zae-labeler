@@ -8419,6 +8419,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Each person in a different color. Tap a name to show or hide.'**
   String get dispute_compareHint;
+
+  /// No description provided for @projectTile_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} submitted'**
+  String projectTile_submitted(int count);
+
+  /// No description provided for @projectTile_submittedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels sent for review that no one has approved yet'**
+  String get projectTile_submittedTip;
 }
 
 class _AppLocalizationsDelegate
