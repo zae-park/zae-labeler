@@ -4850,4 +4850,27 @@ class AppLocalizationsJa extends AppLocalizations {
   String review_approvedMany(int count) {
     return '$count件を確認しました';
   }
+
+  @override
+  String get review_viewList => 'リスト';
+
+  @override
+  String get review_viewGrid => 'グリッド';
+
+  @override
+  String get review_viewByClass => 'クラス別';
+
+  @override
+  String get review_previewEmpty => '項目を選ぶとここに大きく表示されます';
+
+  @override
+  String get review_openInLabeling => 'ラベリング画面で開く';
+
+  @override
+  String get review_noPreview => '画像のない項目です。ラベリング画面でデータを確認してください。';
+
+  @override
+  String review_position(int index, int total) {
+    return '$index / $total';
+  }
 }

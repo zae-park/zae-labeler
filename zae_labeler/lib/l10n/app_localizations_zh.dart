@@ -4753,4 +4753,27 @@ class AppLocalizationsZh extends AppLocalizations {
   String review_approvedMany(int count) {
     return '已确认 $count 项';
   }
+
+  @override
+  String get review_viewList => '列表';
+
+  @override
+  String get review_viewGrid => '网格';
+
+  @override
+  String get review_viewByClass => '按类别';
+
+  @override
+  String get review_previewEmpty => '选择一个项目即可在此放大查看';
+
+  @override
+  String get review_openInLabeling => '在标注界面打开';
+
+  @override
+  String get review_noPreview => '此项目没有图片。请在标注界面查看数据。';
+
+  @override
+  String review_position(int index, int total) {
+    return '第 $index / $total 项';
+  }
 }

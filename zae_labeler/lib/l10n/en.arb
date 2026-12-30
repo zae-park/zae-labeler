@@ -2980,5 +2980,22 @@
                 "type": "int"
             }
         }
+    },
+    "review_viewList": "List",
+    "review_viewGrid": "Grid",
+    "review_viewByClass": "By class",
+    "review_previewEmpty": "Pick an item to see it large here",
+    "review_openInLabeling": "Open in labeling",
+    "review_noPreview": "No picture for this item. Open it in labeling to see the data.",
+    "review_position": "{index} of {total}",
+    "@review_position": {
+        "placeholders": {
+            "index": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
     }
 }

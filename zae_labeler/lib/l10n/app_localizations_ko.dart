@@ -4827,4 +4827,27 @@ class AppLocalizationsKo extends AppLocalizations {
   String review_approvedMany(int count) {
     return '$count개를 확인했어요';
   }
+
+  @override
+  String get review_viewList => '목록';
+
+  @override
+  String get review_viewGrid => '격자';
+
+  @override
+  String get review_viewByClass => '클래스별';
+
+  @override
+  String get review_previewEmpty => '항목을 고르면 여기서 크게 보여요';
+
+  @override
+  String get review_openInLabeling => '라벨링 화면에서 열기';
+
+  @override
+  String get review_noPreview => '그림이 없는 항목이에요. 라벨링 화면에서 데이터를 보세요.';
+
+  @override
+  String review_position(int index, int total) {
+    return '$index / $total';
+  }
 }

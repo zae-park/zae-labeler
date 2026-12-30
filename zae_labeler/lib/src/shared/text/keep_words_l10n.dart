@@ -2334,6 +2334,18 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String common_undo = keepWords(_i.common_undo);
   @override
+  late final String review_viewList = keepWords(_i.review_viewList);
+  @override
+  late final String review_viewGrid = keepWords(_i.review_viewGrid);
+  @override
+  late final String review_viewByClass = keepWords(_i.review_viewByClass);
+  @override
+  late final String review_previewEmpty = keepWords(_i.review_previewEmpty);
+  @override
+  late final String review_openInLabeling = keepWords(_i.review_openInLabeling);
+  @override
+  late final String review_noPreview = keepWords(_i.review_noPreview);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2765,6 +2777,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String review_approvedOne(String name) => keepWords(_i.review_approvedOne(name));
   @override
   String review_approvedMany(int count) => keepWords(_i.review_approvedMany(count));
+  @override
+  String review_position(int index, int total) => keepWords(_i.review_position(index, total));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

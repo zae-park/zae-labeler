@@ -15,6 +15,13 @@ import '../../domain/project_stats.dart';
 import '../review_mark_button.dart' show showNeedsFixNoteDialog;
 import '../../../cloud/cloud.dart';
 
+/// 썸네일·미리보기로 보여 줄 데이터(이미지 항목만). 교차 분류처럼 짝을 이룬 항목은 null.
+DataInfo? reviewImageOf(Project project, ReviewItem item) {
+  if (project.mode == LabelingMode.crossClassification) return null;
+  final info = project.dataInfos.where((d) => d.id == item.id).firstOrNull;
+  return info != null && isImageData(info) ? info : null;
+}
+
 class ReviewItemTile extends ConsumerWidget {
   final ReviewItem item;
   final Project project;
@@ -43,12 +50,7 @@ class ReviewItemTile extends ConsumerWidget {
     this.submittedBy,
   });
 
-  /// 썸네일로 보여 줄 데이터(이미지 항목만). 교차 분류처럼 짝을 이룬 항목은 번호만.
-  DataInfo? _dataOf(ReviewItem item) {
-    if (project.mode == LabelingMode.crossClassification) return null;
-    final info = project.dataInfos.where((d) => d.id == item.id).firstOrNull;
-    return info != null && isImageData(info) ? info : null;
-  }
+  DataInfo? _dataOf(ReviewItem item) => reviewImageOf(project, item);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -59,8 +61,6 @@ class ReviewItemTile extends ConsumerWidget {
     final mark = item.mark;
     // 라벨 없는 항목은 확인할 것이 없음
     final canApprove = ref.watch(canApproveProvider(project.id)) && ProjectStats.canBeApproved(item);
-    final instances = ProjectStats.countsInstances(project.mode);
-    final labelText = item.counts.isEmpty ? l.review_noLabel : [for (final e in item.counts.entries) instances ? '${e.key} ×${e.value}' : e.key].join(', ');
     final statusColor = switch (item.status) {
       LabelStatus.complete => colors.complete,
       LabelStatus.warning => colors.warning,
@@ -97,43 +97,7 @@ class ReviewItemTile extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          // 라벨은 클래스 색 점과 함께(라벨링 화면과 같은 색): 잘못 단 것이 눈에 띄게
-          if (item.counts.isEmpty)
-            Text(
-              labelText,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: theme.colorScheme.onSurfaceVariant, fontStyle: FontStyle.italic),
-            )
-          else
-            Text.rich(
-              key: ValueKey('review-label-${item.id}'),
-              TextSpan(
-                children: [
-                  for (final (i, e) in item.counts.entries.indexed) ...[
-                    if (i > 0) const TextSpan(text: '   '),
-                    WidgetSpan(
-                      alignment: PlaceholderAlignment.middle,
-                      child: Container(
-                        width: 10,
-                        height: 10,
-                        margin: const EdgeInsets.only(right: 5),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: project.classes.contains(e.key) ? segmentationColorFor(project.classes.indexOf(e.key)) : colors.warning,
-                        ),
-                      ),
-                    ),
-                    TextSpan(
-                      text: instances ? '${e.key} ×${e.value}' : e.key,
-                      style: const TextStyle(fontWeight: FontWeight.w600),
-                    ),
-                  ],
-                ],
-              ),
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+          ReviewLabelText(item: item, project: project),
           if (mark?.status == ReviewStatus.needsFix && mark!.note.isNotEmpty)
             Text(
               mark.note,
@@ -291,6 +255,59 @@ class ReviewItemTile extends ConsumerWidget {
         return false;
       },
       child: tile,
+    );
+  }
+}
+
+/// 항목의 라벨: 클래스 색 점과 함께(라벨링 화면과 같은 색). 잘못 단 것이 눈에 띄게. 목록·격자·미리보기에서 씁니다.
+class ReviewLabelText extends StatelessWidget {
+  final ReviewItem item;
+  final Project project;
+  final int maxLines;
+  final TextStyle? style;
+  const ReviewLabelText({super.key, required this.item, required this.project, this.maxLines = 1, this.style});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    if (item.counts.isEmpty) {
+      return Text(
+        context.l10n.review_noLabel,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+        style: (style ?? const TextStyle()).copyWith(color: theme.colorScheme.onSurfaceVariant, fontStyle: FontStyle.italic),
+      );
+    }
+    final instances = ProjectStats.countsInstances(project.mode);
+    final warning = StatusColors.of(context).warning;
+    return Text.rich(
+      key: ValueKey('review-label-${item.id}'),
+      TextSpan(
+        children: [
+          for (final (i, e) in item.counts.entries.indexed) ...[
+            if (i > 0) const TextSpan(text: '   '),
+            WidgetSpan(
+              alignment: PlaceholderAlignment.middle,
+              child: Container(
+                width: 10,
+                height: 10,
+                margin: const EdgeInsets.only(right: 5),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: project.classes.contains(e.key) ? segmentationColorFor(project.classes.indexOf(e.key)) : warning,
+                ),
+              ),
+            ),
+            TextSpan(
+              text: instances ? '${e.key} ×${e.value}' : e.key,
+              style: const TextStyle(fontWeight: FontWeight.w600),
+            ),
+          ],
+        ],
+      ),
+      style: style,
+      maxLines: maxLines,
+      overflow: TextOverflow.ellipsis,
     );
   }
 }

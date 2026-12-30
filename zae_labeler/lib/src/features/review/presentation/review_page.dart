@@ -22,6 +22,8 @@ import '../../cloud/cloud.dart';
 import 'widgets/review_overview.dart';
 import 'widgets/class_distribution.dart';
 import 'widgets/review_item_tile.dart';
+import 'widgets/review_gallery.dart';
+import '../../../core/di/providers.dart' show sharedPreferencesProvider;
 
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
 
@@ -31,6 +33,14 @@ const double _kWide = 960;
 
 /// 휴대폰 폭: 이보다 좁으면 요약과 항목을 탭으로 나눕니다.
 const double _kPhone = 600;
+
+/// 이보다 넓으면 오른쪽에 고른 항목 미리보기를 둡니다(줄을 누르면 고르기, 열기는 Enter·버튼).
+const double _kPreview = 1280;
+
+/// 항목 보기 방식: 목록 · 격자 · 클래스별 격자
+enum ReviewView { list, grid, byClass }
+
+const _kViewPref = 'review.view';
 
 /// 검수·통계: 진행·검수 요약, 클래스 분포, 거를 수 있는 항목 목록(눌러서 라벨링 화면으로).
 class ReviewPage extends ConsumerStatefulWidget {
@@ -72,9 +82,24 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
 
   String get _id => widget.projectId;
 
+  ReviewView _view = ReviewView.list;
+
+  void _setView(ReviewView v) {
+    setState(() => _view = v);
+    try {
+      ref.read(sharedPreferencesProvider).setString(_kViewPref, v.name);
+    } catch (_) {
+      // 설정 저장소가 없으면(테스트 등) 이번 화면에서만
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    try {
+      final saved = ref.read(sharedPreferencesProvider).getString(_kViewPref);
+      _view = ReviewView.values.where((v) => v.name == saved).firstOrNull ?? ReviewView.list;
+    } catch (_) {}
     // 지문 없이 남은 예전 확인에 지금 라벨의 지문을 채웁니다(확인할 수 있는 사람만, 한 번).
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       // 공동 작업: 최근 제출 기록을 받습니다(읽기 1번 × 멤버 수).
@@ -140,6 +165,28 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
   }
 
+  /// 확인(또는 해제)하고, 확인했으면 다음에 확인할 항목으로 바로 옮깁니다.
+  void _approveAndAdvance(Project project, List<ReviewItem> items, int at) {
+    final item = items[at];
+    final approving = item.mark?.status != ReviewStatus.approved && ProjectStats.canBeApproved(item);
+    _toggleApprove(project, item);
+    if (approving && ref.read(canApproveProvider(project.id))) {
+      final next = items.indexWhere(ProjectStats.awaitsApproval, at + 1);
+      if (next >= 0) _moveCursor(items, next);
+    }
+  }
+
+  /// 목록의 [i]번째로 고른 줄을 옮기고 보이게 스크롤합니다.
+  void _moveCursor(List<ReviewItem> items, int i) {
+    if (items.isEmpty) return;
+    final next = items[i.clamp(0, items.length - 1)];
+    setState(() => _cursor = next.id);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final c = _rowKeys[next.id]?.currentContext;
+      if (c != null && c.mounted) Scrollable.ensureVisible(c, alignment: 0.5, duration: const Duration(milliseconds: 120));
+    });
+  }
+
   /// 데스크톱 키보드: ↑↓/J K 이동, Enter 열기, A 확인, F 수정 필요. 글자를 입력하는 중이면 건드리지 않습니다.
   KeyEventResult _onKey(Project project, KeyEvent event) {
     if (event is! KeyDownEvent && event is! KeyRepeatEvent) return KeyEventResult.ignored;
@@ -152,20 +199,14 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     final at = items.indexWhere((i) => i.id == _cursor);
     final key = event.logicalKey;
 
-    void moveTo(int i) {
-      final next = items[i.clamp(0, items.length - 1)];
-      setState(() => _cursor = next.id);
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        final c = _rowKeys[next.id]?.currentContext;
-        if (c != null && c.mounted) Scrollable.ensureVisible(c, alignment: 0.5, duration: const Duration(milliseconds: 120));
-      });
-    }
+    void moveTo(int i) => _moveCursor(items, i);
 
-    if (key == LogicalKeyboardKey.arrowDown || key == LogicalKeyboardKey.keyJ) {
+    final grid = _view != ReviewView.list;
+    if (key == LogicalKeyboardKey.arrowDown || key == LogicalKeyboardKey.keyJ || (grid && key == LogicalKeyboardKey.arrowRight)) {
       moveTo(at < 0 ? 0 : at + 1);
       return KeyEventResult.handled;
     }
-    if (key == LogicalKeyboardKey.arrowUp || key == LogicalKeyboardKey.keyK) {
+    if (key == LogicalKeyboardKey.arrowUp || key == LogicalKeyboardKey.keyK || (grid && key == LogicalKeyboardKey.arrowLeft)) {
       moveTo(at < 0 ? 0 : at - 1);
       return KeyEventResult.handled;
     }
@@ -174,13 +215,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
       _open(project, item);
     } else if (key == LogicalKeyboardKey.keyA) {
-      final approving = item.mark?.status != ReviewStatus.approved && ProjectStats.canBeApproved(item);
-      _toggleApprove(project, item);
-      // 확인하면 다음에 확인할 항목으로 바로 옮깁니다
-      if (approving) {
-        final next = items.indexWhere(ProjectStats.awaitsApproval, at + 1);
-        if (next >= 0) moveTo(next);
-      }
+      _approveAndAdvance(project, items, at);
     } else if (key == LogicalKeyboardKey.keyF) {
       _toggleNeedsFix(project, item);
     } else {
@@ -345,6 +380,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
         builder: (context, constraints) {
           final phone = constraints.maxWidth < _kPhone;
           final wide = constraints.maxWidth >= _kWide;
+          final preview = constraints.maxWidth >= _kPreview;
           void pick(VoidCallback f) {
             setState(f);
             if (phone) _showItemsTab();
@@ -368,7 +404,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
             ActivitySummaryCard(project: project),
             QualityCard(project: project),
           ];
-          return _layout(context, project, stats, shown, summary, phone: phone, wide: wide, touch: touch);
+          return _layout(context, project, stats, shown, summary, phone: phone, wide: wide, touch: touch, preview: preview);
         },
       ),
     );
@@ -383,6 +419,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     required bool phone,
     required bool wide,
     required bool touch,
+    required bool preview,
   }) {
     final filters = _filters(context, project, stats, shown, phone: phone, touch: touch);
     _rowKeys.removeWhere((id, _) => !shown.any((i) => i.id == id));
@@ -393,32 +430,131 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     }
     final entering =
         DateTime.now().difference(_filterChangedAt) < const Duration(milliseconds: 500) && !(MediaQuery.maybeDisableAnimationsOf(context) ?? false);
-    final list = shown.isEmpty
-        ? SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.all(32),
-              child: Center(child: Text(context.l10n.review_noMatch)),
-            ),
-          )
-        : SliverList.builder(
-            itemCount: shown.length,
-            itemBuilder: (context, i) {
-              final item = shown[i];
-              final tile = ReviewItemTile(
-                key: _rowKeys.putIfAbsent(item.id, () => GlobalKey(debugLabel: 'review-row')),
-                item: item,
-                project: project,
-                submittedBy: _submitted[item.id],
-                highlighted: !touch && item.id == _cursor,
-                swipeActions: touch || phone,
-                onOpen: () => _open(project, item),
-                onApprove: () => _toggleApprove(project, item),
-                onNeedsFix: () => _toggleNeedsFix(project, item),
-              );
-              // 첫 화면 줄만 차례로 떠오릅니다
-              return _RowEntrance(key: ValueKey('enter-$filterKey-${item.id}'), animate: entering && i < 12, delay: i, child: tile);
-            },
+    final canApprove = ref.watch(canApproveProvider(project.id));
+    if (preview && shown.isNotEmpty && !shown.any((i) => i.id == _cursor)) _cursor = shown.first.id;
+    // 미리보기가 있으면 줄을 눌러 고르고, 없으면 바로 라벨링 화면으로
+    VoidCallback tapOf(ReviewItem item) => preview ? () => setState(() => _cursor = item.id) : () => _open(project, item);
+    Widget gridTile(ReviewItem item, {Key? key}) => ReviewGridTile(
+      key: key,
+      item: item,
+      project: project,
+      selected: (!touch || preview) && item.id == _cursor,
+      canApprove: canApprove && ProjectStats.canBeApproved(item),
+      onTap: tapOf(item),
+      onApprove: () => _toggleApprove(project, item),
+    );
+    const gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 180, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 0.74);
+    final Widget list;
+    if (shown.isEmpty) {
+      list = SliverToBoxAdapter(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Center(child: Text(context.l10n.review_noMatch)),
+        ),
+      );
+    } else if (_view == ReviewView.grid) {
+      list = SliverPadding(
+        padding: const EdgeInsets.symmetric(horizontal: 8),
+        sliver: SliverGrid.builder(
+          gridDelegate: gridDelegate,
+          itemCount: shown.length,
+          itemBuilder: (context, i) => KeyedSubtree(
+            key: _rowKeys.putIfAbsent(shown[i].id, () => GlobalKey(debugLabel: 'review-row')),
+            child: gridTile(shown[i]),
+          ),
+        ),
+      );
+    } else if (_view == ReviewView.byClass) {
+      // 클래스별로 묶어 늘어놓습니다(여러 클래스를 단 항목은 각 묶음에 나옴). 라벨 없는 항목은 맨 끝.
+      final groups = <String?, List<ReviewItem>>{for (final c in project.classes) c: []};
+      for (final it in shown) {
+        if (it.counts.isEmpty) {
+          (groups[null] ??= []).add(it);
+        } else {
+          for (final c in it.counts.keys) {
+            (groups[c] ??= []).add(it);
+          }
+        }
+      }
+      final nullGroup = groups.remove(null);
+      if (nullGroup != null) groups[null] = nullGroup;
+      final owner = <String, String?>{};
+      for (final MapEntry(key: c, value: items) in groups.entries) {
+        for (final it in items) {
+          owner.putIfAbsent(it.id, () => c);
+        }
+      }
+      final theme = Theme.of(context);
+      list = SliverMainAxisGroup(
+        slivers: [
+          for (final MapEntry(key: c, value: items) in groups.entries)
+            if (items.isNotEmpty) ...[
+              SliverToBoxAdapter(
+                child: Padding(
+                  key: ValueKey('review-group-${c ?? ''}'),
+                  padding: const EdgeInsets.fromLTRB(12, 16, 12, 8),
+                  child: Row(
+                    children: [
+                      Container(
+                        width: 12,
+                        height: 12,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: c == null
+                              ? theme.colorScheme.outlineVariant
+                              : project.classes.contains(c)
+                              ? segmentationColorFor(project.classes.indexOf(c))
+                              : Colors.orange,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(c ?? context.l10n.review_noLabel, style: theme.textTheme.titleSmall),
+                      const SizedBox(width: 8),
+                      Text('${items.length}', style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                    ],
+                  ),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                sliver: SliverGrid.builder(
+                  gridDelegate: gridDelegate,
+                  itemCount: items.length,
+                  itemBuilder: (context, i) {
+                    final it = items[i];
+                    // 같은 항목이 여러 묶음에 나오면 스크롤 위치용 키는 처음 나온 칸에만
+                    final key = owner[it.id] == c ? _rowKeys.putIfAbsent(it.id, () => GlobalKey(debugLabel: 'review-row')) : null;
+                    return KeyedSubtree(
+                      key: key ?? ValueKey('grid-${c ?? ''}-${it.id}'),
+                      child: gridTile(it, key: ValueKey('tile-${c ?? ''}-${it.id}')),
+                    );
+                  },
+                ),
+              ),
+            ],
+        ],
+      );
+    } else {
+      list = SliverList.builder(
+        itemCount: shown.length,
+        itemBuilder: (context, i) {
+          final item = shown[i];
+          final tile = ReviewItemTile(
+            key: _rowKeys.putIfAbsent(item.id, () => GlobalKey(debugLabel: 'review-row')),
+            item: item,
+            project: project,
+            submittedBy: _submitted[item.id],
+            highlighted: (!touch || preview) && item.id == _cursor,
+            swipeActions: touch || phone,
+            onOpen: tapOf(item),
+            onApprove: () => _toggleApprove(project, item),
+            onNeedsFix: () => _toggleNeedsFix(project, item),
           );
+          // 첫 화면 줄만 차례로 떠오릅니다
+          return _RowEntrance(key: ValueKey('enter-$filterKey-${item.id}'), animate: entering && i < 12, delay: i, child: tile);
+        },
+      );
+    }
     if (phone) {
       // 휴대폰: 항목 | 요약 탭. 항목 탭은 거르기와 목록만 보여 줍니다.
       return Column(
@@ -452,11 +588,13 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
       );
     }
     if (wide) {
+      final at = shown.indexWhere((i) => i.id == _cursor);
+      final picked = at < 0 ? null : shown[at];
       return Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 380,
+            width: preview ? 320 : 380,
             child: Material(
               color: Theme.of(context).brightness == Brightness.light
                   ? Theme.of(context).colorScheme.surfaceContainerLowest
@@ -476,6 +614,30 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               ],
             ),
           ),
+          if (preview) ...[
+            const VerticalDivider(width: 1),
+            SizedBox(
+              width: 420,
+              child: ReviewPreviewPanel(
+                item: picked,
+                project: project,
+                position: at + 1,
+                total: shown.length,
+                canApprove: picked != null && ref.watch(canApproveProvider(project.id)) && ProjectStats.canBeApproved(picked),
+                onApprove: () {
+                  if (picked != null) _approveAndAdvance(project, shown, at);
+                },
+                onNeedsFix: () {
+                  if (picked != null) _toggleNeedsFix(project, picked);
+                },
+                onOpen: () {
+                  if (picked != null) _open(project, picked);
+                },
+                onPrev: at > 0 ? () => _moveCursor(shown, at - 1) : null,
+                onNext: at >= 0 && at < shown.length - 1 ? () => _moveCursor(shown, at + 1) : null,
+              ),
+            ),
+          ],
         ],
       );
     }
@@ -575,9 +737,22 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               items: {null: l.review_allClasses, for (final c in stats.classes) c.name: c.name},
               onChanged: (v) => setState(() => _class = v),
             ),
+            SegmentedButton<ReviewView>(
+              key: const Key('review-view'),
+              showSelectedIcon: false,
+              style: const ButtonStyle(visualDensity: VisualDensity.compact),
+              segments: [
+                ButtonSegment(value: ReviewView.list, icon: const Icon(Icons.view_list_rounded, size: 20), tooltip: l.review_viewList),
+                ButtonSegment(value: ReviewView.grid, icon: const Icon(Icons.grid_view_rounded, size: 20), tooltip: l.review_viewGrid),
+                ButtonSegment(value: ReviewView.byClass, icon: const Icon(Icons.workspaces_outline, size: 20), tooltip: l.review_viewByClass),
+              ],
+              selected: {_view},
+              onSelectionChanged: (s) => _setView(s.first),
+            ),
           ],
         ),
-        if (shown.isNotEmpty)
+        // 밀어서 확인은 목록 보기에서만 됩니다
+        if (shown.isNotEmpty && (!touch || _view == ReviewView.list))
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(

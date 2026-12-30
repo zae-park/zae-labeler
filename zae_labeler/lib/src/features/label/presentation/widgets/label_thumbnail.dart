@@ -236,3 +236,100 @@ class LabelOverlayPainter extends CustomPainter {
   @override
   bool shouldRepaint(LabelOverlayPainter old) => old.label != label || old.classes != classes;
 }
+
+/// 검수 미리보기처럼 크게 보여 줄 때: 원본을 읽어(보기용으로 긴 변 [maxDecode]까지) 라벨을 겹칩니다.
+/// 읽는 동안에는 작은 썸네일을 늘려 보여 줍니다. 최근 본 몇 개는 기억해 앞뒤로 오갈 때 다시 읽지 않습니다.
+class LabelPreview extends ConsumerStatefulWidget {
+  final DataInfo info;
+  final LabelModel? label;
+  final List<String> classes;
+  final double size;
+  final int maxDecode;
+  const LabelPreview({super.key, required this.info, this.label, this.classes = const [], required this.size, this.maxDecode = 1600});
+
+  @override
+  ConsumerState<LabelPreview> createState() => _LabelPreviewState();
+}
+
+class _LabelPreviewState extends ConsumerState<LabelPreview> {
+  static final Map<String, (Uint8List, (int, int))> _recent = {};
+  (Uint8List, (int, int))? _img;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant LabelPreview old) {
+    super.didUpdateWidget(old);
+    if (old.info.id != widget.info.id) _load();
+  }
+
+  Future<void> _load() async {
+    final info = widget.info;
+    final hit = _recent.remove(info.id);
+    if (hit != null) _recent[info.id] = hit;
+    _img = hit;
+    if (hit != null || !isImageData(info)) return;
+    try {
+      final b64 = (info.base64Content ?? '').trim();
+      final bytes = b64.isNotEmpty
+          ? displayableImageBytes(base64Decode(b64.contains(',') ? b64.split(',').last : b64))
+          : displayableImageBytes(await ref.read(storageHelperProvider).readDataBytes(info));
+      final px = imageSizeOf(bytes);
+      if (px == null || !mounted || widget.info.id != info.id) return;
+      _recent[info.id] = (bytes, px);
+      while (_recent.length > 4) {
+        _recent.remove(_recent.keys.first);
+      }
+      setState(() => _img = (bytes, px));
+    } catch (_) {
+      // 못 읽으면 썸네일을 그대로 둡니다
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final img = _img;
+    if (img == null) {
+      return LabelThumbnail(info: widget.info, label: widget.label, classes: widget.classes, size: widget.size, borderRadius: BorderRadius.circular(12));
+    }
+    final (bytes, (w, h)) = img;
+    return ClipRRect(
+      key: const Key('label-preview-full'),
+      borderRadius: BorderRadius.circular(12),
+      child: SizedBox.square(
+        dimension: widget.size,
+        child: ColoredBox(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          child: FittedBox(
+            child: SizedBox(
+              width: w.toDouble(),
+              height: h.toDouble(),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image(
+                    image: ResizeImage(
+                      MemoryImage(bytes),
+                      width: widget.maxDecode,
+                      height: widget.maxDecode,
+                      policy: ResizeImagePolicy.fit,
+                      allowUpscaling: false,
+                    ),
+                    fit: BoxFit.fill,
+                    gaplessPlayback: true,
+                    filterQuality: FilterQuality.medium,
+                  ),
+                  if (widget.label case final label?) CustomPaint(painter: LabelOverlayPainter(label, widget.classes)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -25,6 +25,8 @@ import 'package:zae_labeler/src/features/label/presentation/pages/labeling_page.
 import 'package:zae_labeler/src/features/project/application/project_providers.dart';
 import 'package:zae_labeler/src/features/review/domain/project_stats.dart';
 import 'package:zae_labeler/src/features/review/presentation/review_page.dart';
+import 'package:zae_labeler/src/features/review/presentation/widgets/review_item_tile.dart';
+import 'package:zae_labeler/src/features/review/presentation/widgets/review_gallery.dart';
 import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
@@ -263,7 +265,7 @@ void main() {
     late ProviderContainer c;
     late InMemoryStorageHelper storage;
 
-    Future<void> pump(WidgetTester tester, Widget home, {Size size = const Size(1400, 900)}) async {
+    Future<void> pump(WidgetTester tester, Widget home, {Size size = const Size(1200, 900)}) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
@@ -368,6 +370,82 @@ void main() {
       await tester.tap(find.byKey(const Key('review-undo')).first);
       await tester.pumpAndSettle();
       expect((await storage.loadProjectList()).single.review['d0'], isNull);
+    });
+
+    testWidgets('넓은 화면: 오른쪽 미리보기, 줄을 누르면 고르고 그 자리에서 확인하면 다음으로', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        await pump(tester, const ReviewPage(projectId: 'p'), size: const Size(1440, 900));
+        final panel = find.byKey(const Key('review-preview'));
+        expect(panel, findsOneWidget);
+        // 처음에는 첫 항목을 보여 줌
+        expect(find.descendant(of: panel, matching: find.text('img_0.png')), findsOneWidget);
+        expect(find.descendant(of: panel, matching: find.text('2 of 4')), findsNothing);
+
+        // 줄을 누르면 라벨링 화면으로 가지 않고 미리보기만 바뀜
+        await tester.tap(find.text('img_1.png').first);
+        await tester.pumpAndSettle();
+        expect(find.byType(ReviewPage), findsOneWidget);
+        expect(find.descendant(of: panel, matching: find.text('img_1.png')), findsOneWidget);
+        expect(find.descendant(of: panel, matching: find.text('2 of 4')), findsOneWidget);
+
+        // 이전·다음
+        await tester.tap(find.byKey(const Key('review-preview-prev')));
+        await tester.pumpAndSettle();
+        expect(find.descendant(of: panel, matching: find.text('img_0.png')), findsOneWidget);
+
+        // 미리보기에서 확인 → 저장되고 다음에 확인할 항목(d1)으로
+        await tester.tap(find.byKey(const Key('review-preview-approve')));
+        await tester.pumpAndSettle();
+        expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
+        expect(find.descendant(of: panel, matching: find.text('img_1.png')), findsOneWidget);
+
+        // 라벨 없는 항목은 확인 버튼이 없음
+        await tester.tap(find.text('img_3.png').first);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('review-preview-approve')), findsNothing);
+        expect(find.byKey(const Key('review-preview-next')), findsOneWidget);
+        expect(tester.widget<IconButton>(find.byKey(const Key('review-preview-next'))).onPressed, isNull, reason: '마지막 항목');
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('격자·클래스별 보기: 칸에서 확인, 클래스별로 묶고, 고른 보기를 기억', (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+      try {
+        await pump(tester, const ReviewPage(projectId: 'p'));
+        await tester.tap(find.byTooltip('Grid'));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const ValueKey('review-grid-d0')), findsOneWidget);
+        expect(find.byType(ReviewItemTile), findsNothing);
+        expect(find.byKey(const ValueKey('review-grid-approve-d3')), findsNothing, reason: '라벨 없는 칸은 확인 버튼 없음');
+        await tester.tap(find.byKey(const ValueKey('review-grid-approve-d0')));
+        await tester.pumpAndSettle();
+        expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
+        expect(c.read(sharedPreferencesProvider).getString('review.view'), 'grid');
+
+        await tester.tap(find.byTooltip('By class'));
+        await tester.pumpAndSettle();
+        for (final g in ['car', 'person', 'bus']) {
+          expect(find.byKey(ValueKey('review-group-$g')), findsOneWidget, reason: '묶음 $g');
+        }
+
+        // 키보드 이동은 격자에서도(→)
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+        await tester.pumpAndSettle();
+        expect(tester.widget<ReviewGridTile>(find.byKey(const ValueKey('tile-car-d0'))).selected, isTrue);
+
+        // 라벨 없는 항목은 맨 끝 묶음
+        await tester.scrollUntilVisible(
+          find.byKey(const ValueKey('review-group-')),
+          300,
+          scrollable: find.descendant(of: find.byType(CustomScrollView), matching: find.byType(Scrollable)).first,
+        );
+        expect(find.byKey(const ValueKey('tile--d3')), findsOneWidget);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
     });
 
     testWidgets('데스크톱 키보드: J/K·↑↓로 줄을 고르고 A로 확인, F로 수정 필요 메모 창', (tester) async {
