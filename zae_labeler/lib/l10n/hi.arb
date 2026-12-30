@@ -1384,5 +1384,7 @@
     "review_noPreview": "इस आइटम में चित्र नहीं है। डेटा देखने के लिए इसे लेबलिंग में खोलें।",
     "review_position": "{total} में से {index}",
     "dispute_compare": "एक साथ देखें",
-    "dispute_compareHint": "हर व्यक्ति अलग रंग में। दिखाने या छिपाने के लिए नाम पर टैप करें।"
+    "dispute_compareHint": "हर व्यक्ति अलग रंग में। दिखाने या छिपाने के लिए नाम पर टैप करें।",
+    "projectTile_submitted": "{count} जमा",
+    "projectTile_submittedTip": "समीक्षा के लिए भेजे गए लेबल जिन्हें अभी किसी ने स्वीकृत नहीं किया"
 }

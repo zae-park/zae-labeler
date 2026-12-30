@@ -61,5 +61,17 @@ CollabReview? readCollabReview(Ref ref, Project project, {Map<String, bool> prog
     quality: report.isEmpty ? null : report,
     names: meta.names,
     me: ref.read(currentUidProvider),
+    submissions: ref.read(projectSubmissionsProvider(project.id)),
   );
 }
+
+/// 프로젝트 카드의 제출 현황(공동 작업이고 낸 것이 있을 때만). 라벨이나 제출 기록, 검수 표시가 바뀌면 다시 셉니다.
+final projectSubmissionStatusProvider = FutureProvider.autoDispose.family<SubmissionStatus, String>((ref, id) async {
+  final subs = ref.watch(projectSubmissionsProvider(id));
+  if (subs.isEmpty || ref.watch(sharedMetaProvider(id)) == null) return SubmissionStatus.empty;
+  ref.watch(storageRevisionProvider);
+  final review = ref.watch(projectByIdProvider(id).select((p) => p?.review));
+  if (review == null) return SubmissionStatus.empty;
+  final labels = await ref.watch(labelUseCasesProvider).labelRepo.loadLabelMap(id);
+  return SubmissionStatus.of(subs, labels, (i) => review[i]);
+}, retry: (_, __) => null);

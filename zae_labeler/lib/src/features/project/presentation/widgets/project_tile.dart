@@ -116,6 +116,7 @@ class ProjectTile extends ConsumerWidget {
     final myRole = shared?.roleOf(ref.watch(currentUidProvider));
     final setupPending = shared != null && ref.watch(collabSetupProvider.select((s) => s.contains(project.id)));
     final conflicts = shared == null ? 0 : ref.watch(openDisputesProvider(project.id)).length;
+    final waiting = shared == null ? 0 : (ref.watch(projectSubmissionStatusProvider(project.id)).value?.waiting.length ?? 0);
 
     final hint = match == null ? null : _matchText(l, match!);
     final started = summary != null && summary.complete + summary.warning > 0;
@@ -209,7 +210,7 @@ class ProjectTile extends ConsumerWidget {
                     ],
                   ),
                 ],
-                if (setupPending || conflicts > 0) ...[
+                if (setupPending || conflicts > 0 || waiting > 0) ...[
                   const SizedBox(height: 10),
                   Wrap(
                     spacing: 8,
@@ -228,6 +229,16 @@ class ProjectTile extends ConsumerWidget {
                           avatar: Icon(Icons.call_split_rounded, size: 18, color: theme.colorScheme.error),
                           label: Text(l.projectList_conflicts(conflicts)),
                           onPressed: () => _openLabelingPage(context, ref),
+                        ),
+                      if (waiting > 0)
+                        Tooltip(
+                          message: l.projectTile_submittedTip,
+                          child: ActionChip(
+                            key: const Key('project-submitted-chip'),
+                            avatar: Icon(Icons.outbox_rounded, size: 18, color: theme.colorScheme.primary),
+                            label: Text(l.projectTile_submitted(waiting)),
+                            onPressed: () => _openReviewPage(context, ref),
+                          ),
                         ),
                     ],
                   ),

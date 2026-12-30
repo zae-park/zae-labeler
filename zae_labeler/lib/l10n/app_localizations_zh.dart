@@ -4782,4 +4782,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get dispute_compareHint => '每个人用不同颜色叠加。点按名字可显示或隐藏。';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '已提交 $count';
+  }
+
+  @override
+  String get projectTile_submittedTip => '已提交审核但尚未确认的标注';
 }

@@ -4856,4 +4856,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get dispute_compareHint => '사람마다 다른 색으로 겹쳤어요. 이름을 눌러 켜고 끌 수 있어요.';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '제출 $count';
+  }
+
+  @override
+  String get projectTile_submittedTip => '작업자가 검수에 냈지만 아직 확인하지 않은 라벨';
 }

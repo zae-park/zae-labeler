@@ -1384,5 +1384,7 @@
     "review_noPreview": "Este elemento no tiene imagen. Ábrelo en etiquetado para ver los datos.",
     "review_position": "{index} de {total}",
     "dispute_compare": "Superponer",
-    "dispute_compareHint": "Cada persona en un color. Toca un nombre para mostrarlo u ocultarlo."
+    "dispute_compareHint": "Cada persona en un color. Toca un nombre para mostrarlo u ocultarlo.",
+    "projectTile_submitted": "{count} enviados",
+    "projectTile_submittedTip": "Etiquetas enviadas a revisión que nadie ha aprobado aún"
 }

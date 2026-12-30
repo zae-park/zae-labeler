@@ -27,7 +27,14 @@ String actorName(ActivityActor a, CollabReview? collab) {
   return a.name.isEmpty ? 'member' : a.name;
 }
 
-Map<String, dynamic> projectStatusJson(Project p, ProjectStats stats, {CollabReview? collab, List<ActivityEvent> activity = const [], required DateTime now}) {
+Map<String, dynamic> projectStatusJson(
+  Project p,
+  ProjectStats stats, {
+  CollabReview? collab,
+  SubmissionStatus? submissions,
+  List<ActivityEvent> activity = const [],
+  required DateTime now,
+}) {
   final labeled = stats.complete + stats.warning;
   final known = [
     for (final c in stats.classes)
@@ -58,6 +65,9 @@ Map<String, dynamic> projectStatusJson(Project p, ProjectStats stats, {CollabRev
     steps.add(
       '${collab.openDisputes.length} items have conflicting labels from different members (list_items filter "disputed"); a reviewer settles them on the Review page.',
     );
+  }
+  if (submissions != null && submissions.waiting.isNotEmpty) {
+    steps.add('${submissions.waiting.length} labels were submitted by members and are waiting for a reviewer (list_items filter "submitted").');
   }
   if (stats.warning > 0) steps.add('${stats.warning} labels have problems such as a class that is no longer in the list (filter "labeled_with_problems").');
   if (stats.aiSuggested > 0) steps.add('${stats.aiSuggested} AI suggestions are waiting for a person to approve (filter "ai_suggested").');
@@ -104,6 +114,13 @@ Map<String, dynamic> projectStatusJson(Project p, ProjectStats stats, {CollabRev
         'members': collab.names.length,
         'open_disputes': collab.openDisputes.length,
         'resolved_disputes': collab.resolvedDisputes.length,
+        if (submissions != null)
+          'submissions': {
+            'submitted': submissions.submitted.length,
+            'waiting_for_review': submissions.waiting.length,
+            if (submissions.submitted.isNotEmpty) 'by_member': {for (final e in submissions.byUser.entries) collab.nameOf(e.key, meLabel: 'you'): e.value},
+            'note': 'A label counts as submitted only while it is unchanged since submission; edited labels must be submitted again.',
+          },
         'tip': 'Call get_quality for per-member numbers and agreement.',
       },
     'activity': {

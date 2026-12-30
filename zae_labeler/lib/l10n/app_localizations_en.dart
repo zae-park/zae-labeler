@@ -5059,4 +5059,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dispute_compareHint =>
       'Each person in a different color. Tap a name to show or hide.';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '$count submitted';
+  }
+
+  @override
+  String get projectTile_submittedTip =>
+      'Labels sent for review that no one has approved yet';
 }

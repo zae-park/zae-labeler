@@ -5064,4 +5064,13 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get dispute_compareHint =>
       'हर व्यक्ति अलग रंग में। दिखाने या छिपाने के लिए नाम पर टैप करें।';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '$count जमा';
+  }
+
+  @override
+  String get projectTile_submittedTip =>
+      'समीक्षा के लिए भेजे गए लेबल जिन्हें अभी किसी ने स्वीकृत नहीं किया';
 }

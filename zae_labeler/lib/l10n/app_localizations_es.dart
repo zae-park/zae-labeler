@@ -5109,4 +5109,13 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get dispute_compareHint =>
       'Cada persona en un color. Toca un nombre para mostrarlo u ocultarlo.';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '$count enviados';
+  }
+
+  @override
+  String get projectTile_submittedTip =>
+      'Etiquetas enviadas a revisión que nadie ha aprobado aún';
 }
