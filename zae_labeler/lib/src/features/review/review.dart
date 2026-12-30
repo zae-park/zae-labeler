@@ -8,6 +8,6 @@ export 'domain/collab_review.dart' show CollabReview;
 export 'domain/project_stats.dart' show ClassStat, ProjectStats, ReviewItem, computeProjectStats, reviewItemOf, reviewUnitsOf;
 export 'domain/quality_stats.dart' show MemberQuality, QualityReport;
 export 'presentation/ai_action_card.dart' show AiActionCard;
-export 'presentation/review_mark_button.dart' show ReviewMarkButton, toggleReviewMark;
+export 'presentation/review_mark_button.dart' show ReviewMarkButton, approvalFor, toggleReviewMark;
 export 'presentation/prediction_import_dialog.dart' show canImportPredictions, importPredictions;
 export 'presentation/review_page.dart' show ReviewPage;

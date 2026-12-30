@@ -122,10 +122,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get configPage_confirm => '확인';
 
   @override
-  String get progressBar_complete => '완료';
+  String get progressBar_complete => '라벨 있음';
 
   @override
-  String get progressBar_incomplete => '미완료';
+  String get progressBar_incomplete => '라벨 없음';
 
   @override
   String get progressBar_warning => '경고';
@@ -136,7 +136,7 @@ class AppLocalizationsKo extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return '완료: $complete  |  주의: $warning  |  미완료: $incomplete';
+    return '라벨 있음: $complete  |  주의: $warning  |  라벨 없음: $incomplete';
   }
 
   @override
@@ -320,7 +320,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labeling_autoAdvance => '라벨 선택 후 다음으로';
 
   @override
-  String get labeling_nextIncomplete => '다음 미완료';
+  String get labeling_nextIncomplete => '다음 빈 항목';
 
   @override
   String get labeling_allComplete => '모든 항목을 라벨링했습니다.';
@@ -350,7 +350,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shortcut_firstLast => '처음 / 마지막 항목';
 
   @override
-  String get shortcut_nextIncomplete => '다음 미완료 항목';
+  String get shortcut_nextIncomplete => '라벨이 없는 다음 항목';
 
   @override
   String get shortcut_selectClass => '클래스 1~9 선택';
@@ -472,7 +472,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total 완료';
+    return '라벨 $complete / $total';
   }
 
   @override
@@ -977,13 +977,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get review_clearFilters => '필터 해제';
 
   @override
-  String get status_complete => '완료';
+  String get status_complete => '라벨 있음';
 
   @override
   String get status_warning => '경고';
 
   @override
-  String get status_incomplete => '미완료';
+  String get status_incomplete => '라벨 없음';
 
   @override
   String get shortcut_reviewApprove => '확인 표시(다시 누르면 해제)';
@@ -2996,7 +2996,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quality_assigned => '담당 진행';
 
   @override
-  String get quality_assignedHint => '항목 배정에서 맡은 항목 중 완료된 수 / 맡은 수';
+  String get quality_assignedHint => '항목 배정에서 맡은 항목 중 라벨을 붙인 수 / 맡은 수';
 
   @override
   String get agent_setupTitle => '모든 앱에 한 번에';
@@ -3230,7 +3230,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return '완료 ($percent%)';
+    return '라벨링 ($percent%)';
   }
 
   @override
@@ -3506,7 +3506,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      '\"AI 제안\" 표시 없이 완료된 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다.';
+      '\"AI 제안\" 표시 없이 일반 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다.';
 
   @override
   String get export_preview => '미리보기';
@@ -3640,7 +3640,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      '← →로 넘기고, N은 다음 미완료 항목이에요. ?를 누르면 단축키를 모두 볼 수 있어요. 저장은 자동이에요.';
+      '← →로 넘기고, N은 라벨이 없는 다음 항목이에요. ?를 누르면 단축키를 모두 볼 수 있어요. 저장은 자동이에요.';
 
   @override
   String get guide_poly1_t => '점을 찍어 그리기';
@@ -3754,7 +3754,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_rv1_t => '한눈에 보기';
 
   @override
-  String get guide_rv1_b => '완료·경고·미완료와 클래스 분포를 보고, 상태·검수·클래스 필터로 볼 항목만 추려요.';
+  String get guide_rv1_b =>
+      '라벨 있음·주의·라벨 없음과 클래스 분포를 보고, 상태·검수·클래스 필터로 볼 항목만 추려요.';
 
   @override
   String get guide_rv2_t => '확인 / 수정 필요 표시';
@@ -3991,7 +3992,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total 완료';
+    return '라벨 $done/$total';
   }
 
   @override
@@ -4642,14 +4643,14 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get projectList_statToday => '오늘 완료';
+  String get projectList_statToday => '오늘 라벨링';
 
   @override
   String get projectList_statAttention => '확인할 일';
 
   @override
   String todo_todayDone(int count) {
-    return '오늘 $count개 완료';
+    return '오늘 $count개 라벨링';
   }
 
   @override
@@ -4732,4 +4733,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sample_triangle => '세모';
+
+  @override
+  String get review_changedSinceApproval => '확인한 뒤 라벨이 바뀌었어요. 다시 확인해 주세요.';
+
+  @override
+  String get review_changedShort => '확인 뒤 바뀜';
+
+  @override
+  String projectTile_approved(int approved) {
+    return '확인 $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '확인 뒤 바뀜 $count';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return '확인 ($percent%)';
+  }
 }

@@ -125,10 +125,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get configPage_confirm => 'पुष्टि करें';
 
   @override
-  String get progressBar_complete => 'पूर्ण';
+  String get progressBar_complete => 'लेबल वाले';
 
   @override
-  String get progressBar_incomplete => 'अपूर्ण';
+  String get progressBar_incomplete => 'बिना लेबल';
 
   @override
   String get progressBar_warning => 'चेतावनी';
@@ -139,7 +139,7 @@ class AppLocalizationsHi extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'पूर्ण: $complete  |  चेतावनी: $warning  |  अपूर्ण: $incomplete';
+    return 'लेबल वाले: $complete  |  चेतावनी: $warning  |  बिना लेबल: $incomplete';
   }
 
   @override
@@ -325,7 +325,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get labeling_autoAdvance => 'लेबल करने के बाद अगले पर जाएँ';
 
   @override
-  String get labeling_nextIncomplete => 'अगला अपूर्ण';
+  String get labeling_nextIncomplete => 'अगला बिना लेबल';
 
   @override
   String get labeling_allComplete => 'सभी आइटम लेबल हो चुके हैं।';
@@ -355,7 +355,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shortcut_firstLast => 'पहला / आखिरी आइटम';
 
   @override
-  String get shortcut_nextIncomplete => 'अगला अपूर्ण आइटम';
+  String get shortcut_nextIncomplete => 'बिना लेबल वाला अगला आइटम';
 
   @override
   String get shortcut_selectClass => 'क्लास 1–9 चुनें';
@@ -480,7 +480,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total पूर्ण';
+    return 'लेबल $complete / $total';
   }
 
   @override
@@ -1029,13 +1029,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get review_clearFilters => 'फ़िल्टर हटाएँ';
 
   @override
-  String get status_complete => 'पूर्ण';
+  String get status_complete => 'लेबल किया';
 
   @override
   String get status_warning => 'चेतावनी';
 
   @override
-  String get status_incomplete => 'अपूर्ण';
+  String get status_incomplete => 'बिना लेबल';
 
   @override
   String get shortcut_reviewApprove =>
@@ -3118,7 +3118,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quality_assigned => 'सौंपे गए';
 
   @override
-  String get quality_assignedHint => 'आइटम बँटवारे में पूर्ण / सौंपे गए';
+  String get quality_assignedHint => 'आइटम बँटवारे में लेबल किए / सौंपे गए';
 
   @override
   String get agent_setupTitle => 'सभी ऐप एक साथ';
@@ -3359,7 +3359,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return 'पूर्ण ($percent%)';
+    return 'लेबल किए ($percent%)';
   }
 
   @override
@@ -3653,7 +3653,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'तैयार लेबल के रूप में सहेजे जाते हैं (AI सुझाव निशान नहीं)। आपके स्वीकृत लेबल नहीं बदलते।';
+      'सामान्य लेबल के रूप में सहेजे जाते हैं (AI सुझाव निशान नहीं)। आपके स्वीकृत लेबल नहीं बदलते।';
 
   @override
   String get export_preview => 'पूर्वावलोकन';
@@ -3795,7 +3795,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      'चलने के लिए ← → और अगले अधूरे आइटम के लिए N। सभी शॉर्टकट के लिए ? दबाएँ। सब कुछ अपने आप सहेजा जाता है।';
+      'चलने के लिए ← → और बिना लेबल वाले अगले आइटम के लिए N। सभी शॉर्टकट के लिए ? दबाएँ। सब कुछ अपने आप सहेजा जाता है।';
 
   @override
   String get guide_poly1_t => 'रूपरेखा के लिए बिंदु क्लिक करें';
@@ -3920,7 +3920,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_rv1_b =>
-      'पूर्ण / चेतावनी / अपूर्ण और क्लास मिश्रण देखें, फिर स्थिति, समीक्षा और क्लास फ़िल्टर से सूची छोटी करें।';
+      'लेबल वाले / चेतावनी / बिना लेबल और क्लास मिश्रण देखें, फिर स्थिति, समीक्षा और क्लास फ़िल्टर से सूची छोटी करें।';
 
   @override
   String get guide_rv2_t => 'स्वीकृत या चिह्नित करें';
@@ -4164,7 +4164,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total पूरे';
+    return 'लेबल $done/$total';
   }
 
   @override
@@ -4843,14 +4843,14 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get projectList_statToday => 'आज पूरे';
+  String get projectList_statToday => 'आज लेबल किए';
 
   @override
   String get projectList_statAttention => 'जाँचने हैं';
 
   @override
   String todo_todayDone(int count) {
-    return 'आज $count पूरे';
+    return 'आज $count लेबल किए';
   }
 
   @override
@@ -4935,4 +4935,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sample_triangle => 'त्रिभुज';
+
+  @override
+  String get review_changedSinceApproval =>
+      'मंज़ूरी के बाद लेबल बदल गया। कृपया फिर से जाँचें।';
+
+  @override
+  String get review_changedShort => 'मंज़ूरी के बाद बदला';
+
+  @override
+  String projectTile_approved(int approved) {
+    return 'स्वीकृत $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return 'मंज़ूरी के बाद बदले $count';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return 'स्वीकृत ($percent%)';
+  }
 }

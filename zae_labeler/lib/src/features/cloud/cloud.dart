@@ -4,7 +4,8 @@
 // 다른 기능은 이 파일만 불러옵니다(내부 파일을 직접 부르면 check_layers가 실패). 밖에 새 이름이 필요하면 여기에 추가하세요.
 export 'application/app_features.dart' show AppFeatures, appFeaturesProvider, featureRequestsProvider, isAdminProvider;
 export 'application/collab_data.dart' show collabSetupProvider;
-export 'application/collab_providers.dart' show currentUidProvider, pendingInviteProvider, sharedMetaProvider, sharedRegistryProvider, sharedRemoteProvider;
+export 'application/collab_providers.dart'
+    show canApproveProvider, currentUidProvider, pendingInviteProvider, sharedMetaProvider, sharedRegistryProvider, sharedRemoteProvider;
 export 'domain/label_dispute.dart' show DisputeKind, LabelDispute;
 export 'application/label_disputes.dart' show SeenDisputes, openDisputesProvider, projectDisputesProvider, seenDisputesProvider;
 export 'domain/shared_project.dart' show SharedRole;

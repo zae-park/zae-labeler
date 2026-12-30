@@ -37,10 +37,10 @@
     "configPage_classes": "Classes",
     "configPage_dataList": "Data List",
     "configPage_confirm": "Confirm",
-    "progressBar_complete": "complete",
-    "progressBar_incomplete": "incomplete",
+    "progressBar_complete": "labeled",
+    "progressBar_incomplete": "not labeled",
     "progressBar_warning": "warning",
-    "labeling_status_summary": "Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}",
+    "labeling_status_summary": "Labeled: {complete}  |  Warning: {warning}  |  Not labeled: {incomplete}",
     "@labeling_status_summary": {
         "description": "라벨링 진행 요약",
         "placeholders": {
@@ -150,7 +150,7 @@
     "common_close": "Close",
     "labeling_classes": "Classes",
     "labeling_autoAdvance": "Go to next after labeling",
-    "labeling_nextIncomplete": "Next incomplete",
+    "labeling_nextIncomplete": "Next unlabeled",
     "labeling_allComplete": "Every item is labeled.",
     "labeling_saving": "Saving…",
     "labeling_saved": "Saved",
@@ -160,7 +160,7 @@
     "labeling_target": "Compared",
     "shortcut_prevNext": "Previous / next item",
     "shortcut_firstLast": "First / last item",
-    "shortcut_nextIncomplete": "Next incomplete item",
+    "shortcut_nextIncomplete": "Next item without a label",
     "shortcut_selectClass": "Select class 1–9",
     "shortcut_help": "Show shortcuts",
     "shortcut_zoom": "Zoom in/out (drag with wheel to pan)",
@@ -219,7 +219,7 @@
     "projectTile_files": "Export & backup",
     "projectTile_exportHint": "COCO, YOLO and other training formats",
     "projectTile_downloadHint": "Settings and labels in one file, to import on another device",
-    "projectTile_progress": "{complete} / {total} done",
+    "projectTile_progress": "Labeled {complete} / {total}",
     "@projectTile_progress": {
         "placeholders": {
             "complete": {
@@ -472,9 +472,9 @@
     "review_status": "Status",
     "review_reviewFilter": "Review",
     "review_clearFilters": "Clear filters",
-    "status_complete": "Done",
+    "status_complete": "Labeled",
     "status_warning": "Warning",
-    "status_incomplete": "Not done",
+    "status_incomplete": "Not labeled",
     "shortcut_reviewApprove": "Mark approved (press again to clear)",
     "shortcut_reviewNeedsFix": "Mark needs fix (press again to clear)",
     "review_class": "Class",
@@ -1848,7 +1848,7 @@
     },
     "itemBrowser_mine": "Mine",
     "quality_assigned": "Assigned",
-    "quality_assignedHint": "Completed / assigned items under item assignment",
+    "quality_assignedHint": "Labeled / assigned items under item assignment",
     "agent_setupTitle": "All apps at once",
     "agent_setupDesc": "Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each.",
     "agent_setupNote": "When it finishes, quit and reopen the agent app. A browser page can't look at the apps on your computer, so this one command does the scan.",
@@ -1927,7 +1927,7 @@
     "common_clear": "Clear",
     "projectList_statProjects": "projects",
     "projectList_statActive": "in progress",
-    "projectList_statDone": "done ({percent}%)",
+    "projectList_statDone": "labeled ({percent}%)",
     "@projectList_statDone": {
         "placeholders": {
             "percent": {
@@ -2151,7 +2151,7 @@
             }
         }
     },
-    "predict_confirmedKept": "Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.",
+    "predict_confirmedKept": "Saved as regular labels (no AI-suggestion mark). Labels you approved are not changed.",
     "export_preview": "Preview",
     "export_previewEmpty": "No labels yet — this is what an empty export looks like.",
     "export_previewFailed": "Couldn't build a preview.",
@@ -2214,7 +2214,7 @@
     "guide_zoom_bDesktop": "Scroll to zoom and drag with the wheel pressed to pan (pinch on a trackpad). Right-click for the quick menu.",
     "guide_nav_t": "On to the next item",
     "guide_nav_bTouch": "Use “Next” at the bottom. Tap the counter in the middle to open the full item list. Everything saves automatically.",
-    "guide_nav_bDesktop": "Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.",
+    "guide_nav_bDesktop": "Use ← → to move and N for the next item without a label. Press ? for every shortcut. Everything saves automatically.",
     "guide_poly1_t": "Click points to outline",
     "guide_poly1_b": "Tap along the outline of the object. Tap the first point again to close the shape.",
     "guide_poly2_t": "Adjust points and shapes",
@@ -2257,7 +2257,7 @@
     "guide_pc4_t": "Start labeling",
     "guide_pc4_b": "Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.",
     "guide_rv1_t": "See it at a glance",
-    "guide_rv1_b": "Check done / warning / not done and the class mix, then narrow the list with the status, review and class filters.",
+    "guide_rv1_b": "Check labeled / warning / not labeled and the class mix, then narrow the list with the status, review and class filters.",
     "guide_rv2_t": "Approve or flag",
     "guide_rv2_bTouch": "Swipe an item right to approve, left to flag it for fixing. You can leave a note on a flag.",
     "guide_rv2_bDesktop": "Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.",
@@ -2404,7 +2404,7 @@
         }
     },
     "myPage_noProjects": "No projects yet.",
-    "myPage_progress": "{done}/{total} done",
+    "myPage_progress": "Labeled {done}/{total}",
     "@myPage_progress": {
         "placeholders": {
             "done": {
@@ -2831,9 +2831,9 @@
             }
         }
     },
-    "projectList_statToday": "done today",
+    "projectList_statToday": "labeled today",
     "projectList_statAttention": "to check",
-    "todo_todayDone": "{count} done today",
+    "todo_todayDone": "{count} labeled today",
     "todo_moreActive": "{count} more in progress",
     "@todo_todayDone": {
         "placeholders": {
@@ -2898,5 +2898,31 @@
     "sample_name": "Sample: shapes",
     "sample_circle": "circle",
     "sample_square": "square",
-    "sample_triangle": "triangle"
+    "sample_triangle": "triangle",
+    "review_changedSinceApproval": "The label changed after it was approved. Please review it again.",
+    "review_changedShort": "Changed after approval",
+    "projectTile_approved": "Approved {approved}",
+    "@projectTile_approved": {
+        "placeholders": {
+            "approved": {
+                "type": "int"
+            }
+        }
+    },
+    "projectTile_changed": "{count} changed after approval",
+    "@projectTile_changed": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectList_statApproved": "approved ({percent}%)",
+    "@projectList_statApproved": {
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
+    }
 }

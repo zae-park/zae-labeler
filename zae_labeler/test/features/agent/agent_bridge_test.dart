@@ -190,6 +190,21 @@ void main() {
       await c.read(projectSummaryProvider('p').future);
       expect(storage.loadAllCalls, before);
       expect(c.read(projectListProvider).value!.single.review['d0']?.status, ReviewStatus.approved);
+      expect(c.read(projectListProvider).value!.single.review['d0']!.fingerprint, isNotEmpty, reason: '지문을 기기 라벨로 채움');
+      // 확인 수는 라벨을 다시 읽지 않고 반영
+      expect(c.read(projectProgressProvider('p')).value!.approved, 1);
+    });
+
+    test('예전 확인(지문 없음)은 한 번 채우고, 다시 부르면 아무것도 하지 않음', () async {
+      await setUpContainer(
+        _project(LabelingMode.singleClassification).copyWith(review: ProjectReview.empty.set('d0', const ReviewMark.approved())),
+        labels: [SingleClassificationLabelModel(dataId: 'd0', label: 'cat', labeledAt: _t)],
+      );
+      await c.read(projectListProvider.future);
+      final notifier = c.read(projectListProvider.notifier);
+      expect(await notifier.fillApprovalFingerprints('p'), 1);
+      expect(c.read(projectListProvider).value!.single.review['d0']!.fingerprint, isNotEmpty);
+      expect(await notifier.fillApprovalFingerprints('p'), 0);
     });
 
     test('set_label은 저장하고 AI 제안으로 표시한다', () async {

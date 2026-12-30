@@ -99,12 +99,12 @@ class _ItemBrowserState extends State<ItemBrowser> {
       final project = ProviderScope.containerOf(context, listen: false).read(projectByIdProvider(vm.project.id));
       _notes = {
         for (final e in (project ?? vm.project).review.marks.entries)
-          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+          if (e.value.displayNote.trim().isNotEmpty) e.key: e.value.displayNote.trim(),
       };
     } catch (_) {
       _notes = {
         for (final e in vm.project.review.marks.entries)
-          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+          if (e.value.displayNote.trim().isNotEmpty) e.key: e.value.displayNote.trim(),
       };
     }
   }

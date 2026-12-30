@@ -53,6 +53,7 @@ class ReviewItemTile extends ConsumerWidget {
     final theme = Theme.of(context);
     final colors = StatusColors.of(context);
     final mark = item.mark;
+    final canApprove = ref.watch(canApproveProvider(project.id));
     final instances = ProjectStats.countsInstances(project.mode);
     final labelText = item.counts.isEmpty ? l.review_noLabel : [for (final e in item.counts.entries) instances ? '${e.key} ×${e.value}' : e.key].join(', ');
     final statusColor = switch (item.status) {
@@ -104,6 +105,23 @@ class ReviewItemTile extends ConsumerWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(color: theme.colorScheme.error),
             ),
+          if (item.changedSinceApproval)
+            Row(
+              key: ValueKey('review-changed-${item.id}'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.published_with_changes_rounded, size: 14, color: Colors.orange.shade700),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    l.review_changedShort,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: Colors.orange.shade800),
+                  ),
+                ),
+              ],
+            ),
           if (mark?.status == ReviewStatus.aiSuggested)
             Row(
               mainAxisSize: MainAxisSize.min,
@@ -136,13 +154,14 @@ class ReviewItemTile extends ConsumerWidget {
                 await showDisputeDialog(context, project: project, dispute: d, current: CloudSyncEngine.entryOf(label));
               },
             ),
-          IconButton(
-            tooltip: l.review_approve,
-            isSelected: mark?.status == ReviewStatus.approved,
-            icon: const Icon(Icons.check_circle_outline),
-            selectedIcon: Icon(Icons.verified_rounded, color: Colors.green.shade600),
-            onPressed: onApprove,
-          ),
+          if (canApprove)
+            IconButton(
+              tooltip: l.review_approve,
+              isSelected: mark?.status == ReviewStatus.approved,
+              icon: const Icon(Icons.check_circle_outline),
+              selectedIcon: Icon(Icons.verified_rounded, color: Colors.green.shade600),
+              onPressed: onApprove,
+            ),
           IconButton(
             tooltip: mark?.status == ReviewStatus.needsFix ? l.review_clear : l.review_markNeedsFix,
             isSelected: mark?.status == ReviewStatus.needsFix,
@@ -201,7 +220,7 @@ class ReviewItemTile extends ConsumerWidget {
       ),
       confirmDismiss: (dir) async {
         if (dir == DismissDirection.startToEnd) {
-          onApprove();
+          if (canApprove) onApprove();
         } else {
           onNeedsFix();
         }

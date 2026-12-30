@@ -122,10 +122,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get configPage_confirm => '确认';
 
   @override
-  String get progressBar_complete => '已完成';
+  String get progressBar_complete => '已标注';
 
   @override
-  String get progressBar_incomplete => '未完成';
+  String get progressBar_incomplete => '未标注';
 
   @override
   String get progressBar_warning => '警告';
@@ -136,7 +136,7 @@ class AppLocalizationsZh extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return '已完成: $complete  |  警告: $warning  |  未完成: $incomplete';
+    return '已标注: $complete  |  警告: $warning  |  未标注: $incomplete';
   }
 
   @override
@@ -320,7 +320,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labeling_autoAdvance => '标注后跳到下一项';
 
   @override
-  String get labeling_nextIncomplete => '下一个未完成';
+  String get labeling_nextIncomplete => '下一个未标注';
 
   @override
   String get labeling_allComplete => '所有项目均已标注。';
@@ -350,7 +350,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shortcut_firstLast => '第一项 / 最后一项';
 
   @override
-  String get shortcut_nextIncomplete => '下一个未完成项';
+  String get shortcut_nextIncomplete => '下一个没有标注的项';
 
   @override
   String get shortcut_selectClass => '选择类别 1–9';
@@ -472,7 +472,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '已完成 $complete / $total';
+    return '已标注 $complete / $total';
   }
 
   @override
@@ -980,13 +980,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_clearFilters => '清除筛选';
 
   @override
-  String get status_complete => '已完成';
+  String get status_complete => '已标注';
 
   @override
   String get status_warning => '警告';
 
   @override
-  String get status_incomplete => '未完成';
+  String get status_incomplete => '未标注';
 
   @override
   String get shortcut_reviewApprove => '标为已确认（再按一次取消）';
@@ -2955,7 +2955,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quality_assigned => '已分配';
 
   @override
-  String get quality_assignedHint => '项目分配下的已完成 / 已分配';
+  String get quality_assignedHint => '项目分配下的已标注 / 已分配';
 
   @override
   String get agent_setupTitle => '一次添加到所有应用';
@@ -3182,7 +3182,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return '已完成（$percent%）';
+    return '已标注 ($percent%)';
   }
 
   @override
@@ -3464,7 +3464,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get predict_confirmedKept => '保存为已完成标注（无 AI 建议标记）。已确认的标注不会改变。';
+  String get predict_confirmedKept => '保存为普通标注（无 AI 建议标记）。已确认的标注不会改变。';
 
   @override
   String get export_preview => '预览';
@@ -3594,7 +3594,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_nav_bTouch => '使用底部的“下一个”。点击中间的计数可打开完整项目列表。所有内容自动保存。';
 
   @override
-  String get guide_nav_bDesktop => '用 ← → 移动，N 跳到下一个未完成项。按 ? 查看全部快捷键。所有内容自动保存。';
+  String get guide_nav_bDesktop => '用 ← → 移动，N 跳到下一个未标注项。按 ? 查看全部快捷键。所有内容自动保存。';
 
   @override
   String get guide_poly1_t => '点击各点勾勒轮廓';
@@ -3704,7 +3704,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_rv1_t => '一目了然';
 
   @override
-  String get guide_rv1_b => '查看已完成 / 警告 / 未完成和类别分布，再用状态、审核和类别筛选缩小列表。';
+  String get guide_rv1_b => '查看已标注 / 警告 / 未标注和类别分布，再用状态、审核和类别筛选缩小列表。';
 
   @override
   String get guide_rv2_t => '确认或标记需修改';
@@ -3933,7 +3933,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '已完成 $done/$total';
+    return '已标注 $done/$total';
   }
 
   @override
@@ -4570,14 +4570,14 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get projectList_statToday => '今日完成';
+  String get projectList_statToday => '今日标注';
 
   @override
   String get projectList_statAttention => '待处理';
 
   @override
   String todo_todayDone(int count) {
-    return '今日完成 $count 项';
+    return '今日标注 $count 个';
   }
 
   @override
@@ -4659,4 +4659,25 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get sample_triangle => '三角形';
+
+  @override
+  String get review_changedSinceApproval => '确认后标注已更改，请重新确认。';
+
+  @override
+  String get review_changedShort => '确认后已更改';
+
+  @override
+  String projectTile_approved(int approved) {
+    return '已确认 $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '确认后更改 $count';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return '已确认 ($percent%)';
+  }
 }

@@ -572,17 +572,19 @@ class _ListHeader extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    var done = 0, total = 0, active = 0, today = 0, attention = 0;
+    var done = 0, total = 0, active = 0, today = 0, attention = 0, approved = 0;
     for (final p in projects) {
       today += ref.watch(todayCompletedProvider(p.id));
       attention += ref.watch(todoAttentionProvider(p.id)).count;
-      final s = ref.watch(projectSummaryProvider(p.id)).value;
+      final s = ref.watch(projectProgressProvider(p.id)).value;
       if (s == null) continue;
       done += s.complete;
+      approved += s.approved;
       total += s.total;
       if (s.complete > 0 && s.complete < s.total) active++;
     }
     final percent = total == 0 ? 0 : (done * 100 / total).floor();
+    final approvedPercent = total == 0 ? 0 : (approved * 100 / total).floor();
     final note = theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant);
 
     Widget stat(IconData icon, String value, String label, {Color? color}) => Row(
@@ -652,7 +654,9 @@ class _ListHeader extends ConsumerWidget {
             children: [
               stat(Icons.folder_outlined, '${projects.length}', l.projectList_statProjects),
               stat(Icons.pending_actions_rounded, '$active', l.projectList_statActive),
-              stat(Icons.check_circle_outline_rounded, '$done/$total', l.projectList_statDone(percent), color: StatusColors.of(context).complete),
+              stat(Icons.edit_note_rounded, '$done/$total', l.projectList_statDone(percent), color: StatusColors.of(context).complete),
+              // 검수에서 확인한 항목(진짜 끝난 것). 확인한 적이 있을 때만
+              if (approved > 0) stat(Icons.verified_rounded, '$approved/$total', l.projectList_statApproved(approvedPercent), color: Colors.green.shade600),
               // 오늘 한 것·확인할 일은 있을 때만(0을 크게 보여 주지 않음)
               if (today > 0) stat(Icons.today_rounded, '+$today', l.projectList_statToday, color: scheme.primary),
               if (attention > 0) stat(Icons.flag_outlined, '$attention', l.projectList_statAttention, color: scheme.error),

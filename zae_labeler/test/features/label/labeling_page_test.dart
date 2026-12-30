@@ -134,7 +134,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.slash);
     await tester.pumpAndSettle();
     expect(find.text('Keyboard shortcuts'), findsOneWidget);
-    expect(find.text('Next incomplete item'), findsOneWidget);
+    expect(find.text('Next item without a label'), findsOneWidget);
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
   });
@@ -185,7 +185,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
     await tester.pumpAndSettle();
-    expect(find.descendant(of: find.byKey(const Key('task-header')), matching: find.text('Done')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const Key('task-header')), matching: find.text('Labeled')), findsOneWidget);
   });
 
   testWidgets('키포인트 프로젝트에 섞인 텍스트 파일은 열지 않고 안내한다', (tester) async {
@@ -238,13 +238,14 @@ void main() {
 
       await tester.tap(find.byKey(const Key('ai-confirm')));
       await tester.pumpAndSettle();
-      expect(markOf('d1'), const ReviewMark.approved());
+      expect(markOf('d1')?.status, ReviewStatus.approved);
+      expect(markOf('d1')!.fingerprint, isNotEmpty, reason: '확인할 때 라벨 지문을 남김');
       expect(vm.currentIndex, 2);
 
       // A 키도 확인하고 다음
       await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
       await tester.pumpAndSettle();
-      expect(markOf('d2'), const ReviewMark.approved());
+      expect(markOf('d2')?.status, ReviewStatus.approved);
       expect(vm.currentIndex, 3);
       expect(vm.aiDraftCount, 0);
     });

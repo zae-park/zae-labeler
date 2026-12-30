@@ -142,7 +142,7 @@ void main() {
     expect(find.text('c4'), findsOneWidget);
     expect(find.text('c5'), findsNothing);
     expect(find.text('+2'), findsOneWidget);
-    expect(find.text('0 / 3 done'), findsOneWidget);
+    expect(find.text('Labeled 0 / 3'), findsOneWidget);
   });
 
   testWidgets('검색과 이름순 정렬', (tester) async {

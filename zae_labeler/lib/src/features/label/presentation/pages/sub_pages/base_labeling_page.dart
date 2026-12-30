@@ -12,6 +12,7 @@ import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 
 import '../../../../autolabel/autolabel.dart' show AskAiButton;
+import '../../../../cloud/cloud.dart' show canApproveProvider;
 import '../../../../project/project.dart';
 import '../../../../review/review.dart';
 import '../../../../settings/settings.dart';
@@ -309,7 +310,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       actions: [
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
-        if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
+        if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId, label: vm.currentLabel),
         GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
         AskAiButton(project: vm.project),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
@@ -518,7 +519,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         _confirmAiDraft(context, vm);
         return KeyEventResult.handled;
       }
-      toggleReviewMark(ProviderScope.containerOf(context, listen: false), vm.project.id, vm.currentItemId, status);
+      toggleReviewMark(ProviderScope.containerOf(context, listen: false), vm.project.id, vm.currentItemId, status, label: vm.currentLabel);
     } else if (key == LogicalKeyboardKey.slash || key == LogicalKeyboardKey.question || key == LogicalKeyboardKey.f1) {
       _showShortcuts(context);
     } else if (key.keyId >= LogicalKeyboardKey.digit1.keyId && key.keyId <= LogicalKeyboardKey.digit9.keyId) {
@@ -535,7 +536,9 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   Future<void> _confirmAiDraft(BuildContext context, T vm) async {
     final id = vm.currentItemId;
     if (id.isEmpty) return;
-    await ProviderScope.containerOf(context, listen: false).read(projectListProvider.notifier).setReviewMark(vm.project.id, id, const ReviewMark.approved());
+    final container = ProviderScope.containerOf(context, listen: false);
+    if (!container.read(canApproveProvider(vm.project.id))) return;
+    await container.read(projectListProvider.notifier).setReviewMark(vm.project.id, id, approvalFor(vm.currentLabel));
     if (context.mounted) await _moveToNextIncomplete(context, vm);
   }
 
@@ -581,12 +584,19 @@ class _CurrentStatus extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          if (status != LabelStatus.incomplete) ...[
+          // 라벨 있음은 체크 표시만(좁은 앱바에서 글자가 넘치지 않게), 주의만 글자로
+          if (status == LabelStatus.complete)
+            Tooltip(
+              message: text,
+              child: Icon(Icons.check_circle_rounded, size: 14, color: color),
+            )
+          else
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            ),
+          if (status == LabelStatus.warning) ...[
             const SizedBox(width: 4),
             Text(
               text,

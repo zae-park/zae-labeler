@@ -25,7 +25,7 @@ class TodoAttention {
 /// 프로젝트별 확인할 일(충돌·경고·공동 작업 설정). 이미 읽어 둔 정보만 씁니다(서버 읽기 없음).
 final todoAttentionProvider = Provider.family<TodoAttention, String>((ref, projectId) {
   final shared = ref.watch(sharedMetaProvider(projectId));
-  final summary = ref.watch(projectSummaryProvider(projectId)).value;
+  final summary = ref.watch(projectProgressProvider(projectId)).value;
   return TodoAttention(
     conflicts: shared == null ? 0 : ref.watch(openDisputesProvider(projectId)).length,
     warnings: summary?.warning ?? 0,
@@ -105,7 +105,7 @@ class ProjectDashboard extends ConsumerWidget {
           ),
         );
       }
-      final s = ref.watch(projectSummaryProvider(p.id)).value;
+      final s = ref.watch(projectProgressProvider(p.id)).value;
       if (s == null) continue;
       if (s.total > 0 && s.complete + s.warning > 0 && s.complete < s.total) {
         continuing.add((p, s, ref.watch(projectLastActivityProvider(p.id)).value?.$1));

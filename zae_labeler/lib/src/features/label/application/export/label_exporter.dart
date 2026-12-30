@@ -363,7 +363,8 @@ class LabelExporter {
     if (options.approvedOnly) {
       final approved = {
         for (final e in labels.entries)
-          if (project.review[e.key]?.status == ReviewStatus.approved) e.key: e.value,
+          // 확인한 뒤 라벨이 바뀐 항목은 빼고, 확인한 그대로인 것만
+          if (project.review.isApproved(e.key, e.value)) e.key: e.value,
       };
       return LabelExporter(
         project: project,

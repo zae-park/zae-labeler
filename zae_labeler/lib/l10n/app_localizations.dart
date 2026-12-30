@@ -331,13 +331,13 @@ abstract class AppLocalizations {
   /// No description provided for @progressBar_complete.
   ///
   /// In en, this message translates to:
-  /// **'complete'**
+  /// **'labeled'**
   String get progressBar_complete;
 
   /// No description provided for @progressBar_incomplete.
   ///
   /// In en, this message translates to:
-  /// **'incomplete'**
+  /// **'not labeled'**
   String get progressBar_incomplete;
 
   /// No description provided for @progressBar_warning.
@@ -349,7 +349,7 @@ abstract class AppLocalizations {
   /// 라벨링 진행 요약
   ///
   /// In en, this message translates to:
-  /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
+  /// **'Labeled: {complete}  |  Warning: {warning}  |  Not labeled: {incomplete}'**
   String labeling_status_summary(
     Object complete,
     Object warning,
@@ -695,7 +695,7 @@ abstract class AppLocalizations {
   /// No description provided for @labeling_nextIncomplete.
   ///
   /// In en, this message translates to:
-  /// **'Next incomplete'**
+  /// **'Next unlabeled'**
   String get labeling_nextIncomplete;
 
   /// No description provided for @labeling_allComplete.
@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @shortcut_nextIncomplete.
   ///
   /// In en, this message translates to:
-  /// **'Next incomplete item'**
+  /// **'Next item without a label'**
   String get shortcut_nextIncomplete;
 
   /// No description provided for @shortcut_selectClass.
@@ -983,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectTile_progress.
   ///
   /// In en, this message translates to:
-  /// **'{complete} / {total} done'**
+  /// **'Labeled {complete} / {total}'**
   String projectTile_progress(int complete, int total);
 
   /// No description provided for @account_signedOut.
@@ -1913,7 +1913,7 @@ abstract class AppLocalizations {
   /// No description provided for @status_complete.
   ///
   /// In en, this message translates to:
-  /// **'Done'**
+  /// **'Labeled'**
   String get status_complete;
 
   /// No description provided for @status_warning.
@@ -1925,7 +1925,7 @@ abstract class AppLocalizations {
   /// No description provided for @status_incomplete.
   ///
   /// In en, this message translates to:
-  /// **'Not done'**
+  /// **'Not labeled'**
   String get status_incomplete;
 
   /// No description provided for @shortcut_reviewApprove.
@@ -5231,7 +5231,7 @@ abstract class AppLocalizations {
   /// No description provided for @quality_assignedHint.
   ///
   /// In en, this message translates to:
-  /// **'Completed / assigned items under item assignment'**
+  /// **'Labeled / assigned items under item assignment'**
   String get quality_assignedHint;
 
   /// No description provided for @agent_setupTitle.
@@ -5663,7 +5663,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_statDone.
   ///
   /// In en, this message translates to:
-  /// **'done ({percent}%)'**
+  /// **'labeled ({percent}%)'**
   String projectList_statDone(int percent);
 
   /// No description provided for @data_acceptsTitle.
@@ -6077,7 +6077,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_confirmedKept.
   ///
   /// In en, this message translates to:
-  /// **'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.'**
+  /// **'Saved as regular labels (no AI-suggestion mark). Labels you approved are not changed.'**
   String get predict_confirmedKept;
 
   /// No description provided for @export_preview.
@@ -6311,7 +6311,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_nav_bDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.'**
+  /// **'Use ← → to move and N for the next item without a label. Press ? for every shortcut. Everything saves automatically.'**
   String get guide_nav_bDesktop;
 
   /// No description provided for @guide_poly1_t.
@@ -6527,7 +6527,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_rv1_b.
   ///
   /// In en, this message translates to:
-  /// **'Check done / warning / not done and the class mix, then narrow the list with the status, review and class filters.'**
+  /// **'Check labeled / warning / not labeled and the class mix, then narrow the list with the status, review and class filters.'**
   String get guide_rv1_b;
 
   /// No description provided for @guide_rv2_t.
@@ -6917,7 +6917,7 @@ abstract class AppLocalizations {
   /// No description provided for @myPage_progress.
   ///
   /// In en, this message translates to:
-  /// **'{done}/{total} done'**
+  /// **'Labeled {done}/{total}'**
   String myPage_progress(int done, int total);
 
   /// No description provided for @myPage_personal.
@@ -8051,7 +8051,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_statToday.
   ///
   /// In en, this message translates to:
-  /// **'done today'**
+  /// **'labeled today'**
   String get projectList_statToday;
 
   /// No description provided for @projectList_statAttention.
@@ -8063,7 +8063,7 @@ abstract class AppLocalizations {
   /// No description provided for @todo_todayDone.
   ///
   /// In en, this message translates to:
-  /// **'{count} done today'**
+  /// **'{count} labeled today'**
   String todo_todayDone(int count);
 
   /// No description provided for @todo_moreActive.
@@ -8209,6 +8209,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'triangle'**
   String get sample_triangle;
+
+  /// No description provided for @review_changedSinceApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'The label changed after it was approved. Please review it again.'**
+  String get review_changedSinceApproval;
+
+  /// No description provided for @review_changedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed after approval'**
+  String get review_changedShort;
+
+  /// No description provided for @projectTile_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved {approved}'**
+  String projectTile_approved(int approved);
+
+  /// No description provided for @projectTile_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} changed after approval'**
+  String projectTile_changed(int count);
+
+  /// No description provided for @projectList_statApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'approved ({percent}%)'**
+  String projectList_statApproved(int percent);
 }
 
 class _AppLocalizationsDelegate
