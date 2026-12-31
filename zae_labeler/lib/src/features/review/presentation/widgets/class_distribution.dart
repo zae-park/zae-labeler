@@ -11,6 +11,8 @@ import '../../../../core/modes/label_mode_spec.dart';
 import '../../../label/label.dart' show segmentationColorFor;
 import '../../domain/project_stats.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class ClassDistribution extends StatelessWidget {
   final Project project;
   final ProjectStats stats;
@@ -52,7 +54,7 @@ class ClassDistribution extends StatelessWidget {
                       if (c.unknown)
                         Tooltip(
                           message: l.review_unknownClass,
-                          child: Icon(Icons.warning_amber_rounded, size: 16, color: StatusColors.of(context).warning),
+                          child: Icon(LucideIcons.triangleAlert, size: 16, color: StatusColors.of(context).warning),
                         ),
                       const SizedBox(width: 8),
                       Text(_countText(l, c, instances), style: theme.textTheme.bodySmall),

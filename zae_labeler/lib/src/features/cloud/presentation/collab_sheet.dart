@@ -27,6 +27,7 @@ import 'collab_guide.dart' show showCollabGuide;
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 String roleLabel(AppLocalizations l, SharedRole r) => switch (r) {
   SharedRole.owner => l.collab_roleOwner,
@@ -169,19 +170,19 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
         children: [
           Text(l.collab_needSignIn, style: theme.textTheme.bodyMedium),
           const SizedBox(height: 16),
-          FilledButton.icon(icon: const Icon(Icons.login_rounded), label: Text(l.collab_signIn), onPressed: () => showSignInDialog(context, ref)),
+          FilledButton.icon(icon: const Icon(LucideIcons.logIn), label: Text(l.collab_signIn), onPressed: () => showSignInDialog(context, ref)),
         ],
       );
     } else if (meta == null) {
       body = _Intro(
         children: [
-          _Point(icon: Icons.groups_rounded, text: l.collab_introTogether),
-          _Point(icon: Icons.merge_rounded, text: l.collab_introMerge),
-          _Point(icon: Icons.folder_shared_outlined, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
+          _Point(icon: LucideIcons.usersRound, text: l.collab_introTogether),
+          _Point(icon: LucideIcons.merge, text: l.collab_introMerge),
+          _Point(icon: LucideIcons.folderKey, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           const SizedBox(height: 16),
           FilledButton.icon(
             key: const Key('collab-start'),
-            icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.group_add_rounded),
+            icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.userPlus),
             label: Text(l.collab_start),
             onPressed: _busy ? null : _start,
           ),
@@ -213,7 +214,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
                   ? PopupMenuButton<String>(
                       key: ValueKey('collab-member-menu-${m.uid}'),
                       tooltip: l.common_more,
-                      icon: const Icon(Icons.more_horiz_rounded),
+                      icon: const Icon(LucideIcons.ellipsis),
                       onSelected: (a) => _memberAction(m, a),
                       itemBuilder: (_) => [
                         CheckedPopupMenuItem(value: 'reviewer', checked: m.role == SharedRole.reviewer, child: Text(l.collab_roleReviewer)),
@@ -241,16 +242,16 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
               children: [
                 SegmentedButton<SharedRole>(
                   segments: [
-                    ButtonSegment(value: SharedRole.reviewer, label: Text(l.collab_roleReviewer), icon: const Icon(Icons.gavel_rounded)),
-                    ButtonSegment(value: SharedRole.editor, label: Text(l.collab_roleEditor), icon: const Icon(Icons.edit_rounded)),
-                    ButtonSegment(value: SharedRole.viewer, label: Text(l.collab_roleViewer), icon: const Icon(Icons.visibility_outlined)),
+                    ButtonSegment(value: SharedRole.reviewer, label: Text(l.collab_roleReviewer), icon: const Icon(LucideIcons.gavel)),
+                    ButtonSegment(value: SharedRole.editor, label: Text(l.collab_roleEditor), icon: const Icon(LucideIcons.pencil)),
+                    ButtonSegment(value: SharedRole.viewer, label: Text(l.collab_roleViewer), icon: const Icon(LucideIcons.eye)),
                   ],
                   selected: {_inviteRole},
                   onSelectionChanged: (s) => setState(() => _inviteRole = s.first),
                 ),
                 FilledButton.icon(
                   key: const Key('collab-create-link'),
-                  icon: const Icon(Icons.link_rounded),
+                  icon: const Icon(LucideIcons.link),
                   label: Text(l.collab_createLink),
                   onPressed: _busy ? null : _createLink,
                 ),
@@ -268,7 +269,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
                     ),
                     IconButton(
                       tooltip: l.collab_copy,
-                      icon: const Icon(Icons.copy_rounded),
+                      icon: const Icon(LucideIcons.copy),
                       onPressed: () async {
                         await Clipboard.setData(ClipboardData(text: _link!));
                         if (context.mounted) GlobalAlertManager.show(context, l.collab_linkCopied, type: AlertType.success);
@@ -285,14 +286,14 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
               child: TextButton(onPressed: _busy ? null : _revoke, child: Text(l.collab_revokeLinks)),
             ),
           ],
-          if (myRole == SharedRole.viewer) ...[const SizedBox(height: 8), _Point(icon: Icons.visibility_outlined, text: l.collab_viewerNote)],
-          if (myRole == SharedRole.reviewer) ...[const SizedBox(height: 8), _Point(icon: Icons.gavel_rounded, text: l.collab_reviewerNote)],
-          if (owner) ...[const SizedBox(height: 8), _Point(icon: Icons.call_split_rounded, text: l.collab_disputeNote)],
+          if (myRole == SharedRole.viewer) ...[const SizedBox(height: 8), _Point(icon: LucideIcons.eye, text: l.collab_viewerNote)],
+          if (myRole == SharedRole.reviewer) ...[const SizedBox(height: 8), _Point(icon: LucideIcons.gavel, text: l.collab_reviewerNote)],
+          if (owner) ...[const SizedBox(height: 8), _Point(icon: LucideIcons.split, text: l.collab_disputeNote)],
           if (owner)
             _DoubleCheckSetting(projectId: project.id)
           else if (_doubleCheck > 0) ...[
             const SizedBox(height: 8),
-            _Point(icon: Icons.visibility_off_outlined, text: l.collab_doubleCheckOn(_doubleCheck)),
+            _Point(icon: LucideIcons.eyeOff, text: l.collab_doubleCheckOn(_doubleCheck)),
           ],
           if (owner)
             _AssignSetting(
@@ -304,15 +305,15 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
             )
           else if (_latest.assignees.contains(uid)) ...[
             const SizedBox(height: 8),
-            _Point(icon: Icons.assignment_ind_outlined, text: l.collab_assignOn),
+            _Point(icon: LucideIcons.contact, text: l.collab_assignOn),
           ],
           const Divider(height: 24),
-          _Point(icon: Icons.folder_shared_outlined, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
+          _Point(icon: LucideIcons.folderKey, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           Align(
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(
               key: const Key('collab-setup-open'),
-              icon: const Icon(Icons.cloud_sync_outlined),
+              icon: const Icon(LucideIcons.cloudCog),
               label: Text(l.collabSetup_open),
               onPressed: () {
                 final nav = Navigator.of(context);
@@ -328,7 +329,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
             child: TextButton.icon(
               key: Key(owner ? 'collab-end' : 'collab-leave'),
               style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-              icon: Icon(owner ? Icons.group_off_outlined : Icons.logout_rounded),
+              icon: Icon(owner ? LucideIcons.userX : LucideIcons.logOut),
               label: Text(owner ? l.collab_end : l.collab_leave),
               onPressed: _busy ? null : (owner ? _end : _leave),
             ),
@@ -397,7 +398,7 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AppDialog(
-        iconData: Icons.group_add_outlined,
+        iconData: LucideIcons.userPlus,
         tone: DialogTone.primary,
         title: Text(l.collab_joinTitle),
         content: Text(l.collab_joinNeedSignIn),
@@ -420,7 +421,7 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
     raw = await showDialog<String>(
       context: context,
       builder: (c) => AppDialog(
-        iconData: Icons.group_add_outlined,
+        iconData: LucideIcons.userPlus,
         tone: DialogTone.primary,
         title: Text(l.collab_joinTitle),
         content: TextField(
@@ -466,7 +467,7 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AppDialog(
-      icon: const Icon(Icons.group_add_rounded),
+      icon: const Icon(LucideIcons.userPlus),
       title: Text(info.projectName.isEmpty ? l.collab_joinTitle : info.projectName),
       content: Text(l.collab_joinBody(info.createdByName.isEmpty ? '?' : info.createdByName, roleLabel(l, info.role))),
       actions: [

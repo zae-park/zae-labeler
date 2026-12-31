@@ -13,6 +13,7 @@ import 'agent_common_widgets.dart';
 import 'agent_setup_results.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class AgentDisconnectSection extends ConsumerStatefulWidget {
   /// 해제를 마친 뒤(연결 화면의 다른 결과를 지울 때)
@@ -33,7 +34,7 @@ class _AgentDisconnectSectionState extends ConsumerState<AgentDisconnectSection>
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AppDialog(
-        iconData: Icons.link_off_rounded,
+        iconData: LucideIcons.unlink,
         tone: DialogTone.danger,
         title: Text(l.agent_disconnectConfirmTitle),
         content: Text('${l.agent_disconnectConfirmBody}\n\n${l.agent_disconnectDesc}'),
@@ -105,9 +106,7 @@ class _AgentDisconnectSectionState extends ConsumerState<AgentDisconnectSection>
                 foregroundColor: error,
                 side: BorderSide(color: error.withValues(alpha: 0.5)),
               ),
-              icon: _removing
-                  ? SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2, color: error))
-                  : const Icon(Icons.link_off_rounded),
+              icon: _removing ? SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2, color: error)) : const Icon(LucideIcons.unlink),
               label: Text(l.agent_disconnectButton),
               onPressed: _removing ? null : () => _disconnect(setup),
             ),

@@ -17,6 +17,7 @@ import '../../application/project_editor_provider.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class ConfigBasicsSection extends StatefulWidget {
   final ProjectEditorState state;
@@ -43,7 +44,7 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
       final ok = await showDialog<bool>(
         context: context,
         builder: (c) => AppDialog(
-          iconData: Icons.swap_horiz_rounded,
+          iconData: LucideIcons.arrowLeftRight,
           tone: DialogTone.caution,
           title: Text(l.configPage_modeChangeTitle),
           content: Text(l.configPage_modeChangeBody(count)),
@@ -148,7 +149,7 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
             child: TextButton.icon(
               key: const Key('mode-toggle'),
               onPressed: () => setState(() => _showAllModes = !_showAllModes),
-              icon: Icon(_showAllModes ? Icons.expand_less_rounded : Icons.swap_horiz_rounded),
+              icon: Icon(_showAllModes ? LucideIcons.chevronUp : LucideIcons.arrowLeftRight),
               label: Text(_showAllModes ? l.configPage_hideModes : l.configPage_changeMode),
             ),
           ),
@@ -294,7 +295,7 @@ class _ModeCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (selected) Icon(Icons.check_circle_rounded, color: scheme.primary),
+                if (selected) Icon(LucideIcons.circleCheck, color: scheme.primary),
               ],
             ),
           ),

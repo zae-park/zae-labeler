@@ -11,6 +11,7 @@ import '../../domain/class_suggest.dart';
 import '../../application/project_editor_provider.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class ConfigClassesSection extends StatefulWidget {
   final ProjectEditorState state;
@@ -73,7 +74,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
             labelText: keypoint ? l.keypoint_nameLabel : l.configPage_className,
             helperText: keypoint ? l.keypoint_nameHint : l.configPage_classHint,
             helperMaxLines: 2,
-            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add_rounded), onPressed: _submit),
+            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(LucideIcons.plus), onPressed: _submit),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -103,7 +104,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
               leading: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_indicator_rounded)),
+                  ReorderableDragStartListener(index: i, child: const Icon(LucideIcons.gripVertical)),
                   const SizedBox(width: 8),
                   _ShortcutBadge(index: i, color: segmentation ? segmentationColorFor(i) : null),
                 ],
@@ -111,7 +112,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
               title: Text(classes[i]),
               trailing: IconButton(
                 tooltip: l.projectTile_delete,
-                icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
+                icon: Icon(LucideIcons.x, color: theme.colorScheme.error),
                 onPressed: () => widget.editor.removeClass(i),
               ),
             ),
@@ -122,7 +123,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
               child: TextButton.icon(
                 key: const ValueKey('classes-toggle'),
                 onPressed: () => setState(() => _showAll = !_showAll),
-                icon: Icon(_showAll ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+                icon: Icon(_showAll ? LucideIcons.chevronUp : LucideIcons.chevronDown),
                 label: Text(_showAll ? l.common_collapse : l.common_showAllCount(classes.length)),
               ),
             ),
@@ -176,7 +177,7 @@ class _TagsEditorState extends State<_TagsEditor> {
           controller: _controller,
           decoration: InputDecoration(
             labelText: l.tags_inputHint,
-            suffixIcon: IconButton(tooltip: l.tags_inputHint, icon: const Icon(Icons.add_rounded), onPressed: _submit),
+            suffixIcon: IconButton(tooltip: l.tags_inputHint, icon: const Icon(LucideIcons.plus), onPressed: _submit),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -228,7 +229,7 @@ class _SuggestionPanel extends StatelessWidget {
       if (infos.isNotEmpty) return const SizedBox.shrink();
       return Row(
         children: [
-          Icon(Icons.tips_and_updates_outlined, size: 18, color: scheme.onSurfaceVariant),
+          Icon(LucideIcons.lightbulb, size: 18, color: scheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Expanded(
             child: Text(l.classSuggest_addDataFirst, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
@@ -250,7 +251,7 @@ class _SuggestionPanel extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.auto_awesome_rounded, size: 18, color: scheme.primary),
+              Icon(LucideIcons.sparkles, size: 18, color: scheme.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

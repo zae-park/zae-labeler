@@ -1,6 +1,7 @@
 // lib/src/features/label/presentation/widgets/navigation_buttons.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 이전 / (가운데 위치 표시) / 다음 미완료 / 다음. 이동이 진행되는 동안 중복 입력을 막습니다.
 class NavigationButtons extends StatefulWidget {
@@ -54,19 +55,19 @@ class _NavigationButtonsState extends State<NavigationButtons> {
               IconButton.outlined(
                 tooltip: l.navigation_prev,
                 onPressed: _isLoading || !widget.hasPrevious ? null : () => _handle(widget.onPrevious),
-                icon: const Icon(Icons.chevron_left_rounded),
+                icon: const Icon(LucideIcons.chevronLeft),
               ),
               Expanded(child: widget.center ?? const SizedBox.shrink()),
               if (widget.onNextIncomplete != null)
                 IconButton(
                   tooltip: l.labeling_nextIncomplete,
                   onPressed: _isLoading ? null : () => _handle(widget.onNextIncomplete!),
-                  icon: const Icon(Icons.skip_next_outlined),
+                  icon: const Icon(LucideIcons.skipForward),
                 ),
               const SizedBox(width: 4),
               FilledButton.icon(
                 onPressed: _isLoading || !widget.hasNext ? null : () => _handle(widget.onNext),
-                icon: const Icon(Icons.chevron_right_rounded),
+                icon: const Icon(LucideIcons.chevronRight),
                 iconAlignment: IconAlignment.end,
                 label: Text(l.navigation_next),
               ),
@@ -81,21 +82,21 @@ class _NavigationButtonsState extends State<NavigationButtons> {
         children: [
           OutlinedButton.icon(
             onPressed: _isLoading || !widget.hasPrevious ? null : () => _handle(widget.onPrevious),
-            icon: const Icon(Icons.chevron_left_rounded),
+            icon: const Icon(LucideIcons.chevronLeft),
             label: Text(l.navigation_prev),
           ),
           Expanded(child: Center(child: widget.center ?? const SizedBox.shrink())),
           if (widget.onNextIncomplete != null) ...[
             TextButton.icon(
               onPressed: _isLoading ? null : () => _handle(widget.onNextIncomplete!),
-              icon: const Icon(Icons.skip_next_outlined),
+              icon: const Icon(LucideIcons.skipForward),
               label: Text(l.labeling_nextIncomplete),
             ),
             const SizedBox(width: 8),
           ],
           FilledButton.icon(
             onPressed: _isLoading || !widget.hasNext ? null : () => _handle(widget.onNext),
-            icon: const Icon(Icons.chevron_right_rounded),
+            icon: const Icon(LucideIcons.chevronRight),
             iconAlignment: IconAlignment.end,
             label: Text(l.navigation_next),
           ),

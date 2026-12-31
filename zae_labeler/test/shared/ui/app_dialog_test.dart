@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/empty_state.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 Future<void> _open(WidgetTester tester, Size size) async {
   tester.view.physicalSize = size;
@@ -17,7 +18,7 @@ Future<void> _open(WidgetTester tester, Size size) async {
             onPressed: () => showDialog<void>(
               context: context,
               builder: (_) => AppDialog(
-                iconData: Icons.delete_outline_rounded,
+                iconData: LucideIcons.trash2,
                 tone: DialogTone.danger,
                 title: const Text('Delete?'),
                 subtitle: const Text('project A'),
@@ -40,7 +41,7 @@ void main() {
     await _open(tester, const Size(1200, 800));
     final dialog = tester.widget<Dialog>(find.byType(Dialog));
     expect(dialog.alignment, isNull);
-    expect(find.byIcon(Icons.delete_outline_rounded), findsOneWidget);
+    expect(find.byIcon(LucideIcons.trash2), findsOneWidget);
     expect(find.text('project A'), findsOneWidget);
     final rect = tester.getRect(find.byType(Dialog));
     expect(rect.center.dy, closeTo(400, 2));
@@ -61,7 +62,7 @@ void main() {
         theme: AppTheme.light(),
         home: Scaffold(
           body: EmptyState(
-            icon: Icons.inbox_rounded,
+            icon: LucideIcons.inbox,
             title: 'Nothing yet',
             message: 'Add data',
             action: FilledButton(onPressed: () {}, child: const Text('Add')),

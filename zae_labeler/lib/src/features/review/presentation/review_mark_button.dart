@@ -12,6 +12,7 @@ import '../../project/project.dart';
 import '../application/review_providers.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum _MarkAction { approve, needsFix, note, clear }
 
@@ -25,12 +26,12 @@ class ReviewMarkIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (changed) return Icon(Icons.published_with_changes_rounded, size: size, color: context.tones.caution);
+    if (changed) return Icon(LucideIcons.refreshCcwDot, size: size, color: context.tones.caution);
     return switch (mark?.status) {
-      ReviewStatus.approved => Icon(Icons.verified_rounded, size: size, color: context.tones.success),
-      ReviewStatus.needsFix => Icon(Icons.flag_rounded, size: size, color: scheme.error),
-      ReviewStatus.aiSuggested => Icon(Icons.smart_toy_outlined, size: size, color: scheme.tertiary),
-      null => Icon(Icons.fact_check_outlined, size: size, color: scheme.onSurfaceVariant),
+      ReviewStatus.approved => Icon(LucideIcons.badgeCheck, size: size, color: context.tones.success),
+      ReviewStatus.needsFix => Icon(LucideIcons.flag, size: size, color: scheme.error),
+      ReviewStatus.aiSuggested => Icon(LucideIcons.bot, size: size, color: scheme.tertiary),
+      null => Icon(LucideIcons.clipboardCheck, size: size, color: scheme.onSurfaceVariant),
     };
   }
 }
@@ -126,7 +127,7 @@ class _NeedsFixNoteFormState extends State<_NeedsFixNoteForm> {
               CircleAvatar(
                 radius: 18,
                 backgroundColor: cs.errorContainer,
-                child: Icon(Icons.flag_rounded, size: 20, color: cs.onErrorContainer),
+                child: Icon(LucideIcons.flag, size: 20, color: cs.onErrorContainer),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -289,7 +290,7 @@ class ReviewMarkButton extends ConsumerWidget {
             value: _MarkAction.note,
             child: ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.edit_note_rounded),
+              leading: const Icon(LucideIcons.notebookPen),
               title: Text(raw!.note.isEmpty ? l.review_addNote : l.review_editNote),
             ),
           )
@@ -306,7 +307,7 @@ class ReviewMarkButton extends ConsumerWidget {
         if (raw != null)
           PopupMenuItem(
             value: _MarkAction.clear,
-            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(Icons.close_rounded), title: Text(l.review_clear)),
+            child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(LucideIcons.x), title: Text(l.review_clear)),
           ),
       ],
     );

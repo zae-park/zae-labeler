@@ -18,6 +18,7 @@ import '../../cloud/cloud.dart' show FeedbackTopic, showFeedbackDialog;
 import 'auto_label_dialog.dart' show showAutoLabelDialog;
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class AskAiButton extends StatelessWidget {
   final Project project;
@@ -30,13 +31,13 @@ class AskAiButton extends StatelessWidget {
   Widget build(BuildContext context) => showLabel
       ? TextButton.icon(
           key: const ValueKey('ask-ai'),
-          icon: const Icon(Icons.forum_outlined, size: 20),
+          icon: const Icon(LucideIcons.messagesSquare, size: 20),
           label: Text(context.l10n.askAi_title),
           onPressed: () => showAskAiPanel(context, project),
         )
       : IconButton(
           key: const ValueKey('ask-ai'),
-          icon: const Icon(Icons.forum_outlined),
+          icon: const Icon(LucideIcons.messagesSquare),
           tooltip: context.l10n.askAi_title,
           onPressed: () => showAskAiPanel(context, project),
         );
@@ -168,7 +169,7 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
       padding: const EdgeInsets.fromLTRB(16, 8, 8, 4),
       child: Row(
         children: [
-          Icon(Icons.forum_outlined, color: theme.colorScheme.primary),
+          Icon(LucideIcons.messagesSquare, color: theme.colorScheme.primary),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -183,10 +184,10 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
             IconButton(
               key: const ValueKey('ask-ai-new'),
               tooltip: l.askAi_new,
-              icon: const Icon(Icons.add_comment_outlined),
+              icon: const Icon(LucideIcons.messageSquarePlus),
               onPressed: state.busy ? null : () => ref.read(askAiProvider(widget.project.id).notifier).reset(),
             ),
-          IconButton(tooltip: l.common_close, icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.of(context).maybePop()),
+          IconButton(tooltip: l.common_close, icon: const Icon(LucideIcons.x), onPressed: () => Navigator.of(context).maybePop()),
         ],
       ),
     );
@@ -312,7 +313,7 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
               IconButton.filled(
                 key: const ValueKey('ask-ai-send'),
                 tooltip: l.askAi_send,
-                icon: const Icon(Icons.send_rounded),
+                icon: const Icon(LucideIcons.send),
                 onPressed: state.busy ? null : () => _ask(_input.text),
               ),
             ],

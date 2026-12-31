@@ -14,15 +14,16 @@ import '../../domain/project_stats.dart';
 import 'review_item_tile.dart' show ReviewLabelText, reviewImageOf;
 
 import 'package:zae_labeler/src/shared/ui/widgets/empty_state.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 검수 표시를 작은 배지로(확인됨·수정 필요·AI 제안·확인 뒤 바뀜). 표시가 없으면 null.
 Widget? _markBadge(BuildContext context, ReviewItem item, {double size = 16}) {
   final theme = Theme.of(context);
   final (icon, color) = switch (item.mark?.status) {
-    ReviewStatus.approved => (Icons.verified_rounded, context.tones.success),
-    ReviewStatus.needsFix => (Icons.flag_rounded, theme.colorScheme.error),
-    ReviewStatus.aiSuggested => (Icons.smart_toy_outlined, theme.colorScheme.tertiary),
-    _ => item.changedSinceApproval ? (Icons.published_with_changes_rounded, context.tones.caution) : (null, null),
+    ReviewStatus.approved => (LucideIcons.badgeCheck, context.tones.success),
+    ReviewStatus.needsFix => (LucideIcons.flag, theme.colorScheme.error),
+    ReviewStatus.aiSuggested => (LucideIcons.bot, theme.colorScheme.tertiary),
+    _ => item.changedSinceApproval ? (LucideIcons.refreshCcwDot, context.tones.caution) : (null, null),
   };
   if (icon == null) return null;
   return Container(
@@ -58,7 +59,7 @@ class NoteCorner extends StatelessWidget {
             dimension: size,
             child: Align(
               alignment: const Alignment(-0.45, 0.45),
-              child: Icon(has ? Icons.sticky_note_2_rounded : Icons.edit_rounded, size: size * 0.38, color: has ? cs.onError : cs.onErrorContainer),
+              child: Icon(has ? LucideIcons.stickyNote : LucideIcons.pencil, size: size * 0.38, color: has ? cs.onError : cs.onErrorContainer),
             ),
           ),
         ),
@@ -205,8 +206,8 @@ class ReviewGridTile extends StatelessWidget {
                                   child: child,
                                 ),
                                 child: approved
-                                    ? Icon(Icons.verified_rounded, key: const ValueKey('on'), size: 20, color: context.tones.success)
-                                    : const Icon(Icons.check_circle_outline, key: ValueKey('off'), size: 20),
+                                    ? Icon(LucideIcons.badgeCheck, key: const ValueKey('on'), size: 20, color: context.tones.success)
+                                    : const Icon(LucideIcons.circleCheck, key: ValueKey('off'), size: 20),
                               ),
                             ),
                           ),
@@ -265,7 +266,7 @@ class ReviewPreviewPanel extends StatelessWidget {
     final theme = Theme.of(context);
     final item = this.item;
     if (item == null) {
-      return EmptyState(icon: Icons.image_search_rounded, message: l.review_previewEmpty);
+      return EmptyState(icon: LucideIcons.image, message: l.review_previewEmpty);
     }
     final info = reviewImageOf(project, item);
     final mark = item.mark;
@@ -281,8 +282,8 @@ class ReviewPreviewPanel extends StatelessWidget {
               child: Text(item.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.titleMedium),
             ),
             Text(l.review_position(position, total), style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
-            IconButton(key: const Key('review-preview-prev'), tooltip: '↑ / K', onPressed: onPrev, icon: const Icon(Icons.keyboard_arrow_up_rounded)),
-            IconButton(key: const Key('review-preview-next'), tooltip: '↓ / J', onPressed: onNext, icon: const Icon(Icons.keyboard_arrow_down_rounded)),
+            IconButton(key: const Key('review-preview-prev'), tooltip: '↑ / K', onPressed: onPrev, icon: const Icon(LucideIcons.chevronUp)),
+            IconButton(key: const Key('review-preview-next'), tooltip: '↓ / J', onPressed: onNext, icon: const Icon(LucideIcons.chevronDown)),
           ],
         ),
         const SizedBox(height: 8),
@@ -323,25 +324,25 @@ class ReviewPreviewPanel extends StatelessWidget {
                   ? OutlinedButton.icon(
                       key: const Key('review-preview-approve'),
                       onPressed: onApprove,
-                      icon: Icon(Icons.verified_rounded, color: context.tones.success),
+                      icon: Icon(LucideIcons.badgeCheck, color: context.tones.success),
                       label: Text(l.review_clear),
                     )
                   : FilledButton.icon(
                       key: const Key('review-preview-approve'),
                       onPressed: onApprove,
-                      icon: const Icon(Icons.check_rounded),
+                      icon: const Icon(LucideIcons.check),
                       label: Text('${l.review_approve} (A)'),
                     ),
             OutlinedButton.icon(
               key: const Key('review-preview-fix'),
               onPressed: onNeedsFix,
-              icon: Icon(flagged ? Icons.flag_rounded : Icons.outlined_flag_rounded, color: flagged ? theme.colorScheme.error : null),
+              icon: Icon(flagged ? LucideIcons.flag : LucideIcons.flag, color: flagged ? theme.colorScheme.error : null),
               label: Text(flagged ? l.review_clear : l.review_markNeedsFix),
             ),
             TextButton.icon(
               key: const Key('review-preview-open'),
               onPressed: onOpen,
-              icon: const Icon(Icons.open_in_new_rounded, size: 18),
+              icon: const Icon(LucideIcons.externalLink, size: 18),
               label: Text(l.review_openInLabeling),
             ),
           ],
@@ -378,7 +379,7 @@ class _NoteCard extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(has ? Icons.sticky_note_2_rounded : Icons.add_comment_outlined, size: 18, color: has ? cs.onErrorContainer : cs.onSurfaceVariant),
+              Icon(has ? LucideIcons.stickyNote : LucideIcons.messageSquarePlus, size: 18, color: has ? cs.onErrorContainer : cs.onSurfaceVariant),
               const SizedBox(width: 8),
               Expanded(
                 child: has
@@ -392,7 +393,7 @@ class _NoteCard extends StatelessWidget {
                       )
                     : Text(l.review_addNote, style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
               ),
-              Icon(Icons.edit_outlined, size: 16, color: has ? cs.onErrorContainer : cs.onSurfaceVariant),
+              Icon(LucideIcons.pencil, size: 16, color: has ? cs.onErrorContainer : cs.onSurfaceVariant),
             ],
           ),
         ),

@@ -13,6 +13,7 @@ import '../widgets/folder_permission_gate.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/empty_state.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart' show DialogTone;
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 라벨링 진입 페이지.
 /// VM 생성·초기화·dispose는 [labelingViewModelProvider]가 담당하고,
@@ -89,13 +90,13 @@ class _LabelingBodyState extends ConsumerState<_LabelingBody> {
         return Scaffold(
           appBar: AppBar(title: Text(project.name)),
           body: EmptyState(
-            icon: Icons.error_outline_rounded,
+            icon: LucideIcons.circleAlert,
             tone: DialogTone.danger,
             title: context.l10n.labeling_initFailed,
             message: '$error',
             action: FilledButton.icon(
               onPressed: () => ref.invalidate(provider),
-              icon: const Icon(Icons.refresh_rounded),
+              icon: const Icon(LucideIcons.refreshCw),
               label: Text(context.l10n.common_retry),
             ),
           ),

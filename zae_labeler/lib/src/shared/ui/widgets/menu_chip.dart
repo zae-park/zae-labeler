@@ -4,6 +4,7 @@
 // 테두리 있는 드롭다운 입력칸 대신 목록 위의 필터, 짧은 선택에 씁니다.
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class MenuChip<T> extends StatelessWidget {
   /// 앞에 붙는 이름(예: "상태"). 없으면 값만 보여 줍니다.
@@ -61,7 +62,7 @@ class MenuChip<T> extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(width: 2),
-                Icon(Icons.expand_more_rounded, size: 18, color: active ? fg : scheme.onSurfaceVariant),
+                Icon(LucideIcons.chevronDown, size: 18, color: active ? fg : scheme.onSurfaceVariant),
               ],
             ),
           ),
@@ -71,7 +72,7 @@ class MenuChip<T> extends StatelessWidget {
         for (final e in items.entries)
           MenuItemButton(
             onPressed: () => onChanged(e.key),
-            trailingIcon: e.key == value ? Icon(Icons.check_rounded, size: 18, color: scheme.primary) : const SizedBox(width: 18),
+            trailingIcon: e.key == value ? Icon(LucideIcons.check, size: 18, color: scheme.primary) : const SizedBox(width: 18),
             child: Text(
               e.value,
               style: e.key == value ? TextStyle(color: scheme.primary, fontWeight: FontWeight.w600) : null,

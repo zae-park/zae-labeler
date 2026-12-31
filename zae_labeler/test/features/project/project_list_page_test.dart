@@ -38,6 +38,8 @@ import '../../support/fake_data_drive.dart';
 import '../../support/fake_auth.dart';
 import '../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 Project _p(String id, String name, {int data = 2, List<String> classes = const ['a', 'b']}) => Project(
   id: id,
   name: name,
@@ -220,7 +222,7 @@ void main() {
     await pump(tester, size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsNothing);
     expect(find.descendant(of: find.byType(AppBar), matching: find.text('Projects')), findsOneWidget);
-    expect(find.byIcon(Icons.refresh_rounded), findsNothing);
+    expect(find.byIcon(LucideIcons.refreshCw), findsNothing);
 
     await pump(tester, projects: [_p('p1', 'B'), _p('p2', 'A')], size: const Size(390, 844));
     expect(find.byType(FloatingActionButton), findsOneWidget);

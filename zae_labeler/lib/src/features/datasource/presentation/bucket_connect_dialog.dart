@@ -20,6 +20,7 @@ import '../domain/bucket_ref.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 저장소 종류 아이콘. S3·Cloud Storage는 각 회사의 공식 서비스 아이콘(변형 없이 사용, 상표는 각 소유자),
 /// NAS·기타는 일반 아이콘.
@@ -33,7 +34,7 @@ class BucketKindIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final asset = _assets[kind];
-    if (asset == null) return Icon(Icons.dns_outlined, size: size);
+    if (asset == null) return Icon(LucideIcons.server, size: size);
     final image = Image.asset(asset, width: size, height: size, filterQuality: FilterQuality.medium, excludeFromSemantics: true);
     // S3 아이콘은 정사각형 배경이라 모서리만 살짝 둥글게(원본 비율·색은 그대로)
     return kind == BucketKind.s3 ? ClipRRect(borderRadius: BorderRadius.circular(size * 0.12), child: image) : image;
@@ -236,7 +237,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
     final total = DoctorStep.values.length;
 
     return AppDialog(
-      iconData: Icons.cloud_outlined,
+      iconData: LucideIcons.cloud,
       tone: DialogTone.primary,
       title: Text(_checkOnly ? l.bucket_checkTitle : l.bucket_title),
       content: SizedBox(
@@ -255,7 +256,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
                     if (r.done)
                       TextButton.icon(
                         key: const ValueKey('bucket-recheck'),
-                        icon: const Icon(Icons.refresh_rounded, size: 18),
+                        icon: const Icon(LucideIcons.refreshCw, size: 18),
                         label: Text(l.bucket_recheck),
                         onPressed: _check,
                       ),
@@ -351,7 +352,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
         alignment: AlignmentDirectional.centerStart,
         child: TextButton.icon(
           key: const ValueKey('bucket-guide'),
-          icon: Icon(_guideOpen ? Icons.expand_less_rounded : Icons.help_outline_rounded, size: 18),
+          icon: Icon(_guideOpen ? LucideIcons.chevronUp : LucideIcons.circleQuestionMark, size: 18),
           label: Text(l.bucket_guideToggle),
           onPressed: () => setState(() => _guideOpen = !_guideOpen),
         ),
@@ -370,7 +371,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   key: const ValueKey('bucket-link-folder'),
-                  icon: const Icon(Icons.folder_shared_outlined),
+                  icon: const Icon(LucideIcons.folderKey),
                   label: Text(l.bucket_fix_folder),
                   onPressed: () => Navigator.pop(context, const BucketConnectResult(linkFolder: true)),
                 ),
@@ -391,7 +392,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
               showDuration: const Duration(seconds: 6),
               child: Padding(
                 padding: const EdgeInsets.all(8),
-                child: Icon(Icons.info_outline_rounded, size: 18, color: scheme.onSurfaceVariant),
+                child: Icon(LucideIcons.info, size: 18, color: scheme.onSurfaceVariant),
               ),
             ),
           ],
@@ -404,15 +405,13 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
         children: [
           FilledButton.tonalIcon(
             key: const ValueKey('bucket-paste'),
-            icon: const Icon(Icons.content_paste_rounded),
+            icon: const Icon(LucideIcons.clipboardPaste),
             label: Text(l.bucket_paste),
             onPressed: running ? null : _pasteAndCheck,
           ),
           FilledButton.icon(
             key: const ValueKey('bucket-check'),
-            icon: running
-                ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : const Icon(Icons.health_and_safety_outlined),
+            icon: running ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.shieldPlus),
             label: Text(l.bucket_check),
             onPressed: running ? null : _check,
           ),
@@ -487,12 +486,12 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
   Widget _checkTile(AppLocalizations l, ThemeData theme, DoctorCheck c, DoctorReport r) {
     final scheme = theme.colorScheme;
     final (icon, color) = switch (c.state) {
-      CheckState.ok => (Icons.check_circle_rounded, context.tones.success),
-      CheckState.warn => (Icons.warning_amber_rounded, context.tones.caution),
-      CheckState.fail => (Icons.error_rounded, scheme.error),
+      CheckState.ok => (LucideIcons.circleCheck, context.tones.success),
+      CheckState.warn => (LucideIcons.triangleAlert, context.tones.caution),
+      CheckState.fail => (LucideIcons.circleAlert, scheme.error),
       CheckState.running => (null, scheme.primary),
-      CheckState.skipped => (Icons.remove_circle_outline_rounded, scheme.outline),
-      _ => (Icons.radio_button_unchecked_rounded, scheme.outline),
+      CheckState.skipped => (LucideIcons.circleMinus, scheme.outline),
+      _ => (LucideIcons.circle, scheme.outline),
     };
     final ref = r.ref;
     return Padding(
@@ -523,7 +522,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
                   if (ref != null && consolePermissionsUrl(ref) != null && c.fixes.any((f) => f != DoctorFix.folderLink && f != DoctorFix.region))
                     TextButton.icon(
                       key: const ValueKey('fix-console'),
-                      icon: const Icon(Icons.open_in_new_rounded, size: 16),
+                      icon: const Icon(LucideIcons.externalLink, size: 16),
                       label: Text(l.bucket_fix_console),
                       onPressed: () => _open(consolePermissionsUrl(ref)!),
                     ),
@@ -558,7 +557,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
           padding: const EdgeInsets.only(bottom: 6),
           child: OutlinedButton.icon(
             key: const ValueKey('fix-folder'),
-            icon: const Icon(Icons.folder_shared_outlined),
+            icon: const Icon(LucideIcons.folderKey),
             label: Text(l.bucket_fix_folder),
             onPressed: () => Navigator.pop(context, const BucketConnectResult(linkFolder: true)),
           ),
@@ -589,7 +588,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
                 children: [
                   FilledButton.tonalIcon(
                     key: ValueKey('fix-${f.name}'),
-                    icon: Icon(shell ? Icons.terminal_rounded : Icons.copy_rounded, size: 18),
+                    icon: Icon(shell ? LucideIcons.terminal : LucideIcons.copy, size: 18),
                     label: Text(label),
                     onPressed: () => _runFix(f, ref),
                   ),
@@ -601,7 +600,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
                   if (f == DoctorFix.signedUrls && !_checkOnly)
                     TextButton.icon(
                       key: const ValueKey('fix-signed-paste'),
-                      icon: const Icon(Icons.content_paste_rounded, size: 16),
+                      icon: const Icon(LucideIcons.clipboardPaste, size: 16),
                       label: Text(l.bucket_paste),
                       onPressed: _pasteAndCheck,
                     ),

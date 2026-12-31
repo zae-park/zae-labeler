@@ -20,6 +20,7 @@ import '../domain/label_dispute.dart';
 import '../application/label_disputes.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 멤버 이름(나면 "나", 모르면 "다른 멤버")
 String disputeMemberName(AppLocalizations l, Map<String, String> names, String? me, String uid) {
@@ -198,7 +199,7 @@ class _DisputeDialogState extends ConsumerState<_DisputeDialog> {
 
     return AppDialog(
       key: const Key('dispute-dialog'),
-      iconData: Icons.compare_arrows_rounded,
+      iconData: LucideIcons.arrowRightLeft,
       tone: DialogTone.caution,
       title: Text(l.dispute_title),
       content: SizedBox(

@@ -24,6 +24,7 @@ import '../../application/project_editor_provider.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class ConfigDataSection extends ConsumerWidget {
   final ProjectEditorState state;
@@ -42,7 +43,7 @@ class ConfigDataSection extends ConsumerWidget {
     final text = await showDialog<String>(
       context: context,
       builder: (c) => AppDialog(
-        iconData: Icons.link_rounded,
+        iconData: LucideIcons.link,
         tone: DialogTone.primary,
         title: Text(l.data_urlsTitle),
         content: SizedBox(
@@ -104,10 +105,10 @@ class ConfigDataSection extends ConsumerWidget {
   }
 
   static IconData _sourceIcon(DataInfo d) {
-    if (parseFolderPath(d.filePath) != null) return Icons.folder_outlined;
+    if (parseFolderPath(d.filePath) != null) return LucideIcons.folder;
     final p = d.filePath ?? '';
-    if (p.startsWith('http://') || p.startsWith('https://')) return Icons.link_rounded;
-    return Icons.save_outlined;
+    if (p.startsWith('http://') || p.startsWith('https://')) return LucideIcons.link;
+    return LucideIcons.save;
   }
 
   static FileType typeOf(DataInfo d) => dataFileTypeOf(d);
@@ -157,7 +158,7 @@ class ConfigDataSection extends ConsumerWidget {
                 message: l.data_linkFolderHint,
                 child: FilledButton.icon(
                   key: const ValueKey('link-folder'),
-                  icon: const Icon(Icons.folder_shared_outlined),
+                  icon: const Icon(LucideIcons.folderKey),
                   label: Text(l.data_linkFolder),
                   onPressed: state.isBusy ? null : () => _linkFolder(context),
                 ),
@@ -167,7 +168,7 @@ class ConfigDataSection extends ConsumerWidget {
               child: FilledButton.tonalIcon(
                 icon: state.isBusy
                     ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(Icons.folder_open_rounded),
+                    : const Icon(LucideIcons.folderOpen),
                 label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
                 onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
               ),
@@ -175,7 +176,7 @@ class ConfigDataSection extends ConsumerWidget {
             if (kIsWeb)
               OutlinedButton.icon(
                 key: const ValueKey('add-urls'),
-                icon: const Icon(Icons.link_rounded),
+                icon: const Icon(LucideIcons.link),
                 label: Text(l.data_addUrls),
                 onPressed: state.isBusy ? null : () => _addUrls(context),
               ),
@@ -184,7 +185,7 @@ class ConfigDataSection extends ConsumerWidget {
                 message: l.data_addBucketHint,
                 child: OutlinedButton.icon(
                   key: const ValueKey('add-bucket'),
-                  icon: const Icon(Icons.cloud_download_outlined),
+                  icon: const Icon(LucideIcons.cloudDownload),
                   label: Text(l.data_addBucket),
                   onPressed: state.isBusy ? null : () => _connectBucket(context, canLinkFolder: folders.supported),
                 ),
@@ -195,7 +196,7 @@ class ConfigDataSection extends ConsumerWidget {
                 message: l.data_addDriveHint,
                 child: OutlinedButton.icon(
                   key: const ValueKey('add-drive'),
-                  icon: const Icon(Icons.add_to_drive_rounded),
+                  icon: const Icon(LucideIcons.hardDriveUpload),
                   label: Text(l.data_addDrive),
                   onPressed: state.isBusy ? null : () => _importDrive(context),
                 ),
@@ -203,7 +204,7 @@ class ConfigDataSection extends ConsumerWidget {
             if (kIsWeb && infos.any(_isUrl))
               TextButton.icon(
                 key: const ValueKey('url-doctor'),
-                icon: const Icon(Icons.health_and_safety_outlined),
+                icon: const Icon(LucideIcons.shieldPlus),
                 label: Text(l.data_checkUrls),
                 onPressed: () => showUrlDoctorDialog(context, [
                   for (final d in infos)
@@ -215,7 +216,7 @@ class ConfigDataSection extends ConsumerWidget {
                 message: l.data_relinkHint,
                 child: OutlinedButton.icon(
                   key: const ValueKey('relink-files'),
-                  icon: const Icon(Icons.link_rounded),
+                  icon: const Icon(LucideIcons.link),
                   label: Text(l.data_relink),
                   onPressed: state.isBusy ? null : () => _relink(context),
                 ),
@@ -223,7 +224,7 @@ class ConfigDataSection extends ConsumerWidget {
             if (infos.isNotEmpty)
               TextButton.icon(
                 style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-                icon: const Icon(Icons.delete_sweep_outlined),
+                icon: const Icon(LucideIcons.brushCleaning),
                 label: Text(l.configPage_clearData),
                 onPressed: () => _confirmClear(context),
               ),
@@ -234,7 +235,7 @@ class ConfigDataSection extends ConsumerWidget {
         if (state.skippedByFormat > 0)
           _Notice(
             key: const ValueKey('skipped-notice'),
-            icon: Icons.filter_alt_off_outlined,
+            icon: LucideIcons.funnelX,
             text: l.data_skippedByFormat(state.skippedByFormat, kindLabel(l, state.project.mode.taxonomy.kind)),
             action: FeedbackRequestLink(
               topic: FeedbackTopic.dataFormat,
@@ -249,7 +250,7 @@ class ConfigDataSection extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(vertical: 24),
             child: Column(
               children: [
-                Icon(Icons.upload_file_outlined, size: 40, color: theme.colorScheme.onSurfaceVariant),
+                Icon(LucideIcons.fileUp, size: 40, color: theme.colorScheme.onSurfaceVariant),
                 const SizedBox(height: 8),
                 Text(l.configPage_noData, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
                 if (kIsWeb) ...[
@@ -297,7 +298,7 @@ class ConfigDataSection extends ConsumerWidget {
                       Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
                       IconButton(
                         tooltip: l.projectTile_delete,
-                        icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
+                        icon: Icon(LucideIcons.x, color: theme.colorScheme.error),
                         onPressed: () => editor.removeDataInfoAt(i),
                       ),
                     ],
@@ -379,7 +380,7 @@ class IncompatibleDataNotice extends StatelessWidget {
     final l = context.l10n;
     return _Notice(
       key: const ValueKey('incompatible-notice'),
-      icon: Icons.warning_amber_rounded,
+      icon: LucideIcons.triangleAlert,
       error: true,
       text: l.data_incompatible(bad.length, kindLabel(l, state.project.mode.taxonomy.kind)),
       action: TextButton(

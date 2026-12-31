@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 렌더 소스(Uint8List / URL) 그대로의 이미지 공급자(줄이지 않음: 그리기 좌표가 원본 크기 기준).
 ImageProvider? rawImageProvider(Object? source) => switch (source) {
@@ -97,7 +98,7 @@ class _ImageAlignedOverlayState extends State<ImageAlignedOverlay> {
   @override
   Widget build(BuildContext context) {
     final size = _size;
-    if (_failed) return const Center(child: Icon(Icons.broken_image_outlined, size: 48));
+    if (_failed) return const Center(child: Icon(LucideIcons.imageOff, size: 48));
     if (size == null || size.isEmpty) return const Center(child: CircularProgressIndicator());
     return Padding(
       padding: const EdgeInsets.all(8),

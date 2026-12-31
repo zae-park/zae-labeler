@@ -12,6 +12,7 @@ import '../../datasource/datasource.dart';
 import '../application/drive_auto_backup.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class DriveSyncBanner extends ConsumerStatefulWidget {
   final Project project;
@@ -94,7 +95,7 @@ class _DriveSyncBannerState extends ConsumerState<DriveSyncBanner> {
                 : IconButton(
                     tooltip: l.common_close,
                     visualDensity: VisualDensity.compact,
-                    icon: const Icon(Icons.close_rounded, size: 18),
+                    icon: const Icon(LucideIcons.x, size: 18),
                     onPressed: () => setState(() => _hidden = true),
                   );
             return Column(
@@ -103,7 +104,7 @@ class _DriveSyncBannerState extends ConsumerState<DriveSyncBanner> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.add_to_drive_rounded, size: 20, color: theme.colorScheme.onSecondaryContainer),
+                    Icon(LucideIcons.hardDriveUpload, size: 20, color: theme.colorScheme.onSecondaryContainer),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(text, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSecondaryContainer)),

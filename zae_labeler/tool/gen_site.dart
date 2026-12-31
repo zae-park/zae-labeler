@@ -230,19 +230,19 @@ const _css = '''
     .sub { color: #5F5C66; margin: 0 0 18px; }
     .badges, .feats, .langs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .badges li { background: #EEEBFF; color: #3E36B8; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
-    .cta { display: inline-block; margin: 8px 0 26px; background: #4F46E5; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 28px; border-radius: 14px; box-shadow: 0 6px 18px rgba(79, 70, 229, .3); }
+    .cta { display: inline-block; margin: 8px 0 26px; background: #6D5DF6; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 28px; border-radius: 14px; box-shadow: 0 6px 18px rgba(79, 70, 229, .3); }
     .cta:hover { background: #4338CA; }
     .feats li { background: #fff; border: 1px solid #E4E2EA; border-radius: 999px; padding: 5px 12px; font-size: 14px; }
     section.facts { margin: 26px 0; color: #34313A; }
     section.facts p { margin: 0 0 12px; }
     .langs { margin-top: 28px; }
-    .langs a, .langs span { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 14px; color: #4F46E5; text-decoration: none; border: 1px solid #E4E2EA; background: #fff; }
-    .langs span { color: #1C1B1F; font-weight: 700; border-color: #4F46E5; }
+    .langs a, .langs span { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 14px; color: #6D5DF6; text-decoration: none; border: 1px solid #E4E2EA; background: #fff; }
+    .langs span { color: #1C1B1F; font-weight: 700; border-color: #6D5DF6; }
     .langs small { color: #79767F; font-size: 11px; font-weight: 600; }
     footer { margin-top: 26px; text-align: center; font-size: 13px; color: #79767F; }
-    footer a { color: #4F46E5; }
+    footer a { color: #6D5DF6; }
     .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; }
-    .top a { color: #4F46E5; text-decoration: none; }
+    .top a { color: #6D5DF6; text-decoration: none; }
     .top .home { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; color: inherit; margin-right: auto; }
     .top .home img { width: 32px; height: 32px; border-radius: 8px; }
     article h1 { font-size: 30px; line-height: 1.25; margin: 28px 0 8px; }
@@ -261,11 +261,11 @@ const _css = '''
     article ol li { margin: 0 0 8px; }
     .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 20px; }
     .cards a { display: block; height: 100%; box-sizing: border-box; background: #fff; border: 1px solid #E4E2EA; border-radius: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
-    .cards a:hover { border-color: #4F46E5; }
-    .cards strong { display: block; color: #4F46E5; margin-bottom: 4px; }
+    .cards a:hover { border-color: #6D5DF6; }
+    .cards strong { display: block; color: #6D5DF6; margin-bottom: 4px; }
     .cards span { font-size: 14px; color: #5F5C66; }
     .related { font-size: 14px; margin-top: 24px; }
-    .related a { color: #4F46E5; }
+    .related a { color: #6D5DF6; }
     .top a[aria-current] { font-weight: 700; text-decoration: underline; }
     article .center { text-align: center; margin-top: 28px; }
     @media (prefers-color-scheme: dark) {
@@ -305,7 +305,7 @@ String _head({
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="$url">
 $alternates
-  <meta name="theme-color" content="#4F46E5">
+  <meta name="theme-color" content="#6D5DF6">
   <meta property="og:type" content="$ogType">
   <meta property="og:site_name" content="ZAE Labeler">
   <meta property="og:url" content="$url">

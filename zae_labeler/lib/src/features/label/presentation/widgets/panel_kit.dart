@@ -8,6 +8,7 @@ import 'classification_label_selector.dart';
 import 'quick_menu.dart' show ChipStrip;
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 클래스(또는 키포인트 이름) 고르기.
 /// 넓은 패널: 색 점·이름·단축키가 있는 세로 버튼 목록. 좁은 화면: 작은 색 점 칩 한 줄.
@@ -99,7 +100,7 @@ class ColorDot extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      child: done ? Icon(Icons.check_rounded, size: size * 0.8, color: Colors.white) : null,
+      child: done ? Icon(LucideIcons.check, size: size * 0.8, color: Colors.white) : null,
     ),
   );
 }
@@ -246,7 +247,7 @@ class PanelHint extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.lightbulb_outline_rounded, size: 16, color: scheme.onSurfaceVariant),
+          Icon(LucideIcons.lightbulb, size: 16, color: scheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -312,7 +313,7 @@ class ObjectRow extends StatelessWidget {
                 IconButton(
                   tooltip: deleteTooltip,
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.close_rounded, size: 18, color: scheme.onSurfaceVariant),
+                  icon: Icon(LucideIcons.x, size: 18, color: scheme.onSurfaceVariant),
                   onPressed: onDelete,
                 ),
             ],

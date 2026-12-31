@@ -5,6 +5,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../application/view_models/labeling_view_model.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 라벨 저장 상태: 저장 중 / 저장됨 / 저장 실패(다시 시도).
 class SaveStateIndicator extends StatelessWidget {
   final SaveState state;
@@ -30,7 +32,7 @@ class SaveStateIndicator extends StatelessWidget {
       SaveState.saved => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.cloud_done_outlined, size: 18, color: theme.colorScheme.onSurfaceVariant),
+          Icon(LucideIcons.cloudCheck, size: 18, color: theme.colorScheme.onSurfaceVariant),
           const SizedBox(width: 6),
           Text(l.labeling_saved, style: muted),
         ],
@@ -38,7 +40,7 @@ class SaveStateIndicator extends StatelessWidget {
       SaveState.failed => TextButton.icon(
         style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
         onPressed: onRetry,
-        icon: const Icon(Icons.error_outline, size: 18),
+        icon: const Icon(LucideIcons.circleAlert, size: 18),
         label: Text('${l.labeling_saveFailed} · ${l.common_retry}'),
       ),
     };

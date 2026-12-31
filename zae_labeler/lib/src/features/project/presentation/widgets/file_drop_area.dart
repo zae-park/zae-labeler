@@ -9,6 +9,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../../../infra/drop/file_drop.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 final fileDropTargetProvider = Provider<FileDropTarget>((ref) => createFileDropTarget());
 
@@ -73,7 +74,7 @@ class _FileDropAreaState extends ConsumerState<FileDropArea> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.file_download_outlined, color: theme.colorScheme.onPrimaryContainer),
+                      Icon(LucideIcons.fileDown, color: theme.colorScheme.onPrimaryContainer),
                       const SizedBox(width: 8),
                       Text(context.l10n.data_dropHere, style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
                     ],

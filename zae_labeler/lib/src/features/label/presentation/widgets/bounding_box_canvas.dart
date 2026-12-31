@@ -9,6 +9,8 @@ import 'quick_menu.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
 import 'zoom_pan_canvas.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 enum _DragKind { draw, move, resize }
 
 /// 손잡이 순서: 0 왼위, 1 위, 2 오위, 3 오른쪽, 4 오아래, 5 아래, 6 왼아래, 7 왼쪽.
@@ -361,7 +363,7 @@ class _BoundingBoxCanvasState extends State<BoundingBoxCanvas> {
                     b.classLabel,
                     style: Theme.of(context).textTheme.labelMedium?.copyWith(color: Colors.white, fontWeight: FontWeight.w700),
                   ),
-                  const Icon(Icons.arrow_drop_down_rounded, color: Colors.white, size: 20),
+                  const Icon(LucideIcons.chevronDown, color: Colors.white, size: 20),
                 ],
               ),
             ),

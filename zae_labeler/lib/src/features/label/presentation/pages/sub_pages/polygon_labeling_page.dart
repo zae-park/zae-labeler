@@ -18,6 +18,7 @@ import '../../widgets/zoom_pan_canvas.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
   /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
@@ -69,14 +70,14 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
       ],
       actions: [
         if (vm.isDrawing) ...[
-          quickAction('finish', Icons.check_rounded, l.polygon_finish, vm.canFinishDraft ? vm.finishDraft : null),
-          quickAction('remove-last', Icons.backspace_outlined, l.canvas_removeLastPoint, vm.removeLastDraftPoint),
-          quickAction('cancel', Icons.close_rounded, l.polygon_cancel, vm.cancelDraft, destructive: true),
+          quickAction('finish', LucideIcons.check, l.polygon_finish, vm.canFinishDraft ? vm.finishDraft : null),
+          quickAction('remove-last', LucideIcons.delete, l.canvas_removeLastPoint, vm.removeLastDraftPoint),
+          quickAction('cancel', LucideIcons.x, l.polygon_cancel, vm.cancelDraft, destructive: true),
         ] else ...[
-          if (sel != null) quickAction('deselect', Icons.deselect_rounded, l.shortcut_deselect, () => vm.selectPolygon(null)),
-          if (sel != null) quickAction('delete', Icons.delete_outline, l.shortcut_deletePolygon, vm.deleteSelected, destructive: true),
-          quickAction('undo', Icons.undo_rounded, l.segmentation_undo, vm.canUndo ? vm.undo : null),
-          quickAction('redo', Icons.redo_rounded, l.segmentation_redo, vm.canRedo ? vm.redo : null),
+          if (sel != null) quickAction('deselect', LucideIcons.squareDashed, l.shortcut_deselect, () => vm.selectPolygon(null)),
+          if (sel != null) quickAction('delete', LucideIcons.trash2, l.shortcut_deletePolygon, vm.deleteSelected, destructive: true),
+          quickAction('undo', LucideIcons.undo2, l.segmentation_undo, vm.canUndo ? vm.undo : null),
+          quickAction('redo', LucideIcons.redo2, l.segmentation_redo, vm.canRedo ? vm.redo : null),
         ],
       ],
     );
@@ -109,14 +110,14 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
               children: [
                 Row(
                   children: [
-                    Icon(Icons.edit_rounded, size: 16, color: theme.colorScheme.onPrimaryContainer),
+                    Icon(LucideIcons.pencil, size: 16, color: theme.colorScheme.onPrimaryContainer),
                     const SizedBox(width: 8),
                     Expanded(child: Text(l.polygon_points(vm.draft.length), style: theme.textTheme.labelLarge)),
                     IconButton(
                       key: const Key('polygon-remove-last'),
                       tooltip: l.canvas_removeLastPoint,
                       visualDensity: VisualDensity.compact,
-                      icon: const Icon(Icons.backspace_outlined, size: 18),
+                      icon: const Icon(LucideIcons.delete, size: 18),
                       onPressed: vm.removeLastDraftPoint,
                     ),
                   ],
@@ -142,11 +143,11 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
             count: polygons.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.polygon_polygons, build: (c) => _polygonList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
       trailing: DangerTextButton(
-        icon: Icons.delete_sweep_outlined,
+        icon: LucideIcons.brushCleaning,
         label: l.polygon_clear,
         onPressed: polygons.isEmpty ? null : () => _confirmClear(context, vm),
       ),

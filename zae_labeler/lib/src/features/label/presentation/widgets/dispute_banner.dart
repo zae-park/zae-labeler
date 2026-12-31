@@ -13,6 +13,7 @@ import '../../../cloud/cloud.dart';
 import '../../application/view_models/labeling_view_model.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class DisputeBanner extends ConsumerWidget {
   final LabelingViewModel vm;
@@ -91,7 +92,7 @@ class _Banner extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Icon(open ? Icons.call_split_rounded : Icons.gavel_rounded, size: 20, color: fg),
+                Icon(open ? LucideIcons.split : LucideIcons.gavel, size: 20, color: fg),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

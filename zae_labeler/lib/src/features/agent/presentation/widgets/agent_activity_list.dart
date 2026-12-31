@@ -8,6 +8,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../domain/agent_app_names.dart';
 import '../../application/agent_bridge_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class AgentActivityList extends ConsumerWidget {
   final AgentBridgeState state;
   const AgentActivityList({super.key, required this.state});
@@ -35,7 +37,7 @@ class AgentActivityList extends ConsumerWidget {
           ListTile(
             dense: true,
             contentPadding: EdgeInsets.zero,
-            leading: Icon(a.ok ? Icons.check_rounded : Icons.error_outline, size: 18, color: a.ok ? null : theme.colorScheme.error),
+            leading: Icon(a.ok ? LucideIcons.check : LucideIcons.circleAlert, size: 18, color: a.ok ? null : theme.colorScheme.error),
             title: Text(a.detail.isEmpty ? a.tool : '${a.tool} · ${a.detail}', maxLines: 2, overflow: TextOverflow.ellipsis),
             subtitle: a.agent.isEmpty ? null : Text(agentAppName(a.agent), style: theme.textTheme.bodySmall),
             trailing: Text(loc.formatTimeOfDay(TimeOfDay.fromDateTime(a.at)), style: theme.textTheme.bodySmall),

@@ -17,6 +17,8 @@ import '../application/collab_data.dart';
 import '../application/drive_auto_backup.dart';
 import '../data/data_drive.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 이 기기에서 Drive 보관을 쓸 수 있는지(웹 + Drive 설정)
 final driveBackupAvailableProvider = Provider<bool>((ref) => ref.watch(dataDriveProvider).available);
 
@@ -167,7 +169,7 @@ class _DriveBackupSheetState extends ConsumerState<DriveBackupSheet> {
                 alignment: Alignment.centerLeft,
                 child: TextButton.icon(
                   key: const Key('drive-backup-request-desktop'),
-                  icon: const Icon(Icons.campaign_outlined, size: 18),
+                  icon: const Icon(LucideIcons.megaphone, size: 18),
                   label: Text(l.feedback_wantDesktopDrive),
                   onPressed: () => showFeedbackDialog(context, topic: FeedbackTopic.desktopDrive, initialText: l.feedback_desktopDriveText),
                 ),
@@ -177,7 +179,7 @@ class _DriveBackupSheetState extends ConsumerState<DriveBackupSheet> {
                 alignment: Alignment.centerLeft,
                 child: FilledButton.icon(
                   key: const Key('drive-backup-connect'),
-                  icon: const Icon(Icons.add_to_drive_rounded),
+                  icon: const Icon(LucideIcons.hardDriveUpload),
                   label: Text(l.driveBackup_connect),
                   onPressed: _busy ? null : _check,
                 ),
@@ -194,14 +196,14 @@ class _DriveBackupSheetState extends ConsumerState<DriveBackupSheet> {
                   if (download > 0)
                     FilledButton.icon(
                       key: const Key('drive-backup-download'),
-                      icon: const Icon(Icons.download_rounded),
+                      icon: const Icon(LucideIcons.download),
                       label: Text(l.driveBackup_download(download)),
                       onPressed: _busy ? null : () => _download(s),
                     ),
                   if (upload > 0)
                     FilledButton.tonalIcon(
                       key: const Key('drive-backup-upload'),
-                      icon: const Icon(Icons.upload_rounded),
+                      icon: const Icon(LucideIcons.upload),
                       label: Text(l.driveBackup_upload(upload)),
                       onPressed: _busy ? null : () => _upload(s),
                     ),

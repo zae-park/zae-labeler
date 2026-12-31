@@ -20,6 +20,7 @@ import '../../application/view_models/thumbnail_loader.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 앱 전체가 함께 쓰는 썸네일 보관소(라벨링 화면 밖: 검수·가져오기·데이터 목록).
 final appThumbnailsProvider = Provider<ThumbnailLoader>((ref) {
@@ -43,10 +44,10 @@ bool isImageData(DataInfo info) {
 }
 
 IconData _typeIcon(DataInfo info) => switch (FileTypeX.fromFilename(info.fileName)) {
-  FileType.series => Icons.show_chart_rounded,
-  FileType.object => Icons.data_object_rounded,
-  FileType.text => Icons.notes_rounded,
-  _ => Icons.insert_drive_file_outlined,
+  FileType.series => LucideIcons.chartLine,
+  FileType.object => LucideIcons.braces,
+  FileType.text => LucideIcons.text,
+  _ => LucideIcons.file,
 };
 
 /// 라벨을 겹친 썸네일. [label]이 없으면 그림만 보여 줍니다.
@@ -160,7 +161,7 @@ class _LabelThumbnailState extends ConsumerState<LabelThumbnail> {
       final image = isImageData(widget.info);
       child = Center(
         child: Icon(
-          image ? (_failed ? Icons.broken_image_outlined : Icons.image_outlined) : _typeIcon(widget.info),
+          image ? (_failed ? LucideIcons.imageOff : LucideIcons.image) : _typeIcon(widget.info),
           size: widget.size * 0.42,
           color: scheme.onSurfaceVariant,
         ),

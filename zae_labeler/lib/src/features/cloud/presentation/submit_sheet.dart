@@ -17,6 +17,7 @@ import '../application/collab_providers.dart';
 import '../application/label_submissions.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 항목 id → 보여 줄 이름(교차 분류는 "가 ↔ 나")
 Map<String, String> submitItemNames(Project project) {
@@ -159,7 +160,7 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
                         value: _picked.contains(c.id),
                         title: Text(_names[c.id] ?? c.id, maxLines: 1, overflow: TextOverflow.ellipsis),
                         subtitle: sub.isEmpty ? null : Text(sub.join(' · '), style: TextStyle(color: c.warning ? theme.colorScheme.error : null)),
-                        secondary: c.warning ? Icon(Icons.warning_amber_rounded, color: theme.colorScheme.error, size: 20) : null,
+                        secondary: c.warning ? Icon(LucideIcons.triangleAlert, color: theme.colorScheme.error, size: 20) : null,
                         onChanged: _busy ? null : (v) => setState(() => v == true ? _picked.add(c.id) : _picked.remove(c.id)),
                       );
                     },
@@ -173,7 +174,7 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
               child: FilledButton.icon(
                 key: const Key('submit-confirm'),
                 onPressed: _busy || _picked.isEmpty ? null : _submit,
-                icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.outbox_rounded),
+                icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.sendToBack),
                 label: Text(l.submit_button(_picked.length)),
               ),
             ),
@@ -206,10 +207,10 @@ class SubmitButton extends ConsumerWidget {
     final labeled = label?.isLabeled ?? false;
     final scheme = Theme.of(context).colorScheme;
     final (icon, color, tip) = submitted
-        ? (Icons.outbox_rounded, context.tones.success, l.submit_submitted)
+        ? (LucideIcons.sendToBack, context.tones.success, l.submit_submitted)
         : changed
-        ? (Icons.outbox_outlined, context.tones.caution, l.submit_resubmit)
-        : (Icons.outbox_outlined, scheme.onSurfaceVariant, l.submit_action);
+        ? (LucideIcons.sendToBack, context.tones.caution, l.submit_resubmit)
+        : (LucideIcons.sendToBack, scheme.onSurfaceVariant, l.submit_action);
     return PopupMenuButton<String>(
       key: const Key('submit-button'),
       tooltip: tip,

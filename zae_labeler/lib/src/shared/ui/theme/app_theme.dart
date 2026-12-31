@@ -7,18 +7,19 @@
 // - 모서리 반경은 radiusXs~radiusPill 토큰만 씁니다
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class AppTheme {
   AppTheme._();
 
-  /// 브랜드 시드 색(인디고)
-  static const seed = Color(0xFF4F46E5);
+  /// 브랜드 시드 색(로고 보라)
+  static const seed = Color(0xFF6D5DF6);
 
   /// 모서리 반경
   static const radiusXs = 8.0;
   static const radiusSm = 10.0;
   static const radiusMd = 12.0;
-  static const radiusLg = 18.0;
+  static const radiusLg = 16.0;
   static const radiusXl = 26.0;
 
   /// 알약(끝이 완전히 둥근) 모양
@@ -30,45 +31,51 @@ class AppTheme {
   static ThemeData light() => _build(Brightness.light);
   static ThemeData dark() => _build(Brightness.dark);
 
-  /// 시드 색에서 만든 색에, 표면은 색이 섞이지 않은 회색 단계로 바꿔 깔끔하게 합니다.
+  /// 시드 색에서 만든 색에, 표면은 살짝 따뜻한 회색 단계(종이 느낌)로 바꿔 차분하게 합니다.
   static ColorScheme _scheme(Brightness b) {
     final base = ColorScheme.fromSeed(seedColor: seed, brightness: b);
     if (b == Brightness.light) {
       return base.copyWith(
-        primary: const Color(0xFF4F46E5),
+        primary: const Color(0xFF6D5DF6),
         onPrimary: Colors.white,
-        primaryContainer: const Color(0xFFE9E8FD),
-        onPrimaryContainer: const Color(0xFF2B2785),
-        secondaryContainer: const Color(0xFFEDEDF3),
-        onSecondaryContainer: const Color(0xFF26262E),
-        surface: const Color(0xFFF9F9FC),
-        onSurface: const Color(0xFF17171C),
-        onSurfaceVariant: const Color(0xFF5F5F6B),
+        primaryContainer: const Color(0xFFEEECFE),
+        onPrimaryContainer: const Color(0xFF2E2483),
+        secondaryContainer: const Color(0xFFECEBE6),
+        onSecondaryContainer: const Color(0xFF24232A),
+        error: const Color(0xFFD92D20),
+        errorContainer: const Color(0xFFFEE4E2),
+        onErrorContainer: const Color(0xFF7A271A),
+        surface: const Color(0xFFF4F4F1),
+        onSurface: const Color(0xFF1C1B22),
+        onSurfaceVariant: const Color(0xFF6B6A73),
         surfaceContainerLowest: Colors.white,
-        surfaceContainerLow: const Color(0xFFF5F5FA),
-        surfaceContainer: const Color(0xFFF0F0F6),
-        surfaceContainerHigh: const Color(0xFFEBEBF2),
-        surfaceContainerHighest: const Color(0xFFE4E4EC),
-        outline: const Color(0xFFC9C9D4),
-        outlineVariant: const Color(0xFFE8E8EF),
+        surfaceContainerLow: const Color(0xFFF0F0EC),
+        surfaceContainer: const Color(0xFFEBEBE6),
+        surfaceContainerHigh: const Color(0xFFE6E5E0),
+        surfaceContainerHighest: const Color(0xFFDFDED8),
+        outline: const Color(0xFFC8C7C0),
+        outlineVariant: const Color(0xFFE6E5E0),
       );
     }
     return base.copyWith(
-      primary: const Color(0xFF9D97FF),
-      onPrimary: const Color(0xFF1B1663),
-      primaryContainer: const Color(0xFF302B7A),
-      onPrimaryContainer: const Color(0xFFE3E1FF),
-      secondaryContainer: const Color(0xFF2A2A33),
-      onSecondaryContainer: const Color(0xFFE6E6EE),
-      surface: const Color(0xFF111114),
-      onSurface: const Color(0xFFEDEDF2),
-      onSurfaceVariant: const Color(0xFFA2A2AE),
-      surfaceContainerLowest: const Color(0xFF0C0C0F),
-      surfaceContainerLow: const Color(0xFF17171B),
-      surfaceContainer: const Color(0xFF1C1C21),
-      surfaceContainerHigh: const Color(0xFF222228),
-      surfaceContainerHighest: const Color(0xFF2A2A31),
-      outline: const Color(0xFF4A4A55),
+      primary: const Color(0xFFA99FFF),
+      onPrimary: const Color(0xFF1E1666),
+      primaryContainer: const Color(0xFF3A3190),
+      onPrimaryContainer: const Color(0xFFE7E3FF),
+      secondaryContainer: const Color(0xFF2B2A30),
+      onSecondaryContainer: const Color(0xFFE8E7EC),
+      error: const Color(0xFFF97066),
+      errorContainer: const Color(0xFF55160C),
+      onErrorContainer: const Color(0xFFFEE4E2),
+      surface: const Color(0xFF131316),
+      onSurface: const Color(0xFFEDECEF),
+      onSurfaceVariant: const Color(0xFFA6A5AE),
+      surfaceContainerLowest: const Color(0xFF0D0D10),
+      surfaceContainerLow: const Color(0xFF19191D),
+      surfaceContainer: const Color(0xFF1E1E22),
+      surfaceContainerHigh: const Color(0xFF242428),
+      surfaceContainerHighest: const Color(0xFF2C2C31),
+      outline: const Color(0xFF4C4B54),
       outlineVariant: const Color(0xFF2E2E36),
     );
   }
@@ -81,7 +88,7 @@ class AppTheme {
     final hairline = BorderSide(color: scheme.outlineVariant);
     // 머리말·하단 막대처럼 화면 틀을 나누는 선: 카드 테두리보다 한 단계 진하게
     final chromeEdge = BorderSide(color: light ? const Color(0xFFDDDDE7) : const Color(0xFF33333C));
-    final shadow = (light ? const Color(0xFF2B2785) : Colors.black).withValues(alpha: light ? 0.08 : 0.4);
+    final shadow = (light ? const Color(0xFF1C1B22) : Colors.black).withValues(alpha: light ? 0.10 : 0.4);
     // 카드 테두리는 아주 옅게, 그림자로 띄웁니다.
     final cardEdge = BorderSide(color: scheme.outlineVariant.withValues(alpha: light ? 0.7 : 1));
 
@@ -109,7 +116,7 @@ class AppTheme {
       shape: WidgetStatePropertyAll(rounded(radiusLg - 2, side: hairline)),
       padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(vertical: 6)),
     );
-    final buttonShape = WidgetStatePropertyAll<OutlinedBorder>(rounded(radiusMd));
+    final buttonShape = WidgetStatePropertyAll<OutlinedBorder>(rounded(radiusSm));
     const buttonSize = WidgetStatePropertyAll(Size(0, 42));
     const buttonPadding = WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 18));
     const buttonText = WidgetStatePropertyAll(TextStyle(fontFamily: fontFamily, fontWeight: FontWeight.w600, fontSize: 14, letterSpacing: -0.1));
@@ -120,15 +127,17 @@ class AppTheme {
       fontFamily: fontFamily,
       textTheme: _text(scheme),
       scaffoldBackgroundColor: scheme.surface,
+      // Lucide 선 아이콘은 Material 아이콘보다 꽉 차 보여 한 단계 작게
+      iconTheme: IconThemeData(size: 22, color: scheme.onSurface),
       visualDensity: VisualDensity.standard,
       // 안드로이드식 반짝이는 물결 대신 옅고 짧은 물결
       splashFactory: InkRipple.splashFactory,
       hoverColor: scheme.onSurface.withValues(alpha: 0.04),
       // 기본 뒤로 가기·닫기 아이콘도 둥근 모양으로
       actionIconTheme: ActionIconThemeData(
-        backButtonIconBuilder: (_) => const Icon(Icons.arrow_back_rounded),
-        closeButtonIconBuilder: (_) => const Icon(Icons.close_rounded),
-        drawerButtonIconBuilder: (_) => const Icon(Icons.menu_rounded),
+        backButtonIconBuilder: (_) => const Icon(LucideIcons.arrowLeft),
+        closeButtonIconBuilder: (_) => const Icon(LucideIcons.x),
+        drawerButtonIconBuilder: (_) => const Icon(LucideIcons.menu),
       ),
       highlightColor: Colors.transparent,
       pageTransitionsTheme: const PageTransitionsTheme(
@@ -156,7 +165,8 @@ class AppTheme {
         titleTextStyle: TextStyle(fontFamily: fontFamily, fontSize: 18, fontWeight: FontWeight.w700, color: scheme.onSurface, letterSpacing: -0.3),
       ),
       cardTheme: CardThemeData(
-        elevation: light ? 1.5 : 0,
+        // 바탕(따뜻한 회색) 위에 흰 카드를 옅은 그림자로 띄워 층을 줍니다.
+        elevation: light ? 2 : 0,
         shadowColor: shadow,
         margin: EdgeInsets.zero,
         color: raised,
@@ -334,8 +344,8 @@ class StatusColors extends ThemeExtension<StatusColors> {
 
   const StatusColors({required this.complete, required this.warning, required this.incomplete});
 
-  static const light = StatusColors(complete: Color(0xFF2E7D32), warning: Color(0xFFEF6C00), incomplete: Color(0xFFDADCE3));
-  static const dark = StatusColors(complete: Color(0xFF81C784), warning: Color(0xFFFFB74D), incomplete: Color(0xFF44464F));
+  static const light = StatusColors(complete: Color(0xFF16A34A), warning: Color(0xFFD97706), incomplete: Color(0xFFDFDED8));
+  static const dark = StatusColors(complete: Color(0xFF4ADE80), warning: Color(0xFFFBBF24), incomplete: Color(0xFF3A3940));
 
   /// 테마에 확장이 없을 때(테스트 등)도 안전하게 읽습니다.
   static StatusColors of(BuildContext context) {

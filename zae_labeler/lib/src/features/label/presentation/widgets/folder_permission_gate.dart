@@ -9,6 +9,8 @@ import '../../../../infra/infra_providers.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../../../infra/folder/folder_access.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 연결한 폴더를 쓰는 프로젝트라면, 라벨링을 시작하기 전에 폴더 접근을 확인합니다.
 /// - 이미 허용됨 → 바로 [child]
 /// - 허용 필요 → "접근 허용" 버튼(브라우저 권한 요청은 버튼 클릭 안에서만 가능)
@@ -74,7 +76,7 @@ class _FolderPermissionGateState extends ConsumerState<FolderPermissionGate> {
             shrinkWrap: true,
             padding: const EdgeInsets.all(24),
             children: [
-              Icon(Icons.folder_shared_outlined, size: 48, color: theme.colorScheme.primary),
+              Icon(LucideIcons.folderKey, size: 48, color: theme.colorScheme.primary),
               const SizedBox(height: 12),
               Text(l.folder_gateTitle, textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
               const SizedBox(height: 8),
@@ -94,10 +96,10 @@ class _FolderPermissionGateState extends ConsumerState<FolderPermissionGate> {
                         children: [
                           Row(
                             children: [
-                              const Icon(Icons.folder_outlined),
+                              const Icon(LucideIcons.folder),
                               const SizedBox(width: 12),
                               Expanded(child: Text(_names[e.key] ?? l.folder_unknown, style: theme.textTheme.titleSmall)),
-                              if (e.value == FolderPermission.granted) Chip(avatar: const Icon(Icons.check_rounded, size: 18), label: Text(l.folder_ready)),
+                              if (e.value == FolderPermission.granted) Chip(avatar: const Icon(LucideIcons.check, size: 18), label: Text(l.folder_ready)),
                             ],
                           ),
                           if (e.value == FolderPermission.missing) ...[const SizedBox(height: 8), Text(l.folder_missing, style: theme.textTheme.bodySmall)],

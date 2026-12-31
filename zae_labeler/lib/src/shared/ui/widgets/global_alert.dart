@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum AlertType { info, success, error }
 
@@ -88,11 +89,11 @@ class _GlobalAlertWidget extends StatelessWidget {
   IconData get icon {
     switch (type) {
       case AlertType.success:
-        return Icons.check_circle_rounded;
+        return LucideIcons.circleCheck;
       case AlertType.error:
-        return Icons.error_rounded;
+        return LucideIcons.circleAlert;
       case AlertType.info:
-        return Icons.info_rounded;
+        return LucideIcons.info;
     }
   }
 

@@ -19,6 +19,7 @@ import 'base_labeling_page.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 시계열 구간 라벨링.
 /// 그래프를 가로로 끌면 고른 클래스로 구간이 생기고, 구간을 누르면 골라집니다.
@@ -87,10 +88,10 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
             count: spans.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.timeSpan_count(vm.spans.length), build: (c) => _spanList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
-          icon: const Icon(Icons.delete_sweep_outlined),
+          icon: const Icon(LucideIcons.brushCleaning),
           label: Text(l.timeSpan_clear),
           onPressed: spans.isEmpty ? null : () => _confirmClear(context, vm),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
@@ -138,7 +139,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
             onTap: () => vm.selectSpan(i),
             trailing: IconButton(
               tooltip: l.timeSpan_delete,
-              icon: Icon(Icons.close_rounded, size: 18, color: theme.colorScheme.error),
+              icon: Icon(LucideIcons.x, size: 18, color: theme.colorScheme.error),
               onPressed: () => vm.deleteSpan(i),
             ),
           ),
@@ -414,21 +415,21 @@ class TimeSpanChartState extends State<TimeSpanChart> {
                   key: const Key('time-zoom-out'),
                   visualDensity: VisualDensity.compact,
                   tooltip: l.timeSpan_zoomOut,
-                  icon: const Icon(Icons.zoom_out_rounded, size: 20),
+                  icon: const Icon(LucideIcons.zoomOut, size: 20),
                   onPressed: zoomed ? zoomOut : null,
                 ),
                 IconButton(
                   key: const Key('time-zoom-in'),
                   visualDensity: VisualDensity.compact,
                   tooltip: l.timeSpan_zoomIn,
-                  icon: const Icon(Icons.zoom_in_rounded, size: 20),
+                  icon: const Icon(LucideIcons.zoomIn, size: 20),
                   onPressed: viewLength > _minLength + 0.5 ? zoomIn : null,
                 ),
                 IconButton(
                   key: const Key('time-zoom-fit'),
                   visualDensity: VisualDensity.compact,
                   tooltip: l.timeSpan_zoomFit,
-                  icon: const Icon(Icons.fit_screen_outlined, size: 20),
+                  icon: const Icon(LucideIcons.maximize, size: 20),
                   onPressed: zoomed ? fit : null,
                 ),
               ],
@@ -495,7 +496,7 @@ class _FormatNotice extends StatelessWidget {
         mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.info_outline_rounded, size: 16, color: color),
+          Icon(LucideIcons.info, size: 16, color: color),
           const SizedBox(width: 6),
           Flexible(
             child: Text(text(context.l10n, report), style: theme.textTheme.bodySmall?.copyWith(color: color)),

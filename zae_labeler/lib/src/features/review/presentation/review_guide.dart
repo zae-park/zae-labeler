@@ -7,6 +7,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum ReviewGuideScene { overview, mark, imported, export }
 
@@ -123,7 +124,7 @@ class ReviewGuidePainter extends GuidePainter {
         c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(6)), Paint()..color = bg);
         drawIcon(
           c,
-          slide > 0 ? Icons.check_rounded : Icons.flag_outlined,
+          slide > 0 ? LucideIcons.check : LucideIcons.flag,
           Offset(slide > 0 ? r.left + 20 : r.right - 20, r.center.dy),
           size: 15,
           color: Colors.white,
@@ -141,7 +142,7 @@ class ReviewGuidePainter extends GuidePainter {
         badgeColor: i == 0 ? _done : Colors.red.shade700,
       );
       if (i == 0 && approved) drawCheck(c, Offset(r.right - 18, r.center.dy), r: 7, color: _done);
-      if (i == 1 && flagged) drawIcon(c, Icons.flag_rounded, Offset(r.right - 18, r.center.dy), size: 14, color: Colors.red.shade700);
+      if (i == 1 && flagged) drawIcon(c, LucideIcons.flag, Offset(r.right - 18, r.center.dy), size: 14, color: Colors.red.shade700);
     }
     if (touch) {
       final p = t < 0.5
@@ -163,7 +164,7 @@ class ReviewGuidePainter extends GuidePainter {
   void _imported(Canvas c) {
     // 위: 가져오기 버튼 → 아래 목록에 AI 제안 표시가 차례로 붙습니다
     final btn = const Rect.fromLTWH(232, 10, 76, 22);
-    drawButton(c, btn, 'COCO · YOLO', filled: false, icon: Icons.download_rounded, size: 8);
+    drawButton(c, btn, 'COCO · YOLO', filled: false, icon: LucideIcons.download, size: 8);
     for (var i = 0; i < 4; i++) {
       final r = Rect.fromLTWH(16, 42 + i * 32.0, 288, 28);
       final shown = t > 0.4 + i * 0.07;
@@ -199,7 +200,7 @@ class ReviewGuidePainter extends GuidePainter {
           ..strokeWidth = 1.2
           ..color = on ? scheme.primary : scheme.outline,
       );
-      if (on) drawIcon(c, Icons.check_rounded, box.center, size: 10, color: scheme.onPrimary);
+      if (on) drawIcon(c, LucideIcons.check, box.center, size: 10, color: scheme.onPrimary);
       drawText(c, texts.formats[i], Offset(36, y + 2), size: 9.5, bold: on);
     }
     final pv = const Rect.fromLTWH(140, 12, 168, 124);
@@ -218,7 +219,7 @@ class ReviewGuidePainter extends GuidePainter {
       drawText(c, 'ZIP', zip.center, size: 8, bold: true, center: true, color: scheme.onTertiaryContainer);
     }
     final btn = const Rect.fromLTWH(228, 146, 80, 24);
-    drawButton(c, btn, texts.export, icon: Icons.download_rounded, size: 9);
+    drawButton(c, btn, texts.export, icon: LucideIcons.download, size: 9);
     final third = const Offset(22, 14 + 2 * 24.0 + 9);
     final p = t < 0.36
         ? GuidePainter.lerp(const Offset(120, 160), third, GuidePainter.seg(t, 0.05, 0.28))

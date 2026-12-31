@@ -10,6 +10,8 @@ import '../../../infra/infra_providers.dart';
 
 import '../application/cloud_sync_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 서버 권한 거부(공유가 끝났거나 접근이 바뀜). 고장이 아니라 안내로 보여 줍니다.
 bool isPermissionError(String? e) => e != null && (e.contains('permission-denied') || e.contains('PERMISSION_DENIED'));
 
@@ -42,10 +44,10 @@ class SyncStatusButton extends ConsumerWidget {
         ? const SizedBox.square(dimension: 20, child: CircularProgressIndicator(strokeWidth: 2))
         : Icon(
             s.error != null
-                ? Icons.cloud_off_outlined
+                ? LucideIcons.cloudOff
                 : pending > 0
-                ? Icons.cloud_upload_outlined
-                : Icons.cloud_done_outlined,
+                ? LucideIcons.cloudUpload
+                : LucideIcons.cloudCheck,
             color: s.error == null
                 ? null
                 : isPermissionError(s.error)
@@ -95,7 +97,7 @@ class SyncSettingsSection extends ConsumerWidget {
       children: [
         SwitchListTile(
           key: const ValueKey('sync-switch'),
-          secondary: const Icon(Icons.cloud_sync_outlined),
+          secondary: const Icon(LucideIcons.cloudCog),
           title: Text(l.sync_title),
           subtitle: Text(l.sync_desc),
           isThreeLine: true,
@@ -113,7 +115,7 @@ class SyncSettingsSection extends ConsumerWidget {
           trailing: s.active
               ? FilledButton.tonalIcon(
                   onPressed: s.syncing ? null : () => runSyncNow(context, ref),
-                  icon: s.syncing ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.sync_rounded),
+                  icon: s.syncing ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.refreshCw),
                   label: Text(l.sync_now),
                 )
               : null,

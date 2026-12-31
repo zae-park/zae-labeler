@@ -20,6 +20,7 @@ Future<void> main() async {
   // 번들한 ZaeSans(Pretendard 수정본) 글꼴의 라이선스(SIL OFL 1.1)를 앱 정보의 라이선스 목록에 넣습니다.
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(const ['ZaeSans (Pretendard)'], await rootBundle.loadString('assets/fonts/ZaeSans-OFL.txt'));
+    yield LicenseEntryWithLineBreaks(const ['Lucide icons'], await rootBundle.loadString('assets/fonts/Lucide-LICENSE.txt'));
   });
 
   // 1) Firebase 초기화 (플랫폼별 옵션)

@@ -14,6 +14,8 @@ import '../../domain/project_stats.dart';
 import '../review_mark_button.dart' show editNeedsFixNote;
 import '../../../cloud/cloud.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 썸네일·미리보기로 보여 줄 데이터(이미지 항목만). 교차 분류처럼 짝을 이룬 항목은 null.
 DataInfo? reviewImageOf(Project project, ReviewItem item) {
   if (project.mode == LabelingMode.crossClassification) return null;
@@ -108,7 +110,7 @@ class ReviewItemTile extends ConsumerWidget {
               key: ValueKey('review-submitted-${item.id}'),
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.outbox_rounded, size: 14, color: theme.colorScheme.primary),
+                Icon(LucideIcons.sendToBack, size: 14, color: theme.colorScheme.primary),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
@@ -127,7 +129,7 @@ class ReviewItemTile extends ConsumerWidget {
               key: ValueKey('review-changed-${item.id}'),
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.published_with_changes_rounded, size: 14, color: context.tones.caution),
+                Icon(LucideIcons.refreshCcwDot, size: 14, color: context.tones.caution),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
@@ -143,7 +145,7 @@ class ReviewItemTile extends ConsumerWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.smart_toy_outlined, size: 14, color: theme.colorScheme.tertiary),
+                Icon(LucideIcons.bot, size: 14, color: theme.colorScheme.tertiary),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
@@ -164,7 +166,7 @@ class ReviewItemTile extends ConsumerWidget {
             IconButton(
               key: ValueKey('review-dispute-${item.id}'),
               tooltip: l.review_disputed,
-              icon: Icon(Icons.call_split_rounded, color: theme.colorScheme.error),
+              icon: Icon(LucideIcons.split, color: theme.colorScheme.error),
               onPressed: () async {
                 final label = await ref.read(labelUseCasesProvider).loadOrCreate(projectId: project.id, dataId: item.id, mode: project.mode);
                 if (!context.mounted) return;
@@ -183,23 +185,23 @@ class ReviewItemTile extends ConsumerWidget {
                   child: child,
                 ),
                 child: mark?.status == ReviewStatus.approved
-                    ? Icon(Icons.verified_rounded, key: const ValueKey('on'), color: context.tones.success)
-                    : const Icon(Icons.check_circle_outline, key: ValueKey('off')),
+                    ? Icon(LucideIcons.badgeCheck, key: const ValueKey('on'), color: context.tones.success)
+                    : const Icon(LucideIcons.circleCheck, key: ValueKey('off')),
               ),
               onPressed: onApprove,
             ),
           IconButton(
             tooltip: mark?.status == ReviewStatus.needsFix ? l.review_clear : l.review_markNeedsFix,
             isSelected: mark?.status == ReviewStatus.needsFix,
-            icon: const Icon(Icons.outlined_flag_rounded),
-            selectedIcon: Icon(Icons.flag_rounded, color: theme.colorScheme.error),
+            icon: const Icon(LucideIcons.flag),
+            selectedIcon: Icon(LucideIcons.flag, color: theme.colorScheme.error),
             onPressed: onNeedsFix,
           ),
           if (mark?.status == ReviewStatus.needsFix)
             IconButton(
               key: ValueKey('review-note-${item.id}'),
               tooltip: mark!.note.isEmpty ? l.review_addNote : l.review_editNote,
-              icon: const Icon(Icons.edit_note_rounded),
+              icon: const Icon(LucideIcons.notebookPen),
               onPressed: () => editNeedsFixNote(context, ref, project.id, item.id, itemName: item.name),
             ),
         ],
@@ -232,13 +234,13 @@ class ReviewItemTile extends ConsumerWidget {
       dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.3},
       background: bg(
         Alignment.centerLeft,
-        approved ? Icons.remove_done_rounded : Icons.verified_rounded,
+        approved ? LucideIcons.listX : LucideIcons.badgeCheck,
         approved ? l.review_clear : l.review_approve,
         context.tones.success,
       ),
       secondaryBackground: bg(
         Alignment.centerRight,
-        flagged ? Icons.outlined_flag_rounded : Icons.flag_rounded,
+        flagged ? LucideIcons.flag : LucideIcons.flag,
         flagged ? l.review_clear : l.review_markNeedsFix,
         theme.colorScheme.error,
       ),

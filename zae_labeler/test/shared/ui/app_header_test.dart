@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_header.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 void main() {
   group('AppHeader Widget', () {
@@ -18,12 +19,12 @@ void main() {
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
-            appBar: AppHeader(title: 'Leading Test', leading: Icon(Icons.menu)),
+            appBar: AppHeader(title: 'Leading Test', leading: Icon(LucideIcons.menu)),
           ),
         ),
       );
 
-      expect(find.byIcon(Icons.menu), findsOneWidget);
+      expect(find.byIcon(LucideIcons.menu), findsOneWidget);
     });
 
     testWidgets('renders action widgets', (WidgetTester tester) async {
@@ -32,13 +33,13 @@ void main() {
           home: Scaffold(
             appBar: AppHeader(
               title: 'Actions Test',
-              actions: [IconButton(icon: const Icon(Icons.search_rounded), onPressed: () {})],
+              actions: [IconButton(icon: const Icon(LucideIcons.search), onPressed: () {})],
             ),
           ),
         ),
       );
 
-      expect(find.byIcon(Icons.search_rounded), findsOneWidget);
+      expect(find.byIcon(LucideIcons.search), findsOneWidget);
     });
 
     test('has correct preferred size', () {
