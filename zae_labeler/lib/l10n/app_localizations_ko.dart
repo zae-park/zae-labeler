@@ -4606,10 +4606,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get local_fitOk => '이 기기에서 사용 가능';
+  String get local_fitOk => '이 기기에서 돌아갈 듯';
 
   @override
-  String get local_fitHard => '쓰기 어려움';
+  String get local_fitHard => '이 기기엔 버거울 듯';
 
   @override
   String get local_whyNoSpace => '저장 공간 부족';
@@ -4618,13 +4618,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get local_whyLowSpace => '저장 공간 빠듯';
 
   @override
-  String get local_whyLowMemory => '메모리 부족 우려';
+  String get local_whyLowMemory => '메모리가 모자랄 수 있음';
 
   @override
-  String get local_whyPhone => '휴대폰엔 무거움 · 가벼운 모델 권장';
+  String get local_whyPhone => '휴대폰엔 무거울 수 있음';
 
   @override
-  String get local_whySlowCpu => 'CPU라 느릴 수 있음';
+  String get local_whySlowCpu => 'GPU 없이는 느릴 수 있음';
 
   @override
   String get local_test => '시험 실행';
@@ -4866,7 +4866,35 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_submittedTip => '작업자가 검수에 냈지만 아직 확인하지 않은 라벨';
 
   @override
-  String get review_flagged => '수정 필요로 보냈어요';
+  String get common_save => '저장';
+
+  @override
+  String get review_noteTitle => '수정 요청 메모';
+
+  @override
+  String get review_noteDelete => '메모 지우기';
+
+  @override
+  String get review_reasonClass => '클래스가 틀림';
+
+  @override
+  String get review_reasonBounds => '경계가 부정확';
+
+  @override
+  String get review_reasonMissing => '빠진 표시 있음';
+
+  @override
+  String get review_reasonExtra => '필요 없는 표시';
+
+  @override
+  String get review_reasonUnclear => '판단하기 어려움';
+
+  @override
+  String get review_notePeek => '메모';
+
+  @override
+  String get local_fitNote =>
+      '브라우저가 알려 준 기기 정보(메모리·저장 공간)로 어림한 결과예요. 확실히 알려면 시험 실행을 눌러 보세요.';
 
   @override
   String get review_addNote => '메모 달기';

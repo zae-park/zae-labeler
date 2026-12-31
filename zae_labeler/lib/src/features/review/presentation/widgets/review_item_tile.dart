@@ -200,7 +200,7 @@ class ReviewItemTile extends ConsumerWidget {
               key: ValueKey('review-note-${item.id}'),
               tooltip: mark!.note.isEmpty ? l.review_addNote : l.review_editNote,
               icon: const Icon(Icons.edit_note_rounded),
-              onPressed: () => editNeedsFixNote(context, ref, project.id, item.id),
+              onPressed: () => editNeedsFixNote(context, ref, project.id, item.id, itemName: item.name),
             ),
         ],
       ),

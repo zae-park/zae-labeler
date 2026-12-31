@@ -15,7 +15,7 @@ import '../domain/project_stats.dart';
 import '../application/review_providers.dart';
 import 'prediction_import_dialog.dart';
 import 'quality_card.dart';
-import 'review_mark_button.dart' show approvalFor, flagNeedsFix;
+import 'review_mark_button.dart' show approvalFor, editNeedsFixNote, flagNeedsFix;
 import '../../autolabel/autolabel.dart';
 import '../../activity/activity.dart';
 import '../../cloud/cloud.dart';
@@ -441,6 +441,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
       canApprove: canApprove && ProjectStats.canBeApproved(item),
       onTap: tapOf(item),
       onApprove: () => _toggleApprove(project, item),
+      onNote: () => editNeedsFixNote(context, ref, project.id, item.id, itemName: item.name),
     );
     const gridDelegate = SliverGridDelegateWithMaxCrossAxisExtent(maxCrossAxisExtent: 180, mainAxisSpacing: 10, crossAxisSpacing: 10, childAspectRatio: 0.74);
     final Widget list;
@@ -632,6 +633,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                 onOpen: () {
                   if (picked != null) _open(project, picked);
                 },
+                onNote: picked == null ? null : () => editNeedsFixNote(context, ref, project.id, picked.id, itemName: picked.name),
                 onPrev: at > 0 ? () => _moveCursor(shown, at - 1) : null,
                 onNext: at >= 0 && at < shown.length - 1 ? () => _moveCursor(shown, at + 1) : null,
               ),

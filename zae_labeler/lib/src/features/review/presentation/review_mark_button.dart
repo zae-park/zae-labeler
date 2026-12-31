@@ -33,70 +33,163 @@ class ReviewMarkIcon extends StatelessWidget {
   }
 }
 
-/// 수정 필요로 바로 표시하고, 잠깐 "메모 달기"를 보여 줍니다(메모는 선택).
-/// 메모를 다는 사이에 표시가 바뀌었으면(지웠거나 확인함) 메모를 저장하지 않습니다.
-Future<void> flagNeedsFix(BuildContext context, WidgetRef ref, String projectId, String itemId) async {
-  final l = context.l10n;
-  final messenger = ScaffoldMessenger.maybeOf(context);
-  final wide = MediaQuery.sizeOf(context).width >= 600;
-  await ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, const ReviewMark(ReviewStatus.needsFix));
-  messenger
-    ?..hideCurrentSnackBar()
-    ..showSnackBar(
-      SnackBar(
-        key: const Key('review-flag-snack'),
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 5),
-        width: wide ? 440 : null,
-        content: Text(l.review_flagged),
-        action: SnackBarAction(
-          key: const Key('review-flag-note'),
-          label: l.review_addNote,
-          onPressed: () async {
-            if (!context.mounted) return;
-            await editNeedsFixNote(context, ref, projectId, itemId);
-          },
-        ),
-      ),
-    );
-}
+/// 수정 필요로 바로 표시합니다(메모는 따로: 메모 버튼·격자 칸의 접힌 모서리·미리보기의 메모 카드).
+Future<void> flagNeedsFix(BuildContext context, WidgetRef ref, String projectId, String itemId) =>
+    ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, const ReviewMark(ReviewStatus.needsFix));
 
 /// 수정 필요 표시의 메모를 달거나 고칩니다. 지금 수정 필요가 아니면 아무것도 하지 않습니다.
-Future<void> editNeedsFixNote(BuildContext context, WidgetRef ref, String projectId, String itemId) async {
+/// 메모를 쓰는 사이에 표시가 바뀌었으면(지웠거나 확인함) 저장하지 않습니다.
+Future<void> editNeedsFixNote(BuildContext context, WidgetRef ref, String projectId, String itemId, {String? itemName}) async {
   final current = ref.read(projectByIdProvider(projectId))?.review.marks[itemId];
   if (current?.status != ReviewStatus.needsFix) return;
-  final note = await showNeedsFixNoteDialog(context, initial: current!.note);
+  final note = await showNeedsFixNoteDialog(context, initial: current!.note, itemName: itemName);
   if (note == null) return;
   final now = ref.read(projectByIdProvider(projectId))?.review.marks[itemId];
   if (now?.status != ReviewStatus.needsFix) return;
   await ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, ReviewMark(ReviewStatus.needsFix, note));
 }
 
-/// "수정 필요" 메모 입력(선택). 취소하면 null.
-Future<String?> showNeedsFixNoteDialog(BuildContext context, {String initial = ''}) {
-  final controller = TextEditingController(text: initial);
-  final l = context.l10n;
+/// 수정 요청 메모(선택). 넓은 화면은 가운데 창, 휴대폰은 아래에서 올라오는 시트.
+/// 저장하면 메모(지우면 ''), 닫으면 null.
+Future<String?> showNeedsFixNoteDialog(BuildContext context, {String initial = '', String? itemName}) {
+  final body = _NeedsFixNoteForm(initial: initial, itemName: itemName);
+  if (MediaQuery.sizeOf(context).width < 600) {
+    return showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      showDragHandle: true,
+      builder: (context) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        child: body,
+      ),
+    );
+  }
   return showDialog<String>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: Text(l.review_needsFix),
-      content: SizedBox(
-        width: 400,
-        child: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLines: 3,
-          minLines: 1,
-          decoration: InputDecoration(labelText: l.review_note, hintText: l.review_noteHint),
-          onSubmitted: (v) => Navigator.pop(context, v.trim()),
-        ),
-      ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.common_cancel)),
-        FilledButton(onPressed: () => Navigator.pop(context, controller.text.trim()), child: Text(l.common_ok)),
-      ],
+    builder: (context) => Dialog(
+      key: const Key('needs-fix-note-dialog'),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 460), child: body),
     ),
   );
+}
+
+class _NeedsFixNoteForm extends StatefulWidget {
+  final String initial;
+  final String? itemName;
+  const _NeedsFixNoteForm({required this.initial, this.itemName});
+
+  @override
+  State<_NeedsFixNoteForm> createState() => _NeedsFixNoteFormState();
+}
+
+class _NeedsFixNoteFormState extends State<_NeedsFixNoteForm> {
+  static const maxLength = 300;
+  late final _c = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  /// 자주 쓰는 사유를 메모 끝에 붙입니다(이미 있으면 그대로).
+  void _addReason(String r) {
+    final t = _c.text.trim();
+    if (t.split(RegExp(r'[,\n]')).map((s) => s.trim()).contains(r)) return;
+    final next = t.isEmpty ? r : '$t, $r';
+    _c.value = TextEditingValue(
+      text: next,
+      selection: TextSelection.collapsed(offset: next.length),
+    );
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final reasons = [l.review_reasonClass, l.review_reasonBounds, l.review_reasonMissing, l.review_reasonExtra, l.review_reasonUnclear];
+    void save() => Navigator.pop(context, _c.text.trim());
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(24, 20, 24, 16),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 18,
+                backgroundColor: cs.errorContainer,
+                child: Icon(Icons.flag_rounded, size: 20, color: cs.onErrorContainer),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(l.review_noteTitle, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
+                    if (widget.itemName case final n? when n.isNotEmpty)
+                      Text(
+                        n,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Wrap(
+            spacing: 6,
+            runSpacing: 6,
+            children: [
+              for (final (i, r) in reasons.indexed)
+                ActionChip(key: ValueKey('needs-fix-reason-$i'), label: Text(r), visualDensity: VisualDensity.compact, onPressed: () => _addReason(r)),
+            ],
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            key: const Key('needs-fix-note-field'),
+            controller: _c,
+            autofocus: true,
+            minLines: 3,
+            maxLines: 6,
+            maxLength: maxLength,
+            textInputAction: TextInputAction.newline,
+            onChanged: (_) => setState(() {}),
+            decoration: InputDecoration(
+              hintText: l.review_noteHint,
+              filled: true,
+              fillColor: cs.surfaceContainerHighest.withValues(alpha: 0.5),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            children: [
+              if (widget.initial.isNotEmpty)
+                TextButton(
+                  key: const Key('needs-fix-note-delete'),
+                  style: TextButton.styleFrom(foregroundColor: cs.error),
+                  onPressed: () => Navigator.pop(context, ''),
+                  child: Text(l.review_noteDelete),
+                ),
+              const Spacer(),
+              TextButton(onPressed: () => Navigator.pop(context), child: Text(l.common_cancel)),
+              const SizedBox(width: 8),
+              FilledButton(key: const Key('needs-fix-note-save'), onPressed: save, child: Text(l.common_save)),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// 확인 표시(지금 라벨의 지문과 함께). [label]이 없으면 저장할 때 기기의 라벨로 채웁니다.

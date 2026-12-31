@@ -2352,7 +2352,25 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectTile_submittedTip = keepWords(_i.projectTile_submittedTip);
   @override
-  late final String review_flagged = keepWords(_i.review_flagged);
+  late final String common_save = keepWords(_i.common_save);
+  @override
+  late final String review_noteTitle = keepWords(_i.review_noteTitle);
+  @override
+  late final String review_noteDelete = keepWords(_i.review_noteDelete);
+  @override
+  late final String review_reasonClass = keepWords(_i.review_reasonClass);
+  @override
+  late final String review_reasonBounds = keepWords(_i.review_reasonBounds);
+  @override
+  late final String review_reasonMissing = keepWords(_i.review_reasonMissing);
+  @override
+  late final String review_reasonExtra = keepWords(_i.review_reasonExtra);
+  @override
+  late final String review_reasonUnclear = keepWords(_i.review_reasonUnclear);
+  @override
+  late final String review_notePeek = keepWords(_i.review_notePeek);
+  @override
+  late final String local_fitNote = keepWords(_i.local_fitNote);
   @override
   late final String review_addNote = keepWords(_i.review_addNote);
   @override

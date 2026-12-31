@@ -7985,13 +7985,13 @@ abstract class AppLocalizations {
   /// No description provided for @local_fitOk.
   ///
   /// In en, this message translates to:
-  /// **'Runs on this device'**
+  /// **'Should run on this device'**
   String get local_fitOk;
 
   /// No description provided for @local_fitHard.
   ///
   /// In en, this message translates to:
-  /// **'Hard to run'**
+  /// **'Likely too heavy here'**
   String get local_fitHard;
 
   /// No description provided for @local_whyNoSpace.
@@ -8009,19 +8009,19 @@ abstract class AppLocalizations {
   /// No description provided for @local_whyLowMemory.
   ///
   /// In en, this message translates to:
-  /// **'May run out of memory'**
+  /// **'Memory may run short'**
   String get local_whyLowMemory;
 
   /// No description provided for @local_whyPhone.
   ///
   /// In en, this message translates to:
-  /// **'Heavy for a phone · try the lighter one'**
+  /// **'May be heavy for a phone'**
   String get local_whyPhone;
 
   /// No description provided for @local_whySlowCpu.
   ///
   /// In en, this message translates to:
-  /// **'May be slow on the CPU'**
+  /// **'May be slow without a GPU'**
   String get local_whySlowCpu;
 
   /// No description provided for @local_test.
@@ -8432,11 +8432,65 @@ abstract class AppLocalizations {
   /// **'Labels sent for review that no one has approved yet'**
   String get projectTile_submittedTip;
 
-  /// No description provided for @review_flagged.
+  /// No description provided for @common_save.
   ///
   /// In en, this message translates to:
-  /// **'Sent back as needs fix'**
-  String get review_flagged;
+  /// **'Save'**
+  String get common_save;
+
+  /// No description provided for @review_noteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the fix'**
+  String get review_noteTitle;
+
+  /// No description provided for @review_noteDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get review_noteDelete;
+
+  /// No description provided for @review_reasonClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong class'**
+  String get review_reasonClass;
+
+  /// No description provided for @review_reasonBounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Loose edges'**
+  String get review_reasonBounds;
+
+  /// No description provided for @review_reasonMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing mark'**
+  String get review_reasonMissing;
+
+  /// No description provided for @review_reasonExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra mark'**
+  String get review_reasonExtra;
+
+  /// No description provided for @review_reasonUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to tell'**
+  String get review_reasonUnclear;
+
+  /// No description provided for @review_notePeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get review_notePeek;
+
+  /// No description provided for @local_fitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate from what the browser reports about this device (memory, storage). To be sure, use Test.'**
+  String get local_fitNote;
 
   /// No description provided for @review_addNote.
   ///

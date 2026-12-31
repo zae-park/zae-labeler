@@ -326,23 +326,34 @@ void main() {
       expect(find.byType(AlertDialog), findsNothing, reason: '메모 없이 바로 표시');
       expect((await storage.loadProjectList()).single.review['d1']?.status, ReviewStatus.needsFix);
       expect((await storage.loadProjectList()).single.review['d1']?.note, '');
-      expect(find.text('Sent back as needs fix'), findsWidgets);
-      await tester.tap(find.byKey(const Key('review-flag-note')).first);
+      expect(find.byType(SnackBar), findsNothing, reason: '알림 없이 바로');
+
+      // 줄의 메모 버튼 → 메모 창: 자주 쓰는 사유 칩 + 직접 쓰기
+      await tester.tap(find.byKey(const ValueKey('review-note-d1')));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).last, 'person box too loose');
-      await tester.tap(find.widgetWithText(FilledButton, 'OK'));
+      expect(find.byKey(const Key('needs-fix-note-dialog')), findsOneWidget);
+      expect(find.text('img_1.png'), findsWidgets, reason: '어느 항목 메모인지');
+      await tester.tap(find.byKey(const ValueKey('needs-fix-reason-1')));
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byKey(const Key('needs-fix-note-field'))).controller!.text, 'Loose edges');
+      await tester.enterText(find.byKey(const Key('needs-fix-note-field')), 'person box too loose');
+      await tester.tap(find.byKey(const Key('needs-fix-note-save')));
       await tester.pumpAndSettle();
       expect(find.text('person box too loose'), findsOneWidget);
       expect((await storage.loadProjectList()).single.review['d1']?.note, 'person box too loose');
 
-      // 줄의 메모 버튼으로 고치기
+      // 메모 지우기(표시는 그대로)
       await tester.tap(find.byKey(const ValueKey('review-note-d1')));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField).last, 'too loose');
-      await tester.tap(find.widgetWithText(FilledButton, 'OK'));
+      await tester.tap(find.byKey(const Key('needs-fix-note-delete')));
       await tester.pumpAndSettle();
-      expect((await storage.loadProjectList()).single.review['d1']?.note, 'too loose');
-      ScaffoldMessenger.of(tester.element(find.byType(ReviewPage))).hideCurrentSnackBar();
+      expect((await storage.loadProjectList()).single.review['d1']?.status, ReviewStatus.needsFix);
+      expect((await storage.loadProjectList()).single.review['d1']?.note, '');
+
+      await tester.tap(find.byKey(const ValueKey('review-note-d1')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const Key('needs-fix-note-field')), 'person box too loose');
+      await tester.tap(find.byKey(const Key('needs-fix-note-save')));
       await tester.pumpAndSettle();
 
       // 수정 필요 칩 → 그 항목만
@@ -416,6 +427,19 @@ void main() {
         expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
         expect(find.descendant(of: panel, matching: find.text('img_1.png')), findsOneWidget);
 
+        // 미리보기에서 수정 필요 → 메모 카드 "메모 달기" → 저장하면 카드에 메모
+        await tester.tap(find.byKey(const Key('review-preview-fix')));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('needs-fix-note-dialog')), findsNothing, reason: '메모 창 없이 바로');
+        expect(find.byKey(const Key('review-preview-note')), findsOneWidget);
+        await tester.tap(find.byKey(const Key('review-preview-note')));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(const Key('needs-fix-note-field')), 'missing a car');
+        await tester.tap(find.byKey(const Key('needs-fix-note-save')));
+        await tester.pumpAndSettle();
+        expect((await storage.loadProjectList()).single.review['d1']?.note, 'missing a car');
+        expect(find.descendant(of: find.byKey(const Key('review-preview-note')), matching: find.text('missing a car')), findsOneWidget);
+
         // 라벨 없는 항목은 확인 버튼이 없음
         await tester.tap(find.text('img_3.png').first);
         await tester.pumpAndSettle();
@@ -440,6 +464,18 @@ void main() {
         await tester.pumpAndSettle();
         expect((await storage.loadProjectList()).single.review['d0']?.status, ReviewStatus.approved);
         expect(c.read(sharedPreferencesProvider).getString('review.view'), 'grid');
+
+        // 수정 필요 칸은 오른쪽 위 모서리가 접히고, 누르면 메모
+        final row1 = c.read(projectListProvider.notifier);
+        await tester.runAsync(() => row1.setReviewMark('p', 'd1', const ReviewMark(ReviewStatus.needsFix)));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('review-note-corner-d1')));
+        await tester.pumpAndSettle();
+        await tester.enterText(find.byKey(const Key('needs-fix-note-field')), 'wrong class');
+        await tester.tap(find.byKey(const Key('needs-fix-note-save')));
+        await tester.pumpAndSettle();
+        expect((await storage.loadProjectList()).single.review['d1']?.note, 'wrong class');
+        expect(find.byKey(const ValueKey('review-note-corner-d0')), findsNothing, reason: '수정 필요가 아니면 모서리 없음');
 
         await tester.tap(find.byTooltip('By class'));
         await tester.pumpAndSettle();
@@ -487,7 +523,6 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byType(AlertDialog), findsNothing, reason: '메모 창 없이 바로 수정 필요');
         expect((await storage.loadProjectList()).single.review['d1']?.status, ReviewStatus.needsFix);
-        expect(find.byKey(const Key('review-flag-snack')), findsWidgets, reason: '메모는 알림에서 선택');
 
         // 검색 칸에 글자를 칠 때는 단축키로 처리하지 않음
         await tester.tap(find.byType(TextField).first);
@@ -517,6 +552,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(AlertDialog), findsNothing);
       expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.needsFix);
+
+      // 휴대폰에서 메모는 아래에서 올라오는 시트
+      await tester.tap(find.byKey(const ValueKey('review-note-d2')));
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+      await tester.enterText(find.byKey(const Key('needs-fix-note-field')), 'blurry');
+      await tester.tap(find.byKey(const Key('needs-fix-note-save')));
+      await tester.pumpAndSettle();
+      expect((await storage.loadProjectList()).single.review['d2']?.note, 'blurry');
 
       // 요약 탭에서 '확인됨' 숫자 → 걸러진 항목 탭
       await tester.tap(find.byKey(const Key('review-tab-summary')));

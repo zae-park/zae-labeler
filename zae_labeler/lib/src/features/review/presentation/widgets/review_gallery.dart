@@ -30,6 +30,67 @@ Widget? _markBadge(BuildContext context, ReviewItem item, {double size = 16}) {
   );
 }
 
+/// 수정 필요 칸의 오른쪽 위 접힌 모서리. 누르면 메모를 달거나 고칩니다. 메모가 있으면 진하게 칠합니다.
+class NoteCorner extends StatelessWidget {
+  final String note;
+  final VoidCallback? onTap;
+  final double size;
+
+  /// 잘라 낸 모서리 자리에 칠할 색(칸의 바탕색)
+  final Color? background;
+  const NoteCorner({super.key, required this.note, this.onTap, this.size = 36, this.background});
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final has = note.isNotEmpty;
+    return Tooltip(
+      message: has ? note : context.l10n.review_addNote,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: CustomPaint(
+          size: Size.square(size),
+          painter: _FoldPainter(fold: has ? cs.error : Color.lerp(cs.errorContainer, cs.error, 0.35)!, back: background ?? cs.surface, shadow: Colors.black38),
+          child: SizedBox.square(
+            dimension: size,
+            child: Align(
+              alignment: const Alignment(-0.45, 0.45),
+              child: Icon(has ? Icons.sticky_note_2_rounded : Icons.edit_rounded, size: size * 0.38, color: has ? cs.onError : cs.onErrorContainer),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FoldPainter extends CustomPainter {
+  final Color fold, back, shadow;
+  _FoldPainter({required this.fold, required this.back, required this.shadow});
+
+  @override
+  void paint(Canvas canvas, Size s) {
+    // 모서리를 잘라 낸 자리(배경색)와, 접혀 내려온 삼각형
+    final cut = Path()
+      ..moveTo(0, 0)
+      ..lineTo(s.width, 0)
+      ..lineTo(s.width, s.height)
+      ..close();
+    canvas.drawPath(cut, Paint()..color = back);
+    final flap = Path()
+      ..moveTo(0, 0)
+      ..lineTo(s.width, s.height)
+      ..lineTo(0, s.height)
+      ..close();
+    canvas.drawShadow(flap, shadow, 2, false);
+    canvas.drawPath(flap, Paint()..color = fold);
+  }
+
+  @override
+  bool shouldRepaint(_FoldPainter old) => old.fold != fold || old.back != back;
+}
+
 Color _statusColor(BuildContext context, LabelStatus s) {
   final c = StatusColors.of(context);
   return switch (s) {
@@ -50,12 +111,16 @@ class ReviewGridTile extends StatelessWidget {
   final VoidCallback onTap;
   final VoidCallback onApprove;
 
+  /// 수정 필요 칸의 메모(접힌 모서리를 누를 때)
+  final VoidCallback? onNote;
+
   const ReviewGridTile({
     super.key,
     required this.item,
     required this.project,
     required this.onTap,
     required this.onApprove,
+    this.onNote,
     this.selected = false,
     this.canApprove = false,
   });
@@ -65,8 +130,12 @@ class ReviewGridTile extends StatelessWidget {
     final theme = Theme.of(context);
     final info = reviewImageOf(project, item);
     final approved = item.mark?.status == ReviewStatus.approved;
+    final flagged = item.mark?.status == ReviewStatus.needsFix;
+    final bg = selected
+        ? Color.alphaBlend(theme.colorScheme.secondaryContainer.withValues(alpha: 0.6), theme.colorScheme.surface)
+        : theme.colorScheme.surfaceContainerLow;
     return Material(
-      color: selected ? theme.colorScheme.secondaryContainer.withValues(alpha: 0.6) : theme.colorScheme.surfaceContainerLow,
+      color: bg,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
         side: BorderSide(color: selected ? theme.colorScheme.primary : theme.colorScheme.outlineVariant, width: selected ? 2 : 1),
@@ -107,7 +176,14 @@ class ReviewGridTile extends StatelessWidget {
                         ),
                       ),
                       // 확인 버튼이 확인 상태를 보여 주면 배지는 겹치지 않게 뺍니다
-                      if (!(canApprove && approved) ? _markBadge(context, item) : null case final badge?) Positioned(top: 8, right: 6, child: badge),
+                      if (flagged)
+                        Positioned(
+                          top: 0,
+                          right: 0,
+                          child: NoteCorner(key: ValueKey('review-note-corner-${item.id}'), note: item.mark!.note, onTap: onNote, background: bg),
+                        )
+                      else if (!(canApprove && approved) ? _markBadge(context, item) : null case final badge?)
+                        Positioned(top: 8, right: 6, child: badge),
                       if (canApprove)
                         Positioned(
                           right: 4,
@@ -160,6 +236,9 @@ class ReviewPreviewPanel extends StatelessWidget {
   final VoidCallback onApprove;
   final VoidCallback onNeedsFix;
   final VoidCallback onOpen;
+
+  /// 수정 필요 항목의 메모 달기·고치기
+  final VoidCallback? onNote;
   final VoidCallback? onPrev;
   final VoidCallback? onNext;
 
@@ -173,6 +252,7 @@ class ReviewPreviewPanel extends StatelessWidget {
     required this.onApprove,
     required this.onNeedsFix,
     required this.onOpen,
+    this.onNote,
     this.onPrev,
     this.onNext,
   });
@@ -242,10 +322,7 @@ class ReviewPreviewPanel extends StatelessWidget {
         const SizedBox(height: 12),
         ReviewLabelText(item: item, project: project, maxLines: 4, style: theme.textTheme.bodyLarge),
         if (item.changedSinceApproval) ...[const SizedBox(height: 8), Text(l.review_changedSinceApproval, style: TextStyle(color: Colors.orange.shade800))],
-        if (flagged && mark!.note.isNotEmpty) ...[
-          const SizedBox(height: 8),
-          Text('${l.review_note}: ${mark.note}', style: TextStyle(color: theme.colorScheme.error)),
-        ],
+        if (flagged) ...[const SizedBox(height: 10), _NoteCard(note: mark!.note, onTap: onNote)],
         if (mark?.status == ReviewStatus.aiSuggested) ...[
           const SizedBox(height: 8),
           Text(mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} · ${mark.note}', style: TextStyle(color: theme.colorScheme.tertiary)),
@@ -284,6 +361,56 @@ class ReviewPreviewPanel extends StatelessWidget {
           ],
         ),
       ],
+    );
+  }
+}
+
+/// 미리보기의 메모 카드: 메모가 있으면 붙임쪽지처럼 보여 주고, 없으면 "메모 달기". 누르면 고칩니다.
+class _NoteCard extends StatelessWidget {
+  final String note;
+  final VoidCallback? onTap;
+  const _NoteCard({required this.note, this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final has = note.isNotEmpty;
+    return Material(
+      key: const Key('review-preview-note'),
+      color: has ? cs.errorContainer.withValues(alpha: 0.55) : Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: has ? BorderSide.none : BorderSide(color: cs.outlineVariant),
+      ),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(12),
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(has ? Icons.sticky_note_2_rounded : Icons.add_comment_outlined, size: 18, color: has ? cs.onErrorContainer : cs.onSurfaceVariant),
+              const SizedBox(width: 8),
+              Expanded(
+                child: has
+                    ? Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(l.review_notePeek, style: theme.textTheme.labelSmall?.copyWith(color: cs.onErrorContainer)),
+                          const SizedBox(height: 2),
+                          Text(note, style: theme.textTheme.bodyMedium?.copyWith(color: cs.onErrorContainer)),
+                        ],
+                      )
+                    : Text(l.review_addNote, style: theme.textTheme.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+              ),
+              Icon(Icons.edit_outlined, size: 16, color: has ? cs.onErrorContainer : cs.onSurfaceVariant),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
