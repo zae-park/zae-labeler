@@ -13,6 +13,8 @@ import '../../../shared/ui/widgets/brand_icons.dart';
 import '../../../shared/ui/widgets/zae_logo.dart';
 import '../../auth/auth.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 시작 화면(운영 빌드에서 로그인 전): 로고와 로그인 카드를 바로 보여 줍니다.
 /// - Google / GitHub 로그인 → 프로젝트 목록
 /// - 로그인 없이 시작 → 이 브라우저에만 저장하며 앱 안에서 바로 사용(선택은 기억)
@@ -171,7 +173,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
         if (auth.conflictingEmail != null) ...[
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: BorderRadius.circular(14)),
+            decoration: BoxDecoration(color: scheme.errorContainer, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -244,7 +246,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
 
   static final _big = ButtonStyle(
     minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
-    shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+    shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd))),
   );
 }
 
@@ -313,7 +315,7 @@ class _Pill extends StatelessWidget {
           ? _pill(theme, scheme)
           : Material(
               type: MaterialType.transparency,
-              child: InkWell(borderRadius: BorderRadius.circular(999), onTap: onTap, child: _pill(theme, scheme)),
+              child: InkWell(borderRadius: BorderRadius.circular(AppTheme.radiusPill), onTap: onTap, child: _pill(theme, scheme)),
             ),
     );
   }
@@ -323,7 +325,7 @@ class _Pill extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
         color: scheme.surfaceContainerLowest.withValues(alpha: 0.7),
-        borderRadius: BorderRadius.circular(999),
+        borderRadius: BorderRadius.circular(AppTheme.radiusPill),
         border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.7)),
       ),
       child: Row(
@@ -358,7 +360,7 @@ class _GlassCard extends StatelessWidget {
     final dark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(AppTheme.radiusXl),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: dark ? 0.35 : 0.07),
@@ -368,14 +370,14 @@ class _GlassCard extends StatelessWidget {
         ],
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
+        borderRadius: BorderRadius.circular(AppTheme.radiusXl),
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 18, sigmaY: 18),
           child: Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
               color: (dark ? scheme.surfaceContainer : Colors.white).withValues(alpha: dark ? 0.72 : 0.78),
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(AppTheme.radiusXl),
               border: Border.all(color: (dark ? Colors.white : Colors.white).withValues(alpha: dark ? 0.08 : 0.9)),
             ),
             child: child,
@@ -498,7 +500,7 @@ class _BrandButton extends StatelessWidget {
         onPressed: onPressed,
         style: ButtonStyle(
           minimumSize: const WidgetStatePropertyAll(Size(0, 48)),
-          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(14))),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd))),
           backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.disabled) ? bg.withValues(alpha: 0.5) : bg),
           foregroundColor: WidgetStatePropertyAll(fg),
           overlayColor: WidgetStatePropertyAll(fg.withValues(alpha: 0.06)),
@@ -549,7 +551,7 @@ class _SpringyState extends State<_Springy> {
           curve: Curves.easeOutCubic,
           transform: Matrix4.translationValues(0, lift, 0),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             boxShadow: [if (on && _hover && !_down) BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 16, offset: const Offset(0, 6))],
           ),
           child: AnimatedScale(scale: scale, duration: const Duration(milliseconds: 110), child: widget.child),

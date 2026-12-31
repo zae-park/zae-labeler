@@ -12,6 +12,8 @@ import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../application/export/label_exporter.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 미리보기 결과: 나오는 파일 이름들과, 첫 텍스트 파일의 앞부분
 class ExportPreview {
   final List<String> files;
@@ -96,7 +98,7 @@ class ExportPreviewPanel extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -145,7 +147,7 @@ class ExportPreviewPanel extends StatelessWidget {
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: scheme.surface,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(AppTheme.radiusSm),
                             border: Border.all(color: scheme.outlineVariant),
                           ),
                           child: SingleChildScrollView(

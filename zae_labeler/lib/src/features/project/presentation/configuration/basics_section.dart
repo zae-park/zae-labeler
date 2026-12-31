@@ -15,6 +15,9 @@ import '../widgets/mode_icon.dart';
 import 'data_section.dart';
 import '../../application/project_editor_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 class ConfigBasicsSection extends StatefulWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
@@ -39,7 +42,9 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
       final l = context.l10n;
       final ok = await showDialog<bool>(
         context: context,
-        builder: (c) => AlertDialog(
+        builder: (c) => AppDialog(
+          iconData: Icons.swap_horiz_rounded,
+          tone: DialogTone.caution,
           title: Text(l.configPage_modeChangeTitle),
           content: Text(l.configPage_modeChangeBody(count)),
           actions: [
@@ -239,11 +244,11 @@ class _ModeCard extends StatelessWidget {
       child: Material(
         color: selected ? scheme.primaryContainer : scheme.surfaceContainerLow,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           side: BorderSide(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2 : 1),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(14),

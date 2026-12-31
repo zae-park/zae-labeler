@@ -9,6 +9,8 @@ import '../platform.dart';
 import '../widgets/key_cap.dart';
 import 'guide_painter.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 진행도 [t]와 입력 환경으로 그림을 만듭니다.
 typedef GuideSceneBuilder = GuidePainter Function(double t, bool touch, ThemeData theme);
 
@@ -184,7 +186,7 @@ class _StepView extends StatelessWidget {
           AspectRatio(
             aspectRatio: 16 / 9,
             child: DecoratedBox(
-              decoration: BoxDecoration(color: scheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: scheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
               child: RepaintBoundary(
                 child: AnimatedBuilder(
                   animation: anim,

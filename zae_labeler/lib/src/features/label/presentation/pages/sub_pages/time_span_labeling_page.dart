@@ -17,6 +17,9 @@ import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
 import 'base_labeling_page.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 시계열 구간 라벨링.
 /// 그래프를 가로로 끌면 고른 클래스로 구간이 생기고, 구간을 누르면 골라집니다.
 /// 고른 구간에서 다른 클래스를 누르면 바뀌고, Delete로 지웁니다.
@@ -147,7 +150,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.timeSpan_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
@@ -403,7 +406,7 @@ class TimeSpanChartState extends State<TimeSpanChart> {
           right: 4,
           child: Material(
             color: scheme.surfaceContainerHigh.withValues(alpha: 0.9),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppTheme.radiusSm),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [

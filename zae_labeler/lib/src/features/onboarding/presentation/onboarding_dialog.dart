@@ -1,6 +1,7 @@
 // lib/src/features/onboarding/presentation/onboarding_dialog.dart
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 class OnboardingDialog extends StatefulWidget {
   const OnboardingDialog({super.key});
@@ -33,7 +34,7 @@ class _OnboardingDialogState extends State<OnboardingDialog> {
   Widget build(BuildContext context) {
     return Dialog(
       insetPadding: const EdgeInsets.symmetric(horizontal: 48, vertical: 64), // 🔧 좌우 여백 확보
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusLg)),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 480), // ✅ 너비 제한
         child: SizedBox(

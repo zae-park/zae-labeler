@@ -31,17 +31,20 @@ class ClassDistribution extends StatelessWidget {
         const SizedBox(height: 8),
         for (final (i, c) in stats.classes.indexed)
           InkWell(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppTheme.radiusXs),
             onTap: () => onSelect(c.name),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(color: selected == c.name ? theme.colorScheme.secondaryContainer : null, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(
+                color: selected == c.name ? theme.colorScheme.secondaryContainer : null,
+                borderRadius: BorderRadius.circular(AppTheme.radiusXs),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     children: [
-                      CircleAvatar(radius: 5, backgroundColor: c.unknown ? Colors.grey : segmentationColorFor(i)),
+                      CircleAvatar(radius: 5, backgroundColor: c.unknown ? context.tones.unknown : segmentationColorFor(i)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(c.name, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
@@ -61,7 +64,7 @@ class ClassDistribution extends StatelessWidget {
                     child: LinearProgressIndicator(
                       minHeight: 5,
                       value: max == 0 ? 0 : c.items / max,
-                      color: c.unknown ? Colors.grey : segmentationColorFor(i),
+                      color: c.unknown ? context.tones.unknown : segmentationColorFor(i),
                       backgroundColor: theme.colorScheme.surfaceContainerHighest,
                     ),
                   ),

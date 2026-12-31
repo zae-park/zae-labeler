@@ -15,6 +15,9 @@ import '../../widgets/panel_kit.dart';
 import 'base_labeling_page.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
   /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
   @override
@@ -103,7 +106,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
     final progress = Container(
       key: const Key('keypoint-progress'),
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainer, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -251,7 +254,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.keypoint_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),

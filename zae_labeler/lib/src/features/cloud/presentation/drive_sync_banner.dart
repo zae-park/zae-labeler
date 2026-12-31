@@ -11,6 +11,8 @@ import '../../../core/models/project/project_model.dart';
 import '../../datasource/datasource.dart';
 import '../application/drive_auto_backup.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 class DriveSyncBanner extends ConsumerStatefulWidget {
   final Project project;
 
@@ -79,7 +81,7 @@ class _DriveSyncBannerState extends ConsumerState<DriveSyncBanner> {
     final banner = Material(
       key: const Key('drive-sync-banner'),
       elevation: 2,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
       color: theme.colorScheme.secondaryContainer,
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 8, 4, 8),

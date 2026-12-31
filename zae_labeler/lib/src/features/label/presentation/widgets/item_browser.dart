@@ -494,7 +494,7 @@ class _ItemTile extends StatelessWidget {
         child: Material(
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppTheme.radiusXs),
             side: BorderSide(color: current ? scheme.primary : _statusColor(context, status), width: current ? 3 : 2),
           ),
           child: InkWell(

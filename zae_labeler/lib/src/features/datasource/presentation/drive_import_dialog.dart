@@ -17,6 +17,9 @@ import '../application/bucket_doctor.dart' show CheckState;
 import '../data/drive_gateway.dart';
 import '../application/drive_import.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 enum DriveStep { config, load, auth, pick, download }
 
 /// 이 탭에서 받은 토큰(1시간 유효). 다시 고를 때 팝업을 줄입니다.
@@ -256,7 +259,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
     final canImport = result != null && result.files.isNotEmpty && !_busy;
     final adminProblem = _steps.values.any((s) => s.problem == DriveProblem.apiDisabled || s.problem == DriveProblem.notConfigured);
 
-    return AlertDialog(
+    return AppDialog(
       title: Row(
         children: [
           Icon(Icons.add_to_drive_rounded, color: scheme.primary),
@@ -320,8 +323,8 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
   Widget _tile(AppLocalizations l, ThemeData theme, DriveStep s, _StepState st) {
     final scheme = theme.colorScheme;
     final (icon, color) = switch (st.state) {
-      CheckState.ok => (Icons.check_circle_rounded, Colors.green.shade600),
-      CheckState.warn => (Icons.warning_amber_rounded, Colors.orange.shade700),
+      CheckState.ok => (Icons.check_circle_rounded, context.tones.success),
+      CheckState.warn => (Icons.warning_amber_rounded, context.tones.caution),
       CheckState.fail => (Icons.error_rounded, scheme.error),
       CheckState.running => (null, scheme.primary),
       _ => (Icons.radio_button_unchecked_rounded, scheme.outline),

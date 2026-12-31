@@ -12,6 +12,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../../cloud/cloud.dart';
 import '../../application/view_models/labeling_view_model.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 class DisputeBanner extends ConsumerWidget {
   final LabelingViewModel vm;
   const DisputeBanner({super.key, required this.vm});
@@ -80,7 +82,7 @@ class _Banner extends ConsumerWidget {
       key: Key(open ? 'dispute-banner' : 'dispute-resolved-banner'),
       color: bg,
       elevation: 2,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 10, 8, 6),
         child: Column(

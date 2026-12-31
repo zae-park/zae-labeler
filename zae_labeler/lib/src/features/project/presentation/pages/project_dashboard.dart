@@ -11,6 +11,8 @@ import '../../../activity/activity.dart';
 import '../../application/project_providers.dart';
 import '../widgets/mode_icon.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 프로젝트 하나에서 확인할 일.
 class TodoAttention {
   final int conflicts;
@@ -317,7 +319,7 @@ class _Panel extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final radius = BorderRadius.circular(16);
+    final radius = BorderRadius.circular(AppTheme.radiusLg);
     return Material(
       color: theme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainer,
       shape: RoundedRectangleBorder(
@@ -376,7 +378,7 @@ class _TodoTile extends StatelessWidget {
     return Material(
       color: theme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainer,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         side: BorderSide(color: scheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
@@ -389,7 +391,7 @@ class _TodoTile extends StatelessWidget {
               Container(
                 width: 36,
                 height: 36,
-                decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: color.withValues(alpha: 0.12), borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
                 child: Icon(icon, size: 20, color: color),
               ),
               const SizedBox(width: 12),

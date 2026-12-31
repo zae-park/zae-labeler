@@ -74,7 +74,7 @@ class LabelingCompactProgress extends StatelessWidget {
     return InkWell(
       key: const Key('compact-progress'),
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(AppTheme.radiusXs),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         child: Column(
@@ -130,7 +130,7 @@ class LabelingTaskHeader extends StatelessWidget {
     final header = Container(
       key: const Key('task-header'),
       padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
-      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(10)),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
       child: Row(
         children: [
           ModeIconBox(mode: mode, size: 24),
@@ -161,7 +161,7 @@ class LabelingTaskHeader extends StatelessWidget {
             child: Container(
               key: ValueKey(status),
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(999)),
+              decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -249,7 +249,7 @@ class LabelingAiDraftCard extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
       decoration: BoxDecoration(
         color: Color.alphaBlend(scheme.tertiaryContainer.withValues(alpha: 0.7), scheme.surface),
-        borderRadius: BorderRadius.circular(14),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         border: Border.all(color: scheme.tertiary.withValues(alpha: 0.35)),
       ),
       child: Column(
@@ -271,7 +271,7 @@ class LabelingAiDraftCard extends ConsumerWidget {
                 Container(
                   key: const Key('ai-draft-edited'),
                   padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-                  decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(999)),
+                  decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.7), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
                   child: Text(l.labeling_aiDraftEdited, style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700)),
                 ),
             ],
@@ -363,7 +363,7 @@ class _LabelPickToastState extends State<LabelPickToast> {
           padding: const EdgeInsets.fromLTRB(10, 6, 14, 6),
           decoration: BoxDecoration(
             color: theme.colorScheme.surface.withValues(alpha: 0.95),
-            borderRadius: BorderRadius.circular(999),
+            borderRadius: BorderRadius.circular(AppTheme.radiusPill),
             border: Border.all(color: color, width: 1.5),
             boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.15), blurRadius: 12, offset: const Offset(0, 3))],
           ),

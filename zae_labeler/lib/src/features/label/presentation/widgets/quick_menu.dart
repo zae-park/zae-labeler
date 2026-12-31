@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/platform.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 export 'package:zae_labeler/src/shared/ui/platform.dart' show isTouchPlatform;
 
@@ -97,7 +98,7 @@ class _LabelQuickMenu extends StatelessWidget {
       key: const Key('label-quick-menu'),
       elevation: 8,
       color: theme.colorScheme.surfaceContainer,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppTheme.radiusLg),
       clipBehavior: Clip.antiAlias,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 8),

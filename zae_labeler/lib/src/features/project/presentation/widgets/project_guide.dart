@@ -9,6 +9,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 enum ProjectGuideScene { basics, data, classes, start }
 
@@ -68,7 +69,7 @@ class ProjectGuidePainter extends GuidePainter {
       drawCard(c, r, color: sel ? scheme.primaryContainer.withValues(alpha: 0.7) : null);
       if (sel) {
         c.drawRRect(
-          RRect.fromRectAndRadius(r, const Radius.circular(10)),
+          RRect.fromRectAndRadius(r, const Radius.circular(AppTheme.radiusSm)),
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.6
@@ -92,14 +93,14 @@ class ProjectGuidePainter extends GuidePainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.4
       ..color = scheme.primary.withValues(alpha: 0.6);
-    final path = Path()..addRRect(RRect.fromRectAndRadius(zone, const Radius.circular(10)));
+    final path = Path()..addRRect(RRect.fromRectAndRadius(zone, const Radius.circular(AppTheme.radiusSm)));
     for (final m in path.computeMetrics()) {
       for (var d = 0.0; d < m.length; d += 9) {
         c.drawPath(m.extractPath(d, d + 5), dash);
       }
     }
     final hover = !touch && t > 0.3 && t < 0.5;
-    if (hover) c.drawRRect(RRect.fromRectAndRadius(zone, const Radius.circular(10)), Paint()..color = scheme.primary.withValues(alpha: 0.08));
+    if (hover) c.drawRRect(RRect.fromRectAndRadius(zone, const Radius.circular(AppTheme.radiusSm)), Paint()..color = scheme.primary.withValues(alpha: 0.08));
     drawIcon(c, Icons.cloud_upload_outlined, Offset(zone.center.dx, zone.top + 22), size: 18, color: scheme.primary);
     final files = Rect.fromLTWH(zone.center.dx - 100, zone.top + 40, 96, 22);
     final folder = Rect.fromLTWH(zone.center.dx + 4, zone.top + 40, 96, 22);

@@ -10,6 +10,8 @@ import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
 
 import '../segmentation_grid.dart' show segmentationColorFor;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 안내 장면 종류
 enum GuideScene {
   boxDraw,
@@ -211,7 +213,7 @@ class GuideScenePainter extends GuidePainter {
     final tagAt = const Offset(78, 56);
     // 메뉴
     if (t > 0.38 && t < 0.78) {
-      final m = RRect.fromRectAndRadius(const Rect.fromLTWH(140, 40, 96, 70), const Radius.circular(8));
+      final m = RRect.fromRectAndRadius(const Rect.fromLTWH(140, 40, 96, 70), const Radius.circular(AppTheme.radiusXs));
       c.drawRRect(m.shift(const Offset(0, 2)), Paint()..color = Colors.black12);
       c.drawRRect(m, Paint()..color = Colors.white);
       for (var i = 0; i < 3; i++) {
@@ -286,7 +288,7 @@ class GuideScenePainter extends GuidePainter {
     }
     c.restore();
     // "다음 상자" 버튼
-    final btn = RRect.fromRectAndRadius(const Rect.fromLTWH(262, 146, 46, 24), const Radius.circular(8));
+    final btn = RRect.fromRectAndRadius(const Rect.fromLTWH(262, 146, 46, 24), const Radius.circular(AppTheme.radiusXs));
     c.drawRRect(btn, Paint()..color = Colors.white.withValues(alpha: 0.95));
     final icon = Paint()..color = scheme.primary;
     final tri = Path()
@@ -336,7 +338,7 @@ class GuideScenePainter extends GuidePainter {
       );
     }
     final pct = textPainter('${(100 + 120 * k).round()}%', Colors.black87, size: 9, bold: true);
-    final bg = RRect.fromRectAndRadius(Rect.fromLTWH(306 - pct.width - 12, 8, pct.width + 12, 16), const Radius.circular(8));
+    final bg = RRect.fromRectAndRadius(Rect.fromLTWH(306 - pct.width - 12, 8, pct.width + 12, 16), const Radius.circular(AppTheme.radiusXs));
     c.drawRRect(bg, Paint()..color = Colors.white.withValues(alpha: 0.9));
     pct.paint(c, Offset(bg.left + 6, 10));
   }
@@ -356,7 +358,7 @@ class GuideScenePainter extends GuidePainter {
     counter.paint(c, Offset(160 - counter.width / 2, 152));
     c.drawRRect(RRect.fromRectAndRadius(const Rect.fromLTWH(120, 168, 80, 3), const Radius.circular(2)), Paint()..color = Colors.black12);
     c.drawRRect(RRect.fromRectAndRadius(Rect.fromLTWH(120, 168, 10 + 10 * k, 3), const Radius.circular(2)), Paint()..color = scheme.primary);
-    final next = RRect.fromRectAndRadius(const Rect.fromLTWH(254, 153, 56, 22), const Radius.circular(8));
+    final next = RRect.fromRectAndRadius(const Rect.fromLTWH(254, 153, 56, 22), const Radius.circular(AppTheme.radiusXs));
     c.drawRRect(next, Paint()..color = scheme.primary);
     final nt = textPainter(touch ? '›' : '→', scheme.onPrimary, size: 13, bold: true);
     nt.paint(c, Offset(282 - nt.width / 2, 164 - nt.height / 2));

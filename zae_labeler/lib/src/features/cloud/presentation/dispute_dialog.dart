@@ -19,6 +19,8 @@ import '../application/dispute_service.dart';
 import '../domain/label_dispute.dart';
 import '../application/label_disputes.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 멤버 이름(나면 "나", 모르면 "다른 멤버")
 String disputeMemberName(AppLocalizations l, Map<String, String> names, String? me, String uid) {
   if (uid == me) return l.quality_me;
@@ -194,8 +196,10 @@ class _DisputeDialogState extends ConsumerState<_DisputeDialog> {
       return t == null ? '' : '${MaterialLocalizations.of(context).formatShortDate(t)} ${TimeOfDay.fromDateTime(t).format(context)}';
     }
 
-    return AlertDialog(
+    return AppDialog(
       key: const Key('dispute-dialog'),
+      iconData: Icons.compare_arrows_rounded,
+      tone: DialogTone.caution,
       title: Text(l.dispute_title),
       content: SizedBox(
         width: 480,

@@ -18,6 +18,9 @@ import '../../cloud/cloud.dart' show formatBytes;
 import '../application/bucket_doctor.dart';
 import '../domain/bucket_ref.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 저장소 종류 아이콘. S3·Cloud Storage는 각 회사의 공식 서비스 아이콘(변형 없이 사용, 상표는 각 소유자),
 /// NAS·기타는 일반 아이콘.
 class BucketKindIcon extends StatelessWidget {
@@ -232,7 +235,9 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
     final running = r != null && !r.done;
     final total = DoctorStep.values.length;
 
-    return AlertDialog(
+    return AppDialog(
+      iconData: Icons.cloud_outlined,
+      tone: DialogTone.primary,
       title: Text(_checkOnly ? l.bucket_checkTitle : l.bucket_title),
       content: SizedBox(
         width: 560,
@@ -356,7 +361,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -429,7 +434,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
       key: const ValueKey('bucket-guide-panel'),
       margin: const EdgeInsets.only(bottom: 4),
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -482,8 +487,8 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
   Widget _checkTile(AppLocalizations l, ThemeData theme, DoctorCheck c, DoctorReport r) {
     final scheme = theme.colorScheme;
     final (icon, color) = switch (c.state) {
-      CheckState.ok => (Icons.check_circle_rounded, Colors.green.shade600),
-      CheckState.warn => (Icons.warning_amber_rounded, Colors.orange.shade700),
+      CheckState.ok => (Icons.check_circle_rounded, context.tones.success),
+      CheckState.warn => (Icons.warning_amber_rounded, context.tones.caution),
       CheckState.fail => (Icons.error_rounded, scheme.error),
       CheckState.running => (null, scheme.primary),
       CheckState.skipped => (Icons.remove_circle_outline_rounded, scheme.outline),
@@ -608,7 +613,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
                   key: ValueKey('fix-${f.name}-command'),
                   margin: const EdgeInsets.only(top: 6),
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+                  decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
                   child: SelectableText(_command(f, ref), style: const TextStyle(fontFamily: 'monospace', fontSize: 12)),
                 ),
             ],

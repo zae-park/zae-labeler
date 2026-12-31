@@ -16,6 +16,8 @@ import '../../../infra/repositories/repository_providers.dart';
 import '../application/collab_providers.dart';
 import '../application/label_submissions.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 항목 id → 보여 줄 이름(교차 분류는 "가 ↔ 나")
 Map<String, String> submitItemNames(Project project) {
   final names = {for (final d in project.dataInfos) d.id: d.fileName};
@@ -204,9 +206,9 @@ class SubmitButton extends ConsumerWidget {
     final labeled = label?.isLabeled ?? false;
     final scheme = Theme.of(context).colorScheme;
     final (icon, color, tip) = submitted
-        ? (Icons.outbox_rounded, Colors.green.shade600, l.submit_submitted)
+        ? (Icons.outbox_rounded, context.tones.success, l.submit_submitted)
         : changed
-        ? (Icons.outbox_outlined, Colors.orange.shade700, l.submit_resubmit)
+        ? (Icons.outbox_outlined, context.tones.caution, l.submit_resubmit)
         : (Icons.outbox_outlined, scheme.onSurfaceVariant, l.submit_action);
     return PopupMenuButton<String>(
       key: const Key('submit-button'),

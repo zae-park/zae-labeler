@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 /// 안내 그림의 무대 크기(이 좌표로 그리면 실제 크기에 맞게 늘어납니다)
 const Size kGuideStage = Size(320, 180);
@@ -31,7 +32,7 @@ abstract class GuidePainter extends CustomPainter {
     canvas.save();
     canvas.translate((size.width - kGuideStage.width * s) / 2, (size.height - kGuideStage.height * s) / 2);
     canvas.scale(s);
-    canvas.clipRRect(RRect.fromRectAndRadius(Offset.zero & kGuideStage, const Radius.circular(12)));
+    canvas.clipRRect(RRect.fromRectAndRadius(Offset.zero & kGuideStage, const Radius.circular(AppTheme.radiusMd)));
     paintScene(canvas);
     canvas.restore();
   }

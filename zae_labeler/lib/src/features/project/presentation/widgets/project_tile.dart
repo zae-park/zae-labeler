@@ -21,6 +21,8 @@ import '../../../activity/activity.dart';
 import '../../../cloud/cloud.dart';
 import '../../../auth/auth.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 enum _TileAction { edit, collab, activity, askAi, files, export, download, drive, delete }
 
 /// 프로젝트 카드. 카드를 누르면 라벨링을 이어서 시작합니다.
@@ -85,7 +87,9 @@ class ProjectTile extends ConsumerWidget {
     if (meta != null && role != SharedRole.owner) return showCollabSheet(context, project);
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppDialog(
+        iconData: Icons.delete_outline_rounded,
+        tone: DialogTone.danger,
         title: Text(context.l10n.projectTile_delete),
         content: Text('${context.l10n.projectTile_deleteEnsure} "${project.name}"?${meta != null ? '\n\n${context.l10n.collab_deleteShared}' : ''}'),
         actions: [
@@ -712,7 +716,7 @@ class _ProgressBar extends StatelessWidget {
           child: LinearProgressIndicator(
             value: s.approved / s.total,
             minHeight: 4,
-            color: Colors.green.shade600,
+            color: context.tones.success,
             backgroundColor: scheme.surfaceContainerHighest,
           ),
         ),

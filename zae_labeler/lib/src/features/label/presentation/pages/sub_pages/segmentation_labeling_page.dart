@@ -18,6 +18,8 @@ import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/panel_kit.dart';
 import 'base_labeling_page.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingViewModel> {
   /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
   @override
@@ -359,7 +361,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppDialog(
         content: Text(l.segmentation_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.common_cancel)),

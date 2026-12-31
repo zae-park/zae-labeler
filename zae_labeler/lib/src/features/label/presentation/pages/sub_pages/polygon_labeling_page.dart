@@ -16,6 +16,9 @@ import '../../widgets/viewers/image_aligned_overlay.dart';
 import 'base_labeling_page.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
   /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
   @override
@@ -97,7 +100,10 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
         ? Container(
             key: const Key('polygon-drawing'),
             padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
-            decoration: BoxDecoration(color: theme.colorScheme.primaryContainer.withValues(alpha: 0.55), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primaryContainer.withValues(alpha: 0.55),
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -200,7 +206,7 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.polygon_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),

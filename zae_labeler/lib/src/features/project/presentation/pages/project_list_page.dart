@@ -480,7 +480,7 @@ class _NewProjectButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    const r = Radius.circular(12);
+    const r = Radius.circular(AppTheme.radiusMd);
     PopupMenuItem<VoidCallback> item(Key key, IconData icon, String text, VoidCallback v) => PopupMenuItem(
       key: key,
       value: v,
@@ -635,7 +635,7 @@ class _ListHeader extends ConsumerWidget {
       child: Container(
         height: 42,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(color: scheme.surfaceContainer, borderRadius: BorderRadius.circular(12)),
+        decoration: BoxDecoration(color: scheme.surfaceContainer, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -660,7 +660,7 @@ class _ListHeader extends ConsumerWidget {
               stat(Icons.pending_actions_rounded, '$active', l.projectList_statActive),
               stat(Icons.edit_note_rounded, '$done/$total', l.projectList_statDone(percent), color: StatusColors.of(context).complete),
               // 검수에서 확인한 항목(진짜 끝난 것). 확인한 적이 있을 때만
-              if (approved > 0) stat(Icons.verified_rounded, '$approved/$total', l.projectList_statApproved(approvedPercent), color: Colors.green.shade600),
+              if (approved > 0) stat(Icons.verified_rounded, '$approved/$total', l.projectList_statApproved(approvedPercent), color: context.tones.success),
               // 오늘 한 것·확인할 일은 있을 때만(0을 크게 보여 주지 않음)
               if (today > 0) stat(Icons.today_rounded, '+$today', l.projectList_statToday, color: scheme.primary),
               if (attention > 0) stat(Icons.flag_outlined, '$attention', l.projectList_statAttention, color: scheme.error),

@@ -11,6 +11,8 @@ import '../../cloud/cloud.dart';
 import '../../project/project.dart';
 import '../application/review_providers.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 enum _MarkAction { approve, needsFix, note, clear }
 
 /// 검수 표시 아이콘(색·모양). [changed]: 확인했지만 그 뒤 라벨이 바뀜.
@@ -23,9 +25,9 @@ class ReviewMarkIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (changed) return Icon(Icons.published_with_changes_rounded, size: size, color: Colors.orange.shade700);
+    if (changed) return Icon(Icons.published_with_changes_rounded, size: size, color: context.tones.caution);
     return switch (mark?.status) {
-      ReviewStatus.approved => Icon(Icons.verified_rounded, size: size, color: Colors.green.shade600),
+      ReviewStatus.approved => Icon(Icons.verified_rounded, size: size, color: context.tones.success),
       ReviewStatus.needsFix => Icon(Icons.flag_rounded, size: size, color: scheme.error),
       ReviewStatus.aiSuggested => Icon(Icons.smart_toy_outlined, size: size, color: scheme.tertiary),
       null => Icon(Icons.fact_check_outlined, size: size, color: scheme.onSurfaceVariant),
@@ -69,7 +71,7 @@ Future<String?> showNeedsFixNoteDialog(BuildContext context, {String initial = '
     context: context,
     builder: (context) => Dialog(
       key: const Key('needs-fix-note-dialog'),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusLg)),
       child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 460), child: body),
     ),
   );
@@ -167,7 +169,7 @@ class _NeedsFixNoteFormState extends State<_NeedsFixNoteForm> {
               hintText: l.review_noteHint,
               filled: true,
               fillColor: cs.surfaceContainerHighest.withValues(alpha: 0.5),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+              border: OutlineInputBorder(borderRadius: BorderRadius.circular(AppTheme.radiusMd), borderSide: BorderSide.none),
             ),
           ),
           const SizedBox(height: 8),

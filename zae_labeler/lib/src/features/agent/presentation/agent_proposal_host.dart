@@ -12,6 +12,8 @@ import '../../label/label.dart';
 import '../../review/review.dart';
 import '../application/agent_proposals.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 class AgentProposalHost extends ConsumerWidget {
   final Widget child;
   final GlobalKey<NavigatorState> navigatorKey;
@@ -58,7 +60,7 @@ class AgentProposalHost extends ConsumerWidget {
           child: Material(
             key: const Key('agent-proposals'),
             elevation: 6,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
             color: Theme.of(context).colorScheme.surfaceContainerLow,
             child: Padding(
               padding: const EdgeInsets.fromLTRB(12, 6, 6, 8),
