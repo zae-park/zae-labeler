@@ -24,6 +24,7 @@ import 'auto_label_dialog.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class ModelHubView extends ConsumerWidget {
   final List<Project> projects;
@@ -38,7 +39,7 @@ class ModelHubView extends ConsumerWidget {
 
     final claude = _ModelCard(
       key: const Key('hub-claude'),
-      icon: Icons.auto_awesome_rounded,
+      icon: LucideIcons.sparkles,
       color: const Color(0xFFD97757),
       title: l.hub_claudeTitle,
       desc: l.hub_claudeDesc,
@@ -67,7 +68,7 @@ class ModelHubView extends ConsumerWidget {
         OutlinedButton.icon(
           key: const Key('hub-claude-key'),
           onPressed: () => _editKey(context, ref),
-          icon: const Icon(Icons.key_outlined, size: 18),
+          icon: const Icon(LucideIcons.keyRound, size: 18),
           label: Text(ai.hasKey ? l.hub_keyChange : l.hub_keySet),
         ),
         FilledButton.tonalIcon(
@@ -76,7 +77,7 @@ class ModelHubView extends ConsumerWidget {
             final p = await _pickProject(context, projects.where(canAutoLabel).toList());
             if (p != null && context.mounted) await showAutoLabelDialog(context, p);
           },
-          icon: const Icon(Icons.play_arrow_rounded, size: 18),
+          icon: const Icon(LucideIcons.play, size: 18),
           label: Text(l.hub_apply),
         ),
       ],
@@ -84,7 +85,7 @@ class ModelHubView extends ConsumerWidget {
 
     final agentCard = _ModelCard(
       key: const Key('hub-agent'),
-      icon: Icons.smart_toy_outlined,
+      icon: LucideIcons.bot,
       color: const Color(0xFF059669),
       title: l.hub_agentTitle,
       desc: l.hub_agentDesc,
@@ -98,7 +99,7 @@ class ModelHubView extends ConsumerWidget {
           FilledButton.tonalIcon(
             key: const Key('hub-agent-open'),
             onPressed: () => showAgentConnectDialog(context),
-            icon: const Icon(Icons.link_rounded, size: 18),
+            icon: const Icon(LucideIcons.link, size: 18),
             label: Text(l.hub_agentOpen),
           ),
       ],
@@ -106,7 +107,7 @@ class ModelHubView extends ConsumerWidget {
 
     final importCard = _ModelCard(
       key: const Key('hub-import'),
-      icon: Icons.move_to_inbox_outlined,
+      icon: LucideIcons.inbox,
       color: const Color(0xFF0284C7),
       title: l.hub_importTitle,
       desc: l.hub_importDesc,
@@ -118,7 +119,7 @@ class ModelHubView extends ConsumerWidget {
             final p = await _pickProject(context, projects.where(canImportPredictions).toList());
             if (p != null && context.mounted) await importPredictions(context, ref, p);
           },
-          icon: const Icon(Icons.upload_file_rounded, size: 18),
+          icon: const Icon(LucideIcons.fileUp, size: 18),
           label: Text(l.hub_importPredictions),
         ),
       ],
@@ -276,7 +277,7 @@ class _UsageLine extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Icon(Icons.history_rounded, size: 14, color: theme.colorScheme.onSurfaceVariant),
+        Icon(LucideIcons.history, size: 14, color: theme.colorScheme.onSurfaceVariant),
         const SizedBox(width: 6),
         Expanded(
           child: Text(
@@ -411,7 +412,7 @@ class _StatusPill extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(status.ok ? Icons.check_circle_rounded : Icons.radio_button_unchecked_rounded, size: 14, color: color),
+          Icon(status.ok ? LucideIcons.circleCheck : LucideIcons.circle, size: 14, color: color),
           const SizedBox(width: 4),
           Text(
             status.text,
@@ -445,7 +446,7 @@ class _KeyDialogState extends State<_KeyDialog> {
     final l = context.l10n;
     final small = Theme.of(context).textTheme.bodySmall;
     return AppDialog(
-      iconData: Icons.key_rounded,
+      iconData: LucideIcons.keyRound,
       tone: DialogTone.primary,
       title: Text(l.ai_keyLabel),
       content: SizedBox(
@@ -494,9 +495,9 @@ class _FitLine extends StatelessWidget {
     final theme = Theme.of(context);
     // 아이콘·색이 정도를 말하고, 글은 이유만 짧게 씁니다.
     final (icon, color, label) = switch (check.fit) {
-      LocalFit.ok => (Icons.check_circle_outline_rounded, const Color(0xFF15803D), l.local_fitOk),
-      LocalFit.caution => (Icons.info_outline_rounded, const Color(0xFFB45309), null),
-      LocalFit.hard => (Icons.block_rounded, theme.colorScheme.error, l.local_fitHard),
+      LocalFit.ok => (LucideIcons.circleCheck, const Color(0xFF15803D), l.local_fitOk),
+      LocalFit.caution => (LucideIcons.info, const Color(0xFFB45309), null),
+      LocalFit.hard => (LucideIcons.ban, theme.colorScheme.error, l.local_fitHard),
     };
     final why = [
       for (final r in check.reasons)
@@ -556,7 +557,7 @@ class _GpuSwitch extends ConsumerWidget {
         children: [
           SwitchListTile(
             key: const Key('local-gpu'),
-            secondary: Icon(Icons.memory_rounded, color: gpu.active ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
+            secondary: Icon(LucideIcons.cpu, color: gpu.active ? theme.colorScheme.primary : theme.colorScheme.onSurfaceVariant),
             title: Text(l.local_gpuTitle, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.onSurface)),
             subtitle: Text([gpu.available ? l.local_gpuDesc : l.local_gpuUnavailable, if (gpu.available && mobile) l.local_gpuPhone].join(' ')),
             value: gpu.active,
@@ -587,10 +588,10 @@ class _OpenModelCard extends ConsumerWidget {
     final st = ref.watch(localModelsProvider)[model.id] ?? const LocalModelState(LocalModelStatus.none);
     final notifier = ref.read(localModelsProvider.notifier);
     final (icon, color, task, desc) = switch (model.task) {
-      OpenModelTask.zeroShotClassify => (Icons.label_outline_rounded, const Color(0xFF6366F1), l.local_taskClassify, l.local_descClassify),
-      OpenModelTask.zeroShotDetect => (Icons.center_focus_strong_outlined, const Color(0xFF0284C7), l.local_taskDetect, l.local_descDetect),
-      OpenModelTask.cocoDetect => (Icons.crop_free_rounded, const Color(0xFF0D9488), l.local_taskCoco, l.local_descCoco),
-      OpenModelTask.pointSegment => (Icons.touch_app_outlined, const Color(0xFFDB2777), l.local_taskSegment, l.local_descSegment),
+      OpenModelTask.zeroShotClassify => (LucideIcons.tag, const Color(0xFF6366F1), l.local_taskClassify, l.local_descClassify),
+      OpenModelTask.zeroShotDetect => (LucideIcons.focus, const Color(0xFF0284C7), l.local_taskDetect, l.local_descDetect),
+      OpenModelTask.cocoDetect => (LucideIcons.scan, const Color(0xFF0D9488), l.local_taskCoco, l.local_descCoco),
+      OpenModelTask.pointSegment => (LucideIcons.pointer, const Color(0xFFDB2777), l.local_taskSegment, l.local_descSegment),
     };
     final mb = (st.total / (1024 * 1024)).round();
     // GPU용 원본 파일은 CPU용(8비트)보다 약 4배 큽니다.
@@ -656,28 +657,28 @@ class _OpenModelCard extends ConsumerWidget {
           TextButton.icon(
             key: ValueKey('local-test-${model.id}'),
             onPressed: enabled && test?.running != true ? () => ref.read(localSelfTestProvider.notifier).run(model) : null,
-            icon: const Icon(Icons.speed_rounded, size: 18),
+            icon: const Icon(LucideIcons.gauge, size: 18),
             label: Text(l.local_test),
           ),
         if (ready)
           TextButton.icon(
             key: ValueKey('local-remove-${model.id}'),
             onPressed: () => notifier.remove(model),
-            icon: const Icon(Icons.delete_outline_rounded, size: 18),
+            icon: const Icon(LucideIcons.trash2, size: 18),
             label: Text(l.local_remove),
           )
         else
           OutlinedButton.icon(
             key: ValueKey('local-download-${model.id}'),
             onPressed: enabled && !busy ? () => notifier.download(model) : null,
-            icon: const Icon(Icons.download_rounded, size: 18),
+            icon: const Icon(LucideIcons.download, size: 18),
             label: Text(l.local_download),
           ),
         if (model.task.batch)
           FilledButton.tonalIcon(
             key: ValueKey('local-apply-${model.id}'),
             onPressed: enabled && !busy ? onApply : null,
-            icon: const Icon(Icons.play_arrow_rounded, size: 18),
+            icon: const Icon(LucideIcons.play, size: 18),
             label: Text(l.hub_apply),
           ),
       ],

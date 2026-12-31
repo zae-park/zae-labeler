@@ -12,6 +12,7 @@ import 'activity_page.dart';
 import 'activity_widgets.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/empty_state.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 활동 탭: 모든 프로젝트의 최근 작업(이번 달·지난달)을 시간순으로 모아 보여 줍니다.
 /// 이력은 기기에 저장된 것만 읽습니다(서버 읽기 없음).
@@ -45,7 +46,7 @@ class ActivityFeedView extends ConsumerWidget {
       return Center(
         child: loading
             ? const CircularProgressIndicator()
-            : EmptyState(icon: Icons.history_rounded, message: l.activity_empty, messageKey: const Key('activity-feed-empty')),
+            : EmptyState(icon: LucideIcons.history, message: l.activity_empty, messageKey: const Key('activity-feed-empty')),
       );
     }
 

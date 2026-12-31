@@ -21,6 +21,8 @@ import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import '../../support/fake_auth.dart';
 import '../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 void main() {
   late SharedPreferences prefs;
   late FakeAuth auth;
@@ -129,7 +131,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('guide-banner')), findsOneWidget);
-      await tester.tap(find.descendant(of: find.byKey(const Key('guide-banner')), matching: find.byIcon(Icons.close_rounded)));
+      await tester.tap(find.descendant(of: find.byKey(const Key('guide-banner')), matching: find.byIcon(LucideIcons.x)));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('guide-banner')), findsNothing);
       expect(prefs.getStringList('labeling_guide_seen'), ['box', 'item']);

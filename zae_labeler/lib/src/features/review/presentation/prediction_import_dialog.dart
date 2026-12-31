@@ -18,6 +18,7 @@ import '../application/review_providers.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 파일을 골라 [project]에 예측을 가져옵니다. 가져온 개수(취소하면 null).
 Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project project) async {
@@ -150,7 +151,7 @@ class _PlanDialogState extends State<_PlanDialog> {
     final problems = [for (final n in plan.unmatched.take(5)) '• $n — ${l.predict_notFound}', for (final (n, why) in plan.invalid.take(5)) '• $n — $why'];
 
     return AppDialog(
-      iconData: Icons.upload_file_rounded,
+      iconData: LucideIcons.fileUp,
       tone: DialogTone.primary,
       title: Text(l.predict_import),
       content: SizedBox(
@@ -256,7 +257,7 @@ class PredictionImportButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (!canImportPredictions(project)) return const SizedBox.shrink();
     return IconButton(
-      icon: const Icon(Icons.move_to_inbox_outlined),
+      icon: const Icon(LucideIcons.inbox),
       tooltip: '${context.l10n.predict_import} — ${context.l10n.predict_formats}',
       onPressed: () => importPredictions(context, ref, project),
     );

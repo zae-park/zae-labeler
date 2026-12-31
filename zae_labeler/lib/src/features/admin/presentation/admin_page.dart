@@ -14,6 +14,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../cloud/cloud.dart';
 import '../application/admin_stats.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 Future<void> openAdminPage(BuildContext context) => Navigator.push(
   context,
   MaterialPageRoute(
@@ -36,7 +38,7 @@ class AdminPage extends ConsumerWidget {
           IconButton(
             key: const Key('admin-refresh'),
             tooltip: l.admin_refresh,
-            icon: const Icon(Icons.refresh_rounded),
+            icon: const Icon(LucideIcons.refreshCw),
             onPressed: () {
               ref.invalidate(appFeaturesProvider);
               ref.invalidate(featureRequestsProvider);
@@ -66,7 +68,7 @@ class AdminPage extends ConsumerWidget {
                     children: [
                       ListTile(
                         key: const Key('admin-switch-collab'),
-                        leading: Icon(features.collabData ? Icons.toggle_on_rounded : Icons.toggle_off_outlined),
+                        leading: Icon(features.collabData ? LucideIcons.toggleRight : LucideIcons.toggleLeft),
                         title: Text(l.admin_switchCollab),
                         subtitle: Text('${features.collabData ? l.admin_on : l.admin_off} · ${l.admin_admins(features.admins.length)}'),
                         trailing: TextButton(onPressed: () => _open(AdminLinks.features), child: Text(l.admin_edit)),
@@ -87,13 +89,13 @@ class AdminPage extends ConsumerWidget {
                   margin: EdgeInsets.zero,
                   child: Column(
                     children: [
-                      _Link(Icons.group_outlined, l.admin_linkUsers, AdminLinks.users, 'users'),
-                      _Link(Icons.storage_outlined, l.admin_linkFirestore, AdminLinks.firestore, 'firestore'),
-                      _Link(Icons.api_rounded, l.admin_linkApis, AdminLinks.apis, 'apis'),
-                      _Link(Icons.key_outlined, l.admin_linkOauth, AdminLinks.credentials, 'credentials'),
-                      _Link(Icons.query_stats_rounded, l.admin_linkUsage, AdminLinks.usage, 'usage'),
-                      _Link(Icons.notifications_active_outlined, l.admin_linkDigest, AdminLinks.digest, 'digest'),
-                      _Link(Icons.play_circle_outline_rounded, l.admin_linkActions, AdminLinks.actions, 'actions'),
+                      _Link(LucideIcons.users, l.admin_linkUsers, AdminLinks.users, 'users'),
+                      _Link(LucideIcons.database, l.admin_linkFirestore, AdminLinks.firestore, 'firestore'),
+                      _Link(LucideIcons.plug, l.admin_linkApis, AdminLinks.apis, 'apis'),
+                      _Link(LucideIcons.keyRound, l.admin_linkOauth, AdminLinks.credentials, 'credentials'),
+                      _Link(LucideIcons.chartNoAxesCombined, l.admin_linkUsage, AdminLinks.usage, 'usage'),
+                      _Link(LucideIcons.bellRing, l.admin_linkDigest, AdminLinks.digest, 'digest'),
+                      _Link(LucideIcons.circlePlay, l.admin_linkActions, AdminLinks.actions, 'actions'),
                     ],
                   ),
                 ),
@@ -119,18 +121,18 @@ class _Summary extends ConsumerWidget {
     String n(AsyncValue<int?> v) => v.hasError ? '–' : (v.isLoading ? '…' : (v.value == null ? '–' : '${v.value}'));
     final s = stats.value;
     final tiles = [
-      _Stat(key: const Key('admin-stat-requests'), icon: Icons.campaign_outlined, label: l.admin_requests, value: n(requests.whenData((r) => r.length))),
+      _Stat(key: const Key('admin-stat-requests'), icon: LucideIcons.megaphone, label: l.admin_requests, value: n(requests.whenData((r) => r.length))),
       _Stat(
         key: const Key('admin-stat-shared'),
-        icon: Icons.group_work_outlined,
+        icon: LucideIcons.share2,
         label: l.admin_shared,
         value: n(stats.whenData((s) => s?.sharedProjects)),
         sub: s == null ? null : l.admin_sharedActive(s.sharedActive7d),
       ),
-      _Stat(key: const Key('admin-stat-invites'), icon: Icons.link_rounded, label: l.admin_invites, value: n(stats.whenData((s) => s?.activeInvites))),
+      _Stat(key: const Key('admin-stat-invites'), icon: LucideIcons.link, label: l.admin_invites, value: n(stats.whenData((s) => s?.activeInvites))),
       _Stat(
         key: const Key('admin-stat-users'),
-        icon: Icons.person_add_alt_outlined,
+        icon: LucideIcons.userPlus,
         label: l.admin_users,
         value: '↗',
         sub: l.admin_usersHint,
@@ -221,7 +223,7 @@ class _Link extends StatelessWidget {
     key: Key('admin-link-$id'),
     leading: Icon(icon),
     title: Text(title),
-    trailing: const Icon(Icons.open_in_new_rounded, size: 18),
+    trailing: const Icon(LucideIcons.externalLink, size: 18),
     onTap: () => _open(url),
   );
 }

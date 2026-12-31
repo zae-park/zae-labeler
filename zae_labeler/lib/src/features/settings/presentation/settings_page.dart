@@ -13,6 +13,8 @@ import '../../cloud/cloud.dart';
 import '../application/labeling_prefs_provider.dart';
 import '../application/theme_mode_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 설정: 계정, 화면(언어·테마), 라벨링, 정보.
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -47,7 +49,7 @@ class SettingsPage extends ConsumerWidget {
               _Section(l.settings_appearance),
               const LanguageTile(),
               ListTile(
-                leading: const Icon(Icons.brightness_6_outlined),
+                leading: const Icon(LucideIcons.sunMoon),
                 title: Text(l.appbar_theme),
                 trailing: SegmentedButton<ThemeMode>(
                   showSelectedIcon: false,
@@ -62,7 +64,7 @@ class SettingsPage extends ConsumerWidget {
               ),
               _Section(l.settings_labeling),
               SwitchListTile(
-                secondary: const Icon(Icons.skip_next_outlined),
+                secondary: const Icon(LucideIcons.skipForward),
                 title: Text(l.labeling_autoAdvance),
                 value: ref.watch(autoAdvanceProvider),
                 onChanged: (v) => ref.read(autoAdvanceProvider.notifier).set(v),
@@ -70,7 +72,7 @@ class SettingsPage extends ConsumerWidget {
               _Section(l.ai_autoLabel),
               ListTile(
                 key: const Key('settings-ai-model'),
-                leading: const Icon(Icons.auto_awesome_outlined),
+                leading: const Icon(LucideIcons.sparkles),
                 title: Text(l.ai_defaultModel),
                 subtitle: Text(l.ai_modelHint),
                 trailing: MenuChip<String>(
@@ -81,15 +83,15 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               ListTile(
-                leading: const Icon(Icons.key_outlined),
+                leading: const Icon(LucideIcons.keyRound),
                 title: Text(aiSettings.apiKey.isEmpty ? l.ai_keyNone : l.ai_keySaved),
                 trailing: aiSettings.apiKey.isEmpty
                     ? null
                     : TextButton(onPressed: () => ref.read(autoLabelSettingsProvider.notifier).forgetKey(), child: Text(l.ai_forgetKey)),
               ),
               _Section(l.settings_about),
-              ListTile(leading: const Icon(Icons.info_outline), title: const Text('ZAE Labeler'), subtitle: Text(l.app_title)),
-              if (isDev) ListTile(leading: const Icon(Icons.build_outlined), title: Text(l.settings_build), subtitle: Text(DevBuildBadge.label)),
+              ListTile(leading: const Icon(LucideIcons.info), title: const Text('ZAE Labeler'), subtitle: Text(l.app_title)),
+              if (isDev) ListTile(leading: const Icon(LucideIcons.wrench), title: Text(l.settings_build), subtitle: Text(DevBuildBadge.label)),
             ],
           ),
         ),

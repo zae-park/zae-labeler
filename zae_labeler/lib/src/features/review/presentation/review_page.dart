@@ -31,6 +31,7 @@ import 'review_guide.dart' show showReviewGuide;
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 const double _kWide = 960;
 
@@ -264,7 +265,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AppDialog(
-        iconData: Icons.done_all_rounded,
+        iconData: LucideIcons.checkCheck,
         tone: DialogTone.success,
         title: Text(l.review_approveShown),
         content: Text(l.review_approveShownConfirm(targets.length)),
@@ -310,13 +311,13 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
           GuideButton(onPressed: () => showReviewGuide(context)),
           if (project != null && MediaQuery.sizeOf(context).width < 900) ...[
             AskAiButton(project: project),
-            IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
+            IconButton(icon: const Icon(LucideIcons.fileDown), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
             _ReviewMoreMenu(project: project),
           ] else if (project != null) ...[
             AskAiButton(project: project, showLabel: true),
             TextButton.icon(
               key: const Key('review-export'),
-              icon: const Icon(Icons.file_download_outlined, size: 20),
+              icon: const Icon(LucideIcons.fileDown, size: 20),
               label: Text(l.labeling_export),
               onPressed: () => showExportDialog(context, project),
             ),
@@ -677,13 +678,13 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
             ),
             if (_filtered)
               phone
-                  ? IconButton(tooltip: l.review_clearFilters, onPressed: _clearFilters, icon: const Icon(Icons.filter_alt_off_outlined))
-                  : TextButton.icon(onPressed: _clearFilters, icon: const Icon(Icons.filter_alt_off_outlined, size: 18), label: Text(l.review_clearFilters)),
+                  ? IconButton(tooltip: l.review_clearFilters, onPressed: _clearFilters, icon: const Icon(LucideIcons.funnelX))
+                  : TextButton.icon(onPressed: _clearFilters, icon: const Icon(LucideIcons.funnelX, size: 18), label: Text(l.review_clearFilters)),
             const SizedBox(width: 4),
             if (ref.watch(canApproveProvider(_id)))
               OutlinedButton.icon(
                 onPressed: shown.any(ProjectStats.awaitsApproval) ? () => _approveShown(shown) : null,
-                icon: const Icon(Icons.done_all_rounded, size: 18),
+                icon: const Icon(LucideIcons.checkCheck, size: 18),
                 label: Text(l.review_approveShown, maxLines: 1, overflow: TextOverflow.ellipsis),
               ),
           ],
@@ -698,7 +699,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               width: phone ? double.infinity : 240,
               child: TextField(
                 controller: _search,
-                decoration: InputDecoration(prefixIcon: const Icon(Icons.search_rounded, size: 20), hintText: l.review_search),
+                decoration: InputDecoration(prefixIcon: const Icon(LucideIcons.search, size: 20), hintText: l.review_search),
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),
@@ -748,9 +749,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               showSelectedIcon: false,
               style: const ButtonStyle(visualDensity: VisualDensity.compact),
               segments: [
-                ButtonSegment(value: ReviewView.list, icon: const Icon(Icons.view_list_rounded, size: 20), tooltip: l.review_viewList),
-                ButtonSegment(value: ReviewView.grid, icon: const Icon(Icons.grid_view_rounded, size: 20), tooltip: l.review_viewGrid),
-                ButtonSegment(value: ReviewView.byClass, icon: const Icon(Icons.workspaces_outline, size: 20), tooltip: l.review_viewByClass),
+                ButtonSegment(value: ReviewView.list, icon: const Icon(LucideIcons.list, size: 20), tooltip: l.review_viewList),
+                ButtonSegment(value: ReviewView.grid, icon: const Icon(LucideIcons.layoutGrid, size: 20), tooltip: l.review_viewGrid),
+                ButtonSegment(value: ReviewView.byClass, icon: const Icon(LucideIcons.tags, size: 20), tooltip: l.review_viewByClass),
               ],
               selected: {_view},
               onSelectionChanged: (s) => _setView(s.first),
@@ -789,16 +790,16 @@ class _ReviewMoreMenu extends ConsumerWidget {
     return PopupMenuButton<_ReviewAction>(
       key: const Key('review-more'),
       tooltip: l.common_more,
-      icon: const Icon(Icons.more_horiz_rounded),
+      icon: const Icon(LucideIcons.ellipsis),
       onSelected: (a) => switch (a) {
         _ReviewAction.activity => openActivityPage(context, project.id),
         _ReviewAction.autoLabel => showAutoLabelDialog(context, project),
         _ReviewAction.importPredictions => importPredictions(context, ref, project),
       },
       itemBuilder: (_) => [
-        item(_ReviewAction.activity, Icons.timeline_rounded, l.activity_title),
-        if (canAutoLabel(project)) item(_ReviewAction.autoLabel, Icons.auto_awesome_outlined, l.ai_autoLabel),
-        if (canImportPredictions(project)) item(_ReviewAction.importPredictions, Icons.move_to_inbox_outlined, l.predict_import),
+        item(_ReviewAction.activity, LucideIcons.history, l.activity_title),
+        if (canAutoLabel(project)) item(_ReviewAction.autoLabel, LucideIcons.sparkles, l.ai_autoLabel),
+        if (canImportPredictions(project)) item(_ReviewAction.importPredictions, LucideIcons.inbox, l.predict_import),
       ],
     );
   }

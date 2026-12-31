@@ -26,6 +26,8 @@ import 'project_dashboard.dart';
 import 'my_page.dart';
 import '../sample_project.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 enum ProjectSort { original, name }
 
 /// 홈: 프로젝트 목록.
@@ -49,13 +51,8 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   List<AppRailDestination> _destinations(BuildContext context) {
     final l = context.l10n;
     return [
-      AppRailDestination(
-        key: const Key('rail-projects'),
-        icon: Icons.folder_copy_outlined,
-        selectedIcon: Icons.folder_copy_rounded,
-        label: l.projectList_title,
-      ),
-      AppRailDestination(key: const Key('rail-models'), icon: Icons.auto_awesome_outlined, selectedIcon: Icons.auto_awesome, label: l.nav_models),
+      AppRailDestination(key: const Key('rail-projects'), icon: LucideIcons.folders, selectedIcon: LucideIcons.folders, label: l.projectList_title),
+      AppRailDestination(key: const Key('rail-models'), icon: LucideIcons.sparkles, selectedIcon: LucideIcons.sparkles, label: l.nav_models),
     ];
   }
 
@@ -237,7 +234,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
             ),
       floatingActionButton: _tab != _HomeTab.projects || (projects.value?.isEmpty ?? true) || MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth
           ? null
-          : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
+          : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(LucideIcons.plus), label: Text(l.projectList_new)),
       body: _withRail(
         context,
         _tab != _HomeTab.projects
@@ -324,7 +321,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                       const SizedBox(height: 12),
                       FilledButton.icon(
                         onPressed: () => ref.read(projectListProvider.notifier).reload(),
-                        icon: const Icon(Icons.refresh_rounded),
+                        icon: const Icon(LucideIcons.refreshCw),
                         label: Text(l.common_retry),
                       ),
                     ],
@@ -391,7 +388,7 @@ class _EmptyState extends StatelessWidget {
                     colors: [theme.colorScheme.primaryContainer, theme.colorScheme.primaryContainer.withValues(alpha: 0.35)],
                   ),
                 ),
-                child: Icon(Icons.auto_awesome_mosaic_rounded, size: 44, color: theme.colorScheme.primary),
+                child: Icon(LucideIcons.layoutDashboard, size: 44, color: theme.colorScheme.primary),
               ),
             ),
             const SizedBox(height: 20),
@@ -408,8 +405,8 @@ class _EmptyState extends StatelessWidget {
               runSpacing: 12,
               alignment: WrapAlignment.center,
               children: [
-                FilledButton.icon(onPressed: onCreate, icon: const Icon(Icons.add_rounded), label: Text(l.projectList_new)),
-                OutlinedButton.icon(onPressed: onImport, icon: const Icon(Icons.file_upload_outlined), label: Text(l.appbar_project_import)),
+                FilledButton.icon(onPressed: onCreate, icon: const Icon(LucideIcons.plus), label: Text(l.projectList_new)),
+                OutlinedButton.icon(onPressed: onImport, icon: const Icon(LucideIcons.fileUp), label: Text(l.appbar_project_import)),
               ],
             ),
             const SizedBox(height: 28),
@@ -417,7 +414,7 @@ class _EmptyState extends StatelessWidget {
             TextButton.icon(
               key: const Key('project-try-sample'),
               onPressed: onSample,
-              icon: const Icon(Icons.category_outlined),
+              icon: const Icon(LucideIcons.shapes),
               label: Text(l.projectList_trySample),
             ),
             Text(
@@ -455,16 +452,16 @@ class _OverflowMenu extends StatelessWidget {
     return PopupMenuButton<_ListAction>(
       key: const Key('project-list-more'),
       tooltip: l.common_more,
-      icon: const Icon(Icons.more_horiz_rounded),
+      icon: const Icon(LucideIcons.ellipsis),
       onSelected: (a) => switch (a) {
         _ListAction.agent => onAgent?.call(),
         _ListAction.import => onImport(),
         _ListAction.join => onJoin(),
       },
       itemBuilder: (_) => [
-        item(_ListAction.import, Icons.file_upload_outlined, l.appbar_project_import),
-        item(_ListAction.join, Icons.group_add_outlined, l.collab_joinMenu),
-        if (onAgent != null) item(_ListAction.agent, Icons.smart_toy_outlined, l.agent_title),
+        item(_ListAction.import, LucideIcons.fileUp, l.appbar_project_import),
+        item(_ListAction.join, LucideIcons.userPlus, l.collab_joinMenu),
+        if (onAgent != null) item(_ListAction.agent, LucideIcons.bot, l.agent_title),
       ],
     );
   }
@@ -496,7 +493,7 @@ class _NewProjectButton extends StatelessWidget {
             shape: const RoundedRectangleBorder(borderRadius: BorderRadius.horizontal(left: r)),
           ),
           onPressed: onCreate,
-          icon: const Icon(Icons.add_rounded),
+          icon: const Icon(LucideIcons.plus),
           label: Text(l.projectList_new),
         ),
         const SizedBox(width: 2),
@@ -506,9 +503,9 @@ class _NewProjectButton extends StatelessWidget {
           position: PopupMenuPosition.under,
           onSelected: (f) => f(),
           itemBuilder: (_) => [
-            item(const Key('project-new-create'), Icons.add_rounded, l.projectList_createNew, onCreate),
-            item(const Key('project-import'), Icons.file_upload_outlined, l.appbar_project_import, onImport),
-            item(const Key('project-join'), Icons.group_add_outlined, l.collab_joinMenu, onJoin),
+            item(const Key('project-new-create'), LucideIcons.plus, l.projectList_createNew, onCreate),
+            item(const Key('project-import'), LucideIcons.fileUp, l.appbar_project_import, onImport),
+            item(const Key('project-join'), LucideIcons.userPlus, l.collab_joinMenu, onJoin),
           ],
           child: Builder(
             builder: (context) {
@@ -520,7 +517,7 @@ class _NewProjectButton extends StatelessWidget {
                   color: scheme.primary,
                   borderRadius: const BorderRadius.horizontal(right: r),
                 ),
-                child: Icon(Icons.expand_more_rounded, color: scheme.onPrimary, size: 20),
+                child: Icon(LucideIcons.chevronDown, color: scheme.onPrimary, size: 20),
               );
             },
           ),
@@ -542,7 +539,7 @@ class _AppMark extends StatelessWidget {
       borderRadius: BorderRadius.circular(9),
       gradient: const LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [Color(0xFF6D5DF6), Color(0xFFE85AAD)]),
     ),
-    child: const Icon(Icons.folder_copy_rounded, size: 17, color: Colors.white),
+    child: const Icon(LucideIcons.folders, size: 17, color: Colors.white),
   );
 }
 
@@ -611,12 +608,12 @@ class _ListHeader extends ConsumerWidget {
       decoration: InputDecoration(
         // 좁은 화면은 짧게(잘리지 않게), 무엇으로 찾는지는 넓은 화면에서
         hintText: MediaQuery.sizeOf(context).width < 600 ? l.projectList_search : l.projectList_searchHint,
-        prefixIcon: const Icon(Icons.search_rounded, size: 20),
+        prefixIcon: const Icon(LucideIcons.search, size: 20),
         suffixIcon: search.text.isEmpty
             ? null
             : IconButton(
                 tooltip: l.common_clear,
-                icon: const Icon(Icons.close_rounded, size: 18),
+                icon: const Icon(LucideIcons.x, size: 18),
                 onPressed: () {
                   search.clear();
                   onSearch();
@@ -639,7 +636,7 @@ class _ListHeader extends ConsumerWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.swap_vert_rounded, size: 18, color: scheme.onSurfaceVariant),
+            Icon(LucideIcons.arrowUpDown, size: 18, color: scheme.onSurfaceVariant),
             const SizedBox(width: 6),
             Text(sort == ProjectSort.name ? l.sort_name : l.sort_default, style: theme.textTheme.labelLarge),
           ],
@@ -656,14 +653,14 @@ class _ListHeader extends ConsumerWidget {
             spacing: 16,
             runSpacing: 6,
             children: [
-              stat(Icons.folder_outlined, '${projects.length}', l.projectList_statProjects),
-              stat(Icons.pending_actions_rounded, '$active', l.projectList_statActive),
-              stat(Icons.edit_note_rounded, '$done/$total', l.projectList_statDone(percent), color: StatusColors.of(context).complete),
+              stat(LucideIcons.folder, '${projects.length}', l.projectList_statProjects),
+              stat(LucideIcons.clipboardClock, '$active', l.projectList_statActive),
+              stat(LucideIcons.notebookPen, '$done/$total', l.projectList_statDone(percent), color: StatusColors.of(context).complete),
               // 검수에서 확인한 항목(진짜 끝난 것). 확인한 적이 있을 때만
-              if (approved > 0) stat(Icons.verified_rounded, '$approved/$total', l.projectList_statApproved(approvedPercent), color: context.tones.success),
+              if (approved > 0) stat(LucideIcons.badgeCheck, '$approved/$total', l.projectList_statApproved(approvedPercent), color: context.tones.success),
               // 오늘 한 것·확인할 일은 있을 때만(0을 크게 보여 주지 않음)
-              if (today > 0) stat(Icons.today_rounded, '+$today', l.projectList_statToday, color: scheme.primary),
-              if (attention > 0) stat(Icons.flag_outlined, '$attention', l.projectList_statAttention, color: scheme.error),
+              if (today > 0) stat(LucideIcons.calendarDays, '+$today', l.projectList_statToday, color: scheme.primary),
+              if (attention > 0) stat(LucideIcons.flag, '$attention', l.projectList_statAttention, color: scheme.error),
             ],
           );
           final tools = Row(

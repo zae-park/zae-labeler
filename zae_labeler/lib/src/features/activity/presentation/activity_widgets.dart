@@ -15,6 +15,8 @@ import '../../label/label.dart';
 import '../../project/project.dart';
 import '../domain/activity_event.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 String actorLabel(AppLocalizations l, ActivityActor a) {
   if (a.isLocal) return l.activity_me;
   if (a.isAgent) return l.activity_agent;
@@ -36,14 +38,14 @@ String eventText(AppLocalizations l, ActivityEvent e) {
 }
 
 IconData eventIcon(ActivityType t) => switch (t) {
-  ActivityType.labeled => Icons.edit_outlined,
-  ActivityType.cleared => Icons.backspace_outlined,
-  ActivityType.reviewApproved => Icons.check_circle_outline,
-  ActivityType.reviewNeedsFix => Icons.flag_outlined,
-  ActivityType.reviewAiSuggested => Icons.auto_awesome_outlined,
-  ActivityType.reviewCleared => Icons.remove_done_outlined,
-  ActivityType.predictionsImported => Icons.upload_file_outlined,
-  ActivityType.agentLabeled => Icons.smart_toy_outlined,
+  ActivityType.labeled => LucideIcons.pencil,
+  ActivityType.cleared => LucideIcons.delete,
+  ActivityType.reviewApproved => LucideIcons.circleCheck,
+  ActivityType.reviewNeedsFix => LucideIcons.flag,
+  ActivityType.reviewAiSuggested => LucideIcons.sparkles,
+  ActivityType.reviewCleared => LucideIcons.listX,
+  ActivityType.predictionsImported => LucideIcons.fileUp,
+  ActivityType.agentLabeled => LucideIcons.bot,
 };
 
 /// 이력의 항목을 라벨링 화면에서 엽니다(그 항목이 아직 있으면).
@@ -218,7 +220,7 @@ class ActivityTile extends StatelessWidget {
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
-      trailing: onTap == null ? null : const Icon(Icons.chevron_right_rounded, size: 18),
+      trailing: onTap == null ? null : const Icon(LucideIcons.chevronRight, size: 18),
     );
   }
 }

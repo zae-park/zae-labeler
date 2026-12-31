@@ -19,6 +19,7 @@ import '../application/local_models_provider.dart';
 import '../domain/open_models.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 이 프로젝트에 AI 자동 라벨링을 쓸 수 있는지(라벨링 종류에 따라).
 bool canAutoLabel(Project project) => autoLabelSupportsMode(project.mode);
@@ -40,7 +41,7 @@ class AutoLabelButton extends ConsumerWidget {
     if (!canAutoLabel(project)) return const SizedBox.shrink();
     return IconButton(
       key: const ValueKey('auto-label'),
-      icon: const Icon(Icons.auto_awesome_outlined),
+      icon: const Icon(LucideIcons.sparkles),
       tooltip: context.l10n.ai_autoLabel,
       onPressed: () => showAutoLabelDialog(context, project),
     );
@@ -193,7 +194,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     return AppDialog(
       title: Row(
         children: [
-          const Icon(Icons.auto_awesome_outlined),
+          const Icon(LucideIcons.sparkles),
           const SizedBox(width: 8),
           Expanded(child: Text(widget.localModel == null ? context.l10n.ai_autoLabel : '${context.l10n.ai_autoLabel} · ${widget.localModel!.name}')),
         ],
@@ -236,10 +237,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
             decoration: InputDecoration(
               labelText: l.ai_keyLabel,
               hintText: 'sk-ant-…',
-              suffixIcon: IconButton(
-                icon: Icon(_obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined),
-                onPressed: () => setState(() => _obscure = !_obscure),
-              ),
+              suffixIcon: IconButton(icon: Icon(_obscure ? LucideIcons.eye : LucideIcons.eyeOff), onPressed: () => setState(() => _obscure = !_obscure)),
             ),
           ),
           const SizedBox(height: 6),
@@ -248,7 +246,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                icon: const Icon(Icons.key_off_outlined, size: 18),
+                icon: const Icon(LucideIcons.trash2, size: 18),
                 label: Text(l.ai_forgetKey),
                 onPressed: () async {
                   await ref.read(autoLabelSettingsProvider.notifier).forgetKey();

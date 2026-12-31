@@ -12,6 +12,7 @@ import 'quick_menu.dart' show showNearPoint;
 import 'segmentation_grid.dart' show segmentationColorFor;
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 Future<void> showSegQuickMenu(BuildContext context, SegmentationLabelingViewModel vm, Offset globalPosition) =>
     showNearPoint<void>(context, globalPosition, _SegQuickMenu(vm: vm));
@@ -73,10 +74,10 @@ class _SegQuickMenu extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    toolButton(SegTool.brush, Icons.brush_outlined, l.segmentation_toolBrush),
-                    toolButton(SegTool.fill, Icons.format_color_fill_rounded, l.segmentation_toolFill),
-                    toolButton(SegTool.edge, Icons.gesture_rounded, l.segmentation_toolEdge),
-                    if (vm.smartAvailable) toolButton(SegTool.smart, Icons.auto_awesome_outlined, l.segmentation_toolSmart),
+                    toolButton(SegTool.brush, LucideIcons.brush, l.segmentation_toolBrush),
+                    toolButton(SegTool.fill, LucideIcons.paintBucket, l.segmentation_toolFill),
+                    toolButton(SegTool.edge, LucideIcons.spline, l.segmentation_toolEdge),
+                    if (vm.smartAvailable) toolButton(SegTool.smart, LucideIcons.sparkles, l.segmentation_toolSmart),
                   ],
                 ),
                 const Divider(height: 20),
@@ -99,7 +100,7 @@ class _SegQuickMenu extends StatelessWidget {
                     FilterChip(
                       key: const Key('quick-eraser'),
                       visualDensity: VisualDensity.compact,
-                      avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+                      avatar: const Icon(LucideIcons.wandSparkles, size: 18),
                       label: Text(l.segmentation_eraser),
                       selected: vm.isErasing,
                       onSelected: (v) {
@@ -128,8 +129,8 @@ class _SegQuickMenu extends StatelessWidget {
                 ],
                 Row(
                   children: [
-                    IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-                    IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+                    IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+                    IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
                     const Spacer(),
                     TextButton(onPressed: close, child: Text(l.common_close)),
                   ],

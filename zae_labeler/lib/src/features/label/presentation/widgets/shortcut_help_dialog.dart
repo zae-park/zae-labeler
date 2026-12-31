@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/key_cap.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 export 'package:zae_labeler/src/shared/ui/widgets/key_cap.dart' show KeyCap;
 
@@ -17,7 +18,7 @@ Future<void> showShortcutHelp(BuildContext context, List<ShortcutEntry> entries)
     builder: (context) {
       final theme = Theme.of(context);
       return AppDialog(
-        iconData: Icons.keyboard_rounded,
+        iconData: LucideIcons.keyboard,
         tone: DialogTone.neutral,
         title: Text(context.l10n.labeling_shortcuts),
         content: SizedBox(

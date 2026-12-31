@@ -31,6 +31,8 @@ import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 final _t = DateTime(2026, 1, 1);
 
 Project _bboxProject({ProjectReview review = ProjectReview.empty}) => Project(
@@ -321,7 +323,7 @@ void main() {
 
       // img_1을 바로 수정 필요로(메모 창 없이) → 알림의 "메모 달기"로 메모는 나중에
       final row = find.ancestor(of: find.text('img_1.png'), matching: find.byType(ListTile));
-      await tester.tap(find.descendant(of: row, matching: find.byIcon(Icons.outlined_flag_rounded)));
+      await tester.tap(find.descendant(of: row, matching: find.byIcon(LucideIcons.flag)));
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsNothing, reason: '메모 없이 바로 표시');
       expect((await storage.loadProjectList()).single.review['d1']?.status, ReviewStatus.needsFix);
@@ -580,7 +582,7 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
       await tester.pumpAndSettle();
       expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.approved);
-      expect(find.byIcon(Icons.verified_rounded), findsOneWidget);
+      expect(find.byIcon(LucideIcons.badgeCheck), findsOneWidget);
 
       await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
       await tester.pumpAndSettle();

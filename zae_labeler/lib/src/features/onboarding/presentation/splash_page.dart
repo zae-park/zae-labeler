@@ -14,6 +14,7 @@ import '../../../shared/ui/widgets/zae_logo.dart';
 import '../../auth/auth.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 시작 화면(운영 빌드에서 로그인 전): 로고와 로그인 카드를 바로 보여 줍니다.
 /// - Google / GitHub 로그인 → 프로젝트 목록
@@ -109,16 +110,16 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           child: _FeaturePills(
             alignStart: wide,
             items: [
-              (Icons.label_outline_rounded, l.splash_featClassify),
-              (Icons.crop_free_rounded, l.splash_featBox),
-              (Icons.pentagon_outlined, l.splash_featPolygon),
-              (Icons.scatter_plot_outlined, l.splash_featKeypoint),
-              (Icons.brush_outlined, l.splash_featSeg),
-              (Icons.show_chart_rounded, l.splash_featTimeseries),
-              (Icons.group_outlined, l.splash_featCollab),
-              (Icons.fact_check_outlined, l.splash_featReview),
-              (Icons.smart_toy_outlined, l.splash_featAgent),
-              (Icons.ios_share_rounded, l.splash_featExport),
+              (LucideIcons.tag, l.splash_featClassify),
+              (LucideIcons.scan, l.splash_featBox),
+              (LucideIcons.pentagon, l.splash_featPolygon),
+              (LucideIcons.waypoints, l.splash_featKeypoint),
+              (LucideIcons.brush, l.splash_featSeg),
+              (LucideIcons.chartLine, l.splash_featTimeseries),
+              (LucideIcons.users, l.splash_featCollab),
+              (LucideIcons.clipboardCheck, l.splash_featReview),
+              (LucideIcons.bot, l.splash_featAgent),
+              (LucideIcons.share, l.splash_featExport),
             ],
           ),
         ),
@@ -177,7 +178,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Icon(Icons.info_outline_rounded, color: scheme.onErrorContainer),
+                Icon(LucideIcons.info, color: scheme.onErrorContainer),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(l.splash_conflict(auth.conflictingEmail!), style: TextStyle(color: scheme.onErrorContainer)),
@@ -210,7 +211,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           children: [
             Padding(
               padding: const EdgeInsets.only(top: 1),
-              child: Icon(Icons.sync_rounded, size: 15, color: scheme.onSurfaceVariant),
+              child: Icon(LucideIcons.refreshCw, size: 15, color: scheme.onSurfaceVariant),
             ),
             const SizedBox(width: 6),
             Expanded(child: BalancedText(l.account_syncInfo, style: note)),
@@ -234,7 +235,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
           child: FilledButton.tonalIcon(
             style: _big,
             onPressed: _busy ? null : _continueAsGuest,
-            icon: const Icon(Icons.arrow_forward_rounded, size: 18),
+            icon: const Icon(LucideIcons.arrowRight, size: 18),
             label: Text(l.splash_continueGuest),
           ),
         ),
@@ -282,9 +283,9 @@ class _FeaturePillsState extends State<_FeaturePills> {
         runSpacing: 6,
         children: [
           for (final (i, (icon, text)) in shown.indexed) _Pill(order: i, icon: icon, text: text),
-          if (narrow && hidden > 0) _Pill(order: shown.length, icon: Icons.add_rounded, text: '$hidden', onTap: () => setState(() => _expanded = true)),
+          if (narrow && hidden > 0) _Pill(order: shown.length, icon: LucideIcons.plus, text: '$hidden', onTap: () => setState(() => _expanded = true)),
           if (narrow && _expanded && items.length > _collapsedCount)
-            _Pill(order: 0, icon: Icons.expand_less_rounded, text: '', onTap: () => setState(() => _expanded = false)),
+            _Pill(order: 0, icon: LucideIcons.chevronUp, text: '', onTap: () => setState(() => _expanded = false)),
         ],
       ),
     );

@@ -23,6 +23,7 @@ import 'widgets/agent_setup_results.dart';
 import 'widgets/agent_step_widgets.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 export '../domain/agent_app_names.dart' show agentAppName;
 export '../domain/agent_progress.dart' show AgentStep;
@@ -38,12 +39,7 @@ class AgentConnectButton extends ConsumerWidget {
     final connected = status == AgentBridgeStatus.connected;
     return IconButton(
       tooltip: context.l10n.agent_title,
-      icon: Badge(
-        isLabelVisible: connected,
-        smallSize: 8,
-        backgroundColor: context.tones.success,
-        child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined),
-      ),
+      icon: Badge(isLabelVisible: connected, smallSize: 8, backgroundColor: context.tones.success, child: Icon(connected ? LucideIcons.bot : LucideIcons.bot)),
       onPressed: () => showAgentConnectDialog(context),
     );
   }
@@ -64,7 +60,7 @@ class AgentRailItem extends ConsumerWidget {
         isLabelVisible: connected,
         smallSize: 8,
         backgroundColor: context.tones.success,
-        child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined, size: 20),
+        child: Icon(connected ? LucideIcons.bot : LucideIcons.bot, size: 20),
       ),
       label: context.l10n.nav_agent,
       tooltip: context.l10n.agent_title,
@@ -108,7 +104,7 @@ class _AgentDialogFrame extends StatelessWidget {
               IconButton(
                 key: const ValueKey('agent-close'),
                 tooltip: l.common_close,
-                icon: const Icon(Icons.close_rounded),
+                icon: const Icon(LucideIcons.x),
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ],
@@ -281,7 +277,7 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
       final child = Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(waiting ? Icons.hourglass_top_rounded : icon, size: 18),
+          Icon(waiting ? LucideIcons.hourglass : icon, size: 18),
           const SizedBox(width: 8),
           Flexible(child: Text(label, overflow: TextOverflow.ellipsis)),
         ],
@@ -311,7 +307,7 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
 
     final setupAllButton = FilledButton.icon(
       key: const ValueKey('agent-desktop-setup'),
-      icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.travel_explore_rounded),
+      icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.globe),
       label: Text(_busy ? l.agent_desktopScanning : (connected ? l.agent_otherButton : l.agent_desktopButton)),
       onPressed: _busy ? null : () => _runSetup(setup, install),
     );
@@ -326,21 +322,21 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
       children: [
         appButton(
           id: 'claude',
-          icon: Icons.auto_awesome_outlined,
+          icon: LucideIcons.sparkles,
           label: l.agent_addTo('Claude'),
           onPressed: () => _addClaude(setup, install),
           hint: l.agent_addClaudeHint,
         ),
         appButton(
           id: 'cursor',
-          icon: Icons.code_rounded,
+          icon: LucideIcons.code,
           label: l.agent_addTo('Cursor'),
           onPressed: () => _addVia('cursor', install.cursorDeepLink),
           hint: l.agent_addAppHint,
         ),
         appButton(
           id: 'copilot',
-          icon: Icons.code_rounded,
+          icon: LucideIcons.code,
           label: l.agent_addTo('VS Code'),
           onPressed: () => _addVia('copilot', install.vscodeDeepLink),
           hint: l.agent_addCopilotHint,
@@ -357,7 +353,7 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
           key: const ValueKey('agent-trouble'),
           style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
           onPressed: () => setState(() => _help = !_help),
-          icon: Icon(_help ? Icons.expand_less_rounded : Icons.help_outline_rounded, size: 18),
+          icon: Icon(_help ? LucideIcons.chevronUp : LucideIcons.circleQuestionMark, size: 18),
           label: Text(l.agent_troubleTitle),
         ),
         AnimatedSize(
@@ -407,7 +403,7 @@ class _AgentConnectViewState extends ConsumerState<AgentConnectView> {
         Text(permissionState == AgentStepState.error ? l.agent_permissionDeniedHow : l.agent_permissionHint, style: note),
         if (permissionState == AgentStepState.error) ...[
           const SizedBox(height: 8),
-          OutlinedButton.icon(onPressed: _readPermission, icon: const Icon(Icons.refresh_rounded, size: 18), label: Text(l.agent_checkAgain)),
+          OutlinedButton.icon(onPressed: _readPermission, icon: const Icon(LucideIcons.refreshCw, size: 18), label: Text(l.agent_checkAgain)),
         ],
       ],
       AgentStep.add => [

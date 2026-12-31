@@ -19,6 +19,7 @@ import '../widgets/project_guide.dart' show showProjectGuide;
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 export '../configuration/basics_section.dart' show cardinalityLabel;
 export '../configuration/data_section.dart' show AcceptedFormats, IncompatibleDataNotice;
@@ -60,7 +61,7 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
       final skip = await showDialog<bool>(
         context: context,
         builder: (ctx) => AppDialog(
-          iconData: Icons.folder_off_outlined,
+          iconData: LucideIcons.folderX,
           tone: DialogTone.caution,
           title: Text(l.configPage_noDataTitle),
           content: Text(l.configPage_noDataBody),
@@ -154,7 +155,7 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
           Row(
             children: [
               if (_step > 0)
-                OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(Icons.chevron_left_rounded), label: Text(l.common_back)),
+                OutlinedButton.icon(onPressed: () => setState(() => _step--), icon: const Icon(LucideIcons.chevronLeft), label: Text(l.common_back)),
               const SizedBox(width: 12),
               Expanded(
                 child: _step == last && state.project.classes.isEmpty
@@ -173,14 +174,14 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
                     ? FilledButton.icon(
                         key: const Key('config-next'),
                         onPressed: () => _next(state),
-                        icon: const Icon(Icons.chevron_right_rounded),
+                        icon: const Icon(LucideIcons.chevronRight),
                         iconAlignment: IconAlignment.end,
                         label: Text(l.navigation_next),
                       )
                     : FilledButton.icon(
                         key: const Key('config-create'),
                         onPressed: state.isBusy || state.project.classes.isEmpty ? null : () => _confirm(true),
-                        icon: const Icon(Icons.check_rounded),
+                        icon: const Icon(LucideIcons.check),
                         label: Text(state.isBusy ? l.configPage_saving : l.configPage_create),
                       ),
               ),
@@ -231,7 +232,7 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
               FilledButton.icon(
                 key: const Key('config-save'),
                 onPressed: state.isBusy ? null : () => _confirm(false),
-                icon: const Icon(Icons.check_rounded),
+                icon: const Icon(LucideIcons.check),
                 label: Text(state.isBusy ? l.configPage_saving : l.configPage_confirm),
               ),
             ),
@@ -280,7 +281,7 @@ class _StepHeader extends StatelessWidget {
                         radius: 13,
                         backgroundColor: i <= current ? scheme.primary : scheme.surfaceContainerHighest,
                         foregroundColor: i <= current ? scheme.onPrimary : scheme.onSurfaceVariant,
-                        child: i < current ? const Icon(Icons.check_rounded, size: 16) : Text('${i + 1}', style: const TextStyle(fontSize: 13)),
+                        child: i < current ? const Icon(LucideIcons.check, size: 16) : Text('${i + 1}', style: const TextStyle(fontSize: 13)),
                       ),
                       const SizedBox(width: 8),
                       Text(titles[i], style: theme.textTheme.labelLarge?.copyWith(fontWeight: i == current ? FontWeight.w700 : null)),

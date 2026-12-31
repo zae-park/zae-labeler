@@ -13,6 +13,7 @@ import '../../review/review.dart';
 import '../application/agent_proposals.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class AgentProposalHost extends ConsumerWidget {
   final Widget child;
@@ -70,13 +71,13 @@ class AgentProposalHost extends ConsumerWidget {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.smart_toy_outlined, size: 18),
+                      const Icon(LucideIcons.bot, size: 18),
                       const SizedBox(width: 6),
                       Expanded(child: Text(l.agentProposal_title(waiting), style: Theme.of(context).textTheme.titleSmall)),
                       // 이 카드는 화면(Navigator) 바깥에 있어 Tooltip(Overlay 필요)을 쓰지 않습니다.
                       IconButton(
                         key: const Key('agent-proposals-close'),
-                        icon: Icon(Icons.close_rounded, size: 18, semanticLabel: l.common_close),
+                        icon: Icon(LucideIcons.x, size: 18, semanticLabel: l.common_close),
                         onPressed: () {
                           final n = ref.read(agentProposalsProvider.notifier);
                           for (final p in n.pending) {

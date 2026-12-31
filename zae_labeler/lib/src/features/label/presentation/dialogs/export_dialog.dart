@@ -24,6 +24,7 @@ import 'export_preview.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 라벨 내보내기: 형식(여러 개)과 옵션을 고르면 파일을 만들어 내려받게 합니다.
 /// 고른 형식·옵션은 기억해 두었다가 다음에 그대로 보여 줍니다.
@@ -226,8 +227,8 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
       onChanged: _busy ? null : (v) => setState(() => _includeData = v),
     ),
     const SizedBox(height: 8),
-    _note(theme, _producesZip ? Icons.folder_zip_outlined : Icons.insert_drive_file_outlined, _producesZip ? l.export_resultZip : l.export_resultSingle, muted),
-    if (kIsWeb) ...[const SizedBox(height: 4), _note(theme, Icons.lock_outline, l.export_browserNote, muted)],
+    _note(theme, _producesZip ? LucideIcons.folderArchive : LucideIcons.file, _producesZip ? l.export_resultZip : l.export_resultSingle, muted),
+    if (kIsWeb) ...[const SizedBox(height: 4), _note(theme, LucideIcons.lock, l.export_browserNote, muted)],
   ];
 
   Widget _note(ThemeData theme, IconData icon, String text, TextStyle? muted) => Row(
@@ -309,7 +310,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
     }
 
     return AppDialog(
-      iconData: Icons.download_rounded,
+      iconData: LucideIcons.download,
       tone: DialogTone.primary,
       title: Text(l.export_title),
       insetPadding: EdgeInsets.symmetric(horizontal: wide ? 40 : 16, vertical: 24),
@@ -318,7 +319,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(l.common_cancel)),
         FilledButton.icon(
           onPressed: _busy || _selected.isEmpty ? null : _export,
-          icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.download_rounded),
+          icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.download),
           label: Text(_busy ? l.export_running : (_selected.isEmpty ? l.export_noFormat : l.export_run)),
         ),
       ],

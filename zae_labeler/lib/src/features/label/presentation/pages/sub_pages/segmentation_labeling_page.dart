@@ -19,6 +19,7 @@ import '../../widgets/panel_kit.dart';
 import 'base_labeling_page.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingViewModel> {
   /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
@@ -84,7 +85,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         Align(
           alignment: Alignment.centerLeft,
           child: FilterChip(
-            avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+            avatar: const Icon(LucideIcons.wandSparkles, size: 18),
             label: Text(l.segmentation_eraser),
             selected: vm.isErasing,
             onSelected: vm.setErasing,
@@ -95,10 +96,10 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
 
     final tools = PanelToolbar(
       tools: [
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
-      trailing: DangerTextButton(icon: Icons.layers_clear_outlined, label: l.segmentation_clear, onPressed: () => _confirmClear(context, vm)),
+      trailing: DangerTextButton(icon: LucideIcons.eraser, label: l.segmentation_clear, onPressed: () => _confirmClear(context, vm)),
     );
 
     Widget slider(String label, String value, Widget slider) => Column(
@@ -196,7 +197,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
               children: [
                 FilledButton.tonalIcon(
                   key: const Key('seg-edge-close'),
-                  icon: const Icon(Icons.check_rounded, size: 18),
+                  icon: const Icon(LucideIcons.check, size: 18),
                   label: Text(l.segmentation_edgeClose),
                   onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
                 ),
@@ -277,7 +278,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           ],
           FilterChip(
             visualDensity: VisualDensity.compact,
-            avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+            avatar: const Icon(LucideIcons.wandSparkles, size: 18),
             label: Text(l.segmentation_eraser),
             selected: vm.isErasing,
             onSelected: vm.setErasing,
@@ -290,10 +291,10 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       showSelectedIcon: false,
       style: const ButtonStyle(visualDensity: VisualDensity.compact),
       segments: [
-        ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 20), tooltip: l.segmentation_toolBrush),
-        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill_rounded, size: 20), tooltip: l.segmentation_toolFill),
-        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture_rounded, size: 20), tooltip: l.segmentation_toolEdge),
-        if (vm.smartAvailable) ButtonSegment(value: SegTool.smart, icon: const Icon(Icons.auto_awesome_outlined, size: 20), tooltip: l.segmentation_toolSmart),
+        ButtonSegment(value: SegTool.brush, icon: const Icon(LucideIcons.brush, size: 20), tooltip: l.segmentation_toolBrush),
+        ButtonSegment(value: SegTool.fill, icon: const Icon(LucideIcons.paintBucket, size: 20), tooltip: l.segmentation_toolFill),
+        ButtonSegment(value: SegTool.edge, icon: const Icon(LucideIcons.spline, size: 20), tooltip: l.segmentation_toolEdge),
+        if (vm.smartAvailable) ButtonSegment(value: SegTool.smart, icon: const Icon(LucideIcons.sparkles, size: 20), tooltip: l.segmentation_toolSmart),
       ],
       selected: {vm.tool},
       onSelectionChanged: (sel) => vm.setTool(sel.first),
@@ -308,12 +309,12 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           children: [
             compactTools,
             const Spacer(),
-            IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-            IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+            IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+            IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
             IconButton.filledTonal(
               key: const Key('seg-settings'),
               tooltip: l.segmentation_settings,
-              icon: const Icon(Icons.tune_rounded),
+              icon: const Icon(LucideIcons.slidersHorizontal),
               onPressed: () => _showSettingsSheet(context, vm),
             ),
           ],
@@ -324,7 +325,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
             children: [
               FilledButton.tonalIcon(
                 key: const Key('seg-edge-close'),
-                icon: const Icon(Icons.check_rounded, size: 18),
+                icon: const Icon(LucideIcons.check, size: 18),
                 label: Text(l.segmentation_edgeClose),
                 onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
               ),
@@ -505,10 +506,10 @@ class _SmartOptions extends ConsumerWidget {
           showSelectedIcon: false,
           style: const ButtonStyle(visualDensity: VisualDensity.compact),
           segments: [
-            ButtonSegment(value: false, icon: const Icon(Icons.add_circle_outline, size: 18), label: Text(l.segmentation_smartAdd)),
+            ButtonSegment(value: false, icon: const Icon(LucideIcons.circlePlus, size: 18), label: Text(l.segmentation_smartAdd)),
             ButtonSegment(
               value: true,
-              icon: const Icon(Icons.remove_circle_outline, size: 18),
+              icon: const Icon(LucideIcons.circleMinus, size: 18),
               label: Text(l.segmentation_smartSubtract),
               tooltip: 'Shift+${l.key_click}',
             ),
@@ -527,7 +528,7 @@ class _SmartOptions extends ConsumerWidget {
                   child: FilledButton.tonalIcon(
                     key: const Key('seg-smart-done'),
                     onPressed: vm.smartBusy ? null : vm.finishSmart,
-                    icon: const Icon(Icons.check_rounded, size: 18),
+                    icon: const Icon(LucideIcons.check, size: 18),
                     label: Text(l.segmentation_smartDone),
                   ),
                 ),
@@ -539,7 +540,7 @@ class _SmartOptions extends ConsumerWidget {
                   child: OutlinedButton.icon(
                     key: const Key('seg-smart-cancel'),
                     onPressed: vm.smartBusy ? null : vm.cancelSmart,
-                    icon: const Icon(Icons.close_rounded, size: 18),
+                    icon: const Icon(LucideIcons.x, size: 18),
                     label: Text(l.segmentation_smartCancel),
                   ),
                 ),

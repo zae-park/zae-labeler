@@ -8,6 +8,7 @@ import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum CollabGuideScene { invite, roles, data, dispute }
 
@@ -72,11 +73,11 @@ class CollabGuidePainter extends GuidePainter {
     final btn = Rect.fromLTWH(sheet.left + 14, sheet.top + 70, 232, 24);
     final made = t > 0.36;
     if (!made) {
-      drawButton(c, btn, texts.createLink, icon: Icons.link_rounded, size: 9);
+      drawButton(c, btn, texts.createLink, icon: LucideIcons.link, size: 9);
     } else {
       // 만들어진 링크 + 복사
       drawCard(c, btn, radius: 8, color: scheme.surfaceContainerHigh, outline: false);
-      drawIcon(c, Icons.link_rounded, Offset(btn.left + 12, btn.center.dy), size: 12, color: scheme.primary);
+      drawIcon(c, LucideIcons.link, Offset(btn.left + 12, btn.center.dy), size: 12, color: scheme.primary);
       drawText(c, 'zae-labeler…/join/7f3a…', Offset(btn.left + 24, btn.center.dy - 6), size: 8.5, color: scheme.onSurfaceVariant, maxWidth: 150);
       final copy = Rect.fromLTWH(btn.right - 52, btn.top + 3, 48, 18);
       drawButton(c, copy, t > 0.6 ? '✓' : texts.copy, size: 8.5);
@@ -106,7 +107,7 @@ class CollabGuidePainter extends GuidePainter {
 
   void _roles(Canvas c) {
     final roles = [texts.editor, texts.reviewer, texts.viewer];
-    final icons = [Icons.edit_outlined, Icons.fact_check_outlined, Icons.visibility_outlined];
+    final icons = [LucideIcons.pencil, LucideIcons.clipboardCheck, LucideIcons.eye];
     // 세 번째 멤버 역할이 보기 → 검수로 바뀝니다
     final changed = t > 0.62;
     for (var i = 0; i < 3; i++) {
@@ -195,7 +196,7 @@ class CollabGuidePainter extends GuidePainter {
       }
     }
     final btn = const Rect.fromLTWH(14, 146, 84, 22);
-    drawButton(c, btn, texts.upload, icon: Icons.cloud_upload_outlined, size: 8.5);
+    drawButton(c, btn, texts.upload, icon: LucideIcons.cloudUpload, size: 8.5);
     pointerTap(c, const Offset(140, 175), btn.center, a: 0.0, b: 0.1, press: 0.12);
   }
 

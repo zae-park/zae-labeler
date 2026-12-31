@@ -17,6 +17,8 @@ import '../../../review/review.dart';
 import '../../application/export/image_codec.dart' show imageSizeOf;
 import 'label_thumbnail.dart' show LabelOverlayPainter;
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 항목 찾기 필터
 enum ItemFilter { all, mine, incomplete, warning, complete, conflict }
 
@@ -242,7 +244,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
                     IconButton(
                       key: const Key('item-view-toggle'),
                       tooltip: _grid ? loc.itemBrowser_list : loc.itemBrowser_grid,
-                      icon: Icon(_grid ? Icons.view_list_outlined : Icons.grid_view_outlined),
+                      icon: Icon(_grid ? LucideIcons.list : LucideIcons.layoutGrid),
                       onPressed: () => setState(() {
                         _grid = !_grid;
                         _resetScroll();
@@ -250,7 +252,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
                       }),
                     ),
                   if (widget.onClose != null)
-                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(Icons.close_rounded), onPressed: widget.onClose),
+                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(LucideIcons.x), onPressed: widget.onClose),
                 ],
               ),
             ),
@@ -264,9 +266,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
                 textInputAction: TextInputAction.go,
                 decoration: InputDecoration(
                   isDense: true,
-                  prefixIcon: const Icon(Icons.search_rounded),
+                  prefixIcon: const Icon(LucideIcons.search),
                   hintText: loc.itemBrowser_search,
-                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(Icons.clear_rounded), onPressed: _query.clear),
+                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(LucideIcons.x), onPressed: _query.clear),
                 ),
                 onChanged: (_) => _resetScroll(),
                 onSubmitted: (_) {
@@ -442,7 +444,7 @@ class _ItemRow extends StatelessWidget {
                 child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
               ),
               const SizedBox(width: 8),
-              if (conflict) ...[Icon(Icons.call_split_rounded, key: ValueKey('item-conflict-$index'), size: 16, color: scheme.error), const SizedBox(width: 6)],
+              if (conflict) ...[Icon(LucideIcons.split, key: ValueKey('item-conflict-$index'), size: 16, color: scheme.error), const SizedBox(width: 6)],
               Container(
                 width: 10,
                 height: 10,
@@ -502,10 +504,7 @@ class _ItemTile extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if (thumbnail != null)
-                  ItemThumbnail(info: thumbnail!, loader: loader, label: label, classes: classes)
-                else
-                  const Icon(Icons.description_outlined),
+                if (thumbnail != null) ItemThumbnail(info: thumbnail!, loader: loader, label: label, classes: classes) else const Icon(LucideIcons.fileText),
                 Positioned(
                   left: 0,
                   bottom: 0,
@@ -525,7 +524,7 @@ class _ItemTile extends StatelessWidget {
                     child: CircleAvatar(
                       radius: 10,
                       backgroundColor: scheme.errorContainer,
-                      child: Icon(Icons.call_split_rounded, size: 14, color: scheme.onErrorContainer),
+                      child: Icon(LucideIcons.split, size: 14, color: scheme.onErrorContainer),
                     ),
                   ),
               ],
@@ -626,7 +625,7 @@ class _ItemThumbnailState extends State<ItemThumbnail> {
     }
     return ColoredBox(
       color: scheme.surfaceContainerHighest,
-      child: Icon(_failed ? Icons.broken_image_outlined : Icons.image_outlined, size: 20, color: scheme.onSurfaceVariant),
+      child: Icon(_failed ? LucideIcons.imageOff : LucideIcons.image, size: 20, color: scheme.onSurfaceVariant),
     );
   }
 }

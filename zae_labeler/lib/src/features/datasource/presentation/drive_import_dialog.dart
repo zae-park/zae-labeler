@@ -19,6 +19,7 @@ import '../application/drive_import.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum DriveStep { config, load, auth, pick, download }
 
@@ -212,21 +213,21 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
       if (p == DriveProblem.scriptFailed)
         FilledButton.tonalIcon(
           key: const ValueKey('drive-retry-load'),
-          icon: const Icon(Icons.refresh_rounded, size: 18),
+          icon: const Icon(LucideIcons.refreshCw, size: 18),
           label: Text(l.drive_fix_retry),
           onPressed: _prepare,
         ),
       if (p == DriveProblem.rateLimited || p == DriveProblem.network)
         FilledButton.tonalIcon(
           key: const ValueKey('drive-pick-again'),
-          icon: const Icon(Icons.refresh_rounded, size: 18),
+          icon: const Icon(LucideIcons.refreshCw, size: 18),
           label: Text(l.drive_fix_pickAgain),
           onPressed: _busy ? null : () => _pick(),
         ),
       if (p == DriveProblem.consentDenied || p == DriveProblem.noPermission)
         FilledButton.tonalIcon(
           key: const ValueKey('drive-consent'),
-          icon: const Icon(Icons.verified_user_outlined, size: 18),
+          icon: const Icon(LucideIcons.shieldCheck, size: 18),
           label: Text(l.drive_fix_consent),
           onPressed: () => _pick(consent: true),
         ),
@@ -234,13 +235,13 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
         if (p == DriveProblem.apiDisabled)
           OutlinedButton.icon(
             key: const ValueKey('drive-enable-api'),
-            icon: const Icon(Icons.open_in_new_rounded, size: 16),
+            icon: const Icon(LucideIcons.externalLink, size: 16),
             label: Text(l.drive_fix_enableApi),
             onPressed: () => _open(_config.driveApiUrl),
           ),
         OutlinedButton.icon(
           key: const ValueKey('drive-enable-picker'),
-          icon: const Icon(Icons.open_in_new_rounded, size: 16),
+          icon: const Icon(LucideIcons.externalLink, size: 16),
           label: Text(l.drive_fix_enablePicker),
           onPressed: () => _open(_config.pickerApiUrl),
         ),
@@ -262,7 +263,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
     return AppDialog(
       title: Row(
         children: [
-          Icon(Icons.add_to_drive_rounded, color: scheme.primary),
+          Icon(LucideIcons.hardDriveDownload, color: scheme.primary),
           const SizedBox(width: 10),
           Expanded(child: Text(l.drive_title)),
         ],
@@ -280,7 +281,9 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
                 alignment: AlignmentDirectional.centerStart,
                 child: FilledButton.icon(
                   key: const ValueKey('drive-pick'),
-                  icon: _busy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.add_to_drive_rounded),
+                  icon: _busy
+                      ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(LucideIcons.hardDriveDownload),
                   label: Text(_steps[DriveStep.pick]!.state == CheckState.waiting ? l.drive_pick : l.drive_pickAgain),
                   onPressed: _ready && !_busy ? () => _pick() : null,
                 ),
@@ -323,11 +326,11 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
   Widget _tile(AppLocalizations l, ThemeData theme, DriveStep s, _StepState st) {
     final scheme = theme.colorScheme;
     final (icon, color) = switch (st.state) {
-      CheckState.ok => (Icons.check_circle_rounded, context.tones.success),
-      CheckState.warn => (Icons.warning_amber_rounded, context.tones.caution),
-      CheckState.fail => (Icons.error_rounded, scheme.error),
+      CheckState.ok => (LucideIcons.circleCheck, context.tones.success),
+      CheckState.warn => (LucideIcons.triangleAlert, context.tones.caution),
+      CheckState.fail => (LucideIcons.circleAlert, scheme.error),
       CheckState.running => (null, scheme.primary),
-      _ => (Icons.radio_button_unchecked_rounded, scheme.outline),
+      _ => (LucideIcons.circle, scheme.outline),
     };
     final fixes = _fixes(l, s, st);
     final downloading = s == DriveStep.download && st.state == CheckState.running && _total > 0;

@@ -7,6 +7,8 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../domain/project_stats.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class ReviewOverview extends StatelessWidget {
   final ProjectStats stats;
   final StatusFilter status;
@@ -120,7 +122,7 @@ class ReviewOverview extends StatelessWidget {
           Row(
             key: const Key('review-ai-accuracy'),
             children: [
-              Icon(Icons.smart_toy_outlined, size: 18, color: theme.colorScheme.tertiary),
+              Icon(LucideIcons.bot, size: 18, color: theme.colorScheme.tertiary),
               const SizedBox(width: 6),
               Expanded(child: Text(l.review_aiAccuracy, style: theme.textTheme.titleSmall)),
               Text(

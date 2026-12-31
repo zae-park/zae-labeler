@@ -10,6 +10,7 @@ import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum ProjectGuideScene { basics, data, classes, start }
 
@@ -32,7 +33,7 @@ class ProjectGuidePainter extends GuidePainter {
   @override
   Object get sceneId => scene;
 
-  static const _kindIcons = [Icons.label_outline_rounded, Icons.crop_free_rounded, Icons.pentagon_outlined];
+  static const _kindIcons = [LucideIcons.tag, LucideIcons.scan, LucideIcons.pentagon];
 
   Color _cls(int i) => const [Color(0xFFE53935), Color(0xFF1E88E5), Color(0xFF43A047)][i % 3];
 
@@ -101,7 +102,7 @@ class ProjectGuidePainter extends GuidePainter {
     }
     final hover = !touch && t > 0.3 && t < 0.5;
     if (hover) c.drawRRect(RRect.fromRectAndRadius(zone, const Radius.circular(AppTheme.radiusSm)), Paint()..color = scheme.primary.withValues(alpha: 0.08));
-    drawIcon(c, Icons.cloud_upload_outlined, Offset(zone.center.dx, zone.top + 22), size: 18, color: scheme.primary);
+    drawIcon(c, LucideIcons.cloudUpload, Offset(zone.center.dx, zone.top + 22), size: 18, color: scheme.primary);
     final files = Rect.fromLTWH(zone.center.dx - 100, zone.top + 40, 96, 22);
     final folder = Rect.fromLTWH(zone.center.dx + 4, zone.top + 40, 96, 22);
     drawButton(c, files, texts.files, filled: false, size: 8.5);
@@ -148,7 +149,7 @@ class ProjectGuidePainter extends GuidePainter {
 
   void _classes(Canvas c) {
     // 후보 칩(데이터 폴더 이름에서 찾음) → 눌러서 아래 목록으로
-    drawIcon(c, Icons.auto_awesome_outlined, const Offset(28, 22), size: 12, color: scheme.primary);
+    drawIcon(c, LucideIcons.sparkles, const Offset(28, 22), size: 12, color: scheme.primary);
     final classes = texts.classes.take(3).toList();
     final taps = [0.18, 0.38, 0.58];
     var x = 40.0;
@@ -172,7 +173,7 @@ class ProjectGuidePainter extends GuidePainter {
       c.save();
       c.translate(0, -8 * (1 - a));
       drawCard(c, r, radius: 7, shadow: i == 2 && swap > 0 && swap < 1);
-      drawIcon(c, Icons.drag_indicator_rounded, Offset(r.left + 12, r.center.dy), size: 12);
+      drawIcon(c, LucideIcons.gripVertical, Offset(r.left + 12, r.center.dy), size: 12);
       c.drawCircle(Offset(r.left + 28, r.center.dy), 4, Paint()..color = _cls(i));
       drawText(c, classes[i], Offset(r.left + 38, r.center.dy - 7), size: 10.5);
       final key = '${(slot + 0.5).floor() + 1}';
@@ -204,7 +205,7 @@ class ProjectGuidePainter extends GuidePainter {
       RRect.fromRectAndRadius(Rect.fromLTWH(card.left + 12, card.top + 12, 26, 26), const Radius.circular(7)),
       Paint()..color = scheme.primaryContainer,
     );
-    drawIcon(c, Icons.crop_free_rounded, Offset(card.left + 25, card.top + 25), size: 14, color: scheme.primary);
+    drawIcon(c, LucideIcons.scan, Offset(card.left + 25, card.top + 25), size: 14, color: scheme.primary);
     drawText(c, texts.name, Offset(card.left + 46, card.top + 12), size: 11, bold: true, maxWidth: 180);
     drawBar(c, Rect.fromLTWH(card.left + 46, card.top + 30, 90, 5), color: scheme.primary.withValues(alpha: 0.5));
     for (var i = 0; i < 5; i++) {
@@ -218,7 +219,7 @@ class ProjectGuidePainter extends GuidePainter {
     drawBar(c, Rect.fromLTWH(bar.left, bar.top, math.max(5, bar.width * progress * 0.6), 5), color: Colors.green.shade600);
     drawText(c, '${(progress * 60).round()}%', Offset(bar.right + 8, bar.top - 5), size: 9, bold: true);
     final btn = Rect.fromLTWH(card.right - 82, card.bottom - 36, 70, 24);
-    drawButton(c, btn, texts.label, icon: Icons.play_arrow_rounded, size: 9);
+    drawButton(c, btn, texts.label, icon: LucideIcons.play, size: 9);
     pointerTap(c, const Offset(100, 175), btn.center, a: 0.05, b: 0.32, press: 0.36);
   }
 }

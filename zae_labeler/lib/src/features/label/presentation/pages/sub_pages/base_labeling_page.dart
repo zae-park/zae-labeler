@@ -36,6 +36,7 @@ import '../../widgets/labeling_page_parts.dart';
 import '../../widgets/guide/labeling_guide.dart' show showLabelingGuide;
 
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 export '../../widgets/labeling_page_parts.dart' show aiDraftColor;
 
@@ -175,7 +176,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                         width: 360,
                         content: Row(
                           children: [
-                            const Icon(Icons.celebration_rounded, color: Colors.amber),
+                            const Icon(LucideIcons.partyPopper, color: Colors.amber),
                             const SizedBox(width: 10),
                             Expanded(child: Text(AppLocalizations.of(ctx)!.labeling_allComplete)),
                           ],
@@ -280,7 +281,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                                 key: const Key('item-browser-button'),
                                 visualDensity: VisualDensity.compact,
                                 tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
-                                icon: const Icon(Icons.manage_search_rounded),
+                                icon: const Icon(LucideIcons.fileSearch),
                                 onPressed: () => showItemBrowserDialog(context, vm),
                               ),
                               Expanded(
@@ -378,15 +379,15 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         if (labeledActions)
           TextButton.icon(
             key: const Key('labeling-export'),
-            icon: const Icon(Icons.file_download_outlined, size: 20),
+            icon: const Icon(LucideIcons.fileDown, size: 20),
             label: Text(loc.labeling_export),
             onPressed: () => showExportDialog(context, vm.project),
           )
         else
-          IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
+          IconButton(icon: const Icon(LucideIcons.fileDown), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
         GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
-          IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
+          IconButton(icon: const Icon(LucideIcons.keyboard), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         const SizedBox(width: 4),
       ],
     );
@@ -647,7 +648,7 @@ class _CurrentStatus extends StatelessWidget {
           if (status == LabelStatus.complete)
             Tooltip(
               message: text,
-              child: Icon(Icons.check_circle_rounded, size: 14, color: color),
+              child: Icon(LucideIcons.circleCheck, size: 14, color: color),
             )
           else
             Container(

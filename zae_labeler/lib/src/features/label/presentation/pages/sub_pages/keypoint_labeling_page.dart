@@ -17,6 +17,7 @@ import '../../widgets/zoom_pan_canvas.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
   /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
@@ -70,19 +71,13 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
       ],
       actions: [
         if (point != null && hasObject) ...[
-          quickAction(
-            'hidden',
-            point.visible ? Icons.visibility_off_outlined : Icons.visibility_outlined,
-            l.keypoint_hidden,
-            () => vm.toggleHidden(vm.activeInstance, point.name),
-          ),
-          quickAction('delete', Icons.delete_outline, l.shortcut_deletePoint, vm.deleteSelectedPoint, destructive: true),
+          quickAction('hidden', point.visible ? LucideIcons.eyeOff : LucideIcons.eye, l.keypoint_hidden, () => vm.toggleHidden(vm.activeInstance, point.name)),
+          quickAction('delete', LucideIcons.trash2, l.shortcut_deletePoint, vm.deleteSelectedPoint, destructive: true),
         ],
-        if (hasObject) quickAction('new-object', Icons.add_rounded, l.keypoint_addObject, vm.startNewInstance),
-        if (hasObject)
-          quickAction('delete-object', Icons.delete_sweep_outlined, l.keypoint_deleteObject, () => vm.deleteInstance(vm.activeInstance), destructive: true),
-        quickAction('undo', Icons.undo_rounded, l.segmentation_undo, vm.canUndo ? vm.undo : null),
-        quickAction('redo', Icons.redo_rounded, l.segmentation_redo, vm.canRedo ? vm.redo : null),
+        if (hasObject) quickAction('new-object', LucideIcons.plus, l.keypoint_addObject, vm.startNewInstance),
+        if (hasObject) quickAction('delete-object', LucideIcons.trash, l.keypoint_deleteObject, () => vm.deleteInstance(vm.activeInstance), destructive: true),
+        quickAction('undo', LucideIcons.undo2, l.segmentation_undo, vm.canUndo ? vm.undo : null),
+        quickAction('redo', LucideIcons.redo2, l.segmentation_redo, vm.canRedo ? vm.redo : null),
       ],
     );
   }
@@ -112,7 +107,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
         children: [
           Row(
             children: [
-              Icon(Icons.person_pin_circle_outlined, size: 18, color: theme.colorScheme.primary),
+              Icon(LucideIcons.mapPin, size: 18, color: theme.colorScheme.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(activeTitle, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
@@ -156,7 +151,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
               Expanded(
                 child: Align(
                   alignment: Alignment.centerRight,
-                  child: DangerTextButton(icon: Icons.close_rounded, label: l.shortcut_deletePoint, onPressed: vm.deleteSelectedPoint),
+                  child: DangerTextButton(icon: LucideIcons.x, label: l.shortcut_deletePoint, onPressed: vm.deleteSelectedPoint),
                 ),
               ),
             ],
@@ -170,18 +165,14 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
             count: instances.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.canvas_objects, build: (c) => _objectList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
-      trailing: DangerTextButton(
-        icon: Icons.delete_sweep_outlined,
-        label: l.keypoint_clear,
-        onPressed: instances.isEmpty ? null : () => _confirmClear(context, vm),
-      ),
+      trailing: DangerTextButton(icon: LucideIcons.trash, label: l.keypoint_clear, onPressed: instances.isEmpty ? null : () => _confirmClear(context, vm)),
     );
     final newObject = OutlinedButton.icon(
       key: const Key('keypoint-new-object'),
-      icon: const Icon(Icons.add_rounded),
+      icon: const Icon(LucideIcons.plus),
       label: Text(l.keypoint_addObject),
       onPressed: creating ? null : vm.startNewInstance,
     );

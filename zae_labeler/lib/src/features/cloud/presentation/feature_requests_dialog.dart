@@ -10,6 +10,7 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../application/app_features.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 Future<void> showFeatureRequestsDialog(BuildContext context) => showDialog<void>(context: context, builder: (_) => const FeatureRequestsDialog());
 
@@ -20,7 +21,7 @@ class FeatureRequestsDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final loc = MaterialLocalizations.of(context);
     return AppDialog(
-      iconData: Icons.lightbulb_outline_rounded,
+      iconData: LucideIcons.lightbulb,
       tone: DialogTone.primary,
       title: Text(context.l10n.featureRequest_title),
       content: const SizedBox(width: 480, child: SingleChildScrollView(child: FeatureRequestList())),
@@ -57,7 +58,7 @@ class FeatureRequestList extends ConsumerWidget {
                       ListTile(
                         key: ValueKey('feature-request-${r.uid}'),
                         contentPadding: EdgeInsets.zero,
-                        leading: const Icon(Icons.campaign_outlined),
+                        leading: const Icon(LucideIcons.megaphone),
                         title: Text(r.name.isEmpty ? r.email : r.name),
                         subtitle: Text(
                           [
@@ -74,13 +75,13 @@ class FeatureRequestList extends ConsumerWidget {
                             if (r.email.isNotEmpty)
                               IconButton(
                                 tooltip: l.featureRequest_copyEmail,
-                                icon: const Icon(Icons.copy_rounded),
+                                icon: const Icon(LucideIcons.copy),
                                 onPressed: () => Clipboard.setData(ClipboardData(text: r.email)),
                               ),
                             IconButton(
                               key: ValueKey('feature-request-done-${r.uid}'),
                               tooltip: l.featureRequest_dismiss,
-                              icon: const Icon(Icons.done_rounded),
+                              icon: const Icon(LucideIcons.check),
                               onPressed: () async {
                                 await ref.read(featureRequestServiceProvider).dismiss(r);
                                 ref.invalidate(featureRequestsProvider);

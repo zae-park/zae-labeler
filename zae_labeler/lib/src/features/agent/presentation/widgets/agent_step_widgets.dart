@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../shared/ui/theme/app_theme.dart';
 import '../../domain/agent_progress.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 맨 위 진행 막대: "2/4 · 앱과 연결".
 class AgentProgressHeader extends StatelessWidget {
   final int done;
@@ -102,13 +104,13 @@ class AgentStepTile extends StatelessWidget {
           key: ValueKey('agent-step-$id-done'),
           color: ok,
           filled: true,
-          child: const Icon(Icons.check_rounded, size: 18, color: Colors.white),
+          child: const Icon(LucideIcons.check, size: 18, color: Colors.white),
         ),
         AgentStepState.error => _Dot(
           key: ValueKey('agent-step-$id-error'),
           color: scheme.error,
           filled: true,
-          child: const Icon(Icons.priority_high_rounded, size: 18, color: Colors.white),
+          child: const Icon(LucideIcons.circleAlert, size: 18, color: Colors.white),
         ),
         AgentStepState.active => _Pulse(key: ValueKey('agent-step-$id-active'), color: scheme.primary, label: '$index'),
         AgentStepState.todo => _Dot(

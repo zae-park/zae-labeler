@@ -20,6 +20,8 @@ import 'guide/labeling_guide.dart' show showLabelingGuide;
 import 'classification_label_selector.dart' show classColorFor;
 import 'quick_menu.dart' show isTouchPlatform;
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 그 라벨링 종류를 처음 쓸 때만 보이는 띠: "사용법 보기"로 안내를 열거나 닫습니다. 둘 중 하나를 하면 다시 보이지 않습니다.
 class LabelingFirstUseTip extends ConsumerWidget {
   final LabelKind kind;
@@ -38,7 +40,7 @@ class LabelingFirstUseTip extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
         child: Row(
           children: [
-            Icon(Icons.school_outlined, color: scheme.onSecondaryContainer),
+            Icon(LucideIcons.graduationCap, color: scheme.onSecondaryContainer),
             const SizedBox(width: 12),
             Expanded(
               child: Text(loc.guide_banner(kindLabel(loc, kind)), style: TextStyle(color: scheme.onSecondaryContainer)),
@@ -51,7 +53,7 @@ class LabelingFirstUseTip extends ConsumerWidget {
               },
               child: Text(loc.guide_open),
             ),
-            IconButton(tooltip: loc.common_close, icon: const Icon(Icons.close_rounded), onPressed: seen),
+            IconButton(tooltip: loc.common_close, icon: const Icon(LucideIcons.x), onPressed: seen),
           ],
         ),
       ),
@@ -121,9 +123,9 @@ class LabelingTaskHeader extends StatelessWidget {
     final colors = StatusColors.of(context);
     final status = vm.totalCount == 0 ? LabelStatus.incomplete : vm.statusAt(vm.currentIndex);
     final (Color c, IconData icon, String text) = switch (status) {
-      LabelStatus.complete => (colors.complete, Icons.check_circle_rounded, l.status_complete),
-      LabelStatus.warning => (colors.warning, Icons.error_outline_rounded, l.status_warning),
-      LabelStatus.incomplete => (scheme.onSurfaceVariant, Icons.radio_button_unchecked_rounded, l.status_incomplete),
+      LabelStatus.complete => (colors.complete, LucideIcons.circleCheck, l.status_complete),
+      LabelStatus.warning => (colors.warning, LucideIcons.circleAlert, l.status_warning),
+      LabelStatus.incomplete => (scheme.onSurfaceVariant, LucideIcons.circle, l.status_incomplete),
     };
     // 한 줄: 종류 · (고르는 법) · 상태. 그리기 종류는 도구가 설명하므로 설명은 툴팁으로만 둡니다.
     final inlineHint = t.kind == LabelKind.item || t.kind == LabelKind.pair;
@@ -218,7 +220,7 @@ class LabelingIncompatibleItem extends StatelessWidget {
                 style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
               ),
               const SizedBox(height: 16),
-              if (vm.hasNext) FilledButton.tonalIcon(onPressed: vm.moveNext, icon: const Icon(Icons.skip_next_rounded), label: Text(l.navigation_next)),
+              if (vm.hasNext) FilledButton.tonalIcon(onPressed: vm.moveNext, icon: const Icon(LucideIcons.skipForward), label: Text(l.navigation_next)),
             ],
           ),
         ),
@@ -258,7 +260,7 @@ class LabelingAiDraftCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.smart_toy_outlined, size: 18, color: scheme.onTertiaryContainer),
+              Icon(LucideIcons.bot, size: 18, color: scheme.onTertiaryContainer),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -283,7 +285,7 @@ class LabelingAiDraftCard extends ConsumerWidget {
             key: const Key('ai-confirm'),
             style: FilledButton.styleFrom(backgroundColor: scheme.tertiary, foregroundColor: scheme.onTertiary, visualDensity: VisualDensity.compact),
             onPressed: onConfirm,
-            icon: const Icon(Icons.check_rounded, size: 18),
+            icon: const Icon(LucideIcons.check, size: 18),
             label: Text(isTouchPlatform(context) ? l.labeling_aiConfirmNext : '${l.labeling_aiConfirmNext} (A)'),
           ),
         ],
@@ -370,7 +372,7 @@ class _LabelPickToastState extends State<LabelPickToast> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.check_circle_rounded, size: 18, color: color),
+              Icon(LucideIcons.circleCheck, size: 18, color: color),
               const SizedBox(width: 6),
               Text(p.text, style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700)),
             ],

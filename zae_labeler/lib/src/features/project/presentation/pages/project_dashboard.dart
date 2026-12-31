@@ -12,6 +12,7 @@ import '../../application/project_providers.dart';
 import '../widgets/mode_icon.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 프로젝트 하나에서 확인할 일.
 class TodoAttention {
@@ -76,7 +77,7 @@ class ProjectDashboard extends ConsumerWidget {
           _TodoTile(
             key: ValueKey('todo-setup-${p.id}'),
             project: p,
-            icon: Icons.playlist_add_check_rounded,
+            icon: LucideIcons.listChecks,
             color: theme.colorScheme.primary,
             text: l.todo_setup,
             onTap: () => showCollabSetupSheet(context, p.id),
@@ -88,7 +89,7 @@ class ProjectDashboard extends ConsumerWidget {
           _TodoTile(
             key: ValueKey('todo-conflicts-${p.id}'),
             project: p,
-            icon: Icons.call_split_rounded,
+            icon: LucideIcons.split,
             color: theme.colorScheme.error,
             text: l.todo_conflicts(a.conflicts),
             onTap: () => _openLabeling(context, ref, p),
@@ -100,7 +101,7 @@ class ProjectDashboard extends ConsumerWidget {
           _TodoTile(
             key: ValueKey('todo-warnings-${p.id}'),
             project: p,
-            icon: Icons.warning_amber_rounded,
+            icon: LucideIcons.triangleAlert,
             color: theme.colorScheme.tertiary,
             text: l.todo_warnings(a.warnings),
             onTap: () => _openLabeling(context, ref, p),
@@ -132,11 +133,11 @@ class ProjectDashboard extends ConsumerWidget {
           : TextButton.icon(
               key: const Key('dashboard-activity'),
               onPressed: onOpenActivity,
-              icon: const Icon(Icons.history_rounded, size: 18),
+              icon: const Icon(LucideIcons.history, size: 18),
               label: Text(l.todo_recent),
             ),
       child: continuing.isEmpty
-          ? _EmptyNote(icon: Icons.task_alt_rounded, text: l.todo_noContinue)
+          ? _EmptyNote(icon: LucideIcons.circleCheckBig, text: l.todo_noContinue)
           : _ContinueCard(
               key: ValueKey('todo-continue-${continuing.first.$1.id}'),
               project: continuing.first.$1,
@@ -239,7 +240,7 @@ class _ContinueCard extends ConsumerWidget {
         ),
       ],
     );
-    final button = FilledButton.icon(onPressed: onTap, icon: const Icon(Icons.play_arrow_rounded, size: 18), label: Text(l.todo_resume));
+    final button = FilledButton.icon(onPressed: onTap, icon: const Icon(LucideIcons.play, size: 18), label: Text(l.todo_resume));
     return _Panel(
       accent: accent,
       onTap: onTap,
@@ -411,7 +412,7 @@ class _TodoTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
-              Icon(Icons.chevron_right_rounded, color: scheme.onSurfaceVariant),
+              Icon(LucideIcons.chevronRight, color: scheme.onSurfaceVariant),
             ],
           ),
         ),

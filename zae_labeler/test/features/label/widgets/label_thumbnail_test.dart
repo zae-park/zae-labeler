@@ -15,6 +15,8 @@ import 'package:zae_labeler/src/infra/infra_providers.dart';
 
 import '../../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 void main() {
   final pngBytes = img.encodePng(img.Image(width: 40, height: 20));
   final png = base64Encode(pngBytes);
@@ -55,7 +57,7 @@ void main() {
         size: 48,
       ),
     );
-    expect(find.byIcon(Icons.show_chart_rounded), findsOneWidget);
+    expect(find.byIcon(LucideIcons.chartLine), findsOneWidget);
     expect(find.byType(Image), findsNothing);
   });
 

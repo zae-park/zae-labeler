@@ -9,18 +9,20 @@ import '../../../../core/models/data/file_type.dart';
 import '../../../../core/models/label/label_taxonomy.dart';
 import '../../../../core/models/label/label_types.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 extension LabelingModeIcon on LabelingMode {
   IconData get icon => switch (this) {
-    LabelingMode.singleClassification => Icons.label_outline_rounded,
-    LabelingMode.multiClassification => Icons.new_label_outlined,
-    LabelingMode.crossClassification => Icons.compare_arrows_rounded,
-    LabelingMode.singleClassSegmentation => Icons.brush_outlined,
-    LabelingMode.multiClassSegmentation => Icons.palette_outlined,
-    LabelingMode.boundingBox => Icons.crop_free_rounded,
-    LabelingMode.polygon => Icons.pentagon_outlined,
-    LabelingMode.keypoint => Icons.scatter_plot_outlined,
-    LabelingMode.textSpan => Icons.text_fields_rounded,
-    LabelingMode.timeSeriesSpan => Icons.timeline_rounded,
+    LabelingMode.singleClassification => LucideIcons.tag,
+    LabelingMode.multiClassification => LucideIcons.tag,
+    LabelingMode.crossClassification => LucideIcons.arrowRightLeft,
+    LabelingMode.singleClassSegmentation => LucideIcons.brush,
+    LabelingMode.multiClassSegmentation => LucideIcons.palette,
+    LabelingMode.boundingBox => LucideIcons.scan,
+    LabelingMode.polygon => LucideIcons.pentagon,
+    LabelingMode.keypoint => LucideIcons.waypoints,
+    LabelingMode.textSpan => LucideIcons.type,
+    LabelingMode.timeSeriesSpan => LucideIcons.chartSpline,
   };
 }
 
@@ -64,11 +66,11 @@ class ModeIconBox extends StatelessWidget {
 
 /// 데이터 형식 아이콘
 IconData fileTypeIcon(FileType t) => switch (t) {
-  FileType.image => Icons.image_outlined,
-  FileType.series => Icons.show_chart_rounded,
-  FileType.object => Icons.data_object_rounded,
-  FileType.text => Icons.notes_rounded,
-  FileType.unsupported => Icons.insert_drive_file_outlined,
+  FileType.image => LucideIcons.image,
+  FileType.series => LucideIcons.chartLine,
+  FileType.object => LucideIcons.braces,
+  FileType.text => LucideIcons.text,
+  FileType.unsupported => LucideIcons.file,
 };
 
 /// 데이터 형식 이름

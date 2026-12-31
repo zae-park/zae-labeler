@@ -22,6 +22,7 @@ import '../../../cloud/cloud.dart';
 import '../../../auth/auth.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum _TileAction { edit, collab, activity, askAi, files, export, download, drive, delete }
 
@@ -88,7 +89,7 @@ class ProjectTile extends ConsumerWidget {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AppDialog(
-        iconData: Icons.delete_outline_rounded,
+        iconData: LucideIcons.trash2,
         tone: DialogTone.danger,
         title: Text(context.l10n.projectTile_delete),
         content: Text('${context.l10n.projectTile_deleteEnsure} "${project.name}"?${meta != null ? '\n\n${context.l10n.collab_deleteShared}' : ''}'),
@@ -175,7 +176,7 @@ class ProjectTile extends ConsumerWidget {
                                 children: [
                                   Text('·', style: muted),
                                   const SizedBox(width: 6),
-                                  Icon(Icons.group_rounded, size: 14, color: theme.colorScheme.tertiary),
+                                  Icon(LucideIcons.users, size: 14, color: theme.colorScheme.tertiary),
                                   const SizedBox(width: 3),
                                   Text(
                                     myRole == SharedRole.viewer
@@ -201,7 +202,7 @@ class ProjectTile extends ConsumerWidget {
                   Row(
                     key: const Key('project-match-hint'),
                     children: [
-                      Icon(Icons.search_rounded, size: 14, color: theme.colorScheme.primary),
+                      Icon(LucideIcons.search, size: 14, color: theme.colorScheme.primary),
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
@@ -223,14 +224,14 @@ class ProjectTile extends ConsumerWidget {
                       if (setupPending)
                         ActionChip(
                           key: const Key('project-setup-chip'),
-                          avatar: const Icon(Icons.playlist_add_check_rounded, size: 18),
+                          avatar: const Icon(LucideIcons.listChecks, size: 18),
                           label: Text(l.collabSetup_resume),
                           onPressed: () => showCollabSetupSheet(context, project.id),
                         ),
                       if (conflicts > 0)
                         ActionChip(
                           key: const Key('project-conflict-chip'),
-                          avatar: Icon(Icons.call_split_rounded, size: 18, color: theme.colorScheme.error),
+                          avatar: Icon(LucideIcons.split, size: 18, color: theme.colorScheme.error),
                           label: Text(l.projectList_conflicts(conflicts)),
                           onPressed: () => _openLabelingPage(context, ref),
                         ),
@@ -239,7 +240,7 @@ class ProjectTile extends ConsumerWidget {
                           message: l.projectTile_submittedTip,
                           child: ActionChip(
                             key: const Key('project-submitted-chip'),
-                            avatar: Icon(Icons.outbox_rounded, size: 18, color: theme.colorScheme.primary),
+                            avatar: Icon(LucideIcons.sendHorizontal, size: 18, color: theme.colorScheme.primary),
                             label: Text(l.projectTile_submitted(waiting)),
                             onPressed: () => _openReviewPage(context, ref),
                           ),
@@ -290,7 +291,7 @@ class ProjectTile extends ConsumerWidget {
                       IconButton(
                         key: const Key('project-review'),
                         tooltip: l.review_title,
-                        icon: const Icon(Icons.insights_outlined),
+                        icon: const Icon(LucideIcons.clipboardCheck),
                         onPressed: () => _openReviewPage(context, ref),
                       )
                     else
@@ -298,7 +299,7 @@ class ProjectTile extends ConsumerWidget {
                         key: const Key('project-review'),
                         style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
                         onPressed: () => _openReviewPage(context, ref),
-                        icon: const Icon(Icons.insights_outlined, size: 18),
+                        icon: const Icon(LucideIcons.clipboardCheck, size: 18),
                         label: Text(l.review_reviewFilter),
                       ),
                     Builder(
@@ -306,7 +307,7 @@ class ProjectTile extends ConsumerWidget {
                         key: const Key('project-more'),
                         visualDensity: VisualDensity.compact,
                         tooltip: l.projectTile_more,
-                        icon: const Icon(Icons.more_horiz_rounded),
+                        icon: const Icon(LucideIcons.ellipsis),
                         onPressed: () {
                           final box = b.findRenderObject() as RenderBox;
                           _showActions(context, ref, at: box.localToGlobal(box.size.bottomRight(Offset.zero)));
@@ -320,19 +321,19 @@ class ProjectTile extends ConsumerWidget {
                         key: const Key('project-label-compact'),
                         tooltip: noData ? l.projectTile_addData : l.projectTile_label,
                         onPressed: primary,
-                        icon: Icon(noData ? Icons.add_photo_alternate_outlined : Icons.play_arrow_rounded),
+                        icon: Icon(noData ? LucideIcons.imagePlus : LucideIcons.play),
                       )
                     else if (noData)
                       FilledButton.tonalIcon(
                         key: const Key('project-add-data'),
                         onPressed: primary,
-                        icon: const Icon(Icons.add_photo_alternate_outlined, size: 18),
+                        icon: const Icon(LucideIcons.imagePlus, size: 18),
                         label: Text(l.projectTile_addData),
                       )
                     else
                       (started ? FilledButton.icon : FilledButton.tonalIcon)(
                         onPressed: primary,
-                        icon: const Icon(Icons.play_arrow_rounded, size: 18),
+                        icon: const Icon(LucideIcons.play, size: 18),
                         // 하던 중이면 "이어서"
                         label: Text(started && summary.incomplete > 0 ? l.projectTile_continue : l.projectTile_label),
                       ),
@@ -366,30 +367,25 @@ class ProjectTile extends ConsumerWidget {
     final signedIn = ref.read(authProvider).isSignedIn;
     // 파일 묶음(내보내기·내려받기·Drive)은 한 줄로 접고, 고르면 펼칩니다.
     final files = <_ActionEntry>[
-      _ActionEntry(_TileAction.export, Icons.file_download_outlined, l.export_title, subtitle: l.projectTile_exportHint),
-      _ActionEntry(_TileAction.download, Icons.settings_backup_restore_rounded, l.projectTile_download, subtitle: l.projectTile_downloadHint),
+      _ActionEntry(_TileAction.export, LucideIcons.fileDown, l.export_title, subtitle: l.projectTile_exportHint),
+      _ActionEntry(_TileAction.download, LucideIcons.rotateCcw, l.projectTile_download, subtitle: l.projectTile_downloadHint),
       // 공동 작업 프로젝트는 공동 작업 시작 준비에서 소유자 Drive로 주고받습니다.
       if (shared == null && ref.read(driveBackupAvailableProvider))
-        _ActionEntry(_TileAction.drive, Icons.add_to_drive_rounded, l.projectTile_drive, subtitle: l.projectTile_driveHint),
+        _ActionEntry(_TileAction.drive, LucideIcons.hardDriveUpload, l.projectTile_drive, subtitle: l.projectTile_driveHint),
     ];
     // 묶음: 프로젝트 관리 / 지우기 (설명 줄은 꼭 필요한 것만)
     final groups = <List<_ActionEntry>>[
       [
-        _ActionEntry(_TileAction.edit, Icons.edit_outlined, l.projectTile_edit),
-        _ActionEntry(
-          _TileAction.collab,
-          signedIn ? Icons.group_outlined : Icons.lock_outline_rounded,
-          l.collab_menu,
-          subtitle: signedIn ? null : l.collab_signInRequired,
-        ),
-        _ActionEntry(_TileAction.activity, Icons.timeline_rounded, l.activity_title),
-        _ActionEntry(_TileAction.askAi, Icons.forum_outlined, l.askAi_title),
-        _ActionEntry(_TileAction.files, Icons.folder_zip_outlined, l.projectTile_files, children: files),
+        _ActionEntry(_TileAction.edit, LucideIcons.pencil, l.projectTile_edit),
+        _ActionEntry(_TileAction.collab, signedIn ? LucideIcons.users : LucideIcons.lock, l.collab_menu, subtitle: signedIn ? null : l.collab_signInRequired),
+        _ActionEntry(_TileAction.activity, LucideIcons.history, l.activity_title),
+        _ActionEntry(_TileAction.askAi, LucideIcons.messagesSquare, l.askAi_title),
+        _ActionEntry(_TileAction.files, LucideIcons.folderArchive, l.projectTile_files, children: files),
       ],
       [
         leave
-            ? _ActionEntry(_TileAction.delete, Icons.logout_rounded, l.collab_leave, color: scheme.error)
-            : _ActionEntry(_TileAction.delete, Icons.delete_outline, l.projectTile_delete, color: scheme.error),
+            ? _ActionEntry(_TileAction.delete, LucideIcons.logOut, l.collab_leave, color: scheme.error)
+            : _ActionEntry(_TileAction.delete, LucideIcons.trash2, l.projectTile_delete, color: scheme.error),
       ],
     ];
 
@@ -414,7 +410,7 @@ class ProjectTile extends ConsumerWidget {
           leading: Icon(e.icon, color: e.color),
           title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
           subtitle: e.subtitle == null ? null : Text(e.subtitle!),
-          trailing: e.children.isEmpty ? null : const Icon(Icons.chevron_right_rounded),
+          trailing: e.children.isEmpty ? null : const Icon(LucideIcons.chevronRight),
         ),
       );
       var choice = await showMenu<_TileAction>(
@@ -490,7 +486,7 @@ class _ActionSheetState extends State<_ActionSheet> {
       title: Text(e.label, style: e.color == null ? null : TextStyle(color: e.color)),
       subtitle: e.subtitle == null ? null : Text(e.subtitle!),
       trailing: hasChildren
-          ? AnimatedRotation(turns: open ? 0.25 : 0, duration: const Duration(milliseconds: 150), child: const Icon(Icons.chevron_right_rounded))
+          ? AnimatedRotation(turns: open ? 0.25 : 0, duration: const Duration(milliseconds: 150), child: const Icon(LucideIcons.chevronRight))
           : null,
       onTap: hasChildren ? () => setState(() => _open = open ? null : e.action) : () => Navigator.pop(context, e.action),
     );
