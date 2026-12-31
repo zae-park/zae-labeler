@@ -29,6 +29,9 @@ import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideBut
 
 import 'review_guide.dart' show showReviewGuide;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 const double _kWide = 960;
 
 /// 휴대폰 폭: 이보다 좁으면 요약과 항목을 탭으로 나눕니다.
@@ -260,7 +263,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     }
     final ok = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppDialog(
+        iconData: Icons.done_all_rounded,
+        tone: DialogTone.success,
         title: Text(l.review_approveShown),
         content: Text(l.review_approveShownConfirm(targets.length)),
         actions: [
@@ -504,7 +509,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                               ? theme.colorScheme.outlineVariant
                               : project.classes.contains(c)
                               ? segmentationColorFor(project.classes.indexOf(c))
-                              : Colors.orange,
+                              : context.tones.caution,
                         ),
                       ),
                       const SizedBox(width: 8),

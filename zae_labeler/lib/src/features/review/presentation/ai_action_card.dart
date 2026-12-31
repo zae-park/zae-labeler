@@ -7,6 +7,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../domain/ai_action.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// AI 제안 카드: 무엇을 할지 보여 주고, 사용자가 눌러야 실행합니다.
 class AiActionCard extends StatelessWidget {
   final AiAction action;
@@ -64,7 +66,7 @@ class AiActionCard extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.only(top: 4),
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+                    decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
                     child: Text(a.note, maxLines: 6, overflow: TextOverflow.ellipsis),
                   ),
                 if (preview != null) Text(preview, style: muted, maxLines: 2, overflow: TextOverflow.ellipsis),

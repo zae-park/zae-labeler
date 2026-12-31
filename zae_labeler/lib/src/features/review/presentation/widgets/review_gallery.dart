@@ -13,14 +13,16 @@ import '../../../../core/models/project/project_model.dart';
 import '../../domain/project_stats.dart';
 import 'review_item_tile.dart' show ReviewLabelText, reviewImageOf;
 
+import 'package:zae_labeler/src/shared/ui/widgets/empty_state.dart';
+
 /// 검수 표시를 작은 배지로(확인됨·수정 필요·AI 제안·확인 뒤 바뀜). 표시가 없으면 null.
 Widget? _markBadge(BuildContext context, ReviewItem item, {double size = 16}) {
   final theme = Theme.of(context);
   final (icon, color) = switch (item.mark?.status) {
-    ReviewStatus.approved => (Icons.verified_rounded, Colors.green.shade600),
+    ReviewStatus.approved => (Icons.verified_rounded, context.tones.success),
     ReviewStatus.needsFix => (Icons.flag_rounded, theme.colorScheme.error),
     ReviewStatus.aiSuggested => (Icons.smart_toy_outlined, theme.colorScheme.tertiary),
-    _ => item.changedSinceApproval ? (Icons.published_with_changes_rounded, Colors.orange.shade700) : (null, null),
+    _ => item.changedSinceApproval ? (Icons.published_with_changes_rounded, context.tones.caution) : (null, null),
   };
   if (icon == null) return null;
   return Container(
@@ -137,7 +139,7 @@ class ReviewGridTile extends StatelessWidget {
     return Material(
       color: bg,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         side: BorderSide(color: selected ? theme.colorScheme.primary : theme.colorScheme.outlineVariant, width: selected ? 2 : 1),
       ),
       clipBehavior: Clip.antiAlias,
@@ -158,7 +160,7 @@ class ReviewGridTile extends StatelessWidget {
                         LabelThumbnail(info: info, label: item.label, classes: project.classes, size: c.maxWidth)
                       else
                         Container(
-                          decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+                          decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
                           alignment: Alignment.center,
                           child: Text('${item.index + 1}', style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                         ),
@@ -171,7 +173,7 @@ class ReviewGridTile extends StatelessWidget {
                           height: 4,
                           decoration: BoxDecoration(
                             color: _statusColor(context, item.status),
-                            borderRadius: const BorderRadius.vertical(top: Radius.circular(8)),
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusXs)),
                           ),
                         ),
                       ),
@@ -203,7 +205,7 @@ class ReviewGridTile extends StatelessWidget {
                                   child: child,
                                 ),
                                 child: approved
-                                    ? Icon(Icons.verified_rounded, key: const ValueKey('on'), size: 20, color: Colors.green.shade600)
+                                    ? Icon(Icons.verified_rounded, key: const ValueKey('on'), size: 20, color: context.tones.success)
                                     : const Icon(Icons.check_circle_outline, key: ValueKey('off'), size: 20),
                               ),
                             ),
@@ -263,23 +265,7 @@ class ReviewPreviewPanel extends StatelessWidget {
     final theme = Theme.of(context);
     final item = this.item;
     if (item == null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(Icons.image_search_rounded, size: 40, color: theme.colorScheme.onSurfaceVariant),
-              const SizedBox(height: 8),
-              Text(
-                l.review_previewEmpty,
-                textAlign: TextAlign.center,
-                style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
-              ),
-            ],
-          ),
-        ),
-      );
+      return EmptyState(icon: Icons.image_search_rounded, message: l.review_previewEmpty);
     }
     final info = reviewImageOf(project, item);
     final mark = item.mark;
@@ -310,7 +296,7 @@ class ReviewPreviewPanel extends StatelessWidget {
                     height: 160,
                     padding: const EdgeInsets.all(16),
                     alignment: Alignment.center,
-                    decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
+                    decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
                     child: Text(
                       l.review_noPreview,
                       textAlign: TextAlign.center,
@@ -321,7 +307,7 @@ class ReviewPreviewPanel extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         ReviewLabelText(item: item, project: project, maxLines: 4, style: theme.textTheme.bodyLarge),
-        if (item.changedSinceApproval) ...[const SizedBox(height: 8), Text(l.review_changedSinceApproval, style: TextStyle(color: Colors.orange.shade800))],
+        if (item.changedSinceApproval) ...[const SizedBox(height: 8), Text(l.review_changedSinceApproval, style: TextStyle(color: context.tones.caution))],
         if (flagged) ...[const SizedBox(height: 10), _NoteCard(note: mark!.note, onTap: onNote)],
         if (mark?.status == ReviewStatus.aiSuggested) ...[
           const SizedBox(height: 8),
@@ -337,7 +323,7 @@ class ReviewPreviewPanel extends StatelessWidget {
                   ? OutlinedButton.icon(
                       key: const Key('review-preview-approve'),
                       onPressed: onApprove,
-                      icon: Icon(Icons.verified_rounded, color: Colors.green.shade600),
+                      icon: Icon(Icons.verified_rounded, color: context.tones.success),
                       label: Text(l.review_clear),
                     )
                   : FilledButton.icon(
@@ -381,11 +367,11 @@ class _NoteCard extends StatelessWidget {
       key: const Key('review-preview-note'),
       color: has ? cs.errorContainer.withValues(alpha: 0.55) : Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         side: has ? BorderSide.none : BorderSide(color: cs.outlineVariant),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         onTap: onTap,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(12, 10, 8, 10),

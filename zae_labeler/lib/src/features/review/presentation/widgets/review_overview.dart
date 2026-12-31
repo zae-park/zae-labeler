@@ -75,7 +75,7 @@ class ReviewOverview extends StatelessWidget {
         const SizedBox(height: 8),
         _StackedBar(
           parts: [
-            (stats.approved, Colors.green.shade600),
+            (stats.approved, context.tones.success),
             (stats.needsFix, theme.colorScheme.error),
             (stats.aiSuggested, theme.colorScheme.tertiary),
             (stats.unreviewed, colors.incomplete),
@@ -87,7 +87,7 @@ class ReviewOverview extends StatelessWidget {
             _StatChip(
               label: l.review_approved,
               value: stats.approved,
-              color: Colors.green.shade600,
+              color: context.tones.success,
               selected: review == ReviewFilter.approved,
               onTap: () => onReview(ReviewFilter.approved),
             ),
@@ -132,16 +132,14 @@ class ReviewOverview extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          _StackedBar(
-            parts: [(stats.aiAsIs, Colors.green.shade600), (stats.aiEdited, Colors.orange.shade600), (stats.aiSuggested, theme.colorScheme.tertiary)],
-          ),
+          _StackedBar(parts: [(stats.aiAsIs, context.tones.success), (stats.aiEdited, context.tones.caution), (stats.aiSuggested, theme.colorScheme.tertiary)]),
           const SizedBox(height: 8),
           _ChipRow(
             children: [
               _StatChip(
                 label: l.review_aiAsIs,
                 value: stats.aiAsIs,
-                color: Colors.green.shade600,
+                color: context.tones.success,
                 selected: false,
                 onTap: () => onReview(ReviewFilter.approved),
               ),
@@ -149,7 +147,7 @@ class ReviewOverview extends StatelessWidget {
                 key: const Key('review-ai-edited-chip'),
                 label: l.review_aiEdited,
                 value: stats.aiEditedAll,
-                color: Colors.orange.shade600,
+                color: context.tones.caution,
                 selected: review == ReviewFilter.aiEdited,
                 onTap: () => onReview(ReviewFilter.aiEdited),
               ),
@@ -239,11 +237,11 @@ class _StatChip extends StatelessWidget {
     return Material(
       color: selected ? scheme.primaryContainer : (theme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainer),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         side: BorderSide(color: selected ? scheme.primary.withValues(alpha: 0.4) : scheme.outlineVariant),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 72),

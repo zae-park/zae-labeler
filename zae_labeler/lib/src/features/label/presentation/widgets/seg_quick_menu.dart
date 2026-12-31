@@ -11,6 +11,8 @@ import '../../application/view_models/segmentation_labeling_view_model.dart';
 import 'quick_menu.dart' show showNearPoint;
 import 'segmentation_grid.dart' show segmentationColorFor;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 Future<void> showSegQuickMenu(BuildContext context, SegmentationLabelingViewModel vm, Offset globalPosition) =>
     showNearPoint<void>(context, globalPosition, _SegQuickMenu(vm: vm));
 
@@ -30,7 +32,7 @@ class _SegQuickMenu extends StatelessWidget {
       key: const Key('seg-quick-menu'),
       elevation: 8,
       color: theme.colorScheme.surfaceContainer,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppTheme.radiusLg),
       clipBehavior: Clip.antiAlias,
       child: ListenableBuilder(
         listenable: vm,
@@ -40,14 +42,17 @@ class _SegQuickMenu extends StatelessWidget {
             return Expanded(
               child: InkWell(
                 key: ValueKey('quick-tool-${t.name}'),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                 onTap: () {
                   vm.setTool(t);
                   close();
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(color: selected ? theme.colorScheme.secondaryContainer : null, borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(
+                    color: selected ? theme.colorScheme.secondaryContainer : null,
+                    borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                  ),
                   child: Column(
                     children: [
                       Icon(icon, size: 22, color: selected ? theme.colorScheme.onSecondaryContainer : null),

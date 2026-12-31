@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/infra/infra_providers.dart';
@@ -120,7 +121,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
-    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Delete')).last);
+    await tester.tap(find.descendant(of: find.byType(AppDialog), matching: find.text('Delete')).last);
     await tester.pumpAndSettle();
 
     expect(find.text('No projects yet'), findsOneWidget);

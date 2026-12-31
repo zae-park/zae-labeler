@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 /// 사이드 메뉴 아래쪽의 작은 항목(아이콘 + 작은 글씨). 가이드·의견·PC 연결 등.
 class RailSmallItem extends StatelessWidget {
@@ -18,7 +19,7 @@ class RailSmallItem extends StatelessWidget {
       message: tooltip ?? label,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         child: SizedBox(
           width: 64,
           child: Padding(

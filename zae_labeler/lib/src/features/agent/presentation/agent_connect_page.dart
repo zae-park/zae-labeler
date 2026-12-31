@@ -22,6 +22,8 @@ import 'widgets/agent_manual_setup.dart';
 import 'widgets/agent_setup_results.dart';
 import 'widgets/agent_step_widgets.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 export '../domain/agent_app_names.dart' show agentAppName;
 export '../domain/agent_progress.dart' show AgentStep;
 
@@ -39,7 +41,7 @@ class AgentConnectButton extends ConsumerWidget {
       icon: Badge(
         isLabelVisible: connected,
         smallSize: 8,
-        backgroundColor: Colors.green.shade600,
+        backgroundColor: context.tones.success,
         child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined),
       ),
       onPressed: () => showAgentConnectDialog(context),
@@ -61,7 +63,7 @@ class AgentRailItem extends ConsumerWidget {
       icon: Badge(
         isLabelVisible: connected,
         smallSize: 8,
-        backgroundColor: Colors.green.shade600,
+        backgroundColor: context.tones.success,
         child: Icon(connected ? Icons.smart_toy_rounded : Icons.smart_toy_outlined, size: 20),
       ),
       label: context.l10n.nav_agent,

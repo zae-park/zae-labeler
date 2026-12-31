@@ -17,6 +17,8 @@ import '../data/claude_labeler.dart';
 import '../../cloud/cloud.dart' show FeedbackTopic, showFeedbackDialog;
 import 'auto_label_dialog.dart' show showAutoLabelDialog;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 class AskAiButton extends StatelessWidget {
   final Project project;
 
@@ -350,7 +352,7 @@ class _Bubble extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
           decoration: BoxDecoration(
             color: user ? theme.colorScheme.primaryContainer : theme.colorScheme.surfaceContainerHigh,
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,

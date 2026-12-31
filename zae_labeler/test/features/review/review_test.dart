@@ -323,7 +323,7 @@ void main() {
       final row = find.ancestor(of: find.text('img_1.png'), matching: find.byType(ListTile));
       await tester.tap(find.descendant(of: row, matching: find.byIcon(Icons.outlined_flag_rounded)));
       await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsNothing, reason: '메모 없이 바로 표시');
+      expect(find.byType(Dialog), findsNothing, reason: '메모 없이 바로 표시');
       expect((await storage.loadProjectList()).single.review['d1']?.status, ReviewStatus.needsFix);
       expect((await storage.loadProjectList()).single.review['d1']?.note, '');
       expect(find.byType(SnackBar), findsNothing, reason: '알림 없이 바로');
@@ -521,7 +521,7 @@ void main() {
         expect(tileOf('img_0.png').selected, isFalse);
         await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
         await tester.pumpAndSettle();
-        expect(find.byType(AlertDialog), findsNothing, reason: '메모 창 없이 바로 수정 필요');
+        expect(find.byType(Dialog), findsNothing, reason: '메모 창 없이 바로 수정 필요');
         expect((await storage.loadProjectList()).single.review['d1']?.status, ReviewStatus.needsFix);
 
         // 검색 칸에 글자를 칠 때는 단축키로 처리하지 않음
@@ -550,7 +550,7 @@ void main() {
       // 왼쪽으로 밀면 바로 수정 필요
       await tester.drag(find.text('img_2.png'), const Offset(-300, 0));
       await tester.pumpAndSettle();
-      expect(find.byType(AlertDialog), findsNothing);
+      expect(find.byType(Dialog), findsNothing);
       expect((await storage.loadProjectList()).single.review['d2']?.status, ReviewStatus.needsFix);
 
       // 휴대폰에서 메모는 아래에서 올라오는 시트

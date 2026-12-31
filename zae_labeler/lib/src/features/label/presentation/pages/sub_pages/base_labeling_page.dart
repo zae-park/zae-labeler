@@ -140,7 +140,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: light ? scheme.surfaceContainerLowest : scheme.surfaceContainerLow,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: light ? 0.06 : 0.3),
@@ -149,7 +149,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                           ),
                         ],
                       ),
-                      child: ClipRRect(borderRadius: BorderRadius.circular(16), child: inner),
+                      child: ClipRRect(borderRadius: BorderRadius.circular(AppTheme.radiusLg), child: inner),
                     ),
                   ),
                 ),
@@ -204,7 +204,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                       child: _FadingHint(
                         child: Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                          decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(999)),
+                          decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
                           child: Text(
                             isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
                             key: const Key('viewer-input-hint'),

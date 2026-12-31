@@ -17,6 +17,9 @@ import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideBut
 
 import '../widgets/project_guide.dart' show showProjectGuide;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 export '../configuration/basics_section.dart' show cardinalityLabel;
 export '../configuration/data_section.dart' show AcceptedFormats, IncompatibleDataNotice;
 
@@ -56,7 +59,9 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
       final l = context.l10n;
       final skip = await showDialog<bool>(
         context: context,
-        builder: (ctx) => AlertDialog(
+        builder: (ctx) => AppDialog(
+          iconData: Icons.folder_off_outlined,
+          tone: DialogTone.caution,
           title: Text(l.configPage_noDataTitle),
           content: Text(l.configPage_noDataBody),
           actions: [
@@ -264,7 +269,7 @@ class _StepHeader extends StatelessWidget {
               if (i > 0) Expanded(child: Divider(indent: 8, endIndent: 8, color: i <= current ? scheme.primary : scheme.outlineVariant)),
               InkWell(
                 key: ValueKey('step-$i'),
-                borderRadius: BorderRadius.circular(20),
+                borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                 onTap: () => onTap(i),
                 child: Padding(
                   padding: const EdgeInsets.all(6),

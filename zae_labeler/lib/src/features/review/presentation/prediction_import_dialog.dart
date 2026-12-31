@@ -16,6 +16,9 @@ import '../../project/project.dart';
 import '../domain/prediction_import.dart';
 import '../application/review_providers.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 파일을 골라 [project]에 예측을 가져옵니다. 가져온 개수(취소하면 null).
 Future<int?> importPredictions(BuildContext context, WidgetRef ref, Project project) async {
   final l = context.l10n;
@@ -146,7 +149,9 @@ class _PlanDialogState extends State<_PlanDialog> {
     final willImport = found - skipNew.length - (_overwrite ? 0 : existing);
     final problems = [for (final n in plan.unmatched.take(5)) '• $n — ${l.predict_notFound}', for (final (n, why) in plan.invalid.take(5)) '• $n — $why'];
 
-    return AlertDialog(
+    return AppDialog(
+      iconData: Icons.upload_file_rounded,
+      tone: DialogTone.primary,
       title: Text(l.predict_import),
       content: SizedBox(
         width: 480,
@@ -191,7 +196,7 @@ class _PlanDialogState extends State<_PlanDialog> {
                     for (final c in plan.newClasses.take(12))
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                        decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(999)),
+                        decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
                         child: Text(c, style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSecondaryContainer)),
                       ),
                     if (plan.newClasses.length > 12) Text('+${plan.newClasses.length - 12}', style: theme.textTheme.labelMedium),

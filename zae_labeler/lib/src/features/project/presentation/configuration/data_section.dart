@@ -22,6 +22,9 @@ import '../../../label/label.dart' show LabelThumbnail;
 import '../widgets/mode_icon.dart';
 import '../../application/project_editor_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 class ConfigDataSection extends ConsumerWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
@@ -38,7 +41,9 @@ class ConfigDataSection extends ConsumerWidget {
     final controller = TextEditingController();
     final text = await showDialog<String>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
+        iconData: Icons.link_rounded,
+        tone: DialogTone.primary,
         title: Text(l.data_urlsTitle),
         content: SizedBox(
           width: 520,
@@ -113,7 +118,7 @@ class ConfigDataSection extends ConsumerWidget {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.configPage_clearDataConfirm(state.project.dataInfos.length)),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
@@ -272,7 +277,7 @@ class ConfigDataSection extends ConsumerWidget {
             constraints: const BoxConstraints(maxHeight: 360),
             decoration: BoxDecoration(
               border: Border.all(color: theme.colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             ),
             child: ListView.builder(
               shrinkWrap: true,
@@ -320,7 +325,7 @@ class AcceptedFormats extends StatelessWidget {
     return Container(
       key: const ValueKey('accepted-formats'),
       padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -335,7 +340,7 @@ class AcceptedFormats extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                   decoration: BoxDecoration(
                     color: scheme.surface,
-                    borderRadius: BorderRadius.circular(8),
+                    borderRadius: BorderRadius.circular(AppTheme.radiusXs),
                     border: Border.all(color: scheme.outlineVariant),
                   ),
                   child: Row(
@@ -408,7 +413,7 @@ class _Notice extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
         decoration: BoxDecoration(
           color: error ? scheme.errorContainer.withValues(alpha: 0.6) : scheme.secondaryContainer.withValues(alpha: 0.6),
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         ),
         child: Row(
           children: [

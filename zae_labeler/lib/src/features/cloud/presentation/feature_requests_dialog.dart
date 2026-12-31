@@ -9,6 +9,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../application/app_features.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 Future<void> showFeatureRequestsDialog(BuildContext context) => showDialog<void>(context: context, builder: (_) => const FeatureRequestsDialog());
 
 class FeatureRequestsDialog extends StatelessWidget {
@@ -17,7 +19,9 @@ class FeatureRequestsDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final loc = MaterialLocalizations.of(context);
-    return AlertDialog(
+    return AppDialog(
+      iconData: Icons.lightbulb_outline_rounded,
+      tone: DialogTone.primary,
       title: Text(context.l10n.featureRequest_title),
       content: const SizedBox(width: 480, child: SingleChildScrollView(child: FeatureRequestList())),
       actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(loc.closeButtonLabel))],

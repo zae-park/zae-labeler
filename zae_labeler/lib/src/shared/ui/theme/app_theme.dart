@@ -3,6 +3,8 @@
 // 앱 전체 테마. 색은 여기서만 정하고, 화면에서는 Theme.of(context)로 읽습니다.
 // - Material 3, 시드 색 하나로 라이트/다크 ColorScheme 생성
 // - 라벨링 상태(완료·경고·미완료)는 [StatusColors] 확장으로 제공
+// - 뜻이 있는 색(성공·주의·AI·모름)은 [AppTones] 확장으로 제공: 화면에서 Colors.green 등을 직접 쓰지 않습니다
+// - 모서리 반경은 radiusXs~radiusPill 토큰만 씁니다
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:material_ui/material_ui.dart';
 
@@ -13,10 +15,14 @@ class AppTheme {
   static const seed = Color(0xFF4F46E5);
 
   /// 모서리 반경
+  static const radiusXs = 8.0;
   static const radiusSm = 10.0;
   static const radiusMd = 12.0;
   static const radiusLg = 18.0;
   static const radiusXl = 26.0;
+
+  /// 알약(끝이 완전히 둥근) 모양
+  static const radiusPill = 999.0;
 
   /// 앱 글꼴(Pretendard 수정본). 묶음에 없는 글자는 기본 대체 글꼴로 그립니다.
   static const fontFamily = 'ZaeSans';
@@ -135,7 +141,7 @@ class AppTheme {
           TargetPlatform.fuchsia: _FadeSlidePageTransitionsBuilder(),
         },
       ),
-      extensions: [light ? StatusColors.light : StatusColors.dark],
+      extensions: [light ? StatusColors.light : StatusColors.dark, light ? AppTones.light : AppTones.dark],
       appBarTheme: AppBarTheme(
         centerTitle: false,
         elevation: 0,
@@ -350,4 +356,88 @@ class StatusColors extends ThemeExtension<StatusColors> {
       incomplete: Color.lerp(incomplete, other.incomplete, t)!,
     );
   }
+}
+
+/// 뜻이 있는 색. 성공(확인됨·연결됨)·주의(바뀜·다시 제출)·AI 제안·모르는 클래스.
+/// 위험·오류는 [ColorScheme.error]를 씁니다.
+@immutable
+class AppTones extends ThemeExtension<AppTones> {
+  final Color success;
+  final Color successContainer;
+  final Color onSuccessContainer;
+  final Color caution;
+  final Color cautionContainer;
+  final Color onCautionContainer;
+  final Color ai;
+  final Color unknown;
+
+  const AppTones({
+    required this.success,
+    required this.successContainer,
+    required this.onSuccessContainer,
+    required this.caution,
+    required this.cautionContainer,
+    required this.onCautionContainer,
+    required this.ai,
+    required this.unknown,
+  });
+
+  static const light = AppTones(
+    success: Color(0xFF16A34A),
+    successContainer: Color(0xFFDCFCE7),
+    onSuccessContainer: Color(0xFF14532D),
+    caution: Color(0xFFD97706),
+    cautionContainer: Color(0xFFFEF3C7),
+    onCautionContainer: Color(0xFF78350F),
+    ai: Color(0xFF9333EA),
+    unknown: Color(0xFF9CA3AF),
+  );
+  static const dark = AppTones(
+    success: Color(0xFF4ADE80),
+    successContainer: Color(0xFF14361F),
+    onSuccessContainer: Color(0xFFBBF7D0),
+    caution: Color(0xFFFBBF24),
+    cautionContainer: Color(0xFF3B2A0A),
+    onCautionContainer: Color(0xFFFDE68A),
+    ai: Color(0xFFC084FC),
+    unknown: Color(0xFF6B7280),
+  );
+
+  static AppTones of(BuildContext context) {
+    final theme = Theme.of(context);
+    return theme.extension<AppTones>() ?? (theme.brightness == Brightness.dark ? dark : light);
+  }
+
+  @override
+  AppTones copyWith({Color? success, Color? caution, Color? ai, Color? unknown}) => AppTones(
+    success: success ?? this.success,
+    successContainer: successContainer,
+    onSuccessContainer: onSuccessContainer,
+    caution: caution ?? this.caution,
+    cautionContainer: cautionContainer,
+    onCautionContainer: onCautionContainer,
+    ai: ai ?? this.ai,
+    unknown: unknown ?? this.unknown,
+  );
+
+  @override
+  AppTones lerp(ThemeExtension<AppTones>? other, double t) {
+    if (other is! AppTones) return this;
+    Color l(Color a, Color b) => Color.lerp(a, b, t)!;
+    return AppTones(
+      success: l(success, other.success),
+      successContainer: l(successContainer, other.successContainer),
+      onSuccessContainer: l(onSuccessContainer, other.onSuccessContainer),
+      caution: l(caution, other.caution),
+      cautionContainer: l(cautionContainer, other.cautionContainer),
+      onCautionContainer: l(onCautionContainer, other.onCautionContainer),
+      ai: l(ai, other.ai),
+      unknown: l(unknown, other.unknown),
+    );
+  }
+}
+
+extension AppTonesX on BuildContext {
+  /// 뜻이 있는 색: context.tones.success 등
+  AppTones get tones => AppTones.of(this);
 }

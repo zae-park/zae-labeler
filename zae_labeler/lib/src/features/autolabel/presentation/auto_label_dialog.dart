@@ -18,6 +18,8 @@ import '../application/ai_usage_provider.dart';
 import '../application/local_models_provider.dart';
 import '../domain/open_models.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 이 프로젝트에 AI 자동 라벨링을 쓸 수 있는지(라벨링 종류에 따라).
 bool canAutoLabel(Project project) => autoLabelSupportsMode(project.mode);
 
@@ -188,7 +190,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   @override
   Widget build(BuildContext context) {
     final running = _runner != null && !_finished;
-    return AlertDialog(
+    return AppDialog(
       title: Row(
         children: [
           const Icon(Icons.auto_awesome_outlined),

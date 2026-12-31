@@ -3,6 +3,7 @@
 // 필터·선택용 알약 버튼. 누르면 둥근 메뉴가 열리고, 고른 값에는 체크 표시가 붙습니다.
 // 테두리 있는 드롭다운 입력칸 대신 목록 위의 필터, 짧은 선택에 씁니다.
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 class MenuChip<T> extends StatelessWidget {
   /// 앞에 붙는 이름(예: "상태"). 없으면 값만 보여 줍니다.
@@ -33,9 +34,9 @@ class MenuChip<T> extends StatelessWidget {
       alignmentOffset: const Offset(0, 6),
       builder: (context, controller, _) => Material(
         color: active ? scheme.primaryContainer : (theme.brightness == Brightness.light ? scheme.surfaceContainer : scheme.surfaceContainerHigh),
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(AppTheme.radiusXs),
         child: InkWell(
-          borderRadius: BorderRadius.circular(8),
+          borderRadius: BorderRadius.circular(AppTheme.radiusXs),
           onTap: () => controller.isOpen ? controller.close() : controller.open(),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),

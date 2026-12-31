@@ -10,6 +10,8 @@ import '../../../label/label.dart' show segmentationColorFor;
 import '../../domain/class_suggest.dart';
 import '../../application/project_editor_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 class ConfigClassesSection extends StatefulWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
@@ -242,7 +244,7 @@ class _SuggestionPanel extends StatelessWidget {
     return Container(
       key: const ValueKey('class-suggestions'),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -325,7 +327,7 @@ class _NoClasses extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         border: Border.all(color: theme.colorScheme.outlineVariant),
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
       ),
       child: Column(
         children: [

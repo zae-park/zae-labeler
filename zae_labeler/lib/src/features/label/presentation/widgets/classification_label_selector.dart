@@ -5,6 +5,8 @@ import '../../../../shared/ui/platform.dart';
 
 import 'segmentation_grid.dart' show segmentationColorFor;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 클래스 순서에 따른 색(세그멘테이션·박스와 같은 색표)
 Color classColorFor(int index) => segmentationColorFor(index);
 
@@ -102,13 +104,13 @@ class LabelButton extends StatelessWidget {
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           border: Border.all(color: border, width: isSelected ? 1.6 : 1),
         ),
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             onTap: onPressed,
             child: Padding(
               padding: dense ? const EdgeInsets.fromLTRB(10, 7, 8, 7) : const EdgeInsets.fromLTRB(12, 11, 10, 11),

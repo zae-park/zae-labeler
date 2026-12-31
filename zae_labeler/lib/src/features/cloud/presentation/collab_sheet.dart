@@ -25,6 +25,9 @@ import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideBut
 
 import 'collab_guide.dart' show showCollabGuide;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 String roleLabel(AppLocalizations l, SharedRole r) => switch (r) {
   SharedRole.owner => l.collab_roleOwner,
   SharedRole.reviewer => l.collab_roleReviewer,
@@ -77,7 +80,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
   Future<bool> _confirm(String title, String body, String action) async {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         title: Text(title),
         content: Text(body),
         actions: [
@@ -257,7 +260,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
               const SizedBox(height: 12),
               Container(
                 padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
-                decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
                 child: Row(
                   children: [
                     Expanded(
@@ -393,7 +396,9 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
   if (!ref.read(authProvider).isSignedIn) {
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
+        iconData: Icons.group_add_outlined,
+        tone: DialogTone.primary,
         title: Text(l.collab_joinTitle),
         content: Text(l.collab_joinNeedSignIn),
         actions: [
@@ -414,7 +419,9 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
     final controller = TextEditingController();
     raw = await showDialog<String>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
+        iconData: Icons.group_add_outlined,
+        tone: DialogTone.primary,
         title: Text(l.collab_joinTitle),
         content: TextField(
           key: const Key('collab-join-input'),
@@ -458,7 +465,7 @@ Future<void> showJoinDialog(BuildContext context, WidgetRef ref, {String? code})
   final info = invite;
   final ok = await showDialog<bool>(
     context: context,
-    builder: (c) => AlertDialog(
+    builder: (c) => AppDialog(
       icon: const Icon(Icons.group_add_rounded),
       title: Text(info.projectName.isEmpty ? l.collab_joinTitle : info.projectName),
       content: Text(l.collab_joinBody(info.createdByName.isEmpty ? '?' : info.createdByName, roleLabel(l, info.role))),

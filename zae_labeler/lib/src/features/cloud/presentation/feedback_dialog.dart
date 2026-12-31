@@ -15,6 +15,9 @@ import '../../auth/auth.dart';
 import '../application/app_features.dart';
 import '../application/feedback.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 const _githubIssues = 'https://github.com/zae-park/zae-labeler/issues/new/choose';
 
 /// [topic]과 [initialText]는 화면에서 미리 채울 때(예: 데스크톱 Drive 요청).
@@ -103,7 +106,9 @@ class _FeedbackDialogState extends ConsumerState<FeedbackDialog> {
       label: Text(l.feedback_github),
       onPressed: () => launchUrl(Uri.parse(_githubIssues), webOnlyWindowName: '_blank'),
     );
-    return AlertDialog(
+    return AppDialog(
+      iconData: Icons.chat_bubble_outline_rounded,
+      tone: DialogTone.primary,
       title: Text(l.feedback_title),
       content: SizedBox(
         width: 480,
@@ -295,7 +300,9 @@ class _RespondDialogState extends ConsumerState<_RespondDialog> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final muted = Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
-    return AlertDialog(
+    return AppDialog(
+      iconData: Icons.reply_rounded,
+      tone: DialogTone.primary,
       title: Text(l.feedback_respond),
       content: SizedBox(
         width: 480,
@@ -444,7 +451,7 @@ class _StatusChip extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
       child: Text(feedbackStatusLabel(context.l10n, status), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg)),
     );
   }

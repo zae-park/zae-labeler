@@ -22,6 +22,9 @@ import '../../application/export/label_exporter.dart';
 import '../../../../core/models/label/label_model.dart';
 import 'export_preview.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 라벨 내보내기: 형식(여러 개)과 옵션을 고르면 파일을 만들어 내려받게 합니다.
 /// 고른 형식·옵션은 기억해 두었다가 다음에 그대로 보여 줍니다.
 Future<void> showExportDialog(BuildContext context, Project project) => showDialog<void>(
@@ -173,7 +176,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
           dense: true,
           visualDensity: VisualDensity.compact,
           controlAffinity: ListTileControlAffinity.leading,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
           selected: f == _focused,
           selectedTileColor: theme.colorScheme.secondaryContainer.withValues(alpha: 0.5),
           value: _selected.contains(f),
@@ -305,7 +308,9 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
       );
     }
 
-    return AlertDialog(
+    return AppDialog(
+      iconData: Icons.download_rounded,
+      tone: DialogTone.primary,
       title: Text(l.export_title),
       insetPadding: EdgeInsets.symmetric(horizontal: wide ? 40 : 16, vertical: 24),
       content: content,

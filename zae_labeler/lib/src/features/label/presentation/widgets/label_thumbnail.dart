@@ -19,6 +19,8 @@ import '../../application/export/image_codec.dart' show imageSizeOf;
 import '../../application/view_models/thumbnail_loader.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 앱 전체가 함께 쓰는 썸네일 보관소(라벨링 화면 밖: 검수·가져오기·데이터 목록).
 final appThumbnailsProvider = Provider<ThumbnailLoader>((ref) {
   final storage = ref.watch(storageHelperProvider);
@@ -67,7 +69,7 @@ class LabelThumbnail extends ConsumerStatefulWidget {
     this.label,
     this.classes = const [],
     this.size = 48,
-    this.borderRadius = const BorderRadius.all(Radius.circular(8)),
+    this.borderRadius = const BorderRadius.all(Radius.circular(AppTheme.radiusXs)),
     this.loader,
     this.cover = false,
   });
@@ -306,13 +308,13 @@ class _LabelPreviewState extends ConsumerState<LabelPreview> {
         label: widget.overlays.isEmpty ? widget.label : null,
         classes: widget.classes,
         size: widget.size,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
       );
     }
     final (bytes, (w, h)) = img;
     return ClipRRect(
       key: const Key('label-preview-full'),
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
       child: SizedBox.square(
         dimension: widget.size,
         child: ColoredBox(

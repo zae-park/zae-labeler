@@ -7,6 +7,7 @@ import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 enum CollabGuideScene { invite, roles, data, dispute }
 
@@ -116,7 +117,7 @@ class CollabGuidePainter extends GuidePainter {
       drawBar(c, Rect.fromLTWH(r.left + 42, r.center.dy + 3, 46, 4), color: scheme.outlineVariant.withValues(alpha: 0.4));
       final role = i == 2 && changed ? 1 : i;
       final chip = Rect.fromLTWH(r.right - 78, r.center.dy - 10, 66, 20);
-      c.drawRRect(RRect.fromRectAndRadius(chip, const Radius.circular(10)), Paint()..color = scheme.secondaryContainer);
+      c.drawRRect(RRect.fromRectAndRadius(chip, const Radius.circular(AppTheme.radiusSm)), Paint()..color = scheme.secondaryContainer);
       drawIcon(c, icons[role], Offset(chip.left + 12, chip.center.dy), size: 11, color: scheme.onSecondaryContainer);
       drawText(c, '${roles[role]} ▾', Offset(chip.left + 22, chip.center.dy - 6), size: 9, bold: true, color: scheme.onSecondaryContainer);
     }
@@ -228,7 +229,7 @@ class CollabGuidePainter extends GuidePainter {
     if (t > 0.25) {
       final badge = Rect.fromCenter(center: img.topCenter.translate(0, -2), width: 70, height: 16);
       final color = pending ? Colors.amber.shade800 : Colors.green.shade700;
-      c.drawRRect(RRect.fromRectAndRadius(badge, const Radius.circular(8)), Paint()..color = color);
+      c.drawRRect(RRect.fromRectAndRadius(badge, const Radius.circular(AppTheme.radiusXs)), Paint()..color = color);
       drawText(c, pending ? texts.disputed : '✓', badge.center, size: 8.5, bold: true, center: true, color: Colors.white);
     }
     // 아래: 검수자의 선택지 두 개
@@ -239,7 +240,7 @@ class CollabGuidePainter extends GuidePainter {
       drawCard(c, opts[i], radius: 8, color: sel ? scheme.primaryContainer : null);
       if (sel) {
         c.drawRRect(
-          RRect.fromRectAndRadius(opts[i], const Radius.circular(8)),
+          RRect.fromRectAndRadius(opts[i], const Radius.circular(AppTheme.radiusXs)),
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2

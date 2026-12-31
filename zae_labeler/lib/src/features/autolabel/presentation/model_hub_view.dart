@@ -22,6 +22,9 @@ import '../domain/open_models.dart';
 import '../data/claude_labeler.dart';
 import 'auto_label_dialog.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 class ModelHubView extends ConsumerWidget {
   final List<Project> projects;
   const ModelHubView({super.key, required this.projects});
@@ -330,11 +333,11 @@ class _ModelCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: muted ? cs.surfaceContainerLow : cs.surface,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.radiusLg),
         border: Border.all(color: cs.outlineVariant),
       ),
       foregroundDecoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppTheme.radiusLg),
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
@@ -370,7 +373,7 @@ class _ModelCard extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                         decoration: BoxDecoration(
                           color: accent.withValues(alpha: dark ? 0.25 : 0.12),
-                          borderRadius: BorderRadius.circular(999),
+                          borderRadius: BorderRadius.circular(AppTheme.radiusPill),
                         ),
                         child: Text(
                           b,
@@ -441,7 +444,9 @@ class _KeyDialogState extends State<_KeyDialog> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final small = Theme.of(context).textTheme.bodySmall;
-    return AlertDialog(
+    return AppDialog(
+      iconData: Icons.key_rounded,
+      tone: DialogTone.primary,
       title: Text(l.ai_keyLabel),
       content: SizedBox(
         width: 420,
@@ -543,7 +548,7 @@ class _GpuSwitch extends ConsumerWidget {
       color: theme.colorScheme.surfaceContainerLow,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         side: BorderSide(color: theme.colorScheme.outlineVariant),
       ),
       child: Column(

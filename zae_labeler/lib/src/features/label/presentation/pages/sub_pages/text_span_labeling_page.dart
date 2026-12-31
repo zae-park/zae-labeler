@@ -14,6 +14,8 @@ import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/text_viewer.dart';
 import 'base_labeling_page.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 텍스트 구간(개체명) 라벨링.
 /// 본문에서 글자를 끌어 고른 뒤 클래스 칩(또는 숫자 키·Enter)으로 구간을 만듭니다.
 /// 구간을 누르면 골라지고, 다른 클래스를 누르면 바뀌며, Delete로 지웁니다.
@@ -205,7 +207,7 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.textSpan_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),

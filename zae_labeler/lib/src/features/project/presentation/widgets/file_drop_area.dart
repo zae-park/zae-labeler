@@ -8,6 +8,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../infra/drop/file_drop.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 final fileDropTargetProvider = Provider<FileDropTarget>((ref) => createFileDropTarget());
 
 class FileDropArea extends ConsumerStatefulWidget {
@@ -59,7 +61,7 @@ class _FileDropAreaState extends ConsumerState<FileDropArea> {
               margin: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: theme.colorScheme.primary.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                 border: Border.all(color: theme.colorScheme.primary, width: 2),
               ),
               alignment: Alignment.center,

@@ -13,6 +13,8 @@ import '../../../core/di/providers.dart';
 import '../application/auth_provider.dart';
 import '../application/session_policy.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 /// 로그인 방법을 고르는 대화상자. 로그인되면 true.
 Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
   final l = context.l10n;
@@ -24,7 +26,9 @@ Future<bool> showSignInDialog(BuildContext context, WidgetRef ref) async {
         if (dialogContext.mounted) Navigator.pop(dialogContext, ref.read(authProvider).isSignedIn);
       }
 
-      return AlertDialog(
+      return AppDialog(
+        iconData: Icons.login_rounded,
+        tone: DialogTone.primary,
         title: Text(l.account_signIn),
         content: SizedBox(
           width: 360,
@@ -65,7 +69,7 @@ Future<void> confirmSignOut(BuildContext context, WidgetRef ref) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => StatefulBuilder(
-      builder: (c, setState) => AlertDialog(
+      builder: (c, setState) => AppDialog(
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -109,7 +113,9 @@ Future<void> confirmClearDevice(BuildContext context, WidgetRef ref) async {
   final l = context.l10n;
   final ok = await showDialog<bool>(
     context: context,
-    builder: (c) => AlertDialog(
+    builder: (c) => AppDialog(
+      iconData: Icons.delete_sweep_rounded,
+      tone: DialogTone.danger,
       title: Text(l.clearDevice_title),
       content: Text(l.clearDevice_confirm),
       actions: [

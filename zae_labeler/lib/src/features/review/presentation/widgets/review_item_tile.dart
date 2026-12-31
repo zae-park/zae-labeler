@@ -127,14 +127,14 @@ class ReviewItemTile extends ConsumerWidget {
               key: ValueKey('review-changed-${item.id}'),
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.published_with_changes_rounded, size: 14, color: Colors.orange.shade700),
+                Icon(Icons.published_with_changes_rounded, size: 14, color: context.tones.caution),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
                     l.review_changedShort,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: Colors.orange.shade800),
+                    style: TextStyle(color: context.tones.caution),
                   ),
                 ),
               ],
@@ -183,7 +183,7 @@ class ReviewItemTile extends ConsumerWidget {
                   child: child,
                 ),
                 child: mark?.status == ReviewStatus.approved
-                    ? Icon(Icons.verified_rounded, key: const ValueKey('on'), color: Colors.green.shade600)
+                    ? Icon(Icons.verified_rounded, key: const ValueKey('on'), color: context.tones.success)
                     : const Icon(Icons.check_circle_outline, key: ValueKey('off')),
               ),
               onPressed: onApprove,
@@ -234,7 +234,7 @@ class ReviewItemTile extends ConsumerWidget {
         Alignment.centerLeft,
         approved ? Icons.remove_done_rounded : Icons.verified_rounded,
         approved ? l.review_clear : l.review_approve,
-        Colors.green.shade600,
+        context.tones.success,
       ),
       secondaryBackground: bg(
         Alignment.centerRight,

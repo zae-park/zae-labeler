@@ -12,6 +12,8 @@ import '../../data/agent_setup.dart';
 import 'agent_common_widgets.dart';
 import 'agent_setup_results.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+
 class AgentDisconnectSection extends ConsumerStatefulWidget {
   /// 해제를 마친 뒤(연결 화면의 다른 결과를 지울 때)
   final VoidCallback? onDisconnected;
@@ -30,7 +32,9 @@ class _AgentDisconnectSectionState extends ConsumerState<AgentDisconnectSection>
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (ctx) => AlertDialog(
+      builder: (ctx) => AppDialog(
+        iconData: Icons.link_off_rounded,
+        tone: DialogTone.danger,
         title: Text(l.agent_disconnectConfirmTitle),
         content: Text('${l.agent_disconnectConfirmBody}\n\n${l.agent_disconnectDesc}'),
         actions: [

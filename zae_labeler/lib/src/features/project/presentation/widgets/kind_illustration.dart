@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/models/label/label_taxonomy.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 class KindIllustration extends StatelessWidget {
   final LabelKind kind;
   final double width;
@@ -16,7 +18,7 @@ class KindIllustration extends StatelessWidget {
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     return ClipRRect(
-      borderRadius: BorderRadius.circular(8),
+      borderRadius: BorderRadius.circular(AppTheme.radiusXs),
       child: SizedBox(
         width: width,
         height: width * 0.75,
