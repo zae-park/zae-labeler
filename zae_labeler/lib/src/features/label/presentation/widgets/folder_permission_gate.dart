@@ -76,7 +76,7 @@ class _FolderPermissionGateState extends ConsumerState<FolderPermissionGate> {
             shrinkWrap: true,
             padding: const EdgeInsets.all(24),
             children: [
-              Icon(LucideIcons.folderKey, size: 48, color: theme.colorScheme.primary),
+              Icon(LucideIcons.folderInput, size: 48, color: theme.colorScheme.primary),
               const SizedBox(height: 12),
               Text(l.folder_gateTitle, textAlign: TextAlign.center, style: theme.textTheme.titleLarge),
               const SizedBox(height: 8),

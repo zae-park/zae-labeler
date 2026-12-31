@@ -75,8 +75,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
           quickAction('delete', LucideIcons.trash2, l.shortcut_deletePoint, vm.deleteSelectedPoint, destructive: true),
         ],
         if (hasObject) quickAction('new-object', LucideIcons.plus, l.keypoint_addObject, vm.startNewInstance),
-        if (hasObject)
-          quickAction('delete-object', LucideIcons.brushCleaning, l.keypoint_deleteObject, () => vm.deleteInstance(vm.activeInstance), destructive: true),
+        if (hasObject) quickAction('delete-object', LucideIcons.trash, l.keypoint_deleteObject, () => vm.deleteInstance(vm.activeInstance), destructive: true),
         quickAction('undo', LucideIcons.undo2, l.segmentation_undo, vm.canUndo ? vm.undo : null),
         quickAction('redo', LucideIcons.redo2, l.segmentation_redo, vm.canRedo ? vm.redo : null),
       ],
@@ -169,11 +168,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
-      trailing: DangerTextButton(
-        icon: LucideIcons.brushCleaning,
-        label: l.keypoint_clear,
-        onPressed: instances.isEmpty ? null : () => _confirmClear(context, vm),
-      ),
+      trailing: DangerTextButton(icon: LucideIcons.trash, label: l.keypoint_clear, onPressed: instances.isEmpty ? null : () => _confirmClear(context, vm)),
     );
     final newObject = OutlinedButton.icon(
       key: const Key('keypoint-new-object'),

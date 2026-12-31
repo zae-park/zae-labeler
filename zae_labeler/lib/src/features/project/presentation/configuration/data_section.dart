@@ -158,7 +158,7 @@ class ConfigDataSection extends ConsumerWidget {
                 message: l.data_linkFolderHint,
                 child: FilledButton.icon(
                   key: const ValueKey('link-folder'),
-                  icon: const Icon(LucideIcons.folderKey),
+                  icon: const Icon(LucideIcons.folderInput),
                   label: Text(l.data_linkFolder),
                   onPressed: state.isBusy ? null : () => _linkFolder(context),
                 ),
@@ -224,7 +224,7 @@ class ConfigDataSection extends ConsumerWidget {
             if (infos.isNotEmpty)
               TextButton.icon(
                 style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-                icon: const Icon(LucideIcons.brushCleaning),
+                icon: const Icon(LucideIcons.trash),
                 label: Text(l.configPage_clearData),
                 onPressed: () => _confirmClear(context),
               ),

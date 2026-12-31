@@ -91,7 +91,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
-          icon: const Icon(LucideIcons.brushCleaning),
+          icon: const Icon(LucideIcons.trash),
           label: Text(l.timeSpan_clear),
           onPressed: spans.isEmpty ? null : () => _confirmClear(context, vm),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),

@@ -751,7 +751,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               segments: [
                 ButtonSegment(value: ReviewView.list, icon: const Icon(LucideIcons.list, size: 20), tooltip: l.review_viewList),
                 ButtonSegment(value: ReviewView.grid, icon: const Icon(LucideIcons.layoutGrid, size: 20), tooltip: l.review_viewGrid),
-                ButtonSegment(value: ReviewView.byClass, icon: const Icon(LucideIcons.boxes, size: 20), tooltip: l.review_viewByClass),
+                ButtonSegment(value: ReviewView.byClass, icon: const Icon(LucideIcons.tags, size: 20), tooltip: l.review_viewByClass),
               ],
               selected: {_view},
               onSelectionChanged: (s) => _setView(s.first),
@@ -797,7 +797,7 @@ class _ReviewMoreMenu extends ConsumerWidget {
         _ReviewAction.importPredictions => importPredictions(context, ref, project),
       },
       itemBuilder: (_) => [
-        item(_ReviewAction.activity, LucideIcons.chartSpline, l.activity_title),
+        item(_ReviewAction.activity, LucideIcons.history, l.activity_title),
         if (canAutoLabel(project)) item(_ReviewAction.autoLabel, LucideIcons.sparkles, l.ai_autoLabel),
         if (canImportPredictions(project)) item(_ReviewAction.importPredictions, LucideIcons.inbox, l.predict_import),
       ],

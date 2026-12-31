@@ -30,7 +30,7 @@ class AiActionCard extends StatelessWidget {
     final (icon, title) = switch (a.kind) {
       AiActionKind.approve => (LucideIcons.badgeCheck, l.askAi_actApprove(n)),
       AiActionKind.needsFix => (LucideIcons.flag, l.askAi_actNeedsFix(n)),
-      AiActionKind.clearMark => (LucideIcons.delete, l.askAi_actClear(n)),
+      AiActionKind.clearMark => (LucideIcons.eraser, l.askAi_actClear(n)),
       AiActionKind.openItem => (LucideIcons.externalLink, l.askAi_actOpen(a.itemNames.isEmpty ? '' : a.itemNames.first)),
       AiActionKind.autoLabel => (LucideIcons.sparkles, l.askAi_actAutoLabel),
       AiActionKind.requestFeature => (LucideIcons.lightbulb, l.askAi_actRequest),

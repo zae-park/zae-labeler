@@ -246,7 +246,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
             Align(
               alignment: Alignment.centerLeft,
               child: TextButton.icon(
-                icon: const Icon(LucideIcons.keyRound, size: 18),
+                icon: const Icon(LucideIcons.trash2, size: 18),
                 label: Text(l.ai_forgetKey),
                 onPressed: () async {
                   await ref.read(autoLabelSettingsProvider.notifier).forgetKey();

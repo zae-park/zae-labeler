@@ -20,7 +20,7 @@ extension LabelingModeIcon on LabelingMode {
     LabelingMode.multiClassSegmentation => LucideIcons.palette,
     LabelingMode.boundingBox => LucideIcons.scan,
     LabelingMode.polygon => LucideIcons.pentagon,
-    LabelingMode.keypoint => LucideIcons.chartScatter,
+    LabelingMode.keypoint => LucideIcons.waypoints,
     LabelingMode.textSpan => LucideIcons.type,
     LabelingMode.timeSeriesSpan => LucideIcons.chartSpline,
   };

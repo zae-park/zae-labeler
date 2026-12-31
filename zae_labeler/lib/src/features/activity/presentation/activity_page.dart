@@ -215,7 +215,7 @@ class ActivitySummaryCard extends ConsumerWidget {
           child: TextButton.icon(
             key: const Key('open-activity'),
             onPressed: () => openActivityPage(context, project.id),
-            icon: const Icon(LucideIcons.chartSpline, size: 18),
+            icon: const Icon(LucideIcons.history, size: 18),
             label: Text(l.activity_open),
           ),
         ),

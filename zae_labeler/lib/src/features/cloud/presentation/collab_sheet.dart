@@ -178,7 +178,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
         children: [
           _Point(icon: LucideIcons.usersRound, text: l.collab_introTogether),
           _Point(icon: LucideIcons.merge, text: l.collab_introMerge),
-          _Point(icon: LucideIcons.folderKey, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
+          _Point(icon: LucideIcons.folderSync, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           const SizedBox(height: 16),
           FilledButton.icon(
             key: const Key('collab-start'),
@@ -308,12 +308,12 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
             _Point(icon: LucideIcons.contact, text: l.collab_assignOn),
           ],
           const Divider(height: 24),
-          _Point(icon: LucideIcons.folderKey, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
+          _Point(icon: LucideIcons.folderSync, text: ref.watch(collabDataEnabledProvider) ? l.collab_introData : l.collab_introDataSoon),
           Align(
             alignment: Alignment.centerLeft,
             child: OutlinedButton.icon(
               key: const Key('collab-setup-open'),
-              icon: const Icon(LucideIcons.cloudCog),
+              icon: const Icon(LucideIcons.cloudSync),
               label: Text(l.collabSetup_open),
               onPressed: () {
                 final nav = Navigator.of(context);

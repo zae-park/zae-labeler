@@ -174,7 +174,7 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
               child: FilledButton.icon(
                 key: const Key('submit-confirm'),
                 onPressed: _busy || _picked.isEmpty ? null : _submit,
-                icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.sendToBack),
+                icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.sendHorizontal),
                 label: Text(l.submit_button(_picked.length)),
               ),
             ),
@@ -207,10 +207,10 @@ class SubmitButton extends ConsumerWidget {
     final labeled = label?.isLabeled ?? false;
     final scheme = Theme.of(context).colorScheme;
     final (icon, color, tip) = submitted
-        ? (LucideIcons.sendToBack, context.tones.success, l.submit_submitted)
+        ? (LucideIcons.sendHorizontal, context.tones.success, l.submit_submitted)
         : changed
-        ? (LucideIcons.sendToBack, context.tones.caution, l.submit_resubmit)
-        : (LucideIcons.sendToBack, scheme.onSurfaceVariant, l.submit_action);
+        ? (LucideIcons.sendHorizontal, context.tones.caution, l.submit_resubmit)
+        : (LucideIcons.sendHorizontal, scheme.onSurfaceVariant, l.submit_action);
     return PopupMenuButton<String>(
       key: const Key('submit-button'),
       tooltip: tip,

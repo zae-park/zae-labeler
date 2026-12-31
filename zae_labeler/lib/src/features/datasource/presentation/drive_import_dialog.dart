@@ -263,7 +263,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
     return AppDialog(
       title: Row(
         children: [
-          Icon(LucideIcons.hardDriveUpload, color: scheme.primary),
+          Icon(LucideIcons.hardDriveDownload, color: scheme.primary),
           const SizedBox(width: 10),
           Expanded(child: Text(l.drive_title)),
         ],
@@ -283,7 +283,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
                   key: const ValueKey('drive-pick'),
                   icon: _busy
                       ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                      : const Icon(LucideIcons.hardDriveUpload),
+                      : const Icon(LucideIcons.hardDriveDownload),
                   label: Text(_steps[DriveStep.pick]!.state == CheckState.waiting ? l.drive_pick : l.drive_pickAgain),
                   onPressed: _ready && !_busy ? () => _pick() : null,
                 ),

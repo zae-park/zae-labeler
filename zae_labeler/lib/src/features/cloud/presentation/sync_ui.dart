@@ -97,7 +97,7 @@ class SyncSettingsSection extends ConsumerWidget {
       children: [
         SwitchListTile(
           key: const ValueKey('sync-switch'),
-          secondary: const Icon(LucideIcons.cloudCog),
+          secondary: const Icon(LucideIcons.cloudSync),
           title: Text(l.sync_title),
           subtitle: Text(l.sync_desc),
           isThreeLine: true,

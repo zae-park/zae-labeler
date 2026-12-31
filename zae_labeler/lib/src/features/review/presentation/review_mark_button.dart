@@ -26,7 +26,7 @@ class ReviewMarkIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    if (changed) return Icon(LucideIcons.refreshCcwDot, size: size, color: context.tones.caution);
+    if (changed) return Icon(LucideIcons.penLine, size: size, color: context.tones.caution);
     return switch (mark?.status) {
       ReviewStatus.approved => Icon(LucideIcons.badgeCheck, size: size, color: context.tones.success),
       ReviewStatus.needsFix => Icon(LucideIcons.flag, size: size, color: scheme.error),

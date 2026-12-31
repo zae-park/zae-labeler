@@ -99,7 +99,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
-      trailing: DangerTextButton(icon: LucideIcons.layers, label: l.segmentation_clear, onPressed: () => _confirmClear(context, vm)),
+      trailing: DangerTextButton(icon: LucideIcons.eraser, label: l.segmentation_clear, onPressed: () => _confirmClear(context, vm)),
     );
 
     Widget slider(String label, String value, Widget slider) => Column(

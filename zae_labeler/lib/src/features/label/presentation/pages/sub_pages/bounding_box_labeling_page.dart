@@ -156,7 +156,7 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
             trailing: IconButton(
               key: const Key('bbox-clear'),
               tooltip: l.bbox_clear,
-              icon: Icon(LucideIcons.brushCleaning, color: boxes.isEmpty ? null : Theme.of(context).colorScheme.error),
+              icon: Icon(LucideIcons.trash, color: boxes.isEmpty ? null : Theme.of(context).colorScheme.error),
               onPressed: boxes.isEmpty ? null : () => _confirmClear(context, vm),
             ),
           );

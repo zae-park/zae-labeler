@@ -110,7 +110,7 @@ class ReviewItemTile extends ConsumerWidget {
               key: ValueKey('review-submitted-${item.id}'),
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(LucideIcons.sendToBack, size: 14, color: theme.colorScheme.primary),
+                Icon(LucideIcons.sendHorizontal, size: 14, color: theme.colorScheme.primary),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
@@ -129,7 +129,7 @@ class ReviewItemTile extends ConsumerWidget {
               key: ValueKey('review-changed-${item.id}'),
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(LucideIcons.refreshCcwDot, size: 14, color: context.tones.caution),
+                Icon(LucideIcons.penLine, size: 14, color: context.tones.caution),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
@@ -234,7 +234,7 @@ class ReviewItemTile extends ConsumerWidget {
       dismissThresholds: const {DismissDirection.startToEnd: 0.3, DismissDirection.endToStart: 0.3},
       background: bg(
         Alignment.centerLeft,
-        approved ? LucideIcons.listX : LucideIcons.badgeCheck,
+        approved ? LucideIcons.circleX : LucideIcons.badgeCheck,
         approved ? l.review_clear : l.review_approve,
         context.tones.success,
       ),

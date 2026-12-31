@@ -240,7 +240,7 @@ class ProjectTile extends ConsumerWidget {
                           message: l.projectTile_submittedTip,
                           child: ActionChip(
                             key: const Key('project-submitted-chip'),
-                            avatar: Icon(LucideIcons.sendToBack, size: 18, color: theme.colorScheme.primary),
+                            avatar: Icon(LucideIcons.sendHorizontal, size: 18, color: theme.colorScheme.primary),
                             label: Text(l.projectTile_submitted(waiting)),
                             onPressed: () => _openReviewPage(context, ref),
                           ),
@@ -291,7 +291,7 @@ class ProjectTile extends ConsumerWidget {
                       IconButton(
                         key: const Key('project-review'),
                         tooltip: l.review_title,
-                        icon: const Icon(LucideIcons.activity),
+                        icon: const Icon(LucideIcons.clipboardCheck),
                         onPressed: () => _openReviewPage(context, ref),
                       )
                     else
@@ -299,7 +299,7 @@ class ProjectTile extends ConsumerWidget {
                         key: const Key('project-review'),
                         style: TextButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 8)),
                         onPressed: () => _openReviewPage(context, ref),
-                        icon: const Icon(LucideIcons.activity, size: 18),
+                        icon: const Icon(LucideIcons.clipboardCheck, size: 18),
                         label: Text(l.review_reviewFilter),
                       ),
                     Builder(
@@ -378,7 +378,7 @@ class ProjectTile extends ConsumerWidget {
       [
         _ActionEntry(_TileAction.edit, LucideIcons.pencil, l.projectTile_edit),
         _ActionEntry(_TileAction.collab, signedIn ? LucideIcons.users : LucideIcons.lock, l.collab_menu, subtitle: signedIn ? null : l.collab_signInRequired),
-        _ActionEntry(_TileAction.activity, LucideIcons.chartSpline, l.activity_title),
+        _ActionEntry(_TileAction.activity, LucideIcons.history, l.activity_title),
         _ActionEntry(_TileAction.askAi, LucideIcons.messagesSquare, l.askAi_title),
         _ActionEntry(_TileAction.files, LucideIcons.folderArchive, l.projectTile_files, children: files),
       ],

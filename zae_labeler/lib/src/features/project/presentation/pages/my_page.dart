@@ -180,7 +180,7 @@ class _WorkCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _CardTitle(LucideIcons.activity, l.myPage_work),
+            _CardTitle(LucideIcons.chartColumn, l.myPage_work),
             switch (work) {
               AsyncData(value: final w) when w.isEmpty => Text(l.myPage_noWork, key: const Key('my-page-no-work'), style: theme.textTheme.bodyMedium),
               AsyncData(value: final w) => Column(

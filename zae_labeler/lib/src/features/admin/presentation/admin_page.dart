@@ -124,7 +124,7 @@ class _Summary extends ConsumerWidget {
       _Stat(key: const Key('admin-stat-requests'), icon: LucideIcons.megaphone, label: l.admin_requests, value: n(requests.whenData((r) => r.length))),
       _Stat(
         key: const Key('admin-stat-shared'),
-        icon: LucideIcons.gitFork,
+        icon: LucideIcons.share2,
         label: l.admin_shared,
         value: n(stats.whenData((s) => s?.sharedProjects)),
         sub: s == null ? null : l.admin_sharedActive(s.sharedActive7d),

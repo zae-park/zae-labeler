@@ -115,7 +115,7 @@ Future<void> confirmClearDevice(BuildContext context, WidgetRef ref) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (c) => AppDialog(
-      iconData: LucideIcons.brushCleaning,
+      iconData: LucideIcons.trash,
       tone: DialogTone.danger,
       title: Text(l.clearDevice_title),
       content: Text(l.clearDevice_confirm),

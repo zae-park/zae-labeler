@@ -6,7 +6,6 @@
 import 'package:flutter/widgets.dart';
 
 abstract final class LucideIcons {
-  static const IconData activity = IconData(57400, fontFamily: 'Lucide');
   static const IconData arrowLeft = IconData(57416, fontFamily: 'Lucide');
   static const IconData arrowLeftRight = IconData(57930, fontFamily: 'Lucide');
   static const IconData arrowRight = IconData(57417, fontFamily: 'Lucide');
@@ -17,14 +16,12 @@ abstract final class LucideIcons {
   static const IconData bellRing = IconData(57892, fontFamily: 'Lucide');
   static const IconData bookOpen = IconData(57439, fontFamily: 'Lucide');
   static const IconData bot = IconData(57787, fontFamily: 'Lucide');
-  static const IconData boxes = IconData(58064, fontFamily: 'Lucide');
   static const IconData braces = IconData(58218, fontFamily: 'Lucide');
   static const IconData brush = IconData(57811, fontFamily: 'Lucide');
-  static const IconData brushCleaning = IconData(58982, fontFamily: 'Lucide');
   static const IconData calendarDays = IconData(58041, fontFamily: 'Lucide');
+  static const IconData chartColumn = IconData(58019, fontFamily: 'Lucide');
   static const IconData chartLine = IconData(58021, fontFamily: 'Lucide');
   static const IconData chartNoAxesCombined = IconData(58892, fontFamily: 'Lucide');
-  static const IconData chartScatter = IconData(58506, fontFamily: 'Lucide');
   static const IconData chartSpline = IconData(58893, fontFamily: 'Lucide');
   static const IconData check = IconData(57452, fontFamily: 'Lucide');
   static const IconData checkCheck = IconData(58254, fontFamily: 'Lucide');
@@ -40,14 +37,15 @@ abstract final class LucideIcons {
   static const IconData circlePlay = IconData(57472, fontFamily: 'Lucide');
   static const IconData circlePlus = IconData(57473, fontFamily: 'Lucide');
   static const IconData circleQuestionMark = IconData(57474, fontFamily: 'Lucide');
+  static const IconData circleX = IconData(57476, fontFamily: 'Lucide');
   static const IconData clipboardCheck = IconData(57881, fontFamily: 'Lucide');
   static const IconData clipboardClock = IconData(59016, fontFamily: 'Lucide');
   static const IconData clipboardPaste = IconData(58344, fontFamily: 'Lucide');
   static const IconData cloud = IconData(57480, fontFamily: 'Lucide');
   static const IconData cloudCheck = IconData(58990, fontFamily: 'Lucide');
-  static const IconData cloudCog = IconData(58122, fontFamily: 'Lucide');
   static const IconData cloudDownload = IconData(57481, fontFamily: 'Lucide');
   static const IconData cloudOff = IconData(57485, fontFamily: 'Lucide');
+  static const IconData cloudSync = IconData(59107, fontFamily: 'Lucide');
   static const IconData cloudUpload = IconData(57489, fontFamily: 'Lucide');
   static const IconData code = IconData(57491, fontFamily: 'Lucide');
   static const IconData contact = IconData(57500, fontFamily: 'Lucide');
@@ -73,18 +71,19 @@ abstract final class LucideIcons {
   static const IconData focus = IconData(58014, fontFamily: 'Lucide');
   static const IconData folder = IconData(57559, fontFamily: 'Lucide');
   static const IconData folderArchive = IconData(58157, fontFamily: 'Lucide');
-  static const IconData folderKey = IconData(58165, fontFamily: 'Lucide');
+  static const IconData folderInput = IconData(58164, fontFamily: 'Lucide');
   static const IconData folderOpen = IconData(57927, fontFamily: 'Lucide');
+  static const IconData folderSync = IconData(58569, fontFamily: 'Lucide');
   static const IconData folderX = IconData(58174, fontFamily: 'Lucide');
   static const IconData folders = IconData(58175, fontFamily: 'Lucide');
   static const IconData funnelX = IconData(58293, fontFamily: 'Lucide');
   static const IconData gauge = IconData(57791, fontFamily: 'Lucide');
   static const IconData gavel = IconData(57568, fontFamily: 'Lucide');
-  static const IconData gitFork = IconData(57997, fontFamily: 'Lucide');
   static const IconData globe = IconData(57576, fontFamily: 'Lucide');
   static const IconData graduationCap = IconData(57908, fontFamily: 'Lucide');
   static const IconData gripVertical = IconData(57579, fontFamily: 'Lucide');
   static const IconData hand = IconData(57815, fontFamily: 'Lucide');
+  static const IconData hardDriveDownload = IconData(58597, fontFamily: 'Lucide');
   static const IconData hardDriveUpload = IconData(58598, fontFamily: 'Lucide');
   static const IconData history = IconData(57845, fontFamily: 'Lucide');
   static const IconData hourglass = IconData(58006, fontFamily: 'Lucide');
@@ -97,7 +96,6 @@ abstract final class LucideIcons {
   static const IconData keyRound = IconData(58531, fontFamily: 'Lucide');
   static const IconData keyboard = IconData(57988, fontFamily: 'Lucide');
   static const IconData languages = IconData(57598, fontFamily: 'Lucide');
-  static const IconData layers = IconData(58665, fontFamily: 'Lucide');
   static const IconData layoutDashboard = IconData(57793, fontFamily: 'Lucide');
   static const IconData layoutGrid = IconData(57599, fontFamily: 'Lucide');
   static const IconData lightbulb = IconData(57794, fontFamily: 'Lucide');
@@ -125,6 +123,7 @@ abstract final class LucideIcons {
   static const IconData palette = IconData(57821, fontFamily: 'Lucide');
   static const IconData paperclip = IconData(57645, fontFamily: 'Lucide');
   static const IconData partyPopper = IconData(58179, fontFamily: 'Lucide');
+  static const IconData penLine = IconData(57648, fontFamily: 'Lucide');
   static const IconData pencil = IconData(57849, fontFamily: 'Lucide');
   static const IconData pentagon = IconData(58667, fontFamily: 'Lucide');
   static const IconData play = IconData(57660, fontFamily: 'Lucide');
@@ -132,7 +131,6 @@ abstract final class LucideIcons {
   static const IconData plus = IconData(57661, fontFamily: 'Lucide');
   static const IconData pointer = IconData(57832, fontFamily: 'Lucide');
   static const IconData redo2 = IconData(58016, fontFamily: 'Lucide');
-  static const IconData refreshCcwDot = IconData(58546, fontFamily: 'Lucide');
   static const IconData refreshCw = IconData(57669, fontFamily: 'Lucide');
   static const IconData reply = IconData(57898, fontFamily: 'Lucide');
   static const IconData rotateCcw = IconData(57672, fontFamily: 'Lucide');
@@ -140,11 +138,12 @@ abstract final class LucideIcons {
   static const IconData scan = IconData(57943, fontFamily: 'Lucide');
   static const IconData search = IconData(57681, fontFamily: 'Lucide');
   static const IconData send = IconData(57682, fontFamily: 'Lucide');
-  static const IconData sendToBack = IconData(58611, fontFamily: 'Lucide');
+  static const IconData sendHorizontal = IconData(58610, fontFamily: 'Lucide');
   static const IconData server = IconData(57683, fontFamily: 'Lucide');
   static const IconData settings = IconData(57684, fontFamily: 'Lucide');
   static const IconData shapes = IconData(58547, fontFamily: 'Lucide');
   static const IconData share = IconData(57685, fontFamily: 'Lucide');
+  static const IconData share2 = IconData(57686, fontFamily: 'Lucide');
   static const IconData shieldCheck = IconData(57855, fontFamily: 'Lucide');
   static const IconData shieldPlus = IconData(58649, fontFamily: 'Lucide');
   static const IconData shieldUser = IconData(58951, fontFamily: 'Lucide');
@@ -158,11 +157,13 @@ abstract final class LucideIcons {
   static const IconData sunMoon = IconData(58034, fontFamily: 'Lucide');
   static const IconData table = IconData(57725, fontFamily: 'Lucide');
   static const IconData tag = IconData(57727, fontFamily: 'Lucide');
+  static const IconData tags = IconData(58204, fontFamily: 'Lucide');
   static const IconData terminal = IconData(57729, fontFamily: 'Lucide');
   static const IconData text = IconData(57733, fontFamily: 'Lucide');
   static const IconData timer = IconData(57824, fontFamily: 'Lucide');
   static const IconData toggleLeft = IconData(57739, fontFamily: 'Lucide');
   static const IconData toggleRight = IconData(57740, fontFamily: 'Lucide');
+  static const IconData trash = IconData(57741, fontFamily: 'Lucide');
   static const IconData trash2 = IconData(57742, fontFamily: 'Lucide');
   static const IconData triangleAlert = IconData(57747, fontFamily: 'Lucide');
   static const IconData type = IconData(57752, fontFamily: 'Lucide');
@@ -175,6 +176,7 @@ abstract final class LucideIcons {
   static const IconData users = IconData(57764, fontFamily: 'Lucide');
   static const IconData usersRound = IconData(58478, fontFamily: 'Lucide');
   static const IconData wandSparkles = IconData(58199, fontFamily: 'Lucide');
+  static const IconData waypoints = IconData(58690, fontFamily: 'Lucide');
   static const IconData wrench = IconData(57777, fontFamily: 'Lucide');
   static const IconData x = IconData(57778, fontFamily: 'Lucide');
   static const IconData zoomIn = IconData(57782, fontFamily: 'Lucide');

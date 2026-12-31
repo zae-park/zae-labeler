@@ -371,7 +371,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
                 const SizedBox(height: 8),
                 OutlinedButton.icon(
                   key: const ValueKey('bucket-link-folder'),
-                  icon: const Icon(LucideIcons.folderKey),
+                  icon: const Icon(LucideIcons.folderInput),
                   label: Text(l.bucket_fix_folder),
                   onPressed: () => Navigator.pop(context, const BucketConnectResult(linkFolder: true)),
                 ),
@@ -557,7 +557,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
           padding: const EdgeInsets.only(bottom: 6),
           child: OutlinedButton.icon(
             key: const ValueKey('fix-folder'),
-            icon: const Icon(LucideIcons.folderKey),
+            icon: const Icon(LucideIcons.folderInput),
             label: Text(l.bucket_fix_folder),
             onPressed: () => Navigator.pop(context, const BucketConnectResult(linkFolder: true)),
           ),

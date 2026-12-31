@@ -113,7 +113,7 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
               (LucideIcons.tag, l.splash_featClassify),
               (LucideIcons.scan, l.splash_featBox),
               (LucideIcons.pentagon, l.splash_featPolygon),
-              (LucideIcons.chartScatter, l.splash_featKeypoint),
+              (LucideIcons.waypoints, l.splash_featKeypoint),
               (LucideIcons.brush, l.splash_featSeg),
               (LucideIcons.chartLine, l.splash_featTimeseries),
               (LucideIcons.users, l.splash_featCollab),

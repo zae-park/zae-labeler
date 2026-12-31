@@ -23,7 +23,7 @@ Widget? _markBadge(BuildContext context, ReviewItem item, {double size = 16}) {
     ReviewStatus.approved => (LucideIcons.badgeCheck, context.tones.success),
     ReviewStatus.needsFix => (LucideIcons.flag, theme.colorScheme.error),
     ReviewStatus.aiSuggested => (LucideIcons.bot, theme.colorScheme.tertiary),
-    _ => item.changedSinceApproval ? (LucideIcons.refreshCcwDot, context.tones.caution) : (null, null),
+    _ => item.changedSinceApproval ? (LucideIcons.penLine, context.tones.caution) : (null, null),
   };
   if (icon == null) return null;
   return Container(

@@ -146,11 +146,7 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
         IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
         IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
-      trailing: DangerTextButton(
-        icon: LucideIcons.brushCleaning,
-        label: l.polygon_clear,
-        onPressed: polygons.isEmpty ? null : () => _confirmClear(context, vm),
-      ),
+      trailing: DangerTextButton(icon: LucideIcons.trash, label: l.polygon_clear, onPressed: polygons.isEmpty ? null : () => _confirmClear(context, vm)),
     );
     final hint = PanelHint([l.polygon_hint, canvasInputHint(context)], center: !wide);
 
