@@ -939,7 +939,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get review_approve => 'Aprobar';
 
   @override
-  String get review_markNeedsFix => 'Por corregir…';
+  String get review_markNeedsFix => 'Por corregir';
 
   @override
   String get review_clear => 'Quitar marca';
@@ -4850,25 +4850,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get local_fitOk => 'Funciona en este dispositivo';
+  String get local_fitOk => 'Debería funcionar aquí';
 
   @override
-  String get local_fitHard => 'Difícil de usar';
+  String get local_fitHard => 'Probablemente muy pesado aquí';
 
   @override
-  String get local_whyNoSpace => 'Sin espacio suficiente';
+  String get local_whyNoSpace => 'Falta espacio';
 
   @override
-  String get local_whyLowSpace => 'Espacio justo';
+  String get local_whyLowSpace => 'Poco espacio';
 
   @override
   String get local_whyLowMemory => 'Puede faltar memoria';
 
   @override
-  String get local_whyPhone => 'Pesado para un teléfono · prueba el ligero';
+  String get local_whyPhone => 'Puede pesar en un móvil';
 
   @override
-  String get local_whySlowCpu => 'Puede ir lento en CPU';
+  String get local_whySlowCpu => 'Puede ir lento sin GPU';
 
   @override
   String get local_test => 'Probar';
@@ -5118,4 +5118,41 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get projectTile_submittedTip =>
       'Etiquetas enviadas a revisión que nadie ha aprobado aún';
+
+  @override
+  String get common_save => 'Guardar';
+
+  @override
+  String get review_noteTitle => 'Nota de corrección';
+
+  @override
+  String get review_noteDelete => 'Borrar nota';
+
+  @override
+  String get review_reasonClass => 'Clase incorrecta';
+
+  @override
+  String get review_reasonBounds => 'Bordes imprecisos';
+
+  @override
+  String get review_reasonMissing => 'Falta una marca';
+
+  @override
+  String get review_reasonExtra => 'Marca de más';
+
+  @override
+  String get review_reasonUnclear => 'Difícil de decidir';
+
+  @override
+  String get review_notePeek => 'Nota';
+
+  @override
+  String get local_fitNote =>
+      'Estimación según lo que el navegador informa (memoria, espacio). Para asegurarte, usa Probar.';
+
+  @override
+  String get review_addNote => 'Añadir nota';
+
+  @override
+  String get review_editNote => 'Editar nota';
 }

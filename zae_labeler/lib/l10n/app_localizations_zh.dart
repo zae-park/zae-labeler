@@ -886,7 +886,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_approve => '确认';
 
   @override
-  String get review_markNeedsFix => '需修改…';
+  String get review_markNeedsFix => '需修改';
 
   @override
   String get review_clear => '清除标记';
@@ -4533,10 +4533,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get local_fitOk => '可在本设备运行';
+  String get local_fitOk => '此设备应可运行';
 
   @override
-  String get local_fitHard => '难以运行';
+  String get local_fitHard => '此设备可能带不动';
 
   @override
   String get local_whyNoSpace => '存储空间不足';
@@ -4548,10 +4548,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get local_whyLowMemory => '内存可能不足';
 
   @override
-  String get local_whyPhone => '对手机较重 · 建议轻量模型';
+  String get local_whyPhone => '对手机可能偏重';
 
   @override
-  String get local_whySlowCpu => 'CPU 上可能较慢';
+  String get local_whySlowCpu => '无GPU时可能较慢';
 
   @override
   String get local_test => '试运行';
@@ -4790,4 +4790,40 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get projectTile_submittedTip => '已提交审核但尚未确认的标注';
+
+  @override
+  String get common_save => '保存';
+
+  @override
+  String get review_noteTitle => '修改备注';
+
+  @override
+  String get review_noteDelete => '删除备注';
+
+  @override
+  String get review_reasonClass => '类别错误';
+
+  @override
+  String get review_reasonBounds => '边界不准';
+
+  @override
+  String get review_reasonMissing => '有遗漏';
+
+  @override
+  String get review_reasonExtra => '多余标注';
+
+  @override
+  String get review_reasonUnclear => '难以判断';
+
+  @override
+  String get review_notePeek => '备注';
+
+  @override
+  String get local_fitNote => '根据浏览器提供的设备信息(内存、存储)估算。要确认请点“试运行”。';
+
+  @override
+  String get review_addNote => '添加备注';
+
+  @override
+  String get review_editNote => '编辑备注';
 }

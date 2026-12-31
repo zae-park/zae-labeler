@@ -417,7 +417,7 @@
     "review_noteHint": "What needs fixing? (optional)",
     "review_approved": "Approved",
     "review_approve": "Approve",
-    "review_markNeedsFix": "Needs fix…",
+    "review_markNeedsFix": "Needs fix",
     "review_clear": "Clear mark",
     "review_markTooltip": "Review mark",
     "review_unreviewed": "Unreviewed",
@@ -2782,13 +2782,13 @@
     "local_deviceGpu": "GPU {name}",
     "local_deviceMemory": "{gb} GB memory",
     "local_deviceFree": "{size} free",
-    "local_fitOk": "Runs on this device",
-    "local_fitHard": "Hard to run",
+    "local_fitOk": "Should run on this device",
+    "local_fitHard": "Likely too heavy here",
     "local_whyNoSpace": "Not enough storage",
     "local_whyLowSpace": "Storage is tight",
-    "local_whyLowMemory": "May run out of memory",
-    "local_whyPhone": "Heavy for a phone · try the lighter one",
-    "local_whySlowCpu": "May be slow on the CPU",
+    "local_whyLowMemory": "Memory may run short",
+    "local_whyPhone": "May be heavy for a phone",
+    "local_whySlowCpu": "May be slow without a GPU",
     "local_test": "Test run",
     "local_testRunning": "Running a test…",
     "local_testOk": "Test passed · {sec}s · {device}",
@@ -3008,5 +3008,17 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "common_save": "Save",
+    "review_noteTitle": "Note for the fix",
+    "review_noteDelete": "Delete note",
+    "review_reasonClass": "Wrong class",
+    "review_reasonBounds": "Loose edges",
+    "review_reasonMissing": "Missing mark",
+    "review_reasonExtra": "Extra mark",
+    "review_reasonUnclear": "Hard to tell",
+    "review_notePeek": "Note",
+    "local_fitNote": "An estimate from what the browser reports about this device (memory, storage). To be sure, use Test.",
+    "review_addNote": "Add note",
+    "review_editNote": "Edit note"
 }

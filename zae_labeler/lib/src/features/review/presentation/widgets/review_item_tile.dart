@@ -10,9 +10,8 @@ import '../../../label/label.dart';
 import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/project/project_model.dart';
-import '../../../project/project.dart';
 import '../../domain/project_stats.dart';
-import '../review_mark_button.dart' show showNeedsFixNoteDialog;
+import '../review_mark_button.dart' show editNeedsFixNote;
 import '../../../cloud/cloud.dart';
 
 /// 썸네일·미리보기로 보여 줄 데이터(이미지 항목만). 교차 분류처럼 짝을 이룬 항목은 null.
@@ -55,7 +54,6 @@ class ReviewItemTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
-    final notifier = ref.read(projectListProvider.notifier);
     final theme = Theme.of(context);
     final colors = StatusColors.of(context);
     final mark = item.mark;
@@ -199,12 +197,10 @@ class ReviewItemTile extends ConsumerWidget {
           ),
           if (mark?.status == ReviewStatus.needsFix)
             IconButton(
-              tooltip: l.review_note,
+              key: ValueKey('review-note-${item.id}'),
+              tooltip: mark!.note.isEmpty ? l.review_addNote : l.review_editNote,
               icon: const Icon(Icons.edit_note_rounded),
-              onPressed: () async {
-                final note = await showNeedsFixNoteDialog(context, initial: mark!.note);
-                if (note != null) await notifier.setReviewMark(project.id, item.id, ReviewMark(ReviewStatus.needsFix, note));
-              },
+              onPressed: () => editNeedsFixNote(context, ref, project.id, item.id, itemName: item.name),
             ),
         ],
       ),

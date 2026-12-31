@@ -930,7 +930,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get review_approve => 'Approve';
 
   @override
-  String get review_markNeedsFix => 'Needs fix…';
+  String get review_markNeedsFix => 'Needs fix';
 
   @override
   String get review_clear => 'Clear mark';
@@ -4801,10 +4801,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get local_fitOk => 'Runs on this device';
+  String get local_fitOk => 'Should run on this device';
 
   @override
-  String get local_fitHard => 'Hard to run';
+  String get local_fitHard => 'Likely too heavy here';
 
   @override
   String get local_whyNoSpace => 'Not enough storage';
@@ -4813,13 +4813,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get local_whyLowSpace => 'Storage is tight';
 
   @override
-  String get local_whyLowMemory => 'May run out of memory';
+  String get local_whyLowMemory => 'Memory may run short';
 
   @override
-  String get local_whyPhone => 'Heavy for a phone · try the lighter one';
+  String get local_whyPhone => 'May be heavy for a phone';
 
   @override
-  String get local_whySlowCpu => 'May be slow on the CPU';
+  String get local_whySlowCpu => 'May be slow without a GPU';
 
   @override
   String get local_test => 'Test run';
@@ -5068,4 +5068,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get projectTile_submittedTip =>
       'Labels sent for review that no one has approved yet';
+
+  @override
+  String get common_save => 'Save';
+
+  @override
+  String get review_noteTitle => 'Note for the fix';
+
+  @override
+  String get review_noteDelete => 'Delete note';
+
+  @override
+  String get review_reasonClass => 'Wrong class';
+
+  @override
+  String get review_reasonBounds => 'Loose edges';
+
+  @override
+  String get review_reasonMissing => 'Missing mark';
+
+  @override
+  String get review_reasonExtra => 'Extra mark';
+
+  @override
+  String get review_reasonUnclear => 'Hard to tell';
+
+  @override
+  String get review_notePeek => 'Note';
+
+  @override
+  String get local_fitNote =>
+      'An estimate from what the browser reports about this device (memory, storage). To be sure, use Test.';
+
+  @override
+  String get review_addNote => 'Add note';
+
+  @override
+  String get review_editNote => 'Edit note';
 }

@@ -897,7 +897,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_approve => '確認';
 
   @override
-  String get review_markNeedsFix => '要修正…';
+  String get review_markNeedsFix => '要修正';
 
   @override
   String get review_clear => 'マークを外す';
@@ -4629,25 +4629,25 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get local_fitOk => 'この端末で使えます';
+  String get local_fitOk => 'この端末で動きそう';
 
   @override
-  String get local_fitHard => '使うのは難しい';
+  String get local_fitHard => 'この端末には重そう';
 
   @override
-  String get local_whyNoSpace => '容量不足';
+  String get local_whyNoSpace => '空き容量不足';
 
   @override
-  String get local_whyLowSpace => '容量に余裕なし';
+  String get local_whyLowSpace => '空き容量わずか';
 
   @override
-  String get local_whyLowMemory => 'メモリ不足のおそれ';
+  String get local_whyLowMemory => 'メモリが足りないかも';
 
   @override
-  String get local_whyPhone => 'スマホには重い · 軽いモデル推奨';
+  String get local_whyPhone => 'スマホには重いかも';
 
   @override
-  String get local_whySlowCpu => 'CPU では遅いかも';
+  String get local_whySlowCpu => 'GPUなしでは遅いかも';
 
   @override
   String get local_test => 'テスト実行';
@@ -4887,4 +4887,41 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectTile_submittedTip => 'レビューに提出され、まだ確認されていないラベル';
+
+  @override
+  String get common_save => '保存';
+
+  @override
+  String get review_noteTitle => '修正メモ';
+
+  @override
+  String get review_noteDelete => 'メモを削除';
+
+  @override
+  String get review_reasonClass => 'クラスが違う';
+
+  @override
+  String get review_reasonBounds => '境界が不正確';
+
+  @override
+  String get review_reasonMissing => '付け漏れあり';
+
+  @override
+  String get review_reasonExtra => '不要な印';
+
+  @override
+  String get review_reasonUnclear => '判断が難しい';
+
+  @override
+  String get review_notePeek => 'メモ';
+
+  @override
+  String get local_fitNote =>
+      'ブラウザが知らせる端末情報(メモリ・空き容量)からの目安です。確かめるにはテスト実行を押してください。';
+
+  @override
+  String get review_addNote => 'メモを追加';
+
+  @override
+  String get review_editNote => 'メモを編集';
 }

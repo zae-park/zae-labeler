@@ -931,7 +931,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get review_approve => 'स्वीकृत करें';
 
   @override
-  String get review_markNeedsFix => 'सुधार चाहिए…';
+  String get review_markNeedsFix => 'सुधार चाहिए';
 
   @override
   String get review_clear => 'निशान हटाएँ';
@@ -4806,25 +4806,25 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get local_fitOk => 'इस डिवाइस पर चलेगा';
+  String get local_fitOk => 'इस डिवाइस पर चलना चाहिए';
 
   @override
-  String get local_fitHard => 'चलाना मुश्किल';
+  String get local_fitHard => 'यहाँ भारी पड़ सकता है';
 
   @override
-  String get local_whyNoSpace => 'स्टोरेज कम है';
+  String get local_whyNoSpace => 'जगह कम है';
 
   @override
-  String get local_whyLowSpace => 'स्टोरेज तंग है';
+  String get local_whyLowSpace => 'जगह कम पड़ सकती है';
 
   @override
   String get local_whyLowMemory => 'मेमोरी कम पड़ सकती है';
 
   @override
-  String get local_whyPhone => 'फ़ोन के लिए भारी · हल्का मॉडल आज़माएँ';
+  String get local_whyPhone => 'फ़ोन के लिए भारी हो सकता है';
 
   @override
-  String get local_whySlowCpu => 'CPU पर धीमा हो सकता है';
+  String get local_whySlowCpu => 'GPU के बिना धीमा हो सकता है';
 
   @override
   String get local_test => 'टेस्ट रन';
@@ -5073,4 +5073,41 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get projectTile_submittedTip =>
       'समीक्षा के लिए भेजे गए लेबल जिन्हें अभी किसी ने स्वीकृत नहीं किया';
+
+  @override
+  String get common_save => 'सहेजें';
+
+  @override
+  String get review_noteTitle => 'सुधार नोट';
+
+  @override
+  String get review_noteDelete => 'नोट हटाएँ';
+
+  @override
+  String get review_reasonClass => 'गलत क्लास';
+
+  @override
+  String get review_reasonBounds => 'किनारे सही नहीं';
+
+  @override
+  String get review_reasonMissing => 'निशान छूटा';
+
+  @override
+  String get review_reasonExtra => 'फालतू निशान';
+
+  @override
+  String get review_reasonUnclear => 'तय करना कठिन';
+
+  @override
+  String get review_notePeek => 'नोट';
+
+  @override
+  String get local_fitNote =>
+      'ब्राउज़र से मिली डिवाइस जानकारी (मेमोरी, जगह) पर आधारित अनुमान। पक्का जानने के लिए टेस्ट चलाएँ।';
+
+  @override
+  String get review_addNote => 'नोट जोड़ें';
+
+  @override
+  String get review_editNote => 'नोट बदलें';
 }

@@ -503,16 +503,20 @@ class _FitLine extends StatelessWidget {
           LocalCheckReason.slowOnCpu => l.local_whySlowCpu,
         },
     ];
-    return Row(
-      key: ValueKey('local-fit-$modelId-${check.fit.name}'),
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(icon, size: 16, color: color),
-        const SizedBox(width: 6),
-        Expanded(
-          child: Text([?label, ...why].join(' · '), style: theme.textTheme.bodySmall?.copyWith(color: color)),
-        ),
-      ],
+    // 받기 전 어림이라는 것을 알 수 있게 길게 누르거나 올리면 설명을 보여 줍니다.
+    return Tooltip(
+      message: l.local_fitNote,
+      child: Row(
+        key: ValueKey('local-fit-$modelId-${check.fit.name}'),
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(icon, size: 16, color: color),
+          const SizedBox(width: 6),
+          Expanded(
+            child: Text([?label, ...why].join(' · '), style: theme.textTheme.bodySmall?.copyWith(color: color)),
+          ),
+        ],
+      ),
     );
   }
 }
