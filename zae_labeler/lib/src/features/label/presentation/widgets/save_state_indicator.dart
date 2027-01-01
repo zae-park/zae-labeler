@@ -19,6 +19,20 @@ class SaveStateIndicator extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final muted = theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    // 좁은 화면: 저장 중·저장됨은 아이콘만(제목이 잘리지 않게). 실패는 눌러서 다시 시도해야 하므로 글자까지.
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    if (compact && (state == SaveState.saving || state == SaveState.saved)) {
+      final saving = state == SaveState.saving;
+      return Tooltip(
+        message: saving ? l.labeling_saving : l.labeling_saved,
+        child: Semantics(
+          label: saving ? l.labeling_saving : l.labeling_saved,
+          child: saving
+              ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+              : Icon(LucideIcons.cloudCheck, size: 18, color: theme.colorScheme.onSurfaceVariant),
+        ),
+      );
+    }
     return switch (state) {
       SaveState.idle => const SizedBox.shrink(),
       SaveState.saving => Row(

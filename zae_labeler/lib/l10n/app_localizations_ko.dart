@@ -2691,13 +2691,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get taxo_classes_binary => '있다/없다';
 
   @override
-  String get taxo_classes_exclusive_hint => '라벨마다 클래스를 하나만 고릅니다.';
+  String get taxo_classes_exclusive_hint => '항목마다 클래스를 하나만 골라요.';
 
   @override
-  String get taxo_classes_multiLabel_hint => '라벨마다 클래스를 여러 개 고를 수 있습니다.';
+  String get taxo_classes_multiLabel_hint => '항목마다 클래스를 여러 개 고를 수 있어요.';
 
   @override
-  String get taxo_classes_binary_hint => '클래스 하나가 있는 곳만 표시(binary).';
+  String get taxo_classes_binary_hint => '클래스 하나가 있는 곳만 표시해요.';
 
   @override
   String get taxo_fixed_attrs => '표시마다 클래스 하나, 태그는 여러 개 붙일 수 있어요.';
