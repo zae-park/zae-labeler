@@ -1443,5 +1443,6 @@
     "ai_checkHint": "在未用作示例的人工标签上运行 AI 并进行比较，结果不会保存。",
     "ai_checkRunning": "正在与人工标签比较",
     "ai_checkResult": "{total} 条人工标签中有 {agreed} 条一致。",
-    "ai_checkFailed": "有 {count} 条无法检查。"
+    "ai_checkFailed": "有 {count} 条无法检查。",
+    "ai_examplesThreshold": "先在人工标注的 {count} 项上运行模型，为每个类别调整保留框所需的分数阈值。"
 }

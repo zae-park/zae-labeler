@@ -1443,5 +1443,6 @@
     "ai_checkHint": "Ejecuta la IA sobre etiquetas que no se usan como ejemplos y compara. No se guarda nada.",
     "ai_checkRunning": "Comparando con etiquetas humanas",
     "ai_checkResult": "Coincidió con {agreed} de {total} etiquetas humanas.",
-    "ai_checkFailed": "{count} no se pudieron comprobar."
+    "ai_checkFailed": "{count} no se pudieron comprobar.",
+    "ai_examplesThreshold": "Ejecuta el modelo en {count} elementos etiquetados por personas y ajusta, para cada clase, la puntuación mínima para conservar una caja."
 }

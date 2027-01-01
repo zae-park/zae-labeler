@@ -1461,5 +1461,6 @@
     "ai_checkHint": "예시로 쓰지 않은 사람 라벨에 AI를 돌려 비교합니다. 결과는 저장하지 않습니다.",
     "ai_checkRunning": "사람 라벨과 비교하는 중",
     "ai_checkResult": "사람 라벨 {total}개 중 {agreed}개가 같았습니다.",
-    "ai_checkFailed": "{count}개는 확인하지 못했습니다."
+    "ai_checkFailed": "{count}개는 확인하지 못했습니다.",
+    "ai_examplesThreshold": "사람이 라벨을 붙인 항목 {count}개에 모델을 먼저 돌려서, 클래스마다 상자를 남길 기준 점수를 맞춥니다."
 }

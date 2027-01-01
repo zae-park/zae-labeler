@@ -2901,6 +2901,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String ai_checkResult(int agreed, int total) => keepWords(_i.ai_checkResult(agreed, total));
   @override
   String ai_checkFailed(int count) => keepWords(_i.ai_checkFailed(count));
+  @override
+  String ai_examplesThreshold(int count) => keepWords(_i.ai_examplesThreshold(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

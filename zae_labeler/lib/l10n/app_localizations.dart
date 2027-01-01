@@ -8773,6 +8773,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} could not be checked.'**
   String ai_checkFailed(int count);
+
+  /// No description provided for @ai_examplesThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs the model on {count} items people labeled and sets, for each class, how confident it must be before a box is kept.'**
+  String ai_examplesThreshold(int count);
 }
 
 class _AppLocalizationsDelegate

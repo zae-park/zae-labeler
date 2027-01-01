@@ -23,7 +23,8 @@ abstract class LocalModelEngine {
   Future<LocalEmbedding> embed(OpenModel model, Uint8List image, List<String> labels);
 
   /// [labels]가 있으면 그 이름으로 찾고(zero-shot), 없으면 모델이 아는 물체를 찾습니다.
-  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels});
+  /// [threshold]를 주면 모델 기본값 대신 그 점수 이상을 모두 돌려줍니다(기준 점수 맞추기에 씀).
+  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels, double? threshold});
 
   /// 이미지([rgba], [width]×[height])에서 [points]((x, y, 포함 여부), 0~1)가 가리키는 물체 영역을
   /// [gridSize]×[gridSize] 마스크(0/1)로. 같은 [imageKey]면 이미지 분석(무거운 부분)을 다시 하지 않습니다.

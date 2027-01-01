@@ -4990,4 +4990,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String ai_checkFailed(int count) {
     return '有 $count 条无法检查。';
   }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return '先在人工标注的 $count 项上运行模型，为每个类别调整保留框所需的分数阈值。';
+  }
 }

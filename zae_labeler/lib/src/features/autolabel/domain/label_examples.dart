@@ -10,6 +10,7 @@ import '../../../core/codec/label_codec.dart';
 import '../../../core/logic/label_validator.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
+import 'open_models.dart';
 
 /// 예시 하나: 항목 id와 사람이 붙인 답(밖으로 보이는 형식, 좌표는 0~1).
 class LabelExample {
@@ -190,4 +191,63 @@ bool _matchRects(List<_Rect> ai, List<_Rect> human) {
     free.remove(best);
   }
   return true;
+}
+
+/// 기기 안 상자 찾기 모델의 클래스별 기준 점수를 사람이 그린 상자에 맞춥니다.
+/// [samples]: 예시 항목마다 (낮은 기준으로 찾은 상자들, 사람 답). 클래스마다 후보 점수를 하나씩 기준으로 놓고
+/// 사람 상자와 같은 클래스끼리 IoU 0.5 이상으로 짝지어 F1(맞게 찾은 것과 빠뜨린 것, 잘못 찾은 것의 균형)이
+/// 가장 높은 점수를 고릅니다. 점수가 같으면 모델 기본값([fallback])에 가까운 쪽. 사람 상자가 없거나
+/// 하나도 맞히지 못한 클래스는 기본값을 씁니다.
+Map<String, double> calibrateThresholds(Project project, List<(List<LocalBox> found, Map<String, dynamic> human)> samples, double fallback) {
+  final out = <String, double>{};
+  for (final c in project.classes) {
+    final per = [
+      for (final (found, human) in samples)
+        (
+          [
+            for (final b in found)
+              if (projectClassOf(project, b.label) == c) (b.score, (c, b.xmin, b.ymin, b.xmax, b.ymax)),
+          ]..sort((x, y) => y.$1.compareTo(x.$1)),
+          [
+            for (final r in _rects(human['boxes'], _boxRect))
+              if (r.$1 == c) r,
+          ],
+        ),
+    ];
+    if (per.every((s) => s.$2.isEmpty)) continue;
+    final candidates = {fallback, for (final s in per) ...s.$1.map((d) => d.$1)}.toList()..sort();
+    var best = fallback, bestF1 = -1.0;
+    for (final t in candidates) {
+      var tp = 0, fp = 0, fn = 0;
+      for (final (found, human) in per) {
+        final free = [...human];
+        for (final (score, r) in found) {
+          if (score < t) break;
+          _Rect? hit;
+          var bestIou = 0.5;
+          for (final h in free) {
+            final v = _iou(r, h);
+            if (v >= bestIou) {
+              bestIou = v;
+              hit = h;
+            }
+          }
+          if (hit == null) {
+            fp++;
+          } else {
+            tp++;
+            free.remove(hit);
+          }
+        }
+        fn += free.length;
+      }
+      final f1 = tp == 0 ? 0.0 : 2 * tp / (2 * tp + fp + fn);
+      if (f1 > bestF1 + 1e-9 || ((f1 - bestF1).abs() <= 1e-9 && (t - fallback).abs() < (best - fallback).abs())) {
+        bestF1 = f1;
+        best = t;
+      }
+    }
+    if (bestF1 > 0) out[c] = best;
+  }
+  return out;
 }

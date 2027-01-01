@@ -245,6 +245,59 @@ void main() {
     });
   });
 
+  group('기기 안 상자 찾기: 기준 점수 맞추기', () {
+    Map<String, dynamic> human(List<(String, double)> boxes) => {
+      'boxes': [
+        for (final (c, x) in boxes) {'class': c, 'x': x, 'y': 0.1, 'w': 0.2, 'h': 0.2},
+      ],
+    };
+    LocalBox found(String c, double score, double x) => LocalBox(c, score, x, 0.1, x + 0.2, 0.3);
+
+    test('클래스마다 사람 상자와 가장 잘 맞는 점수: 잘못 찾은 것은 거르고, 기본값보다 낮아도 맞힌 것은 살림', () {
+      final p = _project(LabelingMode.boundingBox, classes: const ['cat', 'dog', 'bird']);
+      final t = calibrateThresholds(p, [
+        ([found('cat', 0.3, 0.1), found('cat', 0.2, 0.6), found('Dog', 0.08, 0.4)], human([('cat', 0.1), ('dog', 0.4)])),
+        ([found('cat', 0.35, 0.5), found('bird', 0.5, 0.1)], human([('cat', 0.5)])),
+      ], 0.1);
+      expect(t['cat'], 0.3, reason: '0.2짜리는 사람 상자가 없는 곳');
+      expect(t['dog'], 0.08, reason: '기본값 0.1보다 낮지만 사람 상자와 맞음(이름은 대소문자 무시)');
+      expect(t.containsKey('bird'), isFalse, reason: '사람 상자가 없는 클래스는 기본값');
+    });
+
+    test('예시로 낮은 기준에서 찾은 상자로 맞추고, 묻기 함수는 맞춘 점수로 거름', () async {
+      final model = openModels.firstWhere((m) => m.task == OpenModelTask.zeroShotDetect);
+      final p = _project(LabelingMode.boundingBox);
+      final engine = FakeLocalModelEngine()
+        ..boxesFor = (img) =>
+            img.first == 1 ? [found('cat', 0.05, 0.1), found('cat', 0.04, 0.6)] : [found('cat', 0.06, 0.1), found('cat', 0.045, 0.6), found('cat', 0.03, 0.3)];
+      final thresholds = await calibrateBoxThresholds(
+        engine,
+        model,
+        p,
+        [
+          LabelExample('d0', human([('cat', 0.1)])),
+        ],
+        (id) async => [
+          _img(id, bytes: [1]),
+        ],
+      );
+      expect(engine.lastThreshold, calibrationFloor(model), reason: '기본값보다 낮은 점수까지 후보로 받음');
+      expect(thresholds, {'cat': 0.05});
+
+      final ask = localModelAsk(engine, model, p, thresholds: thresholds);
+      final out = await ask([
+        _img('x', bytes: [2]),
+      ]);
+      expect((out['boxes'] as List).map((b) => b['x']), [0.1], reason: '0.06만 남고 0.045, 0.03은 버림');
+      expect(engine.lastThreshold, 0.05);
+      // 맞추지 않으면 기준 점수를 엔진(모델 기본값)에 맡김
+      await localModelAsk(engine, model, p)([
+        _img('x', bytes: [2]),
+      ]);
+      expect(engine.lastThreshold, isNull);
+    });
+  });
+
   test('사람 라벨과 먼저 맞춰 보기: 같은 수, 실패는 따로 세고, 저장하지 않음', () async {
     final p = _project(LabelingMode.singleClassification);
     final humans = [_cls('d0', 'cat'), _cls('d1', 'dog'), _cls('d2', 'cat')];

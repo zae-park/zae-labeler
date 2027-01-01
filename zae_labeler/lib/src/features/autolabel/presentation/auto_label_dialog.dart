@@ -76,6 +76,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   bool _useExamples = true;
   Future<List<ClaudeExample>>? _claudeExamples;
   Future<Map<String, List<double>>>? _prototypes;
+  Future<Map<String, double>>? _thresholds;
   bool _busy = false;
   bool _checking = false;
   ExampleCheckResult? _check;
@@ -110,10 +111,18 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   }
 
   /// 이 실행 방식이 예시를 쓸 수 있는지: Claude는 지원하는 모든 종류, 기기 안 모델은 분류(CLIP)만.
-  bool get _examplesSupported => widget.localModel == null || widget.localModel!.task == OpenModelTask.zeroShotClassify;
+  /// 상자 찾기 모델은 사람이 그린 상자로 클래스별 기준 점수를 맞춥니다.
+  bool get _examplesSupported => widget.localModel == null || widget.localModel!.task == OpenModelTask.zeroShotClassify || _localDetect;
+
+  bool get _localDetect =>
+      widget.project.mode == LabelingMode.boundingBox &&
+      (widget.localModel?.task == OpenModelTask.zeroShotDetect || widget.localModel?.task == OpenModelTask.cocoDetect);
 
   /// 기기 안 분류 모델은 모든 클래스에 기준점이 있어야 예시를 씁니다.
-  bool get _examplesEnough => _examples.isNotEmpty && (widget.localModel == null || coversAllClasses(widget.project, _examples));
+  /// 상자 찾기는 상자가 하나라도 그려진 예시가 있어야 합니다.
+  bool get _examplesEnough =>
+      _examples.isNotEmpty &&
+      (widget.localModel == null || (_localDetect ? _examples.any((e) => answerClasses(e.answer).isNotEmpty) : coversAllClasses(widget.project, _examples)));
 
   bool get _examplesActive => _examplesSupported && _examplesEnough && _useExamples;
 
@@ -131,6 +140,10 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     if (widget.localModel case final m?) {
       if (!await ref.read(localModelsProvider.notifier).download(m)) return null;
       final engine = ref.read(localModelEngineProvider);
+      if (_localDetect) {
+        final thresholds = _examplesActive ? await (_thresholds ??= calibrateBoxThresholds(engine, m, project, _examples, _load)) : const <String, double>{};
+        return localModelAsk(engine, m, project, thresholds: thresholds);
+      }
       final protos = _examplesActive ? await (_prototypes ??= buildClassPrototypes(engine, m, project, _examples, _load)) : const <String, List<double>>{};
       return localModelAsk(engine, m, project, prototypes: protos);
     }
@@ -422,7 +435,11 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     } else if (!_examplesEnough) {
       detail = l.ai_examplesNeedAll;
     } else {
-      detail = local ? l.ai_examplesLocal(_examples.length) : l.ai_examplesOn(_examples.length);
+      detail = !local
+          ? l.ai_examplesOn(_examples.length)
+          : _localDetect
+          ? l.ai_examplesThreshold(_examples.length)
+          : l.ai_examplesLocal(_examples.length);
     }
     final check = _check;
     return Container(
