@@ -5242,4 +5242,47 @@ class AppLocalizationsHi extends AppLocalizations {
   String data_showFiles(int count) {
     return 'फ़ाइलें दिखाएँ ($count)';
   }
+
+  @override
+  String get ai_examplesTitle => 'इंसानों के लेबल से सीखें';
+
+  @override
+  String ai_examplesOn(int count) {
+    return 'लोगों के बनाए $count लेबल उदाहरण के रूप में साथ भेजता है, ताकि AI इस प्रोजेक्ट के नियम माने। हर अनुरोध बड़ा होता है, पर दूसरे आइटम से उदाहरण कैश हो जाते हैं और खर्च घटता है।';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return 'लोगों के बनाए $count लेबल से सीखता है कि इस प्रोजेक्ट में हर क्लास कैसी दिखती है।';
+  }
+
+  @override
+  String get ai_examplesNone =>
+      'अभी तक लोगों के बनाए या मंज़ूर किए लेबल नहीं हैं। कुछ आइटम लेबल करने के बाद AI उन्हें उदाहरण के रूप में इस्तेमाल करेगा।';
+
+  @override
+  String get ai_examplesNeedAll =>
+      'इस मॉडल के साथ उदाहरण इस्तेमाल करने के लिए हर क्लास का कम से कम एक आइटम लेबल करें।';
+
+  @override
+  String ai_checkButton(int count) {
+    return 'पहले $count इंसानी लेबल पर आज़माएँ';
+  }
+
+  @override
+  String get ai_checkHint =>
+      'जो लेबल उदाहरण में नहीं हैं उन पर AI चलाकर तुलना करता है। कुछ भी सेव नहीं होता।';
+
+  @override
+  String get ai_checkRunning => 'इंसानी लेबल से तुलना हो रही है';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return '$total इंसानी लेबल में से $agreed मेल खाए।';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count की जाँच नहीं हो सकी।';
+  }
 }

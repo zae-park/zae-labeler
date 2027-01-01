@@ -3121,5 +3121,53 @@
                 "type": "int"
             }
         }
+    },
+    "ai_examplesTitle": "Learn from human labels",
+    "ai_examplesOn": "Sends {count} labels people made as examples, so the AI follows this project's conventions. This makes each request larger; the examples are cached after the first item.",
+    "@ai_examplesOn": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_examplesLocal": "Uses {count} labels people made to learn what each class looks like in this project.",
+    "@ai_examplesLocal": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_examplesNone": "No labels made or approved by people yet. After you label a few items, the AI can use them as examples.",
+    "ai_examplesNeedAll": "Label at least one item of every class to use examples with this model.",
+    "ai_checkButton": "Try on {count} human labels first",
+    "@ai_checkButton": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_checkHint": "Runs the AI on labels that are not used as examples and compares. Nothing is saved.",
+    "ai_checkRunning": "Comparing with human labels",
+    "ai_checkResult": "Matched {agreed} of {total} human labels.",
+    "@ai_checkResult": {
+        "placeholders": {
+            "agreed": {
+                "type": "int"
+            },
+            "total": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_checkFailed": "{count} could not be checked.",
+    "@ai_checkFailed": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

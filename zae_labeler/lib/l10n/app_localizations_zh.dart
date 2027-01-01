@@ -4950,4 +4950,44 @@ class AppLocalizationsZh extends AppLocalizations {
   String data_showFiles(int count) {
     return '显示文件列表 ($count)';
   }
+
+  @override
+  String get ai_examplesTitle => '参考人工标注';
+
+  @override
+  String ai_examplesOn(int count) {
+    return '将人工标注的 $count 条标签作为示例一起发送，让 AI 遵循本项目的标准。请求会变大，但从第二项开始示例部分会被缓存，费用随之降低。';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return '用人工标注的 $count 条标签，为本项目中每个类别建立外观基准。';
+  }
+
+  @override
+  String get ai_examplesNone => '还没有人工标注或已确认的标签。标注几项之后，AI 就能把它们当作示例参考。';
+
+  @override
+  String get ai_examplesNeedAll => '要让此模型使用示例，每个类别至少需要一条人工标签。';
+
+  @override
+  String ai_checkButton(int count) {
+    return '先用 $count 条人工标签试一试';
+  }
+
+  @override
+  String get ai_checkHint => '在未用作示例的人工标签上运行 AI 并进行比较，结果不会保存。';
+
+  @override
+  String get ai_checkRunning => '正在与人工标签比较';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return '$total 条人工标签中有 $agreed 条一致。';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '有 $count 条无法检查。';
+  }
 }

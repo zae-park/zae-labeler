@@ -8713,6 +8713,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show files ({count})'**
   String data_showFiles(int count);
+
+  /// No description provided for @ai_examplesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from human labels'**
+  String get ai_examplesTitle;
+
+  /// No description provided for @ai_examplesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends {count} labels people made as examples, so the AI follows this project\'s conventions. This makes each request larger; the examples are cached after the first item.'**
+  String ai_examplesOn(int count);
+
+  /// No description provided for @ai_examplesLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses {count} labels people made to learn what each class looks like in this project.'**
+  String ai_examplesLocal(int count);
+
+  /// No description provided for @ai_examplesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No labels made or approved by people yet. After you label a few items, the AI can use them as examples.'**
+  String get ai_examplesNone;
+
+  /// No description provided for @ai_examplesNeedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Label at least one item of every class to use examples with this model.'**
+  String get ai_examplesNeedAll;
+
+  /// No description provided for @ai_checkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Try on {count} human labels first'**
+  String ai_checkButton(int count);
+
+  /// No description provided for @ai_checkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs the AI on labels that are not used as examples and compares. Nothing is saved.'**
+  String get ai_checkHint;
+
+  /// No description provided for @ai_checkRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing with human labels'**
+  String get ai_checkRunning;
+
+  /// No description provided for @ai_checkResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched {agreed} of {total} human labels.'**
+  String ai_checkResult(int agreed, int total);
+
+  /// No description provided for @ai_checkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} could not be checked.'**
+  String ai_checkFailed(int count);
 }
 
 class _AppLocalizationsDelegate

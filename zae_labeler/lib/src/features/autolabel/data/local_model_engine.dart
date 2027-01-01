@@ -19,6 +19,9 @@ abstract class LocalModelEngine {
 
   Future<List<LocalScore>> classify(OpenModel model, Uint8List image, List<String> labels);
 
+  /// 분류 모델로 이미지와 [labels](클래스 이름)의 특징 벡터를 구합니다(예시 기준점에 씀).
+  Future<LocalEmbedding> embed(OpenModel model, Uint8List image, List<String> labels);
+
   /// [labels]가 있으면 그 이름으로 찾고(zero-shot), 없으면 모델이 아는 물체를 찾습니다.
   Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels});
 

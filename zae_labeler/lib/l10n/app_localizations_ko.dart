@@ -5027,4 +5027,45 @@ class AppLocalizationsKo extends AppLocalizations {
   String data_showFiles(int count) {
     return '파일 목록 보기 ($count)';
   }
+
+  @override
+  String get ai_examplesTitle => '사람 라벨 참고';
+
+  @override
+  String ai_examplesOn(int count) {
+    return '사람이 붙인 라벨 $count개를 예시로 함께 보내서 이 프로젝트의 기준을 따르게 합니다. 요청이 커지지만, 두 번째 항목부터는 예시 부분이 캐시되어 비용이 줄어듭니다.';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return '사람이 붙인 라벨 $count개로 이 프로젝트에서 클래스마다 어떤 모습인지 기준을 잡습니다.';
+  }
+
+  @override
+  String get ai_examplesNone =>
+      '아직 사람이 붙이거나 확인한 라벨이 없습니다. 몇 개 붙이고 나면 예시로 참고합니다.';
+
+  @override
+  String get ai_examplesNeedAll => '이 모델이 예시를 쓰려면 클래스마다 사람 라벨이 하나 이상 있어야 합니다.';
+
+  @override
+  String ai_checkButton(int count) {
+    return '사람 라벨 $count개로 먼저 맞춰 보기';
+  }
+
+  @override
+  String get ai_checkHint => '예시로 쓰지 않은 사람 라벨에 AI를 돌려 비교합니다. 결과는 저장하지 않습니다.';
+
+  @override
+  String get ai_checkRunning => '사람 라벨과 비교하는 중';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return '사람 라벨 $total개 중 $agreed개가 같았습니다.';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count개는 확인하지 못했습니다.';
+  }
 }

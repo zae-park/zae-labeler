@@ -1433,5 +1433,15 @@
     "class_renamedLabels": "ラベル {count} 件の名前も変更しました。",
     "class_deleteTitle": "クラス「{name}」を削除しますか?",
     "class_deleteInUse": "このクラスを使ったラベルが {count} 件あります。削除してもラベルは残りますが、クラス一覧にない名前になります。名前だけ変えるなら、削除せずに名前を変更してください。",
-    "data_showFiles": "ファイル一覧を表示 ({count})"
+    "data_showFiles": "ファイル一覧を表示 ({count})",
+    "ai_examplesTitle": "人のラベルを参考にする",
+    "ai_examplesOn": "人が付けたラベル {count} 件を例として一緒に送り、このプロジェクトの基準に合わせます。リクエストは大きくなりますが、2 件目からは例の部分がキャッシュされて費用が下がります。",
+    "ai_examplesLocal": "人が付けたラベル {count} 件から、このプロジェクトで各クラスがどう見えるかの基準を作ります。",
+    "ai_examplesNone": "人が付けた、または確認したラベルがまだありません。いくつか付けると例として参考にします。",
+    "ai_examplesNeedAll": "このモデルで例を使うには、クラスごとに人のラベルが 1 件以上必要です。",
+    "ai_checkButton": "人のラベル {count} 件で先に試す",
+    "ai_checkHint": "例に使っていない人のラベルで AI を動かして比べます。結果は保存しません。",
+    "ai_checkRunning": "人のラベルと比べています",
+    "ai_checkResult": "人のラベル {total} 件中 {agreed} 件が一致しました。",
+    "ai_checkFailed": "{count} 件は確認できませんでした。"
 }

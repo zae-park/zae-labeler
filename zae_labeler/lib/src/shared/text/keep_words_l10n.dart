@@ -2428,6 +2428,16 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String class_rename = keepWords(_i.class_rename);
   @override
+  late final String ai_examplesTitle = keepWords(_i.ai_examplesTitle);
+  @override
+  late final String ai_examplesNone = keepWords(_i.ai_examplesNone);
+  @override
+  late final String ai_examplesNeedAll = keepWords(_i.ai_examplesNeedAll);
+  @override
+  late final String ai_checkHint = keepWords(_i.ai_checkHint);
+  @override
+  late final String ai_checkRunning = keepWords(_i.ai_checkRunning);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2881,6 +2891,16 @@ class KeepWordsLocalizations extends AppLocalizations {
   String class_deleteInUse(int count) => keepWords(_i.class_deleteInUse(count));
   @override
   String data_showFiles(int count) => keepWords(_i.data_showFiles(count));
+  @override
+  String ai_examplesOn(int count) => keepWords(_i.ai_examplesOn(count));
+  @override
+  String ai_examplesLocal(int count) => keepWords(_i.ai_examplesLocal(count));
+  @override
+  String ai_checkButton(int count) => keepWords(_i.ai_checkButton(count));
+  @override
+  String ai_checkResult(int agreed, int total) => keepWords(_i.ai_checkResult(agreed, total));
+  @override
+  String ai_checkFailed(int count) => keepWords(_i.ai_checkFailed(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

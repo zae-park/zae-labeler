@@ -16,6 +16,7 @@ extension type _Module._(JSObject _) implements JSObject {
   external JSPromise<JSAny?> load(JSString task, JSString repo, JSFunction? onProgress);
   external JSPromise<JSAny?> remove(JSString repo);
   external JSPromise<JSString> classify(JSString task, JSString repo, JSUint8Array image, JSArray<JSString> labels);
+  external JSPromise<JSString> embed(JSString task, JSString repo, JSUint8Array image, JSArray<JSString> labels);
   external JSPromise<JSUint8Array> segment(JSString repo, JSUint8Array rgba, JSNumber width, JSNumber height, JSString key, JSString points, JSNumber n);
   external JSPromise<JSBoolean> gpuAvailable();
   external JSPromise<JSAny?> setGpu(JSBoolean on);
@@ -62,6 +63,15 @@ class _WebEngine implements LocalModelEngine {
     final m = await _mod();
     final raw = await m.classify(model.task.pipeline.toJS, model.repo.toJS, image.toJS, [for (final l in labels) l.toJS].toJS).toDart;
     return [for (final o in jsonDecode(raw.toDart) as List) LocalScore(o['label'] as String, (o['score'] as num).toDouble())];
+  }
+
+  @override
+  Future<LocalEmbedding> embed(OpenModel model, Uint8List image, List<String> labels) async {
+    final m = await _mod();
+    final raw = await m.embed(model.task.pipeline.toJS, model.repo.toJS, image.toJS, [for (final l in labels) l.toJS].toJS).toDart;
+    final o = jsonDecode(raw.toDart) as Map<String, dynamic>;
+    List<double> vec(Object? v) => [for (final x in v as List) (x as num).toDouble()];
+    return LocalEmbedding(vec(o['image']), [for (final t in o['text'] as List) vec(t)]);
   }
 
   @override

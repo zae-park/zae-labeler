@@ -5236,4 +5236,47 @@ class AppLocalizationsEn extends AppLocalizations {
   String data_showFiles(int count) {
     return 'Show files ($count)';
   }
+
+  @override
+  String get ai_examplesTitle => 'Learn from human labels';
+
+  @override
+  String ai_examplesOn(int count) {
+    return 'Sends $count labels people made as examples, so the AI follows this project\'s conventions. This makes each request larger; the examples are cached after the first item.';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return 'Uses $count labels people made to learn what each class looks like in this project.';
+  }
+
+  @override
+  String get ai_examplesNone =>
+      'No labels made or approved by people yet. After you label a few items, the AI can use them as examples.';
+
+  @override
+  String get ai_examplesNeedAll =>
+      'Label at least one item of every class to use examples with this model.';
+
+  @override
+  String ai_checkButton(int count) {
+    return 'Try on $count human labels first';
+  }
+
+  @override
+  String get ai_checkHint =>
+      'Runs the AI on labels that are not used as examples and compares. Nothing is saved.';
+
+  @override
+  String get ai_checkRunning => 'Comparing with human labels';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return 'Matched $agreed of $total human labels.';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count could not be checked.';
+  }
 }
