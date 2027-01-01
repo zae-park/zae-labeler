@@ -4958,4 +4958,70 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectList_orOwnData => 'または自分のデータで始める';
+
+  @override
+  String get data_pickFolder => 'フォルダを選ぶ';
+
+  @override
+  String get data_pickFiles => 'ファイルを選ぶ';
+
+  @override
+  String get data_moreSources => 'ほかの場所から';
+
+  @override
+  String get data_dropTitle => 'フォルダやファイルをここにドロップ';
+
+  @override
+  String get data_addTitle => 'ラベル付けするデータを追加';
+
+  @override
+  String get data_sourceBodyFolder =>
+      'フォルダはコピーせずその場で読み込みます。選んだファイルはこのブラウザに保存します。ZIPも使えます。';
+
+  @override
+  String get data_sourceBodyFiles => '選んだファイルはこのブラウザに保存します。ZIPも使えます。';
+
+  @override
+  String get data_dropMore => '追加するには、この画面のどこにでもドロップしてください。';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return 'フォルダ名からクラス候補を$count件見つけました。';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return 'ファイル名からクラス候補を$count件見つけました。';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return '名前から見つけたクラスを$count件設定しました。次のステップで変更できます。';
+  }
+
+  @override
+  String get data_useAsClasses => 'クラスにする';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return 'データ$count件と、フォルダ名から見つけたクラス$classes件を追加しました。確認して「作成」を押してください。名前とラベルの種類はステップ1で変更できます。';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return 'データを$count件追加しました。付けるクラス（名札）を決めて「作成」を押してください。';
+  }
+
+  @override
+  String get projectList_quickFolder => 'フォルダからすぐ始める';
+
+  @override
+  String get projectList_quickFiles => 'ファイルからすぐ始める';
+
+  @override
+  String get projectList_quickHint =>
+      'フォルダ名がプロジェクト名に、サブフォルダ名がクラスになります。この画面にフォルダをドロップしても始められます。';
+
+  @override
+  String get projectList_dropToStart => 'ドロップすると新しいプロジェクトを始めます';
 }

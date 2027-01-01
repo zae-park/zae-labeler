@@ -4938,4 +4938,70 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get projectList_orOwnData => '또는 내 데이터로 시작';
+
+  @override
+  String get data_pickFolder => '폴더 고르기';
+
+  @override
+  String get data_pickFiles => '파일 고르기';
+
+  @override
+  String get data_moreSources => '다른 곳에서';
+
+  @override
+  String get data_dropTitle => '폴더나 파일을 여기로 끌어다 놓으세요';
+
+  @override
+  String get data_addTitle => '라벨링할 데이터를 넣으세요';
+
+  @override
+  String get data_sourceBodyFolder =>
+      '폴더는 복사하지 않고 그 자리에서 읽어요. 고른 파일은 이 브라우저에 보관해요. ZIP도 돼요.';
+
+  @override
+  String get data_sourceBodyFiles => '고른 파일은 이 브라우저에 보관해요. ZIP도 돼요.';
+
+  @override
+  String get data_dropMore => '더 넣으려면 이 화면 아무 데나 끌어다 놓으세요.';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return '폴더 이름에서 클래스 후보 $count개를 찾았어요.';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return '파일 이름에서 클래스 후보 $count개를 찾았어요.';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return '이름에서 찾은 클래스 $count개를 넣었어요. 다음 단계에서 고칠 수 있어요.';
+  }
+
+  @override
+  String get data_useAsClasses => '클래스로 넣기';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return '데이터 $count개와 폴더 이름에서 찾은 클래스 $classes개를 넣었어요. 확인하고 만들기를 누르세요. 이름과 라벨링 종류는 1단계에서 바꿀 수 있어요.';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return '데이터 $count개를 넣었어요. 붙일 클래스(이름표)를 정하고 만들기를 누르세요.';
+  }
+
+  @override
+  String get projectList_quickFolder => '폴더로 바로 시작';
+
+  @override
+  String get projectList_quickFiles => '파일로 바로 시작';
+
+  @override
+  String get projectList_quickHint =>
+      '폴더 이름이 프로젝트 이름, 하위 폴더 이름이 클래스가 돼요. 이 화면에 폴더를 끌어다 놓아도 돼요.';
+
+  @override
+  String get projectList_dropToStart => '놓으면 새 프로젝트로 시작해요';
 }

@@ -14,6 +14,8 @@ import '../configuration/basics_section.dart';
 import '../configuration/classes_section.dart';
 import '../configuration/data_section.dart';
 import '../../application/project_editor_provider.dart';
+import '../../domain/class_suggest.dart' show suggestClasses;
+import '../quick_start.dart';
 
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
 
@@ -33,7 +35,10 @@ export '../configuration/data_section.dart' show AcceptedFormats, IncompatibleDa
 class ConfigureProjectPage extends ConsumerStatefulWidget {
   final Project? project;
 
-  const ConfigureProjectPage({super.key, required this.project});
+  /// 폴더 하나로 바로 시작: 새 프로젝트에 미리 넣을 데이터. 넣은 뒤 마지막(클래스) 단계로 바로 갑니다.
+  final QuickStartSeed? seed;
+
+  const ConfigureProjectPage({super.key, required this.project, this.seed});
 
   @override
   ConsumerState<ConfigureProjectPage> createState() => _ConfigureProjectPageState();
@@ -42,7 +47,44 @@ class ConfigureProjectPage extends ConsumerStatefulWidget {
 class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
   int _step = 0;
 
+  /// 바로 시작으로 넣은 데이터 수와 채운 클래스 수(안내용). 바로 시작이 아니면 null.
+  ({int added, int classes})? _quick;
+
   ProjectEditorNotifier get _editor => ref.read(projectEditorProvider(widget.project).notifier);
+
+  @override
+  void initState() {
+    super.initState();
+    final seed = widget.seed;
+    if (seed != null && widget.project == null) {
+      _step = 1;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _applySeed(seed));
+    }
+  }
+
+  /// 미리 고른 데이터를 넣고, 하위 폴더·파일 이름에서 찾은 클래스를 채운 뒤 마지막 단계로 갑니다.
+  /// 넣을 수 있는 파일이 없으면 데이터 단계에 남아 다른 방법을 고르게 합니다.
+  Future<void> _applySeed(QuickStartSeed seed) async {
+    final editor = _editor;
+    final added = switch (seed) {
+      FolderSeed(:final folder) => await editor.addLinkedFolder(folder),
+      FilesSeed(:final files) => await editor.addPickedFiles(files),
+      DropSeed(:final items) => await editor.addDropped(items),
+    };
+    if (!mounted) return;
+    if (added <= 0) {
+      GlobalAlertManager.show(context, context.l10n.data_added(0), type: AlertType.info);
+      return;
+    }
+    final state = ref.read(projectEditorProvider(widget.project));
+    final found = suggestClasses(state.project.dataInfos);
+    if (found != null && state.project.classes.isEmpty) await editor.useSuggestedClasses(found.names);
+    if (!mounted) return;
+    setState(() {
+      _quick = (added: added, classes: ref.read(projectEditorProvider(widget.project)).project.classes.length);
+      _step = 2;
+    });
+  }
 
   Future<void> _confirm(bool isNewProject) async {
     final saved = await _editor.confirm(defaultName: context.l10n.configPage_defaultName);
@@ -169,7 +211,21 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
         ),
         const Divider(height: 24),
         Expanded(
-          child: _centered(SingleChildScrollView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), child: sections[_step])),
+          child: _centered(
+            SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: _quick != null && _step == last
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        _QuickStartSummary(added: _quick!.added, classes: _quick!.classes),
+                        const SizedBox(height: 16),
+                        sections[_step],
+                      ],
+                    )
+                  : sections[_step],
+            ),
+          ),
         ),
         const Divider(height: 1),
         _bottomBar(
@@ -313,6 +369,38 @@ class _StepHeader extends StatelessWidget {
             ],
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// 바로 시작으로 채운 내용과 다음에 할 일.
+class _QuickStartSummary extends StatelessWidget {
+  final int added;
+  final int classes;
+  const _QuickStartSummary({required this.added, required this.classes});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Container(
+      key: const Key('quick-start-summary'),
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(LucideIcons.circleCheck, size: 20, color: scheme.primary),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              classes > 0 ? l.quick_ready(added, classes) : l.quick_readyNoClass(added),
+              style: theme.textTheme.bodyMedium?.copyWith(color: scheme.onSurface),
+            ),
+          ),
+        ],
       ),
     );
   }

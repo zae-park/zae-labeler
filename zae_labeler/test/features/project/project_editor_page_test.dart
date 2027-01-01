@@ -229,7 +229,7 @@ void main() {
 
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();
-      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
+      expect(find.byKey(const ValueKey('data-drop-zone')), findsOneWidget);
 
       // 데이터 없이 다음: 한 번 묻고, "데이터 넣기"면 그대로 머묾
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
@@ -237,7 +237,7 @@ void main() {
       expect(find.text('Continue without data?'), findsOneWidget);
       await tester.tap(find.byKey(const Key('config-add-data')));
       await tester.pumpAndSettle();
-      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget);
+      expect(find.byKey(const ValueKey('data-drop-zone')), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Next'));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('config-skip-data')));
@@ -331,7 +331,7 @@ void main() {
       await pump(tester, null);
       await tester.tap(find.byKey(const ValueKey('project-name'))); // 입력 칸에 있어도 동작
       await ctrlEnter();
-      expect(find.text('No data yet. Add the files you want to label.'), findsOneWidget, reason: '데이터 단계로');
+      expect(find.byKey(const ValueKey('data-drop-zone')), findsOneWidget, reason: '데이터 단계로');
       await ctrlEnter();
       await tester.tap(find.byKey(const Key('config-skip-data')));
       await tester.pumpAndSettle();

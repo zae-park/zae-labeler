@@ -3032,5 +3032,61 @@
     "firstSteps_labelHint": "Pick the right name for each item",
     "firstSteps_reviewHint": "Approve right labels, flag wrong ones",
     "firstSteps_exportHint": "Download files for training (COCO, YOLO…)",
-    "projectList_orOwnData": "Or start with your own data"
+    "projectList_orOwnData": "Or start with your own data",
+    "data_pickFolder": "Choose folder",
+    "data_pickFiles": "Choose files",
+    "data_moreSources": "From elsewhere",
+    "data_dropTitle": "Drop a folder or files here",
+    "data_addTitle": "Add the data to label",
+    "data_sourceBodyFolder": "A folder is read in place, nothing is copied. Files you choose are kept in this browser. ZIP works too.",
+    "data_sourceBodyFiles": "Files you choose are kept in this browser. ZIP works too.",
+    "data_dropMore": "To add more, drop them anywhere on this page.",
+    "data_classesFoundFolders": "Found {count} class ideas in the folder names.",
+    "@data_classesFoundFolders": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "data_classesFoundFiles": "Found {count} class ideas in the file names.",
+    "@data_classesFoundFiles": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "data_classesAdded": "{count} classes from the names are set. You can change them in the next step.",
+    "@data_classesAdded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "data_useAsClasses": "Use as classes",
+    "quick_ready": "Added {count} items and {classes} classes from the folder names. Check them and tap Create. You can change the name and labeling type in step 1.",
+    "@quick_ready": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            },
+            "classes": {
+                "type": "int"
+            }
+        }
+    },
+    "quick_readyNoClass": "Added {count} items. Set the classes (the names you will attach) and tap Create.",
+    "@quick_readyNoClass": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "projectList_quickFolder": "Start from a folder",
+    "projectList_quickFiles": "Start from files",
+    "projectList_quickHint": "The folder name becomes the project name and subfolder names become classes. You can also drop a folder on this page.",
+    "projectList_dropToStart": "Drop to start a new project"
 }

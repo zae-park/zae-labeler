@@ -24,6 +24,9 @@ import 'configuration_page.dart';
 import 'project_dashboard.dart';
 import 'my_page.dart';
 import '../sample_project.dart';
+import '../quick_start.dart';
+import '../widgets/file_drop_area.dart';
+import '../../../label/label.dart' show isTouchPlatform;
 
 import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
@@ -81,6 +84,14 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
   }
 
   void _createProject() => Navigator.push(context, MaterialPageRoute(builder: (_) => const ConfigureProjectPage(project: null)));
+
+  /// 폴더 하나로 바로 시작: 고른(또는 끌어다 놓은) 데이터를 넣은 새 프로젝트 화면을 엽니다.
+  void _quickStart(QuickStartSeed seed) => Navigator.push(context, MaterialPageRoute(builder: (_) => ConfigureProjectPage(project: null, seed: seed)));
+
+  Future<void> _quickPick() async {
+    final seed = await pickQuickStartSeed(ref);
+    if (seed != null && mounted) _quickStart(seed);
+  }
 
   void _openSettings() => Navigator.push(
     context,
@@ -171,7 +182,13 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
         if (!_hasRail(context) && !compact) const AgentConnectButton(),
         // 새 프로젝트 버튼이 머리말에 없는 폭(떠 있는 버튼)은 가져오기·참여를 더보기로
         if (_tab == _HomeTab.projects && MediaQuery.sizeOf(context).width < _ListHeader.splitMinWidth)
-          _OverflowMenu(onAgent: compact ? () => showAgentConnectDialog(context) : null, onImport: _importProject, onJoin: () => showJoinDialog(context, ref)),
+          _OverflowMenu(
+            onAgent: compact ? () => showAgentConnectDialog(context) : null,
+            onQuick: _quickPick,
+            quickLabel: quickStartPicksFolder(ref) ? l.projectList_quickFolder : l.projectList_quickFiles,
+            onImport: _importProject,
+            onJoin: () => showJoinDialog(context, ref),
+          ),
         AccountMenuButton(
           onOpenSettings: _openSettings,
           onShowHelp: _showOnboarding,
@@ -235,98 +252,114 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
           : FloatingActionButton.extended(onPressed: _createProject, icon: const Icon(LucideIcons.plus), label: Text(l.projectList_new)),
       body: _withRail(
         context,
+        // 목록에 폴더·파일을 끌어다 놓으면 그 데이터로 새 프로젝트를 시작합니다(웹).
         _tab != _HomeTab.projects
             ? _otherTab(projects)
-            : projects.when(
-                data: (all) {
-                  if (all.isEmpty) return _EmptyState(onCreate: _createProject, onImport: _importProject, onSample: _makingSample ? null : _trySample);
-                  final list = _visible(all);
-                  return RefreshIndicator(
-                    onRefresh: _refresh,
-                    child: LayoutBuilder(
-                      builder: (context, constraints) {
-                        final wide = constraints.maxWidth >= 760;
-                        final split = MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth;
-                        final listHeader = _ListHeader(
-                          projects: all,
-                          search: _search,
-                          onSearch: () => setState(() {}),
-                          sort: _sort,
-                          onSort: (s) => setState(() => _sort = s),
-                          onCreate: split ? _createProject : null,
-                          onImport: _importProject,
-                          onJoin: () => showJoinDialog(context, ref),
-                        );
-                        // 검색 중이 아니면 목록 위에 작업 요약(이어서 하기·확인할 일)
-                        final header = _search.text.trim().isNotEmpty
-                            ? listHeader
-                            : Column(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  FirstStepsCard(projects: all, onCreate: _createProject),
-                                  ProjectDashboard(projects: all, onOpenActivity: () => openActivityFeedPage(context, all)),
-                                  listHeader,
-                                ],
-                              );
-                        final noMatch = Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 48),
-                          child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
-                        );
-                        const padding = EdgeInsets.fromLTRB(16, 4, 16, 96);
-                        if (!wide) {
-                          return ListView.separated(
-                            padding: padding,
-                            itemCount: list.length + 1,
-                            separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
-                            itemBuilder: (_, i) => i == 0 ? (list.isEmpty ? Column(children: [header, noMatch]) : header) : _tile(list[i - 1]),
-                          );
-                        }
-                        // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
-                        final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
-                        // 새 프로젝트는 머리말 버튼(넓은 화면)·떠 있는 버튼(휴대폰)으로만(목록 안 카드와 겹치지 않게)
-                        final cellWidth = (constraints.maxWidth - 32 - 12 * (columns - 1)) / columns;
-                        final cells = <Widget>[for (final e in list) _tile(e, width: cellWidth)];
-                        final rows = (cells.length / columns).ceil();
-                        return ListView.separated(
-                          padding: padding,
-                          itemCount: rows + 1,
-                          separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
-                          itemBuilder: (_, r) {
-                            if (r == 0) return list.isEmpty ? Column(children: [header, noMatch]) : header;
-                            final row = r - 1;
-                            return IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  for (var c = 0; c < columns; c++) ...[
-                                    if (c > 0) const SizedBox(width: 12),
-                                    Expanded(child: row * columns + c < cells.length ? cells[row * columns + c] : const SizedBox.shrink()),
-                                  ],
-                                ],
-                              ),
-                            );
-                          },
-                        );
-                      },
+            : FileDropArea(label: l.projectList_dropToStart, onDrop: (items) async => _quickStart(DropSeed(items)), child: _projectsBody(projects)),
+      ),
+    );
+  }
+
+  Widget _projectsBody(AsyncValue<List<Project>> projects) {
+    final l = context.l10n;
+    return projects.when(
+      data: (all) {
+        if (all.isEmpty) {
+          return _EmptyState(
+            onCreate: _createProject,
+            onImport: _importProject,
+            onSample: _makingSample ? null : _trySample,
+            onQuick: _quickPick,
+            quickFolder: quickStartPicksFolder(ref),
+          );
+        }
+        final list = _visible(all);
+        return RefreshIndicator(
+          onRefresh: _refresh,
+          child: LayoutBuilder(
+            builder: (context, constraints) {
+              final wide = constraints.maxWidth >= 760;
+              final split = MediaQuery.sizeOf(context).width >= _ListHeader.splitMinWidth;
+              final listHeader = _ListHeader(
+                projects: all,
+                search: _search,
+                onSearch: () => setState(() {}),
+                sort: _sort,
+                onSort: (s) => setState(() => _sort = s),
+                onCreate: split ? _createProject : null,
+                onImport: _importProject,
+                onQuick: _quickPick,
+                quickLabel: quickStartPicksFolder(ref) ? context.l10n.projectList_quickFolder : context.l10n.projectList_quickFiles,
+                onJoin: () => showJoinDialog(context, ref),
+              );
+              // 검색 중이 아니면 목록 위에 작업 요약(이어서 하기·확인할 일)
+              final header = _search.text.trim().isNotEmpty
+                  ? listHeader
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        FirstStepsCard(projects: all, onCreate: _createProject),
+                        ProjectDashboard(projects: all, onOpenActivity: () => openActivityFeedPage(context, all)),
+                        listHeader,
+                      ],
+                    );
+              final noMatch = Padding(
+                padding: const EdgeInsets.symmetric(vertical: 48),
+                child: Center(child: Text(l.projectList_noMatch(_search.text.trim()))),
+              );
+              const padding = EdgeInsets.fromLTRB(16, 4, 16, 96);
+              if (!wide) {
+                return ListView.separated(
+                  padding: padding,
+                  itemCount: list.length + 1,
+                  separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
+                  itemBuilder: (_, i) => i == 0 ? (list.isEmpty ? Column(children: [header, noMatch]) : header) : _tile(list[i - 1]),
+                );
+              }
+              // 넓은 화면: 한 줄에 여러 카드(같은 줄끼리 높이 맞춤). 맨 끝에 새 프로젝트 카드.
+              final columns = ((constraints.maxWidth - 32) / 380).floor().clamp(2, 4);
+              // 새 프로젝트는 머리말 버튼(넓은 화면)·떠 있는 버튼(휴대폰)으로만(목록 안 카드와 겹치지 않게)
+              final cellWidth = (constraints.maxWidth - 32 - 12 * (columns - 1)) / columns;
+              final cells = <Widget>[for (final e in list) _tile(e, width: cellWidth)];
+              final rows = (cells.length / columns).ceil();
+              return ListView.separated(
+                padding: padding,
+                itemCount: rows + 1,
+                separatorBuilder: (_, i) => SizedBox(height: i == 0 ? 4 : 12),
+                itemBuilder: (_, r) {
+                  if (r == 0) return list.isEmpty ? Column(children: [header, noMatch]) : header;
+                  final row = r - 1;
+                  return IntrinsicHeight(
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (var c = 0; c < columns; c++) ...[
+                          if (c > 0) const SizedBox(width: 12),
+                          Expanded(child: row * columns + c < cells.length ? cells[row * columns + c] : const SizedBox.shrink()),
+                        ],
+                      ],
                     ),
                   );
                 },
-                loading: () => const Center(child: CircularProgressIndicator()),
-                error: (e, _) => Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
-                      const SizedBox(height: 12),
-                      FilledButton.icon(
-                        onPressed: () => ref.read(projectListProvider.notifier).reload(),
-                        icon: const Icon(LucideIcons.refreshCw),
-                        label: Text(l.common_retry),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
+              );
+            },
+          ),
+        );
+      },
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (e, _) => Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(l.projectList_loadFailed('$e'), textAlign: TextAlign.center),
+            const SizedBox(height: 12),
+            FilledButton.icon(
+              onPressed: () => ref.read(projectListProvider.notifier).reload(),
+              icon: const Icon(LucideIcons.refreshCw),
+              label: Text(l.common_retry),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -359,7 +392,13 @@ class _EmptyState extends StatelessWidget {
 
   /// 예제로 체험하기(만드는 중이면 null)
   final VoidCallback? onSample;
-  const _EmptyState({required this.onCreate, required this.onImport, required this.onSample});
+
+  /// 폴더(또는 파일)로 바로 시작
+  final VoidCallback onQuick;
+
+  /// 바로 시작이 폴더를 고르는지(아니면 파일)
+  final bool quickFolder;
+  const _EmptyState({required this.onCreate, required this.onImport, required this.onSample, required this.onQuick, required this.quickFolder});
 
   @override
   Widget build(BuildContext context) {
@@ -439,10 +478,24 @@ class _EmptyState extends StatelessWidget {
                 runSpacing: 12,
                 alignment: WrapAlignment.center,
                 children: [
-                  FilledButton.tonalIcon(onPressed: onCreate, icon: const Icon(LucideIcons.plus), label: Text(l.projectList_new)),
-                  OutlinedButton.icon(onPressed: onImport, icon: const Icon(LucideIcons.fileUp), label: Text(l.appbar_project_import)),
+                  FilledButton.tonalIcon(
+                    key: const Key('project-quick-start'),
+                    onPressed: onQuick,
+                    icon: Icon(quickFolder ? LucideIcons.folderInput : LucideIcons.files),
+                    label: Text(quickFolder ? l.projectList_quickFolder : l.projectList_quickFiles),
+                  ),
+                  OutlinedButton.icon(onPressed: onCreate, icon: const Icon(LucideIcons.plus), label: Text(l.projectList_new)),
+                  TextButton.icon(onPressed: onImport, icon: const Icon(LucideIcons.fileUp), label: Text(l.appbar_project_import)),
                 ],
               ),
+              if (quickFolder && !isTouchPlatform(context)) ...[
+                const SizedBox(height: 10),
+                Text(
+                  l.projectList_quickHint,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                ),
+              ],
             ],
           ),
         ),
@@ -451,7 +504,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-enum _ListAction { import, join, agent }
+enum _ListAction { quick, import, join, agent }
 
 /// 좁은 화면의 더보기 메뉴: 가져오기·초대로 참여·에이전트 연결·새로고침 (정렬은 목록 머리말에)
 enum _HomeTab { projects, models }
@@ -459,10 +512,12 @@ enum _HomeTab { projects, models }
 class _OverflowMenu extends StatelessWidget {
   /// 없으면 메뉴에 넣지 않음(앱바에 아이콘이 있는 폭)
   final VoidCallback? onAgent;
+  final VoidCallback onQuick;
+  final String quickLabel;
   final VoidCallback onImport;
   final VoidCallback onJoin;
 
-  const _OverflowMenu({this.onAgent, required this.onImport, required this.onJoin});
+  const _OverflowMenu({this.onAgent, required this.onQuick, required this.quickLabel, required this.onImport, required this.onJoin});
 
   @override
   Widget build(BuildContext context) {
@@ -477,10 +532,12 @@ class _OverflowMenu extends StatelessWidget {
       icon: const Icon(LucideIcons.ellipsis),
       onSelected: (a) => switch (a) {
         _ListAction.agent => onAgent?.call(),
+        _ListAction.quick => onQuick(),
         _ListAction.import => onImport(),
         _ListAction.join => onJoin(),
       },
       itemBuilder: (_) => [
+        item(_ListAction.quick, LucideIcons.folderInput, quickLabel),
         item(_ListAction.import, LucideIcons.fileUp, l.appbar_project_import),
         item(_ListAction.join, LucideIcons.userPlus, l.collab_joinMenu),
         if (onAgent != null) item(_ListAction.agent, LucideIcons.bot, l.agent_title),
@@ -492,9 +549,11 @@ class _OverflowMenu extends StatelessWidget {
 /// 새 프로젝트 나눔 버튼: 왼쪽은 바로 만들기, 오른쪽 ▾는 만들기·가져오기·초대로 참여 메뉴.
 class _NewProjectButton extends StatelessWidget {
   final VoidCallback onCreate;
+  final VoidCallback onQuick;
+  final String quickLabel;
   final VoidCallback onImport;
   final VoidCallback onJoin;
-  const _NewProjectButton({required this.onCreate, required this.onImport, required this.onJoin});
+  const _NewProjectButton({required this.onCreate, required this.onQuick, required this.quickLabel, required this.onImport, required this.onJoin});
 
   @override
   Widget build(BuildContext context) {
@@ -526,6 +585,7 @@ class _NewProjectButton extends StatelessWidget {
           onSelected: (f) => f(),
           itemBuilder: (_) => [
             item(const Key('project-new-create'), LucideIcons.plus, l.projectList_createNew, onCreate),
+            item(const Key('project-quick-start-menu'), LucideIcons.folderInput, quickLabel, onQuick),
             item(const Key('project-import'), LucideIcons.fileUp, l.appbar_project_import, onImport),
             item(const Key('project-join'), LucideIcons.userPlus, l.collab_joinMenu, onJoin),
           ],
@@ -573,6 +633,8 @@ class _ListHeader extends ConsumerWidget {
   final ProjectSort sort;
   final ValueChanged<ProjectSort> onSort;
   final VoidCallback? onCreate;
+  final VoidCallback onQuick;
+  final String quickLabel;
   final VoidCallback onImport;
   final VoidCallback onJoin;
 
@@ -585,6 +647,8 @@ class _ListHeader extends ConsumerWidget {
     required this.sort,
     required this.onSort,
     required this.onImport,
+    required this.onQuick,
+    required this.quickLabel,
     required this.onJoin,
     this.onCreate,
   });
@@ -690,7 +754,10 @@ class _ListHeader extends ConsumerWidget {
               Expanded(child: searchField),
               const SizedBox(width: 8),
               sortButton,
-              if (onCreate != null) ...[const SizedBox(width: 8), _NewProjectButton(onCreate: onCreate!, onImport: onImport, onJoin: onJoin)],
+              if (onCreate != null) ...[
+                const SizedBox(width: 8),
+                _NewProjectButton(onCreate: onCreate!, onQuick: onQuick, quickLabel: quickLabel, onImport: onImport, onJoin: onJoin),
+              ],
             ],
           );
           return Column(

@@ -5198,4 +5198,72 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectList_orOwnData => 'O empieza con tus propios datos';
+
+  @override
+  String get data_pickFolder => 'Elegir carpeta';
+
+  @override
+  String get data_pickFiles => 'Elegir archivos';
+
+  @override
+  String get data_moreSources => 'Desde otro sitio';
+
+  @override
+  String get data_dropTitle => 'Arrastra aquí una carpeta o archivos';
+
+  @override
+  String get data_addTitle => 'Añade los datos que vas a etiquetar';
+
+  @override
+  String get data_sourceBodyFolder =>
+      'Las carpetas se leen donde están, sin copiarlas. Los archivos que elijas se guardan en este navegador. También vale un ZIP.';
+
+  @override
+  String get data_sourceBodyFiles =>
+      'Los archivos que elijas se guardan en este navegador. También vale un ZIP.';
+
+  @override
+  String get data_dropMore =>
+      'Para añadir más, arrástralos a cualquier parte de esta pantalla.';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return 'Encontramos $count posibles clases en los nombres de carpeta.';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return 'Encontramos $count posibles clases en los nombres de archivo.';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return 'Ya pusimos $count clases a partir de los nombres. Puedes cambiarlas en el siguiente paso.';
+  }
+
+  @override
+  String get data_useAsClasses => 'Usar como clases';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return 'Añadimos $count elementos y $classes clases sacadas de los nombres de carpeta. Revísalas y pulsa Crear. El nombre y el tipo de etiquetado se cambian en el paso 1.';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return 'Añadimos $count elementos. Define las clases (los nombres que pondrás) y pulsa Crear.';
+  }
+
+  @override
+  String get projectList_quickFolder => 'Empezar con una carpeta';
+
+  @override
+  String get projectList_quickFiles => 'Empezar con archivos';
+
+  @override
+  String get projectList_quickHint =>
+      'El nombre de la carpeta será el del proyecto y las subcarpetas serán las clases. También puedes arrastrar una carpeta a esta pantalla.';
+
+  @override
+  String get projectList_dropToStart => 'Suelta para empezar un proyecto nuevo';
 }

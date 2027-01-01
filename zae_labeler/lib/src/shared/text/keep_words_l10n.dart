@@ -2400,6 +2400,32 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectList_orOwnData = keepWords(_i.projectList_orOwnData);
   @override
+  late final String data_pickFolder = keepWords(_i.data_pickFolder);
+  @override
+  late final String data_pickFiles = keepWords(_i.data_pickFiles);
+  @override
+  late final String data_moreSources = keepWords(_i.data_moreSources);
+  @override
+  late final String data_dropTitle = keepWords(_i.data_dropTitle);
+  @override
+  late final String data_addTitle = keepWords(_i.data_addTitle);
+  @override
+  late final String data_sourceBodyFolder = keepWords(_i.data_sourceBodyFolder);
+  @override
+  late final String data_sourceBodyFiles = keepWords(_i.data_sourceBodyFiles);
+  @override
+  late final String data_dropMore = keepWords(_i.data_dropMore);
+  @override
+  late final String data_useAsClasses = keepWords(_i.data_useAsClasses);
+  @override
+  late final String projectList_quickFolder = keepWords(_i.projectList_quickFolder);
+  @override
+  late final String projectList_quickFiles = keepWords(_i.projectList_quickFiles);
+  @override
+  late final String projectList_quickHint = keepWords(_i.projectList_quickHint);
+  @override
+  late final String projectList_dropToStart = keepWords(_i.projectList_dropToStart);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2835,6 +2861,16 @@ class KeepWordsLocalizations extends AppLocalizations {
   String review_position(int index, int total) => keepWords(_i.review_position(index, total));
   @override
   String projectTile_submitted(int count) => keepWords(_i.projectTile_submitted(count));
+  @override
+  String data_classesFoundFolders(int count) => keepWords(_i.data_classesFoundFolders(count));
+  @override
+  String data_classesFoundFiles(int count) => keepWords(_i.data_classesFoundFiles(count));
+  @override
+  String data_classesAdded(int count) => keepWords(_i.data_classesAdded(count));
+  @override
+  String quick_ready(int count, int classes) => keepWords(_i.quick_ready(count, classes));
+  @override
+  String quick_readyNoClass(int count) => keepWords(_i.quick_readyNoClass(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

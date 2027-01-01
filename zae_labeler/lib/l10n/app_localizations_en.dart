@@ -5146,4 +5146,71 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectList_orOwnData => 'Or start with your own data';
+
+  @override
+  String get data_pickFolder => 'Choose folder';
+
+  @override
+  String get data_pickFiles => 'Choose files';
+
+  @override
+  String get data_moreSources => 'From elsewhere';
+
+  @override
+  String get data_dropTitle => 'Drop a folder or files here';
+
+  @override
+  String get data_addTitle => 'Add the data to label';
+
+  @override
+  String get data_sourceBodyFolder =>
+      'A folder is read in place, nothing is copied. Files you choose are kept in this browser. ZIP works too.';
+
+  @override
+  String get data_sourceBodyFiles =>
+      'Files you choose are kept in this browser. ZIP works too.';
+
+  @override
+  String get data_dropMore => 'To add more, drop them anywhere on this page.';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return 'Found $count class ideas in the folder names.';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return 'Found $count class ideas in the file names.';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return '$count classes from the names are set. You can change them in the next step.';
+  }
+
+  @override
+  String get data_useAsClasses => 'Use as classes';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return 'Added $count items and $classes classes from the folder names. Check them and tap Create. You can change the name and labeling type in step 1.';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return 'Added $count items. Set the classes (the names you will attach) and tap Create.';
+  }
+
+  @override
+  String get projectList_quickFolder => 'Start from a folder';
+
+  @override
+  String get projectList_quickFiles => 'Start from files';
+
+  @override
+  String get projectList_quickHint =>
+      'The folder name becomes the project name and subfolder names become classes. You can also drop a folder on this page.';
+
+  @override
+  String get projectList_dropToStart => 'Drop to start a new project';
 }
