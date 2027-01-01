@@ -119,48 +119,59 @@ class LabelingTaskHeader extends StatelessWidget {
       key: const Key('task-header'),
       padding: const EdgeInsets.fromLTRB(8, 6, 6, 6),
       decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
+      // 윗줄: 종류 이름 + 이 항목의 상태. 아랫줄: 고르는 법(패널 폭을 다 씀)
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ModeIconBox(mode: mode, size: 24),
           const SizedBox(width: 8),
           Expanded(
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: kindLabel(l, t.kind),
-                    style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
-                  ),
-                  if (inlineHint)
-                    TextSpan(
-                      text: '  $hint',
-                      style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        kindLabel(l, t.kind),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w700),
+                      ),
                     ),
-                ],
-              ),
-              // 설명이 잘리지 않게 두 줄까지
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          const SizedBox(width: 6),
-          AnimatedSwitcher(
-            duration: const Duration(milliseconds: 200),
-            child: Container(
-              key: ValueKey(status),
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-              decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(icon, size: 14, color: c),
-                  const SizedBox(width: 4),
+                    const SizedBox(width: 6),
+                    AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 200),
+                      child: Container(
+                        key: ValueKey(status),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        decoration: BoxDecoration(color: scheme.surface.withValues(alpha: 0.8), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(icon, size: 14, color: c),
+                            const SizedBox(width: 4),
+                            Text(
+                              text,
+                              style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                if (inlineHint) ...[
+                  const SizedBox(height: 2),
                   Text(
-                    text,
-                    style: theme.textTheme.labelSmall?.copyWith(color: c, fontWeight: FontWeight.w600),
+                    hint,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
                   ),
                 ],
-              ),
+              ],
             ),
           ),
         ],
