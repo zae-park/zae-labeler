@@ -530,7 +530,8 @@ class AppLocalizationsJa extends AppLocalizations {
       'クラスは項目に付ける名前です（例：猫、犬）。入力してEnterを押すか、カンマ区切りでまとめて貼り付けます。';
 
   @override
-  String get configPage_classOrderHint => 'ドラッグで並べ替え。先頭の9個に1〜9のショートカットが付きます。';
+  String get configPage_classOrderHint =>
+      '名前をタップで変更、ドラッグで並べ替え。先頭の9個に1〜9のショートカットが付きます。';
 
   @override
   String get configPage_noClasses => 'クラスがまだありません。';
@@ -5024,4 +5025,27 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectList_dropToStart => 'ドロップすると新しいプロジェクトを始めます';
+
+  @override
+  String get class_rename => 'クラス名を変更';
+
+  @override
+  String class_renamedLabels(int count) {
+    return 'ラベル $count 件の名前も変更しました。';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return 'クラス「$name」を削除しますか?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return 'このクラスを使ったラベルが $count 件あります。削除してもラベルは残りますが、クラス一覧にない名前になります。名前だけ変えるなら、削除せずに名前を変更してください。';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return 'ファイル一覧を表示 ($count)';
+  }
 }

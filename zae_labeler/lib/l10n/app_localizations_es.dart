@@ -546,7 +546,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get configPage_classOrderHint =>
-      'Arrastra para reordenar. Las nueve primeras tienen los atajos 1–9.';
+      'Toca un nombre para cambiarlo y arrastra para reordenar. Las nueve primeras tienen los atajos 1–9.';
 
   @override
   String get configPage_noClasses => 'Aún no hay clases.';
@@ -5266,4 +5266,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectList_dropToStart => 'Suelta para empezar un proyecto nuevo';
+
+  @override
+  String get class_rename => 'Cambiar nombre de la clase';
+
+  @override
+  String class_renamedLabels(int count) {
+    return 'También se cambió en $count etiquetas.';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return '¿Eliminar la clase \"$name\"?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '$count etiquetas usan esta clase. Se conservan, pero con un nombre que ya no está en la lista. Si solo quieres cambiar el nombre, usa Cambiar nombre.';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return 'Ver archivos ($count)';
+  }
 }

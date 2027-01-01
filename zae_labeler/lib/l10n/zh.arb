@@ -163,7 +163,7 @@
     "configPage_stepData": "数据",
     "configPage_create": "创建项目",
     "configPage_classHint": "类别就是给每一项贴的名称（如：猫、狗）。输入后按 Enter，或粘贴逗号分隔的列表。",
-    "configPage_classOrderHint": "拖动可调整顺序。前九个对应快捷键 1–9。",
+    "configPage_classOrderHint": "点按名称可重命名,拖动可调整顺序。前九个对应快捷键 1–9。",
     "configPage_noClasses": "还没有类别。",
     "configPage_noData": "还没有数据。请添加要标注的文件。",
     "configPage_clearData": "全部移除",
@@ -1428,5 +1428,10 @@
     "projectList_quickFolder": "从文件夹直接开始",
     "projectList_quickFiles": "从文件直接开始",
     "projectList_quickHint": "文件夹名会成为项目名，子文件夹名会成为类别。也可以把文件夹拖到此页面。",
-    "projectList_dropToStart": "松开即可新建项目"
+    "projectList_dropToStart": "松开即可新建项目",
+    "class_rename": "重命名类别",
+    "class_renamedLabels": "已同时修改 {count} 个标注中的名称。",
+    "class_deleteTitle": "删除类别“{name}”?",
+    "class_deleteInUse": "有 {count} 个标注使用了此类别。删除后标注仍会保留,但名称将不在类别列表中。如只想改名,请使用重命名。",
+    "data_showFiles": "显示文件列表 ({count})"
 }

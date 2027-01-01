@@ -2426,6 +2426,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectList_dropToStart = keepWords(_i.projectList_dropToStart);
   @override
+  late final String class_rename = keepWords(_i.class_rename);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2871,6 +2873,14 @@ class KeepWordsLocalizations extends AppLocalizations {
   String quick_ready(int count, int classes) => keepWords(_i.quick_ready(count, classes));
   @override
   String quick_readyNoClass(int count) => keepWords(_i.quick_readyNoClass(count));
+  @override
+  String class_renamedLabels(int count) => keepWords(_i.class_renamedLabels(count));
+  @override
+  String class_deleteTitle(String name) => keepWords(_i.class_deleteTitle(name));
+  @override
+  String class_deleteInUse(int count) => keepWords(_i.class_deleteInUse(count));
+  @override
+  String data_showFiles(int count) => keepWords(_i.data_showFiles(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

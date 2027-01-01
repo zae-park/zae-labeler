@@ -163,7 +163,7 @@
     "configPage_stepData": "Datos",
     "configPage_create": "Crear proyecto",
     "configPage_classHint": "Las clases son los nombres que pondrás a cada elemento (p. ej., gato, perro). Escribe una y pulsa Enter, o pega una lista separada por comas.",
-    "configPage_classOrderHint": "Arrastra para reordenar. Las nueve primeras tienen los atajos 1–9.",
+    "configPage_classOrderHint": "Toca un nombre para cambiarlo y arrastra para reordenar. Las nueve primeras tienen los atajos 1–9.",
     "configPage_noClasses": "Aún no hay clases.",
     "configPage_noData": "Aún no hay datos. Añade los archivos que quieras etiquetar.",
     "configPage_clearData": "Quitar todo",
@@ -1428,5 +1428,10 @@
     "projectList_quickFolder": "Empezar con una carpeta",
     "projectList_quickFiles": "Empezar con archivos",
     "projectList_quickHint": "El nombre de la carpeta será el del proyecto y las subcarpetas serán las clases. También puedes arrastrar una carpeta a esta pantalla.",
-    "projectList_dropToStart": "Suelta para empezar un proyecto nuevo"
+    "projectList_dropToStart": "Suelta para empezar un proyecto nuevo",
+    "class_rename": "Cambiar nombre de la clase",
+    "class_renamedLabels": "También se cambió en {count} etiquetas.",
+    "class_deleteTitle": "¿Eliminar la clase \"{name}\"?",
+    "class_deleteInUse": "{count} etiquetas usan esta clase. Se conservan, pero con un nombre que ya no está en la lista. Si solo quieres cambiar el nombre, usa Cambiar nombre.",
+    "data_showFiles": "Ver archivos ({count})"
 }

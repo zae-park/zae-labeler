@@ -171,7 +171,7 @@
     "configPage_stepData": "데이터",
     "configPage_create": "프로젝트 만들기",
     "configPage_classHint": "클래스는 붙일 이름표예요(예: 고양이, 개). 이름을 입력하고 Enter를 누르거나, 쉼표로 나눠 한 번에 붙여 넣어요.",
-    "configPage_classOrderHint": "끌어서 순서를 바꿀 수 있어요. 앞의 9개에는 1~9 단축키가 붙어요.",
+    "configPage_classOrderHint": "이름을 누르면 바꿀 수 있고, 손잡이를 끌면 순서가 바뀌어요. 앞의 9개에는 1~9 단축키가 붙어요.",
     "configPage_noClasses": "아직 클래스가 없습니다.",
     "configPage_noData": "아직 데이터가 없습니다. 라벨링할 파일을 추가하세요.",
     "configPage_clearData": "모두 삭제",
@@ -1446,5 +1446,10 @@
     "projectList_quickFolder": "폴더로 바로 시작",
     "projectList_quickFiles": "파일로 바로 시작",
     "projectList_quickHint": "폴더 이름이 프로젝트 이름, 하위 폴더 이름이 클래스가 돼요. 이 화면에 폴더를 끌어다 놓아도 돼요.",
-    "projectList_dropToStart": "놓으면 새 프로젝트로 시작해요"
+    "projectList_dropToStart": "놓으면 새 프로젝트로 시작해요",
+    "class_rename": "클래스 이름 바꾸기",
+    "class_renamedLabels": "라벨 {count}개의 이름도 같이 바꿨어요.",
+    "class_deleteTitle": "\"{name}\" 클래스를 지울까요?",
+    "class_deleteInUse": "이 클래스로 붙인 라벨이 {count}개 있어요. 지워도 라벨은 남지만, 클래스 목록에 없는 이름이 돼요. 이름만 바꾸려면 지우지 말고 이름 바꾸기를 쓰세요.",
+    "data_showFiles": "파일 목록 보기 ({count})"
 }

@@ -163,7 +163,7 @@
     "configPage_stepData": "डेटा",
     "configPage_create": "प्रोजेक्ट बनाएँ",
     "configPage_classHint": "क्लास वे नाम हैं जो आप आइटम पर लगाएँगे (जैसे बिल्ली, कुत्ता)। एक लिखकर Enter दबाएँ, या कॉमा से अलग सूची पेस्ट करें।",
-    "configPage_classOrderHint": "क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।",
+    "configPage_classOrderHint": "नाम बदलने के लिए उस पर टैप करें, क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।",
     "configPage_noClasses": "अभी कोई क्लास नहीं।",
     "configPage_noData": "अभी कोई डेटा नहीं। जिन फ़ाइलों को लेबल करना है उन्हें जोड़ें।",
     "configPage_clearData": "सब हटाएँ",
@@ -1428,5 +1428,10 @@
     "projectList_quickFolder": "फ़ोल्डर से शुरू करें",
     "projectList_quickFiles": "फ़ाइलों से शुरू करें",
     "projectList_quickHint": "फ़ोल्डर का नाम प्रोजेक्ट का नाम और सब-फ़ोल्डर के नाम क्लास बन जाते हैं। इस पेज पर फ़ोल्डर खींचकर भी छोड़ सकते हैं।",
-    "projectList_dropToStart": "छोड़ते ही नया प्रोजेक्ट शुरू होगा"
+    "projectList_dropToStart": "छोड़ते ही नया प्रोजेक्ट शुरू होगा",
+    "class_rename": "क्लास का नाम बदलें",
+    "class_renamedLabels": "{count} लेबल में भी नाम बदल दिया।",
+    "class_deleteTitle": "क्लास \"{name}\" हटाएँ?",
+    "class_deleteInUse": "{count} लेबल इस क्लास का उपयोग करते हैं। वे बने रहेंगे, पर उनका नाम क्लास सूची में नहीं होगा। केवल नाम बदलना हो तो हटाने के बजाय नाम बदलें।",
+    "data_showFiles": "फ़ाइलें दिखाएँ ({count})"
 }
