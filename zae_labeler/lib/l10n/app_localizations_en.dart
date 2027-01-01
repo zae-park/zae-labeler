@@ -5323,4 +5323,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get labeling_aiNext => 'Next';
+
+  @override
+  String get ai_reviewNow => 'Review now';
+
+  @override
+  String get review_discardDrafts => 'Discard shown AI drafts';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return 'Clear the labels of $count AI drafts that no one has changed? People\'s fixes are kept.';
+  }
+
+  @override
+  String get review_discard => 'Discard';
+
+  @override
+  String review_discarded(int count) {
+    return 'Discarded $count AI drafts.';
+  }
+
+  @override
+  String get submit_aiDraft => 'AI draft not checked yet';
 }

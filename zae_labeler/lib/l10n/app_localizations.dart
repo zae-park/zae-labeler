@@ -8839,6 +8839,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next'**
   String get labeling_aiNext;
+
+  /// No description provided for @ai_reviewNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Review now'**
+  String get ai_reviewNow;
+
+  /// No description provided for @review_discardDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard shown AI drafts'**
+  String get review_discardDrafts;
+
+  /// No description provided for @review_discardDraftsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the labels of {count} AI drafts that no one has changed? People\'s fixes are kept.'**
+  String review_discardDraftsConfirm(int count);
+
+  /// No description provided for @review_discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get review_discard;
+
+  /// No description provided for @review_discarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded {count} AI drafts.'**
+  String review_discarded(int count);
+
+  /// No description provided for @submit_aiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft not checked yet'**
+  String get submit_aiDraft;
 }
 
 class _AppLocalizationsDelegate

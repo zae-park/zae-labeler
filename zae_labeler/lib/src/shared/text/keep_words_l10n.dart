@@ -2450,6 +2450,14 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String labeling_aiNext = keepWords(_i.labeling_aiNext);
   @override
+  late final String ai_reviewNow = keepWords(_i.ai_reviewNow);
+  @override
+  late final String review_discardDrafts = keepWords(_i.review_discardDrafts);
+  @override
+  late final String review_discard = keepWords(_i.review_discard);
+  @override
+  late final String submit_aiDraft = keepWords(_i.submit_aiDraft);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2923,6 +2931,10 @@ class KeepWordsLocalizations extends AppLocalizations {
   String ai_undone(int count) => keepWords(_i.ai_undone(count));
   @override
   String ai_undoKept(int count) => keepWords(_i.ai_undoKept(count));
+  @override
+  String review_discardDraftsConfirm(int count) => keepWords(_i.review_discardDraftsConfirm(count));
+  @override
+  String review_discarded(int count) => keepWords(_i.review_discarded(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

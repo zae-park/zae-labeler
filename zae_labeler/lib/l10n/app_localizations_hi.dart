@@ -5330,4 +5330,26 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get labeling_aiNext => 'अगला';
+
+  @override
+  String get ai_reviewNow => 'अभी जाँचें';
+
+  @override
+  String get review_discardDrafts => 'दिख रहे AI ड्राफ़्ट हटाएँ';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return 'जिन $count AI ड्राफ़्ट को किसी ने नहीं बदला, उनके लेबल हटाएँ? लोगों के सुधारे ड्राफ़्ट बने रहेंगे।';
+  }
+
+  @override
+  String get review_discard => 'हटाएँ';
+
+  @override
+  String review_discarded(int count) {
+    return '$count AI ड्राफ़्ट हटा दिए।';
+  }
+
+  @override
+  String get submit_aiDraft => 'AI ड्राफ़्ट जैसा है (अभी नहीं देखा)';
 }

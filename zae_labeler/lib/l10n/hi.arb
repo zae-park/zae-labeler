@@ -1454,5 +1454,11 @@
     "ai_undone": "{count} आइटम AI ड्राफ़्ट से पहले जैसे कर दिए।",
     "ai_undoKept": "{count} को वैसा ही छोड़ा क्योंकि बाद में किसी ने उन्हें बदला या मंज़ूर किया।",
     "labeling_aiDraftBodyWorker": "सही है तो वैसा ही छोड़ें, गलत है तो सुधारें। जमा करने के बाद समीक्षक मंज़ूर करेगा।",
-    "labeling_aiNext": "अगला"
+    "labeling_aiNext": "अगला",
+    "ai_reviewNow": "अभी जाँचें",
+    "review_discardDrafts": "दिख रहे AI ड्राफ़्ट हटाएँ",
+    "review_discardDraftsConfirm": "जिन {count} AI ड्राफ़्ट को किसी ने नहीं बदला, उनके लेबल हटाएँ? लोगों के सुधारे ड्राफ़्ट बने रहेंगे।",
+    "review_discard": "हटाएँ",
+    "review_discarded": "{count} AI ड्राफ़्ट हटा दिए।",
+    "submit_aiDraft": "AI ड्राफ़्ट जैसा है (अभी नहीं देखा)"
 }

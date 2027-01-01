@@ -3215,5 +3215,25 @@
         }
     },
     "labeling_aiDraftBodyWorker": "If it is right, leave it; if not, fix it. A reviewer approves it after you submit.",
-    "labeling_aiNext": "Next"
+    "labeling_aiNext": "Next",
+    "ai_reviewNow": "Review now",
+    "review_discardDrafts": "Discard shown AI drafts",
+    "review_discardDraftsConfirm": "Clear the labels of {count} AI drafts that no one has changed? People's fixes are kept.",
+    "@review_discardDraftsConfirm": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "review_discard": "Discard",
+    "review_discarded": "Discarded {count} AI drafts.",
+    "@review_discarded": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "submit_aiDraft": "AI draft not checked yet"
 }

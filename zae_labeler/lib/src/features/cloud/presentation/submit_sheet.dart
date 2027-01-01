@@ -1,7 +1,7 @@
 // lib/src/features/cloud/presentation/submit_sheet.dart
 //
 // 검수에 제출: 라벨은 있지만 아직 지금 내용으로 내지 않은 내 항목을 모두 골라 둔 목록. 빼고 싶은 것만 해제합니다.
-// 문제가 있는 라벨(경고)은 처음에 빼 둡니다.
+// 문제가 있는 라벨(경고)과 사람이 확인하지 않은 AI 초벌은 처음에 빼 둡니다.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,6 +15,7 @@ import '../../../core/models/project/project_model.dart';
 import '../../../infra/repositories/repository_providers.dart';
 import '../application/collab_providers.dart';
 import '../application/label_submissions.dart';
+import '../../project/project.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
@@ -51,6 +52,9 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
   List<SubmitCandidate>? _items;
   final Set<String> _picked = {};
   late final Map<String, String> _names = submitItemNames(widget.project);
+
+  /// AI 초벌을 손대지 않은 항목(그대로 내면 사람 확인 없이 AI 답이 나감)
+  Set<String> _drafts = const {};
   bool _busy = false;
 
   @override
@@ -65,13 +69,18 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
     if (!mounted) return;
     final items = ref.read(submissionServiceProvider).candidates(p.id, labels, hasWarning: (m) => LabelValidator.getStatus(p, m) == LabelStatus.warning)
       ..sort((a, b) => (_names[a.id] ?? a.id).compareTo(_names[b.id] ?? b.id));
+    final review = ref.read(projectListProvider).value?.where((x) => x.id == p.id).firstOrNull?.review ?? p.review;
     setState(() {
       _items = items;
+      _drafts = {
+        for (final c in items)
+          if (review[c.id] case final m? when m.status == ReviewStatus.aiSuggested && !m.edited) c.id,
+      };
       _picked
         ..clear()
         ..addAll([
           for (final c in items)
-            if (widget.onlyId == null ? !c.warning : c.id == widget.onlyId) c.id,
+            if (widget.onlyId == null ? !c.warning && !_drafts.contains(c.id) : c.id == widget.onlyId) c.id,
         ]);
     });
   }
@@ -151,7 +160,8 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
                     itemCount: items.length,
                     itemBuilder: (_, i) {
                       final c = items[i];
-                      final sub = [if (c.warning) l.submit_warning, if (c.resubmit) l.submit_resubmit];
+                      final draft = _drafts.contains(c.id);
+                      final sub = [if (c.warning) l.submit_warning, if (draft) l.submit_aiDraft, if (c.resubmit) l.submit_resubmit];
                       return CheckboxListTile(
                         key: ValueKey('submit-item-${c.id}'),
                         dense: true,
@@ -160,7 +170,11 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
                         value: _picked.contains(c.id),
                         title: Text(_names[c.id] ?? c.id, maxLines: 1, overflow: TextOverflow.ellipsis),
                         subtitle: sub.isEmpty ? null : Text(sub.join(', '), style: TextStyle(color: c.warning ? theme.colorScheme.error : null)),
-                        secondary: c.warning ? Icon(LucideIcons.triangleAlert, color: theme.colorScheme.error, size: 20) : null,
+                        secondary: c.warning
+                            ? Icon(LucideIcons.triangleAlert, color: theme.colorScheme.error, size: 20)
+                            : draft
+                            ? Icon(LucideIcons.sparkles, color: theme.colorScheme.tertiary, size: 20)
+                            : null,
                         onChanged: _busy ? null : (v) => setState(() => v == true ? _picked.add(c.id) : _picked.remove(c.id)),
                       );
                     },

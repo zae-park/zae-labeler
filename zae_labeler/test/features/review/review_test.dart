@@ -413,6 +413,40 @@ void main() {
       expect((await storage.loadProjectList()).single.review['d0'], isNull);
     });
 
+    testWidgets('AI 초벌만 볼 때: 사람이 고치지 않은 초벌만 한꺼번에 버리고, 되돌리기로 살린다', (tester) async {
+      await pump(tester, const ReviewPage(projectId: 'p'));
+      await c.read(projectListProvider.future);
+      await c.read(projectListProvider.notifier).setReviewMarks('p', {
+        'd0': const ReviewMark(ReviewStatus.aiSuggested, 'AI'),
+        'd1': const ReviewMark(ReviewStatus.aiSuggested, 'AI', true),
+      });
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('review-discard-drafts')), findsNothing, reason: 'AI 초벌만 볼 때만');
+
+      await tester.tap(find.byKey(const Key('filter-review')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('AI suggestion').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('review-discard-drafts')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('1 AI drafts that no one has changed'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('review-discard-ok')));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+
+      final review = c.read(projectListProvider).value!.single.review;
+      expect(review['d0'], isNull);
+      expect(review['d1']?.edited, isTrue, reason: '사람이 고친 초벌은 그대로');
+      expect(storage.stored('p', 'd0')?.isLabeled ?? false, isFalse);
+      expect(storage.stored('p', 'd1')?.isLabeled, isTrue);
+
+      await tester.tap(find.byKey(const Key('review-discard-undo')));
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pumpAndSettle();
+      expect(c.read(projectListProvider).value!.single.review['d0']?.status, ReviewStatus.aiSuggested);
+      expect(storage.stored('p', 'd0')?.isLabeled, isTrue);
+    });
+
     testWidgets('넓은 화면: 오른쪽 미리보기, 줄을 누르면 고르고 그 자리에서 확인하면 다음으로', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
       try {

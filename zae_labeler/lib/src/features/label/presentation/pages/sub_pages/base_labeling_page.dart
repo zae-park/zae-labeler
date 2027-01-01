@@ -13,7 +13,7 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 
-import '../../../../autolabel/autolabel.dart' show AskAiButton;
+import '../../../../autolabel/autolabel.dart' show AskAiButton, AutoLabelButton;
 import '../../../../cloud/cloud.dart' show SubmitButton, canApproveProvider;
 import '../../../../project/project.dart';
 import '../../../../review/review.dart';
@@ -406,6 +406,11 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         const SizedBox(width: 8),
         if (vm.totalCount > 0) SubmitButton(project: vm.project, itemId: vm.currentItemId, label: vm.currentLabel, showLabel: labeledActions),
         if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId, label: vm.currentLabel, showLabel: labeledActions),
+        if (vm.totalCount > 0)
+          AutoLabelButton(
+            project: vm.project,
+            onClosed: (now) => _afterAutoLabel(vm, reviewNow: now),
+          ),
         AskAiButton(project: vm.project, showLabel: labeledActions),
         if (labeledActions)
           TextButton.icon(
@@ -635,6 +640,14 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     }
     await container.read(projectListProvider.notifier).setReviewMark(vm.project.id, id, approvalFor(vm.currentLabel));
     if (context.mounted) await _moveToNextIncomplete(context, vm);
+  }
+
+  /// AI 초벌 대화상자를 닫은 뒤: 바뀐 라벨을 다시 읽고, "지금 확인하기"였으면 첫 AI 초벌로 갑니다.
+  Future<void> _afterAutoLabel(T vm, {required bool reviewNow}) async {
+    await vm.reloadLabels();
+    if (!reviewNow) return;
+    final i = vm.firstAiDraftIndex();
+    if (i != null) await vm.jumpTo(i);
   }
 
   Future<void> _moveToNextIncomplete(BuildContext context, T vm) async {

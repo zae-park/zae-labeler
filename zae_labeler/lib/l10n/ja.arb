@@ -1454,5 +1454,11 @@
     "ai_undone": "{count} 件を AI 下書きの前に戻しました。",
     "ai_undoKept": "{count} 件はその後に人が直したか確認したので、そのままにしました。",
     "labeling_aiDraftBodyWorker": "合っていればそのまま、違っていれば直してください。提出すると検収者が確認します。",
-    "labeling_aiNext": "次へ"
+    "labeling_aiNext": "次へ",
+    "ai_reviewNow": "今すぐ確認",
+    "review_discardDrafts": "表示中の AI 下書きを破棄",
+    "review_discardDraftsConfirm": "誰も直していない AI 下書き {count} 件のラベルを消しますか? 人が直した下書きはそのまま残します。",
+    "review_discard": "破棄",
+    "review_discarded": "AI 下書き {count} 件を破棄しました。",
+    "submit_aiDraft": "AI 下書きのまま(まだ見ていない)"
 }

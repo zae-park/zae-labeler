@@ -5132,4 +5132,26 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get labeling_aiNext => '次へ';
+
+  @override
+  String get ai_reviewNow => '今すぐ確認';
+
+  @override
+  String get review_discardDrafts => '表示中の AI 下書きを破棄';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return '誰も直していない AI 下書き $count 件のラベルを消しますか? 人が直した下書きはそのまま残します。';
+  }
+
+  @override
+  String get review_discard => '破棄';
+
+  @override
+  String review_discarded(int count) {
+    return 'AI 下書き $count 件を破棄しました。';
+  }
+
+  @override
+  String get submit_aiDraft => 'AI 下書きのまま(まだ見ていない)';
 }

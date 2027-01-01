@@ -1454,5 +1454,11 @@
     "ai_undone": "Se restauraron {count} elementos a como estaban antes de la IA.",
     "ai_undoKept": "{count} se dejaron como están porque alguien los cambió o aprobó después.",
     "labeling_aiDraftBodyWorker": "Si es correcto, déjalo; si no, corrígelo. Un revisor lo aprueba cuando lo envíes.",
-    "labeling_aiNext": "Siguiente"
+    "labeling_aiNext": "Siguiente",
+    "ai_reviewNow": "Revisar ahora",
+    "review_discardDrafts": "Descartar borradores de IA visibles",
+    "review_discardDraftsConfirm": "¿Borrar las etiquetas de {count} borradores de IA que nadie ha cambiado? Se conservan los que alguien corrigió.",
+    "review_discard": "Descartar",
+    "review_discarded": "Se descartaron {count} borradores de IA.",
+    "submit_aiDraft": "Borrador de IA sin revisar"
 }

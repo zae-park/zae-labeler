@@ -5377,4 +5377,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get labeling_aiNext => 'Siguiente';
+
+  @override
+  String get ai_reviewNow => 'Revisar ahora';
+
+  @override
+  String get review_discardDrafts => 'Descartar borradores de IA visibles';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return '¿Borrar las etiquetas de $count borradores de IA que nadie ha cambiado? Se conservan los que alguien corrigió.';
+  }
+
+  @override
+  String get review_discard => 'Descartar';
+
+  @override
+  String review_discarded(int count) {
+    return 'Se descartaron $count borradores de IA.';
+  }
+
+  @override
+  String get submit_aiDraft => 'Borrador de IA sin revisar';
 }
