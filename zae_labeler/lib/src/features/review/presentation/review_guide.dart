@@ -164,7 +164,7 @@ class ReviewGuidePainter extends GuidePainter {
   void _imported(Canvas c) {
     // 위: 가져오기 버튼 → 아래 목록에 AI 제안 표시가 차례로 붙습니다
     final btn = const Rect.fromLTWH(232, 10, 76, 22);
-    drawButton(c, btn, 'COCO · YOLO', filled: false, icon: LucideIcons.download, size: 8);
+    drawButton(c, btn, 'COCO, YOLO', filled: false, icon: LucideIcons.download, size: 8);
     for (var i = 0; i < 4; i++) {
       final r = Rect.fromLTWH(16, 42 + i * 32.0, 288, 28);
       final shown = t > 0.4 + i * 0.07;

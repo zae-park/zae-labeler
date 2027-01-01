@@ -177,7 +177,7 @@ void main() {
         await tester.tap(find.byKey(const Key('drive-auto-backup')));
         await settle(tester);
         expect(tester.widget<SwitchListTile>(find.byKey(const Key('drive-auto-backup'))).value, isTrue);
-        expect(find.text('This device 2 · Drive 1 · total 3'), findsOneWidget);
+        expect(find.text('This device 2, Drive 1, total 3'), findsOneWidget);
         expect((await tester.runAsync(() => _current(c)))!.driveBackup, isTrue);
         await tester.pump(const Duration(seconds: 4));
         await tester.pumpWidget(const SizedBox());

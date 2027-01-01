@@ -268,7 +268,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return '第 $position 项 · $name';
+    return '第 $position 项、$name';
   }
 
   @override
@@ -836,7 +836,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bbox_boxes => '框';
 
   @override
-  String get bbox_hint => '拖动绘制 · 点击选中（重叠时再点一次） · 拖动手柄或边缘调整大小，拖动内部移动';
+  String get bbox_hint => '拖动绘制、点击选中（重叠时再点一次）、拖动手柄或边缘调整大小，拖动内部移动';
 
   @override
   String get bbox_noBoxes => '还没有框。在图片上拖动即可绘制。';
@@ -1217,7 +1217,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$done / $total · 已保存 $saved';
+    return '$done / $total、已保存 $saved';
   }
 
   @override
@@ -1271,7 +1271,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get polygon_polygons => '多边形';
 
   @override
-  String get polygon_hint => '点击添加点 · 点击第一个点或按 Enter 闭合 · 点击形状选中 · 拖动点可移动';
+  String get polygon_hint => '点击添加点、点击第一个点或按 Enter 闭合、点击形状选中、拖动点可移动';
 
   @override
   String get polygon_noPolygons => '还没有多边形。点击图片开始绘制。';
@@ -1300,7 +1300,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shortcut_polygonEsc => '取消正在绘制的形状或取消选择';
 
   @override
-  String get keypoint_hint => '选择点名称后点击图片 · 会自动选中下一个缺少的点 · 拖动点可移动';
+  String get keypoint_hint => '选择点名称后点击图片、会自动选中下一个缺少的点、拖动点可移动';
 
   @override
   String keypoint_object(int n) {
@@ -1412,10 +1412,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      '滚轮：缩放 · Shift+滚轮：画笔大小 · 按住滚轮拖动：平移 · 右键或滚轮单击：快捷菜单';
+      '滚轮：缩放、Shift+滚轮：画笔大小、按住滚轮拖动：平移、右键或滚轮单击：快捷菜单';
 
   @override
-  String get segmentation_inputHintTouch => '长按：快捷菜单 · 双指：缩放和移动';
+  String get segmentation_inputHintTouch => '长按：快捷菜单、双指：缩放和移动';
 
   @override
   String get key_wheel => '滚轮';
@@ -1575,17 +1575,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return '最近活动 $when · $who';
+    return '最近活动 $when、$who';
   }
 
   @override
   String get activity_recent => '最近活动';
 
   @override
-  String get canvas_inputHintDesktop => '右键 / 滚轮单击：快捷菜单 · 滚轮：缩放 · 按住滚轮拖动：平移';
+  String get canvas_inputHintDesktop => '右键 / 滚轮单击：快捷菜单、滚轮：缩放、按住滚轮拖动：平移';
 
   @override
-  String get canvas_inputHintTouch => '长按：快捷菜单 · 双指：缩放 / 平移';
+  String get canvas_inputHintTouch => '长按：快捷菜单、双指：缩放 / 平移';
 
   @override
   String get canvas_removeLastPoint => '删除最后一个点';
@@ -1594,10 +1594,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get canvas_objects => '列表';
 
   @override
-  String get classify_swipeHint => '左右滑动切换项目 · 双指捏合缩放';
+  String get classify_swipeHint => '左右滑动切换项目、双指捏合缩放';
 
   @override
-  String get classify_wheelHint => '滚轮：缩放 · ←/→：上一项 / 下一项';
+  String get classify_wheelHint => '滚轮：缩放、←/→：上一项 / 下一项';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1608,7 +1608,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get textSpan_inputHintTouch => '选择词语后点击类别（也可在选择菜单中）。点击高亮片段可选中。';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K：移动 · Enter：打开 · A：确认 · F：需修改';
+  String get review_keyboardHint => '↑↓ / J K：移动、Enter：打开、A：确认、F：需修改';
 
   @override
   String get review_swipeHint => '向右滑动确认，向左滑动标为需修改';
@@ -1795,7 +1795,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get collab_copy => '复制';
 
   @override
-  String get collab_linkValid => '7 天内有效 · 任何拿到链接的人都能加入，请只发给需要的人。';
+  String get collab_linkValid => '7 天内有效、任何拿到链接的人都能加入，请只发给需要的人。';
 
   @override
   String get collab_revokeLinks => '撤销所有邀请链接';
@@ -2122,7 +2122,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · 其他';
+  String get bucket_kindNas => 'NAS、其他';
 
   @override
   String get bucket_inputLabel => '存储桶地址或文件 URL';
@@ -2237,7 +2237,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '可导入 $count 个文件 · 已跳过 $skipped 个不支持的文件';
+    return '可导入 $count 个文件、已跳过 $skipped 个不支持的文件';
   }
 
   @override
@@ -2561,7 +2561,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get admin_linkApis => '已启用的 API（Google Cloud）';
 
   @override
-  String get admin_linkOauth => 'OAuth 客户端 · API 密钥';
+  String get admin_linkOauth => 'OAuth 客户端、API 密钥';
 
   @override
   String get admin_linkUsage => '用量与结算';
@@ -2722,7 +2722,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      '滚轮：缩放 · Shift+滚轮、横向滚动或按住滚轮拖动：移动 · 触控板双指捏合';
+      '滚轮：缩放、Shift+滚轮、横向滚动或按住滚轮拖动：移动、触控板双指捏合';
 
   @override
   String get timeSpan_zoomHintTouch => '双指：缩放和移动';
@@ -2758,7 +2758,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count 处分歧 · 平均一致度 $percent';
+    return '$count 处分歧、平均一致度 $percent';
   }
 
   @override
@@ -2809,7 +2809,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return '$names 的标注不同 · 等待审核';
+    return '$names 的标注不同、等待审核';
   }
 
   @override
@@ -2910,12 +2910,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return '与 $names 的双重标注不一致 · 等待审核';
+    return '与 $names 的双重标注不一致、等待审核';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return '盲审双重标注：$count · 一致度 $percent · κ $kappa';
+    return '盲审双重标注：$count、一致度 $percent、κ $kappa';
   }
 
   @override
@@ -2957,13 +2957,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_setupNote => '完成后请退出并重新打开智能体应用。网页无法查看电脑上的应用，所以由这条命令完成扫描。';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · 其他应用（终端）';
+  String get agent_manualTitle => 'Claude Code、Codex、其他应用（终端）';
 
   @override
   String get agent_claudeDesktopPart => 'Claude 桌面应用';
 
   @override
-  String get agent_claudeCodePart => 'Claude Code（终端 · 桌面应用的 Code 标签页）';
+  String get agent_claudeCodePart => 'Claude Code（终端、桌面应用的 Code 标签页）';
 
   @override
   String get agent_copilotDesc =>
@@ -3149,7 +3149,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_featKeypoint => '标关键点';
 
   @override
-  String get splash_featTimeseries => '文本·时间范围';
+  String get splash_featTimeseries => '文本、时间范围';
 
   @override
   String get splash_featCollab => '多人协作标注';
@@ -3365,7 +3365,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return '此设备 $here · 云端硬盘 $drive · 共 $total';
+    return '此设备 $here、云端硬盘 $drive、共 $total';
   }
 
   @override
@@ -3894,7 +3894,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return '最近 30 天: 标注 $labels · 审核 $reviews · AI 和代理 $ai';
+    return '最近 30 天: 标注 $labels、审核 $reviews、AI 和代理 $ai';
   }
 
   @override
@@ -3940,7 +3940,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects 个项目 · $items 个数据项';
+    return '$projects 个项目、$items 个数据项';
   }
 
   @override
@@ -4381,7 +4381,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get local_title => '开源模型';
 
   @override
-  String get local_intro => 'Apache·MIT 许可的模型，下载到此浏览器使用。文件不会离开本设备。';
+  String get local_intro => 'Apache、MIT 许可的模型，下载到此浏览器使用。文件不会离开本设备。';
 
   @override
   String get local_runsHere => '在本设备上运行，文件不会发送到任何地方。首次运行需要时间下载模型。';
@@ -4393,7 +4393,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get local_taskDetect => '边框';
 
   @override
-  String get local_taskCoco => '边框 · 80 类';
+  String get local_taskCoco => '边框、80 类';
 
   @override
   String get local_descClassify => '无需训练，仅凭类别名称分类图像。';
@@ -4446,7 +4446,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String segmentation_smartModel(String model) {
-    return '$model · CPU';
+    return '$model (CPU)';
   }
 
   @override
@@ -4482,7 +4482,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '$model · GPU';
+    return '$model (GPU)';
   }
 
   @override
@@ -4550,7 +4550,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return '测试通过 · $sec 秒 · $device';
+    return '测试通过、$sec 秒、$device';
   }
 
   @override
@@ -4581,7 +4581,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get local_groupBox => '框';
 
   @override
-  String get local_groupRegion => '涂抹区域·多边形';
+  String get local_groupRegion => '涂抹区域、多边形';
 
   @override
   String local_groupFits(int count) {
@@ -4596,7 +4596,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String hub_lastUse(String project, int count, String when) {
-    return '最近应用：$project · $count 条建议 · $when';
+    return '最近应用：$project、$count 条建议、$when';
   }
 
   @override

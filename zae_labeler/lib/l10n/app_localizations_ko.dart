@@ -268,7 +268,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return '데이터 $position · $name';
+    return '데이터 $position, $name';
   }
 
   @override
@@ -435,7 +435,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      '프로젝트는 라벨링할 이미지·텍스트와 붙일 이름표를 한데 묶은 거예요. 처음이라면 예제부터 해 보세요.';
+      '프로젝트는 라벨링할 이미지, 텍스트와 붙일 이름표를 한데 묶은 거예요. 처음이라면 예제부터 해 보세요.';
 
   @override
   String projectTile_dataCount(int count) {
@@ -451,10 +451,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectTile_more => '더 보기';
 
   @override
-  String get projectTile_files => '내보내기·백업';
+  String get projectTile_files => '내보내기와 백업';
 
   @override
-  String get projectTile_exportHint => 'COCO·YOLO 등 학습용 형식으로 받기';
+  String get projectTile_exportHint => 'COCO, YOLO 등 학습용 형식으로 받기';
 
   @override
   String get projectTile_downloadHint => '설정과 라벨을 담은 파일 (다른 기기에서 가져오기)';
@@ -657,7 +657,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '항목마다 한 줄(상자·다각형·객체 모드는 도형마다). 엑셀에서 열립니다.';
+  String get fmt_csv_desc => '항목마다 한 줄(상자, 다각형, 객체 모드는 도형마다). 엑셀에서 열립니다.';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -693,7 +693,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get fmt_coco => 'COCO JSON';
 
   @override
-  String get fmt_coco_desc => 'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 그 밖에는 상자·다각형·키포인트.';
+  String get fmt_coco_desc =>
+      'COCO 형식 주석: 세그멘테이션은 RLE 마스크, 그 밖에는 상자, 다각형, 키포인트.';
 
   @override
   String get sync_title => '클라우드 동기화';
@@ -780,7 +781,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get data_linkFolder => '폴더 연결';
 
   @override
-  String get data_linkFolderHint => '복사하지 않고 폴더에서 바로 읽습니다(크롬·엣지).';
+  String get data_linkFolderHint => '복사하지 않고 폴더에서 바로 읽습니다(크롬, 엣지).';
 
   @override
   String get data_filesHint => '파일을 이 브라우저에 복사해 둡니다.';
@@ -848,7 +849,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      '끌어서 새 상자 · 눌러서 선택(다시 누르면 겹친 상자) · 손잡이·테두리로 크기, 안쪽을 끌어 이동';
+      '끌어서 새 상자, 눌러서 선택(다시 누르면 겹친 상자), 손잡이, 테두리로 크기, 안쪽을 끌어 이동';
 
   @override
   String get bbox_noBoxes => '아직 상자가 없습니다. 이미지 위를 끌어서 그려 보세요.';
@@ -869,7 +870,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shortcut_boxClass => '클래스 고르기(선택한 상자도 바뀜)';
 
   @override
-  String get review_title => '검수·통계';
+  String get review_title => '검수와 통계';
 
   @override
   String get review_needsFix => '수정 필요';
@@ -1024,7 +1025,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_statusUnsupported =>
-      '컴퓨터에서 쓸 수 있어요: PC 브라우저(크롬·엣지) 또는 데스크톱 앱';
+      '컴퓨터에서 쓸 수 있어요: PC 브라우저(크롬, 엣지) 또는 데스크톱 앱';
 
   @override
   String get agent_takeBack => '이 탭으로 연결';
@@ -1068,7 +1069,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_nodeHint =>
-      'Cursor·VS Code·터미널 설정은 Node.js 18 이상이 필요해요(Claude는 필요 없음).';
+      'Cursor, VS Code, 터미널 설정은 Node.js 18 이상이 필요해요(Claude는 필요 없음).';
 
   @override
   String get agent_useTitle => '2. 에이전트에게 부탁하기';
@@ -1117,14 +1118,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get data_dropHere => '놓으면 데이터에 추가합니다';
 
   @override
-  String get data_dropHint => '파일·폴더·ZIP을 여기로 끌어다 놓아도 됩니다.';
+  String get data_dropHint => '파일, 폴더, ZIP을 여기로 끌어다 놓아도 됩니다.';
 
   @override
   String get predict_import => '라벨 가져오기';
 
   @override
   String get predict_formats =>
-      'JSON·JSONL·CSV·COCO·YOLO·Pascal VOC·Label Studio, 또는 이를 묶은 ZIP';
+      'JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio, 또는 이를 묶은 ZIP';
 
   @override
   String predict_found(int count) {
@@ -1220,7 +1221,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$total개 중 $done개 처리 · $saved개 저장';
+    return '$total개 중 $done개 처리, $saved개 저장';
   }
 
   @override
@@ -1252,7 +1253,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mode_desc_keypoint =>
-      '객체마다 이름 붙은 점(관절·랜드마크 등)을 찍습니다. 클래스가 점 이름입니다.';
+      '객체마다 이름 붙은 점(관절, 랜드마크 등)을 찍습니다. 클래스가 점 이름입니다.';
 
   @override
   String get keypoint_nameLabel => '키포인트 이름';
@@ -1271,7 +1272,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      '클릭해 점 찍기 · 첫 점을 누르거나 Enter로 닫기 · 도형을 눌러 선택 · 점을 끌어 옮기기';
+      '클릭해 점 찍기, 첫 점을 누르거나 Enter로 닫기, 도형을 눌러 선택, 점을 끌어 옮기기';
 
   @override
   String get polygon_noPolygons => '아직 다각형이 없습니다. 이미지를 클릭해 시작하세요.';
@@ -1301,7 +1302,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get keypoint_hint =>
-      '점 이름을 고르고 이미지를 클릭 · 다음 빈 점이 자동으로 골라집니다 · 점을 끌어 옮기기';
+      '점 이름을 고르고 이미지를 클릭, 다음 빈 점이 자동으로 골라집니다, 점을 끌어 옮기기';
 
   @override
   String keypoint_object(int n) {
@@ -1415,10 +1416,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      '휠: 확대/축소 · Shift+휠: 브러시 크기 · 휠 드래그: 이동 · 오른쪽 클릭/휠 클릭: 빠른 메뉴';
+      '휠: 확대/축소, Shift+휠: 브러시 크기, 휠 드래그: 이동, 오른쪽 클릭/휠 클릭: 빠른 메뉴';
 
   @override
-  String get segmentation_inputHintTouch => '길게 누르기: 빠른 메뉴 · 두 손가락: 확대/이동';
+  String get segmentation_inputHintTouch => '길게 누르기: 빠른 메뉴, 두 손가락: 확대/이동';
 
   @override
   String get key_wheel => '휠';
@@ -1442,7 +1443,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get itemBrowser_open => '항목 찾기';
 
   @override
-  String get itemBrowser_search => '파일 이름·번호·메모';
+  String get itemBrowser_search => '파일 이름, 번호, 메모';
 
   @override
   String get itemBrowser_all => '전체';
@@ -1462,7 +1463,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get shortcut_itemBrowser => '항목 찾기 (검색·필터)';
+  String get shortcut_itemBrowser => '항목 찾기 (검색, 필터)';
 
   @override
   String get activity_title => '작업 이력';
@@ -1578,7 +1579,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return '최근 작업 $when · $who';
+    return '최근 작업 $when, $who';
   }
 
   @override
@@ -1586,10 +1587,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      '오른쪽 클릭/휠 클릭: 빠른 메뉴 · 휠: 확대/축소 · 휠 드래그: 이동';
+      '오른쪽 클릭/휠 클릭: 빠른 메뉴, 휠: 확대/축소, 휠 드래그: 이동';
 
   @override
-  String get canvas_inputHintTouch => '길게 누르기: 빠른 메뉴 · 두 손가락: 확대/이동';
+  String get canvas_inputHintTouch => '길게 누르기: 빠른 메뉴, 두 손가락: 확대/이동';
 
   @override
   String get canvas_removeLastPoint => '마지막 점 지우기';
@@ -1598,10 +1599,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get canvas_objects => '목록';
 
   @override
-  String get classify_swipeHint => '좌우로 밀어 항목 이동 · 두 손가락으로 확대';
+  String get classify_swipeHint => '좌우로 밀어 항목 이동, 두 손가락으로 확대';
 
   @override
-  String get classify_wheelHint => '휠: 확대/축소 · ←/→: 이전 / 다음';
+  String get classify_wheelHint => '휠: 확대/축소, ←/→: 이전 / 다음';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1613,8 +1614,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.';
 
   @override
-  String get review_keyboardHint =>
-      '↑↓ / J K: 이동 · Enter: 열기 · A: 확인 · F: 수정 필요';
+  String get review_keyboardHint => '↑↓ / J K: 이동, Enter: 열기, A: 확인, F: 수정 필요';
 
   @override
   String get review_swipeHint => '오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요';
@@ -1673,7 +1673,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_noNodeNeeded => '다른 설치는 필요 없습니다.';
 
   @override
-  String get projectList_searchHint => '이름·파일·클래스·작업자·메모';
+  String get projectList_searchHint => '이름, 파일, 클래스, 작업자, 메모';
 
   @override
   String projectList_matchClass(String names) {
@@ -1697,7 +1697,8 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get classSuggest_addDataFirst => '데이터를 먼저 넣으면 폴더·파일 이름에서 클래스를 찾아 드려요.';
+  String get classSuggest_addDataFirst =>
+      '데이터를 먼저 넣으면 폴더, 파일 이름에서 클래스를 찾아 드려요.';
 
   @override
   String get classSuggest_fromFolders => '폴더 이름에서 찾은 클래스';
@@ -1809,7 +1810,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get collab_linkValid =>
-      '7일 동안 유효 · 받은 사람은 누구나 참여할 수 있으니 필요한 사람에게만 보내세요.';
+      '7일 동안 유효, 받은 사람은 누구나 참여할 수 있으니 필요한 사람에게만 보내세요.';
 
   @override
   String get collab_revokeLinks => '초대 링크 모두 끊기';
@@ -2085,7 +2086,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get collab_introDataSoon =>
-      '웹에서는 소유자 Google Drive로 데이터 파일을 주고받아요. 다른 곳에서는 URL 데이터는 그대로 보이고, 폴더·파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요.';
+      '웹에서는 소유자 Google Drive로 데이터 파일을 주고받아요. 다른 곳에서는 URL 데이터는 그대로 보이고, 폴더, 파일 데이터는 멤버가 각자 같은 파일을 연결하면 돼요.';
 
   @override
   String get featureRequest_button => '이 기능 요청하기';
@@ -2123,7 +2124,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get data_addBucketHint =>
-      'Amazon S3·Google Cloud Storage·NAS(S3 호환) 폴더를 연결해요';
+      'Amazon S3, Google Cloud Storage, NAS(S3 호환) 폴더를 연결해요';
 
   @override
   String get data_checkUrls => 'URL 데이터 점검';
@@ -2141,7 +2142,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS·기타';
+  String get bucket_kindNas => 'NAS, 기타';
 
   @override
   String get bucket_inputLabel => '버킷 주소 또는 파일 주소 목록';
@@ -2152,7 +2153,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get bucket_nasHint =>
-      '브라우저는 SMB·NFS 공유 폴더를 직접 열 수 없어요. NAS 폴더가 이 컴퓨터에 연결돼 있다면 폴더로 연결하세요. 아니면 NAS의 S3 호환 기능을 켜고 그 주소를 넣으세요.';
+      '브라우저는 SMB, NFS 공유 폴더를 직접 열 수 없어요. NAS 폴더가 이 컴퓨터에 연결돼 있다면 폴더로 연결하세요. 아니면 NAS의 S3 호환 기능을 켜고 그 주소를 넣으세요.';
 
   @override
   String get bucket_paste => '붙여넣고 점검';
@@ -2254,12 +2255,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String bucket_p_noFiles(int count) {
-    return '$count개 중 지원하는 형식(이미지·CSV·JSON·텍스트)의 파일이 없어요.';
+    return '$count개 중 지원하는 형식(이미지, CSV, JSON, 텍스트)의 파일이 없어요.';
   }
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '가져올 파일 $count개 · 지원하지 않는 형식 $skipped개는 건너뛰어요';
+    return '가져올 파일 $count개, 지원하지 않는 형식 $skipped개는 건너뛰어요';
   }
 
   @override
@@ -2397,7 +2398,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get drive_intro =>
-      '이 앱은 고른 파일만 읽을 수 있어요(drive.file 권한). 폴더째 가져오려면 폴더를 열고 파일을 함께 선택하세요(Shift·Ctrl+A).';
+      '이 앱은 고른 파일만 읽을 수 있어요(drive.file 권한). 폴더째 가져오려면 폴더를 열고 파일을 함께 선택하세요(Shift 또는 Ctrl+A).';
 
   @override
   String get drive_pick => 'Google Drive에서 파일 고르기';
@@ -2499,7 +2500,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String drive_p_noUsable(int count) {
-    return '고른 $count개 중 가져올 수 있는 파일(이미지·CSV·JSON·텍스트, 100MB 이하)이 없어요.';
+    return '고른 $count개 중 가져올 수 있는 파일(이미지, CSV, JSON, 텍스트, 100MB 이하)이 없어요.';
   }
 
   @override
@@ -2548,7 +2549,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get admin_users => '가입자';
 
   @override
-  String get admin_usersHint => '콘솔·일일 알림에서 확인';
+  String get admin_usersHint => '콘솔, 일일 알림에서 확인';
 
   @override
   String get admin_statsDenied =>
@@ -2595,10 +2596,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get admin_linkApis => '사용 중인 API(Google Cloud)';
 
   @override
-  String get admin_linkOauth => 'OAuth 클라이언트·API 키';
+  String get admin_linkOauth => 'OAuth 클라이언트, API 키';
 
   @override
-  String get admin_linkUsage => '사용량·요금';
+  String get admin_linkUsage => '사용량, 요금';
 
   @override
   String get admin_linkDigest => '일일 알림 이슈(GitHub)';
@@ -2636,7 +2637,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get taxo_kind_item => '항목 분류';
 
   @override
-  String get taxo_kind_item_desc => '파일(이미지·텍스트·시계열)마다 클래스를 붙여요.';
+  String get taxo_kind_item_desc => '파일(이미지, 텍스트, 시계열)마다 클래스를 붙여요.';
 
   @override
   String get taxo_kind_pair => '두 항목 비교';
@@ -2709,7 +2710,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mode_desc_timeSeriesSpan =>
-      '시계열(.csv) 그래프를 끌어 구간(이벤트·이상·동작)에 클래스를 붙여요.';
+      '시계열(.csv) 그래프를 끌어 구간(이벤트, 이상, 동작)에 클래스를 붙여요.';
 
   @override
   String get timeSpan_notSeries =>
@@ -2758,10 +2759,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      '휠: 확대·축소 · Shift+휠, 가로 스크롤, 휠 끌기: 이동 · 트랙패드는 두 손가락 오므리기';
+      '휠: 확대, 축소, Shift+휠, 가로 스크롤, 휠 끌기: 이동, 트랙패드는 두 손가락 오므리기';
 
   @override
-  String get timeSpan_zoomHintTouch => '두 손가락: 확대·이동';
+  String get timeSpan_zoomHintTouch => '두 손가락: 확대, 이동';
 
   @override
   String get timeSpan_overview => '전체 그래프 — 끌어서 보는 위치 이동';
@@ -2795,7 +2796,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '의견 불일치 $count건 · 평균 일치도 $percent';
+    return '의견 불일치 $count건, 평균 일치도 $percent';
   }
 
   @override
@@ -2848,7 +2849,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return '$names와(과) 의견이 달라요 · 검수 대기';
+    return '$names와(과) 의견이 달라요, 검수 대기';
   }
 
   @override
@@ -2920,7 +2921,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get dispute_noPreview => '미리보기 없음 · 라벨링 화면에서 확인';
+  String get dispute_noPreview => '미리보기 없음, 라벨링 화면에서 확인';
 
   @override
   String get review_disputed => '검수 대기';
@@ -2950,12 +2951,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return '이중 라벨링 결과가 $names와(과) 달라요 · 검수 대기';
+    return '이중 라벨링 결과가 $names와(과) 달라요, 검수 대기';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return '블라인드 이중 라벨링 $count건 · 일치도 $percent · κ $kappa';
+    return '블라인드 이중 라벨링 $count건, 일치도 $percent, κ $kappa';
   }
 
   @override
@@ -2992,20 +2993,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_setupDesc =>
-      '이 컴퓨터의 Claude·Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다.';
+      '이 컴퓨터의 Claude, Claude Code, Cursor, VS Code, Codex를 찾아 모두 추가합니다.';
 
   @override
   String get agent_setupNote =>
       '끝나면 에이전트 앱을 완전히 종료했다가 다시 여세요. 웹페이지는 보안상 컴퓨터에 설치된 앱을 볼 수 없어서, 이 명령이 대신 찾아 줍니다.';
 
   @override
-  String get agent_manualTitle => 'Claude Code·Codex·다른 앱 (터미널)';
+  String get agent_manualTitle => 'Claude Code, Codex, 다른 앱 (터미널)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude 데스크톱 앱';
 
   @override
-  String get agent_claudeCodePart => 'Claude Code (터미널·데스크톱 앱의 Code 탭)';
+  String get agent_claudeCodePart => 'Claude Code (터미널, 데스크톱 앱의 Code 탭)';
 
   @override
   String get agent_copilotDesc =>
@@ -3016,7 +3017,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_trouble1 =>
-      '에이전트 앱을 완전히 종료(트레이·메뉴 막대 포함)했다가 다시 여세요. 도우미는 앱과 함께 켜집니다.';
+      '에이전트 앱을 완전히 종료(트레이, 메뉴 막대 포함)했다가 다시 여세요. 도우미는 앱과 함께 켜집니다.';
 
   @override
   String get agent_trouble2 =>
@@ -3050,7 +3051,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_desktopDesc =>
-      '이 PC의 Claude·Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.';
+      '이 PC의 Claude, Claude Code, Cursor, VS Code, Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.';
 
   @override
   String get agent_desktopButton => '에이전트 앱 찾아서 연결';
@@ -3085,7 +3086,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_otherDesc =>
-      '이 PC의 Claude Code·Cursor·VS Code·Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.';
+      '이 PC의 Claude Code, Cursor, VS Code, Codex를 찾아 모두 추가합니다. 원래 설정은 .bak으로 남겨요.';
 
   @override
   String get agent_otherButton => '다른 앱 찾아서 연결';
@@ -3098,7 +3099,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get agent_useNowTitle => '에이전트에게 부탁하기';
 
   @override
-  String get agent_addEachDesc => 'Claude 확장 또는 Cursor·VS Code 버튼';
+  String get agent_addEachDesc => 'Claude 확장 또는 Cursor, VS Code 버튼';
 
   @override
   String get agent_addDescWeb =>
@@ -3113,7 +3114,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_trouble3 =>
-      '가능하면 크롬이나 엣지를 쓰세요. Cursor·VS Code·Claude Code·Codex는 Node.js 18 이상도 필요해요.';
+      '가능하면 크롬이나 엣지를 쓰세요. Cursor, VS Code, Claude Code, Codex는 Node.js 18 이상도 필요해요.';
 
   @override
   String agent_restartApps(String apps) {
@@ -3197,16 +3198,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get splash_featKeypoint => '키포인트 찍기';
 
   @override
-  String get splash_featTimeseries => '텍스트·시계열 구간';
+  String get splash_featTimeseries => '텍스트, 시계열 구간';
 
   @override
   String get splash_featCollab => '함께 라벨링';
 
   @override
-  String get splash_featReview => '검수·결과 비교';
+  String get splash_featReview => '검수, 결과 비교';
 
   @override
-  String get splash_featExport => 'COCO·YOLO로 내보내기';
+  String get splash_featExport => 'COCO, YOLO로 내보내기';
 
   @override
   String get common_clear => '지우기';
@@ -3306,7 +3307,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_disconnectDesc =>
-      '이 PC의 에이전트 앱(Claude·Cursor·VS Code·Codex)에서 zae-labeler를 빼고, 여기의 연결도 끕니다. 에이전트 구독(요금제)은 해지되지 않아요.';
+      '이 PC의 에이전트 앱(Claude, Cursor, VS Code, Codex)에서 zae-labeler를 빼고, 여기의 연결도 끕니다. 에이전트 구독(요금제)은 해지되지 않아요.';
 
   @override
   String get agent_disconnectButton => '에이전트 앱에서 연결 해제';
@@ -3414,7 +3415,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return '이 기기 $here개 · Drive $drive개 · 전체 $total개';
+    return '이 기기 $here개, Drive $drive개, 전체 $total개';
   }
 
   @override
@@ -3454,7 +3455,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fmt_vocXml_desc =>
-      '이미지마다 Annotations/ 폴더에 XML 하나(픽셀 좌표 상자). TensorFlow·MMDetection 등 대부분의 탐지 도구가 읽습니다.';
+      '이미지마다 Annotations/ 폴더에 XML 하나(픽셀 좌표 상자). TensorFlow, MMDetection 등 대부분의 탐지 도구가 읽습니다.';
 
   @override
   String get fmt_conll => 'CoNLL (BIO)';
@@ -3475,7 +3476,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get fmt_huggingFace_desc =>
-      '파일과 metadata.jsonl — datasets.load_dataset(\"imagefolder\")로 바로 읽습니다. 텍스트 구간은 tokens·ner_tags.';
+      '파일과 metadata.jsonl — datasets.load_dataset(\"imagefolder\")로 바로 읽습니다. 텍스트 구간은 tokens, ner_tags.';
 
   @override
   String get prediction_asConfirmed => '확정 라벨로 저장';
@@ -3613,7 +3614,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_zoom_bTouch =>
-      '두 손가락으로 확대·이동해요. 그리거나 크기를 바꾸는 동안 손가락 위에 돋보기가 떠요. 길게 누르면 빠른 메뉴가 열려요.';
+      '두 손가락으로 확대, 이동해요. 그리거나 크기를 바꾸는 동안 손가락 위에 돋보기가 떠요. 길게 누르면 빠른 메뉴가 열려요.';
 
   @override
   String get guide_zoom_bDesktop =>
@@ -3661,7 +3662,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_mask1_b => '클래스를 고르고 물체 위를 문질러 칠해요. 넘친 곳은 지우개로 지워요.';
 
   @override
-  String get guide_mask2_t => '채우기·엣지 따기';
+  String get guide_mask2_t => '채우기, 엣지 따기';
 
   @override
   String get guide_mask2_b =>
@@ -3711,7 +3712,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_pc1_b =>
-      '프로젝트 이름을 적고 하려는 작업(분류·상자·윤곽선·점·영역 칠하기·구간 등)을 골라요. 고른 종류에 맞는 데이터 형식만 받아요.';
+      '프로젝트 이름을 적고 하려는 작업(분류, 상자, 윤곽선, 점, 영역 칠하기, 구간 등)을 골라요. 고른 종류에 맞는 데이터 형식만 받아요.';
 
   @override
   String get guide_pc2_t => '데이터 넣기';
@@ -3722,14 +3723,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_pc2_bDesktop =>
-      '파일·폴더·ZIP을 창에 끌어다 놓거나 버튼으로 골라요. 인터넷 주소 목록도 붙여 넣을 수 있어요. 데이터는 이 기기에만 저장돼요.';
+      '파일, 폴더, ZIP을 창에 끌어다 놓거나 버튼으로 골라요. 인터넷 주소 목록도 붙여 넣을 수 있어요. 데이터는 이 기기에만 저장돼요.';
 
   @override
   String get guide_pc3_t => '클래스(이름표) 정하기';
 
   @override
   String get guide_pc3_b =>
-      '데이터를 먼저 넣으면 폴더·파일 이름에서 찾은 후보가 떠요. 눌러서 추가하고 끌어서 순서를 바꿔요. 앞의 9개에는 1~9 단축키가 붙어요.';
+      '데이터를 먼저 넣으면 폴더, 파일 이름에서 찾은 후보가 떠요. 눌러서 추가하고 끌어서 순서를 바꿔요. 앞의 9개에는 1~9 단축키가 붙어요.';
 
   @override
   String get guide_pc4_t => '라벨링 시작';
@@ -3808,7 +3809,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get askAi_privacy =>
-      '프로젝트 이름·클래스·개수·파일 이름·라벨이 이 기기에서 Anthropic으로 전송됩니다. 데이터 파일은 보내지 않습니다. 요금은 키의 계정에 청구됩니다.';
+      '프로젝트 이름, 클래스, 개수, 파일 이름, 라벨이 이 기기에서 Anthropic으로 전송됩니다. 데이터 파일은 보내지 않습니다. 요금은 키의 계정에 청구됩니다.';
 
   @override
   String get askAi_hint => '질문을 입력하세요';
@@ -3951,7 +3952,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return '최근 30일: 라벨 $labels · 검수 $reviews · AI·에이전트 $ai';
+    return '최근 30일: 라벨 $labels, 검수 $reviews, AI, 에이전트 $ai';
   }
 
   @override
@@ -3997,7 +3998,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '프로젝트 $projects개 · 항목 $items개';
+    return '프로젝트 $projects개, 항목 $items개';
   }
 
   @override
@@ -4014,7 +4015,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get myPage_deviceHint =>
-      '데이터 파일(이미지·텍스트 등)은 Google Drive에 보관하지 않으면 이 기기에만 있어요.';
+      '데이터 파일(이미지, 텍스트 등)은 Google Drive에 보관하지 않으면 이 기기에만 있어요.';
 
   @override
   String get myPage_persist => '브라우저에 보관 유지 요청';
@@ -4028,7 +4029,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get clearDevice_confirm =>
-      '먼저 변경 사항을 모두 올린 뒤, 이 기기의 프로젝트·라벨·데이터 파일을 지우고 프로젝트와 라벨을 클라우드에서 다시 받아요. Google Drive에 보관하지 않은 데이터 파일은 다시 골라야 해요.';
+      '먼저 변경 사항을 모두 올린 뒤, 이 기기의 프로젝트, 라벨, 데이터 파일을 지우고 프로젝트와 라벨을 클라우드에서 다시 받아요. Google Drive에 보관하지 않은 데이터 파일은 다시 골라야 해요.';
 
   @override
   String get clearDevice_action => '비우기';
@@ -4049,10 +4050,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get askAi_q5 => '이 프로젝트를 YOLO로 내보내려면 어떻게 해?';
 
   @override
-  String get feedback_menu => '의견·기능 요청 보내기';
+  String get feedback_menu => '의견, 기능 요청 보내기';
 
   @override
-  String get feedback_title => '의견·기능 요청';
+  String get feedback_title => '의견, 기능 요청';
 
   @override
   String get feedback_intro => '필요한 기능이나 불편했던 점을 알려 주세요. 개발자가 모두 읽어요.';
@@ -4061,7 +4062,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get feedback_kindFeature => '기능 요청';
 
   @override
-  String get feedback_kindProblem => '불편·문제';
+  String get feedback_kindProblem => '불편, 문제';
 
   @override
   String get feedback_kindOther => '기타';
@@ -4096,7 +4097,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get feedback_none => '아직 받은 의견이 없어요.';
 
   @override
-  String get feedback_adminSection => '의견·기능 요청';
+  String get feedback_adminSection => '의견, 기능 요청';
 
   @override
   String get feedback_wantDesktopDrive => '데스크톱 앱에서도 쓰고 싶어요';
@@ -4159,16 +4160,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get askAi_actDismissed => '실행하지 않았어요.';
 
   @override
-  String get askAi_actFailed => '실행하지 못했어요. 검수·통계 화면에서 다시 해 주세요.';
+  String get askAi_actFailed => '실행하지 못했어요. 검수, 통계 화면에서 다시 해 주세요.';
 
   @override
   String get askAi_toolPropose => '제안';
 
   @override
-  String get projectTile_askAiHint => '진행·품질·사용법을 물어봐요';
+  String get projectTile_askAiHint => '진행, 품질, 사용법을 물어봐요';
 
   @override
-  String get feedback_respond => '상태·답 남기기';
+  String get feedback_respond => '상태, 답 남기기';
 
   @override
   String get feedback_delete => '지우기';
@@ -4277,7 +4278,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get timeSpan_formatIndex => '시간·번호로 보이는 열은 건너뛰었습니다';
+  String get timeSpan_formatIndex => '시간, 번호로 보이는 열은 건너뛰었습니다';
 
   @override
   String timeSpan_formatSkipped(int count) {
@@ -4405,7 +4406,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hub_agentDesc =>
-      'Claude Desktop·Cursor 등 이미 쓰는 에이전트가 데이터를 보고 라벨을 제안합니다.';
+      'Claude Desktop, Cursor 등 이미 쓰는 에이전트가 데이터를 보고 라벨을 제안합니다.';
 
   @override
   String get hub_agentOpen => '연결 설정';
@@ -4415,7 +4416,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get hub_importDesc =>
-      '직접 돌린 모델의 결과(COCO·YOLO·JSON 등)를 가져와 검수 화면에서 확인합니다.';
+      '직접 돌린 모델의 결과(COCO, YOLO, JSON 등)를 가져와 검수 화면에서 확인합니다.';
 
   @override
   String get hub_pickProject => '프로젝트 고르기';
@@ -4449,7 +4450,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get local_intro =>
-      'Apache·MIT 라이선스 모델을 이 브라우저에 받아 씁니다. 파일은 기기 밖으로 나가지 않습니다.';
+      'Apache, MIT 라이선스 모델을 이 브라우저에 받아 씁니다. 파일은 기기 밖으로 나가지 않습니다.';
 
   @override
   String get local_runsHere =>
@@ -4462,7 +4463,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get local_taskDetect => '박스';
 
   @override
-  String get local_taskCoco => '박스 · 80종';
+  String get local_taskCoco => '박스, 80종';
 
   @override
   String get local_descClassify => '학습 없이 클래스 이름만으로 이미지를 분류합니다.';
@@ -4502,7 +4503,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get local_failed => '받지 못함';
 
   @override
-  String get local_webOnly => '웹 앱(크롬·엣지)에서 쓸 수 있습니다.';
+  String get local_webOnly => '웹 앱(크롬, 엣지)에서 쓸 수 있습니다.';
 
   @override
   String get local_desktopHint =>
@@ -4516,7 +4517,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String segmentation_smartModel(String model) {
-    return '$model · CPU';
+    return '$model (CPU)';
   }
 
   @override
@@ -4552,7 +4553,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '$model · GPU';
+    return '$model (GPU)';
   }
 
   @override
@@ -4620,7 +4621,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return '시험 통과 · $sec초 · $device';
+    return '시험 통과, $sec초, $device';
   }
 
   @override
@@ -4651,7 +4652,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get local_groupBox => '박스';
 
   @override
-  String get local_groupRegion => '영역 칠하기·다각형';
+  String get local_groupRegion => '영역 칠하기, 다각형';
 
   @override
   String local_groupFits(int count) {
@@ -4666,7 +4667,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String hub_lastUse(String project, int count, String when) {
-    return '최근 적용: $project · 제안 $count개 · $when';
+    return '최근 적용: $project, 제안 $count개, $when';
   }
 
   @override
@@ -4881,7 +4882,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get local_fitNote =>
-      '브라우저가 알려 준 기기 정보(메모리·저장 공간)로 어림한 결과예요. 확실히 알려면 시험 실행을 눌러 보세요.';
+      '브라우저가 알려 준 기기 정보(메모리, 저장 공간)로 어림한 결과예요. 확실히 알려면 시험 실행을 눌러 보세요.';
 
   @override
   String get review_addNote => '메모 달기';
@@ -4933,7 +4934,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstSteps_reviewHint => '맞으면 확인, 틀리면 수정 필요로 표시해요';
 
   @override
-  String get firstSteps_exportHint => '학습에 쓸 파일(COCO·YOLO 등)로 받아요';
+  String get firstSteps_exportHint => '학습에 쓸 파일(COCO, YOLO 등)로 받아요';
 
   @override
   String get projectList_orOwnData => '또는 내 데이터로 시작';

@@ -268,7 +268,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return '$position件目 · $name';
+    return '$position件目、$name';
   }
 
   @override
@@ -451,10 +451,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get projectTile_more => 'その他の操作';
 
   @override
-  String get projectTile_files => '書き出し・バックアップ';
+  String get projectTile_files => '書き出し、バックアップ';
 
   @override
-  String get projectTile_exportHint => 'COCO・YOLOなどの学習用形式';
+  String get projectTile_exportHint => 'COCO、YOLOなどの学習用形式';
 
   @override
   String get projectTile_downloadHint => '設定とラベルを1つのファイルに（別の端末で読み込み用）';
@@ -656,7 +656,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '1項目につき1行（図形モードでは箱・ポリゴン・物体ごと）。Excelで開けます。';
+  String get fmt_csv_desc => '1項目につき1行（図形モードでは箱、ポリゴン、物体ごと）。Excelで開けます。';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -680,7 +680,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fmt_pairCsv => 'ペアCSV';
 
   @override
-  String get fmt_pairCsv_desc => '1行に基準・比較ファイルと関係。';
+  String get fmt_pairCsv_desc => '1行に基準、比較ファイルと関係。';
 
   @override
   String get fmt_maskPng => 'マスクPNG';
@@ -846,8 +846,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bbox_boxes => 'ボックス';
 
   @override
-  String get bbox_hint =>
-      'ドラッグで描く · タップで選択（重なりはもう一度タップ） · ハンドルや辺をドラッグでサイズ変更、内側で移動';
+  String get bbox_hint => 'ドラッグで描く、タップで選択（重なりはもう一度タップ）、ハンドルや辺をドラッグでサイズ変更、内側で移動';
 
   @override
   String get bbox_noBoxes => 'ボックスがまだありません。画像上をドラッグして描いてください。';
@@ -868,7 +867,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortcut_boxClass => 'クラスを指定（選択中のボックスも変更）';
 
   @override
-  String get review_title => 'レビュー・統計';
+  String get review_title => 'レビューと統計';
 
   @override
   String get review_needsFix => '要修正';
@@ -1235,7 +1234,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$total件中$done件 · $saved件保存';
+    return '$total件中$done件、$saved件保存';
   }
 
   @override
@@ -1290,7 +1289,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'クリックで点を追加 · 最初の点をクリックかEnterで閉じる · 図形をクリックで選択 · 点をドラッグで移動';
+      'クリックで点を追加、最初の点をクリックかEnterで閉じる、図形をクリックで選択、点をドラッグで移動';
 
   @override
   String get polygon_noPolygons => 'ポリゴンがまだありません。画像をクリックして始めてください。';
@@ -1319,7 +1318,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortcut_polygonEsc => '描いている図形をキャンセル、または選択解除';
 
   @override
-  String get keypoint_hint => '点の名前を選んで画像をクリック · 次の未配置の点が自動で選ばれます · 点をドラッグで移動';
+  String get keypoint_hint => '点の名前を選んで画像をクリック、次の未配置の点が自動で選ばれます、点をドラッグで移動';
 
   @override
   String keypoint_object(int n) {
@@ -1433,10 +1432,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'ホイール: 拡大縮小 · Shift+ホイール: ブラシサイズ · ホイールドラッグ: 移動 · 右クリックまたはホイールクリック: クイックメニュー';
+      'ホイール: 拡大縮小、Shift+ホイール: ブラシサイズ、ホイールドラッグ: 移動、右クリックまたはホイールクリック: クイックメニュー';
 
   @override
-  String get segmentation_inputHintTouch => '長押し: クイックメニュー · 2本指: 拡大と移動';
+  String get segmentation_inputHintTouch => '長押し: クイックメニュー、2本指: 拡大と移動';
 
   @override
   String get key_wheel => 'ホイール';
@@ -1596,7 +1595,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return '最終作業 $when · $who';
+    return '最終作業 $when、$who';
   }
 
   @override
@@ -1604,10 +1603,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      '右クリック / ホイールクリック: クイックメニュー · ホイール: 拡大縮小 · ホイールドラッグ: 移動';
+      '右クリック / ホイールクリック: クイックメニュー、ホイール: 拡大縮小、ホイールドラッグ: 移動';
 
   @override
-  String get canvas_inputHintTouch => '長押し: クイックメニュー · 2本指: 拡大 / 移動';
+  String get canvas_inputHintTouch => '長押し: クイックメニュー、2本指: 拡大 / 移動';
 
   @override
   String get canvas_removeLastPoint => '最後の点を削除';
@@ -1616,10 +1615,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get canvas_objects => '一覧';
 
   @override
-  String get classify_swipeHint => '左右にスワイプで項目を移動 · ピンチで拡大';
+  String get classify_swipeHint => '左右にスワイプで項目を移動、ピンチで拡大';
 
   @override
-  String get classify_wheelHint => 'ホイール: 拡大縮小 · ←/→: 前 / 次';
+  String get classify_wheelHint => 'ホイール: 拡大縮小、←/→: 前 / 次';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1631,7 +1630,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '語を選んでクラスをタップします（選択メニューからも可）。ハイライトされた範囲をタップで選択します。';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K: 移動 · Enter: 開く · A: 確認 · F: 要修正';
+  String get review_keyboardHint => '↑↓ / J K: 移動、Enter: 開く、A: 確認、F: 要修正';
 
   @override
   String get review_swipeHint => '右にスワイプで確認、左で要修正';
@@ -1691,7 +1690,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agent_noNodeNeeded => '他にインストールは不要です。';
 
   @override
-  String get projectList_searchHint => '名前・ファイル・クラス・作業者・メモ';
+  String get projectList_searchHint => '名前、ファイル、クラス、作業者、メモ';
 
   @override
   String projectList_matchClass(String names) {
@@ -1824,7 +1823,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get collab_copy => 'コピー';
 
   @override
-  String get collab_linkValid => '7日間有効 · リンクを持つ人は誰でも参加できるので、必要な人にだけ送ってください。';
+  String get collab_linkValid => '7日間有効、リンクを持つ人は誰でも参加できるので、必要な人にだけ送ってください。';
 
   @override
   String get collab_revokeLinks => 'すべての招待リンクを無効にする';
@@ -2153,7 +2152,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · その他';
+  String get bucket_kindNas => 'NAS、その他';
 
   @override
   String get bucket_inputLabel => 'バケットのアドレスまたはファイルURL';
@@ -2271,7 +2270,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '$count件のファイルを読み込めます · 非対応の$skipped件はスキップ';
+    return '$count件のファイルを読み込めます、非対応の$skipped件はスキップ';
   }
 
   @override
@@ -2609,7 +2608,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get admin_linkApis => '有効な API（Google Cloud）';
 
   @override
-  String get admin_linkOauth => 'OAuth クライアント · API キー';
+  String get admin_linkOauth => 'OAuth クライアント、API キー';
 
   @override
   String get admin_linkUsage => '使用量と請求';
@@ -2773,10 +2772,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'ホイール: 拡大・縮小 · Shift+ホイール、横スクロール、ホイールドラッグ: 移動 · トラックパッドはピンチ';
+      'ホイール: 拡大、縮小、Shift+ホイール、横スクロール、ホイールドラッグ: 移動、トラックパッドはピンチ';
 
   @override
-  String get timeSpan_zoomHintTouch => '2本指: 拡大・移動';
+  String get timeSpan_zoomHintTouch => '2本指: 拡大、移動';
 
   @override
   String get timeSpan_overview => '系列全体 — ドラッグで表示位置を移動';
@@ -2810,7 +2809,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '相違 $count件 · 平均一致度 $percent';
+    return '相違 $count件、平均一致度 $percent';
   }
 
   @override
@@ -2862,7 +2861,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return '$names が違うラベルを付けました · レビュー待ち';
+    return '$names が違うラベルを付けました、レビュー待ち';
   }
 
   @override
@@ -2964,12 +2963,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return '二重ラベリングが $names と異なります · レビュー待ち';
+    return '二重ラベリングが $names と異なります、レビュー待ち';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'ブラインド二重ラベリング: $count件 · 一致度 $percent · κ $kappa';
+    return 'ブラインド二重ラベリング: $count件、一致度 $percent、κ $kappa';
   }
 
   @override
@@ -3012,13 +3011,13 @@ class AppLocalizationsJa extends AppLocalizations {
       '終わったらエージェントアプリを終了して開き直してください。Webページはパソコンのアプリを調べられないため、このコマンド1つで調べます。';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · その他のアプリ（ターミナル）';
+  String get agent_manualTitle => 'Claude Code、Codex、その他のアプリ（ターミナル）';
 
   @override
   String get agent_claudeDesktopPart => 'Claude デスクトップアプリ';
 
   @override
-  String get agent_claudeCodePart => 'Claude Code（ターミナル · デスクトップアプリの Code タブ）';
+  String get agent_claudeCodePart => 'Claude Code（ターミナル、デスクトップアプリの Code タブ）';
 
   @override
   String get agent_copilotDesc =>
@@ -3211,7 +3210,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_featKeypoint => 'キーポイントを打つ';
 
   @override
-  String get splash_featTimeseries => 'テキスト・時間範囲';
+  String get splash_featTimeseries => 'テキスト、時間範囲';
 
   @override
   String get splash_featCollab => 'みんなでラベリング';
@@ -3220,7 +3219,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_featReview => 'レビューと比較';
 
   @override
-  String get splash_featExport => 'COCO・YOLO で書き出し';
+  String get splash_featExport => 'COCO、YOLO で書き出し';
 
   @override
   String get common_clear => 'クリア';
@@ -3428,7 +3427,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'この端末 $here · ドライブ $drive · 合計 $total';
+    return 'この端末 $here、ドライブ $drive、合計 $total';
   }
 
   @override
@@ -3640,7 +3639,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_zoom_bTouch =>
-      '2本指でピンチして拡大・移動します。描いたりサイズを変えたりする間は、ルーペが指の下を見せます。長押しでクイックメニュー。';
+      '2本指でピンチして拡大、移動します。描いたりサイズを変えたりする間は、ルーペが指の下を見せます。長押しでクイックメニュー。';
 
   @override
   String get guide_zoom_bDesktop =>
@@ -3738,7 +3737,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_pc1_b =>
-      'プロジェクト名を付け、作業（分類・ボックス・輪郭・点・領域塗り・範囲など）を選びます。種類に合うデータ形式だけ受け付けます。';
+      'プロジェクト名を付け、作業（分類、ボックス、輪郭、点、領域塗り、範囲など）を選びます。種類に合うデータ形式だけ受け付けます。';
 
   @override
   String get guide_pc2_t => 'データを入れる';
@@ -3749,7 +3748,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_pc2_bDesktop =>
-      'ファイル・フォルダ・ZIPをウィンドウにドラッグするか、ボタンを使います。Webアドレスの一覧を貼り付けることもできます。データはこの端末に保存されます。';
+      'ファイル、フォルダ、ZIPをウィンドウにドラッグするか、ボタンを使います。Webアドレスの一覧を貼り付けることもできます。データはこの端末に保存されます。';
 
   @override
   String get guide_pc3_t => 'クラス（名前）を決める';
@@ -3832,7 +3831,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get askAi_privacy =>
-      'プロジェクト名・クラス・件数・ファイル名・ラベルがこの端末から Anthropic に送られます。データファイルは送りません。料金はキーのアカウントに請求されます。';
+      'プロジェクト名、クラス、件数、ファイル名、ラベルがこの端末から Anthropic に送られます。データファイルは送りません。料金はキーのアカウントに請求されます。';
 
   @override
   String get askAi_hint => '質問を入力';
@@ -3975,7 +3974,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return '直近 30 日: ラベル $labels · レビュー $reviews · AI・エージェント $ai';
+    return '直近 30 日: ラベル $labels、レビュー $reviews、AI、エージェント $ai';
   }
 
   @override
@@ -4021,7 +4020,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return 'プロジェクト $projects 件 · 項目 $items 件';
+    return 'プロジェクト $projects 件、項目 $items 件';
   }
 
   @override
@@ -4038,7 +4037,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myPage_deviceHint =>
-      'データファイル(画像・テキストなど)は、Google Drive に保管しない限りこの端末にだけあります。';
+      'データファイル(画像、テキストなど)は、Google Drive に保管しない限りこの端末にだけあります。';
 
   @override
   String get myPage_persist => 'ブラウザーに保持を依頼';
@@ -4052,7 +4051,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clearDevice_confirm =>
-      'まず変更をすべてアップロードしてから、この端末のプロジェクト・ラベル・データファイルを削除し、プロジェクトとラベルをクラウドから取り直します。Google Drive に保管していないデータファイルは選び直す必要があります。';
+      'まず変更をすべてアップロードしてから、この端末のプロジェクト、ラベル、データファイルを削除し、プロジェクトとラベルをクラウドから取り直します。Google Drive に保管していないデータファイルは選び直す必要があります。';
 
   @override
   String get clearDevice_action => '空にする';
@@ -4073,10 +4072,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_q5 => 'このプロジェクトをYOLOで書き出すには?';
 
   @override
-  String get feedback_menu => 'ご意見・機能リクエストを送る';
+  String get feedback_menu => 'ご意見、機能リクエストを送る';
 
   @override
-  String get feedback_title => 'ご意見・機能リクエスト';
+  String get feedback_title => 'ご意見、機能リクエスト';
 
   @override
   String get feedback_intro => 'ほしい機能や不便だった点を教えてください。開発者がすべて読みます。';
@@ -4085,7 +4084,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedback_kindFeature => '機能リクエスト';
 
   @override
-  String get feedback_kindProblem => '不便・問題';
+  String get feedback_kindProblem => '不便、問題';
 
   @override
   String get feedback_kindOther => 'その他';
@@ -4121,7 +4120,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedback_none => 'まだ届いたご意見はありません。';
 
   @override
-  String get feedback_adminSection => 'ご意見・機能リクエスト';
+  String get feedback_adminSection => 'ご意見、機能リクエスト';
 
   @override
   String get feedback_wantDesktopDrive => 'デスクトップアプリでも使いたい';
@@ -4184,16 +4183,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_actDismissed => '実行しませんでした。';
 
   @override
-  String get askAi_actFailed => '実行できませんでした。確認・統計画面からもう一度お試しください。';
+  String get askAi_actFailed => '実行できませんでした。確認、統計画面からもう一度お試しください。';
 
   @override
   String get askAi_toolPropose => '提案';
 
   @override
-  String get projectTile_askAiHint => '進み具合・品質・使い方を質問';
+  String get projectTile_askAiHint => '進み具合、品質、使い方を質問';
 
   @override
-  String get feedback_respond => '状況・返信';
+  String get feedback_respond => '状況、返信';
 
   @override
   String get feedback_delete => '削除';
@@ -4301,7 +4300,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get timeSpan_formatIndex => '時刻・番号らしき列は飛ばしました';
+  String get timeSpan_formatIndex => '時刻、番号らしき列は飛ばしました';
 
   @override
   String timeSpan_formatSkipped(int count) {
@@ -4438,7 +4437,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get hub_importDesc =>
-      '自分で動かしたモデルの結果（COCO・YOLO・JSON など）を取り込み、検収画面で確認します。';
+      '自分で動かしたモデルの結果（COCO、YOLO、JSON など）を取り込み、検収画面で確認します。';
 
   @override
   String get hub_pickProject => 'プロジェクトを選ぶ';
@@ -4472,7 +4471,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get local_intro =>
-      'Apache・MIT ライセンスのモデルをこのブラウザに取り込んで使います。ファイルは端末の外に出ません。';
+      'Apache、MIT ライセンスのモデルをこのブラウザに取り込んで使います。ファイルは端末の外に出ません。';
 
   @override
   String get local_runsHere =>
@@ -4485,7 +4484,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get local_taskDetect => 'ボックス';
 
   @override
-  String get local_taskCoco => 'ボックス · 80種';
+  String get local_taskCoco => 'ボックス、80種';
 
   @override
   String get local_descClassify => '学習なしでクラス名だけで画像を分類します。';
@@ -4525,7 +4524,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get local_failed => 'ダウンロード失敗';
 
   @override
-  String get local_webOnly => 'Web アプリ（Chrome・Edge）で使えます。';
+  String get local_webOnly => 'Web アプリ（Chrome、Edge）で使えます。';
 
   @override
   String get local_desktopHint =>
@@ -4539,7 +4538,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String segmentation_smartModel(String model) {
-    return '$model · CPU';
+    return '$model (CPU)';
   }
 
   @override
@@ -4575,7 +4574,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '$model · GPU';
+    return '$model (GPU)';
   }
 
   @override
@@ -4643,7 +4642,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'テスト成功 · $sec秒 · $device';
+    return 'テスト成功、$sec秒、$device';
   }
 
   @override
@@ -4674,7 +4673,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get local_groupBox => 'ボックス';
 
   @override
-  String get local_groupRegion => '領域を塗る・ポリゴン';
+  String get local_groupRegion => '領域を塗る、ポリゴン';
 
   @override
   String local_groupFits(int count) {
@@ -4689,7 +4688,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String hub_lastUse(String project, int count, String when) {
-    return '最近の適用: $project · 提案 $count 件 · $when';
+    return '最近の適用: $project、提案 $count 件、$when';
   }
 
   @override
@@ -4903,7 +4902,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get local_fitNote =>
-      'ブラウザが知らせる端末情報(メモリ・空き容量)からの目安です。確かめるにはテスト実行を押してください。';
+      'ブラウザが知らせる端末情報(メモリ、空き容量)からの目安です。確かめるにはテスト実行を押してください。';
 
   @override
   String get review_addNote => 'メモを追加';
@@ -4955,7 +4954,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstSteps_reviewHint => '合っていれば確認、違えば要修正にします';
 
   @override
-  String get firstSteps_exportHint => '学習用のファイル（COCO・YOLOなど）で受け取ります';
+  String get firstSteps_exportHint => '学習用のファイル（COCO、YOLOなど）で受け取ります';
 
   @override
   String get projectList_orOwnData => 'または自分のデータで始める';

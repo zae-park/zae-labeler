@@ -205,7 +205,7 @@ class ActivityTile extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final time = relative ? relativeTime(l, event.at) : '${event.at.hour.toString().padLeft(2, '0')}:${event.at.minute.toString().padLeft(2, '0')}';
-    final detail = (event.detail ?? '').isEmpty ? '' : ' · ${event.detail}';
+    final detail = (event.detail ?? '').isEmpty ? '' : ', ${event.detail}';
     return ListTile(
       dense: true,
       onTap: onTap,
@@ -215,11 +215,7 @@ class ActivityTile extends StatelessWidget {
         child: Icon(eventIcon(event.type), size: 18, color: theme.colorScheme.onSecondaryContainer),
       ),
       title: Text(eventText(l, event), maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text(
-        '${projectName == null ? '' : '$projectName · '}${actorLabel(l, event.actor)} · $time$detail',
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
+      subtitle: Text('${projectName == null ? '' : '$projectName, '}${actorLabel(l, event.actor)}, $time$detail', maxLines: 1, overflow: TextOverflow.ellipsis),
       trailing: onTap == null ? null : const Icon(LucideIcons.chevronRight, size: 18),
     );
   }

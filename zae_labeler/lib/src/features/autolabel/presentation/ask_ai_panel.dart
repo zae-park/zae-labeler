@@ -176,7 +176,7 @@ class _AskAiPanelState extends ConsumerState<AskAiPanel> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(l.askAi_title, style: theme.textTheme.titleMedium),
-                Text('${widget.project.name} · ${autoLabelModelName(settings.model)}', style: muted, maxLines: 1, overflow: TextOverflow.ellipsis),
+                Text('${widget.project.name}, ${autoLabelModelName(settings.model)}', style: muted, maxLines: 1, overflow: TextOverflow.ellipsis),
               ],
             ),
           ),

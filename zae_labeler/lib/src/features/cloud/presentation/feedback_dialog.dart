@@ -216,7 +216,7 @@ class FeedbackList extends ConsumerWidget {
                             if (e.email.isNotEmpty) e.email,
                             [e.platform, e.lang].where((s) => s.isNotEmpty).join('/'),
                             if (e.createdAt != null) loc.formatShortDate(e.createdAt!),
-                          ].where((s) => s.isNotEmpty).join(' · '),
+                          ].where((s) => s.isNotEmpty).join(', '),
                         ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,

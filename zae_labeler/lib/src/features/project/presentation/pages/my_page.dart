@@ -238,7 +238,7 @@ class _DailyBars extends StatelessWidget {
               for (final (i, n) in daily.indexed)
                 Expanded(
                   child: Tooltip(
-                    message: '${MaterialLocalizations.of(context).formatShortMonthDay(today.subtract(Duration(days: 13 - i)))} · $n',
+                    message: '${MaterialLocalizations.of(context).formatShortMonthDay(today.subtract(Duration(days: 13 - i)))}, $n',
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 2),
                       height: n == 0 ? 3 : 6 + 66 * n / top,
@@ -325,7 +325,7 @@ class _ProjectRow extends ConsumerWidget {
               if (summary != null) l.myPage_progress(summary.complete, summary.total),
               meta == null ? l.myPage_personal : (role == null ? l.myPage_shared : roleLabel(l, role)),
               if (work > 0) l.myPage_myWork(work),
-            ].join(' · '),
+            ].join(', '),
             style: muted,
           ),
         ],

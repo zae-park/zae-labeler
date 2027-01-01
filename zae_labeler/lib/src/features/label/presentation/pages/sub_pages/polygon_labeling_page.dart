@@ -62,7 +62,7 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
       title: vm.isDrawing
           ? l.polygon_points(vm.draft.length)
           : sel != null
-          ? '${l.polygon_polygons} ${sel + 1} · ${vm.polygons[sel].classLabel}'
+          ? '${l.polygon_polygons} ${sel + 1}, ${vm.polygons[sel].classLabel}'
           : null,
       chips: [
         for (var i = 0; i < classes.length; i++)

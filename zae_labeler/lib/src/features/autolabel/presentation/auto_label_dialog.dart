@@ -196,7 +196,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
         children: [
           const Icon(LucideIcons.sparkles),
           const SizedBox(width: 8),
-          Expanded(child: Text(widget.localModel == null ? context.l10n.ai_autoLabel : '${context.l10n.ai_autoLabel} · ${widget.localModel!.name}')),
+          Expanded(child: Text(widget.localModel == null ? context.l10n.ai_autoLabel : '${context.l10n.ai_autoLabel}, ${widget.localModel!.name}')),
         ],
       ),
       content: SizedBox(width: 480, child: SingleChildScrollView(child: _runner == null ? _setup(context) : _status(context))),

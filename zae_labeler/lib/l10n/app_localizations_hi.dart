@@ -272,7 +272,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return 'आइटम $position · $name';
+    return 'आइटम $position, $name';
   }
 
   @override
@@ -879,7 +879,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      'खींचकर बनाएँ · टैप करके चुनें (ओवरलैप हो तो फिर टैप करें) · आकार बदलने के लिए हैंडल या किनारे खींचें, खिसकाने के लिए अंदर से';
+      'खींचकर बनाएँ, टैप करके चुनें (ओवरलैप हो तो फिर टैप करें), आकार बदलने के लिए हैंडल या किनारे खींचें, खिसकाने के लिए अंदर से';
 
   @override
   String get bbox_noBoxes => 'अभी कोई बॉक्स नहीं। बनाने के लिए छवि पर खींचें।';
@@ -1279,7 +1279,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$total में से $done · $saved सहेजे';
+    return '$total में से $done, $saved सहेजे';
   }
 
   @override
@@ -1337,7 +1337,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'बिंदु जोड़ने के लिए क्लिक करें · बंद करने के लिए पहले बिंदु पर क्लिक करें या Enter · चुनने के लिए आकार पर क्लिक करें · खिसकाने के लिए बिंदु खींचें';
+      'बिंदु जोड़ने के लिए क्लिक करें, बंद करने के लिए पहले बिंदु पर क्लिक करें या Enter, चुनने के लिए आकार पर क्लिक करें, खिसकाने के लिए बिंदु खींचें';
 
   @override
   String get polygon_noPolygons =>
@@ -1368,7 +1368,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get keypoint_hint =>
-      'बिंदु का नाम चुनें, फिर छवि पर क्लिक करें · अगला बाकी बिंदु अपने आप चुना जाता है · खिसकाने के लिए बिंदु खींचें';
+      'बिंदु का नाम चुनें, फिर छवि पर क्लिक करें, अगला बाकी बिंदु अपने आप चुना जाता है, खिसकाने के लिए बिंदु खींचें';
 
   @override
   String keypoint_object(int n) {
@@ -1486,11 +1486,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'व्हील: ज़ूम · Shift+व्हील: ब्रश आकार · व्हील से खींचें: खिसकाएँ · राइट-क्लिक या व्हील-क्लिक: त्वरित मेन्यू';
+      'व्हील: ज़ूम, Shift+व्हील: ब्रश आकार, व्हील से खींचें: खिसकाएँ, राइट-क्लिक या व्हील-क्लिक: त्वरित मेन्यू';
 
   @override
   String get segmentation_inputHintTouch =>
-      'देर तक दबाएँ: त्वरित मेन्यू · दो उँगलियाँ: ज़ूम और खिसकाना';
+      'देर तक दबाएँ: त्वरित मेन्यू, दो उँगलियाँ: ज़ूम और खिसकाना';
 
   @override
   String get key_wheel => 'व्हील';
@@ -1651,7 +1651,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return 'पिछली गतिविधि $when · $who';
+    return 'पिछली गतिविधि $when, $who';
   }
 
   @override
@@ -1659,11 +1659,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      'राइट-क्लिक / व्हील-क्लिक: त्वरित मेन्यू · व्हील: ज़ूम · व्हील से खींचें: खिसकाएँ';
+      'राइट-क्लिक / व्हील-क्लिक: त्वरित मेन्यू, व्हील: ज़ूम, व्हील से खींचें: खिसकाएँ';
 
   @override
   String get canvas_inputHintTouch =>
-      'देर तक दबाएँ: त्वरित मेन्यू · दो उँगलियाँ: ज़ूम / खिसकाएँ';
+      'देर तक दबाएँ: त्वरित मेन्यू, दो उँगलियाँ: ज़ूम / खिसकाएँ';
 
   @override
   String get canvas_removeLastPoint => 'आखिरी बिंदु हटाएँ';
@@ -1673,10 +1673,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get classify_swipeHint =>
-      'आइटम बदलने के लिए बाएँ/दाएँ स्वाइप करें · ज़ूम के लिए पिंच करें';
+      'आइटम बदलने के लिए बाएँ/दाएँ स्वाइप करें, ज़ूम के लिए पिंच करें';
 
   @override
-  String get classify_wheelHint => 'व्हील: ज़ूम · ←/→: पिछला / अगला';
+  String get classify_wheelHint => 'व्हील: ज़ूम, ←/→: पिछला / अगला';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1689,7 +1689,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get review_keyboardHint =>
-      '↑↓ / J K: चलें · Enter: खोलें · A: स्वीकृत · F: सुधार चाहिए';
+      '↑↓ / J K: चलें, Enter: खोलें, A: स्वीकृत, F: सुधार चाहिए';
 
   @override
   String get review_swipeHint =>
@@ -1890,7 +1890,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get collab_linkValid =>
-      '7 दिन तक मान्य · लिंक वाला कोई भी जुड़ सकता है, इसलिए इसे सिर्फ़ ज़रूरी लोगों को भेजें।';
+      '7 दिन तक मान्य, लिंक वाला कोई भी जुड़ सकता है, इसलिए इसे सिर्फ़ ज़रूरी लोगों को भेजें।';
 
   @override
   String get collab_revokeLinks => 'सभी आमंत्रण लिंक रद्द करें';
@@ -2236,7 +2236,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · अन्य';
+  String get bucket_kindNas => 'NAS, अन्य';
 
   @override
   String get bucket_inputLabel => 'बकेट पता या फ़ाइल URL';
@@ -2357,7 +2357,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '$count फ़ाइलें आयात हो सकती हैं · $skipped असमर्थित फ़ाइलें छोड़ी गईं';
+    return '$count फ़ाइलें आयात हो सकती हैं, $skipped असमर्थित फ़ाइलें छोड़ी गईं';
   }
 
   @override
@@ -2703,7 +2703,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get admin_linkApis => 'सक्षम API (Google Cloud)';
 
   @override
-  String get admin_linkOauth => 'OAuth क्लाइंट · API कुंजियाँ';
+  String get admin_linkOauth => 'OAuth क्लाइंट, API कुंजियाँ';
 
   @override
   String get admin_linkUsage => 'उपयोग और बिलिंग';
@@ -2875,7 +2875,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'व्हील: ज़ूम · Shift+व्हील, साइड स्क्रॉल या व्हील दबाकर खींचें: खिसकाएँ · ट्रैकपैड पर पिंच करें';
+      'व्हील: ज़ूम, Shift+व्हील, साइड स्क्रॉल या व्हील दबाकर खींचें: खिसकाएँ, ट्रैकपैड पर पिंच करें';
 
   @override
   String get timeSpan_zoomHintTouch => 'दो उंगलियाँ: ज़ूम और खिसकाना';
@@ -2912,7 +2912,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count असहमतियाँ · औसत सहमति $percent';
+    return '$count असहमतियाँ, औसत सहमति $percent';
   }
 
   @override
@@ -2966,7 +2966,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return '$names ने अलग लेबल किया · समीक्षा बाकी';
+    return '$names ने अलग लेबल किया, समीक्षा बाकी';
   }
 
   @override
@@ -3071,12 +3071,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return '$names से दोहरी लेबलिंग अलग है · समीक्षा बाकी';
+    return '$names से दोहरी लेबलिंग अलग है, समीक्षा बाकी';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'ब्लाइंड दोहरी लेबलिंग: $count · सहमति $percent · κ $kappa';
+    return 'ब्लाइंड दोहरी लेबलिंग: $count, सहमति $percent, κ $kappa';
   }
 
   @override
@@ -3120,14 +3120,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'पूरा होने पर एजेंट ऐप बंद करके फिर खोलें। वेब पेज आपके कंप्यूटर के ऐप नहीं देख सकता, इसलिए यह एक कमांड खोज करती है।';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · अन्य ऐप (टर्मिनल)';
+  String get agent_manualTitle => 'Claude Code, Codex, अन्य ऐप (टर्मिनल)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude डेस्कटॉप ऐप';
 
   @override
   String get agent_claudeCodePart =>
-      'Claude Code (टर्मिनल · डेस्कटॉप ऐप का Code टैब)';
+      'Claude Code (टर्मिनल, डेस्कटॉप ऐप का Code टैब)';
 
   @override
   String get agent_copilotDesc =>
@@ -3325,7 +3325,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splash_featKeypoint => 'कीपॉइंट लगाएँ';
 
   @override
-  String get splash_featTimeseries => 'टेक्स्ट·समय दायरे';
+  String get splash_featTimeseries => 'टेक्स्ट, समय दायरे';
 
   @override
   String get splash_featCollab => 'साथ मिलकर लेबल करें';
@@ -3547,7 +3547,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'यह डिवाइस $here · Drive $drive · कुल $total';
+    return 'यह डिवाइस $here, Drive $drive, कुल $total';
   }
 
   @override
@@ -4124,7 +4124,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return 'पिछले 30 दिन: लेबल $labels · रिव्यू $reviews · AI और एजेंट $ai';
+    return 'पिछले 30 दिन: लेबल $labels, रिव्यू $reviews, AI और एजेंट $ai';
   }
 
   @override
@@ -4171,7 +4171,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects प्रोजेक्ट · $items आइटम';
+    return '$projects प्रोजेक्ट, $items आइटम';
   }
 
   @override
@@ -4658,7 +4658,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get local_taskDetect => 'बॉक्स';
 
   @override
-  String get local_taskCoco => 'बॉक्स · 80 वस्तुएँ';
+  String get local_taskCoco => 'बॉक्स, 80 वस्तुएँ';
 
   @override
   String get local_descClassify =>
@@ -4715,7 +4715,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String segmentation_smartModel(String model) {
-    return '$model · CPU';
+    return '$model (CPU)';
   }
 
   @override
@@ -4752,7 +4752,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '$model · GPU';
+    return '$model (GPU)';
   }
 
   @override
@@ -4822,7 +4822,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'टेस्ट पास · $sec सेकंड · $device';
+    return 'टेस्ट पास, $sec सेकंड, $device';
   }
 
   @override
@@ -4853,7 +4853,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get local_groupBox => 'बॉक्स';
 
   @override
-  String get local_groupRegion => 'क्षेत्र रंगें·पॉलीगॉन';
+  String get local_groupRegion => 'क्षेत्र रंगें, पॉलीगॉन';
 
   @override
   String local_groupFits(int count) {
@@ -4868,7 +4868,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String hub_lastUse(String project, int count, String when) {
-    return 'पिछला उपयोग: $project · $count सुझाव · $when';
+    return 'पिछला उपयोग: $project, $count सुझाव, $when';
   }
 
   @override

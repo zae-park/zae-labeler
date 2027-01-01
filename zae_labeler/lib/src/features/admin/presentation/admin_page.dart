@@ -70,7 +70,7 @@ class AdminPage extends ConsumerWidget {
                         key: const Key('admin-switch-collab'),
                         leading: Icon(features.collabData ? LucideIcons.toggleRight : LucideIcons.toggleLeft),
                         title: Text(l.admin_switchCollab),
-                        subtitle: Text('${features.collabData ? l.admin_on : l.admin_off} · ${l.admin_admins(features.admins.length)}'),
+                        subtitle: Text('${features.collabData ? l.admin_on : l.admin_off}, ${l.admin_admins(features.admins.length)}'),
                         trailing: TextButton(onPressed: () => _open(AdminLinks.features), child: Text(l.admin_edit)),
                       ),
                       Padding(

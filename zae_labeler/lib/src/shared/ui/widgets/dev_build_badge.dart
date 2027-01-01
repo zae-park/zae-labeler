@@ -11,7 +11,7 @@ class DevBuildBadge extends StatelessWidget {
 
   DevBuildBadge({super.key, required this.child, bool? enabled}) : enabled = enabled ?? isDev;
 
-  static String get label => gitSha.isEmpty ? 'DEV' : 'DEV · ${gitSha.length > 7 ? gitSha.substring(0, 7) : gitSha}';
+  static String get label => gitSha.isEmpty ? 'DEV' : 'DEV ${gitSha.length > 7 ? gitSha.substring(0, 7) : gitSha}';
 
   @override
   Widget build(BuildContext context) {

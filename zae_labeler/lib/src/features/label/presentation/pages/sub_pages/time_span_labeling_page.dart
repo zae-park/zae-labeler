@@ -109,7 +109,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
         Text(isTouchPlatform(context) ? l.timeSpan_inputHintTouch : l.timeSpan_hint, style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
         if (vm.hasSeries)
           Text(
-            '${l.timeSpan_samples(vm.series.length)} · ${isTouchPlatform(context) ? l.timeSpan_zoomHintTouch : l.timeSpan_zoomHintDesktop}',
+            '${l.timeSpan_samples(vm.series.length)}, ${isTouchPlatform(context) ? l.timeSpan_zoomHintTouch : l.timeSpan_zoomHintDesktop}',
             style: muted,
             textAlign: wide ? TextAlign.start : TextAlign.center,
           ),
@@ -482,7 +482,7 @@ class _FormatNotice extends StatelessWidget {
       if (r.skippedCells > 0) l.timeSpan_formatSkipped(r.skippedCells),
       if (r.raggedRows > 0) l.timeSpan_formatRagged(r.raggedRows),
     ];
-    return parts.join(' · ');
+    return parts.join(', ');
   }
 
   @override

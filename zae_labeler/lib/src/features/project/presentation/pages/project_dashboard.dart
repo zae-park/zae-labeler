@@ -209,7 +209,7 @@ class _ContinueCard extends ConsumerWidget {
       l.todo_remaining(summary.total - summary.complete),
       if (today > 0) l.todo_todayDone(today),
       if (others > 0) l.todo_moreActive(others),
-    ].join(' · ');
+    ].join(', ');
     final title = Row(
       children: [
         ModeIconBox(mode: project.mode, size: 36),

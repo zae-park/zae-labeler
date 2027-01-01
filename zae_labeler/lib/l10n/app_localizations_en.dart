@@ -272,7 +272,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return 'Item $position · $name';
+    return 'Item $position, $name';
   }
 
   @override
@@ -878,7 +878,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      'Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move';
+      'Drag to draw, Tap to select (tap again for overlapping boxes), Drag handles or edges to resize, inside to move';
 
   @override
   String get bbox_noBoxes => 'No boxes yet. Drag on the image to draw one.';
@@ -1276,7 +1276,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$done of $total · $saved saved';
+    return '$done of $total, $saved saved';
   }
 
   @override
@@ -1334,7 +1334,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it';
+      'Click to add points, click the first point or press Enter to close, click a shape to select, drag a point to move it';
 
   @override
   String get polygon_noPolygons =>
@@ -1365,7 +1365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keypoint_hint =>
-      'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it';
+      'Pick a point name, then click on the image, the next missing point is picked for you, drag a point to move it';
 
   @override
   String keypoint_object(int n) {
@@ -1483,11 +1483,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu';
+      'Wheel: zoom, Shift+wheel: brush size, wheel-drag: pan, right-click or wheel-click: quick menu';
 
   @override
   String get segmentation_inputHintTouch =>
-      'Long-press: quick menu · two fingers: zoom and move';
+      'Long-press: quick menu, two fingers: zoom and move';
 
   @override
   String get key_wheel => 'Wheel';
@@ -1648,7 +1648,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return 'Last activity $when · $who';
+    return 'Last activity $when, $who';
   }
 
   @override
@@ -1656,11 +1656,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan';
+      'Right-click / wheel-click: quick menu, Wheel: zoom, Wheel-drag: pan';
 
   @override
   String get canvas_inputHintTouch =>
-      'Long-press: quick menu · Two fingers: zoom / pan';
+      'Long-press: quick menu, Two fingers: zoom / pan';
 
   @override
   String get canvas_removeLastPoint => 'Remove last point';
@@ -1670,10 +1670,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classify_swipeHint =>
-      'Swipe left/right to move between items · Pinch to zoom';
+      'Swipe left/right to move between items, Pinch to zoom';
 
   @override
-  String get classify_wheelHint => 'Wheel: zoom · ←/→: previous / next';
+  String get classify_wheelHint => 'Wheel: zoom, ←/→: previous / next';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1686,7 +1686,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get review_keyboardHint =>
-      '↑↓ / J K: move · Enter: open · A: approve · F: needs fix';
+      '↑↓ / J K: move, Enter: open, A: approve, F: needs fix';
 
   @override
   String get review_swipeHint =>
@@ -1888,7 +1888,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collab_linkValid =>
-      'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.';
+      'Valid for 7 days, anyone with the link can join, so send it only to the people who need it.';
 
   @override
   String get collab_revokeLinks => 'Revoke all invite links';
@@ -2233,7 +2233,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · other';
+  String get bucket_kindNas => 'NAS, other';
 
   @override
   String get bucket_inputLabel => 'Bucket address or file URLs';
@@ -2354,7 +2354,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '$count files can be imported · $skipped unsupported files skipped';
+    return '$count files can be imported, $skipped unsupported files skipped';
   }
 
   @override
@@ -2701,7 +2701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_linkApis => 'Enabled APIs (Google Cloud)';
 
   @override
-  String get admin_linkOauth => 'OAuth client · API keys';
+  String get admin_linkOauth => 'OAuth client, API keys';
 
   @override
   String get admin_linkUsage => 'Usage and billing';
@@ -2872,7 +2872,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad';
+      'Wheel: zoom, Shift+wheel, sideways scroll or wheel-drag: move, pinch on a trackpad';
 
   @override
   String get timeSpan_zoomHintTouch => 'Two fingers: zoom and move';
@@ -2909,7 +2909,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count disagreements · average agreement $percent';
+    return '$count disagreements, average agreement $percent';
   }
 
   @override
@@ -2963,7 +2963,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return 'Labeled differently by $names · awaiting review';
+    return 'Labeled differently by $names, awaiting review';
   }
 
   @override
@@ -3069,12 +3069,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return 'Double labeling differs from $names · awaiting review';
+    return 'Double labeling differs from $names, awaiting review';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'Blind double labeling: $count · agreement $percent · κ $kappa';
+    return 'Blind double labeling: $count, agreement $percent, κ $kappa';
   }
 
   @override
@@ -3119,14 +3119,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'When it finishes, quit and reopen the agent app. A browser page can\'t look at the apps on your computer, so this one command does the scan.';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · other apps (terminal)';
+  String get agent_manualTitle => 'Claude Code, Codex, other apps (terminal)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude desktop app';
 
   @override
   String get agent_claudeCodePart =>
-      'Claude Code (terminal · desktop app\'s Code tab)';
+      'Claude Code (terminal, desktop app\'s Code tab)';
 
   @override
   String get agent_copilotDesc =>
@@ -3546,7 +3546,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'This device $here · Drive $drive · total $total';
+    return 'This device $here, Drive $drive, total $total';
   }
 
   @override
@@ -4123,7 +4123,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return 'Last 30 days: labels $labels · reviews $reviews · AI and agent $ai';
+    return 'Last 30 days: labels $labels, reviews $reviews, AI and agent $ai';
   }
 
   @override
@@ -4170,7 +4170,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects projects · $items items';
+    return '$projects projects, $items items';
   }
 
   @override
@@ -4654,7 +4654,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get local_taskDetect => 'Boxes';
 
   @override
-  String get local_taskCoco => 'Boxes · 80 objects';
+  String get local_taskCoco => 'Boxes, 80 objects';
 
   @override
   String get local_descClassify =>
@@ -4710,7 +4710,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String segmentation_smartModel(String model) {
-    return '$model · CPU';
+    return '$model (CPU)';
   }
 
   @override
@@ -4747,7 +4747,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '$model · GPU';
+    return '$model (GPU)';
   }
 
   @override
@@ -4817,7 +4817,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'Test passed · ${sec}s · $device';
+    return 'Test passed, ${sec}s, $device';
   }
 
   @override
@@ -4863,7 +4863,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String hub_lastUse(String project, int count, String when) {
-    return 'Last used: $project · $count suggestions · $when';
+    return 'Last used: $project, $count suggestions, $when';
   }
 
   @override

@@ -41,7 +41,7 @@ class SaveStateIndicator extends StatelessWidget {
         style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
         onPressed: onRetry,
         icon: const Icon(LucideIcons.circleAlert, size: 18),
-        label: Text('${l.labeling_saveFailed} · ${l.common_retry}'),
+        label: Text('${l.labeling_saveFailed}, ${l.common_retry}'),
       ),
     };
   }

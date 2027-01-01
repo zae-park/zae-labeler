@@ -274,7 +274,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return 'Elemento $position · $name';
+    return 'Elemento $position, $name';
   }
 
   @override
@@ -886,7 +886,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      'Arrastra para dibujar · Toca para seleccionar (toca otra vez si se solapan) · Arrastra asas o bordes para cambiar el tamaño, el interior para mover';
+      'Arrastra para dibujar, Toca para seleccionar (toca otra vez si se solapan), Arrastra asas o bordes para cambiar el tamaño, el interior para mover';
 
   @override
   String get bbox_noBoxes =>
@@ -1287,7 +1287,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$done de $total · $saved guardados';
+    return '$done de $total, $saved guardados';
   }
 
   @override
@@ -1345,7 +1345,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'Haz clic para añadir puntos · clic en el primer punto o Enter para cerrar · clic en una forma para seleccionarla · arrastra un punto para moverlo';
+      'Haz clic para añadir puntos, clic en el primer punto o Enter para cerrar, clic en una forma para seleccionarla, arrastra un punto para moverlo';
 
   @override
   String get polygon_noPolygons =>
@@ -1378,7 +1378,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get keypoint_hint =>
-      'Elige un nombre de punto y haz clic en la imagen · se elige solo el siguiente que falta · arrastra un punto para moverlo';
+      'Elige un nombre de punto y haz clic en la imagen, se elige solo el siguiente que falta, arrastra un punto para moverlo';
 
   @override
   String keypoint_object(int n) {
@@ -1499,11 +1499,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'Rueda: zoom · Mayús+rueda: tamaño del pincel · arrastrar con la rueda: mover · clic derecho o clic de rueda: menú rápido';
+      'Rueda: zoom, Mayús+rueda: tamaño del pincel, arrastrar con la rueda: mover, clic derecho o clic de rueda: menú rápido';
 
   @override
   String get segmentation_inputHintTouch =>
-      'Mantén pulsado: menú rápido · dos dedos: zoom y mover';
+      'Mantén pulsado: menú rápido, dos dedos: zoom y mover';
 
   @override
   String get key_wheel => 'Rueda';
@@ -1665,7 +1665,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return 'Última actividad $when · $who';
+    return 'Última actividad $when, $who';
   }
 
   @override
@@ -1673,11 +1673,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      'Clic derecho / clic de rueda: menú rápido · Rueda: zoom · Arrastrar con la rueda: mover';
+      'Clic derecho / clic de rueda: menú rápido, Rueda: zoom, Arrastrar con la rueda: mover';
 
   @override
   String get canvas_inputHintTouch =>
-      'Mantén pulsado: menú rápido · Dos dedos: zoom / mover';
+      'Mantén pulsado: menú rápido, Dos dedos: zoom / mover';
 
   @override
   String get canvas_removeLastPoint => 'Quitar el último punto';
@@ -1687,10 +1687,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get classify_swipeHint =>
-      'Desliza a izquierda/derecha para cambiar de elemento · Pellizca para hacer zoom';
+      'Desliza a izquierda/derecha para cambiar de elemento, Pellizca para hacer zoom';
 
   @override
-  String get classify_wheelHint => 'Rueda: zoom · ←/→: anterior / siguiente';
+  String get classify_wheelHint => 'Rueda: zoom, ←/→: anterior / siguiente';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1703,7 +1703,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get review_keyboardHint =>
-      '↑↓ / J K: moverse · Enter: abrir · A: aprobar · F: por corregir';
+      '↑↓ / J K: moverse, Enter: abrir, A: aprobar, F: por corregir';
 
   @override
   String get review_swipeHint =>
@@ -1909,7 +1909,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get collab_linkValid =>
-      'Válido 7 días · cualquiera con el enlace puede unirse, así que envíalo solo a quien lo necesite.';
+      'Válido 7 días, cualquiera con el enlace puede unirse, así que envíalo solo a quien lo necesite.';
 
   @override
   String get collab_revokeLinks => 'Revocar todos los enlaces';
@@ -2256,7 +2256,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · otros';
+  String get bucket_kindNas => 'NAS, otros';
 
   @override
   String get bucket_inputLabel => 'Dirección del bucket o URL de archivos';
@@ -2378,7 +2378,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return 'Se pueden importar $count archivos · se omiten $skipped no compatibles';
+    return 'Se pueden importar $count archivos, se omiten $skipped no compatibles';
   }
 
   @override
@@ -2727,7 +2727,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get admin_linkApis => 'API habilitadas (Google Cloud)';
 
   @override
-  String get admin_linkOauth => 'Cliente OAuth · claves de API';
+  String get admin_linkOauth => 'Cliente OAuth, claves de API';
 
   @override
   String get admin_linkUsage => 'Uso y facturación';
@@ -2905,7 +2905,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'Rueda: zoom · Mayús+rueda, desplazamiento lateral o arrastrar con la rueda: mover · pellizcar en el trackpad';
+      'Rueda: zoom, Mayús+rueda, desplazamiento lateral o arrastrar con la rueda: mover, pellizcar en el trackpad';
 
   @override
   String get timeSpan_zoomHintTouch => 'Dos dedos: zoom y mover';
@@ -2944,7 +2944,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count desacuerdos · acuerdo medio $percent';
+    return '$count desacuerdos, acuerdo medio $percent';
   }
 
   @override
@@ -2998,7 +2998,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return 'Etiquetado distinto por $names · pendiente de revisión';
+    return 'Etiquetado distinto por $names, pendiente de revisión';
   }
 
   @override
@@ -3105,12 +3105,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return 'El doble etiquetado difiere de $names · pendiente de revisión';
+    return 'El doble etiquetado difiere de $names, pendiente de revisión';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'Doble etiquetado a ciegas: $count · acuerdo $percent · κ $kappa';
+    return 'Doble etiquetado a ciegas: $count, acuerdo $percent, κ $kappa';
   }
 
   @override
@@ -3155,14 +3155,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando termine, cierra y vuelve a abrir la app del agente. Una página web no puede ver las apps de tu ordenador, así que este comando hace la búsqueda.';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · otras apps (terminal)';
+  String get agent_manualTitle => 'Claude Code, Codex, otras apps (terminal)';
 
   @override
   String get agent_claudeDesktopPart => 'App de escritorio de Claude';
 
   @override
   String get agent_claudeCodePart =>
-      'Claude Code (terminal · pestaña Code de la app de escritorio)';
+      'Claude Code (terminal, pestaña Code de la app de escritorio)';
 
   @override
   String get agent_copilotDesc =>
@@ -3588,7 +3588,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'Este dispositivo $here · Drive $drive · total $total';
+    return 'Este dispositivo $here, Drive $drive, total $total';
   }
 
   @override
@@ -4168,7 +4168,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return 'Últimos 30 días: etiquetas $labels · revisiones $reviews · IA y agente $ai';
+    return 'Últimos 30 días: etiquetas $labels, revisiones $reviews, IA y agente $ai';
   }
 
   @override
@@ -4215,7 +4215,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects proyectos · $items elementos';
+    return '$projects proyectos, $items elementos';
   }
 
   @override
@@ -4702,7 +4702,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get local_taskDetect => 'Cajas';
 
   @override
-  String get local_taskCoco => 'Cajas · 80 objetos';
+  String get local_taskCoco => 'Cajas, 80 objetos';
 
   @override
   String get local_descClassify =>
@@ -4759,7 +4759,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String segmentation_smartModel(String model) {
-    return '$model · CPU';
+    return '$model (CPU)';
   }
 
   @override
@@ -4796,7 +4796,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '$model · GPU';
+    return '$model (GPU)';
   }
 
   @override
@@ -4866,7 +4866,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'Prueba superada · $sec s · $device';
+    return 'Prueba superada, $sec s, $device';
   }
 
   @override
@@ -4912,7 +4912,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String hub_lastUse(String project, int count, String when) {
-    return 'Último uso: $project · $count sugerencias · $when';
+    return 'Último uso: $project, $count sugerencias, $when';
   }
 
   @override

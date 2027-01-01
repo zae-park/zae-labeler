@@ -106,7 +106,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('$label · $value', style: theme.textTheme.labelMedium),
+        Text('$label, $value', style: theme.textTheme.labelMedium),
         slider,
       ],
     );

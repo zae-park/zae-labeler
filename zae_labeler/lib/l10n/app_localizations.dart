@@ -593,7 +593,7 @@ abstract class AppLocalizations {
   /// No description provided for @labeling_position.
   ///
   /// In en, this message translates to:
-  /// **'Item {position} · {name}'**
+  /// **'Item {position}, {name}'**
   String labeling_position(String position, String name);
 
   /// No description provided for @segmentation_eraser.
@@ -1673,7 +1673,7 @@ abstract class AppLocalizations {
   /// No description provided for @bbox_hint.
   ///
   /// In en, this message translates to:
-  /// **'Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move'**
+  /// **'Drag to draw, Tap to select (tap again for overlapping boxes), Drag handles or edges to resize, inside to move'**
   String get bbox_hint;
 
   /// No description provided for @bbox_noBoxes.
@@ -2315,7 +2315,7 @@ abstract class AppLocalizations {
   /// No description provided for @ai_progress.
   ///
   /// In en, this message translates to:
-  /// **'{done} of {total} · {saved} saved'**
+  /// **'{done} of {total}, {saved} saved'**
   String ai_progress(int done, int total, int saved);
 
   /// No description provided for @ai_failedCount.
@@ -2393,7 +2393,7 @@ abstract class AppLocalizations {
   /// No description provided for @polygon_hint.
   ///
   /// In en, this message translates to:
-  /// **'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it'**
+  /// **'Click to add points, click the first point or press Enter to close, click a shape to select, drag a point to move it'**
   String get polygon_hint;
 
   /// No description provided for @polygon_noPolygons.
@@ -2447,7 +2447,7 @@ abstract class AppLocalizations {
   /// No description provided for @keypoint_hint.
   ///
   /// In en, this message translates to:
-  /// **'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it'**
+  /// **'Pick a point name, then click on the image, the next missing point is picked for you, drag a point to move it'**
   String get keypoint_hint;
 
   /// No description provided for @keypoint_object.
@@ -2639,13 +2639,13 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_inputHintDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu'**
+  /// **'Wheel: zoom, Shift+wheel: brush size, wheel-drag: pan, right-click or wheel-click: quick menu'**
   String get segmentation_inputHintDesktop;
 
   /// No description provided for @segmentation_inputHintTouch.
   ///
   /// In en, this message translates to:
-  /// **'Long-press: quick menu · two fingers: zoom and move'**
+  /// **'Long-press: quick menu, two fingers: zoom and move'**
   String get segmentation_inputHintTouch;
 
   /// No description provided for @key_wheel.
@@ -2903,7 +2903,7 @@ abstract class AppLocalizations {
   /// No description provided for @activity_lastBy.
   ///
   /// In en, this message translates to:
-  /// **'Last activity {when} · {who}'**
+  /// **'Last activity {when}, {who}'**
   String activity_lastBy(String when, String who);
 
   /// No description provided for @activity_recent.
@@ -2915,13 +2915,13 @@ abstract class AppLocalizations {
   /// No description provided for @canvas_inputHintDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan'**
+  /// **'Right-click / wheel-click: quick menu, Wheel: zoom, Wheel-drag: pan'**
   String get canvas_inputHintDesktop;
 
   /// No description provided for @canvas_inputHintTouch.
   ///
   /// In en, this message translates to:
-  /// **'Long-press: quick menu · Two fingers: zoom / pan'**
+  /// **'Long-press: quick menu, Two fingers: zoom / pan'**
   String get canvas_inputHintTouch;
 
   /// No description provided for @canvas_removeLastPoint.
@@ -2939,13 +2939,13 @@ abstract class AppLocalizations {
   /// No description provided for @classify_swipeHint.
   ///
   /// In en, this message translates to:
-  /// **'Swipe left/right to move between items · Pinch to zoom'**
+  /// **'Swipe left/right to move between items, Pinch to zoom'**
   String get classify_swipeHint;
 
   /// No description provided for @classify_wheelHint.
   ///
   /// In en, this message translates to:
-  /// **'Wheel: zoom · ←/→: previous / next'**
+  /// **'Wheel: zoom, ←/→: previous / next'**
   String get classify_wheelHint;
 
   /// No description provided for @textSpan_tagAs.
@@ -2963,7 +2963,7 @@ abstract class AppLocalizations {
   /// No description provided for @review_keyboardHint.
   ///
   /// In en, this message translates to:
-  /// **'↑↓ / J K: move · Enter: open · A: approve · F: needs fix'**
+  /// **'↑↓ / J K: move, Enter: open, A: approve, F: needs fix'**
   String get review_keyboardHint;
 
   /// No description provided for @review_swipeHint.
@@ -3287,7 +3287,7 @@ abstract class AppLocalizations {
   /// No description provided for @collab_linkValid.
   ///
   /// In en, this message translates to:
-  /// **'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.'**
+  /// **'Valid for 7 days, anyone with the link can join, so send it only to the people who need it.'**
   String get collab_linkValid;
 
   /// No description provided for @collab_revokeLinks.
@@ -3761,7 +3761,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucket_kindNas.
   ///
   /// In en, this message translates to:
-  /// **'NAS · other'**
+  /// **'NAS, other'**
   String get bucket_kindNas;
 
   /// No description provided for @bucket_inputLabel.
@@ -3953,7 +3953,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucket_p_unsupported.
   ///
   /// In en, this message translates to:
-  /// **'{count} files can be imported · {skipped} unsupported files skipped'**
+  /// **'{count} files can be imported, {skipped} unsupported files skipped'**
   String bucket_p_unsupported(int count, int skipped);
 
   /// No description provided for @bucket_p_truncated.
@@ -4529,7 +4529,7 @@ abstract class AppLocalizations {
   /// No description provided for @admin_linkOauth.
   ///
   /// In en, this message translates to:
-  /// **'OAuth client · API keys'**
+  /// **'OAuth client, API keys'**
   String get admin_linkOauth;
 
   /// No description provided for @admin_linkUsage.
@@ -4823,7 +4823,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeSpan_zoomHintDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad'**
+  /// **'Wheel: zoom, Shift+wheel, sideways scroll or wheel-drag: move, pinch on a trackpad'**
   String get timeSpan_zoomHintDesktop;
 
   /// No description provided for @timeSpan_zoomHintTouch.
@@ -4889,7 +4889,7 @@ abstract class AppLocalizations {
   /// No description provided for @quality_conflictAgreement.
   ///
   /// In en, this message translates to:
-  /// **'{count} disagreements · average agreement {percent}'**
+  /// **'{count} disagreements, average agreement {percent}'**
   String quality_conflictAgreement(int count, String percent);
 
   /// No description provided for @quality_member.
@@ -4985,7 +4985,7 @@ abstract class AppLocalizations {
   /// No description provided for @dispute_openBody.
   ///
   /// In en, this message translates to:
-  /// **'Labeled differently by {names} · awaiting review'**
+  /// **'Labeled differently by {names}, awaiting review'**
   String dispute_openBody(String names);
 
   /// No description provided for @dispute_serverKept.
@@ -5153,13 +5153,13 @@ abstract class AppLocalizations {
   /// No description provided for @dispute_checkOpenBody.
   ///
   /// In en, this message translates to:
-  /// **'Double labeling differs from {names} · awaiting review'**
+  /// **'Double labeling differs from {names}, awaiting review'**
   String dispute_checkOpenBody(String names);
 
   /// No description provided for @quality_doubleCheck.
   ///
   /// In en, this message translates to:
-  /// **'Blind double labeling: {count} · agreement {percent} · κ {kappa}'**
+  /// **'Blind double labeling: {count}, agreement {percent}, κ {kappa}'**
   String quality_doubleCheck(int count, String percent, String kappa);
 
   /// No description provided for @quality_kappaHint.
@@ -5231,7 +5231,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_manualTitle.
   ///
   /// In en, this message translates to:
-  /// **'Claude Code · Codex · other apps (terminal)'**
+  /// **'Claude Code, Codex, other apps (terminal)'**
   String get agent_manualTitle;
 
   /// No description provided for @agent_claudeDesktopPart.
@@ -5243,7 +5243,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_claudeCodePart.
   ///
   /// In en, this message translates to:
-  /// **'Claude Code (terminal · desktop app\'s Code tab)'**
+  /// **'Claude Code (terminal, desktop app\'s Code tab)'**
   String get agent_claudeCodePart;
 
   /// No description provided for @agent_copilotDesc.
@@ -5933,7 +5933,7 @@ abstract class AppLocalizations {
   /// No description provided for @driveBackup_status.
   ///
   /// In en, this message translates to:
-  /// **'This device {here} · Drive {drive} · total {total}'**
+  /// **'This device {here}, Drive {drive}, total {total}'**
   String driveBackup_status(int here, int drive, int total);
 
   /// No description provided for @driveBackup_upload.
@@ -6851,7 +6851,7 @@ abstract class AppLocalizations {
   /// No description provided for @myPage_breakdown.
   ///
   /// In en, this message translates to:
-  /// **'Last 30 days: labels {labels} · reviews {reviews} · AI and agent {ai}'**
+  /// **'Last 30 days: labels {labels}, reviews {reviews}, AI and agent {ai}'**
   String myPage_breakdown(int labels, int reviews, int ai);
 
   /// No description provided for @myPage_lastWork.
@@ -6923,7 +6923,7 @@ abstract class AppLocalizations {
   /// No description provided for @myPage_deviceCounts.
   ///
   /// In en, this message translates to:
-  /// **'{projects} projects · {items} items'**
+  /// **'{projects} projects, {items} items'**
   String myPage_deviceCounts(int projects, int items);
 
   /// No description provided for @myPage_storage.
@@ -7745,7 +7745,7 @@ abstract class AppLocalizations {
   /// No description provided for @local_taskCoco.
   ///
   /// In en, this message translates to:
-  /// **'Boxes · 80 objects'**
+  /// **'Boxes, 80 objects'**
   String get local_taskCoco;
 
   /// No description provided for @local_descClassify.
@@ -7835,7 +7835,7 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_smartModel.
   ///
   /// In en, this message translates to:
-  /// **'{model} · CPU'**
+  /// **'{model} (CPU)'**
   String segmentation_smartModel(String model);
 
   /// No description provided for @segmentation_smartBusy.
@@ -7895,7 +7895,7 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_smartModelGpu.
   ///
   /// In en, this message translates to:
-  /// **'{model} · GPU'**
+  /// **'{model} (GPU)'**
   String segmentation_smartModelGpu(String model);
 
   /// No description provided for @shortcut_smartSubtract.
@@ -8015,7 +8015,7 @@ abstract class AppLocalizations {
   /// No description provided for @local_testOk.
   ///
   /// In en, this message translates to:
-  /// **'Test passed · {sec}s · {device}'**
+  /// **'Test passed, {sec}s, {device}'**
   String local_testOk(String sec, String device);
 
   /// No description provided for @local_testFailed.
@@ -8087,7 +8087,7 @@ abstract class AppLocalizations {
   /// No description provided for @hub_lastUse.
   ///
   /// In en, this message translates to:
-  /// **'Last used: {project} · {count} suggestions · {when}'**
+  /// **'Last used: {project}, {count} suggestions, {when}'**
   String hub_lastUse(String project, int count, String when);
 
   /// No description provided for @configPage_defaultName.

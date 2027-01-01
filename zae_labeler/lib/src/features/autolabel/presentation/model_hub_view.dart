@@ -519,7 +519,7 @@ class _FitLine extends StatelessWidget {
           Icon(icon, size: 16, color: color),
           const SizedBox(width: 6),
           Expanded(
-            child: Text([?label, ...why].join(' · '), style: theme.textTheme.bodySmall?.copyWith(color: color)),
+            child: Text([?label, ...why].join(', '), style: theme.textTheme.bodySmall?.copyWith(color: color)),
           ),
         ],
       ),
@@ -567,7 +567,7 @@ class _GpuSwitch extends ConsumerWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
               // 항목 안에서는 줄을 바꾸지 않고, 항목 사이에서만 바꿉니다.
-              child: Text('${l.local_deviceTitle} ${facts.map((f) => f.replaceAll(' ', '\u00A0')).join(' · ')}', key: const Key('local-device'), style: muted),
+              child: Text('${l.local_deviceTitle} ${facts.map((f) => f.replaceAll(' ', '\u00A0')).join(', ')}', key: const Key('local-device'), style: muted),
             ),
         ],
       ),
@@ -622,7 +622,7 @@ class _OpenModelCard extends ConsumerWidget {
       extra: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('$task · ${model.origin} · ${model.license} · $size', style: muted),
+          Text('$task, ${model.origin}, ${model.license}, $size', style: muted),
           ?_UsageLine.of(context, ref.watch(aiUsageProvider)[model.id], key: ValueKey('local-usage-${model.id}')),
           if (check != null) ...[const SizedBox(height: 8), _FitLine(modelId: model.id, check: check)],
           if (test case LocalTestState(:final running, :final result)) ...[

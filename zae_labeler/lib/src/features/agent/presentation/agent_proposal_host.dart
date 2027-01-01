@@ -97,7 +97,7 @@ class AgentProposalHost extends ConsumerWidget {
                           for (final p in shown)
                             AiActionCard(
                               key: ValueKey('agent-proposal-${p.id}'),
-                              header: [if (p.agent.isNotEmpty) p.agent, p.projectName].join(' · '),
+                              header: [if (p.agent.isNotEmpty) p.agent, p.projectName].join(', '),
                               action: p.action,
                               onRun: () => _run(ref, p),
                               onDismiss: () => ref.read(agentProposalsProvider.notifier).dismiss(p.id),

@@ -38,7 +38,7 @@ class AgentActivityList extends ConsumerWidget {
             dense: true,
             contentPadding: EdgeInsets.zero,
             leading: Icon(a.ok ? LucideIcons.check : LucideIcons.circleAlert, size: 18, color: a.ok ? null : theme.colorScheme.error),
-            title: Text(a.detail.isEmpty ? a.tool : '${a.tool} · ${a.detail}', maxLines: 2, overflow: TextOverflow.ellipsis),
+            title: Text(a.detail.isEmpty ? a.tool : '${a.tool}, ${a.detail}', maxLines: 2, overflow: TextOverflow.ellipsis),
             subtitle: a.agent.isEmpty ? null : Text(agentAppName(a.agent), style: theme.textTheme.bodySmall),
             trailing: Text(loc.formatTimeOfDay(TimeOfDay.fromDateTime(a.at)), style: theme.textTheme.bodySmall),
           ),

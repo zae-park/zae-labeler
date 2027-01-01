@@ -58,7 +58,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
     showLabelQuickMenu(
       context,
       globalPosition,
-      title: '${hasObject ? l.keypoint_object(vm.activeInstance + 1) : l.keypoint_addObject} · ${l.keypoint_placed(current.points.length, names.length)}',
+      title: '${hasObject ? l.keypoint_object(vm.activeInstance + 1) : l.keypoint_addObject}, ${l.keypoint_placed(current.points.length, names.length)}',
       chips: [
         for (var i = 0; i < names.length; i++)
           (
@@ -183,7 +183,7 @@ class KeypointLabelingPage extends BaseLabelingPage<KeypointLabelingViewModel> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('$activeTitle · ${l.keypoint_placed(current.points.length, names.length)}', style: theme.textTheme.labelLarge, textAlign: TextAlign.center),
+          Text('$activeTitle, ${l.keypoint_placed(current.points.length, names.length)}', style: theme.textTheme.labelLarge, textAlign: TextAlign.center),
           const SizedBox(height: 6),
           picker,
           if (pointTools != null) ...[const SizedBox(height: 6), pointTools],

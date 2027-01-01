@@ -26,7 +26,7 @@ String syncStatusText(BuildContext context, CloudSyncState s, int pending) {
   final t = s.lastSyncedAt;
   if (t == null) return l.sync_never;
   final m = MaterialLocalizations.of(context);
-  return '${l.sync_upToDate} · ${l.sync_lastSynced('${m.formatShortDate(t)} ${m.formatTimeOfDay(TimeOfDay.fromDateTime(t))}')}';
+  return '${l.sync_upToDate}, ${l.sync_lastSynced('${m.formatShortDate(t)} ${m.formatTimeOfDay(TimeOfDay.fromDateTime(t))}')}';
 }
 
 /// 홈 앱바의 동기화 버튼(로그인 + 동기화 켬일 때만). 상태에 따라 아이콘이 바뀌고, 누르면 전체 동기화.
@@ -55,7 +55,7 @@ class SyncStatusButton extends ConsumerWidget {
                 : Theme.of(context).colorScheme.error,
           );
     return IconButton(
-      tooltip: '${context.l10n.sync_now} · ${syncStatusText(context, s, pending)}',
+      tooltip: '${context.l10n.sync_now}, ${syncStatusText(context, s, pending)}',
       icon: Badge(isLabelVisible: pending > 0 && !s.syncing, label: Text('$pending'), child: icon),
       onPressed: s.syncing
           ? null
