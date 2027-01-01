@@ -310,37 +310,43 @@ class ConfigDataSection extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 8),
-          Container(
-            constraints: const BoxConstraints(maxHeight: 360),
-            decoration: BoxDecoration(
-              border: Border.all(color: theme.colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-            ),
-            child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: infos.length,
-              itemBuilder: (context, i) {
-                final ok = state.project.mode.accepts(infos[i]);
-                return ListTile(
-                  dense: true,
-                  leading: ok
-                      ? LabelThumbnail(key: ValueKey('data-thumb-${infos[i].id}'), info: infos[i], size: 36, borderRadius: BorderRadius.circular(6))
-                      : Icon(iconOf(typeOf(infos[i])), color: theme.colorScheme.error),
-                  title: Text(infos[i].fileName, overflow: TextOverflow.ellipsis),
-                  subtitle: ok ? null : Text(l.data_incompatibleRow, style: TextStyle(color: theme.colorScheme.error)),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
-                      IconButton(
-                        tooltip: l.projectTile_delete,
-                        icon: Icon(LucideIcons.x, color: theme.colorScheme.error),
-                        onPressed: () => editor.removeDataInfoAt(i),
-                      ),
-                    ],
-                  ),
-                );
-              },
+          // 편집할 때는 파일 목록을 접어 둡니다(클래스가 한참 아래로 밀리지 않게). 만들 때나 몇 개 안 되면 펼쳐 둡니다.
+          _CollapsibleList(
+            key: const ValueKey('data-list-toggle'),
+            initiallyOpen: !state.isEditing || infos.length <= 5,
+            count: infos.length,
+            child: Container(
+              constraints: const BoxConstraints(maxHeight: 360),
+              decoration: BoxDecoration(
+                border: Border.all(color: theme.colorScheme.outlineVariant),
+                borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+              ),
+              child: ListView.builder(
+                shrinkWrap: true,
+                itemCount: infos.length,
+                itemBuilder: (context, i) {
+                  final ok = state.project.mode.accepts(infos[i]);
+                  return ListTile(
+                    dense: true,
+                    leading: ok
+                        ? LabelThumbnail(key: ValueKey('data-thumb-${infos[i].id}'), info: infos[i], size: 36, borderRadius: BorderRadius.circular(6))
+                        : Icon(iconOf(typeOf(infos[i])), color: theme.colorScheme.error),
+                    title: Text(infos[i].fileName, overflow: TextOverflow.ellipsis),
+                    subtitle: ok ? null : Text(l.data_incompatibleRow, style: TextStyle(color: theme.colorScheme.error)),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(_sourceIcon(infos[i]), size: 18, color: theme.colorScheme.onSurfaceVariant),
+                        IconButton(
+                          tooltip: l.projectTile_delete,
+                          icon: Icon(LucideIcons.x, color: theme.colorScheme.error),
+                          onPressed: () => editor.removeDataInfoAt(i),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
             ),
           ),
         ],
@@ -350,6 +356,41 @@ class ConfigDataSection extends ConsumerWidget {
 }
 
 /// 넣은 데이터의 폴더·파일 이름에서 찾은 클래스 후보: 바로 클래스로 넣거나, 이미 넣었으면 알려 줍니다.
+/// 접었다 펼 수 있는 파일 목록.
+class _CollapsibleList extends StatefulWidget {
+  final bool initiallyOpen;
+  final int count;
+  final Widget child;
+  const _CollapsibleList({super.key, required this.initiallyOpen, required this.count, required this.child});
+
+  @override
+  State<_CollapsibleList> createState() => _CollapsibleListState();
+}
+
+class _CollapsibleListState extends State<_CollapsibleList> {
+  late bool _open = widget.initiallyOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        AnimatedSize(
+          duration: const Duration(milliseconds: 200),
+          alignment: Alignment.topCenter,
+          child: _open ? widget.child : const SizedBox(width: double.infinity),
+        ),
+        TextButton.icon(
+          onPressed: () => setState(() => _open = !_open),
+          icon: Icon(_open ? LucideIcons.chevronUp : LucideIcons.chevronDown),
+          label: Text(_open ? l.common_collapse : l.data_showFiles(widget.count)),
+        ),
+      ],
+    );
+  }
+}
+
 class _ClassHint extends StatelessWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;

@@ -540,7 +540,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get configPage_classOrderHint =>
-      'क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।';
+      'नाम बदलने के लिए उस पर टैप करें, क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।';
 
   @override
   String get configPage_noClasses => 'अभी कोई क्लास नहीं।';
@@ -5219,4 +5219,27 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get projectList_dropToStart => 'छोड़ते ही नया प्रोजेक्ट शुरू होगा';
+
+  @override
+  String get class_rename => 'क्लास का नाम बदलें';
+
+  @override
+  String class_renamedLabels(int count) {
+    return '$count लेबल में भी नाम बदल दिया।';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return 'क्लास \"$name\" हटाएँ?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '$count लेबल इस क्लास का उपयोग करते हैं। वे बने रहेंगे, पर उनका नाम क्लास सूची में नहीं होगा। केवल नाम बदलना हो तो हटाने के बजाय नाम बदलें।';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return 'फ़ाइलें दिखाएँ ($count)';
+  }
 }

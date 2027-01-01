@@ -531,7 +531,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get configPage_classOrderHint =>
-      '끌어서 순서를 바꿀 수 있어요. 앞의 9개에는 1~9 단축키가 붙어요.';
+      '이름을 누르면 바꿀 수 있고, 손잡이를 끌면 순서가 바뀌어요. 앞의 9개에는 1~9 단축키가 붙어요.';
 
   @override
   String get configPage_noClasses => '아직 클래스가 없습니다.';
@@ -5004,4 +5004,27 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get projectList_dropToStart => '놓으면 새 프로젝트로 시작해요';
+
+  @override
+  String get class_rename => '클래스 이름 바꾸기';
+
+  @override
+  String class_renamedLabels(int count) {
+    return '라벨 $count개의 이름도 같이 바꿨어요.';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return '\"$name\" 클래스를 지울까요?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '이 클래스로 붙인 라벨이 $count개 있어요. 지워도 라벨은 남지만, 클래스 목록에 없는 이름이 돼요. 이름만 바꾸려면 지우지 말고 이름 바꾸기를 쓰세요.';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return '파일 목록 보기 ($count)';
+  }
 }

@@ -539,7 +539,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configPage_classOrderHint =>
-      'Drag to reorder. The first nine get the 1–9 shortcuts.';
+      'Tap a name to rename it, drag to reorder. The first nine get the 1–9 shortcuts.';
 
   @override
   String get configPage_noClasses => 'No classes yet.';
@@ -5213,4 +5213,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectList_dropToStart => 'Drop to start a new project';
+
+  @override
+  String get class_rename => 'Rename class';
+
+  @override
+  String class_renamedLabels(int count) {
+    return 'Also renamed it in $count labels.';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return 'Delete class \"$name\"?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '$count labels use this class. They stay, but with a name that is no longer in the class list. To keep them, rename the class instead.';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return 'Show files ($count)';
+  }
 }

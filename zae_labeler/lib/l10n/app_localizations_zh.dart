@@ -528,7 +528,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '类别就是给每一项贴的名称（如：猫、狗）。输入后按 Enter，或粘贴逗号分隔的列表。';
 
   @override
-  String get configPage_classOrderHint => '拖动可调整顺序。前九个对应快捷键 1–9。';
+  String get configPage_classOrderHint => '点按名称可重命名,拖动可调整顺序。前九个对应快捷键 1–9。';
 
   @override
   String get configPage_noClasses => '还没有类别。';
@@ -4927,4 +4927,27 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get projectList_dropToStart => '松开即可新建项目';
+
+  @override
+  String get class_rename => '重命名类别';
+
+  @override
+  String class_renamedLabels(int count) {
+    return '已同时修改 $count 个标注中的名称。';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return '删除类别“$name”?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '有 $count 个标注使用了此类别。删除后标注仍会保留,但名称将不在类别列表中。如只想改名,请使用重命名。';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return '显示文件列表 ($count)';
+  }
 }

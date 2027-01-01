@@ -247,7 +247,7 @@
     "configPage_stepData": "Data",
     "configPage_create": "Create project",
     "configPage_classHint": "Classes are the names you will tag items with (e.g. cat, dog). Type one and press Enter, or paste a comma-separated list.",
-    "configPage_classOrderHint": "Drag to reorder. The first nine get the 1–9 shortcuts.",
+    "configPage_classOrderHint": "Tap a name to rename it, drag to reorder. The first nine get the 1–9 shortcuts.",
     "configPage_noClasses": "No classes yet.",
     "configPage_noData": "No data yet. Add the files you want to label.",
     "configPage_clearData": "Remove all",
@@ -3088,5 +3088,38 @@
     "projectList_quickFolder": "Start from a folder",
     "projectList_quickFiles": "Start from files",
     "projectList_quickHint": "The folder name becomes the project name and subfolder names become classes. You can also drop a folder on this page.",
-    "projectList_dropToStart": "Drop to start a new project"
+    "projectList_dropToStart": "Drop to start a new project",
+    "class_rename": "Rename class",
+    "class_renamedLabels": "Also renamed it in {count} labels.",
+    "@class_renamedLabels": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "class_deleteTitle": "Delete class \"{name}\"?",
+    "@class_deleteTitle": {
+        "placeholders": {
+            "name": {
+                "type": "String"
+            }
+        }
+    },
+    "class_deleteInUse": "{count} labels use this class. They stay, but with a name that is no longer in the class list. To keep them, rename the class instead.",
+    "@class_deleteInUse": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "data_showFiles": "Show files ({count})",
+    "@data_showFiles": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    }
 }

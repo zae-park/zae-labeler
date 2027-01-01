@@ -297,6 +297,45 @@ void main() {
       expect(find.text('Classify each item'), findsNothing, reason: '바꾼 뒤에는 다시 접힘');
     });
 
+    testWidgets('클래스 이름 바꾸기: 라벨 속 이름도 같이, 라벨 붙은 클래스 지우기는 확인 후', (tester) async {
+      storage.projects = [_existing()];
+      storage.seed('p1', [SingleClassificationLabelModel(dataId: 'd1', label: 'a', labeledAt: DateTime(2025))]);
+      await pump(tester, _existing());
+
+      await tester.tap(find.byKey(const ValueKey('class-rename-0')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('class-rename-field')), 'b');
+      await tester.pump();
+      expect(tester.widget<FilledButton>(find.byKey(const ValueKey('class-rename-save'))).onPressed, isNull, reason: '이미 있는 이름은 막음');
+      await tester.enterText(find.byKey(const ValueKey('class-rename-field')), 'apple');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('class-rename-save')));
+      await tester.pumpAndSettle();
+      expect(storage.projects.single.classes, ['apple', 'b', 'c']);
+      expect((storage.stored('p1', 'd1') as SingleClassificationLabelModel).label, 'apple');
+      expect(find.text('Also renamed it in 1 labels.'), findsOneWidget);
+
+      // 라벨이 붙은 클래스: 묻고, 취소하면 그대로
+      await tester.tap(find.byKey(const ValueKey('class-delete-0')));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete class "apple"?'), findsOneWidget);
+      await tester.tap(find.text('Cancel'));
+      await tester.pumpAndSettle();
+      expect(storage.projects.single.classes, ['apple', 'b', 'c']);
+
+      // 라벨이 없는 클래스는 바로 지움
+      await tester.tap(find.byKey(const ValueKey('class-delete-2')));
+      await tester.pumpAndSettle();
+      expect(storage.projects.single.classes, ['apple', 'b']);
+
+      await tester.tap(find.byKey(const ValueKey('class-delete-0')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('class-delete-confirm')));
+      await tester.pumpAndSettle();
+      expect(storage.projects.single.classes, ['b']);
+      await tester.pump(const Duration(seconds: 10));
+    });
+
     testWidgets('데이터 폴더 이름에서 클래스 후보: 하나씩 추가 · 모두 쓰기', (tester) async {
       final p = _existing().copyWith(
         classes: const ['cat'],

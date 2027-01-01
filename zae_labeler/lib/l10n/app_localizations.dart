@@ -1091,7 +1091,7 @@ abstract class AppLocalizations {
   /// No description provided for @configPage_classOrderHint.
   ///
   /// In en, this message translates to:
-  /// **'Drag to reorder. The first nine get the 1–9 shortcuts.'**
+  /// **'Tap a name to rename it, drag to reorder. The first nine get the 1–9 shortcuts.'**
   String get configPage_classOrderHint;
 
   /// No description provided for @configPage_noClasses.
@@ -8683,6 +8683,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Drop to start a new project'**
   String get projectList_dropToStart;
+
+  /// No description provided for @class_rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename class'**
+  String get class_rename;
+
+  /// No description provided for @class_renamedLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Also renamed it in {count} labels.'**
+  String class_renamedLabels(int count);
+
+  /// No description provided for @class_deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete class \"{name}\"?'**
+  String class_deleteTitle(String name);
+
+  /// No description provided for @class_deleteInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} labels use this class. They stay, but with a name that is no longer in the class list. To keep them, rename the class instead.'**
+  String class_deleteInUse(int count);
+
+  /// No description provided for @data_showFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Show files ({count})'**
+  String data_showFiles(int count);
 }
 
 class _AppLocalizationsDelegate

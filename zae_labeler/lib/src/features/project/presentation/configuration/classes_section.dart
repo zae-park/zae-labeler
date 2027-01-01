@@ -31,6 +31,53 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
   static const _collapsedCount = 8;
   bool _showAll = false;
 
+  /// 이름 바꾸기 창. 바꾼 뒤 라벨 속 이름도 바뀌었으면 몇 개인지 알려 줍니다.
+  Future<void> _rename(int i) async {
+    final classes = widget.state.project.classes;
+    if (i >= classes.length) return;
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _RenameClassDialog(initial: classes[i], taken: {...classes}..remove(classes[i])),
+    );
+    if (name == null || !mounted) return;
+    final changed = await widget.editor.renameClass(i, name);
+    if (!mounted || changed <= 0) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(context.l10n.class_renamedLabels(changed))));
+  }
+
+  /// 지우기. 이미 라벨이 붙은 클래스면 먼저 묻습니다(라벨은 이름으로 저장되어 갈 곳 없이 남기 때문).
+  Future<void> _remove(int i) async {
+    final classes = widget.state.project.classes;
+    if (i >= classes.length) return;
+    final name = classes[i];
+    final used = await widget.editor.labelsUsingClass(name);
+    if (!mounted) return;
+    if (used > 0) {
+      final l = context.l10n;
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.class_deleteTitle(name)),
+          content: Text(l.class_deleteInUse(used)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.common_cancel)),
+            TextButton(key: const ValueKey('class-rename-instead'), onPressed: () => Navigator.pop(ctx, 'rename'), child: Text(l.class_rename)),
+            FilledButton(
+              key: const ValueKey('class-delete-confirm'),
+              style: FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error),
+              onPressed: () => Navigator.pop(ctx, 'delete'),
+              child: Text(l.projectTile_delete),
+            ),
+          ],
+        ),
+      );
+      if (!mounted) return;
+      if (choice == 'rename') return _rename(i);
+      if (choice != 'delete') return;
+    }
+    await widget.editor.removeClass(i);
+  }
+
   @override
   void dispose() {
     _controller.dispose();
@@ -53,14 +100,6 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
     final collapsible = classes.length > _collapsedCount + 2;
     final shown = collapsible && !_showAll ? _collapsedCount : classes.length;
     // 세그멘테이션·바운딩 박스는 클래스마다 색이 있으므로 함께 보여 줍니다.
-    final segmentation = const {
-      LabelingMode.singleClassSegmentation,
-      LabelingMode.multiClassSegmentation,
-      LabelingMode.boundingBox,
-      LabelingMode.polygon,
-      LabelingMode.keypoint,
-      LabelingMode.timeSeriesSpan,
-    }.contains(widget.state.project.mode);
     final keypoint = widget.state.project.mode == LabelingMode.keypoint;
 
     return Column(
@@ -106,14 +145,29 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
                 children: [
                   ReorderableDragStartListener(index: i, child: const Icon(LucideIcons.gripVertical)),
                   const SizedBox(width: 8),
-                  _ShortcutBadge(index: i, color: segmentation ? segmentationColorFor(i) : null),
+                  // 라벨링 화면과 같은 색(분류 버튼의 점, 그리기 색)
+                  _ShortcutBadge(index: i, color: segmentationColorFor(i)),
                 ],
               ),
               title: Text(classes[i]),
-              trailing: IconButton(
-                tooltip: l.projectTile_delete,
-                icon: Icon(LucideIcons.x, color: theme.colorScheme.error),
-                onPressed: () => widget.editor.removeClass(i),
+              // 이름을 누르면 바꾸기(이미 붙은 라벨 속 이름도 같이)
+              onTap: () => _rename(i),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    key: ValueKey('class-rename-$i'),
+                    tooltip: l.class_rename,
+                    icon: const Icon(LucideIcons.pencil, size: 18),
+                    onPressed: () => _rename(i),
+                  ),
+                  IconButton(
+                    key: ValueKey('class-delete-$i'),
+                    tooltip: l.projectTile_delete,
+                    icon: Icon(LucideIcons.trash2, size: 18, color: theme.colorScheme.error),
+                    onPressed: () => _remove(i),
+                  ),
+                ],
               ),
             ),
           ),
@@ -345,6 +399,55 @@ class _NoClasses extends StatelessWidget {
           ],
         ],
       ),
+    );
+  }
+}
+
+/// 클래스 이름 바꾸기 창: 빈 이름과 이미 있는 이름은 막습니다.
+class _RenameClassDialog extends StatefulWidget {
+  final String initial;
+  final Set<String> taken;
+  const _RenameClassDialog({required this.initial, required this.taken});
+
+  @override
+  State<_RenameClassDialog> createState() => _RenameClassDialogState();
+}
+
+class _RenameClassDialogState extends State<_RenameClassDialog> {
+  late final _c = TextEditingController(text: widget.initial)..selection = TextSelection(baseOffset: 0, extentOffset: widget.initial.length);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  bool get _valid {
+    final v = _c.text.trim();
+    return v.isNotEmpty && !widget.taken.contains(v);
+  }
+
+  void _submit() {
+    if (_valid) Navigator.pop(context, _c.text.trim());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AlertDialog(
+      title: Text(l.class_rename),
+      content: TextField(
+        key: const ValueKey('class-rename-field'),
+        controller: _c,
+        autofocus: true,
+        maxLength: 64,
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.common_cancel)),
+        FilledButton(key: const ValueKey('class-rename-save'), onPressed: _valid ? _submit : null, child: Text(l.common_save)),
+      ],
     );
   }
 }

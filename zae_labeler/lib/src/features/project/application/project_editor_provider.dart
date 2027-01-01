@@ -21,6 +21,8 @@ import '../../../core/models/label/data_compatibility.dart';
 import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
 import '../../datasource/datasource.dart' show expandZip, inlineBytesOf, isZipName;
+import '../../../core/models/label/label_model_converter.dart';
+import '../domain/class_rename.dart';
 import '../domain/project_validator.dart';
 import 'edit_project_use_case.dart';
 
@@ -158,6 +160,54 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   }
 
   Future<bool> editClass(int index, String newName) => _apply((p) => _editor.editClass(p, index, newName));
+
+  /// 클래스 이름을 바꾸고, 이미 붙은 라벨 속 이름도 같이 바꿉니다. 바꾼 라벨 수를 돌려주고 실패하면 -1.
+  Future<int> renameClass(int index, String newName) async {
+    final classes = state.project.classes;
+    if (index < 0 || index >= classes.length) return -1;
+    final from = classes[index];
+    final to = newName.trim();
+    if (to.isEmpty || to == from) return 0;
+    if (!await _apply((p) => _editor.editClass(p, index, to))) return -1;
+    if (!state.isEditing) return 0;
+    try {
+      final repo = ref.read(labelRepositoryProvider);
+      final all = await repo.loadAllLabels(state.project.id);
+      var changed = 0;
+      final now = DateTime.now();
+      final next = [
+        for (final m in all)
+          if (payloadUsesClass(LabelModelConverter.toJson(m), from))
+            () {
+              changed++;
+              return LabelModelConverter.fromJson(m.mode, {
+                'data_id': m.dataId,
+                'data_path': m.dataPath,
+                'labeled_at': now.toIso8601String(),
+                'label_data': renameClassInPayload(LabelModelConverter.toJson(m), from, to),
+              });
+            }()
+          else
+            m,
+      ];
+      if (changed > 0) await repo.saveAllLabels(state.project.id, next);
+      return changed;
+    } catch (e) {
+      debugPrint('❌ class rename in labels failed: $e');
+      return 0;
+    }
+  }
+
+  /// 이 클래스를 쓰는 저장된 라벨 수(지우기 전 확인용). 새 프로젝트는 0.
+  Future<int> labelsUsingClass(String name) async {
+    if (!state.isEditing) return 0;
+    try {
+      final all = await ref.read(labelRepositoryProvider).loadAllLabels(state.project.id);
+      return all.where((m) => payloadUsesClass(LabelModelConverter.toJson(m), name)).length;
+    } catch (_) {
+      return 0;
+    }
+  }
 
   Future<bool> removeClass(int index) => _apply((p) => _editor.removeClass(p, index));
 
