@@ -10,6 +10,7 @@ abstract final class LucideIcons {
   static const IconData arrowLeftRight = IconData(57930, fontFamily: 'Lucide');
   static const IconData arrowRight = IconData(57417, fontFamily: 'Lucide');
   static const IconData arrowRightLeft = IconData(58391, fontFamily: 'Lucide');
+  static const IconData arrowUp = IconData(57418, fontFamily: 'Lucide');
   static const IconData arrowUpDown = IconData(58237, fontFamily: 'Lucide');
   static const IconData badgeCheck = IconData(57921, fontFamily: 'Lucide');
   static const IconData ban = IconData(57425, fontFamily: 'Lucide');

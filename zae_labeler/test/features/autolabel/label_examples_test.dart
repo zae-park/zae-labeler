@@ -236,13 +236,13 @@ void main() {
         await ask([
           _img('x', bytes: [1]),
         ]),
-        {'class': 'cat'},
+        containsPair('class', 'cat'),
       );
       expect(
         await ask([
           _img('y', bytes: [2]),
         ]),
-        {'class': 'dog'},
+        containsPair('class', 'dog'),
       );
     });
   });

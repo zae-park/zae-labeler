@@ -1,6 +1,7 @@
 // lib/src/features/review/presentation/widgets/review_item_tile.dart
 //
 // 검수 목록의 항목 한 줄(상태, 검수 표시, 열기).
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
@@ -57,15 +58,9 @@ class ReviewItemTile extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final colors = StatusColors.of(context);
     final mark = item.mark;
     // 라벨 없는 항목은 확인할 것이 없음
     final canApprove = ref.watch(canApproveProvider(project.id)) && ProjectStats.canBeApproved(item);
-    final statusColor = switch (item.status) {
-      LabelStatus.complete => colors.complete,
-      LabelStatus.warning => colors.warning,
-      LabelStatus.incomplete => colors.incomplete,
-    };
 
     final tile = ListTile(
       onTap: onOpen,
@@ -74,12 +69,13 @@ class ReviewItemTile extends ConsumerWidget {
       leading: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 4,
-            height: 32,
-            decoration: BoxDecoration(color: statusColor, borderRadius: BorderRadius.circular(2)),
+          StageDot(
+            stage: item.stage(submitted: submittedBy != null),
+            changed: item.changedSinceApproval,
+            warning: item.status == LabelStatus.warning,
+            size: 18,
           ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 10),
           if (_dataOf(item) case final info?)
             Tooltip(
               message: '${item.index + 1}',
@@ -145,16 +141,18 @@ class ReviewItemTile extends ConsumerWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(LucideIcons.bot, size: 14, color: theme.colorScheme.tertiary),
+                Icon(LucideIcons.sparkles, size: 14, color: context.tones.ai),
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
                     mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested}, ${mark.note}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(color: theme.colorScheme.tertiary),
+                    style: TextStyle(color: context.tones.ai),
                   ),
                 ),
+                const SizedBox(width: 8),
+                _Confidence(key: ValueKey('review-confidence-${item.id}'), score: mark.score),
               ],
             ),
         ],
@@ -306,6 +304,40 @@ class ReviewLabelText extends StatelessWidget {
       style: style,
       maxLines: maxLines,
       overflow: TextOverflow.ellipsis,
+    );
+  }
+}
+
+/// AI 초벌의 확신: 작은 막대와 숫자. 50% 아래는 주황(먼저 봐야 함). 점수를 내지 않는 AI는 "점수 없음".
+class _Confidence extends StatelessWidget {
+  final int? score;
+  const _Confidence({super.key, required this.score});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final style = theme.textTheme.labelSmall;
+    final s = score;
+    if (s == null) return Text(l.review_noScore, style: style?.copyWith(color: theme.colorScheme.onSurfaceVariant));
+    final color = s < 50 ? context.tones.caution : theme.colorScheme.onSurfaceVariant;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(2),
+          child: SizedBox(
+            width: 28,
+            height: 4,
+            child: LinearProgressIndicator(value: s / 100, color: color, backgroundColor: theme.colorScheme.surfaceContainerHighest),
+          ),
+        ),
+        const SizedBox(width: 4),
+        Text(
+          l.review_confidence(s),
+          style: style?.copyWith(color: color, fontFeatures: const [FontFeature.tabularFigures()]),
+        ),
+      ],
     );
   }
 }

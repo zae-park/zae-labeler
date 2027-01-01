@@ -3235,5 +3235,24 @@
             }
         }
     },
-    "submit_aiDraft": "AI draft not checked yet"
+    "submit_aiDraft": "AI draft not checked yet",
+    "stage_empty": "Empty",
+    "stage_aiDraft": "AI draft",
+    "stage_labeled": "Labeled",
+    "stage_submitted": "Submitted",
+    "stage_needsFix": "Needs fix",
+    "stage_approved": "Approved",
+    "stage_changed": "Changed after approval",
+    "labeling_changedTitle": "This label changed after it was approved",
+    "labeling_changedBody": "If you leave it like this, a reviewer will check it again.",
+    "review_sortLowConfidence": "Least confident first",
+    "review_confidence": "Confidence {percent}%",
+    "@review_confidence": {
+        "placeholders": {
+            "percent": {
+                "type": "int"
+            }
+        }
+    },
+    "review_noScore": "No score"
 }

@@ -198,6 +198,11 @@ class LocalModelNoResult implements Exception {
 }
 
 /// 분류 결과 → 라벨 형식. 다중 분류는 1등과, 점수가 [multiMin] 이상인 클래스.
+/// 초벌 확신을 담는 키(0~100). 라벨 형식에는 쓰이지 않고, 실행기가 읽어 검수 표시에 남깁니다.
+const aiScoreKey = 'score';
+
+int _percent(double v) => (v * 100).round().clamp(0, 100);
+
 Map<String, dynamic> classificationToLabel(Project project, List<LocalScore> scores, {double multiMin = 0.3}) {
   final sorted = [...scores.where((s) => project.classes.contains(s.label))]..sort((a, b) => b.score.compareTo(a.score));
   if (sorted.isEmpty) throw const LocalModelNoResult('No class scored.');
@@ -207,9 +212,10 @@ Map<String, dynamic> classificationToLabel(Project project, List<LocalScore> sco
         for (final (i, s) in sorted.indexed)
           if (i == 0 || s.score >= multiMin) s.label,
       ],
+      aiScoreKey: _percent(sorted.first.score),
     };
   }
-  return {'class': sorted.first.label};
+  return {'class': sorted.first.label, aiScoreKey: _percent(sorted.first.score)};
 }
 
 /// 상자 이름 → 프로젝트 클래스(대소문자 무시). 없으면 null.
@@ -222,6 +228,7 @@ String? projectClassOf(Project project, String label) {
 /// [minScore]: 클래스별 기준 점수([calibrateThresholds]). 있으면 그보다 낮은 상자는 버립니다.
 Map<String, dynamic> boxesToLabel(Project project, List<LocalBox> boxes, {Map<String, double> minScore = const {}}) {
   final out = <Map<String, dynamic>>[];
+  double? low;
   for (final b in boxes) {
     final cls = projectClassOf(project, b.label);
     if (cls == null || b.score < (minScore[cls] ?? 0)) continue;
@@ -229,9 +236,11 @@ Map<String, dynamic> boxesToLabel(Project project, List<LocalBox> boxes, {Map<St
     final x1 = b.xmax.clamp(0.0, 1.0), y1 = b.ymax.clamp(0.0, 1.0);
     if (x1 - x0 <= 0 || y1 - y0 <= 0) continue;
     out.add({'class': cls, 'x': x0, 'y': y0, 'w': x1 - x0, 'h': y1 - y0});
+    low = low == null ? b.score : (b.score < low ? b.score : low);
   }
   if (out.isEmpty) throw const LocalModelNoResult('No matching objects found.');
-  return {'boxes': out};
+  // 상자는 가장 자신 없는 상자의 점수로(하나라도 의심스러우면 먼저 봐야 하므로)
+  return {'boxes': out, aiScoreKey: _percent(low!)};
 }
 
 // ── 이 기기에서 쓸 수 있는지 ────────────────────────────────────────────────

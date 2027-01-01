@@ -1,6 +1,7 @@
 // lib/src/features/review/domain/project_stats.dart
 //
 // 검수·통계 화면에 필요한 값을 한 번에 계산합니다(순수 함수, 저장소 접근 없음).
+import '../../../core/logic/item_stage.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../core/logic/cross_pairing.dart';
@@ -47,6 +48,10 @@ class ReviewItem {
     this.label,
     this.changedSinceApproval = false,
   });
+
+  /// 단계(빈칸, AI 초벌, 라벨 있음, 제출됨, 수정 필요, 승인됨). [submitted]: 지금 내용으로 검수에 냄.
+  ItemStage stage({bool submitted = false}) =>
+      itemStageOf(labeled: status != LabelStatus.incomplete, mark: mark, changedSinceApproval: changedSinceApproval, submitted: submitted);
 }
 
 /// 클래스 하나의 통계.
@@ -198,6 +203,19 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
 }
 
 enum StatusFilter { all, complete, warning, incomplete }
+
+/// AI 초벌을 확신 낮은 순으로(점수 없는 항목은 원래 순서대로 뒤에). 같은 점수는 원래 순서를 지킵니다.
+List<ReviewItem> sortByConfidence(List<ReviewItem> items) {
+  int? scoreOf(ReviewItem i) => i.mark?.status == ReviewStatus.aiSuggested ? i.mark!.score : null;
+  final indexed = [...items.indexed];
+  indexed.sort((a, b) {
+    final sa = scoreOf(a.$2), sb = scoreOf(b.$2);
+    if (sa != null && sb != null && sa != sb) return sa.compareTo(sb);
+    if ((sa == null) != (sb == null)) return sa == null ? 1 : -1;
+    return a.$1.compareTo(b.$1);
+  });
+  return [for (final (_, i) in indexed) i];
+}
 
 enum ReviewFilter {
   all,

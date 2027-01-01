@@ -62,6 +62,9 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   StatusFilter _status = StatusFilter.all;
   ReviewFilter _review = ReviewFilter.all;
 
+  /// AI 초벌을 볼 때 확신 낮은 것부터(점수 없는 초벌은 뒤로)
+  bool _lowConfidenceFirst = false;
+
   /// 검수 필터를 직접 바꿨는지(안 바꿨으면 제출된 항목이 있을 때 "제출됨"으로 엽니다)
   bool _reviewTouched = false;
 
@@ -449,7 +452,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     if (!_reviewTouched && _review == ReviewFilter.all && waiting.isNotEmpty && ref.watch(canApproveProvider(project.id))) {
       _review = ReviewFilter.submitted;
     }
-    final shown = filterReviewItems(
+    final filtered = filterReviewItems(
       stats.items,
       status: _status,
       review: _review,
@@ -458,6 +461,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
       disputed: disputes.keys.toSet(),
       submitted: _submitted.keys.toSet(),
     );
+    final shown = _review == ReviewFilter.aiSuggested && _lowConfidenceFirst ? sortByConfidence(filtered) : filtered;
     _shown = shown;
     final touch = isTouchPlatform(context);
 
@@ -765,6 +769,18 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                   ? IconButton(tooltip: l.review_clearFilters, onPressed: _clearFilters, icon: const Icon(LucideIcons.funnelX))
                   : TextButton.icon(onPressed: _clearFilters, icon: const Icon(LucideIcons.funnelX, size: 18), label: Text(l.review_clearFilters)),
             const SizedBox(width: 4),
+            // AI 초벌만 보는 중이면 확신 낮은 순으로 보기
+            if (_review == ReviewFilter.aiSuggested) ...[
+              IconButton(
+                key: const Key('review-sort-confidence'),
+                tooltip: l.review_sortLowConfidence,
+                isSelected: _lowConfidenceFirst,
+                onPressed: () => setState(() => _lowConfidenceFirst = !_lowConfidenceFirst),
+                icon: const Icon(LucideIcons.arrowUpDown),
+                selectedIcon: Icon(LucideIcons.arrowUpDown, color: theme.colorScheme.primary),
+              ),
+              const SizedBox(width: 4),
+            ],
             // AI 초벌만 보는 중이면 한꺼번에 버리기(확인은 옆의 "보이는 항목 모두 승인")
             if (_review == ReviewFilter.aiSuggested && shown.any((i) => i.mark?.status == ReviewStatus.aiSuggested && !i.mark!.edited)) ...[
               // 줄이 좁아지지 않게 아이콘만(이름은 툴팁)

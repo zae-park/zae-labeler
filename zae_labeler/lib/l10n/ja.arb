@@ -1460,5 +1460,17 @@
     "review_discardDraftsConfirm": "誰も直していない AI 下書き {count} 件のラベルを消しますか? 人が直した下書きはそのまま残します。",
     "review_discard": "破棄",
     "review_discarded": "AI 下書き {count} 件を破棄しました。",
-    "submit_aiDraft": "AI 下書きのまま(まだ見ていない)"
+    "submit_aiDraft": "AI 下書きのまま(まだ見ていない)",
+    "stage_empty": "未入力",
+    "stage_aiDraft": "AI下書き",
+    "stage_labeled": "ラベルあり",
+    "stage_submitted": "提出済み",
+    "stage_needsFix": "要修正",
+    "stage_approved": "承認済み",
+    "stage_changed": "承認後に変更",
+    "labeling_changedTitle": "承認後に変更されたラベルです",
+    "labeling_changedBody": "このままだとレビュー担当者がもう一度確認します。",
+    "review_sortLowConfidence": "確信度の低い順",
+    "review_confidence": "確信度 {percent}%",
+    "review_noScore": "スコアなし"
 }

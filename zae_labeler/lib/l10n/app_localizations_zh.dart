@@ -5055,4 +5055,42 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get submit_aiDraft => '仍是 AI 初稿（尚未查看）';
+
+  @override
+  String get stage_empty => '空白';
+
+  @override
+  String get stage_aiDraft => 'AI 初稿';
+
+  @override
+  String get stage_labeled => '已标注';
+
+  @override
+  String get stage_submitted => '已提交';
+
+  @override
+  String get stage_needsFix => '需修改';
+
+  @override
+  String get stage_approved => '已通过';
+
+  @override
+  String get stage_changed => '通过后有改动';
+
+  @override
+  String get labeling_changedTitle => '这个标注在通过后被改动了';
+
+  @override
+  String get labeling_changedBody => '保持现状的话，审核者会再次检查。';
+
+  @override
+  String get review_sortLowConfidence => '置信度从低到高';
+
+  @override
+  String review_confidence(int percent) {
+    return '置信度 $percent%';
+  }
+
+  @override
+  String get review_noScore => '无分数';
 }

@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:zae_labeler/src/core/logic/item_stage.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
@@ -341,6 +342,18 @@ abstract class LabelingViewModel extends ChangeNotifier {
   /// AI가 초벌했고 사람이 아직 확인하지 않은 항목인지(검수 표시 기준). 앱에서는 provider가 채웁니다.
   bool Function(String itemId) isAiDraft = _never;
   static bool _never(String _) => false;
+
+  /// 지금 검수 기록(검수 표시, 승인 지문). 앱에서는 provider가 채웁니다.
+  ProjectReview Function() reviewOf = _noReview;
+  static ProjectReview _noReview() => ProjectReview.empty;
+
+  /// [index]번째 항목의 단계와 "승인 뒤 바뀜" 여부(필름 띠, 항목 목록, 라벨링 화면 알림에 씀)
+  ({ItemStage stage, bool changed}) stageAt(int index) {
+    final id = itemIdAt(index);
+    final review = reviewOf();
+    final changed = review.isChangedSinceApproval(id, savedLabelOf(id));
+    return (stage: itemStageOf(labeled: statusAt(index) != LabelStatus.incomplete, mark: review[id], changedSinceApproval: changed), changed: changed);
+  }
 
   /// 라벨이 있고 AI 초벌 확인을 기다리는 항목
   bool isAiDraftAt(int index) => statusAt(index) != LabelStatus.incomplete && isAiDraft(itemIdAt(index));

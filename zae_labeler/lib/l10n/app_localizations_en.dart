@@ -5345,4 +5345,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get submit_aiDraft => 'AI draft not checked yet';
+
+  @override
+  String get stage_empty => 'Empty';
+
+  @override
+  String get stage_aiDraft => 'AI draft';
+
+  @override
+  String get stage_labeled => 'Labeled';
+
+  @override
+  String get stage_submitted => 'Submitted';
+
+  @override
+  String get stage_needsFix => 'Needs fix';
+
+  @override
+  String get stage_approved => 'Approved';
+
+  @override
+  String get stage_changed => 'Changed after approval';
+
+  @override
+  String get labeling_changedTitle =>
+      'This label changed after it was approved';
+
+  @override
+  String get labeling_changedBody =>
+      'If you leave it like this, a reviewer will check it again.';
+
+  @override
+  String get review_sortLowConfidence => 'Least confident first';
+
+  @override
+  String review_confidence(int percent) {
+    return 'Confidence $percent%';
+  }
+
+  @override
+  String get review_noScore => 'No score';
 }

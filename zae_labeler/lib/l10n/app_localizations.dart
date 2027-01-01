@@ -8875,6 +8875,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI draft not checked yet'**
   String get submit_aiDraft;
+
+  /// No description provided for @stage_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get stage_empty;
+
+  /// No description provided for @stage_aiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft'**
+  String get stage_aiDraft;
+
+  /// No description provided for @stage_labeled.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeled'**
+  String get stage_labeled;
+
+  /// No description provided for @stage_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get stage_submitted;
+
+  /// No description provided for @stage_needsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fix'**
+  String get stage_needsFix;
+
+  /// No description provided for @stage_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get stage_approved;
+
+  /// No description provided for @stage_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed after approval'**
+  String get stage_changed;
+
+  /// No description provided for @labeling_changedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This label changed after it was approved'**
+  String get labeling_changedTitle;
+
+  /// No description provided for @labeling_changedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave it like this, a reviewer will check it again.'**
+  String get labeling_changedBody;
+
+  /// No description provided for @review_sortLowConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Least confident first'**
+  String get review_sortLowConfidence;
+
+  /// No description provided for @review_confidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence {percent}%'**
+  String review_confidence(int percent);
+
+  /// No description provided for @review_noScore.
+  ///
+  /// In en, this message translates to:
+  /// **'No score'**
+  String get review_noScore;
 }
 
 class _AppLocalizationsDelegate

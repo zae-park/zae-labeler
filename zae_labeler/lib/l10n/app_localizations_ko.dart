@@ -5134,4 +5134,42 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get submit_aiDraft => 'AI 초벌 그대로(아직 안 봄)';
+
+  @override
+  String get stage_empty => '빈칸';
+
+  @override
+  String get stage_aiDraft => 'AI 초벌';
+
+  @override
+  String get stage_labeled => '라벨 있음';
+
+  @override
+  String get stage_submitted => '제출됨';
+
+  @override
+  String get stage_needsFix => '수정 필요';
+
+  @override
+  String get stage_approved => '승인됨';
+
+  @override
+  String get stage_changed => '승인 뒤 바뀜';
+
+  @override
+  String get labeling_changedTitle => '승인한 뒤 바뀐 라벨입니다';
+
+  @override
+  String get labeling_changedBody => '이대로 두면 검수자가 다시 확인합니다.';
+
+  @override
+  String get review_sortLowConfidence => '확신 낮은 순';
+
+  @override
+  String review_confidence(int percent) {
+    return '확신 $percent%';
+  }
+
+  @override
+  String get review_noScore => '점수 없음';
 }

@@ -1478,5 +1478,17 @@
     "review_discardDraftsConfirm": "아무도 고치지 않은 AI 초벌 {count}개의 라벨을 지울까요? 사람이 고친 초벌은 그대로 둡니다.",
     "review_discard": "버리기",
     "review_discarded": "AI 초벌 {count}개를 버렸습니다.",
-    "submit_aiDraft": "AI 초벌 그대로(아직 안 봄)"
+    "submit_aiDraft": "AI 초벌 그대로(아직 안 봄)",
+    "stage_empty": "빈칸",
+    "stage_aiDraft": "AI 초벌",
+    "stage_labeled": "라벨 있음",
+    "stage_submitted": "제출됨",
+    "stage_needsFix": "수정 필요",
+    "stage_approved": "승인됨",
+    "stage_changed": "승인 뒤 바뀜",
+    "labeling_changedTitle": "승인한 뒤 바뀐 라벨입니다",
+    "labeling_changedBody": "이대로 두면 검수자가 다시 확인합니다.",
+    "review_sortLowConfidence": "확신 낮은 순",
+    "review_confidence": "확신 {percent}%",
+    "review_noScore": "점수 없음"
 }

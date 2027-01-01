@@ -14,24 +14,16 @@ import '../../domain/project_stats.dart';
 import 'review_item_tile.dart' show ReviewLabelText, reviewImageOf;
 
 import 'package:zae_labeler/src/shared/ui/widgets/empty_state.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart';
 import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
-/// 검수 표시를 작은 배지로(확인됨·수정 필요·AI 제안·확인 뒤 바뀜). 표시가 없으면 null.
-Widget? _markBadge(BuildContext context, ReviewItem item, {double size = 16}) {
-  final theme = Theme.of(context);
-  final (icon, color) = switch (item.mark?.status) {
-    ReviewStatus.approved => (LucideIcons.badgeCheck, context.tones.success),
-    ReviewStatus.needsFix => (LucideIcons.flag, theme.colorScheme.error),
-    ReviewStatus.aiSuggested => (LucideIcons.bot, theme.colorScheme.tertiary),
-    _ => item.changedSinceApproval ? (LucideIcons.penLine, context.tones.caution) : (null, null),
-  };
-  if (icon == null) return null;
-  return Container(
-    padding: const EdgeInsets.all(3),
-    decoration: BoxDecoration(color: theme.colorScheme.surface, shape: BoxShape.circle),
-    child: Icon(icon, size: size, color: color),
-  );
-}
+/// 칸의 단계 점(빈칸, AI 초벌, 라벨 있음, 수정 필요, 승인, 승인 뒤 바뀜). 라벨 화면, 필름 띠와 같은 모양입니다.
+Widget _markBadge(BuildContext context, ReviewItem item, {double size = 16}) => Container(
+  key: ValueKey('review-stage-${item.id}'),
+  padding: const EdgeInsets.all(2),
+  decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, shape: BoxShape.circle),
+  child: StageDot(stage: item.stage(), changed: item.changedSinceApproval, warning: item.status == LabelStatus.warning, size: size),
+);
 
 /// 수정 필요 칸의 오른쪽 위 접힌 모서리. 누르면 메모를 달거나 고칩니다. 메모가 있으면 진하게 칠합니다.
 class NoteCorner extends StatelessWidget {
@@ -92,15 +84,6 @@ class _FoldPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FoldPainter old) => old.fold != fold || old.back != back;
-}
-
-Color _statusColor(BuildContext context, LabelStatus s) {
-  final c = StatusColors.of(context);
-  return switch (s) {
-    LabelStatus.complete => c.complete,
-    LabelStatus.warning => c.warning,
-    LabelStatus.incomplete => c.incomplete,
-  };
 }
 
 /// 격자의 칸 하나: 라벨을 겹친 그림 + 이름 + 라벨. 고른 칸은 테두리로 표시합니다.
@@ -165,19 +148,6 @@ class ReviewGridTile extends StatelessWidget {
                           alignment: Alignment.center,
                           child: Text('${item.index + 1}', style: theme.textTheme.titleLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
                         ),
-                      // 라벨 상태: 위쪽 띠
-                      Positioned(
-                        left: 0,
-                        right: 0,
-                        top: 0,
-                        child: Container(
-                          height: 4,
-                          decoration: BoxDecoration(
-                            color: _statusColor(context, item.status),
-                            borderRadius: const BorderRadius.vertical(top: Radius.circular(AppTheme.radiusXs)),
-                          ),
-                        ),
-                      ),
                       // 확인 버튼이 확인 상태를 보여 주면 배지는 겹치지 않게 뺍니다
                       if (flagged)
                         Positioned(
@@ -185,8 +155,8 @@ class ReviewGridTile extends StatelessWidget {
                           right: 0,
                           child: NoteCorner(key: ValueKey('review-note-corner-${item.id}'), note: item.mark!.note, onTap: onNote, background: bg),
                         )
-                      else if (!(canApprove && approved) ? _markBadge(context, item) : null case final badge?)
-                        Positioned(top: 8, right: 6, child: badge),
+                      else if (!(canApprove && approved))
+                        Positioned(top: 6, right: 6, child: _markBadge(context, item)),
                       if (canApprove)
                         Positioned(
                           right: 4,
@@ -312,7 +282,7 @@ class ReviewPreviewPanel extends StatelessWidget {
         if (flagged) ...[const SizedBox(height: 10), _NoteCard(note: mark!.note, onTap: onNote)],
         if (mark?.status == ReviewStatus.aiSuggested) ...[
           const SizedBox(height: 8),
-          Text(mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested}, ${mark.note}', style: TextStyle(color: theme.colorScheme.tertiary)),
+          Text(mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested}, ${mark.note}', style: TextStyle(color: context.tones.ai)),
         ],
         const SizedBox(height: 16),
         Wrap(

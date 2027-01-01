@@ -7,6 +7,10 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../../../core/models/data/data_info.dart';
 import '../../../../core/models/project/project_model.dart';
+import '../../../../core/logic/item_stage.dart';
+
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart';
+
 import '../../../autolabel/autolabel.dart' show showAskAiPanel;
 import '../../../label/label.dart';
 import '../../../review/review.dart';
@@ -253,7 +257,7 @@ class ProjectTile extends ConsumerWidget {
                 _ClassPreview(classes: project.classes),
                 const SizedBox(height: 18),
                 // 진행 막대만(숫자는 아래 줄 "라벨 n / 전체"에 한 번만)
-                if (!noData) _ProgressBar(summary: summary),
+                if (!noData) _ProgressBar(summary: summary, review: project.review),
                 const SizedBox(height: 10),
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -689,68 +693,76 @@ class _ClassPreview extends StatelessWidget {
   }
 }
 
-/// 완료(초록)·경고(주황)·미완료(회색)로 나뉜 진행률 막대.
-/// 두 단계 진행률: 위는 라벨링(라벨 있음·주의·없음), 아래 얇은 줄은 검수 확인.
+/// 단계 순서대로 나눈 진행 막대: 승인됨(초록), 라벨 있음(남색 회색), AI 초벌(보라), 수정 필요(빨강), 빈칸(회색).
+/// 라벨링 화면, 필름 띠, 검수 화면의 점과 같은 색입니다. 누르고 있거나 올리면 단계별 개수가 보입니다.
 class _ProgressBar extends StatelessWidget {
   final LabelingSummary? summary;
-  const _ProgressBar({required this.summary});
+  final ProjectReview review;
+  const _ProgressBar({required this.summary, required this.review});
 
   @override
   Widget build(BuildContext context) {
     final s = summary;
-    if (s == null || s.approved == 0 || s.total == 0) return _labelingBar(context);
-    final scheme = Theme.of(context).colorScheme;
-    return Column(
-      key: const Key('project-approved-bar'),
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _labelingBar(context),
-        const SizedBox(height: 3),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(2),
-          child: LinearProgressIndicator(
-            value: s.approved / s.total,
-            minHeight: 4,
-            color: context.tones.success,
-            backgroundColor: scheme.surfaceContainerHighest,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _labelingBar(BuildContext context) {
     final colors = StatusColors.of(context);
-    final s = summary;
-    final rest = s == null ? 1 : s.total - s.complete - s.warning;
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(4),
-      child: SizedBox(
-        height: 8,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (s != null && s.complete > 0)
-              Expanded(
-                flex: s.complete,
-                child: ColoredBox(color: colors.complete),
-              ),
-            if (s != null && s.warning > 0)
-              Expanded(
-                flex: s.warning,
-                child: ColoredBox(color: colors.warning),
-              ),
-            if (rest > 0 || s == null || s.total == 0)
-              Expanded(
-                flex: rest > 0 ? rest : 1,
-                child: ColoredBox(color: colors.incomplete),
-              ),
-          ],
+    if (s == null || s.total == 0) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(4),
+        child: SizedBox(height: 8, child: ColoredBox(color: colors.incomplete)),
+      );
+    }
+    final counts = stageCounts(s, review);
+    final l = context.l10n;
+    final parts = [
+      for (final st in const [ItemStage.approved, ItemStage.labeled, ItemStage.aiDraft, ItemStage.needsFix, ItemStage.empty])
+        if ((counts[st] ?? 0) > 0) (st, counts[st]!),
+    ];
+    final text = [for (final (st, n) in parts) '${stageName(l, st)} $n'].join(', ');
+    return Tooltip(
+      message: text,
+      child: Semantics(
+        label: text,
+        child: ClipRRect(
+          key: s.approved > 0 ? const Key('project-approved-bar') : const Key('project-stage-bar'),
+          borderRadius: BorderRadius.circular(4),
+          child: SizedBox(
+            height: 8,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (st, n) in parts)
+                  Expanded(
+                    key: ValueKey('project-bar-${st.name}'),
+                    flex: n,
+                    child: ColoredBox(color: stageColor(context, st)),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );
   }
+}
+
+/// 요약과 검수 기록으로 단계별 개수를 셉니다. 경고와 "승인 뒤 바뀜"은 라벨 있음에 들어갑니다.
+@visibleForTesting
+Map<ItemStage, int> stageCounts(LabelingSummary s, ProjectReview review) {
+  var needsFix = 0, ai = 0;
+  for (final m in review.marks.values) {
+    if (m.status == ReviewStatus.needsFix) needsFix++;
+    if (m.status == ReviewStatus.aiSuggested && !m.edited) ai++;
+  }
+  final labeled = s.complete + s.warning;
+  needsFix = needsFix.clamp(0, labeled);
+  ai = ai.clamp(0, labeled - needsFix);
+  final approved = s.approved.clamp(0, labeled - needsFix - ai);
+  return {
+    ItemStage.approved: approved,
+    ItemStage.labeled: labeled - needsFix - ai - approved,
+    ItemStage.aiDraft: ai,
+    ItemStage.needsFix: needsFix,
+    ItemStage.empty: (s.total - labeled).clamp(0, s.total),
+  };
 }
 
 /// 프로젝트 카드: 마지막 작업 시각(과 작업자). 기록이 없으면 아무것도 보이지 않습니다.

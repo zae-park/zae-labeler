@@ -1460,5 +1460,17 @@
     "review_discardDraftsConfirm": "जिन {count} AI ड्राफ़्ट को किसी ने नहीं बदला, उनके लेबल हटाएँ? लोगों के सुधारे ड्राफ़्ट बने रहेंगे।",
     "review_discard": "हटाएँ",
     "review_discarded": "{count} AI ड्राफ़्ट हटा दिए।",
-    "submit_aiDraft": "AI ड्राफ़्ट जैसा है (अभी नहीं देखा)"
+    "submit_aiDraft": "AI ड्राफ़्ट जैसा है (अभी नहीं देखा)",
+    "stage_empty": "खाली",
+    "stage_aiDraft": "AI ड्राफ़्ट",
+    "stage_labeled": "लेबल किया",
+    "stage_submitted": "जमा किया",
+    "stage_needsFix": "सुधार ज़रूरी",
+    "stage_approved": "स्वीकृत",
+    "stage_changed": "स्वीकृति के बाद बदला",
+    "labeling_changedTitle": "यह लेबल स्वीकृति के बाद बदला गया है",
+    "labeling_changedBody": "ऐसे ही छोड़ने पर समीक्षक इसे फिर से जांचेंगे।",
+    "review_sortLowConfidence": "कम भरोसे वाले पहले",
+    "review_confidence": "भरोसा {percent}%",
+    "review_noScore": "कोई स्कोर नहीं"
 }

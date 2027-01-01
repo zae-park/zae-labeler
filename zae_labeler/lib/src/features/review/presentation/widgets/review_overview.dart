@@ -79,7 +79,7 @@ class ReviewOverview extends StatelessWidget {
           parts: [
             (stats.approved, context.tones.success),
             (stats.needsFix, theme.colorScheme.error),
-            (stats.aiSuggested, theme.colorScheme.tertiary),
+            (stats.aiSuggested, context.tones.ai),
             (stats.unreviewed, colors.incomplete),
           ],
         ),
@@ -104,7 +104,7 @@ class ReviewOverview extends StatelessWidget {
               _StatChip(
                 label: l.review_aiSuggested,
                 value: stats.aiSuggested,
-                color: theme.colorScheme.tertiary,
+                color: context.tones.ai,
                 selected: review == ReviewFilter.aiSuggested,
                 onTap: () => onReview(ReviewFilter.aiSuggested),
               ),
@@ -122,7 +122,7 @@ class ReviewOverview extends StatelessWidget {
           Row(
             key: const Key('review-ai-accuracy'),
             children: [
-              Icon(LucideIcons.bot, size: 18, color: theme.colorScheme.tertiary),
+              Icon(LucideIcons.sparkles, size: 18, color: context.tones.ai),
               const SizedBox(width: 6),
               Expanded(child: Text(l.review_aiAccuracy, style: theme.textTheme.titleSmall)),
               Text(
@@ -134,7 +134,7 @@ class ReviewOverview extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          _StackedBar(parts: [(stats.aiAsIs, context.tones.success), (stats.aiEdited, context.tones.caution), (stats.aiSuggested, theme.colorScheme.tertiary)]),
+          _StackedBar(parts: [(stats.aiAsIs, context.tones.success), (stats.aiEdited, context.tones.caution), (stats.aiSuggested, context.tones.ai)]),
           const SizedBox(height: 8),
           _ChipRow(
             children: [
@@ -156,7 +156,7 @@ class ReviewOverview extends StatelessWidget {
               _StatChip(
                 label: l.review_aiPending,
                 value: stats.aiSuggested,
-                color: theme.colorScheme.tertiary,
+                color: context.tones.ai,
                 selected: review == ReviewFilter.aiSuggested,
                 onTap: () => onReview(ReviewFilter.aiSuggested),
               ),

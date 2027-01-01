@@ -1460,5 +1460,17 @@
     "review_discardDraftsConfirm": "¿Borrar las etiquetas de {count} borradores de IA que nadie ha cambiado? Se conservan los que alguien corrigió.",
     "review_discard": "Descartar",
     "review_discarded": "Se descartaron {count} borradores de IA.",
-    "submit_aiDraft": "Borrador de IA sin revisar"
+    "submit_aiDraft": "Borrador de IA sin revisar",
+    "stage_empty": "Vacío",
+    "stage_aiDraft": "Borrador de IA",
+    "stage_labeled": "Etiquetado",
+    "stage_submitted": "Enviado",
+    "stage_needsFix": "Necesita corrección",
+    "stage_approved": "Aprobado",
+    "stage_changed": "Cambiado tras aprobar",
+    "labeling_changedTitle": "Esta etiqueta cambió después de aprobarse",
+    "labeling_changedBody": "Si lo dejas así, un revisor lo volverá a comprobar.",
+    "review_sortLowConfidence": "Menos confianza primero",
+    "review_confidence": "Confianza {percent} %",
+    "review_noScore": "Sin puntuación"
 }

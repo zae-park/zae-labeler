@@ -5352,4 +5352,43 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get submit_aiDraft => 'AI ड्राफ़्ट जैसा है (अभी नहीं देखा)';
+
+  @override
+  String get stage_empty => 'खाली';
+
+  @override
+  String get stage_aiDraft => 'AI ड्राफ़्ट';
+
+  @override
+  String get stage_labeled => 'लेबल किया';
+
+  @override
+  String get stage_submitted => 'जमा किया';
+
+  @override
+  String get stage_needsFix => 'सुधार ज़रूरी';
+
+  @override
+  String get stage_approved => 'स्वीकृत';
+
+  @override
+  String get stage_changed => 'स्वीकृति के बाद बदला';
+
+  @override
+  String get labeling_changedTitle => 'यह लेबल स्वीकृति के बाद बदला गया है';
+
+  @override
+  String get labeling_changedBody =>
+      'ऐसे ही छोड़ने पर समीक्षक इसे फिर से जांचेंगे।';
+
+  @override
+  String get review_sortLowConfidence => 'कम भरोसे वाले पहले';
+
+  @override
+  String review_confidence(int percent) {
+    return 'भरोसा $percent%';
+  }
+
+  @override
+  String get review_noScore => 'कोई स्कोर नहीं';
 }

@@ -91,7 +91,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     nameAt: vm.itemNameAt,
     labelsAt: (i) => stripLabelsAt(vm, i),
     statusAt: vm.statusAt,
-    isAiDraft: vm.isAiDraftAt,
+    stageAt: vm.stageAt,
     onTap: vm.jumpTo,
   );
 
@@ -352,6 +352,17 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
           ),
           SizedBox(height: wide ? 14 : 10),
         ],
+        // 승인한 뒤 라벨이 바뀌었으면 알려 줍니다(승인한 내용은 따로 남지 않아 되돌리기는 없음)
+        Consumer(
+          builder: (context, ref, _) {
+            ref.watch(reviewMarkProvider((vm.project.id, vm.currentItemId)));
+            if (vm.totalCount == 0 || !vm.stageAt(vm.currentIndex).changed) return const SizedBox.shrink();
+            return Padding(
+              padding: EdgeInsets.only(bottom: wide ? 14 : 10),
+              child: const LabelingChangedBanner(),
+            );
+          },
+        ),
         if (wide) ...[
           LabelingTaskHeader(vm: vm),
           const SizedBox(height: 18),

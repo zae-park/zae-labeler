@@ -447,6 +447,31 @@ void main() {
       expect(storage.stored('p', 'd0')?.isLabeled, isTrue);
     });
 
+    testWidgets('AI 초벌만 볼 때: 확신을 보여 주고, 확신 낮은 순으로 정렬(점수 없는 것은 뒤로)', (tester) async {
+      await pump(tester, const ReviewPage(projectId: 'p'));
+      await c.read(projectListProvider.future);
+      await c.read(projectListProvider.notifier).setReviewMarks('p', {
+        'd0': const ReviewMark(ReviewStatus.aiSuggested, 'Claude'),
+        'd1': const ReviewMark(ReviewStatus.aiSuggested, 'YOLO', false, 88),
+        'd2': const ReviewMark(ReviewStatus.aiSuggested, 'YOLO', false, 31),
+      });
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('review-sort-confidence')), findsNothing, reason: 'AI 초벌만 볼 때만');
+
+      await tester.tap(find.byKey(const Key('filter-review')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('AI suggestion').last);
+      await tester.pumpAndSettle();
+      expect(find.text('Confidence 31%'), findsOneWidget);
+      expect(find.text('No score'), findsOneWidget);
+      double y(String id) => tester.getTopLeft(find.byKey(ValueKey('review-confidence-$id'))).dy;
+      expect(y('d0') < y('d1') && y('d1') < y('d2'), isTrue, reason: '처음에는 원래 순서');
+
+      await tester.tap(find.byKey(const Key('review-sort-confidence')));
+      await tester.pumpAndSettle();
+      expect(y('d2') < y('d1') && y('d1') < y('d0'), isTrue, reason: '31% → 88% → 점수 없음');
+    });
+
     testWidgets('넓은 화면: 오른쪽 미리보기, 줄을 누르면 고르고 그 자리에서 확인하면 다음으로', (tester) async {
       debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
       try {

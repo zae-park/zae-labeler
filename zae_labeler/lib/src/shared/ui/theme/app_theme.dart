@@ -335,7 +335,7 @@ class _FadeSlidePageTransitionsBuilder extends PageTransitionsBuilder {
   }
 }
 
-/// 라벨링 진행 상태 색상.
+/// 라벨링 진행 상태 색상. complete는 "라벨 있음"(검수 전)이라 승인(초록, AppTones.success)과 다른 색을 씁니다.
 @immutable
 class StatusColors extends ThemeExtension<StatusColors> {
   final Color complete;
@@ -344,8 +344,8 @@ class StatusColors extends ThemeExtension<StatusColors> {
 
   const StatusColors({required this.complete, required this.warning, required this.incomplete});
 
-  static const light = StatusColors(complete: Color(0xFF16A34A), warning: Color(0xFFD97706), incomplete: Color(0xFFDFDED8));
-  static const dark = StatusColors(complete: Color(0xFF4ADE80), warning: Color(0xFFFBBF24), incomplete: Color(0xFF3A3940));
+  static const light = StatusColors(complete: Color(0xFF475569), warning: Color(0xFFD97706), incomplete: Color(0xFFDFDED8));
+  static const dark = StatusColors(complete: Color(0xFF94A3B8), warning: Color(0xFFFBBF24), incomplete: Color(0xFF3A3940));
 
   /// 테마에 확장이 없을 때(테스트 등)도 안전하게 읽습니다.
   static StatusColors of(BuildContext context) {

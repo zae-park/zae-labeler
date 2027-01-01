@@ -30,7 +30,7 @@ class ReviewMarkIcon extends StatelessWidget {
     return switch (mark?.status) {
       ReviewStatus.approved => Icon(LucideIcons.badgeCheck, size: size, color: context.tones.success),
       ReviewStatus.needsFix => Icon(LucideIcons.flag, size: size, color: scheme.error),
-      ReviewStatus.aiSuggested => Icon(LucideIcons.bot, size: size, color: scheme.tertiary),
+      ReviewStatus.aiSuggested => Icon(LucideIcons.sparkles, size: size, color: context.tones.ai),
       null => Icon(LucideIcons.clipboardCheck, size: size, color: scheme.onSurfaceVariant),
     };
   }
