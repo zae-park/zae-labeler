@@ -25,6 +25,7 @@ import '../../widgets/item_browser.dart';
 import '../../widgets/animated_segment_bar.dart';
 import '../../widgets/classification_label_selector.dart' show classColorFor;
 import '../../widgets/labeling_status_strip.dart';
+import '../../widgets/labeling_film_strip.dart';
 import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
 import '../../widgets/quick_menu.dart' show isTouchPlatform;
@@ -71,6 +72,28 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
 
   /// 항목을 넘길 때 옆으로 밀려 바뀌는 전환을 쓸지(좌우 밀기로 넘기는 분류 화면).
   bool get animatesNavigation => zoomable;
+
+  /// 번호 칸 대신 필름 띠(작은 그림 + 붙은 라벨)를 쓸지. 분류 화면만 켭니다.
+  bool get usesFilmStrip => false;
+
+  /// 필름 띠에서 항목 [index] 아래에 보일 라벨.
+  @protected
+  List<StripLabel> stripLabelsAt(T vm, int index) => const [];
+
+  Widget _filmStrip(T vm, {required bool compact}) => LabelingFilmStrip(
+    count: vm.totalCount,
+    currentIndex: vm.currentIndex,
+    compact: compact,
+    thumbnailAt: (context, i) {
+      final info = vm.thumbnailInfoAt(i);
+      return info == null ? null : ItemThumbnail(key: ValueKey('film-thumb-${info.id}'), info: info, loader: vm.dataManager.thumbnails);
+    },
+    nameAt: vm.itemNameAt,
+    labelsAt: (i) => stripLabelsAt(vm, i),
+    statusAt: vm.statusAt,
+    isAiDraft: vm.isAiDraftAt,
+    onTap: vm.jumpTo,
+  );
 
   /// 뷰어가 그림을 그릴 때 쓰는 이미지 공급자(다음·이전 그림 미리 풀기에 같은 것을 씁니다).
   /// 그리기 화면은 원본 크기 그대로([rawImageProvider])를 씁니다.
@@ -244,6 +267,9 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                       children: [
                         Expanded(child: viewer),
                         const Divider(height: 1),
+                        // 좁은 화면: 그림과 클래스 버튼 사이에 필름 띠(앞뒤 항목과 붙은 라벨)
+                        if (usesFilmStrip && vm.totalCount > 1)
+                          ColoredBox(color: light ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest, child: _filmStrip(vm, compact: true)),
                         ConstrainedBox(
                           constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.4, minWidth: double.infinity),
                           child: Material(
@@ -285,17 +311,19 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                                 onPressed: () => showItemBrowserDialog(context, vm),
                               ),
                               Expanded(
-                                child: LabelingStatusStrip(
-                                  count: vm.totalCount,
-                                  currentIndex: vm.currentIndex,
-                                  statusAt: vm.statusAt,
-                                  isAiDraft: vm.isAiDraftAt,
-                                  classColorAt: (i) {
-                                    final c = vm.classIndexAt(i);
-                                    return c == null ? null : classColorFor(c);
-                                  },
-                                  onTap: vm.jumpTo,
-                                ),
+                                child: usesFilmStrip
+                                    ? _filmStrip(vm, compact: false)
+                                    : LabelingStatusStrip(
+                                        count: vm.totalCount,
+                                        currentIndex: vm.currentIndex,
+                                        statusAt: vm.statusAt,
+                                        isAiDraft: vm.isAiDraftAt,
+                                        classColorAt: (i) {
+                                          final c = vm.classIndexAt(i);
+                                          return c == null ? null : classColorFor(c);
+                                        },
+                                        onTap: vm.jumpTo,
+                                      ),
                               ),
                             ],
                           ),
