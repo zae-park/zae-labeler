@@ -4863,4 +4863,68 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get projectList_orOwnData => '或用自己的数据开始';
+
+  @override
+  String get data_pickFolder => '选择文件夹';
+
+  @override
+  String get data_pickFiles => '选择文件';
+
+  @override
+  String get data_moreSources => '从其他位置';
+
+  @override
+  String get data_dropTitle => '把文件夹或文件拖到这里';
+
+  @override
+  String get data_addTitle => '添加要标注的数据';
+
+  @override
+  String get data_sourceBodyFolder => '文件夹不复制，直接读取原位置。选择的文件保存在此浏览器中。也支持 ZIP。';
+
+  @override
+  String get data_sourceBodyFiles => '选择的文件保存在此浏览器中。也支持 ZIP。';
+
+  @override
+  String get data_dropMore => '要添加更多，拖到此页面任意位置即可。';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return '从文件夹名中找到 $count 个类别候选。';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return '从文件名中找到 $count 个类别候选。';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return '已设置从名称中找到的 $count 个类别。可在下一步修改。';
+  }
+
+  @override
+  String get data_useAsClasses => '设为类别';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return '已添加 $count 条数据和从文件夹名中找到的 $classes 个类别。确认后点“创建”。名称和标注类型可在第 1 步修改。';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return '已添加 $count 条数据。设置要贴的类别（标签名）后点“创建”。';
+  }
+
+  @override
+  String get projectList_quickFolder => '从文件夹直接开始';
+
+  @override
+  String get projectList_quickFiles => '从文件直接开始';
+
+  @override
+  String get projectList_quickHint => '文件夹名会成为项目名，子文件夹名会成为类别。也可以把文件夹拖到此页面。';
+
+  @override
+  String get projectList_dropToStart => '松开即可新建项目';
 }

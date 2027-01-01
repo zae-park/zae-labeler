@@ -8575,6 +8575,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Or start with your own data'**
   String get projectList_orOwnData;
+
+  /// No description provided for @data_pickFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose folder'**
+  String get data_pickFolder;
+
+  /// No description provided for @data_pickFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose files'**
+  String get data_pickFiles;
+
+  /// No description provided for @data_moreSources.
+  ///
+  /// In en, this message translates to:
+  /// **'From elsewhere'**
+  String get data_moreSources;
+
+  /// No description provided for @data_dropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop a folder or files here'**
+  String get data_dropTitle;
+
+  /// No description provided for @data_addTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the data to label'**
+  String get data_addTitle;
+
+  /// No description provided for @data_sourceBodyFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder is read in place, nothing is copied. Files you choose are kept in this browser. ZIP works too.'**
+  String get data_sourceBodyFolder;
+
+  /// No description provided for @data_sourceBodyFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files you choose are kept in this browser. ZIP works too.'**
+  String get data_sourceBodyFiles;
+
+  /// No description provided for @data_dropMore.
+  ///
+  /// In en, this message translates to:
+  /// **'To add more, drop them anywhere on this page.'**
+  String get data_dropMore;
+
+  /// No description provided for @data_classesFoundFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} class ideas in the folder names.'**
+  String data_classesFoundFolders(int count);
+
+  /// No description provided for @data_classesFoundFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} class ideas in the file names.'**
+  String data_classesFoundFiles(int count);
+
+  /// No description provided for @data_classesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} classes from the names are set. You can change them in the next step.'**
+  String data_classesAdded(int count);
+
+  /// No description provided for @data_useAsClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as classes'**
+  String get data_useAsClasses;
+
+  /// No description provided for @quick_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} items and {classes} classes from the folder names. Check them and tap Create. You can change the name and labeling type in step 1.'**
+  String quick_ready(int count, int classes);
+
+  /// No description provided for @quick_readyNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} items. Set the classes (the names you will attach) and tap Create.'**
+  String quick_readyNoClass(int count);
+
+  /// No description provided for @projectList_quickFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a folder'**
+  String get projectList_quickFolder;
+
+  /// No description provided for @projectList_quickFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from files'**
+  String get projectList_quickFiles;
+
+  /// No description provided for @projectList_quickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The folder name becomes the project name and subfolder names become classes. You can also drop a folder on this page.'**
+  String get projectList_quickHint;
+
+  /// No description provided for @projectList_dropToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop to start a new project'**
+  String get projectList_dropToStart;
 }
 
 class _AppLocalizationsDelegate

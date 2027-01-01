@@ -33,6 +33,9 @@ import 'package:zae_labeler/src/features/autolabel/domain/open_models.dart';
 
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:zae_labeler/src/infra/pickers/data_info_picker_interface.dart';
+
 import '../autolabel/local_models_test.dart' show FakeLocalModelEngine;
 import '../../support/fake_data_drive.dart';
 import '../../support/fake_auth.dart';
@@ -94,9 +97,9 @@ void main() {
   testWidgets('빈 상태: 새 프로젝트와 가져오기 버튼을 보여주고, 새 프로젝트는 편집 화면을 연다', (tester) async {
     await pump(tester);
     expect(find.text('No projects yet'), findsOneWidget);
-    expect(find.widgetWithText(OutlinedButton, 'Import Project'), findsOneWidget);
+    expect(find.widgetWithText(TextButton, 'Import Project'), findsOneWidget);
 
-    await tester.tap(find.widgetWithText(FilledButton, 'New project'));
+    await tester.tap(find.widgetWithText(OutlinedButton, 'New project'));
     await tester.pumpAndSettle();
     expect(find.byType(ConfigureProjectPage), findsOneWidget);
   });
@@ -136,7 +139,7 @@ void main() {
 
   testWidgets('새 프로젝트 화면: 처음 한 번 안내 띠, 닫으면 다시 안 보임', (tester) async {
     await pump(tester, firstSteps: const []);
-    await tester.tap(find.widgetWithText(FilledButton, 'New project'));
+    await tester.tap(find.widgetWithText(OutlinedButton, 'New project'));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('project-first-tip')), findsOneWidget);
     await tester.tap(find.byKey(const Key('guide-banner-close')));
@@ -648,4 +651,33 @@ void main() {
     expect(find.byKey(const Key('model-hub')), findsOneWidget);
     expect(find.byType(FloatingActionButton), findsNothing);
   });
+
+  testWidgets('빈 상태: 폴더로 바로 시작하면 고른 데이터와 폴더 이름으로 새 프로젝트 마지막 단계를 연다', (tester) async {
+    await pump(
+      tester,
+      overrides: [
+        dataInfoPickerProvider.overrideWithValue(
+          _QuickPicker([
+            DataInfo.create(fileName: 'a.png', filePath: '/home/me/shapes/a.png', mimeType: 'image/png'),
+            DataInfo.create(fileName: 'b.png', filePath: '/home/me/shapes/b.png', mimeType: 'image/png'),
+          ]),
+        ),
+      ],
+    );
+    await tester.tap(find.byKey(const Key('project-quick-start')));
+    await tester.pumpAndSettle();
+    expect(find.byType(ConfigureProjectPage), findsOneWidget);
+    expect(find.byKey(const Key('quick-start-summary')), findsOneWidget);
+    expect(find.textContaining('Added 2 items'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('step-0')));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(TextFormField, 'shapes'), findsOneWidget, reason: '이름은 폴더 이름');
+  }, skip: kIsWeb); // 웹은 실제 폴더 선택창을 씀
+}
+
+class _QuickPicker implements DataInfoPicker {
+  final List<DataInfo> files;
+  _QuickPicker(this.files);
+  @override
+  Future<List<DataInfo>> pick({List<String>? extensions}) async => files;
 }

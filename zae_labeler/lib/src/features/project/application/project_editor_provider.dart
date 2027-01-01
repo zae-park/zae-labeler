@@ -274,11 +274,41 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     try {
       final folder = await ref.read(folderAccessProvider).pickFolder();
       if (folder == null) return 0;
-      final infos = _folderInfos(folder, {for (final d in state.project.dataInfos) d.filePath});
-      return (await _addAccepted(infos)).clamp(0, infos.length);
+      return await _addFolder(folder);
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
     }
+  }
+
+  /// 이미 연결한 폴더(목록 화면에서 고른 폴더 등)를 데이터로 넣습니다. 추가한 개수.
+  Future<int> addLinkedFolder(LinkedFolder folder) async {
+    state = state.copyWith(isBusy: true);
+    try {
+      return await _addFolder(folder);
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
+  }
+
+  Future<int> _addFolder(LinkedFolder folder) async {
+    final infos = _folderInfos(folder, {for (final d in state.project.dataInfos) d.filePath});
+    final added = (await _addAccepted(infos)).clamp(0, infos.length);
+    if (added > 0) await _autoName(folder.name);
+    return added;
+  }
+
+  /// 새 프로젝트의 이름이 비어 있으면 처음 넣은 폴더(또는 ZIP) 이름으로 채웁니다.
+  Future<void> _autoName(String candidate) async {
+    final name = candidate.trim();
+    if (state.isEditing || name.isEmpty || state.project.name.trim().isNotEmpty || _pendingName != null) return;
+    await _apply((p) => _editor.rename(p, name));
+  }
+
+  /// 파일 이름에서 확장자를 뗀 이름(`animals.zip` → animals).
+  static String _stem(String name) {
+    final base = name.split(RegExp(r'[\\/]')).last;
+    final dot = base.lastIndexOf('.');
+    return dot > 0 ? base.substring(0, dot) : base;
   }
 
   static List<DataInfo> _folderInfos(LinkedFolder folder, Set<String?> existing) => [
@@ -294,9 +324,11 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     try {
       final existing = <String?>{for (final d in state.project.dataInfos) d.filePath};
       final infos = <DataInfo>[];
+      String? nameHint;
       for (final f in items.files) {
         if (isZipName(f.name)) {
           infos.addAll(_zipInfos(f.bytes));
+          nameHint ??= _stem(f.name);
           continue;
         }
         final mime = _mimeOf(f.name) ?? f.mimeType;
@@ -307,10 +339,14 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       }
       for (final handle in items.folders) {
         final folder = await ref.read(folderAccessProvider).linkDropped(handle);
-        if (folder != null) infos.addAll(_folderInfos(folder, existing));
+        if (folder == null) continue;
+        infos.addAll(_folderInfos(folder, existing));
+        nameHint = folder.name; // 폴더 이름을 ZIP 이름보다 먼저 씁니다
       }
       if (infos.isEmpty) return 0;
-      return (await _addAccepted(infos)).clamp(0, infos.length);
+      final added = (await _addAccepted(infos)).clamp(0, infos.length);
+      if (added > 0 && nameHint != null) await _autoName(nameHint);
+      return added;
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
     }
@@ -429,25 +465,61 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     state = state.copyWith(isBusy: true);
     try {
       final picked = await ref.read(dataInfoPickerProvider).pick(extensions: [...state.project.mode.acceptedExtensions, 'zip']);
-      final infos = <DataInfo>[];
-      for (final d in picked) {
-        if (!isZipName(d.fileName)) {
-          infos.add(d);
-          continue;
-        }
-        final bytes = inlineBytesOf(d) ?? await ref.read(switchableStorageProvider).readDataBytes(d);
-        infos.addAll(_zipInfos(bytes));
-      }
-      if (infos.isEmpty) {
-        debugPrint('⚠️ picker returned empty. check factory wiring / upload / permissions');
-        return;
-      }
-      await addDataInfos(infos);
+      if (picked.isEmpty) return;
+      await _addPicked(picked);
     } catch (e, st) {
       debugPrint('❌ pickAndAddDataInfos error: $e\n$st');
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
     }
+  }
+
+  /// 이미 고른 파일(목록 화면에서 고른 파일 등)을 넣습니다. ZIP은 풀어서 넣습니다. 추가한 개수.
+  Future<int> addPickedFiles(List<DataInfo> picked) async {
+    state = state.copyWith(isBusy: true);
+    try {
+      return await _addPicked(picked);
+    } catch (e, st) {
+      debugPrint('❌ addPickedFiles error: $e\n$st');
+      return 0;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
+  }
+
+  Future<int> _addPicked(List<DataInfo> picked) async {
+    final infos = <DataInfo>[];
+    String? nameHint;
+    for (final d in picked) {
+      if (!isZipName(d.fileName)) {
+        infos.add(d);
+        continue;
+      }
+      final bytes = inlineBytesOf(d) ?? await ref.read(switchableStorageProvider).readDataBytes(d);
+      infos.addAll(_zipInfos(bytes));
+      nameHint ??= _stem(d.fileName);
+    }
+    // 데스크톱: 고른 폴더의 파일은 같은 상위 폴더를 가집니다.
+    nameHint ??= _commonFolder(picked);
+    if (infos.isEmpty) return 0;
+    final added = (await _addAccepted(infos)).clamp(0, infos.length);
+    if (added > 0 && nameHint != null) await _autoName(nameHint);
+    return added;
+  }
+
+  /// 모든 파일이 같은 폴더 안에 있으면 그 폴더 이름(데스크톱 경로 기준). 아니면 null.
+  static String? _commonFolder(List<DataInfo> picked) {
+    String? common;
+    for (final d in picked) {
+      final path = d.filePath;
+      if (path == null || path.startsWith('http')) return null;
+      final parts = path.split(RegExp(r'[\\/]')).where((s) => s.isNotEmpty).toList();
+      if (parts.length < 2) return null;
+      final parent = parts[parts.length - 2];
+      if (common != null && common != parent) return null;
+      common = parent;
+    }
+    return common;
   }
 
   /// 확정: 목록에 반영하고 목록 전체를 저장합니다.

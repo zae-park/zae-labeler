@@ -5151,4 +5151,72 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get projectList_orOwnData => 'या अपने डेटा से शुरू करें';
+
+  @override
+  String get data_pickFolder => 'फ़ोल्डर चुनें';
+
+  @override
+  String get data_pickFiles => 'फ़ाइलें चुनें';
+
+  @override
+  String get data_moreSources => 'कहीं और से';
+
+  @override
+  String get data_dropTitle => 'फ़ोल्डर या फ़ाइलें यहाँ खींचकर छोड़ें';
+
+  @override
+  String get data_addTitle => 'लेबल करने वाला डेटा जोड़ें';
+
+  @override
+  String get data_sourceBodyFolder =>
+      'फ़ोल्डर बिना कॉपी किए वहीं से पढ़ा जाता है। चुनी गई फ़ाइलें इसी ब्राउज़र में रहती हैं। ZIP भी चलेगा।';
+
+  @override
+  String get data_sourceBodyFiles =>
+      'चुनी गई फ़ाइलें इसी ब्राउज़र में रहती हैं। ZIP भी चलेगा।';
+
+  @override
+  String get data_dropMore =>
+      'और जोड़ने के लिए इस पेज पर कहीं भी खींचकर छोड़ें।';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return 'फ़ोल्डर नामों में $count क्लास सुझाव मिले।';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return 'फ़ाइल नामों में $count क्लास सुझाव मिले।';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return 'नामों से मिली $count क्लास जोड़ दी गईं। अगले चरण में बदल सकते हैं।';
+  }
+
+  @override
+  String get data_useAsClasses => 'क्लास बनाएँ';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return '$count आइटम और फ़ोल्डर नामों से मिली $classes क्लास जोड़ दी गईं। जाँचें और बनाएँ दबाएँ। नाम और लेबलिंग प्रकार चरण 1 में बदल सकते हैं।';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return '$count आइटम जोड़ दिए गए। लगाने वाली क्लास (नाम) तय करें और बनाएँ दबाएँ।';
+  }
+
+  @override
+  String get projectList_quickFolder => 'फ़ोल्डर से शुरू करें';
+
+  @override
+  String get projectList_quickFiles => 'फ़ाइलों से शुरू करें';
+
+  @override
+  String get projectList_quickHint =>
+      'फ़ोल्डर का नाम प्रोजेक्ट का नाम और सब-फ़ोल्डर के नाम क्लास बन जाते हैं। इस पेज पर फ़ोल्डर खींचकर भी छोड़ सकते हैं।';
+
+  @override
+  String get projectList_dropToStart => 'छोड़ते ही नया प्रोजेक्ट शुरू होगा';
 }

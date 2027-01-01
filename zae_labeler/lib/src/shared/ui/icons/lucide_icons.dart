@@ -71,6 +71,7 @@ abstract final class LucideIcons {
   static const IconData focus = IconData(58014, fontFamily: 'Lucide');
   static const IconData folder = IconData(57559, fontFamily: 'Lucide');
   static const IconData folderArchive = IconData(58157, fontFamily: 'Lucide');
+  static const IconData files = IconData(57551, fontFamily: 'Lucide');
   static const IconData folderInput = IconData(58164, fontFamily: 'Lucide');
   static const IconData folderOpen = IconData(57927, fontFamily: 'Lucide');
   static const IconData folderSync = IconData(58569, fontFamily: 'Lucide');

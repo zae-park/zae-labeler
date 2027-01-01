@@ -18,9 +18,10 @@ import '../../../../infra/drop/file_drop.dart' show DroppedFile, DroppedItems;
 import '../../../../infra/folder/folder_access.dart';
 import '../../../cloud/cloud.dart' show FeedbackRequestLink, FeedbackTopic;
 import '../../../datasource/datasource.dart';
-import '../../../label/label.dart' show LabelThumbnail;
+import '../../../label/label.dart' show LabelThumbnail, isTouchPlatform;
 import '../widgets/mode_icon.dart';
 import '../../application/project_editor_provider.dart';
+import '../../domain/class_suggest.dart';
 
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
@@ -145,92 +146,143 @@ class ConfigDataSection extends ConsumerWidget {
       counts.update(typeOf(d), (n) => n + 1, ifAbsent: () => 1);
     }
 
+    final touch = isTouchPlatform(context);
+    final pickFolder = kIsWeb && folders.supported;
+    final busyIcon = state.isBusy ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2)) : null;
+    final found = infos.isEmpty ? null : suggestClasses(infos);
+
+    // 고르기: 폴더(복사 없이 연결)가 되면 폴더를 앞에, 파일(이 브라우저에 보관)은 그다음.
+    final filesButton = Tooltip(
+      message: kIsWeb ? l.data_filesHint : '',
+      child: (pickFolder ? FilledButton.tonalIcon : FilledButton.icon)(
+        key: const ValueKey('pick-files'),
+        icon: (pickFolder ? null : busyIcon) ?? const Icon(LucideIcons.folderOpen),
+        label: Text(kIsWeb ? l.data_pickFiles : l.configPage_selectDirectory),
+        onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
+      ),
+    );
+    final pickers = <Widget>[
+      if (pickFolder)
+        Tooltip(
+          message: l.data_linkFolderHint,
+          child: FilledButton.icon(
+            key: const ValueKey('link-folder'),
+            icon: busyIcon ?? const Icon(LucideIcons.folderInput),
+            label: Text(l.data_pickFolder),
+            onPressed: state.isBusy ? null : () => _linkFolder(context),
+          ),
+        ),
+      filesButton,
+      if (kIsWeb)
+        MenuAnchor(
+          menuChildren: [
+            MenuItemButton(
+              key: const ValueKey('add-urls'),
+              leadingIcon: const Icon(LucideIcons.link),
+              onPressed: state.isBusy ? null : () => _addUrls(context),
+              child: Text(l.data_addUrls),
+            ),
+            MenuItemButton(
+              key: const ValueKey('add-bucket'),
+              leadingIcon: const Icon(LucideIcons.cloudDownload),
+              onPressed: state.isBusy ? null : () => _connectBucket(context, canLinkFolder: folders.supported),
+              child: Text(l.data_addBucket),
+            ),
+            // 운영자가 OAuth 클라이언트 ID를 넣기 전에는 숨깁니다.
+            if (ref.watch(driveConfigProvider).ready)
+              MenuItemButton(
+                key: const ValueKey('add-drive'),
+                leadingIcon: const Icon(LucideIcons.hardDriveUpload),
+                onPressed: state.isBusy ? null : () => _importDrive(context),
+                child: Text(l.data_addDrive),
+              ),
+          ],
+          builder: (context, menu, _) => OutlinedButton.icon(
+            key: const ValueKey('data-more-sources'),
+            icon: const Icon(LucideIcons.cloud),
+            label: Text(l.data_moreSources),
+            onPressed: () => menu.isOpen ? menu.close() : menu.open(),
+          ),
+        ),
+    ];
+
+    // 관리: 데이터가 있을 때만
+    final manage = <Widget>[
+      if (kIsWeb && infos.any(_isUrl))
+        TextButton.icon(
+          key: const ValueKey('url-doctor'),
+          icon: const Icon(LucideIcons.shieldPlus),
+          label: Text(l.data_checkUrls),
+          onPressed: () => showUrlDoctorDialog(context, [
+            for (final d in infos)
+              if (_isUrl(d)) Uri.parse(d.filePath!),
+          ]),
+        ),
+      if (state.isEditing && infos.any(_relinkable))
+        Tooltip(
+          message: l.data_relinkHint,
+          child: TextButton.icon(
+            key: const ValueKey('relink-files'),
+            icon: const Icon(LucideIcons.link),
+            label: Text(l.data_relink),
+            onPressed: state.isBusy ? null : () => _relink(context),
+          ),
+        ),
+      if (infos.isNotEmpty)
+        TextButton.icon(
+          style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
+          icon: const Icon(LucideIcons.trash),
+          label: Text(l.configPage_clearData),
+          onPressed: () => _confirmClear(context),
+        ),
+    ];
+
+    final scheme = theme.colorScheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            if (kIsWeb && folders.supported)
-              Tooltip(
-                message: l.data_linkFolderHint,
-                child: FilledButton.icon(
-                  key: const ValueKey('link-folder'),
-                  icon: const Icon(LucideIcons.folderInput),
-                  label: Text(l.data_linkFolder),
-                  onPressed: state.isBusy ? null : () => _linkFolder(context),
+        // 넣는 곳 하나: 끌어다 놓기(웹) + 고르기 + 다른 곳에서
+        Container(
+          key: const ValueKey('data-drop-zone'),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: infos.isEmpty ? 24 : 14),
+          decoration: BoxDecoration(
+            color: scheme.primaryContainer.withValues(alpha: infos.isEmpty ? 0.22 : 0.12),
+            borderRadius: BorderRadius.circular(AppTheme.radiusLg),
+            border: Border.all(color: scheme.primary.withValues(alpha: 0.35), width: 1.5),
+          ),
+          child: Column(
+            children: [
+              if (infos.isEmpty) ...[
+                Icon(LucideIcons.fileUp, size: 36, color: scheme.primary),
+                const SizedBox(height: 10),
+                Text(
+                  kIsWeb && !touch ? l.data_dropTitle : l.data_addTitle,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600),
                 ),
-              ),
-            Tooltip(
-              message: kIsWeb ? l.data_filesHint : '',
-              child: FilledButton.tonalIcon(
-                icon: state.isBusy
-                    ? const SizedBox.square(dimension: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                    : const Icon(LucideIcons.folderOpen),
-                label: Text(kIsWeb ? l.configPage_selectFiles : l.configPage_selectDirectory),
-                onPressed: state.isBusy ? null : editor.pickAndAddDataInfos,
-              ),
-            ),
-            if (kIsWeb)
-              OutlinedButton.icon(
-                key: const ValueKey('add-urls'),
-                icon: const Icon(LucideIcons.link),
-                label: Text(l.data_addUrls),
-                onPressed: state.isBusy ? null : () => _addUrls(context),
-              ),
-            if (kIsWeb)
-              Tooltip(
-                message: l.data_addBucketHint,
-                child: OutlinedButton.icon(
-                  key: const ValueKey('add-bucket'),
-                  icon: const Icon(LucideIcons.cloudDownload),
-                  label: Text(l.data_addBucket),
-                  onPressed: state.isBusy ? null : () => _connectBucket(context, canLinkFolder: folders.supported),
+                if (kIsWeb) ...[
+                  const SizedBox(height: 6),
+                  Text(
+                    pickFolder ? l.data_sourceBodyFolder : l.data_sourceBodyFiles,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                  ),
+                ],
+                const SizedBox(height: 16),
+              ],
+              Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: pickers),
+              if (infos.isNotEmpty && kIsWeb && !touch) ...[
+                const SizedBox(height: 8),
+                Text(
+                  l.data_dropMore,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
                 ),
-              ),
-            // 운영자가 OAuth 클라이언트 ID를 넣기 전에는 숨깁니다.
-            if (kIsWeb && ref.watch(driveConfigProvider).ready)
-              Tooltip(
-                message: l.data_addDriveHint,
-                child: OutlinedButton.icon(
-                  key: const ValueKey('add-drive'),
-                  icon: const Icon(LucideIcons.hardDriveUpload),
-                  label: Text(l.data_addDrive),
-                  onPressed: state.isBusy ? null : () => _importDrive(context),
-                ),
-              ),
-            if (kIsWeb && infos.any(_isUrl))
-              TextButton.icon(
-                key: const ValueKey('url-doctor'),
-                icon: const Icon(LucideIcons.shieldPlus),
-                label: Text(l.data_checkUrls),
-                onPressed: () => showUrlDoctorDialog(context, [
-                  for (final d in infos)
-                    if (_isUrl(d)) Uri.parse(d.filePath!),
-                ]),
-              ),
-            if (state.isEditing && infos.any(_relinkable))
-              Tooltip(
-                message: l.data_relinkHint,
-                child: OutlinedButton.icon(
-                  key: const ValueKey('relink-files'),
-                  icon: const Icon(LucideIcons.link),
-                  label: Text(l.data_relink),
-                  onPressed: state.isBusy ? null : () => _relink(context),
-                ),
-              ),
-            if (infos.isNotEmpty)
-              TextButton.icon(
-                style: TextButton.styleFrom(foregroundColor: theme.colorScheme.error),
-                icon: const Icon(LucideIcons.trash),
-                label: Text(l.configPage_clearData),
-                onPressed: () => _confirmClear(context),
-              ),
-          ],
+              ],
+            ],
+          ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 12),
         AcceptedFormats(mode: state.project.mode),
         if (state.skippedByFormat > 0)
           _Notice(
@@ -244,33 +296,17 @@ class ConfigDataSection extends ConsumerWidget {
             ),
           ),
         IncompatibleDataNotice(state: state, editor: editor),
+        if (found != null) _ClassHint(state: state, editor: editor, found: found),
         const SizedBox(height: 12),
-        if (infos.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 24),
-            child: Column(
-              children: [
-                Icon(LucideIcons.fileUp, size: 40, color: theme.colorScheme.onSurfaceVariant),
-                const SizedBox(height: 8),
-                Text(l.configPage_noData, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
-                if (kIsWeb) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    l.data_dropHint,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                  ),
-                ],
-              ],
-            ),
-          )
-        else ...[
+        if (infos.isNotEmpty) ...[
           Wrap(
             spacing: 8,
             runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Chip(label: Text(l.projectTile_dataCount(infos.length))),
               for (final e in counts.entries) Chip(avatar: Icon(iconOf(e.key), size: 18), label: Text('${nameOf(l, e.key)} ${e.value}')),
+              ...manage,
             ],
           ),
           const SizedBox(height: 8),
@@ -309,6 +345,34 @@ class ConfigDataSection extends ConsumerWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// 넣은 데이터의 폴더·파일 이름에서 찾은 클래스 후보: 바로 클래스로 넣거나, 이미 넣었으면 알려 줍니다.
+class _ClassHint extends StatelessWidget {
+  final ProjectEditorState state;
+  final ProjectEditorNotifier editor;
+  final ClassSuggestions found;
+  const _ClassHint({required this.state, required this.editor, required this.found});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final have = {for (final c in state.project.classes) c.toLowerCase()};
+    final done = found.names.every((n) => have.contains(n.toLowerCase()));
+    final n = found.items.length;
+    return _Notice(
+      key: const ValueKey('data-class-hint'),
+      icon: done ? LucideIcons.circleCheck : LucideIcons.sparkles,
+      text: done ? l.data_classesAdded(n) : (found.source == ClassSuggestionSource.folder ? l.data_classesFoundFolders(n) : l.data_classesFoundFiles(n)),
+      action: done
+          ? null
+          : TextButton(
+              key: const ValueKey('data-use-classes'),
+              onPressed: state.isBusy ? null : () => editor.useSuggestedClasses(found.names),
+              child: Text(l.data_useAsClasses),
+            ),
     );
   }
 }
