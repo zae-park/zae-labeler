@@ -789,7 +789,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   }
 }
 
-enum _ReviewAction { activity, autoLabel, importPredictions }
+enum _ReviewAction { activity, autoLabel, undoAutoLabel, importPredictions }
 
 /// 좁은 화면 검수 앱바: 아이콘만으로는 알기 어려운 작업을 이름과 함께 모은 메뉴.
 class _ReviewMoreMenu extends ConsumerWidget {
@@ -803,6 +803,8 @@ class _ReviewMoreMenu extends ConsumerWidget {
       value: v,
       child: ListTile(contentPadding: EdgeInsets.zero, leading: Icon(icon), title: Text(text)),
     );
+    // 이 프로젝트에서 방금(앱을 켠 동안) 돌린 AI 초벌이 있으면 되돌리기를 보입니다.
+    final lastRun = ref.watch(lastAutoLabelRunProvider.select((m) => m.containsKey(project.id)));
     return PopupMenuButton<_ReviewAction>(
       key: const Key('review-more'),
       tooltip: l.common_more,
@@ -810,14 +812,21 @@ class _ReviewMoreMenu extends ConsumerWidget {
       onSelected: (a) => switch (a) {
         _ReviewAction.activity => openActivityPage(context, project.id),
         _ReviewAction.autoLabel => showAutoLabelDialog(context, project),
+        _ReviewAction.undoAutoLabel => _undoAutoLabel(context, ref),
         _ReviewAction.importPredictions => importPredictions(context, ref, project),
       },
       itemBuilder: (_) => [
         item(_ReviewAction.activity, LucideIcons.history, l.activity_title),
         if (canAutoLabel(project)) item(_ReviewAction.autoLabel, LucideIcons.sparkles, l.ai_autoLabel),
+        if (lastRun) item(_ReviewAction.undoAutoLabel, LucideIcons.undo2, l.ai_undo),
         if (canImportPredictions(project)) item(_ReviewAction.importPredictions, LucideIcons.inbox, l.predict_import),
       ],
     );
+  }
+
+  Future<void> _undoAutoLabel(BuildContext context, WidgetRef ref) async {
+    final r = await undoLastAutoLabelRun(ref, project.id);
+    if (r != null && context.mounted) GlobalAlertManager.show(context, autoLabelUndoMessage(context, r), type: AlertType.success);
   }
 }
 

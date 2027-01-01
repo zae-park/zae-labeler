@@ -346,7 +346,10 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       mainAxisSize: MainAxisSize.min,
       children: [
         if (vm.isAiDraft(vm.currentItemId) && vm.statusAt(vm.currentIndex) != LabelStatus.incomplete) ...[
-          LabelingAiDraftCard(vm: vm, onConfirm: () => _confirmAiDraft(context, vm)),
+          Consumer(
+            builder: (context, ref, _) =>
+                LabelingAiDraftCard(vm: vm, canConfirm: ref.watch(canApproveProvider(vm.project.id)), onConfirm: () => _confirmAiDraft(context, vm)),
+          ),
           SizedBox(height: wide ? 14 : 10),
         ],
         if (wide) ...[
@@ -621,11 +624,15 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   }
 
   /// AI 초벌을 사람이 확인(확정)하고 다음 손볼 항목으로 이동합니다.
+  /// 확인 권한이 없는 작업자는 확인 없이 다음으로만 갑니다(확인은 검수자가 함).
   Future<void> _confirmAiDraft(BuildContext context, T vm) async {
     final id = vm.currentItemId;
     if (id.isEmpty) return;
     final container = ProviderScope.containerOf(context, listen: false);
-    if (!container.read(canApproveProvider(vm.project.id))) return;
+    if (!container.read(canApproveProvider(vm.project.id))) {
+      await _moveToNextIncomplete(context, vm);
+      return;
+    }
     await container.read(projectListProvider.notifier).setReviewMark(vm.project.id, id, approvalFor(vm.currentLabel));
     if (context.mounted) await _moveToNextIncomplete(context, vm);
   }

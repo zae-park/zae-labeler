@@ -625,7 +625,7 @@
             }
         }
     },
-    "ai_scopeAll": "All items not yet approved ({count}) — replaces their labels",
+    "ai_scopeAll": "Everything not approved, including human labels ({count})",
     "@ai_scopeAll": {
         "placeholders": {
             "count": {
@@ -3177,5 +3177,43 @@
                 "type": "int"
             }
         }
-    }
+    },
+    "ai_scopeAiDrafts": "Redo unchecked AI drafts ({count})",
+    "@ai_scopeAiDrafts": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_scopeAllHint": "Replaces labels people made or fixed.",
+    "ai_overwriteTitle": "Replace human labels?",
+    "ai_overwriteBody": "{count} labels that people made or fixed will be replaced with AI answers. You can undo this run afterwards.",
+    "@ai_overwriteBody": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_overwriteConfirm": "Replace",
+    "ai_undo": "Undo this AI run",
+    "ai_undone": "Restored {count} items to how they were before the AI run.",
+    "@ai_undone": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "ai_undoKept": "{count} were left as they are because someone changed or approved them since.",
+    "@ai_undoKept": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "labeling_aiDraftBodyWorker": "If it is right, leave it; if not, fix it. A reviewer approves it after you submit.",
+    "labeling_aiNext": "Next"
 }

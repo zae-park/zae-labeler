@@ -1262,7 +1262,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ai_scopeAll(int count) {
-    return 'सभी अस्वीकृत आइटम ($count) — उनके लेबल बदल देगा';
+    return 'इंसानी लेबल समेत सभी बिना मंज़ूर आइटम ($count)';
   }
 
   @override
@@ -5290,4 +5290,44 @@ class AppLocalizationsHi extends AppLocalizations {
   String ai_examplesThreshold(int count) {
     return 'लोगों के लेबल किए $count आइटम पर मॉडल पहले चलाकर, हर क्लास के लिए बॉक्स रखने का न्यूनतम स्कोर तय करता है।';
   }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return 'बिना जाँचे AI ड्राफ़्ट दोबारा करें ($count)';
+  }
+
+  @override
+  String get ai_scopeAllHint =>
+      'लोगों के बनाए या सुधारे लेबल भी AI के जवाब से बदल जाते हैं।';
+
+  @override
+  String get ai_overwriteTitle => 'इंसानी लेबल बदलें?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return 'लोगों के बनाए या सुधारे $count लेबल AI के जवाब से बदल जाएँगे। बाद में इसे पूर्ववत कर सकते हैं।';
+  }
+
+  @override
+  String get ai_overwriteConfirm => 'बदलें';
+
+  @override
+  String get ai_undo => 'यह AI ड्राफ़्ट पूर्ववत करें';
+
+  @override
+  String ai_undone(int count) {
+    return '$count आइटम AI ड्राफ़्ट से पहले जैसे कर दिए।';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count को वैसा ही छोड़ा क्योंकि बाद में किसी ने उन्हें बदला या मंज़ूर किया।';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      'सही है तो वैसा ही छोड़ें, गलत है तो सुधारें। जमा करने के बाद समीक्षक मंज़ूर करेगा।';
+
+  @override
+  String get labeling_aiNext => 'अगला';
 }

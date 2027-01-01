@@ -1270,7 +1270,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String ai_scopeAll(int count) {
-    return 'Todos los elementos sin aprobar ($count): reemplaza sus etiquetas';
+    return 'Todo lo no aprobado, incluidas las etiquetas humanas ($count)';
   }
 
   @override
@@ -5337,4 +5337,44 @@ class AppLocalizationsEs extends AppLocalizations {
   String ai_examplesThreshold(int count) {
     return 'Ejecuta el modelo en $count elementos etiquetados por personas y ajusta, para cada clase, la puntuación mínima para conservar una caja.';
   }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return 'Rehacer borradores de IA sin revisar ($count)';
+  }
+
+  @override
+  String get ai_scopeAllHint =>
+      'Reemplaza las etiquetas que las personas hicieron o corrigieron.';
+
+  @override
+  String get ai_overwriteTitle => '¿Reemplazar etiquetas humanas?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '$count etiquetas hechas o corregidas por personas se reemplazarán por respuestas de la IA. Después podrás deshacer esta ejecución.';
+  }
+
+  @override
+  String get ai_overwriteConfirm => 'Reemplazar';
+
+  @override
+  String get ai_undo => 'Deshacer esta ejecución de IA';
+
+  @override
+  String ai_undone(int count) {
+    return 'Se restauraron $count elementos a como estaban antes de la IA.';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count se dejaron como están porque alguien los cambió o aprobó después.';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      'Si es correcto, déjalo; si no, corrígelo. Un revisor lo aprueba cuando lo envíes.';
+
+  @override
+  String get labeling_aiNext => 'Siguiente';
 }

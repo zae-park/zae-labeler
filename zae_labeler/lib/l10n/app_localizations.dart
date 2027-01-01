@@ -2285,7 +2285,7 @@ abstract class AppLocalizations {
   /// No description provided for @ai_scopeAll.
   ///
   /// In en, this message translates to:
-  /// **'All items not yet approved ({count}) — replaces their labels'**
+  /// **'Everything not approved, including human labels ({count})'**
   String ai_scopeAll(int count);
 
   /// No description provided for @ai_limit.
@@ -8779,6 +8779,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runs the model on {count} items people labeled and sets, for each class, how confident it must be before a box is kept.'**
   String ai_examplesThreshold(int count);
+
+  /// No description provided for @ai_scopeAiDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo unchecked AI drafts ({count})'**
+  String ai_scopeAiDrafts(int count);
+
+  /// No description provided for @ai_scopeAllHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces labels people made or fixed.'**
+  String get ai_scopeAllHint;
+
+  /// No description provided for @ai_overwriteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace human labels?'**
+  String get ai_overwriteTitle;
+
+  /// No description provided for @ai_overwriteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} labels that people made or fixed will be replaced with AI answers. You can undo this run afterwards.'**
+  String ai_overwriteBody(int count);
+
+  /// No description provided for @ai_overwriteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get ai_overwriteConfirm;
+
+  /// No description provided for @ai_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo this AI run'**
+  String get ai_undo;
+
+  /// No description provided for @ai_undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {count} items to how they were before the AI run.'**
+  String ai_undone(int count);
+
+  /// No description provided for @ai_undoKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} were left as they are because someone changed or approved them since.'**
+  String ai_undoKept(int count);
+
+  /// No description provided for @labeling_aiDraftBodyWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is right, leave it; if not, fix it. A reviewer approves it after you submit.'**
+  String get labeling_aiDraftBodyWorker;
+
+  /// No description provided for @labeling_aiNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get labeling_aiNext;
 }
 
 class _AppLocalizationsDelegate

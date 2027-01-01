@@ -1218,7 +1218,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ai_scopeAll(int count) {
-    return '未確認のすべての項目（$count件）— ラベルを置き換えます';
+    return '人のラベルも含め、承認されていないすべての項目 ($count 件)';
   }
 
   @override
@@ -5093,4 +5093,43 @@ class AppLocalizationsJa extends AppLocalizations {
   String ai_examplesThreshold(int count) {
     return '人がラベルを付けた $count 件でモデルを先に動かし、クラスごとに箱を残す基準スコアを合わせます。';
   }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return '未確認の AI 下書きをやり直す ($count 件)';
+  }
+
+  @override
+  String get ai_scopeAllHint => '人が付けた、または直したラベルも AI の答えに置き換えます。';
+
+  @override
+  String get ai_overwriteTitle => '人のラベルを置き換えますか?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '人が付けた、または直したラベル $count 件が AI の答えに置き換わります。終わった後で元に戻せます。';
+  }
+
+  @override
+  String get ai_overwriteConfirm => '置き換える';
+
+  @override
+  String get ai_undo => '今回の AI 下書きを元に戻す';
+
+  @override
+  String ai_undone(int count) {
+    return '$count 件を AI 下書きの前に戻しました。';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count 件はその後に人が直したか確認したので、そのままにしました。';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      '合っていればそのまま、違っていれば直してください。提出すると検収者が確認します。';
+
+  @override
+  String get labeling_aiNext => '次へ';
 }

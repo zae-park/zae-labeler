@@ -362,7 +362,7 @@
     "ai_modelHint": "Opus 最准确，Haiku 最便宜。",
     "ai_forgetKey": "清除密钥",
     "ai_scopeUnlabeled": "未标注的项（{count}）",
-    "ai_scopeAll": "所有未确认的项（{count}）— 将替换其标注",
+    "ai_scopeAll": "包括人工标签在内的所有未确认项 ({count} 项)",
     "ai_limit": "数量",
     "ai_limitAll": "全部",
     "ai_start": "开始",
@@ -1444,5 +1444,15 @@
     "ai_checkRunning": "正在与人工标签比较",
     "ai_checkResult": "{total} 条人工标签中有 {agreed} 条一致。",
     "ai_checkFailed": "有 {count} 条无法检查。",
-    "ai_examplesThreshold": "先在人工标注的 {count} 项上运行模型，为每个类别调整保留框所需的分数阈值。"
+    "ai_examplesThreshold": "先在人工标注的 {count} 项上运行模型，为每个类别调整保留框所需的分数阈值。",
+    "ai_scopeAiDrafts": "重做未确认的 AI 初稿 ({count} 项)",
+    "ai_scopeAllHint": "人工标注或修改过的标签也会被 AI 的答案替换。",
+    "ai_overwriteTitle": "要替换人工标签吗？",
+    "ai_overwriteBody": "人工标注或修改过的 {count} 条标签将被 AI 的答案替换。完成后可以撤销。",
+    "ai_overwriteConfirm": "替换",
+    "ai_undo": "撤销本次 AI 初稿",
+    "ai_undone": "已将 {count} 项恢复到 AI 初稿之前。",
+    "ai_undoKept": "有 {count} 项之后被人修改或确认过，因此保持不变。",
+    "labeling_aiDraftBodyWorker": "正确就保留，不对就修改。提交后由审核者确认。",
+    "labeling_aiNext": "下一个"
 }

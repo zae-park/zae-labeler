@@ -2438,6 +2438,18 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String ai_checkRunning = keepWords(_i.ai_checkRunning);
   @override
+  late final String ai_scopeAllHint = keepWords(_i.ai_scopeAllHint);
+  @override
+  late final String ai_overwriteTitle = keepWords(_i.ai_overwriteTitle);
+  @override
+  late final String ai_overwriteConfirm = keepWords(_i.ai_overwriteConfirm);
+  @override
+  late final String ai_undo = keepWords(_i.ai_undo);
+  @override
+  late final String labeling_aiDraftBodyWorker = keepWords(_i.labeling_aiDraftBodyWorker);
+  @override
+  late final String labeling_aiNext = keepWords(_i.labeling_aiNext);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2903,6 +2915,14 @@ class KeepWordsLocalizations extends AppLocalizations {
   String ai_checkFailed(int count) => keepWords(_i.ai_checkFailed(count));
   @override
   String ai_examplesThreshold(int count) => keepWords(_i.ai_examplesThreshold(count));
+  @override
+  String ai_scopeAiDrafts(int count) => keepWords(_i.ai_scopeAiDrafts(count));
+  @override
+  String ai_overwriteBody(int count) => keepWords(_i.ai_overwriteBody(count));
+  @override
+  String ai_undone(int count) => keepWords(_i.ai_undone(count));
+  @override
+  String ai_undoKept(int count) => keepWords(_i.ai_undoKept(count));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

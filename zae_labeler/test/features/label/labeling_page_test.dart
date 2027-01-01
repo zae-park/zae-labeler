@@ -18,6 +18,7 @@ import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/project/application/project_providers.dart';
 import 'package:zae_labeler/src/features/label/application/labeling_providers.dart';
 import 'package:zae_labeler/src/features/label/presentation/pages/labeling_page.dart';
+import 'package:zae_labeler/src/features/cloud/cloud.dart' show canApproveProvider;
 import 'package:zae_labeler/src/features/label/presentation/widgets/classification_label_selector.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/labeling_view_model.dart';
 import 'package:zae_labeler/src/features/settings/application/labeling_prefs_provider.dart';
@@ -37,7 +38,13 @@ void main() {
   late InMemoryStorageHelper storage;
   late ProviderContainer container;
 
-  Future<void> pumpPage(WidgetTester tester, Project project, {Size size = const Size(1400, 900), Map<String, Object> prefs = const {}}) async {
+  Future<void> pumpPage(
+    WidgetTester tester,
+    Project project, {
+    Size size = const Size(1400, 900),
+    Map<String, Object> prefs = const {},
+    List overrides = const [],
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -48,6 +55,7 @@ void main() {
         storageHelperProvider.overrideWithValue(storage),
         localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
         sharedPreferencesProvider.overrideWithValue(p),
+        ...overrides.cast(),
       ],
     );
     addTearDown(container.dispose);
@@ -278,6 +286,22 @@ void main() {
       expect(markOf('d2')?.status, ReviewStatus.approved);
       expect(vm.currentIndex, 3);
       expect(vm.aiDraftCount, 0);
+    });
+
+    testWidgets('확인 권한이 없는 작업자: 확인 대신 "다음"과 제출 안내, 눌러도 확정하지 않고 다음으로', (tester) async {
+      final project = await seed();
+      await pumpPage(tester, project, prefs: const {'labeling_auto_advance': false}, overrides: [canApproveProvider.overrideWith((ref, id) => false)]);
+      await container.read(projectListProvider.future);
+      await tester.tap(find.byKey(const ValueKey('film-1')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const Key('ai-confirm')), findsNothing);
+      expect(find.byKey(const Key('ai-next')), findsOneWidget);
+      expect(find.textContaining('A reviewer approves it after you submit'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('ai-next')));
+      await tester.pumpAndSettle();
+      expect(markOf('d1')?.status, ReviewStatus.aiSuggested, reason: '작업자는 확정하지 않음');
+      expect(vmOf(project).currentIndex, 2, reason: '다음 AI 초벌로 이동');
     });
 
     testWidgets('사람이 AI 초벌을 고치면 "고침"이 남고, 확정은 그대로 기다림', (tester) async {

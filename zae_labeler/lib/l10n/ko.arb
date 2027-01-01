@@ -370,7 +370,7 @@
     "ai_modelHint": "Opus가 가장 정확하고, Haiku가 가장 저렴합니다.",
     "ai_forgetKey": "키 지우기",
     "ai_scopeUnlabeled": "라벨 없는 항목 ({count}개)",
-    "ai_scopeAll": "승인되지 않은 모든 항목 ({count}개) — 기존 라벨을 바꿉니다",
+    "ai_scopeAll": "사람 라벨까지 승인 안 된 모든 항목 ({count}개)",
     "ai_limit": "개수",
     "ai_limitAll": "전체",
     "ai_start": "시작",
@@ -1462,5 +1462,15 @@
     "ai_checkRunning": "사람 라벨과 비교하는 중",
     "ai_checkResult": "사람 라벨 {total}개 중 {agreed}개가 같았습니다.",
     "ai_checkFailed": "{count}개는 확인하지 못했습니다.",
-    "ai_examplesThreshold": "사람이 라벨을 붙인 항목 {count}개에 모델을 먼저 돌려서, 클래스마다 상자를 남길 기준 점수를 맞춥니다."
+    "ai_examplesThreshold": "사람이 라벨을 붙인 항목 {count}개에 모델을 먼저 돌려서, 클래스마다 상자를 남길 기준 점수를 맞춥니다.",
+    "ai_scopeAiDrafts": "확인 안 한 AI 초벌 다시 하기 ({count}개)",
+    "ai_scopeAllHint": "사람이 붙이거나 고친 라벨도 AI 답으로 바꿉니다.",
+    "ai_overwriteTitle": "사람 라벨을 바꿀까요?",
+    "ai_overwriteBody": "사람이 붙이거나 고친 라벨 {count}개가 AI 답으로 바뀝니다. 끝난 뒤 되돌릴 수 있습니다.",
+    "ai_overwriteConfirm": "바꾸기",
+    "ai_undo": "이번 AI 초벌 되돌리기",
+    "ai_undone": "{count}개를 AI 초벌 전으로 되돌렸습니다.",
+    "ai_undoKept": "{count}개는 그 뒤에 사람이 고치거나 확인해서 그대로 두었습니다.",
+    "labeling_aiDraftBodyWorker": "맞으면 그대로 두고, 틀리면 고치세요. 제출하면 검수자가 확인합니다.",
+    "labeling_aiNext": "다음"
 }
