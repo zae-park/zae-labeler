@@ -5285,4 +5285,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String ai_checkFailed(int count) {
     return '$count की जाँच नहीं हो सकी।';
   }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return 'लोगों के लेबल किए $count आइटम पर मॉडल पहले चलाकर, हर क्लास के लिए बॉक्स रखने का न्यूनतम स्कोर तय करता है।';
+  }
 }

@@ -1443,5 +1443,6 @@
     "ai_checkHint": "例に使っていない人のラベルで AI を動かして比べます。結果は保存しません。",
     "ai_checkRunning": "人のラベルと比べています",
     "ai_checkResult": "人のラベル {total} 件中 {agreed} 件が一致しました。",
-    "ai_checkFailed": "{count} 件は確認できませんでした。"
+    "ai_checkFailed": "{count} 件は確認できませんでした。",
+    "ai_examplesThreshold": "人がラベルを付けた {count} 件でモデルを先に動かし、クラスごとに箱を残す基準スコアを合わせます。"
 }

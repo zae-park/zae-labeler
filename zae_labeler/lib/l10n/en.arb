@@ -3169,5 +3169,13 @@
                 "type": "int"
             }
         }
+    },
+    "ai_examplesThreshold": "Runs the model on {count} items people labeled and sets, for each class, how confident it must be before a box is kept.",
+    "@ai_examplesThreshold": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
     }
 }

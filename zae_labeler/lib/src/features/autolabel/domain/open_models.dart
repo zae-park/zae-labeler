@@ -212,13 +212,19 @@ Map<String, dynamic> classificationToLabel(Project project, List<LocalScore> sco
   return {'class': sorted.first.label};
 }
 
+/// 상자 이름 → 프로젝트 클래스(대소문자 무시). 없으면 null.
+String? projectClassOf(Project project, String label) {
+  final l = label.toLowerCase();
+  return project.classes.where((c) => c.toLowerCase() == l).firstOrNull;
+}
+
 /// 박스 결과 → 라벨 형식. 프로젝트 클래스와 이름이 같은 것만(대소문자 무시) 남깁니다.
-Map<String, dynamic> boxesToLabel(Project project, List<LocalBox> boxes) {
-  final byLower = {for (final c in project.classes) c.toLowerCase(): c};
+/// [minScore]: 클래스별 기준 점수([calibrateThresholds]). 있으면 그보다 낮은 상자는 버립니다.
+Map<String, dynamic> boxesToLabel(Project project, List<LocalBox> boxes, {Map<String, double> minScore = const {}}) {
   final out = <Map<String, dynamic>>[];
   for (final b in boxes) {
-    final cls = byLower[b.label.toLowerCase()];
-    if (cls == null) continue;
+    final cls = projectClassOf(project, b.label);
+    if (cls == null || b.score < (minScore[cls] ?? 0)) continue;
     final x0 = b.xmin.clamp(0.0, 1.0), y0 = b.ymin.clamp(0.0, 1.0);
     final x1 = b.xmax.clamp(0.0, 1.0), y1 = b.ymax.clamp(0.0, 1.0);
     if (x1 - x0 <= 0 || y1 - y0 <= 0) continue;

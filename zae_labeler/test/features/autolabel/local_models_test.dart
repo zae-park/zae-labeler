@@ -70,10 +70,22 @@ class FakeLocalModelEngine implements LocalModelEngine {
   }
 
   @override
-  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels}) async {
+  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels, double? threshold}) async {
     lastLabels = labels;
-    return boxes;
+    lastThreshold = threshold;
+    final all = boxesFor?.call(image) ?? boxes;
+    // 기준을 따로 주지 않으면 엔진이 모델 기본값으로 거른 결과라고 보고 그대로 돌려줍니다.
+    return threshold == null
+        ? all
+        : [
+            for (final b in all)
+              if (b.score >= threshold) b,
+          ];
   }
+
+  /// detect에 준 기준 점수(없으면 null)와, 이미지마다 다른 상자를 돌려줄 함수
+  double? lastThreshold;
+  List<LocalBox> Function(Uint8List image)? boxesFor;
 
   @override
   Future<Uint8List> segmentPoints(

@@ -5088,4 +5088,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String ai_checkFailed(int count) {
     return '$count 件は確認できませんでした。';
   }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return '人がラベルを付けた $count 件でモデルを先に動かし、クラスごとに箱を残す基準スコアを合わせます。';
+  }
 }

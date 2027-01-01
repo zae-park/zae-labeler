@@ -5279,4 +5279,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String ai_checkFailed(int count) {
     return '$count could not be checked.';
   }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return 'Runs the model on $count items people labeled and sets, for each class, how confident it must be before a box is kept.';
+  }
 }

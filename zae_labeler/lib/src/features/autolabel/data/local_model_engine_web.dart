@@ -75,10 +75,16 @@ class _WebEngine implements LocalModelEngine {
   }
 
   @override
-  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels}) async {
+  Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels, double? threshold}) async {
     final m = await _mod();
     final raw = await m
-        .detect(model.task.pipeline.toJS, model.repo.toJS, image.toJS, labels == null ? null : [for (final l in labels) l.toJS].toJS, model.threshold.toJS)
+        .detect(
+          model.task.pipeline.toJS,
+          model.repo.toJS,
+          image.toJS,
+          labels == null ? null : [for (final l in labels) l.toJS].toJS,
+          (threshold ?? model.threshold).toJS,
+        )
         .toDart;
     return [
       for (final o in jsonDecode(raw.toDart) as List)

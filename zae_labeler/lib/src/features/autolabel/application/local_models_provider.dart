@@ -2,6 +2,8 @@
 //
 // 오픈 모델 받기·지우기 상태와, 자동 라벨링 실행기(AutoLabelRunner)에 넘길 "묻기" 함수.
 // 받은 모델은 브라우저 저장소에 있고, 여기서는 받았다는 표시와 크기만 이 기기 설정에 남깁니다.
+import 'dart:math';
+
 import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -174,7 +176,14 @@ final localSelfTestProvider = NotifierProvider<LocalSelfTestNotifier, Map<String
 
 /// 오픈 모델로 항목 하나를 라벨링하는 함수(결과는 label_codec 형식).
 /// [prototypes]: 사람이 붙인 예시로 만든 클래스 기준점([buildClassPrototypes]). 있으면 분류 점수에 섞습니다.
-AskLabel localModelAsk(LocalModelEngine engine, OpenModel model, Project project, {Map<String, List<double>> prototypes = const {}}) => (files) async {
+/// [thresholds]: 사람이 그린 상자로 맞춘 클래스별 기준 점수([calibrateBoxThresholds]). 있으면 모델 기본값 대신 씁니다.
+AskLabel localModelAsk(
+  LocalModelEngine engine,
+  OpenModel model,
+  Project project, {
+  Map<String, List<double>> prototypes = const {},
+  Map<String, double> thresholds = const {},
+}) => (files) async {
   final img = files.where((f) => f.isImage).firstOrNull ?? (throw const LocalModelNoResult('Not an image.'));
   if (model.task == OpenModelTask.zeroShotClassify) {
     if (prototypes.isNotEmpty) {
@@ -183,8 +192,11 @@ AskLabel localModelAsk(LocalModelEngine engine, OpenModel model, Project project
     }
     return classificationToLabel(project, await engine.classify(model, img.bytes!, project.classes));
   }
-  final boxes = await engine.detect(model, img.bytes!, labels: model.task == OpenModelTask.zeroShotDetect ? project.classes : null);
-  return boxesToLabel(project, boxes);
+  final labels = model.task == OpenModelTask.zeroShotDetect ? project.classes : null;
+  if (thresholds.isEmpty) return boxesToLabel(project, await engine.detect(model, img.bytes!, labels: labels));
+  final minScore = {for (final c in project.classes) c: thresholds[c] ?? model.threshold};
+  final boxes = await engine.detect(model, img.bytes!, labels: labels, threshold: minScore.values.reduce(min));
+  return boxesToLabel(project, boxes, minScore: minScore);
 };
 
 /// 사람이 붙인 예시 이미지들로 클래스 기준점을 만듭니다. 읽지 못한 예시는 건너뜁니다.
@@ -207,4 +219,29 @@ Future<Map<String, List<double>>> buildClassPrototypes(
     }
   }
   return classPrototypes(vectors);
+}
+
+/// 기준 점수 맞추기에서 후보로 받을 가장 낮은 점수(모델 기본값의 1/4).
+double calibrationFloor(OpenModel model) => max(0.01, model.threshold / 4);
+
+/// 사람이 상자를 그린 예시 이미지에 모델을 낮은 기준으로 돌려서, 클래스별 기준 점수를 맞춥니다.
+Future<Map<String, double>> calibrateBoxThresholds(
+  LocalModelEngine engine,
+  OpenModel model,
+  Project project,
+  List<LabelExample> examples,
+  Future<List<AutoLabelFile>> Function(String itemId) load,
+) async {
+  final labels = model.task == OpenModelTask.zeroShotDetect ? project.classes : null;
+  final samples = <(List<LocalBox>, Map<String, dynamic>)>[];
+  for (final ex in examples) {
+    try {
+      final img = (await load(ex.itemId)).where((f) => f.isImage).firstOrNull;
+      if (img == null) continue;
+      samples.add((await engine.detect(model, img.bytes!, labels: labels, threshold: calibrationFloor(model)), ex.answer));
+    } catch (_) {
+      // 파일을 읽지 못한 예시는 빼고 갑니다.
+    }
+  }
+  return calibrateThresholds(project, samples, model.threshold);
 }
