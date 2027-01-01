@@ -288,6 +288,23 @@ void main() {
       expect(vm.aiDraftCount, 0);
     });
 
+    testWidgets('밖에서(AI 초벌) 라벨이 바뀌면 다시 읽고, 첫 AI 초벌 위치를 찾는다', (tester) async {
+      final project = _project();
+      await storage.saveProjectList([project]);
+      await pumpPage(tester, project);
+      await container.read(projectListProvider.future);
+      await tester.pumpAndSettle();
+      final vm = vmOf(project);
+      expect(vm.completeCount, 0);
+
+      await storage.saveLabelData('p1', 'd2', '', SingleClassificationLabelModel(dataId: 'd2', label: 'cat', labeledAt: DateTime(2026)));
+      await container.read(projectListProvider.notifier).setReviewMark('p1', 'd2', const ReviewMark(ReviewStatus.aiSuggested, 'AI'));
+      await tester.runAsync(vm.reloadLabels);
+      await tester.pumpAndSettle();
+      expect(vm.completeCount, 1);
+      expect(vm.firstAiDraftIndex(), 2);
+    });
+
     testWidgets('확인 권한이 없는 작업자: 확인 대신 "다음"과 제출 안내, 눌러도 확정하지 않고 다음으로', (tester) async {
       final project = await seed();
       await pumpPage(tester, project, prefs: const {'labeling_auto_advance': false}, overrides: [canApproveProvider.overrideWith((ref, id) => false)]);

@@ -457,6 +457,7 @@ void main() {
     expect(storage.stored('p', 'd0')?.label, 'dog');
     expect(container.read(lastAutoLabelRunProvider).containsKey('p'), isTrue, reason: '검수 화면에서도 되돌릴 수 있게 기억');
 
+    expect(find.byKey(const ValueKey('auto-label-review-now')), findsOneWidget, reason: '끝나면 바로 확인하러 가기');
     await tester.tap(find.byKey(const ValueKey('auto-label-undo')));
     await tester.pumpAndSettle();
     expect(find.text('Restored 8 items to how they were before the AI run.'), findsOneWidget);

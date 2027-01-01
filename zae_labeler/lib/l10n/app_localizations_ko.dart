@@ -5112,4 +5112,26 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get labeling_aiNext => '다음';
+
+  @override
+  String get ai_reviewNow => '지금 확인하기';
+
+  @override
+  String get review_discardDrafts => '보이는 AI 초벌 버리기';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return '아무도 고치지 않은 AI 초벌 $count개의 라벨을 지울까요? 사람이 고친 초벌은 그대로 둡니다.';
+  }
+
+  @override
+  String get review_discard => '버리기';
+
+  @override
+  String review_discarded(int count) {
+    return 'AI 초벌 $count개를 버렸습니다.';
+  }
+
+  @override
+  String get submit_aiDraft => 'AI 초벌 그대로(아직 안 봄)';
 }

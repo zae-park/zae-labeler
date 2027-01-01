@@ -1454,5 +1454,11 @@
     "ai_undone": "已将 {count} 项恢复到 AI 初稿之前。",
     "ai_undoKept": "有 {count} 项之后被人修改或确认过，因此保持不变。",
     "labeling_aiDraftBodyWorker": "正确就保留，不对就修改。提交后由审核者确认。",
-    "labeling_aiNext": "下一个"
+    "labeling_aiNext": "下一个",
+    "ai_reviewNow": "现在确认",
+    "review_discardDrafts": "丢弃显示的 AI 初稿",
+    "review_discardDraftsConfirm": "要清除 {count} 个无人修改过的 AI 初稿的标签吗？人工修改过的初稿会保留。",
+    "review_discard": "丢弃",
+    "review_discarded": "已丢弃 {count} 个 AI 初稿。",
+    "submit_aiDraft": "仍是 AI 初稿（尚未查看）"
 }

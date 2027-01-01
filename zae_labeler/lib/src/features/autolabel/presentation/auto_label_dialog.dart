@@ -29,15 +29,21 @@ bool canAutoLabel(Project project) => autoLabelSupportsMode(project.mode);
 
 /// AI 자동 라벨링 대화상자를 엽니다.
 /// [localModel]을 주면 API 키 대신 이 기기에서 오픈 모델로 라벨링합니다.
-Future<void> showAutoLabelDialog(BuildContext context, Project project, {OpenModel? localModel}) => showDialog<void>(
-  context: context,
-  barrierDismissible: false,
-  builder: (_) => AutoLabelDialog(project: project, localModel: localModel),
-);
+/// AI 자동 라벨링 대화상자를 엽니다. 끝난 뒤 "지금 확인하기"를 누르면 true.
+Future<bool> showAutoLabelDialog(BuildContext context, Project project, {OpenModel? localModel}) async =>
+    await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => AutoLabelDialog(project: project, localModel: localModel),
+    ) ??
+    false;
 
 class AutoLabelButton extends ConsumerWidget {
   final Project project;
-  const AutoLabelButton({super.key, required this.project});
+
+  /// 대화상자를 닫은 뒤(지금 확인하기를 눌렀으면 true)
+  final void Function(bool reviewNow)? onClosed;
+  const AutoLabelButton({super.key, required this.project, this.onClosed});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -46,7 +52,10 @@ class AutoLabelButton extends ConsumerWidget {
       key: const ValueKey('auto-label'),
       icon: const Icon(LucideIcons.sparkles),
       tooltip: context.l10n.ai_autoLabel,
-      onPressed: () => showAutoLabelDialog(context, project),
+      onPressed: () async {
+        final now = await showAutoLabelDialog(context, project);
+        onClosed?.call(now);
+      },
     );
   }
 }
@@ -633,14 +642,24 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           const SizedBox(height: 8),
           Text(l.ai_finished(p.saved)),
           const SizedBox(height: 4),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              key: const ValueKey('auto-label-undo'),
-              icon: _undoing ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.undo2, size: 18),
-              label: Text(l.ai_undo),
-              onPressed: _undoing ? null : _undo,
-            ),
+          Wrap(
+            spacing: 8,
+            children: [
+              FilledButton.tonalIcon(
+                key: const ValueKey('auto-label-review-now'),
+                icon: const Icon(LucideIcons.listChecks, size: 18),
+                label: Text(l.ai_reviewNow),
+                onPressed: _undoing ? null : () => Navigator.pop(context, true),
+              ),
+              TextButton.icon(
+                key: const ValueKey('auto-label-undo'),
+                icon: _undoing
+                    ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                    : const Icon(LucideIcons.undo2, size: 18),
+                label: Text(l.ai_undo),
+                onPressed: _undoing ? null : _undo,
+              ),
+            ],
           ),
         ],
         if (_undone case final u?) ...[const SizedBox(height: 8), Text(autoLabelUndoMessage(context, u), key: const ValueKey('auto-label-undone'))],

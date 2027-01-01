@@ -5033,4 +5033,26 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get labeling_aiNext => '下一个';
+
+  @override
+  String get ai_reviewNow => '现在确认';
+
+  @override
+  String get review_discardDrafts => '丢弃显示的 AI 初稿';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return '要清除 $count 个无人修改过的 AI 初稿的标签吗？人工修改过的初稿会保留。';
+  }
+
+  @override
+  String get review_discard => '丢弃';
+
+  @override
+  String review_discarded(int count) {
+    return '已丢弃 $count 个 AI 初稿。';
+  }
+
+  @override
+  String get submit_aiDraft => '仍是 AI 初稿（尚未查看）';
 }

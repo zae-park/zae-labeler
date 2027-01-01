@@ -10,6 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
+import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../label/label.dart';
 import '../../project/project.dart';
@@ -255,6 +256,73 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     ref.invalidate(projectSummaryProvider(_id));
   }
 
+  /// 목록을 확인 안 한 AI 초벌만 보이게 합니다.
+  void _showAiDrafts() {
+    _clearFilters();
+    setState(() => _review = ReviewFilter.aiSuggested);
+  }
+
+  /// 보이는 AI 초벌 가운데 사람이 고치지 않은 것을 버립니다(라벨을 비우고 AI 표시를 지움). 되돌릴 수 있습니다.
+  Future<void> _discardShownDrafts(List<ReviewItem> shown) async {
+    final l = context.l10n;
+    final targets = [
+      for (final i in shown)
+        if (i.mark?.status == ReviewStatus.aiSuggested && !i.mark!.edited) i,
+    ];
+    if (targets.isEmpty) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AppDialog(
+        iconData: LucideIcons.trash2,
+        tone: DialogTone.danger,
+        title: Text(l.review_discardDrafts),
+        content: Text(l.review_discardDraftsConfirm(targets.length)),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.common_cancel)),
+          FilledButton(key: const Key('review-discard-ok'), onPressed: () => Navigator.pop(context, true), child: Text(l.review_discard)),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    final project = ref.read(projectByIdProvider(_id));
+    if (project == null) return;
+    final labels = ref.read(labelUseCasesProvider);
+    final notifier = ref.read(projectListProvider.notifier);
+    Future<void> put(Map<String, LabelModel> models, Map<String, ReviewMark?> marks) async {
+      for (final e in models.entries) {
+        await labels.save(projectId: _id, dataId: e.key, model: e.value);
+      }
+      await notifier.setReviewMarks(_id, marks);
+      ref.invalidate(reviewLabelsProvider(_id));
+      ref.invalidate(projectSummaryProvider(_id));
+    }
+
+    await put({for (final i in targets) i.id: LabelModelFactory.createNew(project.mode, dataId: i.id)}, {for (final i in targets) i.id: null});
+    if (!mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    messenger
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 4),
+          width: MediaQuery.sizeOf(context).width >= 600 ? 440 : null,
+          content: Text(l.review_discarded(targets.length)),
+          action: SnackBarAction(
+            key: const Key('review-discard-undo'),
+            label: l.common_undo,
+            onPressed: () => put(
+              {
+                for (final i in targets)
+                  if (i.label case final m?) i.id: m,
+              },
+              {for (final i in targets) i.id: i.mark},
+            ),
+          ),
+        ),
+      );
+  }
+
   Future<void> _approveShown(List<ReviewItem> shown) async {
     final l = context.l10n;
     if (!ref.read(canApproveProvider(_id))) return;
@@ -316,7 +384,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
           if (project != null && MediaQuery.sizeOf(context).width < 900) ...[
             AskAiButton(project: project),
             IconButton(icon: const Icon(LucideIcons.fileDown), tooltip: l.export_title, onPressed: () => showExportDialog(context, project)),
-            _ReviewMoreMenu(project: project),
+            _ReviewMoreMenu(project: project, onReviewDrafts: _showAiDrafts),
           ] else if (project != null) ...[
             AskAiButton(project: project, showLabel: true),
             TextButton.icon(
@@ -325,7 +393,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
               label: Text(l.labeling_export),
               onPressed: () => showExportDialog(context, project),
             ),
-            _ReviewMoreMenu(project: project),
+            _ReviewMoreMenu(project: project, onReviewDrafts: _showAiDrafts),
           ],
           const SizedBox(width: 4),
         ],
@@ -697,6 +765,17 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
                   ? IconButton(tooltip: l.review_clearFilters, onPressed: _clearFilters, icon: const Icon(LucideIcons.funnelX))
                   : TextButton.icon(onPressed: _clearFilters, icon: const Icon(LucideIcons.funnelX, size: 18), label: Text(l.review_clearFilters)),
             const SizedBox(width: 4),
+            // AI 초벌만 보는 중이면 한꺼번에 버리기(확인은 옆의 "보이는 항목 모두 승인")
+            if (_review == ReviewFilter.aiSuggested && shown.any((i) => i.mark?.status == ReviewStatus.aiSuggested && !i.mark!.edited)) ...[
+              // 줄이 좁아지지 않게 아이콘만(이름은 툴팁)
+              IconButton(
+                key: const Key('review-discard-drafts'),
+                tooltip: l.review_discardDrafts,
+                onPressed: () => _discardShownDrafts(shown),
+                icon: const Icon(LucideIcons.trash2),
+              ),
+              const SizedBox(width: 4),
+            ],
             if (ref.watch(canApproveProvider(_id)))
               OutlinedButton.icon(
                 onPressed: shown.any(ProjectStats.awaitsApproval) ? () => _approveShown(shown) : null,
@@ -794,7 +873,10 @@ enum _ReviewAction { activity, autoLabel, undoAutoLabel, importPredictions }
 /// 좁은 화면 검수 앱바: 아이콘만으로는 알기 어려운 작업을 이름과 함께 모은 메뉴.
 class _ReviewMoreMenu extends ConsumerWidget {
   final Project project;
-  const _ReviewMoreMenu({required this.project});
+
+  /// AI 초벌 뒤 "지금 확인하기": 목록을 AI 초벌만 보이게
+  final VoidCallback onReviewDrafts;
+  const _ReviewMoreMenu({required this.project, required this.onReviewDrafts});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -811,7 +893,7 @@ class _ReviewMoreMenu extends ConsumerWidget {
       icon: const Icon(LucideIcons.ellipsis),
       onSelected: (a) => switch (a) {
         _ReviewAction.activity => openActivityPage(context, project.id),
-        _ReviewAction.autoLabel => showAutoLabelDialog(context, project),
+        _ReviewAction.autoLabel => showAutoLabelDialog(context, project).then((now) => now ? onReviewDrafts() : null),
         _ReviewAction.undoAutoLabel => _undoAutoLabel(context, ref),
         _ReviewAction.importPredictions => importPredictions(context, ref, project),
       },

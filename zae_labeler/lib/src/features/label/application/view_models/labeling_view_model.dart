@@ -111,6 +111,22 @@ abstract class LabelingViewModel extends ChangeNotifier {
     notify();
   }
 
+  /// 밖에서(AI 초벌 등) 저장된 라벨이 바뀐 뒤: 라벨과 상태를 다시 읽고 현재 항목을 다시 그립니다.
+  Future<void> reloadLabels() async {
+    _labels
+      ..clear()
+      ..addAll(await labelUseCases.loadMap(project.id));
+    _statuses.clear();
+    _counts.clear();
+    for (final info in dataManager.dataInfos) {
+      final st = labelUseCases.statusOf(project, _labels[info.id]);
+      _statuses[info.id] = st;
+      _counts[st] = (_counts[st] ?? 0) + 1;
+    }
+    onProgress?.call(completeCount, warningCount, totalCount);
+    await refreshCurrentItem();
+  }
+
   /// 초기화 직후 모드별 추가 작업(예: 교차 쌍 생성).
   @protected
   Future<void> postInitialize() async {}
@@ -344,6 +360,14 @@ abstract class LabelingViewModel extends ChangeNotifier {
     for (var step = 1; step <= n; step++) {
       final i = (currentIndex + step) % n;
       if (statusAt(i) != LabelStatus.complete || isAiDraft(itemIdAt(i))) return i;
+    }
+    return null;
+  }
+
+  /// 처음부터 보아 첫 AI 초벌(확인 대기) 위치. 없으면 null.
+  int? firstAiDraftIndex() {
+    for (var i = 0; i < totalCount; i++) {
+      if (isAiDraftAt(i)) return i;
     }
     return null;
   }
