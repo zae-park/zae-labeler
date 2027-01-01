@@ -5,6 +5,7 @@
 //  휴대폰 폭: 객체 목록은 아래 시트로
 //  분류: 휠 확대, 터치 좌우 밀기로 이전/다음
 //  텍스트 구간: 선택 메뉴에서 바로 클래스 붙이기
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -30,6 +31,7 @@ import 'package:zae_labeler/src/features/label/presentation/widgets/keypoint_can
 import 'package:zae_labeler/src/features/label/presentation/widgets/polygon_canvas.dart';
 import 'package:zae_labeler/src/features/label/presentation/widgets/zoom_pan_canvas.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/bounding_box_labeling_view_model.dart';
+import 'package:zae_labeler/src/features/label/application/view_models/classification_labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/keypoint_labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/labeling_view_model.dart';
 import 'package:zae_labeler/src/features/label/application/view_models/polygon_labeling_view_model.dart';
@@ -263,7 +265,7 @@ void main() {
       expect(vm.currentIndex, 0, reason: '확대 중 한 손가락은 이동');
     });
 
-    testWidgets('터치: 미는 동안 화면이 손가락을 따라오고, 넘기면 두 화면이 옆으로 밀리며 바뀜', (tester) async {
+    testWidgets('터치: 미는 동안 화면이 손가락을 따라오고, 넘기면 원통이 돌며 옆 항목이 가운데로', (tester) async {
       final vm = await pumpMode<LabelingViewModel>(tester, LabelingMode.singleClassification, find.byType(ZoomPanCanvas), size: _phone);
       final center = tester.getCenter(find.byType(ZoomPanCanvas));
       double slide() => tester.widget<AnimatedSlide>(find.descendant(of: find.byType(ZoomPanCanvas).first, matching: find.byType(AnimatedSlide))).offset.dx;
@@ -273,11 +275,16 @@ void main() {
       await g.moveBy(const Offset(-50, 0));
       await tester.pump();
       expect(slide(), lessThan(0), reason: '손가락을 따라 왼쪽으로 움직임');
+      final startLeft = tester.getRect(find.byKey(const ValueKey('carousel-1'))).left;
       await g.up();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.byType(ZoomPanCanvas), findsNWidgets(2), reason: '전환 중에는 나가는 화면과 들어오는 화면이 함께 보임');
+      // 원통이 돌듯 다음 항목 카드가 가운데로 미끄러져 옴(옆 항목도 함께 보임)
+      final midLeft = tester.getRect(find.byKey(const ValueKey('carousel-1'))).left;
+      expect(midLeft, lessThan(startLeft));
+      expect(find.byKey(const ValueKey('carousel-0')), findsOneWidget);
       await tester.pumpAndSettle();
+      expect(tester.getRect(find.byKey(const ValueKey('carousel-1'))).left, lessThan(midLeft));
       expect(vm.currentIndex, 1);
       expect(find.byType(ZoomPanCanvas), findsOneWidget);
       expect(slide(), 0);
@@ -310,14 +317,37 @@ void main() {
       expect(vm.currentIndex, 0);
     });
 
+    testWidgets('원통형 넘김: 옆 항목 카드에 붙은 라벨이 보이고, 옆 카드를 누르면 그 항목으로', (tester) async {
+      final vm = await pumpMode<ClassificationLabelingViewModel>(tester, LabelingMode.singleClassification, find.byType(ZoomPanCanvas), size: _phone);
+      expect(find.byKey(const ValueKey('item-carousel')), findsOneWidget);
+      String caption(int i) =>
+          tester.widgetList<Text>(find.descendant(of: find.byKey(ValueKey('carousel-caption-$i')), matching: find.byType(Text))).map((t) => t.data).join(' ');
+      expect(caption(1), contains('Not labeled'));
+
+      unawaited(vm.toggleLabel('car'));
+      await tester.pumpAndSettle();
+      // 자동 다음이 켜져 있으면 이미 넘어가 있어도, 왼쪽 카드에 앞 항목 라벨이 남아 보임
+      expect(caption(0), contains('car'));
+
+      final next = vm.currentIndex + 1;
+      // 옆 카드는 화면 가장자리에 일부만 보이므로 보이는 쪽을 누름
+      final cur = tester.getRect(find.byKey(ValueKey('carousel-${vm.currentIndex}')));
+      final carousel = tester.getRect(find.byKey(const ValueKey('item-carousel')));
+      await tester.tapAt(Offset((cur.right + carousel.right) / 2, cur.center.dy));
+      await tester.pumpAndSettle();
+      expect(vm.currentIndex, next, reason: '옆 카드를 누르면 그 항목으로');
+    });
+
     testWidgets('버튼으로 넘겨도 같은 전환을 씀', (tester) async {
       final vm = await pumpMode<LabelingViewModel>(tester, LabelingMode.singleClassification, find.byType(ZoomPanCanvas));
+      final startLeft = tester.getRect(find.byKey(const ValueKey('carousel-1'))).left;
       vm.moveNext();
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 100));
-      expect(find.byType(SlideTransition), findsWidgets);
-      expect(find.byType(ZoomPanCanvas), findsNWidgets(2));
+      final midLeft = tester.getRect(find.byKey(const ValueKey('carousel-1'))).left;
+      expect(midLeft, lessThan(startLeft), reason: '버튼으로 넘겨도 원통이 돌며 바뀜');
       await tester.pumpAndSettle();
+      expect(tester.getRect(find.byKey(const ValueKey('carousel-1'))).left, lessThan(midLeft));
       expect(find.byType(ZoomPanCanvas), findsOneWidget);
     });
   });

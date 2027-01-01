@@ -30,6 +30,8 @@ import '../../widgets/save_state_indicator.dart';
 import '../../widgets/quick_menu.dart' show isTouchPlatform;
 import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/slide_switcher.dart';
+import '../../widgets/item_carousel.dart';
+import '../../widgets/label_thumbnail.dart' show LabelThumbnail;
 import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/viewers/viewer_builder.dart';
 import '../../widgets/labeling_page_parts.dart';
@@ -71,6 +73,39 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
 
   /// 항목을 넘길 때 옆으로 밀려 바뀌는 전환을 쓸지(좌우 밀기로 넘기는 분류 화면).
   bool get animatesNavigation => zoomable;
+
+  /// 원통형 가로 넘김을 쓸지(옆 항목과 그 라벨이 양옆에 보임). 분류 화면만 켭니다.
+  bool get usesCarousel => false;
+
+  /// 원통형 넘김에서 항목 [index] 카드 아래에 보일 라벨.
+  @protected
+  List<CarouselLabel> carouselLabelsAt(T vm, int index) => const [];
+
+  /// 원통형 넘김의 옆 항목 미리보기: 미리 읽어 둔 그림, 없으면 작은 썸네일, 그것도 없으면 파일 이름.
+  Widget _peek(BuildContext context, T vm, int i) {
+    final src = vm.dataManager.imageSourceAt(i);
+    final provider = src == null ? null : viewerProviderFor(src);
+    if (provider != null) {
+      return Padding(
+        padding: const EdgeInsets.all(6),
+        child: Image(image: provider, fit: BoxFit.contain, gaplessPlayback: true, errorBuilder: (_, _, _) => _peekName(context, vm, i)),
+      );
+    }
+    final info = vm.thumbnailInfoAt(i);
+    if (info != null) {
+      return Center(
+        child: LabelThumbnail(info: info, loader: vm.dataManager.thumbnails, size: 160),
+      );
+    }
+    return _peekName(context, vm, i);
+  }
+
+  Widget _peekName(BuildContext context, T vm, int i) => Center(
+    child: Padding(
+      padding: const EdgeInsets.all(12),
+      child: Text(vm.itemNameAt(i), maxLines: 3, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+    ),
+  );
 
   /// 뷰어가 그림을 그릴 때 쓰는 이미지 공급자(다음·이전 그림 미리 풀기에 같은 것을 씁니다).
   /// 그리기 화면은 원본 크기 그대로([rawImageProvider])를 씁니다.
@@ -115,8 +150,21 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         final light = Theme.of(context).brightness == Brightness.light;
         // 뷰어는 옅은 회색 바탕 위에 두어 이미지 가장자리가 드러나게 합니다.
         final incompatible = _isIncompatible(vm);
+        final carousel = usesCarousel && !incompatible && vm.totalCount > 1;
         final inner = incompatible
             ? LabelingIncompatibleItem(vm: vm)
+            : carousel
+            ? ItemCarousel(
+                key: const ValueKey('item-carousel'),
+                index: vm.currentIndex,
+                count: vm.totalCount,
+                compact: compact,
+                center: RepaintBoundary(child: buildViewer(context, vm)),
+                peekBuilder: (c, i) => _peek(c, vm, i),
+                labelsAt: (i) => carouselLabelsAt(vm, i),
+                emptyLabel: AppLocalizations.of(context)!.status_incomplete,
+                onTapItem: vm.jumpTo,
+              )
             : animatesNavigation
             // 그림·그리기 층은 따로 그립니다(저장 표시·패널이 바뀌어도 다시 그리지 않게).
             ? SlideSwitcher(
@@ -132,7 +180,8 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
           child: Stack(
             children: [
               // 좁은 화면: 흰 카드 없이 작업 공간 바탕에 바로 놓아 이미지 위아래 빈 곳이 큰 흰 상자로 보이지 않게 합니다.
-              if (compact && !incompatible && vm.currentData.fileType == FileType.image)
+              // 원통형 넘김은 카드마다 테두리를 그리므로 그대로 깝니다.
+              if (carousel || (compact && !incompatible && vm.currentData.fileType == FileType.image))
                 Positioned.fill(child: inner)
               else
                 Positioned.fill(

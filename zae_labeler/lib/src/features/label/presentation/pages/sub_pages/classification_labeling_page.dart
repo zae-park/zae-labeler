@@ -1,8 +1,11 @@
 // lib/src/features/label/presentation/pages/sub_pages/classification_labeling_page.dart
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../application/view_models/classification_labeling_view_model.dart';
 import '../../widgets/classification_label_selector.dart';
+import '../../widgets/item_carousel.dart' show CarouselLabel;
 import 'base_labeling_page.dart';
 
 class ClassificationLabelingPage extends BaseLabelingPage<ClassificationLabelingViewModel> {
@@ -11,6 +14,22 @@ class ClassificationLabelingPage extends BaseLabelingPage<ClassificationLabeling
   /// 자동 다음은 단일 분류에서만 의미가 있습니다(다중 분류는 여러 개를 고르므로).
   @override
   bool get supportsAutoAdvance => !viewModel.isMultiLabel;
+
+  /// 옆 항목과 그 라벨이 양옆에 보이는 원통형 넘김.
+  @override
+  bool get usesCarousel => true;
+
+  @override
+  List<CarouselLabel> carouselLabelsAt(ClassificationLabelingViewModel vm, int index) {
+    final v = vm.labelOf(vm.itemIdAt(index)).label;
+    final names = switch (v) {
+      final String s when s.isNotEmpty => [s],
+      final Iterable<Object?> it => [for (final e in it) '$e'],
+      _ => const <String>[],
+    };
+    final classes = vm.project.classes;
+    return [for (final n in names) (name: n, color: classColorFor(math.max(0, classes.indexOf(n))))];
+  }
 
   @override
   Widget buildModeSpecificUI(BuildContext context, ClassificationLabelingViewModel vm, {required bool wide}) {
