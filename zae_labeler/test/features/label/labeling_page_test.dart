@@ -95,14 +95,35 @@ void main() {
     expect(find.byType(LabelButton), findsNWidgets(2));
   });
 
-  testWidgets('상태 줄의 번호를 누르면 그 항목으로 이동', (tester) async {
+  testWidgets('필름 띠의 칸을 누르면 그 항목으로 이동(분류는 번호 칸 대신 필름 띠)', (tester) async {
     final project = _project();
     await pumpPage(tester, project);
 
-    await tester.tap(find.byKey(const ValueKey('strip-2')));
+    expect(find.byKey(const Key('film-strip')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('film-2')));
     await tester.pumpAndSettle();
     expect(vmOf(project).currentIndex, 2);
     expect(find.textContaining('3 / 4, f2.json'), findsOneWidget);
+  });
+
+  testWidgets('필름 띠: 고른 라벨이 칸 아래에 보이고(넓은 화면은 이름), 좁은 화면은 그림과 클래스 버튼 사이에 색 막대로', (tester) async {
+    final project = _project();
+    await pumpPage(tester, project, prefs: const {'labeling_auto_advance': false});
+    String under(int i) =>
+        tester.widgetList<Text>(find.descendant(of: find.byKey(ValueKey('film-label-$i')), matching: find.byType(Text))).map((t) => t.data).join(' ');
+    expect(under(0), isEmpty);
+    await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+    await tester.pumpAndSettle();
+    expect(under(0), 'dog');
+
+    // 좁은 화면: 이름 대신 색 막대, 번호 칸은 없음
+    await pumpPage(tester, project, size: const Size(390, 844), prefs: const {'labeling_auto_advance': false});
+    expect(find.byKey(const Key('film-strip')), findsOneWidget);
+    expect(find.byKey(const ValueKey('film-bar-0')), findsOneWidget);
+    final bar = find.descendant(of: find.byKey(const ValueKey('film-bar-0')), matching: find.byType(ColoredBox));
+    expect(bar, findsOneWidget, reason: '라벨 단 항목은 클래스 색 막대');
+    expect(tester.getSize(bar).height, greaterThan(0));
+    expect(find.byKey(const ValueKey('film-label-0')), findsNothing);
   });
 
   testWidgets('자동 다음(기본 켜짐): 숫자 키로 고르면 다음 항목으로, N은 다음 미완료로', (tester) async {
@@ -263,7 +284,7 @@ void main() {
       final project = await seed();
       await pumpPage(tester, project, prefs: const {'labeling_auto_advance': false});
       await container.read(projectListProvider.future);
-      await tester.tap(find.byKey(const ValueKey('strip-1')));
+      await tester.tap(find.byKey(const ValueKey('film-1')));
       await tester.pumpAndSettle();
 
       await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
