@@ -1204,7 +1204,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String ai_scopeAll(int count) {
-    return '승인되지 않은 모든 항목 ($count개) — 기존 라벨을 바꿉니다';
+    return '사람 라벨까지 승인 안 된 모든 항목 ($count개)';
   }
 
   @override
@@ -5073,4 +5073,43 @@ class AppLocalizationsKo extends AppLocalizations {
   String ai_examplesThreshold(int count) {
     return '사람이 라벨을 붙인 항목 $count개에 모델을 먼저 돌려서, 클래스마다 상자를 남길 기준 점수를 맞춥니다.';
   }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return '확인 안 한 AI 초벌 다시 하기 ($count개)';
+  }
+
+  @override
+  String get ai_scopeAllHint => '사람이 붙이거나 고친 라벨도 AI 답으로 바꿉니다.';
+
+  @override
+  String get ai_overwriteTitle => '사람 라벨을 바꿀까요?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '사람이 붙이거나 고친 라벨 $count개가 AI 답으로 바뀝니다. 끝난 뒤 되돌릴 수 있습니다.';
+  }
+
+  @override
+  String get ai_overwriteConfirm => '바꾸기';
+
+  @override
+  String get ai_undo => '이번 AI 초벌 되돌리기';
+
+  @override
+  String ai_undone(int count) {
+    return '$count개를 AI 초벌 전으로 되돌렸습니다.';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count개는 그 뒤에 사람이 고치거나 확인해서 그대로 두었습니다.';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      '맞으면 그대로 두고, 틀리면 고치세요. 제출하면 검수자가 확인합니다.';
+
+  @override
+  String get labeling_aiNext => '다음';
 }

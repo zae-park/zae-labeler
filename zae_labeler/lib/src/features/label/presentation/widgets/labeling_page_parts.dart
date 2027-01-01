@@ -233,7 +233,10 @@ Color aiDraftColor(BuildContext context) => Theme.of(context).colorScheme.tertia
 class LabelingAiDraftCard extends ConsumerWidget {
   final LabelingViewModel vm;
   final VoidCallback onConfirm;
-  const LabelingAiDraftCard({super.key, required this.vm, required this.onConfirm});
+
+  /// 확인 권한이 있는지. 없으면(공동 작업의 작업자) 확인 대신 "다음"과 제출 안내를 보입니다.
+  final bool canConfirm;
+  const LabelingAiDraftCard({super.key, required this.vm, required this.onConfirm, this.canConfirm = true});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -276,15 +279,27 @@ class LabelingAiDraftCard extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 4),
-          Text(l.labeling_aiDraftBody, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onTertiaryContainer)),
-          const SizedBox(height: 8),
-          FilledButton.icon(
-            key: const Key('ai-confirm'),
-            style: FilledButton.styleFrom(backgroundColor: scheme.tertiary, foregroundColor: scheme.onTertiary, visualDensity: VisualDensity.compact),
-            onPressed: onConfirm,
-            icon: const Icon(LucideIcons.check, size: 18),
-            label: Text(isTouchPlatform(context) ? l.labeling_aiConfirmNext : '${l.labeling_aiConfirmNext} (A)'),
+          Text(
+            canConfirm ? l.labeling_aiDraftBody : l.labeling_aiDraftBodyWorker,
+            style: theme.textTheme.bodySmall?.copyWith(color: scheme.onTertiaryContainer),
           ),
+          const SizedBox(height: 8),
+          if (!canConfirm)
+            OutlinedButton.icon(
+              key: const Key('ai-next'),
+              style: OutlinedButton.styleFrom(foregroundColor: scheme.onTertiaryContainer, visualDensity: VisualDensity.compact),
+              onPressed: onConfirm,
+              icon: const Icon(LucideIcons.arrowRight, size: 18),
+              label: Text(isTouchPlatform(context) ? l.labeling_aiNext : '${l.labeling_aiNext} (A)'),
+            )
+          else
+            FilledButton.icon(
+              key: const Key('ai-confirm'),
+              style: FilledButton.styleFrom(backgroundColor: scheme.tertiary, foregroundColor: scheme.onTertiary, visualDensity: VisualDensity.compact),
+              onPressed: onConfirm,
+              icon: const Icon(LucideIcons.check, size: 18),
+              label: Text(isTouchPlatform(context) ? l.labeling_aiConfirmNext : '${l.labeling_aiConfirmNext} (A)'),
+            ),
         ],
       ),
     );

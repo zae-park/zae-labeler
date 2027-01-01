@@ -12,6 +12,7 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/autolabel/application/auto_label_runner.dart';
+import 'package:zae_labeler/src/features/autolabel/application/auto_label_undo.dart';
 import 'package:zae_labeler/src/features/autolabel/data/claude_labeler.dart';
 import 'package:zae_labeler/src/infra/repositories/label_repository.dart';
 import 'package:zae_labeler/src/features/label/application/label_use_cases.dart';
@@ -209,6 +210,44 @@ void main() {
       expect(marks, {'d1': const ReviewMark(ReviewStatus.aiSuggested, 'Claude Opus 5.5')});
       expect((await labels.loadAll('p')).map((m) => (m as SingleClassificationLabelModel).label), ['dog']);
       expect(progress.last, 2);
+    });
+
+    test('되돌리기: 이전 라벨과 검수 표시로 돌리되, 그 뒤에 사람이 고치거나 확인한 항목은 그대로', () async {
+      await labels.save(
+        projectId: 'p',
+        dataId: 'd1',
+        model: SingleClassificationLabelModel(dataId: 'd1', label: 'cat', labeledAt: DateTime(2026)),
+      );
+      var project = _project(LabelingMode.singleClassification);
+      final marks = <String, ReviewMark?>{};
+      final runner = AutoLabelRunner(
+        project: project,
+        loadFiles: (id) async => [AutoLabelFile.text(name: id, text: id)],
+        ask: (_) async => {'class': 'dog'},
+        labels: labels,
+        markReview: (_, m) async => marks.addAll(m),
+        source: 'AI',
+      );
+      await runner.run(['d0', 'd1', 'd2']);
+      expect(runner.record.changes.keys, unorderedEquals(['d0', 'd1', 'd2']));
+      expect((runner.record.changes['d1']!.before as SingleClassificationLabelModel).label, 'cat');
+      expect(runner.record.changes['d0']!.before, isNull);
+
+      // d2는 사람이 확인함
+      project = project.copyWith(
+        review: ProjectReview.empty
+            .set('d0', const ReviewMark(ReviewStatus.aiSuggested, 'AI'))
+            .set('d1', const ReviewMark(ReviewStatus.aiSuggested, 'AI'))
+            .set('d2', const ReviewMark.approved('x')),
+      );
+      marks.clear();
+      final r = await undoAutoLabelRun(project, runner.record, labels: labels, markReview: (_, m) async => marks.addAll(m));
+      expect((r.restored, r.kept), (2, 1));
+      expect(marks, {'d0': null, 'd1': null});
+      final now = await labels.loadMap('p');
+      expect((now['d1'] as SingleClassificationLabelModel).label, 'cat', reason: '사람 라벨로 돌아감');
+      expect(now['d0']?.isLabeled ?? false, isFalse, reason: '라벨이 없던 항목은 비움');
+      expect((now['d2'] as SingleClassificationLabelModel).label, 'dog', reason: '확인한 항목은 그대로');
     });
 
     test('키 오류가 나면 남은 항목을 묻지 않고 멈춘다(첫 항목은 혼자 보냄)', () async {

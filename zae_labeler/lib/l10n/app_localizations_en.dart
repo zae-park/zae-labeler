@@ -1259,7 +1259,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ai_scopeAll(int count) {
-    return 'All items not yet approved ($count) — replaces their labels';
+    return 'Everything not approved, including human labels ($count)';
   }
 
   @override
@@ -5284,4 +5284,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String ai_examplesThreshold(int count) {
     return 'Runs the model on $count items people labeled and sets, for each class, how confident it must be before a box is kept.';
   }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return 'Redo unchecked AI drafts ($count)';
+  }
+
+  @override
+  String get ai_scopeAllHint => 'Replaces labels people made or fixed.';
+
+  @override
+  String get ai_overwriteTitle => 'Replace human labels?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '$count labels that people made or fixed will be replaced with AI answers. You can undo this run afterwards.';
+  }
+
+  @override
+  String get ai_overwriteConfirm => 'Replace';
+
+  @override
+  String get ai_undo => 'Undo this AI run';
+
+  @override
+  String ai_undone(int count) {
+    return 'Restored $count items to how they were before the AI run.';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count were left as they are because someone changed or approved them since.';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      'If it is right, leave it; if not, fix it. A reviewer approves it after you submit.';
+
+  @override
+  String get labeling_aiNext => 'Next';
 }

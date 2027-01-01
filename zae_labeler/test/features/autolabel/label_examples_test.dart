@@ -23,6 +23,8 @@ import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/autolabel/application/example_check.dart';
+import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/features/autolabel/application/auto_label_undo.dart';
 import 'package:zae_labeler/src/features/autolabel/application/local_models_provider.dart';
 import 'package:zae_labeler/src/features/autolabel/data/claude_labeler.dart';
 import 'package:zae_labeler/src/features/autolabel/domain/label_examples.dart';
@@ -367,7 +369,7 @@ void main() {
 
     expect(find.byKey(const ValueKey('auto-label-examples')), findsOneWidget);
     expect(find.textContaining('Sends 4 labels people made'), findsOneWidget);
-    expect(find.textContaining('All items not yet approved (4)'), findsOneWidget, reason: '예시 4개는 다시 라벨링하지 않음');
+    expect(find.textContaining('Everything not approved, including human labels (4)'), findsOneWidget, reason: '예시 4개는 다시 라벨링하지 않음');
 
     await tester.tap(find.byKey(const ValueKey('auto-label-check')));
     await tester.pumpAndSettle();
@@ -378,7 +380,88 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('auto-label-examples-switch')));
     await tester.pumpAndSettle();
-    expect(find.textContaining('All items not yet approved (8)'), findsOneWidget);
+    expect(find.textContaining('Everything not approved, including human labels (8)'), findsOneWidget);
     expect(find.byKey(const ValueKey('auto-label-check-result')), findsNothing, reason: '설정이 바뀌면 지난 결과는 지움');
+  });
+
+  testWidgets('대화상자: 범위 셋(라벨 없음, 확인 안 한 AI 초벌, 사람 라벨까지), 덮어쓰기는 한 번 더 묻고, 끝나면 되돌리기', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'flutter.autolabel_api_key': 'sk-test'});
+    final sp = await SharedPreferences.getInstance();
+    final p = _project(
+      LabelingMode.singleClassification,
+      marks: {'d1': const ReviewMark(ReviewStatus.aiSuggested, 'AI'), 'd2': const ReviewMark(ReviewStatus.aiSuggested, 'AI', true)},
+    );
+    final storage = InMemoryStorageHelper()
+      ..projects = [p]
+      ..seed('p', [_cls('d0', 'cat'), _cls('d1', 'dog'), _cls('d2', 'dog')]);
+    final client = MockClient(
+      (_) async => http.Response(
+        jsonEncode({
+          'stop_reason': 'end_turn',
+          'content': [
+            {
+              'type': 'text',
+              'text': jsonEncode({'class': 'dog'}),
+            },
+          ],
+        }),
+        200,
+      ),
+    );
+    final container = ProviderContainer(
+      overrides: [
+        storageHelperProvider.overrideWithValue(storage),
+        localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
+        sharedPreferencesProvider.overrideWithValue(sp),
+        autoLabelHttpClientProvider.overrideWithValue(client),
+        autoLabelFileLoaderProvider.overrideWithValue((project, id) async => [_img(id)]),
+      ],
+    );
+    addTearDown(container.dispose);
+    await container.read(projectListProvider.future);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(body: AutoLabelDialog(project: p)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    // 예시를 끄면 사람 라벨(d0, 고친 초벌 d2)도 대상 후보가 됨
+    await tester.tap(find.byKey(const ValueKey('auto-label-examples-switch')));
+    await tester.pumpAndSettle();
+    expect(find.text('Unlabeled items (5)'), findsOneWidget);
+    expect(find.text('Redo unchecked AI drafts (1)'), findsOneWidget, reason: '사람이 고친 초벌은 빠짐');
+    expect(find.text('Everything not approved, including human labels (8)'), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('auto-label-scope-all')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('auto-label-start')));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('2 labels that people made or fixed'), findsOneWidget, reason: '덮어쓰기 전에 사람 라벨 수를 알림');
+    await tester.tap(find.text('Cancel').last);
+    await tester.pumpAndSettle();
+    expect(storage.stored('p', 'd0')?.label, 'cat', reason: '취소하면 아무것도 안 함');
+
+    await tester.tap(find.byKey(const ValueKey('auto-label-start')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('auto-label-overwrite-ok')));
+    await tester.pumpAndSettle();
+    expect(storage.stored('p', 'd0')?.label, 'dog');
+    expect(container.read(lastAutoLabelRunProvider).containsKey('p'), isTrue, reason: '검수 화면에서도 되돌릴 수 있게 기억');
+
+    await tester.tap(find.byKey(const ValueKey('auto-label-undo')));
+    await tester.pumpAndSettle();
+    expect(find.text('Restored 8 items to how they were before the AI run.'), findsOneWidget);
+    expect(storage.stored('p', 'd0')?.label, 'cat');
+    expect(container.read(projectListProvider).value!.single.review['d2'], const ReviewMark(ReviewStatus.aiSuggested, 'AI', true), reason: '검수 표시도 전으로');
+    expect(container.read(lastAutoLabelRunProvider).containsKey('p'), isFalse);
   });
 }

@@ -362,7 +362,7 @@
     "ai_modelHint": "Opus es el más preciso; Haiku, el más barato.",
     "ai_forgetKey": "Olvidar clave",
     "ai_scopeUnlabeled": "Elementos sin etiqueta ({count})",
-    "ai_scopeAll": "Todos los elementos sin aprobar ({count}): reemplaza sus etiquetas",
+    "ai_scopeAll": "Todo lo no aprobado, incluidas las etiquetas humanas ({count})",
     "ai_limit": "Cuántos",
     "ai_limitAll": "Todos",
     "ai_start": "Empezar",
@@ -1444,5 +1444,15 @@
     "ai_checkRunning": "Comparando con etiquetas humanas",
     "ai_checkResult": "Coincidió con {agreed} de {total} etiquetas humanas.",
     "ai_checkFailed": "{count} no se pudieron comprobar.",
-    "ai_examplesThreshold": "Ejecuta el modelo en {count} elementos etiquetados por personas y ajusta, para cada clase, la puntuación mínima para conservar una caja."
+    "ai_examplesThreshold": "Ejecuta el modelo en {count} elementos etiquetados por personas y ajusta, para cada clase, la puntuación mínima para conservar una caja.",
+    "ai_scopeAiDrafts": "Rehacer borradores de IA sin revisar ({count})",
+    "ai_scopeAllHint": "Reemplaza las etiquetas que las personas hicieron o corrigieron.",
+    "ai_overwriteTitle": "¿Reemplazar etiquetas humanas?",
+    "ai_overwriteBody": "{count} etiquetas hechas o corregidas por personas se reemplazarán por respuestas de la IA. Después podrás deshacer esta ejecución.",
+    "ai_overwriteConfirm": "Reemplazar",
+    "ai_undo": "Deshacer esta ejecución de IA",
+    "ai_undone": "Se restauraron {count} elementos a como estaban antes de la IA.",
+    "ai_undoKept": "{count} se dejaron como están porque alguien los cambió o aprobó después.",
+    "labeling_aiDraftBodyWorker": "Si es correcto, déjalo; si no, corrígelo. Un revisor lo aprueba cuando lo envíes.",
+    "labeling_aiNext": "Siguiente"
 }

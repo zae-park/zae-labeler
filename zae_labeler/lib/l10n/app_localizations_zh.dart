@@ -1200,7 +1200,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ai_scopeAll(int count) {
-    return '所有未确认的项（$count）— 将替换其标注';
+    return '包括人工标签在内的所有未确认项 ($count 项)';
   }
 
   @override
@@ -4995,4 +4995,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String ai_examplesThreshold(int count) {
     return '先在人工标注的 $count 项上运行模型，为每个类别调整保留框所需的分数阈值。';
   }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return '重做未确认的 AI 初稿 ($count 项)';
+  }
+
+  @override
+  String get ai_scopeAllHint => '人工标注或修改过的标签也会被 AI 的答案替换。';
+
+  @override
+  String get ai_overwriteTitle => '要替换人工标签吗？';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '人工标注或修改过的 $count 条标签将被 AI 的答案替换。完成后可以撤销。';
+  }
+
+  @override
+  String get ai_overwriteConfirm => '替换';
+
+  @override
+  String get ai_undo => '撤销本次 AI 初稿';
+
+  @override
+  String ai_undone(int count) {
+    return '已将 $count 项恢复到 AI 初稿之前。';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '有 $count 项之后被人修改或确认过，因此保持不变。';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker => '正确就保留，不对就修改。提交后由审核者确认。';
+
+  @override
+  String get labeling_aiNext => '下一个';
 }

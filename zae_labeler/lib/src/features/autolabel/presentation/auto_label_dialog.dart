@@ -17,6 +17,7 @@ import '../application/auto_label_provider.dart';
 import '../application/ai_usage_provider.dart';
 import '../application/local_models_provider.dart';
 import '../application/example_check.dart';
+import '../application/auto_label_undo.dart';
 import '../domain/label_examples.dart';
 import '../domain/open_models.dart';
 
@@ -59,7 +60,29 @@ class AutoLabelDialog extends ConsumerStatefulWidget {
   ConsumerState<AutoLabelDialog> createState() => _AutoLabelDialogState();
 }
 
-enum _Scope { unlabeled, notApproved }
+/// 라벨 없는 항목 / 확인 안 한 AI 초벌 다시 / 사람 라벨까지 모두(확인 후 덮어씀)
+enum _Scope { unlabeled, aiDrafts, overwrite }
+
+/// 마지막 AI 초벌을 되돌립니다(지금 검수 표시를 기준으로). 기록이 없으면 null.
+Future<AutoLabelUndoResult?> undoLastAutoLabelRun(WidgetRef ref, String projectId) async {
+  final record = ref.read(lastAutoLabelRunProvider)[projectId];
+  final project = ref.read(projectListProvider).value?.where((p) => p.id == projectId).firstOrNull;
+  if (record == null || project == null) return null;
+  final result = await undoAutoLabelRun(
+    project,
+    record,
+    labels: ref.read(labelUseCasesProvider),
+    markReview: ref.read(projectListProvider.notifier).setReviewMarks,
+  );
+  ref.read(lastAutoLabelRunProvider.notifier).forget(projectId);
+  ref.invalidate(reviewLabelsProvider(projectId));
+  ref.invalidate(projectSummaryProvider(projectId));
+  return result;
+}
+
+/// 되돌린 결과 문구
+String autoLabelUndoMessage(BuildContext context, AutoLabelUndoResult r) =>
+    [context.l10n.ai_undone(r.restored), if (r.kept > 0) context.l10n.ai_undoKept(r.kept)].join(' ');
 
 class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   late final TextEditingController _key;
@@ -82,6 +105,8 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   ExampleCheckResult? _check;
 
   AutoLabelRunner? _runner;
+  AutoLabelUndoResult? _undone;
+  bool _undoing = false;
   AutoLabelProgress? _progress;
   bool _finished = false;
 
@@ -108,6 +133,8 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           if (heldIds.contains(m.dataId)) m,
       ];
     });
+    // 라벨 없는 항목이 없으면 다음으로 안전한 범위를 먼저 고릅니다(덮어쓰기는 직접 골라야 함).
+    if (_targets(_Scope.unlabeled).isEmpty && _targets(_Scope.aiDrafts).isNotEmpty) setState(() => _scope = _Scope.aiDrafts);
   }
 
   /// 이 실행 방식이 예시를 쓸 수 있는지: Claude는 지원하는 모든 종류, 기기 안 모델은 분류(CLIP)만.
@@ -197,13 +224,66 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   /// 예시로 쓰는 항목은 AI가 다시 라벨링하지 않습니다(자기 답을 베끼게 되므로).
   List<String> _targets(_Scope scope) {
     final examples = _examplesActive ? {for (final e in _examples) e.itemId} : const <String>{};
+    bool inScope(ReviewItem i) {
+      final mark = widget.project.review[i.id];
+      if (mark?.status == ReviewStatus.approved || examples.contains(i.id)) return false;
+      return switch (scope) {
+        _Scope.unlabeled => i.status == LabelStatus.incomplete,
+        _Scope.aiDrafts => _isUncheckedDraft(mark),
+        _Scope.overwrite => true,
+      };
+    }
+
     return [
       for (final i in _items ?? const <ReviewItem>[])
-        if (widget.project.review[i.id]?.status != ReviewStatus.approved &&
-            !examples.contains(i.id) &&
-            (scope == _Scope.notApproved || i.status == LabelStatus.incomplete))
-          i.id,
+        if (inScope(i)) i.id,
     ];
+  }
+
+  static bool _isUncheckedDraft(ReviewMark? m) => m?.status == ReviewStatus.aiSuggested && !m!.edited;
+
+  /// [ids] 가운데 사람이 붙이거나 고친 라벨(덮어쓰면 사람 작업이 바뀌는 항목) 수
+  int _humanCount(List<String> ids) {
+    final status = {for (final i in _items ?? const <ReviewItem>[]) i.id: i.status};
+    return ids.where((id) => status[id] != LabelStatus.incomplete && !_isUncheckedDraft(widget.project.review[id])).length;
+  }
+
+  /// 사람 라벨을 덮어쓰는 범위면 한 번 더 묻습니다.
+  Future<void> _onStart() async {
+    if (_scope == _Scope.overwrite) {
+      final all = _targets(_scope);
+      final n = _humanCount(_limit == null ? all : all.take(_limit!).toList());
+      if (n > 0) {
+        final l = context.l10n;
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (c) => AlertDialog(
+            title: Text(l.ai_overwriteTitle),
+            content: Text(l.ai_overwriteBody(n)),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
+              FilledButton(key: const ValueKey('auto-label-overwrite-ok'), onPressed: () => Navigator.pop(c, true), child: Text(l.ai_overwriteConfirm)),
+            ],
+          ),
+        );
+        if (ok != true || !mounted) return;
+      }
+    }
+    await _start();
+  }
+
+  /// 끝난 실행을 기억합니다(이 대화상자와 검수 화면에서 되돌릴 수 있게).
+  void _remember(AutoLabelRunner runner) => ref.read(lastAutoLabelRunProvider.notifier).remember(runner.record);
+
+  Future<void> _undo() async {
+    setState(() => _undoing = true);
+    final r = await undoLastAutoLabelRun(ref, widget.project.id);
+    if (mounted) {
+      setState(() {
+        _undoing = false;
+        _undone = r;
+      });
+    }
   }
 
   Future<void> _start() async {
@@ -238,6 +318,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
         if (mounted) setState(() => _progress = p);
       },
     );
+    _remember(runner);
     if (result.saved > 0) {
       if (mounted) await ref.read(aiUsageProvider.notifier).record(AiUsageNotifier.claude, projectName: project.name, saved: result.saved);
       ref.invalidate(reviewLabelsProvider(project.id));
@@ -287,6 +368,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
         if (mounted) setState(() => _progress = p);
       },
     );
+    _remember(runner);
     if (result.saved > 0) {
       if (mounted) await ref.read(aiUsageProvider.notifier).record(m.id, projectName: project.name, saved: result.saved);
       ref.invalidate(reviewLabelsProvider(project.id));
@@ -321,7 +403,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           FilledButton(
             key: const ValueKey('auto-label-start'),
             onPressed: !_busy && !_checking && _items != null && (widget.localModel != null || _key.text.trim().isNotEmpty) && _targets(_scope).isNotEmpty
-                ? _start
+                ? _onStart
                 : null,
             child: Text(context.l10n.ai_start),
           ),
@@ -334,7 +416,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     final theme = Theme.of(context);
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
     final hasSavedKey = ref.watch(autoLabelSettingsProvider).hasKey;
-    final unlabeled = _targets(_Scope.unlabeled).length, notApproved = _targets(_Scope.notApproved).length;
+    final unlabeled = _targets(_Scope.unlabeled).length, drafts = _targets(_Scope.aiDrafts).length, notApproved = _targets(_Scope.overwrite).length;
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -399,8 +481,27 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
             onChanged: (v) => setState(() => _scope = v ?? _scope),
             child: Column(
               children: [
-                RadioListTile(contentPadding: EdgeInsets.zero, value: _Scope.unlabeled, enabled: unlabeled > 0, title: Text(l.ai_scopeUnlabeled(unlabeled))),
-                RadioListTile(contentPadding: EdgeInsets.zero, value: _Scope.notApproved, title: Text(l.ai_scopeAll(notApproved))),
+                RadioListTile(
+                  key: const ValueKey('auto-label-scope-unlabeled'),
+                  contentPadding: EdgeInsets.zero,
+                  value: _Scope.unlabeled,
+                  enabled: unlabeled > 0,
+                  title: Text(l.ai_scopeUnlabeled(unlabeled)),
+                ),
+                RadioListTile(
+                  key: const ValueKey('auto-label-scope-drafts'),
+                  contentPadding: EdgeInsets.zero,
+                  value: _Scope.aiDrafts,
+                  enabled: drafts > 0,
+                  title: Text(l.ai_scopeAiDrafts(drafts)),
+                ),
+                RadioListTile(
+                  key: const ValueKey('auto-label-scope-all'),
+                  contentPadding: EdgeInsets.zero,
+                  value: _Scope.overwrite,
+                  title: Text(l.ai_scopeAll(notApproved)),
+                  subtitle: Text(l.ai_scopeAllHint, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                ),
               ],
             ),
           ),
@@ -528,7 +629,21 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           ),
         ],
         if (p.stopError case final e?) ...[const SizedBox(height: 8), Text(l.ai_stopped(e), style: TextStyle(color: theme.colorScheme.error))],
-        if (_finished && p.saved > 0) ...[const SizedBox(height: 8), Text(l.ai_finished(p.saved))],
+        if (_finished && p.saved > 0 && _undone == null) ...[
+          const SizedBox(height: 8),
+          Text(l.ai_finished(p.saved)),
+          const SizedBox(height: 4),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              key: const ValueKey('auto-label-undo'),
+              icon: _undoing ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.undo2, size: 18),
+              label: Text(l.ai_undo),
+              onPressed: _undoing ? null : _undo,
+            ),
+          ),
+        ],
+        if (_undone case final u?) ...[const SizedBox(height: 8), Text(autoLabelUndoMessage(context, u), key: const ValueKey('auto-label-undone'))],
       ],
     );
   }
