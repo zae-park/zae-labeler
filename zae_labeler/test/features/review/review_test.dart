@@ -330,7 +330,7 @@ void main() {
       expect(find.text('Review & stats'), findsOneWidget);
       expect(find.text('img_0.png'), findsOneWidget);
       expect(find.textContaining('car ×2', findRichText: true), findsOneWidget);
-      expect(find.text('1 item · 2 boxes'), findsOneWidget);
+      expect(find.text('1 item, 2 boxes'), findsOneWidget);
       expect(find.text('No label'), findsOneWidget);
 
       // img_1을 바로 수정 필요로(메모 창 없이) → 알림의 "메모 달기"로 메모는 나중에
@@ -519,7 +519,7 @@ void main() {
       try {
         await pump(tester, const ReviewPage(projectId: 'p'));
         expect(find.byKey(const Key('review-input-hint')), findsOneWidget);
-        expect(find.text('↑↓ / J K: move · Enter: open · A: approve · F: needs fix'), findsOneWidget);
+        expect(find.text('↑↓ / J K: move, Enter: open, A: approve, F: needs fix'), findsOneWidget);
         ListTile tileOf(String name) => tester.widget<ListTile>(find.ancestor(of: find.text(name), matching: find.byType(ListTile)));
 
         await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);

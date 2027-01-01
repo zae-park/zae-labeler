@@ -67,7 +67,7 @@ class FeatureRequestList extends ConsumerWidget {
                             if (r.projectName.isNotEmpty) r.projectName,
                             if (r.requestedAt != null) loc.formatShortDate(r.requestedAt!),
                             if (r.note.isNotEmpty) '"${r.note}"',
-                          ].join(' · '),
+                          ].join(', '),
                         ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,

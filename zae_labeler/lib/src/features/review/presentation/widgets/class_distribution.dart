@@ -87,6 +87,6 @@ class ClassDistribution extends StatelessWidget {
       LabelCountUnit.cell => l.review_cellsCount(c.instances),
       LabelCountUnit.item => items,
     };
-    return '$items · $n';
+    return '$items, $n';
   }
 }

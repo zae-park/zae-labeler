@@ -259,7 +259,7 @@ void main() {
       await tester.runAsync(() => container.read(labelDisputesProvider.notifier).setProject('p', {'d0': dispute('d0'), 'd3': dispute('d3')}));
       await settle(tester);
       expect(find.byKey(const Key('dispute-banner')), findsOneWidget);
-      expect(find.text('Labeled differently by Another member · awaiting review'), findsOneWidget);
+      expect(find.text('Labeled differently by Another member, awaiting review'), findsOneWidget);
 
       // 확정 권한이 없으면 후보만 봅니다.
       await tester.tap(find.byKey(const Key('dispute-open-dialog')));
@@ -329,7 +329,7 @@ void main() {
       await tester.pump();
       expect(find.byKey(const ValueKey('item-row-7')), findsOneWidget);
       expect(find.text('1 of 40'), findsOneWidget);
-      expect(find.text('img_7.png · Note: Blurry edge'), findsOneWidget);
+      expect(find.text('img_7.png, Note: Blurry edge'), findsOneWidget);
     });
 
     testWidgets('휴대폰: 가운데 진행률을 누르면 항목 찾기 시트가 열린다', (tester) async {

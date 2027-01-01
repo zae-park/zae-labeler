@@ -112,7 +112,7 @@ class _SegQuickMenu extends StatelessWidget {
                 ),
                 if (vm.tool == SegTool.brush) ...[
                   const SizedBox(height: 8),
-                  Text('${l.segmentation_brushSize} · ${vm.brushSize}', style: theme.textTheme.labelMedium),
+                  Text('${l.segmentation_brushSize}, ${vm.brushSize}', style: theme.textTheme.labelMedium),
                   Slider(
                     key: const Key('quick-brush'),
                     value: vm.brushSize.toDouble(),
@@ -124,7 +124,7 @@ class _SegQuickMenu extends StatelessWidget {
                 ],
                 if (vm.tool == SegTool.fill && vm.gridImage != null && vm.fillByColor) ...[
                   const SizedBox(height: 8),
-                  Text('${l.segmentation_tolerance} · ${(vm.tolerance * 100).round()}%', style: theme.textTheme.labelMedium),
+                  Text('${l.segmentation_tolerance}, ${(vm.tolerance * 100).round()}%', style: theme.textTheme.labelMedium),
                   Slider(value: vm.tolerance, min: 0, max: 0.6, onChanged: vm.setTolerance),
                 ],
                 Row(

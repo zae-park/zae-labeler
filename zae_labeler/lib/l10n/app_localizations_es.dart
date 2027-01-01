@@ -274,7 +274,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return 'Elemento $position · $name';
+    return 'Elemento $position, $name';
   }
 
   @override
@@ -446,7 +446,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      'Crea un proyecto para empezar a etiquetar o importa un archivo de proyecto.';
+      'Un proyecto reúne las imágenes o textos que quieres etiquetar y los nombres que les pondrás. ¿Eres nuevo? Prueba primero el ejemplo.';
 
   @override
   String projectTile_dataCount(int count) {
@@ -542,7 +542,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get configPage_classHint =>
-      'Escribe una clase y pulsa Enter. Pega una lista separada por comas para añadir varias a la vez.';
+      'Las clases son los nombres que pondrás a cada elemento (p. ej., gato, perro). Escribe una y pulsa Enter, o pega una lista separada por comas.';
 
   @override
   String get configPage_classOrderHint =>
@@ -886,7 +886,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      'Arrastra para dibujar · Toca para seleccionar (toca otra vez si se solapan) · Arrastra asas o bordes para cambiar el tamaño, el interior para mover';
+      'Arrastra para dibujar, Toca para seleccionar (toca otra vez si se solapan), Arrastra asas o bordes para cambiar el tamaño, el interior para mover';
 
   @override
   String get bbox_noBoxes =>
@@ -1287,7 +1287,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$done de $total · $saved guardados';
+    return '$done de $total, $saved guardados';
   }
 
   @override
@@ -1345,7 +1345,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'Haz clic para añadir puntos · clic en el primer punto o Enter para cerrar · clic en una forma para seleccionarla · arrastra un punto para moverlo';
+      'Haz clic para añadir puntos, clic en el primer punto o Enter para cerrar, clic en una forma para seleccionarla, arrastra un punto para moverlo';
 
   @override
   String get polygon_noPolygons =>
@@ -1378,7 +1378,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get keypoint_hint =>
-      'Elige un nombre de punto y haz clic en la imagen · se elige solo el siguiente que falta · arrastra un punto para moverlo';
+      'Elige un nombre de punto y haz clic en la imagen, se elige solo el siguiente que falta, arrastra un punto para moverlo';
 
   @override
   String keypoint_object(int n) {
@@ -1499,11 +1499,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'Rueda: zoom · Mayús+rueda: tamaño del pincel · arrastrar con la rueda: mover · clic derecho o clic de rueda: menú rápido';
+      'Rueda: zoom, Mayús+rueda: tamaño del pincel, arrastrar con la rueda: mover, clic derecho o clic de rueda: menú rápido';
 
   @override
   String get segmentation_inputHintTouch =>
-      'Mantén pulsado: menú rápido · dos dedos: zoom y mover';
+      'Mantén pulsado: menú rápido, dos dedos: zoom y mover';
 
   @override
   String get key_wheel => 'Rueda';
@@ -1665,7 +1665,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return 'Última actividad $when · $who';
+    return 'Última actividad $when, $who';
   }
 
   @override
@@ -1673,11 +1673,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      'Clic derecho / clic de rueda: menú rápido · Rueda: zoom · Arrastrar con la rueda: mover';
+      'Clic derecho / clic de rueda: menú rápido, Rueda: zoom, Arrastrar con la rueda: mover';
 
   @override
   String get canvas_inputHintTouch =>
-      'Mantén pulsado: menú rápido · Dos dedos: zoom / mover';
+      'Mantén pulsado: menú rápido, Dos dedos: zoom / mover';
 
   @override
   String get canvas_removeLastPoint => 'Quitar el último punto';
@@ -1687,10 +1687,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get classify_swipeHint =>
-      'Desliza a izquierda/derecha para cambiar de elemento · Pellizca para hacer zoom';
+      'Desliza a izquierda/derecha para cambiar de elemento, Pellizca para hacer zoom';
 
   @override
-  String get classify_wheelHint => 'Rueda: zoom · ←/→: anterior / siguiente';
+  String get classify_wheelHint => 'Rueda: zoom, ←/→: anterior / siguiente';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1703,7 +1703,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get review_keyboardHint =>
-      '↑↓ / J K: moverse · Enter: abrir · A: aprobar · F: por corregir';
+      '↑↓ / J K: moverse, Enter: abrir, A: aprobar, F: por corregir';
 
   @override
   String get review_swipeHint =>
@@ -1909,7 +1909,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get collab_linkValid =>
-      'Válido 7 días · cualquiera con el enlace puede unirse, así que envíalo solo a quien lo necesite.';
+      'Válido 7 días, cualquiera con el enlace puede unirse, así que envíalo solo a quien lo necesite.';
 
   @override
   String get collab_revokeLinks => 'Revocar todos los enlaces';
@@ -2256,7 +2256,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · otros';
+  String get bucket_kindNas => 'NAS, otros';
 
   @override
   String get bucket_inputLabel => 'Dirección del bucket o URL de archivos';
@@ -2378,7 +2378,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return 'Se pueden importar $count archivos · se omiten $skipped no compatibles';
+    return 'Se pueden importar $count archivos, se omiten $skipped no compatibles';
   }
 
   @override
@@ -2727,7 +2727,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get admin_linkApis => 'API habilitadas (Google Cloud)';
 
   @override
-  String get admin_linkOauth => 'Cliente OAuth · claves de API';
+  String get admin_linkOauth => 'Cliente OAuth, claves de API';
 
   @override
   String get admin_linkUsage => 'Uso y facturación';
@@ -2905,7 +2905,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'Rueda: zoom · Mayús+rueda, desplazamiento lateral o arrastrar con la rueda: mover · pellizcar en el trackpad';
+      'Rueda: zoom, Mayús+rueda, desplazamiento lateral o arrastrar con la rueda: mover, pellizcar en el trackpad';
 
   @override
   String get timeSpan_zoomHintTouch => 'Dos dedos: zoom y mover';
@@ -2944,7 +2944,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count desacuerdos · acuerdo medio $percent';
+    return '$count desacuerdos, acuerdo medio $percent';
   }
 
   @override
@@ -2998,7 +2998,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return 'Etiquetado distinto por $names · pendiente de revisión';
+    return 'Etiquetado distinto por $names, pendiente de revisión';
   }
 
   @override
@@ -3105,12 +3105,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return 'El doble etiquetado difiere de $names · pendiente de revisión';
+    return 'El doble etiquetado difiere de $names, pendiente de revisión';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'Doble etiquetado a ciegas: $count · acuerdo $percent · κ $kappa';
+    return 'Doble etiquetado a ciegas: $count, acuerdo $percent, κ $kappa';
   }
 
   @override
@@ -3155,14 +3155,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuando termine, cierra y vuelve a abrir la app del agente. Una página web no puede ver las apps de tu ordenador, así que este comando hace la búsqueda.';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · otras apps (terminal)';
+  String get agent_manualTitle => 'Claude Code, Codex, otras apps (terminal)';
 
   @override
   String get agent_claudeDesktopPart => 'App de escritorio de Claude';
 
   @override
   String get agent_claudeCodePart =>
-      'Claude Code (terminal · pestaña Code de la app de escritorio)';
+      'Claude Code (terminal, pestaña Code de la app de escritorio)';
 
   @override
   String get agent_copilotDesc =>
@@ -3432,11 +3432,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get segmentation_toolsTitle => 'Herramientas';
 
   @override
-  String get status_aiDraft => 'Borrador de IA';
+  String get status_aiDraft => 'Sugerencia de IA';
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return 'Borrador de $agent';
+    return 'Sugerido por $agent';
   }
 
   @override
@@ -3450,7 +3450,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get labeling_aiConfirmNext => 'Confirmar y seguir';
 
   @override
-  String get review_aiAccuracy => 'Precisión de los borradores de IA';
+  String get review_aiAccuracy => 'Precisión de las sugerencias de IA';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
@@ -3588,7 +3588,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'Este dispositivo $here · Drive $drive · total $total';
+    return 'Este dispositivo $here, Drive $drive, total $total';
   }
 
   @override
@@ -3783,7 +3783,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_box2_b =>
-      'Toca la etiqueta de la caja que acabas de dibujar para cambiar solo esa caja. Los chips de clase siempre fijan la clase de la próxima caja nueva.';
+      '¿Clase equivocada? Toca la etiqueta de esa caja y elige la correcta.';
 
   @override
   String get guide_box3_t => 'Toca para seleccionar y ajusta';
@@ -3804,7 +3804,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '«Siguiente caja» acerca cada caja por turno: útil para revisar borradores de IA o el trabajo de otra persona.';
+      '«Siguiente caja» acerca cada caja por turno: útil para revisar sugerencias de IA o el trabajo de otra persona.';
 
   @override
   String get guide_zoom_t => 'Acerca para más precisión';
@@ -3933,7 +3933,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Arrastra archivos, carpetas o ZIP a la ventana, o usa los botones. También puedes pegar una lista de direcciones web. Los datos se quedan en este dispositivo.';
 
   @override
-  String get guide_pc3_t => 'Define las clases';
+  String get guide_pc3_t => 'Define las clases (nombres)';
 
   @override
   String get guide_pc3_b =>
@@ -3944,14 +3944,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_pc4_b =>
-      'Toca «Etiquetar» en la tarjeta del proyecto para empezar. Las etiquetas de otra herramienta se pueden importar en la pantalla de revisión y usar como borrador.';
+      'Toca «Etiquetar» en la tarjeta del proyecto para empezar. Se guarda solo.';
 
   @override
   String get guide_rv1_t => 'Visión de conjunto';
 
   @override
   String get guide_rv1_b =>
-      'Revisa etiquetados / advertencias / sin etiqueta y la mezcla de clases, y acota la lista con los filtros de estado, revisión y clase.';
+      'El resumen muestra cuánto está etiquetado. Usa los filtros para ver solo lo que necesitas.';
 
   @override
   String get guide_rv2_t => 'Aprobar o marcar';
@@ -3965,11 +3965,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Muévete con ↑↓, pulsa A para aprobar y F para marcar. Enter abre el elemento para corregirlo al momento.';
 
   @override
-  String get guide_rv3_t => 'Etiquetas importadas y borradores de IA';
+  String get guide_rv3_t => 'Sugerencias de IA';
 
   @override
   String get guide_rv3_b =>
-      'Las etiquetas de otras herramientas (COCO, YOLO…) o los borradores de IA aparecen como «Sugerencia de IA». Confírmalas o corrígelas en la pantalla de etiquetado.';
+      'Las etiquetas hechas por IA o importadas de otra herramienta aparecen como «Sugerencia de IA». Abre cada una y confírmala o corrígela.';
 
   @override
   String get guide_rv4_t => 'Exportar';
@@ -3990,7 +3990,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_cb2_b =>
-      'Editar puede etiquetar, Revisar puede etiquetar y resolver desacuerdos, Ver solo puede leer. Cambia los roles cuando quieras en la lista de miembros.';
+      'Editar: puede etiquetar. Revisar: también resuelve desacuerdos. Ver: solo lectura. Cámbialo cuando quieras en la lista de miembros.';
 
   @override
   String get guide_cb3_t => 'Comparte los datos';
@@ -4168,7 +4168,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return 'Últimos 30 días: etiquetas $labels · revisiones $reviews · IA y agente $ai';
+    return 'Últimos 30 días: etiquetas $labels, revisiones $reviews, IA y agente $ai';
   }
 
   @override
@@ -4215,7 +4215,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects proyectos · $items elementos';
+    return '$projects proyectos, $items elementos';
   }
 
   @override
@@ -4702,7 +4702,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get local_taskDetect => 'Cajas';
 
   @override
-  String get local_taskCoco => 'Cajas · 80 objetos';
+  String get local_taskCoco => 'Cajas, 80 objetos';
 
   @override
   String get local_descClassify =>
@@ -4748,7 +4748,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get local_desktopHint =>
-      'Preetiqueta allí y las etiquetas se sincronizan con esta app y tu móvil; activa la copia en Drive para traer también los archivos.';
+      'Deja que la IA etiquete allí primero; las etiquetas se sincronizan con esta app y tu móvil, y la copia en Drive trae también los archivos.';
 
   @override
   String get segmentation_toolSmart => 'Selección IA';
@@ -4759,7 +4759,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String segmentation_smartModel(String model) {
-    return '$model · CPU';
+    return '$model (CPU)';
   }
 
   @override
@@ -4796,7 +4796,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String segmentation_smartModelGpu(String model) {
-    return '$model · GPU';
+    return '$model (GPU)';
   }
 
   @override
@@ -4866,7 +4866,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String local_testOk(String sec, String device) {
-    return 'Prueba superada · $sec s · $device';
+    return 'Prueba superada, $sec s, $device';
   }
 
   @override
@@ -4912,7 +4912,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String hub_lastUse(String project, int count, String when) {
-    return 'Último uso: $project · $count sugerencias · $when';
+    return 'Último uso: $project, $count sugerencias, $when';
   }
 
   @override
@@ -4954,7 +4954,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get projectList_trySampleHint =>
-      'Etiqueta 9 imágenes de figuras para ver cómo funciona.';
+      '9 imágenes de figuras, un minuto más o menos. Luego puedes borrarlo.';
 
   @override
   String get sample_name => 'Ejemplo: figuras';
@@ -5179,5 +5179,23 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tip_project =>
-      'Añade datos y clases y podrás etiquetar enseguida. ¿Primer proyecto? Mira primero cómo funciona.';
+      'Añade los datos y los nombres (clases) que les pondrás, y podrás etiquetar. ¿Primer proyecto? Mira primero cómo funciona.';
+
+  @override
+  String get firstSteps_createHint => 'Junta tus datos y los nombres';
+
+  @override
+  String get firstSteps_labelHint =>
+      'Elige el nombre correcto para cada elemento';
+
+  @override
+  String get firstSteps_reviewHint =>
+      'Aprueba las correctas y marca las incorrectas';
+
+  @override
+  String get firstSteps_exportHint =>
+      'Descarga archivos para entrenar (COCO, YOLO…)';
+
+  @override
+  String get projectList_orOwnData => 'O empieza con tus propios datos';
 }

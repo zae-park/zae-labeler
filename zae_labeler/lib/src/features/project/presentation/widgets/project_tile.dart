@@ -165,8 +165,8 @@ class ProjectTile extends ConsumerWidget {
                             project.mode.label(l),
                             style: muted?.copyWith(color: project.mode.accentFor(theme.brightness), fontWeight: FontWeight.w600),
                           ),
-                          Text('·', style: muted),
-                          Text('${l.projectTile_dataCount(project.dataInfos.length)} · ${l.projectTile_classCount(project.classes.length)}', style: muted),
+                          const SizedBox(width: 2),
+                          Text('${l.projectTile_dataCount(project.dataInfos.length)}, ${l.projectTile_classCount(project.classes.length)}', style: muted),
                           if (shared != null)
                             Tooltip(
                               message: shared.memberNames.join(', '),
@@ -174,13 +174,13 @@ class ProjectTile extends ConsumerWidget {
                                 key: const Key('project-shared-badge'),
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Text('·', style: muted),
+                                  const SizedBox(width: 2),
                                   const SizedBox(width: 6),
                                   Icon(LucideIcons.users, size: 14, color: theme.colorScheme.tertiary),
                                   const SizedBox(width: 3),
                                   Text(
                                     myRole == SharedRole.viewer
-                                        ? '${l.collab_badge(shared.memberCount)} · ${l.collab_viewOnly}'
+                                        ? '${l.collab_badge(shared.memberCount)}, ${l.collab_viewOnly}'
                                         : l.collab_badge(shared.memberCount),
                                     style: muted?.copyWith(color: theme.colorScheme.tertiary, fontWeight: FontWeight.w600),
                                   ),
@@ -271,7 +271,7 @@ class ProjectTile extends ConsumerWidget {
                                     l.projectTile_progress(summary.complete, summary.total),
                                     if (summary.approved > 0) l.projectTile_approved(summary.approved),
                                     if (summary.changedSinceApproval > 0) l.projectTile_changed(summary.changedSinceApproval),
-                                  ].join(' · '),
+                                  ].join(', '),
                             key: noData
                                 ? const Key('project-no-data')
                                 : (summary != null && summary.total > 0 && !started ? const Key('project-not-started') : null),
@@ -355,7 +355,7 @@ class ProjectTile extends ConsumerWidget {
       if (m.actors.isNotEmpty) l.projectList_matchActor(m.actors.join(', ')),
       if (m.noteCount > 0) l.projectList_matchNote(m.noteCount, m.notes.first.$2, m.notes.first.$1),
     ];
-    return parts.isEmpty ? null : parts.join(' · ');
+    return parts.isEmpty ? null : parts.join(', ');
   }
 
   /// 더 보기: 좁은 화면은 아래 시트, 넓은 화면은 [at] 근처 메뉴.

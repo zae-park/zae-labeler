@@ -123,7 +123,7 @@
             }
         }
     },
-    "labeling_position": "Item {position} · {name}",
+    "labeling_position": "Item {position}, {name}",
     "@labeling_position": {
         "placeholders": {
             "position": {
@@ -194,7 +194,7 @@
         }
     },
     "projectList_emptyTitle": "No projects yet",
-    "projectList_emptyBody": "Create a project to start labeling, or import a project file.",
+    "projectList_emptyBody": "A project holds the images or text you want to label and the names you will tag them with. New here? Try the sample first.",
     "projectTile_dataCount": "{count} items",
     "@projectTile_dataCount": {
         "placeholders": {
@@ -246,7 +246,7 @@
     "configPage_stepBasics": "Name & mode",
     "configPage_stepData": "Data",
     "configPage_create": "Create project",
-    "configPage_classHint": "Type a class and press Enter. Paste a comma-separated list to add several at once.",
+    "configPage_classHint": "Classes are the names you will tag items with (e.g. cat, dog). Type one and press Enter, or paste a comma-separated list.",
     "configPage_classOrderHint": "Drag to reorder. The first nine get the 1–9 shortcuts.",
     "configPage_noClasses": "No classes yet.",
     "configPage_noData": "No data yet. Add the files you want to label.",
@@ -400,7 +400,7 @@
     "fmt_yolo": "YOLO",
     "fmt_yolo_desc": "One .txt per image (boxes; polygons as YOLO-seg; keypoints as YOLO-pose), plus classes.txt.",
     "bbox_boxes": "Boxes",
-    "bbox_hint": "Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move",
+    "bbox_hint": "Drag to draw, Tap to select (tap again for overlapping boxes), Drag handles or edges to resize, inside to move",
     "bbox_noBoxes": "No boxes yet. Drag on the image to draw one.",
     "bbox_clear": "Clear boxes",
     "bbox_clearConfirm": "Remove every box on this item?",
@@ -637,7 +637,7 @@
     "ai_limitAll": "All",
     "ai_start": "Start",
     "ai_stop": "Stop",
-    "ai_progress": "{done} of {total} · {saved} saved",
+    "ai_progress": "{done} of {total}, {saved} saved",
     "@ai_progress": {
         "placeholders": {
             "done": {
@@ -691,7 +691,7 @@
         }
     },
     "polygon_polygons": "Polygons",
-    "polygon_hint": "Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it",
+    "polygon_hint": "Click to add points, click the first point or press Enter to close, click a shape to select, drag a point to move it",
     "polygon_noPolygons": "No polygons yet. Click on the image to start one.",
     "polygon_clear": "Clear polygons",
     "polygon_clearConfirm": "Remove every polygon on this item?",
@@ -707,7 +707,7 @@
     },
     "shortcut_finishPolygon": "Close the shape being drawn",
     "shortcut_polygonEsc": "Cancel the shape being drawn, or deselect",
-    "keypoint_hint": "Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it",
+    "keypoint_hint": "Pick a point name, then click on the image, the next missing point is picked for you, drag a point to move it",
     "keypoint_object": "Object {n}",
     "@keypoint_object": {
         "placeholders": {
@@ -763,8 +763,8 @@
     "common_more": "More",
     "segmentation_advanced": "Advanced settings",
     "segmentation_settings": "Tool settings",
-    "segmentation_inputHintDesktop": "Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu",
-    "segmentation_inputHintTouch": "Long-press: quick menu · two fingers: zoom and move",
+    "segmentation_inputHintDesktop": "Wheel: zoom, Shift+wheel: brush size, wheel-drag: pan, right-click or wheel-click: quick menu",
+    "segmentation_inputHintTouch": "Long-press: quick menu, two fingers: zoom and move",
     "key_wheel": "Wheel",
     "key_rightClick": "Right click",
     "key_middleClick": "Wheel click",
@@ -915,7 +915,7 @@
             }
         }
     },
-    "activity_lastBy": "Last activity {when} · {who}",
+    "activity_lastBy": "Last activity {when}, {who}",
     "@activity_lastBy": {
         "placeholders": {
             "when": {
@@ -927,12 +927,12 @@
         }
     },
     "activity_recent": "Recent activity",
-    "canvas_inputHintDesktop": "Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan",
-    "canvas_inputHintTouch": "Long-press: quick menu · Two fingers: zoom / pan",
+    "canvas_inputHintDesktop": "Right-click / wheel-click: quick menu, Wheel: zoom, Wheel-drag: pan",
+    "canvas_inputHintTouch": "Long-press: quick menu, Two fingers: zoom / pan",
     "canvas_removeLastPoint": "Remove last point",
     "canvas_objects": "List",
-    "classify_swipeHint": "Swipe left/right to move between items · Pinch to zoom",
-    "classify_wheelHint": "Wheel: zoom · ←/→: previous / next",
+    "classify_swipeHint": "Swipe left/right to move between items, Pinch to zoom",
+    "classify_wheelHint": "Wheel: zoom, ←/→: previous / next",
     "textSpan_tagAs": "Tag as {name}",
     "@textSpan_tagAs": {
         "placeholders": {
@@ -942,7 +942,7 @@
         }
     },
     "textSpan_inputHintTouch": "Select words, then tap a class (also in the selection menu). Tap a highlighted span to select it.",
-    "review_keyboardHint": "↑↓ / J K: move · Enter: open · A: approve · F: needs fix",
+    "review_keyboardHint": "↑↓ / J K: move, Enter: open, A: approve, F: needs fix",
     "review_swipeHint": "Swipe right to approve, left to mark needs fix",
     "configPage_changeMode": "Switch to another mode",
     "configPage_hideModes": "Hide other modes",
@@ -1062,7 +1062,7 @@
     "collab_inviteHint": "Whoever opens the link after signing in joins with the role you pick. Links work for 7 days.",
     "collab_createLink": "Create invite link",
     "collab_copy": "Copy",
-    "collab_linkValid": "Valid for 7 days · anyone with the link can join, so send it only to the people who need it.",
+    "collab_linkValid": "Valid for 7 days, anyone with the link can join, so send it only to the people who need it.",
     "collab_revokeLinks": "Revoke all invite links",
     "collab_viewerNote": "You have view access. You can see labels, but changes made on this device aren't shared.",
     "collab_joinTitle": "Join a project",
@@ -1309,7 +1309,7 @@
     "bucket_checkTitle": "Check URL data",
     "bucket_kindS3": "Amazon S3",
     "bucket_kindGcs": "Google Cloud",
-    "bucket_kindNas": "NAS · other",
+    "bucket_kindNas": "NAS, other",
     "bucket_inputLabel": "Bucket address or file URLs",
     "bucket_inputHint": "Paste the address straight from the console. For a private bucket, paste a list of signed URLs.",
     "bucket_nasHint": "Browsers can't open SMB/NFS shares directly. If the NAS folder is mounted on this computer, link it as a folder. Otherwise turn on the NAS's S3-compatible service and enter its address.",
@@ -1400,7 +1400,7 @@
             }
         }
     },
-    "bucket_p_unsupported": "{count} files can be imported · {skipped} unsupported files skipped",
+    "bucket_p_unsupported": "{count} files can be imported, {skipped} unsupported files skipped",
     "@bucket_p_unsupported": {
         "placeholders": {
             "count": {
@@ -1607,7 +1607,7 @@
     "admin_linkUsers": "Users (Firebase Authentication)",
     "admin_linkFirestore": "Data (Firestore)",
     "admin_linkApis": "Enabled APIs (Google Cloud)",
-    "admin_linkOauth": "OAuth client · API keys",
+    "admin_linkOauth": "OAuth client, API keys",
     "admin_linkUsage": "Usage and billing",
     "admin_linkDigest": "Daily digest issues (GitHub)",
     "admin_linkActions": "Workflow runs (GitHub Actions)",
@@ -1680,7 +1680,7 @@
     "timeSpan_zoomIn": "Zoom in",
     "timeSpan_zoomOut": "Zoom out",
     "timeSpan_zoomFit": "Show whole series",
-    "timeSpan_zoomHintDesktop": "Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad",
+    "timeSpan_zoomHintDesktop": "Wheel: zoom, Shift+wheel, sideways scroll or wheel-drag: move, pinch on a trackpad",
     "timeSpan_zoomHintTouch": "Two fingers: zoom and move",
     "timeSpan_overview": "Whole series — drag to move the view",
     "tags_title": "Tags",
@@ -1698,7 +1698,7 @@
     },
     "quality_title": "Collaboration quality",
     "quality_noConflicts": "No disagreements recorded.",
-    "quality_conflictAgreement": "{count} disagreements · average agreement {percent}",
+    "quality_conflictAgreement": "{count} disagreements, average agreement {percent}",
     "@quality_conflictAgreement": {
         "placeholders": {
             "count": {
@@ -1724,7 +1724,7 @@
     "collab_disputeNote": "When members label the same item differently, the value that reached the server first is kept and the item waits for review. You or a reviewer decide it on the review screen.",
     "dispute_title": "Disagreement",
     "dispute_someone": "Another member",
-    "dispute_openBody": "Labeled differently by {names} · awaiting review",
+    "dispute_openBody": "Labeled differently by {names}, awaiting review",
     "@dispute_openBody": {
         "placeholders": {
             "names": {
@@ -1808,7 +1808,7 @@
             }
         }
     },
-    "dispute_checkOpenBody": "Double labeling differs from {names} · awaiting review",
+    "dispute_checkOpenBody": "Double labeling differs from {names}, awaiting review",
     "@dispute_checkOpenBody": {
         "placeholders": {
             "names": {
@@ -1816,7 +1816,7 @@
             }
         }
     },
-    "quality_doubleCheck": "Blind double labeling: {count} · agreement {percent} · κ {kappa}",
+    "quality_doubleCheck": "Blind double labeling: {count}, agreement {percent}, κ {kappa}",
     "@quality_doubleCheck": {
         "placeholders": {
             "count": {
@@ -1848,9 +1848,9 @@
     "agent_setupTitle": "All apps at once",
     "agent_setupDesc": "Finds Claude, Claude Code, Cursor, VS Code and Codex on this computer and adds zae-labeler to each.",
     "agent_setupNote": "When it finishes, quit and reopen the agent app. A browser page can't look at the apps on your computer, so this one command does the scan.",
-    "agent_manualTitle": "Claude Code · Codex · other apps (terminal)",
+    "agent_manualTitle": "Claude Code, Codex, other apps (terminal)",
     "agent_claudeDesktopPart": "Claude desktop app",
-    "agent_claudeCodePart": "Claude Code (terminal · desktop app's Code tab)",
+    "agent_claudeCodePart": "Claude Code (terminal, desktop app's Code tab)",
     "agent_copilotDesc": "In VS Code, the GitHub Copilot chat in Agent mode uses these tools.",
     "agent_troubleTitle": "Not connecting?",
     "agent_trouble1": "Quit the agent app completely (also from the tray/menu bar) and reopen it. The helper starts with the app.",
@@ -1989,8 +1989,8 @@
     },
     "keypoint_pointsTitle": "Points",
     "segmentation_toolsTitle": "Tools",
-    "status_aiDraft": "AI draft",
-    "labeling_aiDraftTitle": "Drafted by {agent}",
+    "status_aiDraft": "AI suggestion",
+    "labeling_aiDraftTitle": "Suggested by {agent}",
     "@labeling_aiDraftTitle": {
         "placeholders": {
             "agent": {
@@ -2001,7 +2001,7 @@
     "labeling_aiDraftBody": "Check it. If it's right, confirm; if not, fix it and then confirm.",
     "labeling_aiDraftEdited": "Edited",
     "labeling_aiConfirmNext": "Confirm & next",
-    "review_aiAccuracy": "AI draft accuracy",
+    "review_aiAccuracy": "AI suggestion accuracy",
     "review_aiAcceptRate": "{percent}% kept as is ({count} confirmed)",
     "@review_aiAcceptRate": {
         "placeholders": {
@@ -2079,7 +2079,7 @@
     "driveBackup_title": "Google Drive backup",
     "driveBackup_intro": "Keep this project's data files in the 'ZAE Labeler' folder of your Google Drive and download them on your other devices.",
     "driveBackup_connect": "Connect Google Drive",
-    "driveBackup_status": "This device {here} · Drive {drive} · total {total}",
+    "driveBackup_status": "This device {here}, Drive {drive}, total {total}",
     "@driveBackup_status": {
         "placeholders": {
             "here": {
@@ -2198,13 +2198,13 @@
     "guide_box1_t": "Drag to draw",
     "guide_box1_b": "Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.",
     "guide_box2_t": "Fix the class right away",
-    "guide_box2_b": "Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.",
+    "guide_box2_b": "Drew it with the wrong class? Tap the tag on that box and pick the right one.",
     "guide_box3_t": "Tap to select, then adjust",
     "guide_box3_b": "Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.",
     "guide_box4_t": "Picking overlapping boxes",
     "guide_box4_b": "Tapping where boxes overlap selects the smallest one first. Tap the same spot again to cycle through them.",
     "guide_box5_t": "Check them one by one",
-    "guide_box5_b": "“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.",
+    "guide_box5_b": "“Next box” zooms into each box in turn — handy for checking AI suggestions or someone else’s work.",
     "guide_zoom_t": "Zoom in for precision",
     "guide_zoom_bTouch": "Pinch with two fingers to zoom and pan. While you draw or resize, a magnifier shows what is under your finger. Long-press for the quick menu.",
     "guide_zoom_bDesktop": "Scroll to zoom and drag with the wheel pressed to pan (pinch on a trackpad). Right-click for the quick menu.",
@@ -2248,23 +2248,23 @@
     "guide_pc2_t": "Add data",
     "guide_pc2_bTouch": "Use “Choose files” or “Choose folder”. ZIPs are unpacked, and you can paste a list of web addresses too. Data stays on this device.",
     "guide_pc2_bDesktop": "Drag files, folders or ZIPs onto the window, or use the buttons. You can paste a list of web addresses too. Data stays on this device.",
-    "guide_pc3_t": "Set the classes",
+    "guide_pc3_t": "Set the classes (names)",
     "guide_pc3_b": "Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.",
     "guide_pc4_t": "Start labeling",
-    "guide_pc4_b": "Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.",
+    "guide_pc4_b": "Tap “Label” on the project card to begin. Your work saves automatically.",
     "guide_rv1_t": "See it at a glance",
-    "guide_rv1_b": "Check labeled / warning / not labeled and the class mix, then narrow the list with the status, review and class filters.",
+    "guide_rv1_b": "The summary shows how much is labeled. Use the filters to see only what you need.",
     "guide_rv2_t": "Approve or flag",
     "guide_rv2_bTouch": "Swipe an item right to approve, left to flag it for fixing. You can leave a note on a flag.",
     "guide_rv2_bDesktop": "Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.",
-    "guide_rv3_t": "Imported labels and AI drafts",
-    "guide_rv3_b": "Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.",
+    "guide_rv3_t": "AI suggestions",
+    "guide_rv3_b": "Labels made by AI or brought in from another tool show as “AI suggestion”. Open each one to confirm or fix it.",
     "guide_rv4_t": "Export",
     "guide_rv4_b": "Pick a format to preview and download it. Pick several and they come bundled in one ZIP.",
     "guide_cb1_t": "Send an invite link",
     "guide_cb1_b": "Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.",
     "guide_cb2_t": "Roles",
-    "guide_cb2_b": "Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.",
+    "guide_cb2_b": "Edit: can label. Review: can also settle disagreements. View: read only. Change it any time in the member list.",
     "guide_cb3_t": "Share the data",
     "guide_cb3_b": "The owner uploads data to their own Google Drive and members download it. Members who already have the files can link them directly.",
     "guide_cb4_t": "Settle disagreements",
@@ -2366,7 +2366,7 @@
     "myPage_last7": "last 7 days",
     "myPage_last30": "last 30 days",
     "myPage_activeDays": "active days (30 days)",
-    "myPage_breakdown": "Last 30 days: labels {labels} · reviews {reviews} · AI and agent {ai}",
+    "myPage_breakdown": "Last 30 days: labels {labels}, reviews {reviews}, AI and agent {ai}",
     "@myPage_breakdown": {
         "placeholders": {
             "labels": {
@@ -2422,7 +2422,7 @@
         }
     },
     "myPage_device": "This device",
-    "myPage_deviceCounts": "{projects} projects · {items} items",
+    "myPage_deviceCounts": "{projects} projects, {items} items",
     "@myPage_deviceCounts": {
         "placeholders": {
             "projects": {
@@ -2693,7 +2693,7 @@
     "local_runsHere": "Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.",
     "local_taskClassify": "Classify",
     "local_taskDetect": "Boxes",
-    "local_taskCoco": "Boxes · 80 objects",
+    "local_taskCoco": "Boxes, 80 objects",
     "local_descClassify": "Classifies images by class name alone, no training.",
     "local_descDetect": "Finds objects by class name and draws boxes.",
     "local_descCoco": "Finds 80 common objects (person, car, dog…). Use English class names.",
@@ -2705,7 +2705,7 @@
     "local_ready": "Downloaded",
     "local_failed": "Download failed",
     "local_webOnly": "Available in the web app (Chrome, Edge).",
-    "local_desktopHint": "Pre-label there and the labels sync to this app and your phone; turn on Drive backup to bring the files too.",
+    "local_desktopHint": "Let AI label there first; the labels sync to this app and your phone, and Drive backup brings the files too.",
     "@local_sizeApprox": {
         "placeholders": {
             "mb": {
@@ -2729,7 +2729,7 @@
     },
     "segmentation_toolSmart": "AI select",
     "segmentation_smartHint": "Click an object and the AI paints its region. Add more points to refine.",
-    "segmentation_smartModel": "{model} · CPU",
+    "segmentation_smartModel": "{model} (CPU)",
     "segmentation_smartBusy": "Finding the area…",
     "segmentation_smartFailed": "AI select failed: {error}",
     "local_taskSegment": "Region",
@@ -2753,7 +2753,7 @@
     "segmentation_smartPoints": "{count} points",
     "segmentation_smartDone": "Done",
     "segmentation_smartCancel": "Cancel",
-    "segmentation_smartModelGpu": "{model} · GPU",
+    "segmentation_smartModelGpu": "{model} (GPU)",
     "shortcut_smartSubtract": "AI select: subtract a part",
     "key_click": "click",
     "local_gpuTitle": "GPU acceleration (WebGPU)",
@@ -2787,7 +2787,7 @@
     "local_whySlowCpu": "May be slow without a GPU",
     "local_test": "Test run",
     "local_testRunning": "Running a test…",
-    "local_testOk": "Test passed · {sec}s · {device}",
+    "local_testOk": "Test passed, {sec}s, {device}",
     "local_testFailed": "Test failed: {error}",
     "@local_deviceGpu": {
         "placeholders": {
@@ -2851,7 +2851,7 @@
     "local_groupFits": "Fits {count} of your projects",
     "local_groupNoFit": "No matching project yet",
     "local_recommended": "Try first",
-    "hub_lastUse": "Last used: {project} · {count} suggestions · {when}",
+    "hub_lastUse": "Last used: {project}, {count} suggestions, {when}",
     "@local_groupFits": {
         "placeholders": {
             "count": {
@@ -2890,7 +2890,7 @@
     "projectTile_addData": "Add data",
     "projectTile_noData": "No data yet",
     "projectList_trySample": "Try a sample",
-    "projectList_trySampleHint": "Label 9 shape images right away to see how it works.",
+    "projectList_trySampleHint": "9 shape images, about a minute. You can delete it afterwards.",
     "sample_name": "Sample: shapes",
     "sample_circle": "circle",
     "sample_square": "square",
@@ -3027,5 +3027,10 @@
     "firstSteps_allDone": "You have tried every step. Start with your own data now.",
     "firstSteps_showOnList": "Show on the project list",
     "tip_review": "Here you approve labels or flag ones that need fixing. New to reviewing? See how it works first.",
-    "tip_project": "Add data and classes, and you can start labeling right away. First project? See how it works first."
+    "tip_project": "Add data, then the names (classes) to tag it with, and you can start labeling. First project? See how it works first.",
+    "firstSteps_createHint": "Put your data and names together",
+    "firstSteps_labelHint": "Pick the right name for each item",
+    "firstSteps_reviewHint": "Approve right labels, flag wrong ones",
+    "firstSteps_exportHint": "Download files for training (COCO, YOLO…)",
+    "projectList_orOwnData": "Or start with your own data"
 }

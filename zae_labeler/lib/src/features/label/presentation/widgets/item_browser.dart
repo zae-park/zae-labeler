@@ -330,7 +330,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemRow(
           key: ValueKey('item-row-$i'),
           index: i,
-          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)}, ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
           conflict: _conflictAt(i),
           current: i == vm.currentIndex,
@@ -359,7 +359,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemTile(
           key: ValueKey('item-tile-$i'),
           index: i,
-          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)}, ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
           conflict: _conflictAt(i),
           current: i == vm.currentIndex,

@@ -211,7 +211,7 @@ class _BucketConnectDialogState extends ConsumerState<BucketConnectDialog> {
       _ => switch (c.step) {
         DoctorStep.address => c.count != null ? l.bucket_ok_urls(c.count!) : (r.ref?.display ?? ''),
         DoctorStep.list => l.bucket_ok_list(c.count ?? 0),
-        DoctorStep.files => '${l.bucket_ok_files(c.count ?? 0)}${r.totalBytes > 0 ? ' · ${formatBytes(r.totalBytes)}' : ''}',
+        DoctorStep.files => '${l.bucket_ok_files(c.count ?? 0)}${r.totalBytes > 0 ? ', ${formatBytes(r.totalBytes)}' : ''}',
         DoctorStep.download => l.bucket_ok_download,
         DoctorStep.expiry => l.bucket_ok_expiry(_date(c.at!)),
       },

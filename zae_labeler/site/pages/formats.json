@@ -10,15 +10,15 @@
     },
     "ko": {
       "nav": "내보내기 형식",
-      "title": "ZAE Labeler 내보내기 형식 — COCO·YOLO·VOC·CSV",
+      "title": "ZAE Labeler 내보내기 형식 — COCO, YOLO, VOC, CSV",
       "description": "ZAE Labeler가 내보내고 불러오는 라벨 형식: COCO JSON, YOLO, Pascal VOC XML, CSV, JSON Lines. 파일 구조와 예시.",
       "h1": "내보내기 형식",
       "lead": "ZAE Labeler는 학습 도구가 기대하는 형식으로 라벨을 내보내고, 같은 형식을 'AI 제안'으로 다시 불러옵니다. 페이지마다 파일 구조와 예시를 보여 줍니다."
     },
     "ja": {
       "nav": "書き出し形式",
-      "title": "ZAE Labelerの書き出し形式 — COCO・YOLO・VOC・CSV",
-      "description": "ZAE Labelerが書き出し・読み込みするアノテーション形式: COCO JSON、YOLO、Pascal VOC XML、CSV、JSON Lines。ファイル構成と例を紹介します。",
+      "title": "ZAE Labelerの書き出し形式 — COCO、YOLO、VOC、CSV",
+      "description": "ZAE Labelerが書き出し、読み込みするアノテーション形式: COCO JSON、YOLO、Pascal VOC XML、CSV、JSON Lines。ファイル構成と例を紹介します。",
       "h1": "書き出し形式",
       "lead": "ZAE Labelerは学習ツールが求める形式でラベルを書き出し、同じ形式を「AI提案」として読み込み直せます。各ページでファイル構成と例を紹介します。"
     },

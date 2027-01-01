@@ -57,7 +57,7 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
     showLabelQuickMenu(
       context,
       globalPosition,
-      title: sel != null ? '${l.bbox_boxes} ${sel + 1} · ${vm.boxes[sel].classLabel}' : null,
+      title: sel != null ? '${l.bbox_boxes} ${sel + 1}, ${vm.boxes[sel].classLabel}' : null,
       chips: [
         for (var i = 0; i < classes.length; i++)
           (label: classes[i], color: segmentationColorFor(i), selected: current == classes[i], done: false, onTap: () => vm.setSelectedClass(classes[i])),

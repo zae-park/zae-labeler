@@ -41,7 +41,7 @@
     "ko": {
       "nav": "Pascal VOC XML",
       "title": "Pascal VOC XML 라벨 내보내기 — ZAE Labeler",
-      "description": "바운딩 박스를 브라우저에서 Pascal VOC XML로 내보내세요. Annotations/에 이미지마다 XML 하나, 픽셀 좌표, TensorFlow·MMDetection에 바로 사용.",
+      "description": "바운딩 박스를 브라우저에서 Pascal VOC XML로 내보내세요. Annotations/에 이미지마다 XML 하나, 픽셀 좌표, TensorFlow, MMDetection에 바로 사용.",
       "h1": "Pascal VOC XML 내보내기",
       "lead": "ZAE Labeler는 바운딩 박스 프로젝트의 라벨을 Pascal VOC 형식으로, Annotations/ 폴더에 이미지마다 XML 파일 하나씩 픽셀 좌표로 씁니다.",
       "steps": {
@@ -57,7 +57,7 @@
         {
           "h2": "파일마다 들어 있는 것",
           "paragraphs": [
-            "파일마다 이미지 이름과 크기, 그리고 박스마다 object 하나(클래스 이름, 픽셀 단위 모서리 xmin·ymin·xmax·ymax)가 들어 있습니다. TensorFlow, MMDetection과 대부분의 검출 도구에서 씁니다."
+            "파일마다 이미지 이름과 크기, 그리고 박스마다 object 하나(클래스 이름, 픽셀 단위 모서리 xmin, ymin, xmax, ymax)가 들어 있습니다. TensorFlow, MMDetection과 대부분의 검출 도구에서 씁니다."
           ],
           "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
         },
@@ -94,7 +94,7 @@
         {
           "h2": "各ファイルの中身",
           "paragraphs": [
-            "各ファイルには画像の名前とサイズ、そしてボックスごとのobject（クラス名と、ピクセル単位の角 xmin・ymin・xmax・ymax）が入っています。TensorFlow、MMDetection、多くの検出ツールで使えます。"
+            "各ファイルには画像の名前とサイズ、そしてボックスごとのobject（クラス名と、ピクセル単位の角 xmin、ymin、xmax、ymax）が入っています。TensorFlow、MMDetection、多くの検出ツールで使えます。"
           ],
           "code": "Annotations/street_01.xml\n<annotation>\n  <filename>street_01.jpg</filename>\n  <size><width>1280</width><height>720</height><depth>3</depth></size>\n  <object>\n    <name>person</name>\n    <bndbox><xmin>412.5</xmin><ymin>220</ymin><xmax>508.5</xmax><ymax>400.5</ymax></bndbox>\n  </object>\n</annotation>"
         },

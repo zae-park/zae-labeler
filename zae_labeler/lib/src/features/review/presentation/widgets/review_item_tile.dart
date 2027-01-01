@@ -149,7 +149,7 @@ class ReviewItemTile extends ConsumerWidget {
                 const SizedBox(width: 4),
                 Flexible(
                   child: Text(
-                    mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} · ${mark.note}',
+                    mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested}, ${mark.note}',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(color: theme.colorScheme.tertiary),

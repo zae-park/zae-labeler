@@ -197,7 +197,7 @@ String pageLinks(String code, List<ContentPage> pages) => [
     p.langs.containsKey(code)
         ? '<a href="${p.path(code)}">${esc(p.nav(code))}</a>'
         : '<a href="${p.path('en')}" hreflang="en" lang="en">${esc(p.nav('en'))}</a>',
-].join(' · ');
+].join(' | ');
 
 String _jsonLd(SiteLanguage lang, SiteCopy c) => const JsonEncoder.withIndent('  ').convert({
   '@context': 'https://schema.org',
@@ -329,7 +329,7 @@ ${gaSnippet(gaTrackingId)}</head>
 ''';
 
 String _footer(SiteCopy c, [String links = '']) =>
-    '<footer>${links.isEmpty ? '' : '$links · '}${esc(c.openSource)} · <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>';
+    '<footer>${links.isEmpty ? '' : '$links | '}${esc(c.openSource)} | <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>';
 
 /// 한 언어 소개 페이지 HTML.
 String renderPage(SiteLanguage lang, SiteCopy c, [List<ContentPage> pages = const []]) {
@@ -479,7 +479,7 @@ String _pageBody(ContentPage p, Map<String, dynamic> c, String code, List<Conten
       for (final o in siblings)
         o.langs.containsKey(code) ? '<a href="${o.path(code)}">${esc(o.nav(code))}</a>' : '<a href="${o.path('en')}" hreflang="en">${esc(o.nav('en'))}</a>',
     ];
-    b.writeln('      <p class="related">${links.join(' · ')}</p>');
+    b.writeln('      <p class="related">${links.join(' | ')}</p>');
   }
   return b.toString();
 }
@@ -619,7 +619,7 @@ String renderLlmsFull(SiteCopy en, List<ContentPage> pages, {String? version}) {
       ..writeln(f)
       ..writeln();
   }
-  b.writeln('App: $siteUrl · Source code (MIT): https://github.com/zae-park/zae-labeler${version == null ? '' : ' · Latest version: $version'}');
+  b.writeln('App: $siteUrl | Source code (MIT): https://github.com/zae-park/zae-labeler${version == null ? '' : ' | Latest version: $version'}');
   for (final p in pages) {
     final c = p.copy('en');
     b

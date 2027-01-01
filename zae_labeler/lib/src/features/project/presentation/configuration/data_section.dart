@@ -358,7 +358,7 @@ class AcceptedFormats extends StatelessWidget {
           const SizedBox(height: 6),
           // 확장자는 칩 밖에 작은 글씨로: 좁은 화면에서도 칩이 커지지 않게
           Text(
-            [for (final t in mode.acceptedFileTypes) displayExtensionsOf(t).join(' · ')].join('  ·  '),
+            [for (final t in mode.acceptedFileTypes) displayExtensionsOf(t).join(', ')].join(' / '),
             style: theme.textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
           ),
         ],

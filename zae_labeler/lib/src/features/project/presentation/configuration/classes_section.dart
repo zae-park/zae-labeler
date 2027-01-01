@@ -276,7 +276,7 @@ class _SuggestionPanel extends StatelessWidget {
                 FilterChip(
                   key: ValueKey('class-suggest-${s.name}'),
                   selected: have.contains(s.name.toLowerCase()),
-                  label: Text('${s.name} · ${s.count}'),
+                  label: Text('${s.name}, ${s.count}'),
                   onSelected: have.contains(s.name.toLowerCase()) || state.isBusy ? null : (_) => editor.addClasses(s.name),
                 ),
             ],

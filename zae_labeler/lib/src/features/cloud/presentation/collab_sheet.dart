@@ -208,7 +208,7 @@ class _CollabSheetState extends ConsumerState<CollabSheet> {
                   l.collab_labelCount(m.labels),
                   if (_latest.assignees.contains(m.uid) && _latest.mode != LabelingMode.crossClassification)
                     l.collab_assignedCount(assignedCount(_latest, m.uid)),
-                ].join(' · '),
+                ].join(', '),
               ),
               trailing: owner && m.role != SharedRole.owner
                   ? PopupMenuButton<String>(

@@ -78,7 +78,7 @@ void main() {
     expect(find.text('Classes'), findsOneWidget);
     expect(find.descendant(of: find.byType(LabelButton), matching: find.text('1')), findsOneWidget);
     expect(find.descendant(of: find.byType(LabelButton), matching: find.text('2')), findsOneWidget);
-    expect(find.textContaining('1 / 4 · f0.json'), findsOneWidget);
+    expect(find.textContaining('1 / 4, f0.json'), findsOneWidget);
     expect(find.text('Go to next after labeling'), findsOneWidget);
     expect(find.byKey(const ValueKey('ask-ai')), findsOneWidget, reason: '라벨링 중에도 AI에게 묻기');
   });
@@ -102,7 +102,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('strip-2')));
     await tester.pumpAndSettle();
     expect(vmOf(project).currentIndex, 2);
-    expect(find.textContaining('3 / 4 · f2.json'), findsOneWidget);
+    expect(find.textContaining('3 / 4, f2.json'), findsOneWidget);
   });
 
   testWidgets('자동 다음(기본 켜짐): 숫자 키로 고르면 다음 항목으로, N은 다음 미완료로', (tester) async {
@@ -236,14 +236,14 @@ void main() {
       final vm = vmOf(project);
 
       expect(vm.aiDraftCount, 2);
-      expect(find.text('AI draft 2'), findsOneWidget);
+      expect(find.text('AI suggestion 2'), findsOneWidget);
       expect(find.byKey(const Key('ai-draft-card')), findsNothing, reason: 'd0는 사람이 한 라벨');
 
       await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
       await tester.pumpAndSettle();
       expect(vm.currentIndex, 1, reason: '완료여도 AI 초벌은 손볼 항목');
       expect(find.byKey(const Key('ai-draft-card')), findsOneWidget);
-      expect(find.text('Drafted by claude'), findsOneWidget);
+      expect(find.text('Suggested by claude'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('ai-confirm')));
       await tester.pumpAndSettle();

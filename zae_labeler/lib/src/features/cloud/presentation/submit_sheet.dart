@@ -159,7 +159,7 @@ class _SubmitSheetState extends ConsumerState<_SubmitSheet> {
                         controlAffinity: ListTileControlAffinity.leading,
                         value: _picked.contains(c.id),
                         title: Text(_names[c.id] ?? c.id, maxLines: 1, overflow: TextOverflow.ellipsis),
-                        subtitle: sub.isEmpty ? null : Text(sub.join(' · '), style: TextStyle(color: c.warning ? theme.colorScheme.error : null)),
+                        subtitle: sub.isEmpty ? null : Text(sub.join(', '), style: TextStyle(color: c.warning ? theme.colorScheme.error : null)),
                         secondary: c.warning ? Icon(LucideIcons.triangleAlert, color: theme.colorScheme.error, size: 20) : null,
                         onChanged: _busy ? null : (v) => setState(() => v == true ? _picked.add(c.id) : _picked.remove(c.id)),
                       );

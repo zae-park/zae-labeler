@@ -312,7 +312,7 @@ class ReviewPreviewPanel extends StatelessWidget {
         if (flagged) ...[const SizedBox(height: 10), _NoteCard(note: mark!.note, onTap: onNote)],
         if (mark?.status == ReviewStatus.aiSuggested) ...[
           const SizedBox(height: 8),
-          Text(mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested} · ${mark.note}', style: TextStyle(color: theme.colorScheme.tertiary)),
+          Text(mark!.note.isEmpty ? l.review_aiSuggested : '${l.review_aiSuggested}, ${mark.note}', style: TextStyle(color: theme.colorScheme.tertiary)),
         ],
         const SizedBox(height: 16),
         Wrap(

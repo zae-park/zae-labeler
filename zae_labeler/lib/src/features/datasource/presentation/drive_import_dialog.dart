@@ -186,7 +186,7 @@ class _DriveImportDialogState extends ConsumerState<DriveImportDialog> {
       final r = _result!;
       final bytes = r.files.fold<int>(0, (a, f) => a + f.bytes.length);
       return [
-        '${l.drive_ok_download(r.files.length)} · ${formatBytes(bytes)}',
+        '${l.drive_ok_download(r.files.length)}, ${formatBytes(bytes)}',
         if (r.skipped > 0) l.drive_skipped(r.skipped),
         if (r.overBudget > 0) l.drive_overBudget(r.overBudget, formatBytes(driveMaxTotalBytes)),
         if (r.failed > 0) '${l.drive_failedSome(r.failed)}${st.problem == null ? '' : ' — ${_problem(l, st.problem!, null)}'}',

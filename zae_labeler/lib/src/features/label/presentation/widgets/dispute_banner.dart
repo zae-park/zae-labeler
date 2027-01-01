@@ -77,7 +77,7 @@ class _Banner extends ConsumerWidget {
         : [
             if (d.chosen != null) d.chosen == LabelDispute.custom ? l.dispute_choseCustom : l.dispute_chose(disputeMemberName(l, names, me, d.chosen!)),
             if (d.note.isNotEmpty) l.dispute_note(d.note),
-          ].join(' · ');
+          ].join(', ');
 
     return Material(
       key: Key(open ? 'dispute-banner' : 'dispute-resolved-banner'),

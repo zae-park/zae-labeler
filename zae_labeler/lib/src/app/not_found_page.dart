@@ -37,7 +37,7 @@ class _NotFoundPageState extends State<NotFoundPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('404 · ${context.l10n.notFound_title}')),
+      appBar: AppBar(title: Text('404 ${context.l10n.notFound_title}')),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,

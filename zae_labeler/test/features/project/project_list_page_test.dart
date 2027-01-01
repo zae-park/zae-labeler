@@ -186,7 +186,7 @@ void main() {
       ],
     );
     expect(find.text('Classify each item (pick one)'), findsOneWidget);
-    expect(find.text('3 items · 6 classes'), findsOneWidget);
+    expect(find.text('3 items, 6 classes'), findsOneWidget);
     expect(find.text('c4'), findsOneWidget);
     expect(find.text('c5'), findsNothing);
     expect(find.text('+2'), findsOneWidget);
@@ -608,7 +608,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('local-test-clip-b32')));
     await tester.pumpAndSettle();
     expect(engine.tested, ['clip-b32']);
-    expect(find.text('Test passed · 1.2s · CPU'), findsOneWidget);
+    expect(find.text('Test passed, 1.2s, CPU'), findsOneWidget);
 
     // 박스 모델은 분류 프로젝트에 쓸 수 없음 → 고를 프로젝트 없음
     await tester.ensureVisible(find.byKey(const ValueKey('local-apply-owlvit-b32')));
@@ -627,7 +627,7 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('auto-label-start')));
     await tester.pumpAndSettle();
-    expect(find.text('2 of 2 · 2 saved'), findsOneWidget);
+    expect(find.text('2 of 2, 2 saved'), findsOneWidget);
     final saved = storage.projects.single.review;
     expect(saved['p1-d0']?.status, ReviewStatus.aiSuggested);
     expect(saved['p1-d0']?.note, 'CLIP ViT-B/32');
@@ -636,7 +636,7 @@ void main() {
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
     expect(
-      find.descendant(of: find.byKey(const ValueKey('local-usage-clip-b32')), matching: find.text('Last used: Cats · 2 suggestions · just now')),
+      find.descendant(of: find.byKey(const ValueKey('local-usage-clip-b32')), matching: find.text('Last used: Cats, 2 suggestions, just now')),
       findsOneWidget,
     );
   });
