@@ -5048,4 +5048,44 @@ class AppLocalizationsJa extends AppLocalizations {
   String data_showFiles(int count) {
     return 'ファイル一覧を表示 ($count)';
   }
+
+  @override
+  String get ai_examplesTitle => '人のラベルを参考にする';
+
+  @override
+  String ai_examplesOn(int count) {
+    return '人が付けたラベル $count 件を例として一緒に送り、このプロジェクトの基準に合わせます。リクエストは大きくなりますが、2 件目からは例の部分がキャッシュされて費用が下がります。';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return '人が付けたラベル $count 件から、このプロジェクトで各クラスがどう見えるかの基準を作ります。';
+  }
+
+  @override
+  String get ai_examplesNone => '人が付けた、または確認したラベルがまだありません。いくつか付けると例として参考にします。';
+
+  @override
+  String get ai_examplesNeedAll => 'このモデルで例を使うには、クラスごとに人のラベルが 1 件以上必要です。';
+
+  @override
+  String ai_checkButton(int count) {
+    return '人のラベル $count 件で先に試す';
+  }
+
+  @override
+  String get ai_checkHint => '例に使っていない人のラベルで AI を動かして比べます。結果は保存しません。';
+
+  @override
+  String get ai_checkRunning => '人のラベルと比べています';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return '人のラベル $total 件中 $agreed 件が一致しました。';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count 件は確認できませんでした。';
+  }
 }

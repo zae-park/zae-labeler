@@ -34,7 +34,16 @@ class FakeLocalModelEngine implements LocalModelEngine {
   LocalSelfTest Function(OpenModel m)? test;
   final tested = <String>[];
 
+  /// embed가 돌려줄 특징 벡터(이미지 바이트마다)
+  LocalEmbedding Function(Uint8List image, List<String> labels)? embedding;
+
   FakeLocalModelEngine({this.scores = const [], this.boxes = const [], this.loadError});
+
+  @override
+  Future<LocalEmbedding> embed(OpenModel model, Uint8List image, List<String> labels) async {
+    lastLabels = labels;
+    return embedding!(image, labels);
+  }
 
   /// false면 이 환경에서 오픈 모델을 쓸 수 없는 것처럼 동작(웹이 아닌 앱 등)
   bool isSupported = true;

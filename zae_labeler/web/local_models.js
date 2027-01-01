@@ -286,6 +286,35 @@ export async function classify(task, repo, bytes, labels) {
   });
 }
 
+// 분류 모델(CLIP)로 이미지와 클래스 이름의 특징 벡터를 구합니다(길이 1로 맞춤). 사람이 붙인 예시의 기준점을 만들 때 씁니다.
+// 분류와 같은 파이프라인(같은 모델 파일)을 쓰므로 더 받는 것이 없습니다.
+export async function embed(task, repo, bytes, labels) {
+  const img = await image(bytes);
+  return withDevice(async (dev) => {
+    const p = await pipe(dev, task, repo);
+    const texts = labels.map((l) => `a photo of ${l}.`);
+    const textInputs = p.tokenizer(texts, { padding: true, truncation: true });
+    const { pixel_values } = await p.processor([img]);
+    const out = await p.model({ ...textInputs, pixel_values });
+    if (!out.image_embeds || !out.text_embeds) throw new Error('This model does not give embeddings.');
+    const rows = (t) => {
+      const [n, d] = t.dims;
+      const data = t.data;
+      const res = [];
+      for (let i = 0; i < n; i++) {
+        let norm = 0;
+        for (let j = 0; j < d; j++) norm += data[i * d + j] ** 2;
+        norm = Math.sqrt(norm) || 1;
+        const row = new Array(d);
+        for (let j = 0; j < d; j++) row[j] = data[i * d + j] / norm;
+        res.push(row);
+      }
+      return res;
+    };
+    return JSON.stringify({ image: rows(out.image_embeds)[0], text: rows(out.text_embeds) });
+  });
+}
+
 // labels가 있으면 이름으로 찾기(zero-shot), 없으면 모델이 아는 물체(COCO)를 찾습니다. 상자는 이미지 크기 대비 0~1.
 export async function detect(task, repo, bytes, labels, threshold) {
   const img = await image(bytes);

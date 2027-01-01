@@ -1433,5 +1433,15 @@
     "class_renamedLabels": "También se cambió en {count} etiquetas.",
     "class_deleteTitle": "¿Eliminar la clase \"{name}\"?",
     "class_deleteInUse": "{count} etiquetas usan esta clase. Se conservan, pero con un nombre que ya no está en la lista. Si solo quieres cambiar el nombre, usa Cambiar nombre.",
-    "data_showFiles": "Ver archivos ({count})"
+    "data_showFiles": "Ver archivos ({count})",
+    "ai_examplesTitle": "Aprender de etiquetas humanas",
+    "ai_examplesOn": "Envía {count} etiquetas hechas por personas como ejemplos, para que la IA siga los criterios de este proyecto. Cada solicitud es más grande, pero los ejemplos se guardan en caché desde el segundo elemento.",
+    "ai_examplesLocal": "Usa {count} etiquetas hechas por personas para aprender cómo se ve cada clase en este proyecto.",
+    "ai_examplesNone": "Todavía no hay etiquetas hechas o aprobadas por personas. Cuando etiquetes algunos elementos, la IA podrá usarlos como ejemplos.",
+    "ai_examplesNeedAll": "Para usar ejemplos con este modelo, etiqueta al menos un elemento de cada clase.",
+    "ai_checkButton": "Probar primero con {count} etiquetas humanas",
+    "ai_checkHint": "Ejecuta la IA sobre etiquetas que no se usan como ejemplos y compara. No se guarda nada.",
+    "ai_checkRunning": "Comparando con etiquetas humanas",
+    "ai_checkResult": "Coincidió con {agreed} de {total} etiquetas humanas.",
+    "ai_checkFailed": "{count} no se pudieron comprobar."
 }

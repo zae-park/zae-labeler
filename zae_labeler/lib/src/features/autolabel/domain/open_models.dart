@@ -3,6 +3,8 @@
 // 모델 탭의 오픈 모델 목록. 앱에는 이 목록만 있고, 가중치는 사용자가 고를 때 브라우저로 받습니다.
 // 라이선스가 Apache-2.0·MIT인 모델만 넣습니다(앱이 MIT라 조건이 맞는 것만).
 // 모델 결과를 라벨 형식(label_codec)으로 바꾸는 것도 여기 있습니다.
+import 'dart:math' as math;
+
 import '../../../core/models/label/label_types.dart';
 import '../../../core/models/project/project_model.dart';
 
@@ -171,6 +173,15 @@ class LocalScore {
 }
 
 /// 찾은 물체 하나(이미지 크기 대비 0~1)
+/// 분류 모델(CLIP)이 본 이미지와 클래스 이름의 특징 벡터(길이 1로 맞춘 값).
+class LocalEmbedding {
+  final List<double> image;
+
+  /// 클래스 이름 순서대로
+  final List<List<double>> texts;
+  const LocalEmbedding(this.image, this.texts);
+}
+
 class LocalBox {
   final String label;
   final double score;
@@ -312,4 +323,53 @@ class LocalSelfTest {
   final String device;
   final String? error;
   const LocalSelfTest({required this.ok, this.ms = 0, this.device = 'wasm', this.error});
+}
+
+/// 예시 이미지들의 특징 벡터를 클래스마다 평균 낸 "기준점"(길이 1). 여러 클래스가 붙은 예시는 그 클래스들 모두에 더합니다.
+Map<String, List<double>> classPrototypes(Iterable<(Set<String> classes, List<double> image)> examples) {
+  final sum = <String, List<double>>{};
+  for (final (classes, v) in examples) {
+    for (final c in classes) {
+      final acc = sum.putIfAbsent(c, () => List.filled(v.length, 0.0));
+      if (acc.length != v.length) continue;
+      for (var i = 0; i < v.length; i++) {
+        acc[i] += v[i];
+      }
+    }
+  }
+  return {for (final e in sum.entries) e.key: _unit(e.value)};
+}
+
+List<double> _unit(List<double> v) {
+  var n = 0.0;
+  for (final x in v) {
+    n += x * x;
+  }
+  n = math.sqrt(n);
+  return n == 0 ? v : [for (final x in v) x / n];
+}
+
+double _dot(List<double> a, List<double> b) {
+  var s = 0.0;
+  for (var i = 0; i < math.min(a.length, b.length); i++) {
+    s += a[i] * b[i];
+  }
+  return s;
+}
+
+List<double> _softmax(List<double> logits) {
+  final m = logits.reduce(math.max);
+  final e = [for (final l in logits) math.exp(l - m)];
+  final sum = e.fold(0.0, (a, b) => a + b);
+  return [for (final x in e) x / sum];
+}
+
+/// 클래스 이름 점수와 예시 기준점 점수를 섞은 분류 점수. 기준점이 없는 클래스가 있으면 이름 점수만 씁니다.
+/// 이미지끼리의 비슷함은 이름과의 비슷함보다 값의 폭이 넓어 온도를 낮게(50) 잡고, 예시 쪽에 조금 더 무게를 둡니다.
+List<LocalScore> blendedScores(List<String> classes, LocalEmbedding e, Map<String, List<double>> prototypes, {double exampleWeight = 0.65}) {
+  final img = _unit(e.image);
+  final text = _softmax([for (final t in e.texts) 100 * _dot(img, _unit(t))]);
+  if (!classes.every(prototypes.containsKey)) return [for (final (i, c) in classes.indexed) LocalScore(c, text[i])];
+  final proto = _softmax([for (final c in classes) 50 * _dot(img, prototypes[c]!)]);
+  return [for (final (i, c) in classes.indexed) LocalScore(c, (1 - exampleWeight) * text[i] + exampleWeight * proto[i])];
 }

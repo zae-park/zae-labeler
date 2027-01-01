@@ -16,6 +16,8 @@ import '../data/claude_labeler.dart';
 import '../application/auto_label_provider.dart';
 import '../application/ai_usage_provider.dart';
 import '../application/local_models_provider.dart';
+import '../application/example_check.dart';
+import '../domain/label_examples.dart';
 import '../domain/open_models.dart';
 
 import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
@@ -67,6 +69,17 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   bool _obscure = true;
 
   List<ReviewItem>? _items;
+
+  /// 사람이 붙인 라벨 중 예시로 보낼 것과, 먼저 맞춰 볼 것(예시와 겹치지 않음)
+  List<LabelExample> _examples = const [];
+  List<LabelModel> _held = const [];
+  bool _useExamples = true;
+  Future<List<ClaudeExample>>? _claudeExamples;
+  Future<Map<String, List<double>>>? _prototypes;
+  bool _busy = false;
+  bool _checking = false;
+  ExampleCheckResult? _check;
+
   AutoLabelRunner? _runner;
   AutoLabelProgress? _progress;
   bool _finished = false;
@@ -83,7 +96,82 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
   Future<void> _loadItems() async {
     final labels = await ref.read(labelUseCasesProvider).loadAll(widget.project.id);
     if (!mounted) return;
-    setState(() => _items = computeProjectStats(widget.project, labels).items);
+    final examples = pickExamples(widget.project, labels);
+    final exampleIds = {for (final e in examples) e.itemId};
+    final heldIds = {for (final e in pickExamples(widget.project, labels, exclude: exampleIds, maxTotal: 6)) e.itemId};
+    setState(() {
+      _items = computeProjectStats(widget.project, labels).items;
+      _examples = examples;
+      _held = [
+        for (final m in labels)
+          if (heldIds.contains(m.dataId)) m,
+      ];
+    });
+  }
+
+  /// 이 실행 방식이 예시를 쓸 수 있는지: Claude는 지원하는 모든 종류, 기기 안 모델은 분류(CLIP)만.
+  bool get _examplesSupported => widget.localModel == null || widget.localModel!.task == OpenModelTask.zeroShotClassify;
+
+  /// 기기 안 분류 모델은 모든 클래스에 기준점이 있어야 예시를 씁니다.
+  bool get _examplesEnough => _examples.isNotEmpty && (widget.localModel == null || coversAllClasses(widget.project, _examples));
+
+  bool get _examplesActive => _examplesSupported && _examplesEnough && _useExamples;
+
+  /// 맞춰 보기를 할 수 있는 종류인지(키포인트 등은 비교 규칙이 없음)
+  bool get _canCheck => _held.isNotEmpty && answersAgree(widget.project.mode, const {}, const {}) != null;
+
+  Future<List<AutoLabelFile>> Function(String) get _load {
+    final load = ref.read(autoLabelFileLoaderProvider);
+    return (id) => load(widget.project, id);
+  }
+
+  /// 지금 설정(예시 포함 여부)으로 항목 하나를 묻는 함수. Claude는 키를 저장한 뒤 부릅니다.
+  Future<AskLabel?> _ask() async {
+    final project = widget.project;
+    if (widget.localModel case final m?) {
+      if (!await ref.read(localModelsProvider.notifier).download(m)) return null;
+      final engine = ref.read(localModelEngineProvider);
+      final protos = _examplesActive ? await (_prototypes ??= buildClassPrototypes(engine, m, project, _examples, _load)) : const <String, List<double>>{};
+      return localModelAsk(engine, m, project, prototypes: protos);
+    }
+    final key = ref.read(autoLabelSettingsProvider).apiKey;
+    if (key.isEmpty) return null;
+    final labeler = ClaudeLabeler(client: ref.read(autoLabelHttpClientProvider), apiKey: key, model: _model);
+    final examples = _examplesActive ? await (_claudeExamples ??= _loadClaudeExamples()) : const <ClaudeExample>[];
+    return (files) => labeler.label(project, files, examples: examples);
+  }
+
+  Future<List<ClaudeExample>> _loadClaudeExamples() async {
+    final out = <ClaudeExample>[];
+    for (final e in _examples) {
+      try {
+        final files = await _load(e.itemId);
+        out.add(ClaudeExample(files, ClaudeLabeler.exampleAnswer(widget.project, e.answer, files)));
+      } catch (_) {
+        // 파일을 읽지 못한 예시는 빼고 보냅니다.
+      }
+    }
+    return out;
+  }
+
+  Future<void> _runCheck() async {
+    if (widget.localModel == null) await ref.read(autoLabelSettingsProvider.notifier).save(apiKey: _key.text, model: _model);
+    setState(() {
+      _checking = true;
+      _check = null;
+    });
+    ExampleCheckResult? result;
+    try {
+      final ask = await _ask();
+      if (ask != null) result = await checkAgainstHumans(project: widget.project, humans: _held, loadFiles: _load, ask: ask, cancelled: () => !mounted);
+    } finally {
+      if (mounted) {
+        setState(() {
+          _checking = false;
+          _check = result;
+        });
+      }
+    }
   }
 
   @override
@@ -93,10 +181,17 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     super.dispose();
   }
 
-  List<String> _targets(_Scope scope) => [
-    for (final i in _items ?? const <ReviewItem>[])
-      if (widget.project.review[i.id]?.status != ReviewStatus.approved && (scope == _Scope.notApproved || i.status == LabelStatus.incomplete)) i.id,
-  ];
+  /// 예시로 쓰는 항목은 AI가 다시 라벨링하지 않습니다(자기 답을 베끼게 되므로).
+  List<String> _targets(_Scope scope) {
+    final examples = _examplesActive ? {for (final e in _examples) e.itemId} : const <String>{};
+    return [
+      for (final i in _items ?? const <ReviewItem>[])
+        if (widget.project.review[i.id]?.status != ReviewStatus.approved &&
+            !examples.contains(i.id) &&
+            (scope == _Scope.notApproved || i.status == LabelStatus.incomplete))
+          i.id,
+    ];
+  }
 
   Future<void> _start() async {
     if (widget.localModel case final m?) return _startLocal(m);
@@ -108,12 +203,14 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     final all = _targets(_scope);
     final ids = _limit == null ? all : all.take(_limit!).toList();
     final project = widget.project;
-    final labeler = ClaudeLabeler(client: ref.read(autoLabelHttpClientProvider), apiKey: key, model: _model);
-    final load = ref.read(autoLabelFileLoaderProvider);
+    setState(() => _busy = true);
+    final ask = await _ask();
+    if (!mounted) return;
+    if (ask == null) return setState(() => _busy = false);
     final runner = AutoLabelRunner(
       project: project,
-      loadFiles: (id) => load(project, id),
-      ask: (files) => labeler.label(project, files),
+      loadFiles: _load,
+      ask: ask,
       labels: ref.read(labelUseCasesProvider),
       markReview: ref.read(projectListProvider.notifier).setReviewMarks,
       source: autoLabelModelName(_model),
@@ -145,11 +242,12 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
     final all = _targets(_scope);
     final ids = _limit == null ? all : all.take(_limit!).toList();
     final project = widget.project;
-    final load = ref.read(autoLabelFileLoaderProvider);
+    // 묻는 함수를 만들 때 모델을 받고(진행은 모델 탭과 같은 상태로 보입니다), 예시가 있으면 기준점도 만듭니다.
+    late AskLabel ask;
     final runner = AutoLabelRunner(
       project: project,
-      loadFiles: (id) => load(project, id),
-      ask: localModelAsk(ref.read(localModelEngineProvider), m, project),
+      loadFiles: _load,
+      ask: (files) => ask(files),
       labels: ref.read(labelUseCasesProvider),
       markReview: ref.read(projectListProvider.notifier).setReviewMarks,
       source: m.name,
@@ -159,8 +257,8 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
       _runner = runner;
       _progress = AutoLabelProgress(total: ids.length);
     });
-    // 아직 받지 않았으면 먼저 받습니다(진행은 모델 탭과 같은 상태로 보입니다).
-    if (!await ref.read(localModelsProvider.notifier).download(m)) {
+    final prepared = await _ask();
+    if (prepared == null) {
       if (mounted) {
         setState(() {
           _progress = AutoLabelProgress(total: ids.length, stopError: ref.read(localModelsProvider)[m.id]?.error ?? 'download failed');
@@ -169,6 +267,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
       }
       return;
     }
+    ask = prepared;
     final result = await runner.run(
       ids,
       onProgress: (p) {
@@ -208,7 +307,9 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
         if (_runner == null)
           FilledButton(
             key: const ValueKey('auto-label-start'),
-            onPressed: _items != null && (widget.localModel != null || _key.text.trim().isNotEmpty) && _targets(_scope).isNotEmpty ? _start : null,
+            onPressed: !_busy && !_checking && _items != null && (widget.localModel != null || _key.text.trim().isNotEmpty) && _targets(_scope).isNotEmpty
+                ? _start
+                : null,
             child: Text(context.l10n.ai_start),
           ),
       ],
@@ -274,7 +375,8 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           Text(l.local_runsHere, key: const ValueKey('auto-label-local'), style: muted),
           const SizedBox(height: 12),
         ],
-        if (_items == null)
+        if (_items != null && _examplesSupported) ...[_examplesSection(context), const SizedBox(height: 12)],
+        if (_items == null || _busy)
           const LinearProgressIndicator()
         else if (notApproved == 0)
           Text(l.ai_nothing)
@@ -306,6 +408,82 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
         const SizedBox(height: 8),
         if (widget.localModel == null) Text(l.ai_privacy, style: muted),
       ],
+    );
+  }
+
+  Widget _examplesSection(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
+    final local = widget.localModel != null;
+    final String detail;
+    if (_examples.isEmpty) {
+      detail = l.ai_examplesNone;
+    } else if (!_examplesEnough) {
+      detail = l.ai_examplesNeedAll;
+    } else {
+      detail = local ? l.ai_examplesLocal(_examples.length) : l.ai_examplesOn(_examples.length);
+    }
+    final check = _check;
+    return Container(
+      key: const ValueKey('auto-label-examples'),
+      padding: const EdgeInsets.fromLTRB(12, 4, 4, 10),
+      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerLow, borderRadius: BorderRadius.circular(12)),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(LucideIcons.graduationCap, size: 18, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(child: Text(l.ai_examplesTitle, style: theme.textTheme.titleSmall)),
+              Switch(
+                key: const ValueKey('auto-label-examples-switch'),
+                value: _examplesEnough && _useExamples,
+                onChanged: _examplesEnough && !_checking
+                    ? (v) => setState(() {
+                        _useExamples = v;
+                        _check = null;
+                      })
+                    : null,
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: Text(detail, style: muted),
+          ),
+          if (_canCheck && (widget.localModel != null || _key.text.trim().isNotEmpty)) ...[
+            const SizedBox(height: 8),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 12,
+              runSpacing: 4,
+              children: [
+                OutlinedButton.icon(
+                  key: const ValueKey('auto-label-check'),
+                  icon: _checking
+                      ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(LucideIcons.listChecks, size: 18),
+                  label: Text(_checking ? l.ai_checkRunning : l.ai_checkButton(_held.length)),
+                  onPressed: _checking || _busy ? null : _runCheck,
+                ),
+                if (check != null)
+                  Text(
+                    [l.ai_checkResult(check.agreed, check.compared), if (check.failed > 0) l.ai_checkFailed(check.failed)].join(' '),
+                    key: const ValueKey('auto-label-check-result'),
+                    style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Text(l.ai_checkHint, style: muted),
+            ),
+          ],
+        ],
+      ),
     );
   }
 

@@ -5289,4 +5289,47 @@ class AppLocalizationsEs extends AppLocalizations {
   String data_showFiles(int count) {
     return 'Ver archivos ($count)';
   }
+
+  @override
+  String get ai_examplesTitle => 'Aprender de etiquetas humanas';
+
+  @override
+  String ai_examplesOn(int count) {
+    return 'Envía $count etiquetas hechas por personas como ejemplos, para que la IA siga los criterios de este proyecto. Cada solicitud es más grande, pero los ejemplos se guardan en caché desde el segundo elemento.';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return 'Usa $count etiquetas hechas por personas para aprender cómo se ve cada clase en este proyecto.';
+  }
+
+  @override
+  String get ai_examplesNone =>
+      'Todavía no hay etiquetas hechas o aprobadas por personas. Cuando etiquetes algunos elementos, la IA podrá usarlos como ejemplos.';
+
+  @override
+  String get ai_examplesNeedAll =>
+      'Para usar ejemplos con este modelo, etiqueta al menos un elemento de cada clase.';
+
+  @override
+  String ai_checkButton(int count) {
+    return 'Probar primero con $count etiquetas humanas';
+  }
+
+  @override
+  String get ai_checkHint =>
+      'Ejecuta la IA sobre etiquetas que no se usan como ejemplos y compara. No se guarda nada.';
+
+  @override
+  String get ai_checkRunning => 'Comparando con etiquetas humanas';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return 'Coincidió con $agreed de $total etiquetas humanas.';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count no se pudieron comprobar.';
+  }
 }

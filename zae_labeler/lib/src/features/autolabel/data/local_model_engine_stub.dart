@@ -24,6 +24,9 @@ class _Unsupported implements LocalModelEngine {
   Future<List<LocalScore>> classify(OpenModel model, Uint8List image, List<String> labels) async => _no();
 
   @override
+  Future<LocalEmbedding> embed(OpenModel model, Uint8List image, List<String> labels) async => _no();
+
+  @override
   Future<List<LocalBox>> detect(OpenModel model, Uint8List image, {List<String>? labels}) async => _no();
 
   @override

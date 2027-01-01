@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/di/providers.dart';
 import '../../../core/models/project/project_model.dart';
+import '../data/claude_labeler.dart' show AutoLabelFile;
 import '../data/local_model_engine.dart';
+import '../domain/label_examples.dart';
 import '../domain/open_models.dart';
 import 'auto_label_runner.dart';
 
@@ -171,11 +173,38 @@ class LocalSelfTestNotifier extends Notifier<Map<String, LocalTestState>> {
 final localSelfTestProvider = NotifierProvider<LocalSelfTestNotifier, Map<String, LocalTestState>>(LocalSelfTestNotifier.new);
 
 /// 오픈 모델로 항목 하나를 라벨링하는 함수(결과는 label_codec 형식).
-AskLabel localModelAsk(LocalModelEngine engine, OpenModel model, Project project) => (files) async {
+/// [prototypes]: 사람이 붙인 예시로 만든 클래스 기준점([buildClassPrototypes]). 있으면 분류 점수에 섞습니다.
+AskLabel localModelAsk(LocalModelEngine engine, OpenModel model, Project project, {Map<String, List<double>> prototypes = const {}}) => (files) async {
   final img = files.where((f) => f.isImage).firstOrNull ?? (throw const LocalModelNoResult('Not an image.'));
   if (model.task == OpenModelTask.zeroShotClassify) {
+    if (prototypes.isNotEmpty) {
+      final e = await engine.embed(model, img.bytes!, project.classes);
+      return classificationToLabel(project, blendedScores(project.classes, e, prototypes));
+    }
     return classificationToLabel(project, await engine.classify(model, img.bytes!, project.classes));
   }
   final boxes = await engine.detect(model, img.bytes!, labels: model.task == OpenModelTask.zeroShotDetect ? project.classes : null);
   return boxesToLabel(project, boxes);
 };
+
+/// 사람이 붙인 예시 이미지들로 클래스 기준점을 만듭니다. 읽지 못한 예시는 건너뜁니다.
+Future<Map<String, List<double>>> buildClassPrototypes(
+  LocalModelEngine engine,
+  OpenModel model,
+  Project project,
+  List<LabelExample> examples,
+  Future<List<AutoLabelFile>> Function(String itemId) load,
+) async {
+  final vectors = <(Set<String>, List<double>)>[];
+  for (final ex in examples) {
+    try {
+      final img = (await load(ex.itemId)).where((f) => f.isImage).firstOrNull;
+      if (img == null) continue;
+      final e = await engine.embed(model, img.bytes!, project.classes);
+      vectors.add((answerClasses(ex.answer), e.image));
+    } catch (_) {
+      // 파일을 읽지 못한 예시는 빼고 갑니다.
+    }
+  }
+  return classPrototypes(vectors);
+}
