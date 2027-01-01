@@ -9,9 +9,8 @@ import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
-import '../../../../core/di/providers.dart';
 import '../../../../core/models/project/project_model.dart';
-import '../../../onboarding/onboarding.dart';
+import '../widgets/first_steps_card.dart';
 import '../../../autolabel/autolabel.dart' show ModelHubView;
 import '../../../agent/agent.dart';
 import '../../../auth/auth.dart';
@@ -62,11 +61,10 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
     super.dispose();
   }
 
-  /// 시작 안내(계정 메뉴의 도움말). 처음 사용자는 빈 상태 화면과 라벨링 화면의 팁으로 안내합니다.
+  /// 도움말(계정 메뉴·옆 메뉴): 첫 걸음 단계를 대화상자로. 처음 사용자는 빈 화면 → 목록 위 첫 걸음 카드 → 화면별 안내 띠로 안내합니다.
   Future<void> _showOnboarding() async {
     if (!mounted) return;
-    await showDialog(context: context, barrierDismissible: true, builder: (_) => const OnboardingDialog());
-    await ref.read(userPreferenceServiceProvider).setHasSeenOnboarding(true);
+    await showFirstStepsDialog(context, projects: ref.read(projectListProvider).value ?? const [], onCreate: _createProject);
   }
 
   /// 동기화 버튼으로 동기화한 뒤 목록·요약을 다시 읽습니다.
@@ -265,6 +263,7 @@ class _ProjectListPageState extends ConsumerState<ProjectListPage> {
                             : Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
+                                  FirstStepsCard(projects: all, onCreate: _createProject),
                                   ProjectDashboard(projects: all, onOpenActivity: () => openActivityFeedPage(context, all)),
                                   listHeader,
                                 ],

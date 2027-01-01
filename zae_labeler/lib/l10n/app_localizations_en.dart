@@ -67,9 +67,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No projects available. Please create a project.';
 
   @override
-  String get appbar_onboarding => 'Onboarding Again';
-
-  @override
   String get appbar_refresh => 'Refresh';
 
   @override
@@ -305,15 +302,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notFound_goHome => 'Go home now';
-
-  @override
-  String get onboarding_welcome => 'Welcome to ZAE Labeler!';
-
-  @override
-  String get onboarding_project => 'Create a project or import one.';
-
-  @override
-  String get onboarding_label => 'Add data and start labeling.';
 
   @override
   String get common_close => 'Close';
@@ -5105,4 +5093,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get review_editNote => 'Edit note';
+
+  @override
+  String get firstSteps_title => 'Getting started';
+
+  @override
+  String get firstSteps_body =>
+      'Try these four steps once and you will know the whole flow.';
+
+  @override
+  String get firstSteps_create => 'Create a project';
+
+  @override
+  String get firstSteps_label => 'Add labels';
+
+  @override
+  String get firstSteps_review => 'Review labels';
+
+  @override
+  String get firstSteps_export => 'Export';
+
+  @override
+  String get firstSteps_go => 'Try it';
+
+  @override
+  String get firstSteps_allDone =>
+      'You have tried every step. Start with your own data now.';
+
+  @override
+  String get firstSteps_showOnList => 'Show on the project list';
+
+  @override
+  String get tip_review =>
+      'Here you approve labels or flag ones that need fixing. New to reviewing? See how it works first.';
+
+  @override
+  String get tip_project =>
+      'Add data and classes, and you can start labeling right away. First project? See how it works first.';
 }

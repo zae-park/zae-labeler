@@ -66,9 +66,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get projectList_empty => 'No hay proyectos. Crea uno.';
 
   @override
-  String get appbar_onboarding => 'Ver la introducción otra vez';
-
-  @override
   String get appbar_refresh => 'Actualizar';
 
   @override
@@ -307,15 +304,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get notFound_goHome => 'Ir al inicio ahora';
-
-  @override
-  String get onboarding_welcome => '¡Te damos la bienvenida a ZAE Labeler!';
-
-  @override
-  String get onboarding_project => 'Crea un proyecto o importa uno.';
-
-  @override
-  String get onboarding_label => 'Añade datos y empieza a etiquetar.';
 
   @override
   String get common_close => 'Cerrar';
@@ -5155,4 +5143,41 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get review_editNote => 'Editar nota';
+
+  @override
+  String get firstSteps_title => 'Primeros pasos';
+
+  @override
+  String get firstSteps_body =>
+      'Prueba estos cuatro pasos una vez y conocerás todo el flujo.';
+
+  @override
+  String get firstSteps_create => 'Crear un proyecto';
+
+  @override
+  String get firstSteps_label => 'Etiquetar';
+
+  @override
+  String get firstSteps_review => 'Revisar etiquetas';
+
+  @override
+  String get firstSteps_export => 'Exportar';
+
+  @override
+  String get firstSteps_go => 'Probar';
+
+  @override
+  String get firstSteps_allDone =>
+      'Ya probaste todos los pasos. Empieza con tus propios datos.';
+
+  @override
+  String get firstSteps_showOnList => 'Mostrar en la lista de proyectos';
+
+  @override
+  String get tip_review =>
+      'Aquí apruebas etiquetas o marcas las que hay que corregir. ¿Primera vez? Mira primero cómo funciona.';
+
+  @override
+  String get tip_project =>
+      'Añade datos y clases y podrás etiquetar enseguida. ¿Primer proyecto? Mira primero cómo funciona.';
 }

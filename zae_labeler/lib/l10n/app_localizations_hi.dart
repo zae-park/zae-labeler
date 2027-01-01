@@ -67,9 +67,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'कोई प्रोजेक्ट नहीं है। कृपया एक प्रोजेक्ट बनाएँ।';
 
   @override
-  String get appbar_onboarding => 'परिचय फिर से देखें';
-
-  @override
   String get appbar_refresh => 'रीफ़्रेश';
 
   @override
@@ -305,15 +302,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notFound_goHome => 'अभी होम पर जाएँ';
-
-  @override
-  String get onboarding_welcome => 'ZAE Labeler में आपका स्वागत है!';
-
-  @override
-  String get onboarding_project => 'एक प्रोजेक्ट बनाएँ या आयात करें।';
-
-  @override
-  String get onboarding_label => 'डेटा जोड़ें और लेबलिंग शुरू करें।';
 
   @override
   String get common_close => 'बंद करें';
@@ -5110,4 +5098,41 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get review_editNote => 'नोट बदलें';
+
+  @override
+  String get firstSteps_title => 'शुरुआत करें';
+
+  @override
+  String get firstSteps_body =>
+      'ये चार चरण एक बार आज़माएँ, पूरा तरीका समझ आ जाएगा।';
+
+  @override
+  String get firstSteps_create => 'प्रोजेक्ट बनाएँ';
+
+  @override
+  String get firstSteps_label => 'लेबल लगाएँ';
+
+  @override
+  String get firstSteps_review => 'लेबल जाँचें';
+
+  @override
+  String get firstSteps_export => 'एक्सपोर्ट करें';
+
+  @override
+  String get firstSteps_go => 'आज़माएँ';
+
+  @override
+  String get firstSteps_allDone =>
+      'आपने सभी चरण आज़मा लिए। अब अपने डेटा से शुरू करें।';
+
+  @override
+  String get firstSteps_showOnList => 'प्रोजेक्ट सूची में फिर दिखाएँ';
+
+  @override
+  String get tip_review =>
+      'यहाँ आप लेबल मंज़ूर करते हैं या सुधार के लिए चिह्नित करते हैं। पहली बार? पहले तरीका देख लें।';
+
+  @override
+  String get tip_project =>
+      'डेटा और क्लास जोड़ें, फिर तुरंत लेबलिंग शुरू करें। पहला प्रोजेक्ट? पहले तरीका देख लें।';
 }

@@ -147,6 +147,31 @@
       <footer><a href="/faq/">FAQ</a> · <a href="/features/">Features</a> · <a href="/formats/">Export formats</a> · <a href="/compare/">Compare tools</a> · Open source · <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>
     </main>
   </div>
+  <!-- intro-i18n: dart run tool/gen_site.dart --intro 로 만듭니다 -->
+  <script>
+    (function () {
+      var T = {"ko":{"h":"ko","t":"설치 없이 브라우저에서 바로 라벨링","s":"데이터는 서버에 올리지 않고 내 기기에만 저장됩니다.","l":"앱을 불러오는 중…","f":["항목 분류","박스 그리기","다각형 윤곽","키포인트 찍기","영역 칠하기","텍스트·시계열 구간","함께 라벨링","검수·결과 비교","AI 자동 라벨링","COCO·YOLO로 내보내기"]},"ja":{"h":"ja","t":"データラベリングを、ブラウザでそのまま","s":"データはサーバーにアップロードされず、端末の中だけに保存されます。","l":"アプリを読み込んでいます…","f":["項目の分類","ボックスを描く","ポリゴンで囲む","キーポイントを打つ","領域を塗る","テキスト・時間範囲","みんなでラベリング","レビューと比較","AI下書き","COCO・YOLO で書き出し"]},"zh":{"h":"zh-Hans","t":"在浏览器中直接进行数据标注","s":"数据不会上传到服务器，只保存在你的设备上。","l":"正在加载应用…","f":["逐项分类","画框","多边形轮廓","标关键点","涂抹区域","文本·时间范围","多人协作标注","审核与比较","AI 预标注","导出为 COCO/YOLO"]},"es":{"h":"es","t":"Etiquetado de datos, directamente en tu navegador","s":"Tus datos nunca salen de tu dispositivo.","l":"Cargando la app…","f":["Clasificar elementos","Dibujar cajas","Contornos con polígonos","Marcar puntos clave","Pintar zonas","Rangos de texto y tiempo","Etiquetar en equipo","Revisar y comparar","Etiquetado automático con IA","Exportar a COCO y YOLO"]},"hi":{"h":"hi","t":"डेटा लेबलिंग, सीधे आपके ब्राउज़र में","s":"आपका डेटा कभी आपके डिवाइस से बाहर नहीं जाता।","l":"ऐप लोड हो रहा है…","f":["आइटम वर्गीकरण","बॉक्स बनाएँ","पॉलीगॉन आउटलाइन","कीपॉइंट लगाएँ","क्षेत्र रंगें","टेक्स्ट·समय दायरे","साथ मिलकर लेबल करें","समीक्षा और तुलना","AI ऑटो-लेबलिंग","COCO और YOLO में एक्सपोर्ट"]}};
+      var ok = ["en","ko","ja","zh","es","hi"];
+      function pick() {
+        try { var s = localStorage.getItem('flutter.user_locale'); if (s) { s = s.replace(/"/g, ''); if (ok.indexOf(s) >= 0) return s; } } catch (e) {}
+        var q = /[?&]lang=([a-zA-Z]+)/.exec(location.search); if (q && ok.indexOf(q[1].toLowerCase()) >= 0) return q[1].toLowerCase();
+        var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        var c = String(ls[0]).toLowerCase().split('-')[0]; return ok.indexOf(c) >= 0 ? c : 'en';
+      }
+      var t = T[pick()]; if (!t) return;
+      var root = document.getElementById('intro'); if (!root) return;
+      document.documentElement.lang = t.h;
+      root.querySelector('.tag').textContent = t.t;
+      root.querySelector('.sub').textContent = t.s;
+      root.querySelector('.loading').lastChild.textContent = t.l;
+      var li = root.querySelectorAll('ul[aria-label="Features"] li');
+      for (var i = 0; i < li.length && i < t.f.length; i++) li[i].textContent = t.f[i];
+      var fx = root.querySelector('.facts'); if (fx) fx.hidden = true;
+      var en = root.querySelector('.langs span'), cur = root.querySelector('.langs a[hreflang="' + t.h + '"]');
+      if (en && cur) { en.removeAttribute('aria-current'); en.style.fontWeight = '400'; en.style.borderColor = '#E4E2EA'; cur.setAttribute('aria-current', 'page'); cur.style.fontWeight = '700'; cur.style.borderColor = '#6D5DF6'; }
+    })();
+  </script>
+  <!-- /intro-i18n -->
   <script>
     window.addEventListener('flutter-first-frame', function () {
       var el = document.getElementById('intro');

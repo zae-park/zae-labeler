@@ -65,9 +65,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get projectList_empty => 'プロジェクトがありません。プロジェクトを作成してください。';
 
   @override
-  String get appbar_onboarding => 'はじめにをもう一度';
-
-  @override
   String get appbar_refresh => '更新';
 
   @override
@@ -300,15 +297,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get notFound_goHome => '今すぐホームへ';
-
-  @override
-  String get onboarding_welcome => 'ZAE Labelerへようこそ！';
-
-  @override
-  String get onboarding_project => 'プロジェクトを作成するか、読み込みましょう。';
-
-  @override
-  String get onboarding_label => 'データを追加してラベリングを始めましょう。';
 
   @override
   String get common_close => '閉じる';
@@ -4924,4 +4912,37 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get review_editNote => 'メモを編集';
+
+  @override
+  String get firstSteps_title => 'はじめの一歩';
+
+  @override
+  String get firstSteps_body => '4つのステップを一度ずつ試すと、全体の流れがわかります。';
+
+  @override
+  String get firstSteps_create => 'プロジェクトを作る';
+
+  @override
+  String get firstSteps_label => 'ラベルを付ける';
+
+  @override
+  String get firstSteps_review => 'レビューしてみる';
+
+  @override
+  String get firstSteps_export => '書き出す';
+
+  @override
+  String get firstSteps_go => '試す';
+
+  @override
+  String get firstSteps_allDone => 'すべてのステップを試しました。自分のデータで始めましょう。';
+
+  @override
+  String get firstSteps_showOnList => 'プロジェクト一覧に再表示';
+
+  @override
+  String get tip_review => 'ここでラベルを確認したり、修正が必要と印を付けたりします。初めてなら使い方を先に見てください。';
+
+  @override
+  String get tip_project => 'データとクラスを決めれば、すぐにラベル付けを始められます。初めてなら使い方を先に見てください。';
 }

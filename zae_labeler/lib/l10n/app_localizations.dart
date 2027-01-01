@@ -214,12 +214,6 @@ abstract class AppLocalizations {
   /// **'No projects available. Please create a project.'**
   String get projectList_empty;
 
-  /// No description provided for @appbar_onboarding.
-  ///
-  /// In en, this message translates to:
-  /// **'Onboarding Again'**
-  String get appbar_onboarding;
-
   /// No description provided for @appbar_refresh.
   ///
   /// In en, this message translates to:
@@ -655,24 +649,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Go home now'**
   String get notFound_goHome;
-
-  /// No description provided for @onboarding_welcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to ZAE Labeler!'**
-  String get onboarding_welcome;
-
-  /// No description provided for @onboarding_project.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a project or import one.'**
-  String get onboarding_project;
-
-  /// No description provided for @onboarding_label.
-  ///
-  /// In en, this message translates to:
-  /// **'Add data and start labeling.'**
-  String get onboarding_label;
 
   /// No description provided for @common_close.
   ///
@@ -8503,6 +8479,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit note'**
   String get review_editNote;
+
+  /// No description provided for @firstSteps_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get firstSteps_title;
+
+  /// No description provided for @firstSteps_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Try these four steps once and you will know the whole flow.'**
+  String get firstSteps_body;
+
+  /// No description provided for @firstSteps_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project'**
+  String get firstSteps_create;
+
+  /// No description provided for @firstSteps_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add labels'**
+  String get firstSteps_label;
+
+  /// No description provided for @firstSteps_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review labels'**
+  String get firstSteps_review;
+
+  /// No description provided for @firstSteps_export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get firstSteps_export;
+
+  /// No description provided for @firstSteps_go.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it'**
+  String get firstSteps_go;
+
+  /// No description provided for @firstSteps_allDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have tried every step. Start with your own data now.'**
+  String get firstSteps_allDone;
+
+  /// No description provided for @firstSteps_showOnList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on the project list'**
+  String get firstSteps_showOnList;
+
+  /// No description provided for @tip_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you approve labels or flag ones that need fixing. New to reviewing? See how it works first.'**
+  String get tip_review;
+
+  /// No description provided for @tip_project.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data and classes, and you can start labeling right away. First project? See how it works first.'**
+  String get tip_project;
 }
 
 class _AppLocalizationsDelegate
