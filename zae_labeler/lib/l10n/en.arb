@@ -194,7 +194,7 @@
         }
     },
     "projectList_emptyTitle": "No projects yet",
-    "projectList_emptyBody": "Create a project to start labeling, or import a project file.",
+    "projectList_emptyBody": "A project holds the images or text you want to label and the names you will tag them with. New here? Try the sample first.",
     "projectTile_dataCount": "{count} items",
     "@projectTile_dataCount": {
         "placeholders": {
@@ -246,7 +246,7 @@
     "configPage_stepBasics": "Name & mode",
     "configPage_stepData": "Data",
     "configPage_create": "Create project",
-    "configPage_classHint": "Type a class and press Enter. Paste a comma-separated list to add several at once.",
+    "configPage_classHint": "Classes are the names you will tag items with (e.g. cat, dog). Type one and press Enter, or paste a comma-separated list.",
     "configPage_classOrderHint": "Drag to reorder. The first nine get the 1–9 shortcuts.",
     "configPage_noClasses": "No classes yet.",
     "configPage_noData": "No data yet. Add the files you want to label.",
@@ -1989,8 +1989,8 @@
     },
     "keypoint_pointsTitle": "Points",
     "segmentation_toolsTitle": "Tools",
-    "status_aiDraft": "AI draft",
-    "labeling_aiDraftTitle": "Drafted by {agent}",
+    "status_aiDraft": "AI suggestion",
+    "labeling_aiDraftTitle": "Suggested by {agent}",
     "@labeling_aiDraftTitle": {
         "placeholders": {
             "agent": {
@@ -2001,7 +2001,7 @@
     "labeling_aiDraftBody": "Check it. If it's right, confirm; if not, fix it and then confirm.",
     "labeling_aiDraftEdited": "Edited",
     "labeling_aiConfirmNext": "Confirm & next",
-    "review_aiAccuracy": "AI draft accuracy",
+    "review_aiAccuracy": "AI suggestion accuracy",
     "review_aiAcceptRate": "{percent}% kept as is ({count} confirmed)",
     "@review_aiAcceptRate": {
         "placeholders": {
@@ -2198,13 +2198,13 @@
     "guide_box1_t": "Drag to draw",
     "guide_box1_b": "Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.",
     "guide_box2_t": "Fix the class right away",
-    "guide_box2_b": "Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.",
+    "guide_box2_b": "Drew it with the wrong class? Tap the tag on that box and pick the right one.",
     "guide_box3_t": "Tap to select, then adjust",
     "guide_box3_b": "Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.",
     "guide_box4_t": "Picking overlapping boxes",
     "guide_box4_b": "Tapping where boxes overlap selects the smallest one first. Tap the same spot again to cycle through them.",
     "guide_box5_t": "Check them one by one",
-    "guide_box5_b": "“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.",
+    "guide_box5_b": "“Next box” zooms into each box in turn — handy for checking AI suggestions or someone else’s work.",
     "guide_zoom_t": "Zoom in for precision",
     "guide_zoom_bTouch": "Pinch with two fingers to zoom and pan. While you draw or resize, a magnifier shows what is under your finger. Long-press for the quick menu.",
     "guide_zoom_bDesktop": "Scroll to zoom and drag with the wheel pressed to pan (pinch on a trackpad). Right-click for the quick menu.",
@@ -2248,23 +2248,23 @@
     "guide_pc2_t": "Add data",
     "guide_pc2_bTouch": "Use “Choose files” or “Choose folder”. ZIPs are unpacked, and you can paste a list of web addresses too. Data stays on this device.",
     "guide_pc2_bDesktop": "Drag files, folders or ZIPs onto the window, or use the buttons. You can paste a list of web addresses too. Data stays on this device.",
-    "guide_pc3_t": "Set the classes",
+    "guide_pc3_t": "Set the classes (names)",
     "guide_pc3_b": "Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.",
     "guide_pc4_t": "Start labeling",
-    "guide_pc4_b": "Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.",
+    "guide_pc4_b": "Tap “Label” on the project card to begin. Your work saves automatically.",
     "guide_rv1_t": "See it at a glance",
-    "guide_rv1_b": "Check labeled / warning / not labeled and the class mix, then narrow the list with the status, review and class filters.",
+    "guide_rv1_b": "The summary shows how much is labeled. Use the filters to see only what you need.",
     "guide_rv2_t": "Approve or flag",
     "guide_rv2_bTouch": "Swipe an item right to approve, left to flag it for fixing. You can leave a note on a flag.",
     "guide_rv2_bDesktop": "Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.",
-    "guide_rv3_t": "Imported labels and AI drafts",
-    "guide_rv3_b": "Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.",
+    "guide_rv3_t": "AI suggestions",
+    "guide_rv3_b": "Labels made by AI or brought in from another tool show as “AI suggestion”. Open each one to confirm or fix it.",
     "guide_rv4_t": "Export",
     "guide_rv4_b": "Pick a format to preview and download it. Pick several and they come bundled in one ZIP.",
     "guide_cb1_t": "Send an invite link",
     "guide_cb1_b": "Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.",
     "guide_cb2_t": "Roles",
-    "guide_cb2_b": "Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.",
+    "guide_cb2_b": "Edit: can label. Review: can also settle disagreements. View: read only. Change it any time in the member list.",
     "guide_cb3_t": "Share the data",
     "guide_cb3_b": "The owner uploads data to their own Google Drive and members download it. Members who already have the files can link them directly.",
     "guide_cb4_t": "Settle disagreements",
@@ -2705,7 +2705,7 @@
     "local_ready": "Downloaded",
     "local_failed": "Download failed",
     "local_webOnly": "Available in the web app (Chrome, Edge).",
-    "local_desktopHint": "Pre-label there and the labels sync to this app and your phone; turn on Drive backup to bring the files too.",
+    "local_desktopHint": "Let AI label there first; the labels sync to this app and your phone, and Drive backup brings the files too.",
     "@local_sizeApprox": {
         "placeholders": {
             "mb": {
@@ -2890,7 +2890,7 @@
     "projectTile_addData": "Add data",
     "projectTile_noData": "No data yet",
     "projectList_trySample": "Try a sample",
-    "projectList_trySampleHint": "Label 9 shape images right away to see how it works.",
+    "projectList_trySampleHint": "9 shape images, about a minute. You can delete it afterwards.",
     "sample_name": "Sample: shapes",
     "sample_circle": "circle",
     "sample_square": "square",
@@ -3027,5 +3027,10 @@
     "firstSteps_allDone": "You have tried every step. Start with your own data now.",
     "firstSteps_showOnList": "Show on the project list",
     "tip_review": "Here you approve labels or flag ones that need fixing. New to reviewing? See how it works first.",
-    "tip_project": "Add data and classes, and you can start labeling right away. First project? See how it works first."
+    "tip_project": "Add data, then the names (classes) to tag it with, and you can start labeling. First project? See how it works first.",
+    "firstSteps_createHint": "Put your data and names together",
+    "firstSteps_labelHint": "Pick the right name for each item",
+    "firstSteps_reviewHint": "Approve right labels, flag wrong ones",
+    "firstSteps_exportHint": "Download files for training (COCO, YOLO…)",
+    "projectList_orOwnData": "Or start with your own data"
 }

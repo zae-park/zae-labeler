@@ -917,7 +917,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_emptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Create a project to start labeling, or import a project file.'**
+  /// **'A project holds the images or text you want to label and the names you will tag them with. New here? Try the sample first.'**
   String get projectList_emptyBody;
 
   /// No description provided for @projectTile_dataCount.
@@ -1085,7 +1085,7 @@ abstract class AppLocalizations {
   /// No description provided for @configPage_classHint.
   ///
   /// In en, this message translates to:
-  /// **'Type a class and press Enter. Paste a comma-separated list to add several at once.'**
+  /// **'Classes are the names you will tag items with (e.g. cat, dog). Type one and press Enter, or paste a comma-separated list.'**
   String get configPage_classHint;
 
   /// No description provided for @configPage_classOrderHint.
@@ -5705,13 +5705,13 @@ abstract class AppLocalizations {
   /// No description provided for @status_aiDraft.
   ///
   /// In en, this message translates to:
-  /// **'AI draft'**
+  /// **'AI suggestion'**
   String get status_aiDraft;
 
   /// No description provided for @labeling_aiDraftTitle.
   ///
   /// In en, this message translates to:
-  /// **'Drafted by {agent}'**
+  /// **'Suggested by {agent}'**
   String labeling_aiDraftTitle(String agent);
 
   /// No description provided for @labeling_aiDraftBody.
@@ -5735,7 +5735,7 @@ abstract class AppLocalizations {
   /// No description provided for @review_aiAccuracy.
   ///
   /// In en, this message translates to:
-  /// **'AI draft accuracy'**
+  /// **'AI suggestion accuracy'**
   String get review_aiAccuracy;
 
   /// No description provided for @review_aiAcceptRate.
@@ -6215,7 +6215,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box2_b.
   ///
   /// In en, this message translates to:
-  /// **'Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.'**
+  /// **'Drew it with the wrong class? Tap the tag on that box and pick the right one.'**
   String get guide_box2_b;
 
   /// No description provided for @guide_box3_t.
@@ -6251,7 +6251,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box5_b.
   ///
   /// In en, this message translates to:
-  /// **'“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.'**
+  /// **'“Next box” zooms into each box in turn — handy for checking AI suggestions or someone else’s work.'**
   String get guide_box5_b;
 
   /// No description provided for @guide_zoom_t.
@@ -6473,7 +6473,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_pc3_t.
   ///
   /// In en, this message translates to:
-  /// **'Set the classes'**
+  /// **'Set the classes (names)'**
   String get guide_pc3_t;
 
   /// No description provided for @guide_pc3_b.
@@ -6491,7 +6491,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_pc4_b.
   ///
   /// In en, this message translates to:
-  /// **'Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.'**
+  /// **'Tap “Label” on the project card to begin. Your work saves automatically.'**
   String get guide_pc4_b;
 
   /// No description provided for @guide_rv1_t.
@@ -6503,7 +6503,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_rv1_b.
   ///
   /// In en, this message translates to:
-  /// **'Check labeled / warning / not labeled and the class mix, then narrow the list with the status, review and class filters.'**
+  /// **'The summary shows how much is labeled. Use the filters to see only what you need.'**
   String get guide_rv1_b;
 
   /// No description provided for @guide_rv2_t.
@@ -6527,13 +6527,13 @@ abstract class AppLocalizations {
   /// No description provided for @guide_rv3_t.
   ///
   /// In en, this message translates to:
-  /// **'Imported labels and AI drafts'**
+  /// **'AI suggestions'**
   String get guide_rv3_t;
 
   /// No description provided for @guide_rv3_b.
   ///
   /// In en, this message translates to:
-  /// **'Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.'**
+  /// **'Labels made by AI or brought in from another tool show as “AI suggestion”. Open each one to confirm or fix it.'**
   String get guide_rv3_b;
 
   /// No description provided for @guide_rv4_t.
@@ -6569,7 +6569,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_cb2_b.
   ///
   /// In en, this message translates to:
-  /// **'Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.'**
+  /// **'Edit: can label. Review: can also settle disagreements. View: read only. Change it any time in the member list.'**
   String get guide_cb2_b;
 
   /// No description provided for @guide_cb3_t.
@@ -7817,7 +7817,7 @@ abstract class AppLocalizations {
   /// No description provided for @local_desktopHint.
   ///
   /// In en, this message translates to:
-  /// **'Pre-label there and the labels sync to this app and your phone; turn on Drive backup to bring the files too.'**
+  /// **'Let AI label there first; the labels sync to this app and your phone, and Drive backup brings the files too.'**
   String get local_desktopHint;
 
   /// No description provided for @segmentation_toolSmart.
@@ -8159,7 +8159,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_trySampleHint.
   ///
   /// In en, this message translates to:
-  /// **'Label 9 shape images right away to see how it works.'**
+  /// **'9 shape images, about a minute. You can delete it afterwards.'**
   String get projectList_trySampleHint;
 
   /// No description provided for @sample_name.
@@ -8543,8 +8543,38 @@ abstract class AppLocalizations {
   /// No description provided for @tip_project.
   ///
   /// In en, this message translates to:
-  /// **'Add data and classes, and you can start labeling right away. First project? See how it works first.'**
+  /// **'Add data, then the names (classes) to tag it with, and you can start labeling. First project? See how it works first.'**
   String get tip_project;
+
+  /// No description provided for @firstSteps_createHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Put your data and names together'**
+  String get firstSteps_createHint;
+
+  /// No description provided for @firstSteps_labelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the right name for each item'**
+  String get firstSteps_labelHint;
+
+  /// No description provided for @firstSteps_reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve right labels, flag wrong ones'**
+  String get firstSteps_reviewHint;
+
+  /// No description provided for @firstSteps_exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download files for training (COCO, YOLO…)'**
+  String get firstSteps_exportHint;
+
+  /// No description provided for @projectList_orOwnData.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with your own data'**
+  String get projectList_orOwnData;
 }
 
 class _AppLocalizationsDelegate

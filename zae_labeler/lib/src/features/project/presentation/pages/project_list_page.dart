@@ -366,62 +366,85 @@ class _EmptyState extends StatelessWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TweenAnimationBuilder<double>(
-              tween: Tween(begin: 0.6, end: 1),
-              duration: const Duration(milliseconds: 700),
-              curve: Curves.elasticOut,
-              builder: (_, s, c) => Transform.scale(scale: s, child: c),
-              child: Container(
-                width: 96,
-                height: 96,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [theme.colorScheme.primaryContainer, theme.colorScheme.primaryContainer.withValues(alpha: 0.35)],
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TweenAnimationBuilder<double>(
+                tween: Tween(begin: 0.6, end: 1),
+                duration: const Duration(milliseconds: 700),
+                curve: Curves.elasticOut,
+                builder: (_, s, c) => Transform.scale(scale: s, child: c),
+                child: Container(
+                  width: 96,
+                  height: 96,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: [theme.colorScheme.primaryContainer, theme.colorScheme.primaryContainer.withValues(alpha: 0.35)],
+                    ),
                   ),
+                  child: Icon(LucideIcons.layoutDashboard, size: 44, color: theme.colorScheme.primary),
                 ),
-                child: Icon(LucideIcons.layoutDashboard, size: 44, color: theme.colorScheme.primary),
               ),
-            ),
-            const SizedBox(height: 20),
-            Text(l.projectList_emptyTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
-            const SizedBox(height: 8),
-            Text(
-              l.projectList_emptyBody,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
-            const SizedBox(height: 24),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              alignment: WrapAlignment.center,
-              children: [
-                FilledButton.icon(onPressed: onCreate, icon: const Icon(LucideIcons.plus), label: Text(l.projectList_new)),
-                OutlinedButton.icon(onPressed: onImport, icon: const Icon(LucideIcons.fileUp), label: Text(l.appbar_project_import)),
-              ],
-            ),
-            const SizedBox(height: 28),
-            // 자기 데이터 없이 바로 써 보기
-            TextButton.icon(
-              key: const Key('project-try-sample'),
-              onPressed: onSample,
-              icon: const Icon(LucideIcons.shapes),
-              label: Text(l.projectList_trySample),
-            ),
-            Text(
-              l.projectList_trySampleHint,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-            ),
-          ],
+              const SizedBox(height: 20),
+              Text(l.projectList_emptyTitle, style: theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700)),
+              const SizedBox(height: 8),
+              Text(
+                l.projectList_emptyBody,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 24),
+              // 처음 온 사람은 자기 데이터 없이 예제부터(가장 큰 버튼)
+              FilledButton.icon(
+                key: const Key('project-try-sample'),
+                style: FilledButton.styleFrom(minimumSize: const Size(220, 48)),
+                onPressed: onSample,
+                icon: const Icon(LucideIcons.shapes),
+                label: Text(l.projectList_trySample),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l.projectList_trySampleHint,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+              ),
+              const SizedBox(height: 28),
+              Row(
+                children: [
+                  const Expanded(child: Divider()),
+                  Flexible(
+                    flex: 3,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Text(
+                        l.projectList_orOwnData,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                      ),
+                    ),
+                  ),
+                  const Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                spacing: 12,
+                runSpacing: 12,
+                alignment: WrapAlignment.center,
+                children: [
+                  FilledButton.tonalIcon(onPressed: onCreate, icon: const Icon(LucideIcons.plus), label: Text(l.projectList_new)),
+                  OutlinedButton.icon(onPressed: onImport, icon: const Icon(LucideIcons.fileUp), label: Text(l.appbar_project_import)),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

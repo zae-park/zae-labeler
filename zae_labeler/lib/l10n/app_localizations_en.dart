@@ -441,7 +441,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      'Create a project to start labeling, or import a project file.';
+      'A project holds the images or text you want to label and the names you will tag them with. New here? Try the sample first.';
 
   @override
   String projectTile_dataCount(int count) {
@@ -535,7 +535,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configPage_classHint =>
-      'Type a class and press Enter. Paste a comma-separated list to add several at once.';
+      'Classes are the names you will tag items with (e.g. cat, dog). Type one and press Enter, or paste a comma-separated list.';
 
   @override
   String get configPage_classOrderHint =>
@@ -3392,11 +3392,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segmentation_toolsTitle => 'Tools';
 
   @override
-  String get status_aiDraft => 'AI draft';
+  String get status_aiDraft => 'AI suggestion';
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return 'Drafted by $agent';
+    return 'Suggested by $agent';
   }
 
   @override
@@ -3410,7 +3410,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labeling_aiConfirmNext => 'Confirm & next';
 
   @override
-  String get review_aiAccuracy => 'AI draft accuracy';
+  String get review_aiAccuracy => 'AI suggestion accuracy';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
@@ -3740,7 +3740,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_box2_b =>
-      'Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.';
+      'Drew it with the wrong class? Tap the tag on that box and pick the right one.';
 
   @override
   String get guide_box3_t => 'Tap to select, then adjust';
@@ -3761,7 +3761,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.';
+      '“Next box” zooms into each box in turn — handy for checking AI suggestions or someone else’s work.';
 
   @override
   String get guide_zoom_t => 'Zoom in for precision';
@@ -3890,7 +3890,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Drag files, folders or ZIPs onto the window, or use the buttons. You can paste a list of web addresses too. Data stays on this device.';
 
   @override
-  String get guide_pc3_t => 'Set the classes';
+  String get guide_pc3_t => 'Set the classes (names)';
 
   @override
   String get guide_pc3_b =>
@@ -3901,14 +3901,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_pc4_b =>
-      'Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.';
+      'Tap “Label” on the project card to begin. Your work saves automatically.';
 
   @override
   String get guide_rv1_t => 'See it at a glance';
 
   @override
   String get guide_rv1_b =>
-      'Check labeled / warning / not labeled and the class mix, then narrow the list with the status, review and class filters.';
+      'The summary shows how much is labeled. Use the filters to see only what you need.';
 
   @override
   String get guide_rv2_t => 'Approve or flag';
@@ -3922,11 +3922,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.';
 
   @override
-  String get guide_rv3_t => 'Imported labels and AI drafts';
+  String get guide_rv3_t => 'AI suggestions';
 
   @override
   String get guide_rv3_b =>
-      'Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.';
+      'Labels made by AI or brought in from another tool show as “AI suggestion”. Open each one to confirm or fix it.';
 
   @override
   String get guide_rv4_t => 'Export';
@@ -3947,7 +3947,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_cb2_b =>
-      'Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.';
+      'Edit: can label. Review: can also settle disagreements. View: read only. Change it any time in the member list.';
 
   @override
   String get guide_cb3_t => 'Share the data';
@@ -4699,7 +4699,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get local_desktopHint =>
-      'Pre-label there and the labels sync to this app and your phone; turn on Drive backup to bring the files too.';
+      'Let AI label there first; the labels sync to this app and your phone, and Drive backup brings the files too.';
 
   @override
   String get segmentation_toolSmart => 'AI select';
@@ -4905,7 +4905,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectList_trySampleHint =>
-      'Label 9 shape images right away to see how it works.';
+      '9 shape images, about a minute. You can delete it afterwards.';
 
   @override
   String get sample_name => 'Sample: shapes';
@@ -5129,5 +5129,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tip_project =>
-      'Add data and classes, and you can start labeling right away. First project? See how it works first.';
+      'Add data, then the names (classes) to tag it with, and you can start labeling. First project? See how it works first.';
+
+  @override
+  String get firstSteps_createHint => 'Put your data and names together';
+
+  @override
+  String get firstSteps_labelHint => 'Pick the right name for each item';
+
+  @override
+  String get firstSteps_reviewHint => 'Approve right labels, flag wrong ones';
+
+  @override
+  String get firstSteps_exportHint =>
+      'Download files for training (COCO, YOLO…)';
+
+  @override
+  String get projectList_orOwnData => 'Or start with your own data';
 }

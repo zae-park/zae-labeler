@@ -434,7 +434,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectList_emptyTitle => '还没有项目';
 
   @override
-  String get projectList_emptyBody => '创建项目开始标注，或导入项目文件。';
+  String get projectList_emptyBody => '项目把要标注的图片或文本和要贴的名称放在一起。第一次使用？先试试示例。';
 
   @override
   String projectTile_dataCount(int count) {
@@ -524,7 +524,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get configPage_create => '创建项目';
 
   @override
-  String get configPage_classHint => '输入类别后按 Enter。粘贴逗号分隔的列表可一次添加多个。';
+  String get configPage_classHint =>
+      '类别就是给每一项贴的名称（如：猫、狗）。输入后按 Enter，或粘贴逗号分隔的列表。';
 
   @override
   String get configPage_classOrderHint => '拖动可调整顺序。前九个对应快捷键 1–9。';
@@ -3216,11 +3217,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get segmentation_toolsTitle => '工具';
 
   @override
-  String get status_aiDraft => 'AI 草稿';
+  String get status_aiDraft => 'AI 建议';
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return '由 $agent 起草';
+    return '$agent 的建议';
   }
 
   @override
@@ -3233,7 +3234,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labeling_aiConfirmNext => '确认并下一项';
 
   @override
-  String get review_aiAccuracy => 'AI 草稿准确率';
+  String get review_aiAccuracy => 'AI 建议准确率';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
@@ -3546,7 +3547,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_box2_t => '立即修改类别';
 
   @override
-  String get guide_box2_b => '点击刚绘制的框上的标签，只更改该框。类别标签始终决定下一个新框的类别。';
+  String get guide_box2_b => '类别选错了？点击该框上的标签重新选择。';
 
   @override
   String get guide_box3_t => '点击选中后调整';
@@ -3564,7 +3565,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_box5_t => '逐个检查';
 
   @override
-  String get guide_box5_b => '“下一个框”会依次放大每个框——便于检查 AI 草稿或他人的工作。';
+  String get guide_box5_b => '“下一个框”会依次放大每个框——便于检查 AI 建议或他人的工作。';
 
   @override
   String get guide_zoom_t => '放大以求精确';
@@ -3677,7 +3678,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '将文件、文件夹或 ZIP 拖到窗口中，或使用按钮。也可以粘贴网址列表。数据保存在此设备上。';
 
   @override
-  String get guide_pc3_t => '设置类别';
+  String get guide_pc3_t => '设置类别（名称）';
 
   @override
   String get guide_pc3_b => '先添加数据，就会根据文件夹和文件名给出建议。点击添加，拖动排序。前九个对应快捷键 1–9。';
@@ -3686,13 +3687,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_pc4_t => '开始标注';
 
   @override
-  String get guide_pc4_b => '点击项目卡片上的“标注”开始。其他工具的标注可在审核页面导入并作为草稿使用。';
+  String get guide_pc4_b => '点击项目卡片上的“标注”即可开始。会自动保存。';
 
   @override
   String get guide_rv1_t => '一目了然';
 
   @override
-  String get guide_rv1_b => '查看已标注 / 警告 / 未标注和类别分布，再用状态、审核和类别筛选缩小列表。';
+  String get guide_rv1_b => '摘要显示标注了多少。用筛选只看需要的项。';
 
   @override
   String get guide_rv2_t => '确认或标记需修改';
@@ -3704,11 +3705,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_rv2_bDesktop => '用 ↑↓ 移动，按 A 确认，按 F 标为需修改。Enter 打开该项即可立即修改。';
 
   @override
-  String get guide_rv3_t => '导入的标注与 AI 草稿';
+  String get guide_rv3_t => 'AI 建议';
 
   @override
-  String get guide_rv3_b =>
-      '来自其他工具（COCO、YOLO 等）的标注或 AI 草稿会标为“AI 建议”。请在标注页面确认或修改。';
+  String get guide_rv3_b => 'AI 贴的标注或从其他工具导入的标注会显示为“AI 建议”。逐个打开，对的就确认，不对就修改。';
 
   @override
   String get guide_rv4_t => '导出';
@@ -3726,7 +3726,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_cb2_t => '角色';
 
   @override
-  String get guide_cb2_b => '编辑可标注，审核可标注并裁定分歧，查看只能阅读。可随时在成员列表中更改角色。';
+  String get guide_cb2_b => '编辑：可以标注。审核：还能裁定分歧。查看：只读。可随时在成员列表中更改。';
 
   @override
   String get guide_cb3_t => '共享数据';
@@ -4435,7 +4435,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get local_webOnly => '可在网页版（Chrome、Edge）中使用。';
 
   @override
-  String get local_desktopHint => '在那里预标注后，标签会同步到此应用和手机；开启 Drive 备份后文件也会同步过来。';
+  String get local_desktopHint =>
+      '先在那里让 AI 标注，标签会同步到此应用和手机；开启 Drive 备份后文件也会同步过来。';
 
   @override
   String get segmentation_toolSmart => 'AI 选择';
@@ -4634,7 +4635,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectList_trySample => '用示例试试';
 
   @override
-  String get projectList_trySampleHint => '用 9 张图形图片马上体验分类标注。';
+  String get projectList_trySampleHint => '9 张图形图片，大约一分钟。试完可以删除。';
 
   @override
   String get sample_name => '示例：图形分类';
@@ -4846,5 +4847,20 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tip_review => '在这里确认标签，或标记需要修改的标签。第一次审核？先看看使用方法。';
 
   @override
-  String get tip_project => '添加数据和类别后即可开始标注。第一次创建项目？先看看使用方法。';
+  String get tip_project => '添加数据，再定好要贴的名称（类别），就能开始标注。第一次创建项目？先看看使用方法。';
+
+  @override
+  String get firstSteps_createHint => '把数据和名称放在一起';
+
+  @override
+  String get firstSteps_labelHint => '为每一项选对名称';
+
+  @override
+  String get firstSteps_reviewHint => '对的点确认，错的标为需修改';
+
+  @override
+  String get firstSteps_exportHint => '下载训练用文件（COCO、YOLO 等）';
+
+  @override
+  String get projectList_orOwnData => '或用自己的数据开始';
 }

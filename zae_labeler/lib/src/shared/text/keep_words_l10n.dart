@@ -2390,6 +2390,16 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String tip_project = keepWords(_i.tip_project);
   @override
+  late final String firstSteps_createHint = keepWords(_i.firstSteps_createHint);
+  @override
+  late final String firstSteps_labelHint = keepWords(_i.firstSteps_labelHint);
+  @override
+  late final String firstSteps_reviewHint = keepWords(_i.firstSteps_reviewHint);
+  @override
+  late final String firstSteps_exportHint = keepWords(_i.firstSteps_exportHint);
+  @override
+  late final String projectList_orOwnData = keepWords(_i.projectList_orOwnData);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

@@ -431,10 +431,11 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get projectList_emptyTitle => '아직 프로젝트가 없습니다';
+  String get projectList_emptyTitle => '아직 프로젝트가 없어요';
 
   @override
-  String get projectList_emptyBody => '프로젝트를 만들어 라벨링을 시작하거나, 프로젝트 파일을 가져오세요.';
+  String get projectList_emptyBody =>
+      '프로젝트는 라벨링할 이미지·텍스트와 붙일 이름표를 한데 묶은 거예요. 처음이라면 예제부터 해 보세요.';
 
   @override
   String projectTile_dataCount(int count) {
@@ -526,11 +527,11 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get configPage_classHint =>
-      '클래스 이름을 입력하고 Enter를 누르세요. 쉼표로 구분해 붙여넣으면 한 번에 여러 개를 추가합니다.';
+      '클래스는 붙일 이름표예요(예: 고양이, 개). 이름을 입력하고 Enter를 누르거나, 쉼표로 나눠 한 번에 붙여 넣어요.';
 
   @override
   String get configPage_classOrderHint =>
-      '끌어서 순서를 바꿀 수 있습니다. 앞의 9개에 1~9 단축키가 붙습니다.';
+      '끌어서 순서를 바꿀 수 있어요. 앞의 9개에는 1~9 단축키가 붙어요.';
 
   @override
   String get configPage_noClasses => '아직 클래스가 없습니다.';
@@ -3264,11 +3265,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get segmentation_toolsTitle => '도구';
 
   @override
-  String get status_aiDraft => 'AI 초벌';
+  String get status_aiDraft => 'AI 제안';
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return '$agent의 초벌';
+    return '$agent의 제안';
   }
 
   @override
@@ -3281,7 +3282,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labeling_aiConfirmNext => '확인하고 다음';
 
   @override
-  String get review_aiAccuracy => 'AI 초벌 정확도';
+  String get review_aiAccuracy => 'AI 제안 정확도';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
@@ -3289,7 +3290,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get review_aiNoneConfirmed => '아직 확인한 초벌 없음';
+  String get review_aiNoneConfirmed => '아직 확인한 AI 제안 없음';
 
   @override
   String get review_aiAsIs => '그대로 확인';
@@ -3584,8 +3585,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_box2_t => '클래스 바로 고치기';
 
   @override
-  String get guide_box2_b =>
-      '방금 그린 상자 위의 꼬리표를 누르면 그 상자의 클래스만 바꿀 수 있어요. 클래스 칩은 늘 \"새 상자\"의 클래스예요.';
+  String get guide_box2_b => '클래스를 잘못 골랐다면 그 상자 위의 꼬리표를 눌러 바꿔요.';
 
   @override
   String get guide_box3_t => '눌러서 고르고 고치기';
@@ -3606,7 +3606,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '\"다음 상자\" 버튼을 누르면 상자를 하나씩 확대해서 보여 줘요. AI 초벌이나 남이 그린 상자를 검토할 때 편해요.';
+      '\"다음 상자\" 버튼을 누르면 상자를 하나씩 확대해서 보여 줘요. AI 제안이나 남이 그린 상자를 살펴볼 때 편해요.';
 
   @override
   String get guide_zoom_t => '확대해서 정확하게';
@@ -3725,7 +3725,7 @@ class AppLocalizationsKo extends AppLocalizations {
       '파일·폴더·ZIP을 창에 끌어다 놓거나 버튼으로 골라요. 인터넷 주소 목록도 붙여 넣을 수 있어요. 데이터는 이 기기에만 저장돼요.';
 
   @override
-  String get guide_pc3_t => '클래스 정하기';
+  String get guide_pc3_t => '클래스(이름표) 정하기';
 
   @override
   String get guide_pc3_b =>
@@ -3735,15 +3735,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_pc4_t => '라벨링 시작';
 
   @override
-  String get guide_pc4_b =>
-      '프로젝트 카드의 \"라벨링\"을 누르면 시작해요. 다른 도구로 만든 라벨이 있으면 검수 화면에서 가져와 초벌로 쓸 수 있어요.';
+  String get guide_pc4_b => '프로젝트 카드의 \"라벨링\"을 누르면 시작해요. 저장은 자동이에요.';
 
   @override
   String get guide_rv1_t => '한눈에 보기';
 
   @override
-  String get guide_rv1_b =>
-      '라벨 있음·주의·라벨 없음과 클래스 분포를 보고, 상태·검수·클래스 필터로 볼 항목만 추려요.';
+  String get guide_rv1_b => '요약에서 얼마나 라벨링됐는지 봐요. 필터로 볼 항목만 추려요.';
 
   @override
   String get guide_rv2_t => '확인 / 수정 필요 표시';
@@ -3757,11 +3755,11 @@ class AppLocalizationsKo extends AppLocalizations {
       '↑↓로 고르고 A는 확인, F는 수정 필요예요. Enter로 그 항목을 열어 바로 고쳐요.';
 
   @override
-  String get guide_rv3_t => '라벨 가져오기·AI 초벌';
+  String get guide_rv3_t => 'AI 제안';
 
   @override
   String get guide_rv3_b =>
-      '다른 도구의 라벨(COCO·YOLO 등)이나 AI 초벌을 가져오면 \"AI 제안\"으로 표시돼요. 라벨링 화면에서 확인하고 넘기거나 고쳐요.';
+      'AI가 붙였거나 다른 도구에서 가져온 라벨은 \"AI 제안\"으로 보여요. 하나씩 열어 맞으면 확인하고, 아니면 고쳐요.';
 
   @override
   String get guide_rv4_t => '내보내기';
@@ -3782,7 +3780,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_cb2_b =>
-      '편집은 라벨링, 검수는 라벨링과 의견이 갈린 항목 확정, 보기는 읽기만 해요. 멤버 목록에서 언제든 바꿀 수 있어요.';
+      '편집: 라벨링할 수 있어요. 검수: 엇갈린 라벨도 정해요. 보기: 읽기만 해요. 멤버 목록에서 언제든 바꿔요.';
 
   @override
   String get guide_cb3_t => '데이터 나누기';
@@ -4508,7 +4506,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get local_desktopHint =>
-      '거기서 초벌하면 라벨은 이 앱과 휴대폰으로 동기화되고, Drive 보관을 켜면 파일도 따라옵니다.';
+      '거기서 AI로 먼저 라벨링하면 라벨은 이 앱과 휴대폰으로 동기화되고, Drive 보관을 켜면 파일도 따라와요.';
 
   @override
   String get segmentation_toolSmart => 'AI 선택';
@@ -4708,7 +4706,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectList_trySample => '예제로 체험하기';
 
   @override
-  String get projectList_trySampleHint => '도형 이미지 9장으로 분류 라벨링을 바로 해 볼 수 있어요.';
+  String get projectList_trySampleHint =>
+      '도형 이미지 9장, 1분이면 충분해요. 다 해 보고 지워도 돼요.';
 
   @override
   String get sample_name => '예제: 도형 분류';
@@ -4922,5 +4921,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tip_project =>
-      '데이터와 클래스를 정하면 바로 라벨링을 시작할 수 있어요. 처음이라면 사용법을 먼저 보세요.';
+      '데이터를 넣고 붙일 이름표(클래스)를 정하면 바로 라벨링할 수 있어요. 처음이라면 사용법을 먼저 보세요.';
+
+  @override
+  String get firstSteps_createHint => '데이터와 이름표를 한데 묶어요';
+
+  @override
+  String get firstSteps_labelHint => '항목마다 맞는 이름표를 골라요';
+
+  @override
+  String get firstSteps_reviewHint => '맞으면 확인, 틀리면 수정 필요로 표시해요';
+
+  @override
+  String get firstSteps_exportHint => '학습에 쓸 파일(COCO·YOLO 등)로 받아요';
+
+  @override
+  String get projectList_orOwnData => '또는 내 데이터로 시작';
 }

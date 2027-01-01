@@ -435,7 +435,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      'プロジェクトを作成してラベリングを始めるか、プロジェクトファイルを読み込みましょう。';
+      'プロジェクトは、ラベルを付けたい画像やテキストと、付ける名前をまとめたものです。初めてならサンプルから試してください。';
 
   @override
   String projectTile_dataCount(int count) {
@@ -526,7 +526,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get configPage_create => 'プロジェクトを作成';
 
   @override
-  String get configPage_classHint => 'クラス名を入力してEnter。カンマ区切りで貼り付けると一度に追加できます。';
+  String get configPage_classHint =>
+      'クラスは項目に付ける名前です（例：猫、犬）。入力してEnterを押すか、カンマ区切りでまとめて貼り付けます。';
 
   @override
   String get configPage_classOrderHint => 'ドラッグで並べ替え。先頭の9個に1〜9のショートカットが付きます。';
@@ -3278,11 +3279,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get segmentation_toolsTitle => 'ツール';
 
   @override
-  String get status_aiDraft => 'AI下書き';
+  String get status_aiDraft => 'AI提案';
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return '$agent による下書き';
+    return '$agent による提案';
   }
 
   @override
@@ -3295,7 +3296,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labeling_aiConfirmNext => '確定して次へ';
 
   @override
-  String get review_aiAccuracy => 'AI下書きの正確さ';
+  String get review_aiAccuracy => 'AI提案の正確さ';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
@@ -3612,8 +3613,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_box2_t => 'クラスはすぐに直せます';
 
   @override
-  String get guide_box2_b =>
-      '描いたばかりのボックスのタグをタップすると、そのボックスだけ変わります。クラスのチップは常に次の新しいボックスのクラスを決めます。';
+  String get guide_box2_b => 'クラスを間違えたら、そのボックスのタグをタップして選び直します。';
 
   @override
   String get guide_box3_t => 'タップで選択して調整';
@@ -3633,7 +3633,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_box5_t => '1つずつ確認';
 
   @override
-  String get guide_box5_b => '「次のボックス」で各ボックスを順に拡大します。AI下書きや他の人の作業を確認するときに便利です。';
+  String get guide_box5_b => '「次のボックス」で各ボックスを順に拡大します。AI提案や他の人の作業を確認するときに便利です。';
 
   @override
   String get guide_zoom_t => '拡大して正確に';
@@ -3752,7 +3752,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'ファイル・フォルダ・ZIPをウィンドウにドラッグするか、ボタンを使います。Webアドレスの一覧を貼り付けることもできます。データはこの端末に保存されます。';
 
   @override
-  String get guide_pc3_t => 'クラスを決める';
+  String get guide_pc3_t => 'クラス（名前）を決める';
 
   @override
   String get guide_pc3_b =>
@@ -3762,15 +3762,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_pc4_t => 'ラベリング開始';
 
   @override
-  String get guide_pc4_b =>
-      'プロジェクトカードの「ラベリング」をタップして始めます。他のツールで作ったラベルは、レビュー画面で読み込んで下書きとして使えます。';
+  String get guide_pc4_b => 'プロジェクトカードの「ラベリング」をタップして始めます。保存は自動です。';
 
   @override
   String get guide_rv1_t => 'ひと目で把握';
 
   @override
-  String get guide_rv1_b =>
-      'ラベルあり・警告・ラベルなしとクラスの分布を見て、状態・レビュー・クラスの絞り込みで一覧を絞ります。';
+  String get guide_rv1_b => '概要でどれだけラベルが付いたかを見ます。絞り込みで必要な項目だけ表示します。';
 
   @override
   String get guide_rv2_t => '確認 / 要修正の印';
@@ -3782,11 +3780,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_rv2_bDesktop => '↑↓ で移動し、A で確認、F で要修正。Enter で項目を開いてすぐに直せます。';
 
   @override
-  String get guide_rv3_t => '読み込んだラベルとAI下書き';
+  String get guide_rv3_t => 'AI提案';
 
   @override
   String get guide_rv3_b =>
-      '他のツール（COCO、YOLO など）のラベルやAI下書きは「AI提案」と表示されます。ラベリング画面で確定するか直してください。';
+      'AIが付けたラベルや他のツールから読み込んだラベルは「AI提案」と表示されます。一つずつ開いて、合っていれば確認、違えば直します。';
 
   @override
   String get guide_rv4_t => '書き出し';
@@ -3806,7 +3804,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_cb2_b =>
-      '編集はラベリング、レビューはラベリングと意見の相違の決定、閲覧は見るだけです。メンバー一覧でいつでも変えられます。';
+      '編集：ラベル付けできます。レビュー：意見の相違も決めます。閲覧：見るだけです。メンバー一覧でいつでも変えられます。';
 
   @override
   String get guide_cb3_t => 'データを共有';
@@ -4531,7 +4529,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get local_desktopHint =>
-      'そこで下書きするとラベルはこのアプリとスマホに同期され、Drive保管をオンにするとファイルも届きます。';
+      'そこでAIに先にラベルを付けさせると、ラベルはこのアプリとスマホに同期され、Drive保管をオンにするとファイルも届きます。';
 
   @override
   String get segmentation_toolSmart => 'AI選択';
@@ -4731,7 +4729,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get projectList_trySample => 'サンプルで試す';
 
   @override
-  String get projectList_trySampleHint => '図形画像9枚ですぐに分類ラベル付けを試せます。';
+  String get projectList_trySampleHint => '図形画像9枚、1分ほどで終わります。試したあと削除できます。';
 
   @override
   String get sample_name => 'サンプル: 図形の分類';
@@ -4944,5 +4942,21 @@ class AppLocalizationsJa extends AppLocalizations {
   String get tip_review => 'ここでラベルを確認したり、修正が必要と印を付けたりします。初めてなら使い方を先に見てください。';
 
   @override
-  String get tip_project => 'データとクラスを決めれば、すぐにラベル付けを始められます。初めてなら使い方を先に見てください。';
+  String get tip_project =>
+      'データを入れて付ける名前（クラス）を決めれば、すぐにラベル付けできます。初めてなら使い方を先に見てください。';
+
+  @override
+  String get firstSteps_createHint => 'データと名前をまとめます';
+
+  @override
+  String get firstSteps_labelHint => '項目ごとに合う名前を選びます';
+
+  @override
+  String get firstSteps_reviewHint => '合っていれば確認、違えば要修正にします';
+
+  @override
+  String get firstSteps_exportHint => '学習用のファイル（COCO・YOLOなど）で受け取ります';
+
+  @override
+  String get projectList_orOwnData => 'または自分のデータで始める';
 }

@@ -96,11 +96,13 @@ class FirstStepsCard extends ConsumerWidget {
     if (!inDialog && (state.allDone || ref.watch(firstStepsProvider).contains(FirstStep.dismissed))) return const SizedBox.shrink();
 
     final labels = [l.firstSteps_create, l.firstSteps_label, l.firstSteps_review, l.firstSteps_export];
+    final hints = [l.firstSteps_createHint, l.firstSteps_labelHint, l.firstSteps_reviewHint, l.firstSteps_exportHint];
     final next = state.next;
     Widget step(int i) => _StepTile(
       key: ValueKey('first-step-$i'),
       index: i,
       label: labels[i],
+      hint: hints[i],
       done: state.done[i],
       isNext: next == i,
       goLabel: l.firstSteps_go,
@@ -181,11 +183,23 @@ class FirstStepsCard extends ConsumerWidget {
 class _StepTile extends StatelessWidget {
   final int index;
   final String label;
+
+  /// 무엇을 왜 하는지 한 줄
+  final String hint;
   final bool done, isNext;
   final String goLabel;
   final VoidCallback onGo;
 
-  const _StepTile({super.key, required this.index, required this.label, required this.done, required this.isNext, required this.goLabel, required this.onGo});
+  const _StepTile({
+    super.key,
+    required this.index,
+    required this.label,
+    required this.hint,
+    required this.done,
+    required this.isNext,
+    required this.goLabel,
+    required this.onGo,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -225,14 +239,28 @@ class _StepTile extends StatelessWidget {
       onPressed: onGo,
       child: Text(goLabel),
     );
-    return SizedBox(
-      height: 44,
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
       child: Row(
         children: [
           dot,
           const SizedBox(width: 10),
-          Expanded(child: text),
-          if (isNext) go,
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                text,
+                Text(
+                  hint,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ],
+            ),
+          ),
+          if (isNext) ...[const SizedBox(width: 8), go],
         ],
       ),
     );

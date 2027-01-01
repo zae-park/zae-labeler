@@ -441,7 +441,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      'लेबलिंग शुरू करने के लिए प्रोजेक्ट बनाएँ या प्रोजेक्ट फ़ाइल आयात करें।';
+      'प्रोजेक्ट में वे चित्र या टेक्स्ट होते हैं जिन्हें आप लेबल करना चाहते हैं, और वे नाम जो आप लगाएँगे। नए हैं? पहले नमूना आज़माएँ।';
 
   @override
   String projectTile_dataCount(int count) {
@@ -536,7 +536,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get configPage_classHint =>
-      'क्लास लिखें और Enter दबाएँ। एक साथ कई जोड़ने के लिए कॉमा से अलग सूची पेस्ट करें।';
+      'क्लास वे नाम हैं जो आप आइटम पर लगाएँगे (जैसे बिल्ली, कुत्ता)। एक लिखकर Enter दबाएँ, या कॉमा से अलग सूची पेस्ट करें।';
 
   @override
   String get configPage_classOrderHint =>
@@ -3393,11 +3393,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get segmentation_toolsTitle => 'टूल';
 
   @override
-  String get status_aiDraft => 'AI ड्राफ़्ट';
+  String get status_aiDraft => 'AI सुझाव';
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return '$agent का ड्राफ़्ट';
+    return '$agent का सुझाव';
   }
 
   @override
@@ -3411,7 +3411,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get labeling_aiConfirmNext => 'पुष्टि करें और आगे';
 
   @override
-  String get review_aiAccuracy => 'AI ड्राफ़्ट की सटीकता';
+  String get review_aiAccuracy => 'AI सुझावों की सटीकता';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
@@ -3740,7 +3740,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_box2_b =>
-      'अभी बनाए बॉक्स के टैग पर टैप करके सिर्फ़ उसी बॉक्स को बदलें। क्लास चिप हमेशा अगले नए बॉक्स की क्लास तय करते हैं।';
+      'गलत क्लास चुनी? उस बॉक्स के टैग पर टैप करके सही चुनें।';
 
   @override
   String get guide_box3_t => 'टैप करके चुनें, फिर ठीक करें';
@@ -3761,7 +3761,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '\"अगला बॉक्स\" हर बॉक्स पर बारी-बारी से ज़ूम करता है — AI ड्राफ़्ट या किसी और का काम जाँचने में उपयोगी।';
+      '\"अगला बॉक्स\" हर बॉक्स पर बारी-बारी से ज़ूम करता है — AI सुझाव या किसी और का काम जाँचने में उपयोगी।';
 
   @override
   String get guide_zoom_t => 'सटीकता के लिए ज़ूम करें';
@@ -3890,7 +3890,7 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ाइलें, फ़ोल्डर या ZIP विंडो पर खींचें, या बटन इस्तेमाल करें। आप वेब पतों की सूची भी पेस्ट कर सकते हैं। डेटा इसी डिवाइस पर रहता है।';
 
   @override
-  String get guide_pc3_t => 'क्लास तय करें';
+  String get guide_pc3_t => 'क्लास (नाम) तय करें';
 
   @override
   String get guide_pc3_b =>
@@ -3901,14 +3901,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_pc4_b =>
-      'शुरू करने के लिए प्रोजेक्ट कार्ड पर \"लेबलिंग\" टैप करें। दूसरे टूल के लेबल समीक्षा स्क्रीन पर आयात करके ड्राफ़्ट के रूप में इस्तेमाल किए जा सकते हैं।';
+      'शुरू करने के लिए प्रोजेक्ट कार्ड पर \"लेबलिंग\" टैप करें। काम अपने-आप सेव होता है।';
 
   @override
   String get guide_rv1_t => 'एक नज़र में देखें';
 
   @override
   String get guide_rv1_b =>
-      'लेबल वाले / चेतावनी / बिना लेबल और क्लास मिश्रण देखें, फिर स्थिति, समीक्षा और क्लास फ़िल्टर से सूची छोटी करें।';
+      'सारांश दिखाता है कितना लेबल हुआ। फ़िल्टर से सिर्फ़ ज़रूरी आइटम देखें।';
 
   @override
   String get guide_rv2_t => 'स्वीकृत या चिह्नित करें';
@@ -3922,11 +3922,11 @@ class AppLocalizationsHi extends AppLocalizations {
       '↑↓ से चलें, स्वीकृत के लिए A और चिह्नित करने के लिए F दबाएँ। Enter आइटम खोलता है ताकि आप तुरंत ठीक कर सकें।';
 
   @override
-  String get guide_rv3_t => 'आयातित लेबल और AI ड्राफ़्ट';
+  String get guide_rv3_t => 'AI सुझाव';
 
   @override
   String get guide_rv3_b =>
-      'दूसरे टूल (COCO, YOLO, …) के लेबल या AI ड्राफ़्ट \"AI सुझाव\" चिह्नित होते हैं। लेबलिंग स्क्रीन पर उनकी पुष्टि करें या ठीक करें।';
+      'AI के लगाए या दूसरे टूल से लाए गए लेबल \"AI सुझाव\" दिखते हैं। हर एक खोलें, सही हो तो मंज़ूर करें, नहीं तो ठीक करें।';
 
   @override
   String get guide_rv4_t => 'निर्यात';
@@ -3947,7 +3947,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_cb2_b =>
-      'संपादन लेबल कर सकता है, समीक्षा लेबल कर सकती है और असहमति सुलझा सकती है, देखना केवल पढ़ सकता है। सदस्य सूची में कभी भी भूमिका बदलें।';
+      'संपादन: लेबल कर सकते हैं। समीक्षा: असहमति भी सुलझा सकते हैं। देखना: केवल पढ़ना। सदस्य सूची में कभी भी बदलें।';
 
   @override
   String get guide_cb3_t => 'डेटा साझा करें';
@@ -4704,7 +4704,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get local_desktopHint =>
-      'वहाँ प्री-लेबल करें, लेबल इस ऐप और फ़ोन में सिंक हो जाएँगे; फ़ाइलें भी लाने के लिए Drive बैकअप चालू करें।';
+      'वहाँ पहले AI से लेबल करवाएँ; लेबल इस ऐप और फ़ोन में सिंक होंगे, और Drive बैकअप से फ़ाइलें भी आएँगी।';
 
   @override
   String get segmentation_toolSmart => 'AI चयन';
@@ -4910,7 +4910,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get projectList_trySampleHint =>
-      '9 आकृति चित्रों से तुरंत वर्गीकरण लेबलिंग आज़माएँ।';
+      '9 आकृति चित्र, लगभग एक मिनट। बाद में हटा सकते हैं।';
 
   @override
   String get sample_name => 'नमूना: आकृतियाँ';
@@ -5134,5 +5134,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tip_project =>
-      'डेटा और क्लास जोड़ें, फिर तुरंत लेबलिंग शुरू करें। पहला प्रोजेक्ट? पहले तरीका देख लें।';
+      'डेटा जोड़ें, फिर लगाने वाले नाम (क्लास) तय करें, और लेबलिंग शुरू करें। पहला प्रोजेक्ट? पहले तरीका देख लें।';
+
+  @override
+  String get firstSteps_createHint => 'डेटा और नाम एक साथ रखें';
+
+  @override
+  String get firstSteps_labelHint => 'हर आइटम के लिए सही नाम चुनें';
+
+  @override
+  String get firstSteps_reviewHint => 'सही को मंज़ूर करें, गलत को चिह्नित करें';
+
+  @override
+  String get firstSteps_exportHint =>
+      'ट्रेनिंग के लिए फ़ाइलें लें (COCO, YOLO…)';
+
+  @override
+  String get projectList_orOwnData => 'या अपने डेटा से शुरू करें';
 }

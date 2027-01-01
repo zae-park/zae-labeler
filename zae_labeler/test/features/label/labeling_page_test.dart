@@ -236,14 +236,14 @@ void main() {
       final vm = vmOf(project);
 
       expect(vm.aiDraftCount, 2);
-      expect(find.text('AI draft 2'), findsOneWidget);
+      expect(find.text('AI suggestion 2'), findsOneWidget);
       expect(find.byKey(const Key('ai-draft-card')), findsNothing, reason: 'd0는 사람이 한 라벨');
 
       await tester.sendKeyEvent(LogicalKeyboardKey.keyN);
       await tester.pumpAndSettle();
       expect(vm.currentIndex, 1, reason: '완료여도 AI 초벌은 손볼 항목');
       expect(find.byKey(const Key('ai-draft-card')), findsOneWidget);
-      expect(find.text('Drafted by claude'), findsOneWidget);
+      expect(find.text('Suggested by claude'), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('ai-confirm')));
       await tester.pumpAndSettle();
