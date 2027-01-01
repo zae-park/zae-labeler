@@ -4,7 +4,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 class UserPreferenceService {
   static const _keyLegacyDarkMode = 'dark_mode_enabled';
   static const _keyThemeMode = 'theme_mode';
-  static const _keyOnboardingSeen = 'has_seen_onboarding';
   static const _keyAutoAdvance = 'labeling_auto_advance';
   static const _keyGuestMode = 'guest_mode';
   static const _keyLabelingGuideSeen = 'labeling_guide_seen';
@@ -73,10 +72,8 @@ class UserPreferenceService {
   DateTime? get lastActiveAt => DateTime.tryParse(_prefs.getString('last_active_at') ?? '');
   Future<void> setLastActiveAt(DateTime? t) => t == null ? _prefs.remove('last_active_at') : _prefs.setString('last_active_at', t.toIso8601String());
 
-  /// ✅ 온보딩 여부
-  bool get hasSeenOnboarding => _prefs.getBool(_keyOnboardingSeen) ?? false;
+  /// 첫 걸음 안내에서 해 본 일·닫은 안내([FirstStep] 이름들)
+  Set<String> get firstSteps => {...?_prefs.getStringList('first_steps')};
 
-  Future<void> setHasSeenOnboarding(bool seen) async {
-    await _prefs.setBool(_keyOnboardingSeen, seen);
-  }
+  Future<void> setFirstSteps(Set<String> steps) => _prefs.setStringList('first_steps', steps.toList()..sort());
 }

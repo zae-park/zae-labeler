@@ -267,12 +267,13 @@ void main() {
     late ProviderContainer c;
     late InMemoryStorageHelper storage;
 
-    Future<void> pump(WidgetTester tester, Widget home, {Size size = const Size(1200, 900)}) async {
+    Future<void> pump(WidgetTester tester, Widget home, {Size size = const Size(1200, 900), List<String> firstSteps = const ['tip:review']}) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
       SharedPreferences.setMockInitialValues({
         'labeling_guide_seen': const ['box', 'item', 'mask', 'pair', 'point', 'polygon', 'textSpan', 'timeSpan'],
+        'first_steps': firstSteps,
       });
       final prefs = await SharedPreferences.getInstance();
       storage = InMemoryStorageHelper()
@@ -302,6 +303,17 @@ void main() {
         await tester.pump();
       }
     }
+
+    testWidgets('처음 열면 검수 안내 띠가 한 번 보이고, 검수를 해 본 것으로 기록한다', (tester) async {
+      await pump(tester, const ReviewPage(projectId: 'p'), firstSteps: const []);
+      expect(find.byKey(const Key('review-first-tip')), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getStringList('first_steps'), contains('review'));
+      await tester.tap(find.byKey(const Key('guide-banner-close')));
+      await tester.pump();
+      expect(find.byKey(const Key('review-first-tip')), findsNothing);
+      expect(prefs.getStringList('first_steps'), contains('tip:review'));
+    });
 
     testWidgets('사용법(?) 버튼이 검수 안내를 연다', (tester) async {
       await pump(tester, const ReviewPage(projectId: 'p'));

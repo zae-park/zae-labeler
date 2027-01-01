@@ -84,7 +84,9 @@ void main() {
       tester.view.physicalSize = const Size(1000, 1600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({'has_seen_onboarding': true});
+      SharedPreferences.setMockInitialValues({
+        'first_steps': ['dismissed', 'tip:project', 'tip:review'],
+      });
       final prefs = await SharedPreferences.getInstance();
       final storage = InMemoryStorageHelper()..projects = projects ?? [_p('a', 'Cats', 3), _p('b', 'Dogs', 2)];
       final c = ProviderContainer(

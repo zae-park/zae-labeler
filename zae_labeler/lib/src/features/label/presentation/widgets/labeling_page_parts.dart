@@ -4,6 +4,7 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/first_use_banner.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
@@ -31,32 +32,17 @@ class LabelingFirstUseTip extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (ref.watch(labelingGuideSeenProvider).contains(kind.name)) return const SizedBox.shrink();
     final loc = AppLocalizations.of(context)!;
-    final scheme = Theme.of(context).colorScheme;
     void seen() => ref.read(labelingGuideSeenProvider.notifier).markSeen(kind.name);
-    return Material(
+    return FirstUseBanner(
       key: const Key('guide-banner'),
-      color: Color.alphaBlend(scheme.primaryContainer.withValues(alpha: 0.6), scheme.surface),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
-        child: Row(
-          children: [
-            Icon(LucideIcons.graduationCap, color: scheme.onSecondaryContainer),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(loc.guide_banner(kindLabel(loc, kind)), style: TextStyle(color: scheme.onSecondaryContainer)),
-            ),
-            FilledButton.tonal(
-              key: const Key('guide-banner-open'),
-              onPressed: () {
-                seen();
-                showLabelingGuide(context, kind);
-              },
-              child: Text(loc.guide_open),
-            ),
-            IconButton(tooltip: loc.common_close, icon: const Icon(LucideIcons.x), onPressed: seen),
-          ],
-        ),
-      ),
+      message: loc.guide_banner(kindLabel(loc, kind)),
+      openLabel: loc.guide_open,
+      closeTooltip: loc.common_close,
+      onOpen: () {
+        seen();
+        showLabelingGuide(context, kind);
+      },
+      onClose: seen,
     );
   }
 }

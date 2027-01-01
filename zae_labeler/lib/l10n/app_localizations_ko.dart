@@ -65,9 +65,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get projectList_empty => '프로젝트가 없습니다. 프로젝트를 생성해주세요.';
 
   @override
-  String get appbar_onboarding => '온보딩 다시보기';
-
-  @override
   String get appbar_refresh => '새로고침';
 
   @override
@@ -300,15 +297,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get notFound_goHome => '지금 이동하기';
-
-  @override
-  String get onboarding_welcome => 'ZAE Labeler에 오신 걸 환영합니다!';
-
-  @override
-  String get onboarding_project => '프로젝트를 만들거나 불러오세요.';
-
-  @override
-  String get onboarding_label => '데이터를 추가하고 라벨링을 시작하세요.';
 
   @override
   String get common_close => '닫기';
@@ -4901,4 +4889,38 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get review_editNote => '메모 고치기';
+
+  @override
+  String get firstSteps_title => '첫 걸음';
+
+  @override
+  String get firstSteps_body => '네 단계를 한 번씩 해 보면 전체 흐름을 익힐 수 있어요.';
+
+  @override
+  String get firstSteps_create => '프로젝트 만들기';
+
+  @override
+  String get firstSteps_label => '라벨 붙이기';
+
+  @override
+  String get firstSteps_review => '검수해 보기';
+
+  @override
+  String get firstSteps_export => '내보내기';
+
+  @override
+  String get firstSteps_go => '해 보기';
+
+  @override
+  String get firstSteps_allDone => '모든 단계를 해 봤어요. 이제 내 데이터로 시작해 보세요.';
+
+  @override
+  String get firstSteps_showOnList => '프로젝트 목록에 다시 보이기';
+
+  @override
+  String get tip_review => '여기서 라벨을 확인하거나 수정 필요로 표시해요. 검수가 처음이라면 사용법을 먼저 보세요.';
+
+  @override
+  String get tip_project =>
+      '데이터와 클래스를 정하면 바로 라벨링을 시작할 수 있어요. 처음이라면 사용법을 먼저 보세요.';
 }

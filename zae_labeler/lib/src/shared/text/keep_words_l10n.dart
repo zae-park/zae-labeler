@@ -50,8 +50,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectList_empty = keepWords(_i.projectList_empty);
   @override
-  late final String appbar_onboarding = keepWords(_i.appbar_onboarding);
-  @override
   late final String appbar_refresh = keepWords(_i.appbar_refresh);
   @override
   late final String appbar_language = keepWords(_i.appbar_language);
@@ -181,12 +179,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   late final String notFound_message = keepWords(_i.notFound_message);
   @override
   late final String notFound_goHome = keepWords(_i.notFound_goHome);
-  @override
-  late final String onboarding_welcome = keepWords(_i.onboarding_welcome);
-  @override
-  late final String onboarding_project = keepWords(_i.onboarding_project);
-  @override
-  late final String onboarding_label = keepWords(_i.onboarding_label);
   @override
   late final String common_close = keepWords(_i.common_close);
   @override
@@ -2375,6 +2367,28 @@ class KeepWordsLocalizations extends AppLocalizations {
   late final String review_addNote = keepWords(_i.review_addNote);
   @override
   late final String review_editNote = keepWords(_i.review_editNote);
+  @override
+  late final String firstSteps_title = keepWords(_i.firstSteps_title);
+  @override
+  late final String firstSteps_body = keepWords(_i.firstSteps_body);
+  @override
+  late final String firstSteps_create = keepWords(_i.firstSteps_create);
+  @override
+  late final String firstSteps_label = keepWords(_i.firstSteps_label);
+  @override
+  late final String firstSteps_review = keepWords(_i.firstSteps_review);
+  @override
+  late final String firstSteps_export = keepWords(_i.firstSteps_export);
+  @override
+  late final String firstSteps_go = keepWords(_i.firstSteps_go);
+  @override
+  late final String firstSteps_allDone = keepWords(_i.firstSteps_allDone);
+  @override
+  late final String firstSteps_showOnList = keepWords(_i.firstSteps_showOnList);
+  @override
+  late final String tip_review = keepWords(_i.tip_review);
+  @override
+  late final String tip_project = keepWords(_i.tip_project);
   @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override

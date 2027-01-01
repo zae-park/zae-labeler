@@ -2,6 +2,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/core/di/first_steps_provider.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/first_use_banner.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -106,6 +108,8 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
     } catch (_) {}
     // 지문 없이 남은 예전 확인에 지금 라벨의 지문을 채웁니다(확인할 수 있는 사람만, 한 번).
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      // 첫 걸음: 검수 화면을 열어 봄
+      ref.read(firstStepsProvider.notifier).mark(FirstStep.review);
       // 공동 작업: 최근 제출 기록을 받습니다(읽기 1번 × 멤버 수).
       if (ref.read(sharedMetaProvider(_id)) != null) {
         final remote = ref.read(sharedRemoteProvider);
@@ -329,6 +333,18 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          if (!ref.watch(firstStepsProvider).contains(FirstStep.tipReview))
+            FirstUseBanner(
+              key: const Key('review-first-tip'),
+              message: l.tip_review,
+              openLabel: l.guide_open,
+              closeTooltip: l.common_close,
+              onOpen: () {
+                ref.read(firstStepsProvider.notifier).mark(FirstStep.tipReview);
+                showReviewGuide(context);
+              },
+              onClose: () => ref.read(firstStepsProvider.notifier).mark(FirstStep.tipReview),
+            ),
           // 다른 기기에서 초벌한 프로젝트: 이 기기에 없는 파일을 Drive에서 받으라고 알림(검수 화면만 열어도 보이게)
           if (project != null) DriveSyncBanner(project: project, onDownloaded: _filesArrived, padding: const EdgeInsets.fromLTRB(12, 8, 12, 4)),
           Expanded(

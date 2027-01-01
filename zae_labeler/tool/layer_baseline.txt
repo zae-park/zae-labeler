@@ -40,7 +40,6 @@ project -> autolabel
 project -> cloud
 project -> datasource
 project -> label
-project -> onboarding
 project -> review
 project -> settings
 review -> activity

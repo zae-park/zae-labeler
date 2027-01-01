@@ -65,9 +65,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectList_empty => '暂无项目，请创建一个项目。';
 
   @override
-  String get appbar_onboarding => '重新查看引导';
-
-  @override
   String get appbar_refresh => '刷新';
 
   @override
@@ -300,15 +297,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get notFound_goHome => '立即返回首页';
-
-  @override
-  String get onboarding_welcome => '欢迎使用 ZAE Labeler！';
-
-  @override
-  String get onboarding_project => '创建或导入一个项目。';
-
-  @override
-  String get onboarding_label => '添加数据并开始标注。';
 
   @override
   String get common_close => '关闭';
@@ -4826,4 +4814,37 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get review_editNote => '编辑备注';
+
+  @override
+  String get firstSteps_title => '入门步骤';
+
+  @override
+  String get firstSteps_body => '把这四步各做一次，就能掌握整个流程。';
+
+  @override
+  String get firstSteps_create => '创建项目';
+
+  @override
+  String get firstSteps_label => '添加标签';
+
+  @override
+  String get firstSteps_review => '审核标签';
+
+  @override
+  String get firstSteps_export => '导出';
+
+  @override
+  String get firstSteps_go => '去试试';
+
+  @override
+  String get firstSteps_allDone => '所有步骤都试过了。现在用你自己的数据开始吧。';
+
+  @override
+  String get firstSteps_showOnList => '在项目列表中重新显示';
+
+  @override
+  String get tip_review => '在这里确认标签，或标记需要修改的标签。第一次审核？先看看使用方法。';
+
+  @override
+  String get tip_project => '添加数据和类别后即可开始标注。第一次创建项目？先看看使用方法。';
 }

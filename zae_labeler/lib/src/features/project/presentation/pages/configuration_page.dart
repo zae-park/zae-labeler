@@ -1,4 +1,6 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/core/di/first_steps_provider.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/first_use_banner.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -120,7 +122,26 @@ class _ConfigureProjectPageState extends ConsumerState<ConfigureProjectPage> {
         bindings: {const SingleActivator(LogicalKeyboardKey.enter, control: true): submit, const SingleActivator(LogicalKeyboardKey.enter, meta: true): submit},
         child: FocusScope(
           autofocus: true,
-          child: state.isEditing ? _editLayout(context, state, sections, titles) : _createLayout(context, state, sections, titles),
+          child: state.isEditing
+              ? _editLayout(context, state, sections, titles)
+              : Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (!ref.watch(firstStepsProvider).contains(FirstStep.tipProject))
+                      FirstUseBanner(
+                        key: const Key('project-first-tip'),
+                        message: l.tip_project,
+                        openLabel: l.guide_open,
+                        closeTooltip: l.common_close,
+                        onOpen: () {
+                          ref.read(firstStepsProvider.notifier).mark(FirstStep.tipProject);
+                          showProjectGuide(context);
+                        },
+                        onClose: () => ref.read(firstStepsProvider.notifier).mark(FirstStep.tipProject),
+                      ),
+                    Expanded(child: _createLayout(context, state, sections, titles)),
+                  ],
+                ),
         ),
       ),
     );

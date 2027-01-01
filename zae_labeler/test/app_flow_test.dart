@@ -40,7 +40,10 @@ void main() {
     ProjectEditorNotifier.renameDebounce = Duration.zero;
     addTearDown(() => ProjectEditorNotifier.renameDebounce = const Duration(milliseconds: 400));
 
-    SharedPreferences.setMockInitialValues({'has_seen_onboarding': true, 'user_locale': 'en'});
+    SharedPreferences.setMockInitialValues({
+      'first_steps': ['dismissed', 'tip:project', 'tip:review'],
+      'user_locale': 'en',
+    });
     final prefs = await SharedPreferences.getInstance();
     final storage = InMemoryStorageHelper()
       ..projects = [

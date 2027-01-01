@@ -82,7 +82,6 @@ abstract final class LucideIcons {
   static const IconData globe = IconData(57576, fontFamily: 'Lucide');
   static const IconData graduationCap = IconData(57908, fontFamily: 'Lucide');
   static const IconData gripVertical = IconData(57579, fontFamily: 'Lucide');
-  static const IconData hand = IconData(57815, fontFamily: 'Lucide');
   static const IconData hardDriveDownload = IconData(58597, fontFamily: 'Lucide');
   static const IconData hardDriveUpload = IconData(58598, fontFamily: 'Lucide');
   static const IconData history = IconData(57845, fontFamily: 'Lucide');
@@ -133,6 +132,7 @@ abstract final class LucideIcons {
   static const IconData redo2 = IconData(58016, fontFamily: 'Lucide');
   static const IconData refreshCw = IconData(57669, fontFamily: 'Lucide');
   static const IconData reply = IconData(57898, fontFamily: 'Lucide');
+  static const IconData rocket = IconData(57990, fontFamily: 'Lucide');
   static const IconData rotateCcw = IconData(57672, fontFamily: 'Lucide');
   static const IconData save = IconData(57677, fontFamily: 'Lucide');
   static const IconData scan = IconData(57943, fontFamily: 'Lucide');

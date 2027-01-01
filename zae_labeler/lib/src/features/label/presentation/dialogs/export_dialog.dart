@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/core/di/first_steps_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
@@ -135,7 +136,10 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
       final saved = await widget.saver(artifact.bytes, artifact.fileName, mimeType: artifact.mimeType);
       if (!mounted) return;
       Navigator.pop(context);
-      if (saved != null) GlobalAlertManager.show(context, l.export_done(artifact.fileName), type: AlertType.success);
+      if (saved != null) {
+        ref.read(firstStepsProvider.notifier).mark(FirstStep.export);
+        GlobalAlertManager.show(context, l.export_done(artifact.fileName), type: AlertType.success);
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);

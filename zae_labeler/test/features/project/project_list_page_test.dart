@@ -60,11 +60,12 @@ void main() {
     bool drive = false,
     void Function(InMemoryStorageHelper)? seed,
     List overrides = const [],
+    List<String> firstSteps = const ['dismissed', 'tip:project', 'tip:review'],
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    SharedPreferences.setMockInitialValues({'has_seen_onboarding': true});
+    SharedPreferences.setMockInitialValues({'first_steps': firstSteps});
     final prefs = await SharedPreferences.getInstance();
     storage = InMemoryStorageHelper()..projects = [...projects];
     seed?.call(storage);
@@ -98,6 +99,51 @@ void main() {
     await tester.tap(find.widgetWithText(FilledButton, 'New project'));
     await tester.pumpAndSettle();
     expect(find.byType(ConfigureProjectPage), findsOneWidget);
+  });
+
+  testWidgets('첫 걸음: 프로젝트가 있으면 목록 위 카드에 다음 단계(라벨)만 해 보기 버튼, 닫으면 사라지고 기억한다', (tester) async {
+    await pump(tester, projects: [_p('p1', 'Cats')], firstSteps: const []);
+    expect(find.byKey(const Key('first-steps')), findsOneWidget);
+    expect(find.text('Getting started'), findsOneWidget);
+    // 만들기는 이미 함, 다음은 라벨
+    expect(find.byKey(const Key('first-step-go-1')), findsOneWidget);
+    expect(find.byKey(const Key('first-step-go-0')), findsNothing);
+    expect(find.byKey(const Key('first-step-go-2')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('first-steps-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('first-steps')), findsNothing);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('first_steps'), contains('dismissed'));
+  });
+
+  testWidgets('첫 걸음: 검수·내보내기를 해 봤으면 표시되고, 도움말은 닫은 카드를 다시 보이게 할 수 있다', (tester) async {
+    await pump(tester, projects: [_p('p1', 'Cats')], firstSteps: const ['dismissed', 'review', 'export']);
+    expect(find.byKey(const Key('first-steps')), findsNothing);
+
+    await tester.tap(find.byKey(const Key('rail-guide')));
+    await tester.pumpAndSettle();
+    expect(find.text('Getting started'), findsOneWidget);
+    // 라벨만 남음
+    expect(find.byKey(const Key('first-step-go-1')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('first-steps-reopen')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('first-steps-reopen')), findsNothing);
+    await tester.tap(find.widgetWithText(FilledButton, 'Close'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('first-steps')), findsOneWidget);
+  });
+
+  testWidgets('새 프로젝트 화면: 처음 한 번 안내 띠, 닫으면 다시 안 보임', (tester) async {
+    await pump(tester, firstSteps: const []);
+    await tester.tap(find.widgetWithText(FilledButton, 'New project'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-first-tip')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-banner-close')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('project-first-tip')), findsNothing);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList('first_steps'), contains('tip:project'));
   });
 
   testWidgets('빈 상태: 예제로 체험하기는 도형 9장짜리 분류 프로젝트를 만든다', (tester) async {
