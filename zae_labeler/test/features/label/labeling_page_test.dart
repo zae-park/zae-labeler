@@ -271,6 +271,46 @@ void main() {
     expect(find.byKey(const Key('labeling-changed-banner')), findsNothing);
   });
 
+  group('수정 요청', () {
+    SingleClassificationLabelModel lab(String id, String c) => SingleClassificationLabelModel(dataId: id, label: c, labeledAt: DateTime(2026));
+    Future<Project> seed() async {
+      final project = _project().copyWith(review: ProjectReview.empty.set('d0', ReviewMark.needsFix('Check the ears', labelFingerprint(lab('d0', 'cat')))));
+      await storage.saveProjectList([project]);
+      await storage.saveLabelData('p1', 'd0', '', lab('d0', 'cat'));
+      return project;
+    }
+
+    testWidgets('작업자 화면에 요청과 메모를 보이고, 라벨을 고치면 "검수를 기다림"으로 바뀐다', (tester) async {
+      final project = await seed();
+      await pumpPage(tester, project, prefs: const {'labeling_auto_advance': false});
+      await container.read(projectListProvider.future);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('labeling-needs-fix-banner')), findsOneWidget);
+      expect(find.text('"Check the ears"'), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.digit2);
+      await tester.pumpAndSettle();
+      expect(storage.stored('p1', 'd0')?.label, 'dog');
+      expect(find.byKey(const Key('labeling-fixed-banner')), findsOneWidget);
+      expect(find.text('It is done once the reviewer approves it.'), findsOneWidget);
+    });
+
+    testWidgets('검수 권한이 없는 작업자는 F, A로 검수자의 표시를 지우거나 바꾸지 못한다', (tester) async {
+      final project = await seed();
+      await pumpPage(tester, project, overrides: [canApproveProvider.overrideWith((ref, id) => false)]);
+      await container.read(projectListProvider.future);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyF);
+      await tester.pumpAndSettle();
+      expect(container.read(projectListProvider).value!.single.review['d0']?.status, ReviewStatus.needsFix);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyA);
+      await tester.pumpAndSettle();
+      expect(container.read(projectListProvider).value!.single.review['d0']?.status, ReviewStatus.needsFix);
+      final button = tester.widget<PopupMenuButton>(find.byKey(const Key('review-mark-button')));
+      expect(button.enabled, isFalse, reason: '작업자는 상태를 보기만');
+    });
+  });
+
   group('AI 초벌 확인', () {
     Future<Project> seed() async {
       final review = ProjectReview.empty

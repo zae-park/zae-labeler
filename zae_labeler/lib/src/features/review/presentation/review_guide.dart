@@ -1,6 +1,7 @@
 // lib/src/features/review/presentation/review_guide.dart
 //
 // 검수 화면 사용법 안내: 한눈에 보기 → 확인/수정 필요 → 가져온 라벨·AI 초벌 → 내보내기.
+import 'package:zae_labeler/src/shared/ui/guide/work_cycle_guide.dart' show workCycleGuideStep;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
@@ -41,7 +42,9 @@ class ReviewGuidePainter extends GuidePainter {
   @override
   Object get sceneId => scene;
 
-  static const _done = Color(0xFF2E7D32), _warn = Color(0xFFEF6C00), _none = Color(0xFFB0B5BF);
+  // 앱의 단계 점과 같은 색: 라벨 있음(남색 회색), 승인(초록), 경고(주황), 빈칸(회색), 수정 필요(빨강), AI 초벌(보라)
+  static const _labeled = Color(0xFF475569), _ok = Color(0xFF16A34A), _warn = Color(0xFFD97706), _none = Color(0xFFB0B5BF);
+  static const _fix = Color(0xFFD92D20), _ai = Color(0xFF9333EA);
   static const _tints = [Color(0xFFB9D8EE), Color(0xFFD9C9E8), Color(0xFFCBDDB0), Color(0xFFF2D7B5), Color(0xFFC9D3E0)];
 
   @override
@@ -79,7 +82,7 @@ class ReviewGuidePainter extends GuidePainter {
 
   void _overview(Canvas c) {
     // 숫자 상자 셋
-    final stats = [(texts.complete, _done, 4), (texts.warning, _warn, 1), (texts.incomplete, _none, 3)];
+    final stats = [(texts.complete, _labeled, 4), (texts.warning, _warn, 1), (texts.incomplete, _none, 3)];
     for (var i = 0; i < 3; i++) {
       final r = Rect.fromLTWH(12 + i * 62.0, 12, 56, 40);
       drawCard(c, r, radius: 7);
@@ -99,7 +102,7 @@ class ReviewGuidePainter extends GuidePainter {
     // 필터 칩 + 목록
     final filtered = t > 0.6;
     final chip = drawChip(c, const Offset(200, 14), '${texts.incomplete} ▾', selected: filtered, size: 8.5);
-    final statuses = [_done, _none, _warn, _none, _done, _none];
+    final statuses = [_labeled, _none, _warn, _none, _labeled, _none];
     var y = 38.0;
     for (var i = 0; i < statuses.length; i++) {
       final show = !filtered || statuses[i] == _none;
@@ -120,7 +123,7 @@ class ReviewGuidePainter extends GuidePainter {
       if (touch && i == 0) slide = 120 * GuidePainter.seg(t, 0.15, 0.38) * (1 - GuidePainter.seg(t, 0.4, 0.46));
       if (touch && i == 1) slide = -120 * GuidePainter.seg(t, 0.55, 0.78) * (1 - GuidePainter.seg(t, 0.8, 0.86));
       if (slide != 0) {
-        final bg = slide > 0 ? _done : Colors.red.shade700;
+        final bg = slide > 0 ? _ok : _fix;
         c.drawRRect(RRect.fromRectAndRadius(r, const Radius.circular(6)), Paint()..color = bg);
         drawIcon(
           c,
@@ -136,13 +139,13 @@ class ReviewGuidePainter extends GuidePainter {
         c,
         r,
         i,
-        i == 0 || i == 3 ? _done : (i == 2 ? _warn : _done),
+        i == 2 ? _warn : _labeled,
         highlight: selected,
         badge: i == 0 && approved ? texts.approve : (i == 1 && flagged ? texts.needsFix : null),
-        badgeColor: i == 0 ? _done : Colors.red.shade700,
+        badgeColor: i == 0 ? _ok : _fix,
       );
-      if (i == 0 && approved) drawCheck(c, Offset(r.right - 18, r.center.dy), r: 7, color: _done);
-      if (i == 1 && flagged) drawIcon(c, LucideIcons.flag, Offset(r.right - 18, r.center.dy), size: 14, color: Colors.red.shade700);
+      if (i == 0 && approved) drawCheck(c, Offset(r.right - 18, r.center.dy), r: 7, color: _ok);
+      if (i == 1 && flagged) drawIcon(c, LucideIcons.flag, Offset(r.right - 18, r.center.dy), size: 14, color: _fix);
     }
     if (touch) {
       final p = t < 0.5
@@ -168,7 +171,7 @@ class ReviewGuidePainter extends GuidePainter {
     for (var i = 0; i < 4; i++) {
       final r = Rect.fromLTWH(16, 42 + i * 32.0, 288, 28);
       final shown = t > 0.4 + i * 0.07;
-      _row(c, r, i, shown ? Colors.purple.shade300 : _none, badge: shown ? '✦ ${texts.ai}' : null, badgeColor: Colors.purple.shade400);
+      _row(c, r, i, shown ? _ai.withValues(alpha: 0.7) : _none, badge: shown ? '✦ ${texts.ai}' : null, badgeColor: _ai);
       if (shown) {
         // 썸네일 위 상자
         final th = Rect.fromLTWH(r.left + 11, r.top + 3, r.height - 6, r.height - 6);
@@ -261,6 +264,8 @@ List<GuideStep> reviewGuideSteps(AppLocalizations l) {
     keys: keys,
   );
   return [
+    // 첫 장: 라벨링에서 승인까지 전체 흐름
+    workCycleGuideStep(l),
     step(ReviewGuideScene.overview, l.guide_rv1_t, l.guide_rv1_b),
     step(ReviewGuideScene.mark, l.guide_rv2_t, l.guide_rv2_bTouch, bodyDesktop: l.guide_rv2_bDesktop, keys: const ['↑↓', 'J', 'K', 'A', 'F', 'Enter']),
     step(ReviewGuideScene.imported, l.guide_rv3_t, l.guide_rv3_b),

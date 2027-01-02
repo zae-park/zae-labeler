@@ -36,6 +36,9 @@ class ReviewItem {
   /// 확인했지만 그 뒤에 라벨이 바뀜(다시 검수 필요). 이때 [mark]는 null입니다.
   final bool changedSinceApproval;
 
+  /// 수정 필요로 돌려보낸 뒤 라벨을 고침(다시 검수 대기)
+  final bool fixedSinceFlag;
+
   const ReviewItem({
     required this.index,
     required this.id,
@@ -47,6 +50,7 @@ class ReviewItem {
     this.aiDraft,
     this.label,
     this.changedSinceApproval = false,
+    this.fixedSinceFlag = false,
   });
 
   /// 단계(빈칸, AI 초벌, 라벨 있음, 제출됨, 수정 필요, 승인됨). [submitted]: 지금 내용으로 검수에 냄.
@@ -148,6 +152,7 @@ ReviewItem reviewItemOf(Project project, int index, String id, String name, Labe
     aiDraft: project.review.aiDraftOf(id),
     label: label,
     changedSinceApproval: project.review.isChangedSinceApproval(id, label),
+    fixedSinceFlag: project.review.isFixedSinceFlag(id, label),
   );
 }
 

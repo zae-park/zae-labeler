@@ -134,6 +134,7 @@ abstract final class LucideIcons {
   static const IconData redo2 = IconData(58016, fontFamily: 'Lucide');
   static const IconData refreshCw = IconData(57669, fontFamily: 'Lucide');
   static const IconData reply = IconData(57898, fontFamily: 'Lucide');
+  static const IconData route = IconData(58686, fontFamily: 'Lucide');
   static const IconData rocket = IconData(57990, fontFamily: 'Lucide');
   static const IconData rotateCcw = IconData(57672, fontFamily: 'Lucide');
   static const IconData save = IconData(57677, fontFamily: 'Lucide');

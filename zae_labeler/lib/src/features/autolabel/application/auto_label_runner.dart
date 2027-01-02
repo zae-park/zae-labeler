@@ -89,8 +89,11 @@ class AutoLabelRunner {
             beforeMark: project.review[id],
             afterFingerprint: labelFingerprint(model),
           );
-          final score = out[aiScoreKey];
-          await markReview(project.id, {id: ReviewMark(ReviewStatus.aiSuggested, source, false, score is num ? score.round().clamp(0, 100) : null)});
+          // 검수자가 "수정 필요"로 돌려보낸 항목은 그 표시(메모)를 지킵니다. AI는 고치기를 도울 뿐, 검수 요청은 그대로 남습니다.
+          if (project.review[id]?.status != ReviewStatus.needsFix) {
+            final score = out[aiScoreKey];
+            await markReview(project.id, {id: ReviewMark(ReviewStatus.aiSuggested, source, false, score is num ? score.round().clamp(0, 100) : null)});
+          }
           saved++;
         } on ClaudeError catch (e) {
           if (e.stopsRun) {

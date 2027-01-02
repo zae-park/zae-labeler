@@ -5192,4 +5192,52 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get review_noScore => 'スコアなし';
+
+  @override
+  String get labeling_needsFixTitle => 'レビュー担当者が修正を依頼しました';
+
+  @override
+  String get labeling_needsFixBody => 'ラベルを直すとレビュー担当者がもう一度確認します。';
+
+  @override
+  String get labeling_needsFixSubmit => 'ラベルを直してから、もう一度レビューに提出してください。';
+
+  @override
+  String get labeling_fixedTitle => '修正済み、レビュー待ちです';
+
+  @override
+  String get labeling_fixedBody => 'レビュー担当者が承認すれば完了です。';
+
+  @override
+  String get labeling_fixedSubmit => 'もう一度提出すると、レビュー担当者が承認できます。';
+
+  @override
+  String get review_fixedSinceFlag => '依頼後に修正';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return '未確認のAI下書き$ai件と要修正$fix件も含まれます。';
+  }
+
+  @override
+  String get cycle_review => 'レビュー';
+
+  @override
+  String get cycle_byHand => '手でラベル付け';
+
+  @override
+  String get cycle_fixAgain => '直して再提出';
+
+  @override
+  String get cycle_changed => '承認後に変えると再レビュー';
+
+  @override
+  String get guide_cycle_t => 'ラベル付けから承認まで';
+
+  @override
+  String get guide_cycle_b =>
+      '空欄は手でラベル付けするか、AI下書きで埋めます。レビューで承認されれば完了、要修正で戻ってきたら直してもう一度レビューを受けます。承認後にラベルを変えると再レビューです。共同作業ではラベルを提出するとレビュー担当者が確認できます。';
+
+  @override
+  String get firstSteps_cycle => '流れを見る';
 }

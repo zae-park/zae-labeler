@@ -109,10 +109,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
       expect(prefs.getStringList('labeling_guide_seen'), ['item']);
-      // 분류는 "클래스 고르기 → 다음 항목" 두 장
-      await tester.tap(find.byKey(const Key('guide-next')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
+      // 분류는 "클래스 고르기 → 다음 항목 → 작업 흐름" 세 장
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byKey(const Key('guide-next')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
       expect(find.text('Get started'), findsOneWidget);
       await tester.tap(find.byKey(const Key('guide-next')));
       await tester.pump();

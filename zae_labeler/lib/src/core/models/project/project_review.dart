@@ -6,6 +6,7 @@
 // 프로젝트 문서 크기를 아끼려고 상태별로 묶어 짧게 저장합니다:
 //   { "approved": [id, ...], "needs_fix": { id: "메모", ... }, "ai_suggested": { id: "에이전트", ... }, "ai_edited": [id, ...] }
 // ai_edited: 사람이 고친 AI 초벌(확인 전이든 후든).
+// needs_fix_fp: { id: 지문 } 수정 필요로 돌려보낼 때의 라벨 지문. 지금 라벨과 다르면 "고침(다시 검수 대기)"으로 봅니다.
 // ai_score: { id: 0~100 } 기기 안 모델이 낸 초벌의 확신(분류는 가장 높은 점수, 상자는 남긴 상자 중 가장 낮은 점수). 검수에서 확신 낮은 순으로 봅니다.
 // ai_history: { id: "에이전트" } AI 초벌이었다가 사람이 확인·수정 필요로 바꾼 항목. AI 초벌 정확도(그대로 확인 / 고친 뒤 확인)에 씁니다.
 // 로그인한 사람이 확인·수정 필요를 남기면 누가 했는지도 `"reviewed_by": { id: uid }`로 남깁니다(없으면 키를 쓰지 않음).
@@ -29,7 +30,13 @@ class ReviewMark {
   /// AI 초벌의 확신(0~100). 점수를 내지 않는 AI(Claude 등)나 다른 표시는 null.
   final int? score;
 
-  const ReviewMark(this.status, [this.note = '', this.edited = false, this.score]);
+  /// 수정 필요로 표시할 때의 라벨 지문(그 뒤에 고쳤는지 보려고). 수정 필요가 아니거나 예전 표시면 빈 문자열.
+  final String flaggedFp;
+
+  const ReviewMark(this.status, [this.note = '', this.edited = false, this.score]) : flaggedFp = '';
+
+  /// 수정 필요 표시. [flaggedFp]를 비워 두면 저장할 때 지금 라벨로 채웁니다.
+  const ReviewMark.needsFix([this.note = '', this.flaggedFp = '']) : status = ReviewStatus.needsFix, edited = false, score = null;
 
   /// [fingerprint]: 확인할 때의 라벨 지문([labelFingerprint]). 비워 두면 저장할 때 채웁니다.
   const ReviewMark.approved([String fingerprint = '']) : this(ReviewStatus.approved, fingerprint);
@@ -43,11 +50,15 @@ class ReviewMark {
   /// 사람이 고친 AI 제안
   ReviewMark asEdited() => ReviewMark(status, note, true, score);
 
-  @override
-  bool operator ==(Object other) => other is ReviewMark && other.status == status && other.note == note && other.edited == edited && other.score == score;
+  /// 메모만 바꾼 같은 표시(수정 필요의 지문은 그대로)
+  ReviewMark withNote(String note) => status == ReviewStatus.needsFix ? ReviewMark.needsFix(note, flaggedFp) : ReviewMark(status, note, edited, score);
 
   @override
-  int get hashCode => Object.hash(status, note, edited, score);
+  bool operator ==(Object other) =>
+      other is ReviewMark && other.status == status && other.note == note && other.edited == edited && other.score == score && other.flaggedFp == flaggedFp;
+
+  @override
+  int get hashCode => Object.hash(status, note, edited, score, flaggedFp);
 }
 
 /// 한 항목의 AI 초벌 기록: 누가 초벌했는지, 사람이 고쳤는지, 아직 확인 전인지.
@@ -92,6 +103,12 @@ class ProjectReview {
   bool isChangedSinceApproval(String id, LabelModel? label) {
     final m = marks[id];
     return m != null && m.status == ReviewStatus.approved && m.fingerprint.isNotEmpty && m.fingerprint != labelFingerprint(label);
+  }
+
+  /// 수정 필요로 돌려보낸 뒤 라벨을 고쳤는지(다시 검수 대기). 표시할 때의 지문이 없으면(예전 표시) 모름 = false.
+  bool isFixedSinceFlag(String id, LabelModel? label) {
+    final m = marks[id];
+    return m != null && m.status == ReviewStatus.needsFix && m.flaggedFp.isNotEmpty && m.flaggedFp != labelFingerprint(label);
   }
 
   /// 지금 라벨 기준의 검수 표시: 확인 뒤 바뀐 항목은 표시 없음(null)으로 봅니다.
@@ -167,6 +184,7 @@ class ProjectReview {
     final approved = <String>[];
     final fingerprints = <String, String>{};
     final needsFix = <String, String>{};
+    final flagged = <String, String>{};
     final ai = <String, String>{};
     final edited = <String>[];
     final scores = <String, int>{};
@@ -177,6 +195,7 @@ class ProjectReview {
           if (e.value.note.isNotEmpty) fingerprints[e.key] = e.value.note;
         case ReviewStatus.needsFix:
           needsFix[e.key] = e.value.note;
+          if (e.value.flaggedFp.isNotEmpty) flagged[e.key] = e.value.flaggedFp;
         case ReviewStatus.aiSuggested:
           ai[e.key] = e.value.note;
           if (e.value.edited) edited.add(e.key);
@@ -192,6 +211,7 @@ class ProjectReview {
       if (approved.isNotEmpty) 'approved': approved,
       if (fingerprints.isNotEmpty) 'approved_fp': {for (final k in fingerprints.keys.toList()..sort()) k: fingerprints[k]},
       if (needsFix.isNotEmpty) 'needs_fix': {for (final k in needsFix.keys.toList()..sort()) k: needsFix[k]},
+      if (flagged.isNotEmpty) 'needs_fix_fp': {for (final k in flagged.keys.toList()..sort()) k: flagged[k]},
       if (ai.isNotEmpty) 'ai_suggested': {for (final k in ai.keys.toList()..sort()) k: ai[k]},
       if (edited.isNotEmpty) 'ai_edited': edited,
       if (scores.isNotEmpty) 'ai_score': {for (final k in scores.keys.toList()..sort()) k: scores[k]},
@@ -212,9 +232,11 @@ class ProjectReview {
       }
     }
     final fix = json['needs_fix'];
+    final fixFp = json['needs_fix_fp'];
     if (fix is Map) {
       for (final e in fix.entries) {
-        marks['${e.key}'] = ReviewMark(ReviewStatus.needsFix, e.value is String ? e.value as String : '');
+        final f = fixFp is Map ? fixFp['${e.key}'] : null;
+        marks['${e.key}'] = ReviewMark.needsFix(e.value is String ? e.value as String : '', f is String ? f : '');
       }
     }
     final ai = json['ai_suggested'];

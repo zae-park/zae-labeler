@@ -85,6 +85,9 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
   late bool _labeledOnly;
   bool _approvedOnly = false;
 
+  int get _unreviewedAi => _project.review.marks.values.where((m) => m.status == ReviewStatus.aiSuggested && !m.edited).length;
+  int get _needsFix => _project.review.count(ReviewStatus.needsFix);
+
   /// 공동 작업에서 검수 대기 중인 항목은 기본으로 뺍니다.
   bool _excludeDisputed = true;
   bool _busy = false;
@@ -210,6 +213,27 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
         subtitle: Text(l.export_approvedOnlyHint(_project.review.count(ReviewStatus.approved))),
         value: _approvedOnly,
         onChanged: _busy ? null : (v) => setState(() => _approvedOnly = v),
+      ),
+    // 승인된 것만이 아니면 검수 전 항목(확인하지 않은 AI 초벌, 수정 필요)도 나간다는 것을 알려 줍니다
+    if (!_approvedOnly && (_unreviewedAi > 0 || _needsFix > 0))
+      Container(
+        key: const Key('export-unreviewed-warn'),
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(color: context.tones.cautionContainer, borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(LucideIcons.triangleAlert, size: 16, color: context.tones.onCautionContainer),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l.export_unreviewedWarn(_unreviewedAi, _needsFix),
+                style: theme.textTheme.bodySmall?.copyWith(color: context.tones.onCautionContainer),
+              ),
+            ),
+          ],
+        ),
       ),
     if (ref.watch(openDisputesProvider(widget.project.id)).isNotEmpty)
       SwitchListTile(
