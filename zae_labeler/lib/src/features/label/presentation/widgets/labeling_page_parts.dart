@@ -229,6 +229,67 @@ class LabelingIncompatibleItem extends StatelessWidget {
   }
 }
 
+/// 검수 결과 알림 한 장: 단계 점 + 제목 + (메모) + 설명
+class _ReviewBanner extends StatelessWidget {
+  final Widget dot;
+  final String title;
+  final String body;
+  final String? note;
+  final Color background;
+  final Color border;
+  final Color foreground;
+  const _ReviewBanner({
+    super.key,
+    required this.dot,
+    required this.title,
+    required this.body,
+    this.note,
+    required this.background,
+    required this.border,
+    required this.foreground,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final memo = note?.trim() ?? '';
+    return Container(
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        border: Border.all(color: border),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(padding: const EdgeInsets.only(top: 1), child: dot),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(title, style: theme.textTheme.titleSmall?.copyWith(color: foreground)),
+                if (memo.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    '"$memo"',
+                    key: const Key('labeling-fix-note'),
+                    style: theme.textTheme.bodyMedium?.copyWith(color: foreground),
+                  ),
+                ],
+                const SizedBox(height: 2),
+                Text(body, style: theme.textTheme.bodySmall?.copyWith(color: foreground)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// 승인한 뒤 라벨이 바뀐 항목: 주황 알림. 이대로 두면 검수자가 다시 확인합니다.
 class LabelingChangedBanner extends StatelessWidget {
   const LabelingChangedBanner({super.key});
@@ -236,37 +297,53 @@ class LabelingChangedBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
     final tones = context.tones;
-    return Container(
+    return _ReviewBanner(
       key: const Key('labeling-changed-banner'),
-      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-      decoration: BoxDecoration(
-        color: tones.cautionContainer,
-        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
-        border: Border.all(color: tones.caution.withValues(alpha: 0.45)),
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Padding(
-            padding: EdgeInsets.only(top: 1),
-            child: StageDot(stage: ItemStage.approved, changed: true, size: 16, tooltip: false),
-          ),
-          const SizedBox(width: 10),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(l.labeling_changedTitle, style: theme.textTheme.titleSmall?.copyWith(color: tones.onCautionContainer)),
-                const SizedBox(height: 2),
-                Text(l.labeling_changedBody, style: theme.textTheme.bodySmall?.copyWith(color: tones.onCautionContainer)),
-              ],
-            ),
-          ),
-        ],
-      ),
+      dot: const StageDot(stage: ItemStage.approved, changed: true, size: 16, tooltip: false),
+      title: l.labeling_changedTitle,
+      body: l.labeling_changedBody,
+      background: tones.cautionContainer,
+      border: tones.caution.withValues(alpha: 0.45),
+      foreground: tones.onCautionContainer,
+    );
+  }
+}
+
+/// 검수자가 수정을 요청한 항목: 빨간 알림과 메모. 고쳤으면 "검수를 기다림"으로 바뀝니다.
+/// [submit]: 공동 작업의 작업자(고친 뒤 검수에 다시 내야 함).
+class LabelingNeedsFixBanner extends StatelessWidget {
+  final String note;
+  final bool fixed;
+  final bool submit;
+  const LabelingNeedsFixBanner({super.key, required this.note, required this.fixed, this.submit = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    if (fixed) {
+      final tones = context.tones;
+      return _ReviewBanner(
+        key: const Key('labeling-fixed-banner'),
+        dot: const StageDot(stage: ItemStage.labeled, size: 16, tooltip: false),
+        title: l.labeling_fixedTitle,
+        body: submit ? l.labeling_fixedSubmit : l.labeling_fixedBody,
+        note: note,
+        background: tones.successContainer,
+        border: tones.success.withValues(alpha: 0.4),
+        foreground: tones.onSuccessContainer,
+      );
+    }
+    final scheme = Theme.of(context).colorScheme;
+    return _ReviewBanner(
+      key: const Key('labeling-needs-fix-banner'),
+      dot: const StageDot(stage: ItemStage.needsFix, size: 16, tooltip: false),
+      title: l.labeling_needsFixTitle,
+      body: submit ? l.labeling_needsFixSubmit : l.labeling_needsFixBody,
+      note: note,
+      background: scheme.errorContainer,
+      border: scheme.error.withValues(alpha: 0.35),
+      foreground: scheme.onErrorContainer,
     );
   }
 }

@@ -168,6 +168,7 @@ class _ReviewPageState extends ConsumerState<ReviewPage> with SingleTickerProvid
   }
 
   Future<void> _toggleNeedsFix(Project project, ReviewItem item) async {
+    if (!ref.read(canApproveProvider(project.id))) return;
     final notifier = ref.read(projectListProvider.notifier);
     if (item.mark?.status == ReviewStatus.needsFix) {
       await notifier.setReviewMark(project.id, item.id, null);

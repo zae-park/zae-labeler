@@ -1472,5 +1472,20 @@
     "labeling_changedBody": "このままだとレビュー担当者がもう一度確認します。",
     "review_sortLowConfidence": "確信度の低い順",
     "review_confidence": "確信度 {percent}%",
-    "review_noScore": "スコアなし"
+    "review_noScore": "スコアなし",
+    "labeling_needsFixTitle": "レビュー担当者が修正を依頼しました",
+    "labeling_needsFixBody": "ラベルを直すとレビュー担当者がもう一度確認します。",
+    "labeling_needsFixSubmit": "ラベルを直してから、もう一度レビューに提出してください。",
+    "labeling_fixedTitle": "修正済み、レビュー待ちです",
+    "labeling_fixedBody": "レビュー担当者が承認すれば完了です。",
+    "labeling_fixedSubmit": "もう一度提出すると、レビュー担当者が承認できます。",
+    "review_fixedSinceFlag": "依頼後に修正",
+    "export_unreviewedWarn": "未確認のAI下書き{ai}件と要修正{fix}件も含まれます。",
+    "cycle_review": "レビュー",
+    "cycle_byHand": "手でラベル付け",
+    "cycle_fixAgain": "直して再提出",
+    "cycle_changed": "承認後に変えると再レビュー",
+    "guide_cycle_t": "ラベル付けから承認まで",
+    "guide_cycle_b": "空欄は手でラベル付けするか、AI下書きで埋めます。レビューで承認されれば完了、要修正で戻ってきたら直してもう一度レビューを受けます。承認後にラベルを変えると再レビューです。共同作業ではラベルを提出するとレビュー担当者が確認できます。",
+    "firstSteps_cycle": "流れを見る"
 }

@@ -19,7 +19,7 @@ import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import '../../../support/in_memory_storage_helper.dart';
 
 void main() {
-  final project = Project(
+  final baseProject = Project(
     id: 'p1',
     name: 'P',
     mode: LabelingMode.singleClassification,
@@ -30,7 +30,8 @@ void main() {
   late SharedPreferences prefs;
   late List<(String, int)> saved;
 
-  Future<void> pump(WidgetTester tester, {Map<String, Object> initial = const {}, Size size = const Size(1000, 1400)}) async {
+  Future<void> pump(WidgetTester tester, {Map<String, Object> initial = const {}, Size size = const Size(1000, 1400), Project? proj}) async {
+    final project = proj ?? baseProject;
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -64,6 +65,20 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('승인된 것만이 아니면 확인하지 않은 AI 초벌과 수정 필요도 나간다고 알림', (tester) async {
+    final review = ProjectReview.empty
+        .set('d0', const ReviewMark(ReviewStatus.aiSuggested, 'clip'))
+        .set('d1', const ReviewMark.needsFix('x'))
+        .set('d2', const ReviewMark(ReviewStatus.aiSuggested, 'clip', true));
+    await pump(tester, proj: baseProject.copyWith(review: review));
+    expect(find.text('1 unchecked AI drafts and 1 items that need a fix will be included.'), findsOneWidget, reason: '고친 초벌은 사람 라벨');
+  });
+
+  testWidgets('검수 표시가 없으면 알릴 것이 없음', (tester) async {
+    await pump(tester);
+    expect(find.byKey(const Key('export-unreviewed-warn')), findsNothing);
+  });
 
   testWidgets('모드에 맞는 형식만 보이고 기본은 CSV, 파일 하나로 내보낸다', (tester) async {
     await pump(tester);

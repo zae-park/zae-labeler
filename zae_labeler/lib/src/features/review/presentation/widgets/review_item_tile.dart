@@ -120,6 +120,23 @@ class ReviewItemTile extends ConsumerWidget {
                 ),
               ],
             ),
+          if (item.fixedSinceFlag)
+            Row(
+              key: ValueKey('review-fixed-${item.id}'),
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(LucideIcons.penLine, size: 14, color: context.tones.success),
+                const SizedBox(width: 4),
+                Flexible(
+                  child: Text(
+                    l.review_fixedSinceFlag,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(color: context.tones.success),
+                  ),
+                ),
+              ],
+            ),
           if (item.changedSinceApproval)
             Row(
               key: ValueKey('review-changed-${item.id}'),

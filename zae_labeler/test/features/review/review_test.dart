@@ -322,6 +322,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
       expect(find.text('Using the review screen'), findsOneWidget);
+      expect(find.text('From labeling to approval'), findsWidgets, reason: '첫 장은 작업 흐름 그림');
+      expect(find.byKey(const ValueKey('guide-scene-work-cycle')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('guide-next')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('See it at a glance'), findsOneWidget);
     });
 

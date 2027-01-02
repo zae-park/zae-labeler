@@ -14,7 +14,7 @@ import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 
 import '../../../../autolabel/autolabel.dart' show AskAiButton, AutoLabelButton;
-import '../../../../cloud/cloud.dart' show SubmitButton, canApproveProvider;
+import '../../../../cloud/cloud.dart' show SubmitButton, canApproveProvider, needsSubmitProvider;
 import '../../../../project/project.dart';
 import '../../../../review/review.dart';
 import '../../../../settings/settings.dart';
@@ -352,14 +352,23 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
           ),
           SizedBox(height: wide ? 14 : 10),
         ],
-        // 승인한 뒤 라벨이 바뀌었으면 알려 줍니다(승인한 내용은 따로 남지 않아 되돌리기는 없음)
+        // 검수 결과 알림: 수정 요청(메모, 고쳤는지), 승인한 뒤 바뀜(승인한 내용은 따로 남지 않아 되돌리기는 없음)
         Consumer(
           builder: (context, ref, _) {
-            ref.watch(reviewMarkProvider((vm.project.id, vm.currentItemId)));
-            if (vm.totalCount == 0 || !vm.stageAt(vm.currentIndex).changed) return const SizedBox.shrink();
+            final mark = ref.watch(reviewMarkProvider((vm.project.id, vm.currentItemId)));
+            if (vm.totalCount == 0) return const SizedBox.shrink();
+            final Widget banner;
+            if (mark?.status == ReviewStatus.needsFix) {
+              final fixed = vm.reviewOf().isFixedSinceFlag(vm.currentItemId, vm.savedLabelOf(vm.currentItemId));
+              banner = LabelingNeedsFixBanner(note: mark!.note, fixed: fixed, submit: ref.watch(needsSubmitProvider(vm.project.id)));
+            } else if (vm.stageAt(vm.currentIndex).changed) {
+              banner = const LabelingChangedBanner();
+            } else {
+              return const SizedBox.shrink();
+            }
             return Padding(
               padding: EdgeInsets.only(bottom: wide ? 14 : 10),
-              child: const LabelingChangedBanner(),
+              child: banner,
             );
           },
         ),

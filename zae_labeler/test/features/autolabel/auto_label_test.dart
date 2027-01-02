@@ -212,6 +212,21 @@ void main() {
       expect(progress.last, 2);
     });
 
+    test('검수자가 수정 필요로 돌려보낸 항목은 AI가 라벨을 채워도 수정 필요(메모)가 그대로', () async {
+      final marks = <String, ReviewMark?>{};
+      final runner = AutoLabelRunner(
+        project: _project(LabelingMode.singleClassification, review: ProjectReview.empty.set('d0', const ReviewMark.needsFix('ears'))),
+        loadFiles: (id) async => [AutoLabelFile.text(name: id, text: id)],
+        ask: (_) async => {'class': 'dog'},
+        labels: labels,
+        markReview: (_, m) async => marks.addAll(m),
+        source: 'AI',
+      );
+      final r = await runner.run(['d0', 'd1']);
+      expect(r.saved, 2);
+      expect(marks.keys, ['d1'], reason: 'd0의 수정 요청을 AI 표시로 덮지 않음');
+    });
+
     test('기기 안 모델의 확신 점수는 검수 표시에 남고, 라벨에는 들어가지 않음', () async {
       final marks = <String, ReviewMark?>{};
       final runner = AutoLabelRunner(

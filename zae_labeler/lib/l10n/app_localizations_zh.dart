@@ -5093,4 +5093,52 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get review_noScore => '无分数';
+
+  @override
+  String get labeling_needsFixTitle => '审核者要求修改';
+
+  @override
+  String get labeling_needsFixBody => '改好标注后，审核者会再次检查。';
+
+  @override
+  String get labeling_needsFixSubmit => '改好标注后，请重新提交审核。';
+
+  @override
+  String get labeling_fixedTitle => '已修改，等待审核';
+
+  @override
+  String get labeling_fixedBody => '审核者通过后即完成。';
+
+  @override
+  String get labeling_fixedSubmit => '重新提交后，审核者就可以通过。';
+
+  @override
+  String get review_fixedSinceFlag => '要求后已修改';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return '未确认的 AI 初稿 $ai 个和需修改的 $fix 个也会一并导出。';
+  }
+
+  @override
+  String get cycle_review => '审核';
+
+  @override
+  String get cycle_byHand => '手动标注';
+
+  @override
+  String get cycle_fixAgain => '改好再审';
+
+  @override
+  String get cycle_changed => '通过后改动需重新审核';
+
+  @override
+  String get guide_cycle_t => '从标注到通过';
+
+  @override
+  String get guide_cycle_b =>
+      '空白项可以手动标注，也可以用 AI 初稿填充。审核通过即完成；被退回需修改时，改好后再次审核。通过后再改标注，需要重新审核。共同作业中，提交标注后审核者才能看到。';
+
+  @override
+  String get firstSteps_cycle => '查看流程';
 }

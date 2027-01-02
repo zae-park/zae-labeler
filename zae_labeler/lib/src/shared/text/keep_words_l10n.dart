@@ -2480,6 +2480,34 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String review_noScore = keepWords(_i.review_noScore);
   @override
+  late final String labeling_needsFixTitle = keepWords(_i.labeling_needsFixTitle);
+  @override
+  late final String labeling_needsFixBody = keepWords(_i.labeling_needsFixBody);
+  @override
+  late final String labeling_needsFixSubmit = keepWords(_i.labeling_needsFixSubmit);
+  @override
+  late final String labeling_fixedTitle = keepWords(_i.labeling_fixedTitle);
+  @override
+  late final String labeling_fixedBody = keepWords(_i.labeling_fixedBody);
+  @override
+  late final String labeling_fixedSubmit = keepWords(_i.labeling_fixedSubmit);
+  @override
+  late final String review_fixedSinceFlag = keepWords(_i.review_fixedSinceFlag);
+  @override
+  late final String cycle_review = keepWords(_i.cycle_review);
+  @override
+  late final String cycle_byHand = keepWords(_i.cycle_byHand);
+  @override
+  late final String cycle_fixAgain = keepWords(_i.cycle_fixAgain);
+  @override
+  late final String cycle_changed = keepWords(_i.cycle_changed);
+  @override
+  late final String guide_cycle_t = keepWords(_i.guide_cycle_t);
+  @override
+  late final String guide_cycle_b = keepWords(_i.guide_cycle_b);
+  @override
+  late final String firstSteps_cycle = keepWords(_i.firstSteps_cycle);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2959,6 +2987,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String review_discarded(int count) => keepWords(_i.review_discarded(count));
   @override
   String review_confidence(int percent) => keepWords(_i.review_confidence(percent));
+  @override
+  String export_unreviewedWarn(int ai, int fix) => keepWords(_i.export_unreviewedWarn(ai, fix));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

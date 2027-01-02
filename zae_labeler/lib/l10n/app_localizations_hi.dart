@@ -5391,4 +5391,56 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get review_noScore => 'कोई स्कोर नहीं';
+
+  @override
+  String get labeling_needsFixTitle => 'समीक्षक ने सुधार मांगा है';
+
+  @override
+  String get labeling_needsFixBody =>
+      'लेबल ठीक करें, फिर समीक्षक इसे दोबारा जांचेंगे।';
+
+  @override
+  String get labeling_needsFixSubmit =>
+      'लेबल ठीक करके इसे समीक्षा के लिए फिर से जमा करें।';
+
+  @override
+  String get labeling_fixedTitle => 'ठीक किया, समीक्षक का इंतज़ार है';
+
+  @override
+  String get labeling_fixedBody =>
+      'समीक्षक के स्वीकार करते ही यह पूरा हो जाएगा।';
+
+  @override
+  String get labeling_fixedSubmit =>
+      'इसे फिर से जमा करें ताकि समीक्षक स्वीकार कर सकें।';
+
+  @override
+  String get review_fixedSinceFlag => 'अनुरोध के बाद ठीक किया';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return 'बिना जांचे $ai AI ड्राफ़्ट और सुधार ज़रूरी $fix आइटम भी शामिल होंगे।';
+  }
+
+  @override
+  String get cycle_review => 'समीक्षा';
+
+  @override
+  String get cycle_byHand => 'खुद लेबल करें';
+
+  @override
+  String get cycle_fixAgain => 'ठीक करके फिर भेजें';
+
+  @override
+  String get cycle_changed => 'स्वीकृति के बाद बदलने पर फिर समीक्षा';
+
+  @override
+  String get guide_cycle_t => 'लेबलिंग से स्वीकृति तक';
+
+  @override
+  String get guide_cycle_b =>
+      'खाली आइटम को खुद लेबल करें या AI ड्राफ़्ट से भरें। समीक्षा में स्वीकार होते ही काम पूरा होता है; सुधार ज़रूरी होकर लौटे तो ठीक करके फिर समीक्षा करवाएं। स्वीकृति के बाद लेबल बदलने पर फिर समीक्षा होती है। साझा प्रोजेक्ट में लेबल जमा करने पर ही समीक्षक देख पाते हैं।';
+
+  @override
+  String get firstSteps_cycle => 'प्रवाह देखें';
 }

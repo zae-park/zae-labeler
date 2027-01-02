@@ -5439,4 +5439,55 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get review_noScore => 'Sin puntuación';
+
+  @override
+  String get labeling_needsFixTitle => 'El revisor pidió una corrección';
+
+  @override
+  String get labeling_needsFixBody =>
+      'Corrige la etiqueta y el revisor la volverá a comprobar.';
+
+  @override
+  String get labeling_needsFixSubmit =>
+      'Corrige la etiqueta y vuelve a enviarla a revisión.';
+
+  @override
+  String get labeling_fixedTitle => 'Corregido, a la espera del revisor';
+
+  @override
+  String get labeling_fixedBody => 'Termina cuando el revisor lo apruebe.';
+
+  @override
+  String get labeling_fixedSubmit =>
+      'Vuelve a enviarlo para que el revisor pueda aprobarlo.';
+
+  @override
+  String get review_fixedSinceFlag => 'Corregido tras la petición';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return 'Se incluirán $ai borradores de IA sin revisar y $fix elementos que necesitan corrección.';
+  }
+
+  @override
+  String get cycle_review => 'Revisión';
+
+  @override
+  String get cycle_byHand => 'Etiquetar a mano';
+
+  @override
+  String get cycle_fixAgain => 'Corregir y reenviar';
+
+  @override
+  String get cycle_changed => 'Si cambia tras aprobar, se revisa otra vez';
+
+  @override
+  String get guide_cycle_t => 'Del etiquetado a la aprobación';
+
+  @override
+  String get guide_cycle_b =>
+      'Etiqueta los elementos vacíos a mano o con un borrador de IA. Si el revisor lo aprueba, está terminado; si vuelve como que necesita corrección, corrígelo y pasa otra vez a revisión. Si cambias una etiqueta después de aprobarse, se revisa de nuevo. En proyectos compartidos, envía tus etiquetas para que el revisor las vea.';
+
+  @override
+  String get firstSteps_cycle => 'Ver el flujo';
 }

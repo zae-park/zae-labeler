@@ -3254,5 +3254,30 @@
             }
         }
     },
-    "review_noScore": "No score"
+    "review_noScore": "No score",
+    "labeling_needsFixTitle": "The reviewer asked for a fix",
+    "labeling_needsFixBody": "Fix the label and the reviewer will check it again.",
+    "labeling_needsFixSubmit": "Fix the label and submit it again for review.",
+    "labeling_fixedTitle": "Fixed, waiting for the reviewer",
+    "labeling_fixedBody": "It is done once the reviewer approves it.",
+    "labeling_fixedSubmit": "Submit it again so the reviewer can approve it.",
+    "review_fixedSinceFlag": "Fixed after the request",
+    "export_unreviewedWarn": "{ai} unchecked AI drafts and {fix} items that need a fix will be included.",
+    "@export_unreviewedWarn": {
+        "placeholders": {
+            "ai": {
+                "type": "int"
+            },
+            "fix": {
+                "type": "int"
+            }
+        }
+    },
+    "cycle_review": "Review",
+    "cycle_byHand": "Label by hand",
+    "cycle_fixAgain": "Fix and resend",
+    "cycle_changed": "Changed after approval: review again",
+    "guide_cycle_t": "From labeling to approval",
+    "guide_cycle_b": "Label an item yourself or let AI draft it. A reviewer then approves it, or sends it back as needs fix. Fix it and it goes back to review. If you change a label after approval, it is reviewed again. In shared projects, submit your labels so the reviewer sees them.",
+    "firstSteps_cycle": "See the flow"
 }

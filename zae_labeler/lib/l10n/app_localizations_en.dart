@@ -5385,4 +5385,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get review_noScore => 'No score';
+
+  @override
+  String get labeling_needsFixTitle => 'The reviewer asked for a fix';
+
+  @override
+  String get labeling_needsFixBody =>
+      'Fix the label and the reviewer will check it again.';
+
+  @override
+  String get labeling_needsFixSubmit =>
+      'Fix the label and submit it again for review.';
+
+  @override
+  String get labeling_fixedTitle => 'Fixed, waiting for the reviewer';
+
+  @override
+  String get labeling_fixedBody => 'It is done once the reviewer approves it.';
+
+  @override
+  String get labeling_fixedSubmit =>
+      'Submit it again so the reviewer can approve it.';
+
+  @override
+  String get review_fixedSinceFlag => 'Fixed after the request';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return '$ai unchecked AI drafts and $fix items that need a fix will be included.';
+  }
+
+  @override
+  String get cycle_review => 'Review';
+
+  @override
+  String get cycle_byHand => 'Label by hand';
+
+  @override
+  String get cycle_fixAgain => 'Fix and resend';
+
+  @override
+  String get cycle_changed => 'Changed after approval: review again';
+
+  @override
+  String get guide_cycle_t => 'From labeling to approval';
+
+  @override
+  String get guide_cycle_b =>
+      'Label an item yourself or let AI draft it. A reviewer then approves it, or sends it back as needs fix. Fix it and it goes back to review. If you change a label after approval, it is reviewed again. In shared projects, submit your labels so the reviewer sees them.';
+
+  @override
+  String get firstSteps_cycle => 'See the flow';
 }

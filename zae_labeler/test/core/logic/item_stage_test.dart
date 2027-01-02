@@ -4,6 +4,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:zae_labeler/src/core/logic/item_stage.dart';
 import 'package:zae_labeler/src/core/logic/labeling_summary.dart';
+import 'package:zae_labeler/src/core/models/label/label_fingerprint.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_review.dart';
 import 'package:zae_labeler/src/features/project/presentation/widgets/project_tile.dart' show stageCounts;
@@ -51,6 +52,18 @@ void main() {
       })['x']!.score,
       100,
     );
+  });
+
+  test('수정 필요 지문: 저장하고 읽으며, 메모를 고쳐도 남고, 라벨이 바뀌면 "고침"', () {
+    final cat = SingleClassificationLabelModel(dataId: 'a', label: 'cat', labeledAt: DateTime(2026));
+    final dog = SingleClassificationLabelModel(dataId: 'a', label: 'dog', labeledAt: DateTime(2026));
+    final review = ProjectReview.empty.set('a', ReviewMark.needsFix('ears', labelFingerprint(cat)));
+    final back = ProjectReview.fromJson(review.toJson());
+    expect(back['a'], ReviewMark.needsFix('ears', labelFingerprint(cat)));
+    expect(back['a']!.withNote('tail').flaggedFp, labelFingerprint(cat));
+    expect(back.isFixedSinceFlag('a', cat), isFalse);
+    expect(back.isFixedSinceFlag('a', dog), isTrue);
+    expect(ProjectReview.empty.set('a', const ReviewMark.needsFix('old')).isFixedSinceFlag('a', dog), isFalse, reason: '지문 없는 예전 표시는 모름');
   });
 
   ReviewItem item(String id, ReviewMark? mark) =>

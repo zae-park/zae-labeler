@@ -37,19 +37,23 @@ class ReviewMarkIcon extends StatelessWidget {
 }
 
 /// 수정 필요로 바로 표시합니다(메모는 따로: 메모 버튼·격자 칸의 접힌 모서리·미리보기의 메모 카드).
-Future<void> flagNeedsFix(BuildContext context, WidgetRef ref, String projectId, String itemId) =>
-    ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, const ReviewMark(ReviewStatus.needsFix));
+/// 검수 권한이 없는 작업자는 하지 않습니다(승인과 수정 요청은 검수자의 일).
+Future<void> flagNeedsFix(BuildContext context, WidgetRef ref, String projectId, String itemId) async {
+  if (!ref.read(canApproveProvider(projectId))) return;
+  await ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, const ReviewMark(ReviewStatus.needsFix));
+}
 
 /// 수정 필요 표시의 메모를 달거나 고칩니다. 지금 수정 필요가 아니면 아무것도 하지 않습니다.
 /// 메모를 쓰는 사이에 표시가 바뀌었으면(지웠거나 확인함) 저장하지 않습니다.
 Future<void> editNeedsFixNote(BuildContext context, WidgetRef ref, String projectId, String itemId, {String? itemName}) async {
   final current = ref.read(projectByIdProvider(projectId))?.review.marks[itemId];
-  if (current?.status != ReviewStatus.needsFix) return;
+  if (current?.status != ReviewStatus.needsFix || !ref.read(canApproveProvider(projectId))) return;
   final note = await showNeedsFixNoteDialog(context, initial: current!.note, itemName: itemName);
   if (note == null) return;
   final now = ref.read(projectByIdProvider(projectId))?.review.marks[itemId];
   if (now?.status != ReviewStatus.needsFix) return;
-  await ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, ReviewMark(ReviewStatus.needsFix, note));
+  // 메모만 바꿉니다(표시할 때의 라벨 지문은 그대로: 그 뒤에 고쳤는지 알 수 있게)
+  await ref.read(projectListProvider.notifier).setReviewMark(projectId, itemId, now!.withNote(note));
 }
 
 /// 수정 요청 메모(선택). 넓은 화면은 가운데 창, 휴대폰은 아래에서 올라오는 시트.
@@ -202,7 +206,8 @@ ReviewMark approvalFor(LabelModel? label) => ReviewMark.approved(label == null ?
 /// [label]: 지금 화면의 라벨(확인 뒤 바뀌었는지 판단·확인 지문). 확인할 권한이 없으면 확인은 하지 않습니다.
 Future<void> toggleReviewMark(ProviderContainer container, String projectId, String itemId, ReviewStatus status, {LabelModel? label}) async {
   if (itemId.isEmpty) return;
-  if (status == ReviewStatus.approved && !container.read(canApproveProvider(projectId))) return;
+  // 승인과 수정 요청은 검수자만(작업자가 검수자의 표시를 지우거나 바꾸지 않게)
+  if (!container.read(canApproveProvider(projectId))) return;
   // 라벨 없는 항목은 확인하지 않음(이미 확인한 것을 해제하는 것은 됨)
   final labeled = label?.isLabeled ?? true;
   final review = container.read(projectByIdProvider(projectId))?.review;
@@ -244,7 +249,8 @@ class ReviewMarkButton extends ConsumerWidget {
     return PopupMenuButton<_MarkAction>(
       key: const Key('review-mark-button'),
       tooltip: tooltip,
-      enabled: itemId.isNotEmpty,
+      // 작업자는 AI 초벌 표시만 지울 수 있고, 나머지는 상태를 보기만 합니다.
+      enabled: itemId.isNotEmpty && (canApprove || raw?.status == ReviewStatus.aiSuggested),
       icon: showLabel ? null : ReviewMarkIcon(mark: mark, changed: changed),
       child: showLabel
           ? Padding(
@@ -284,7 +290,7 @@ class ReviewMarkButton extends ConsumerWidget {
               trailing: const Text('A'),
             ),
           ),
-        if (raw?.status == ReviewStatus.needsFix)
+        if (canApprove && raw?.status == ReviewStatus.needsFix)
           PopupMenuItem(
             key: const Key('review-note-menu'),
             value: _MarkAction.note,
@@ -294,7 +300,7 @@ class ReviewMarkButton extends ConsumerWidget {
               title: Text(raw!.note.isEmpty ? l.review_addNote : l.review_editNote),
             ),
           )
-        else
+        else if (canApprove)
           PopupMenuItem(
             value: _MarkAction.needsFix,
             child: ListTile(
@@ -304,7 +310,7 @@ class ReviewMarkButton extends ConsumerWidget {
               trailing: const Text('F'),
             ),
           ),
-        if (raw != null)
+        if (raw != null && (canApprove || raw.status == ReviewStatus.aiSuggested))
           PopupMenuItem(
             value: _MarkAction.clear,
             child: ListTile(contentPadding: EdgeInsets.zero, leading: const Icon(LucideIcons.x), title: Text(l.review_clear)),

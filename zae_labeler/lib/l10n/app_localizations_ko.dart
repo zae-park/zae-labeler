@@ -5172,4 +5172,52 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get review_noScore => '점수 없음';
+
+  @override
+  String get labeling_needsFixTitle => '검수자가 수정을 요청했습니다';
+
+  @override
+  String get labeling_needsFixBody => '라벨을 고치면 검수자가 다시 확인합니다.';
+
+  @override
+  String get labeling_needsFixSubmit => '라벨을 고친 뒤 검수에 다시 내 주세요.';
+
+  @override
+  String get labeling_fixedTitle => '고쳤습니다. 검수를 기다립니다';
+
+  @override
+  String get labeling_fixedBody => '검수자가 승인하면 끝납니다.';
+
+  @override
+  String get labeling_fixedSubmit => '검수에 다시 내면 검수자가 승인할 수 있습니다.';
+
+  @override
+  String get review_fixedSinceFlag => '요청 뒤 고침';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return '확인하지 않은 AI 초벌 $ai개와 수정 필요 $fix개도 함께 나갑니다.';
+  }
+
+  @override
+  String get cycle_review => '검수';
+
+  @override
+  String get cycle_byHand => '직접 라벨링';
+
+  @override
+  String get cycle_fixAgain => '고쳐서 다시';
+
+  @override
+  String get cycle_changed => '승인 뒤 바꾸면 다시 검수';
+
+  @override
+  String get guide_cycle_t => '라벨링에서 승인까지';
+
+  @override
+  String get guide_cycle_b =>
+      '빈칸은 직접 라벨링하거나 AI 초벌로 채웁니다. 검수에서 승인하면 끝나고, 수정 필요로 돌아오면 고쳐서 다시 검수를 받습니다. 승인한 뒤 라벨을 바꾸면 다시 검수합니다. 공동 작업에서는 라벨을 제출해야 검수자가 봅니다.';
+
+  @override
+  String get firstSteps_cycle => '흐름 보기';
 }

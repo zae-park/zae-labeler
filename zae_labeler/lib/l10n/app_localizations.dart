@@ -8947,6 +8947,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No score'**
   String get review_noScore;
+
+  /// No description provided for @labeling_needsFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The reviewer asked for a fix'**
+  String get labeling_needsFixTitle;
+
+  /// No description provided for @labeling_needsFixBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the label and the reviewer will check it again.'**
+  String get labeling_needsFixBody;
+
+  /// No description provided for @labeling_needsFixSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the label and submit it again for review.'**
+  String get labeling_needsFixSubmit;
+
+  /// No description provided for @labeling_fixedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed, waiting for the reviewer'**
+  String get labeling_fixedTitle;
+
+  /// No description provided for @labeling_fixedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is done once the reviewer approves it.'**
+  String get labeling_fixedBody;
+
+  /// No description provided for @labeling_fixedSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit it again so the reviewer can approve it.'**
+  String get labeling_fixedSubmit;
+
+  /// No description provided for @review_fixedSinceFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed after the request'**
+  String get review_fixedSinceFlag;
+
+  /// No description provided for @export_unreviewedWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'{ai} unchecked AI drafts and {fix} items that need a fix will be included.'**
+  String export_unreviewedWarn(int ai, int fix);
+
+  /// No description provided for @cycle_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get cycle_review;
+
+  /// No description provided for @cycle_byHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Label by hand'**
+  String get cycle_byHand;
+
+  /// No description provided for @cycle_fixAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix and resend'**
+  String get cycle_fixAgain;
+
+  /// No description provided for @cycle_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed after approval: review again'**
+  String get cycle_changed;
+
+  /// No description provided for @guide_cycle_t.
+  ///
+  /// In en, this message translates to:
+  /// **'From labeling to approval'**
+  String get guide_cycle_t;
+
+  /// No description provided for @guide_cycle_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Label an item yourself or let AI draft it. A reviewer then approves it, or sends it back as needs fix. Fix it and it goes back to review. If you change a label after approval, it is reviewed again. In shared projects, submit your labels so the reviewer sees them.'**
+  String get guide_cycle_b;
+
+  /// No description provided for @firstSteps_cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'See the flow'**
+  String get firstSteps_cycle;
 }
 
 class _AppLocalizationsDelegate

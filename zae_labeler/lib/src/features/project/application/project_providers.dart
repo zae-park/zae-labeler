@@ -77,11 +77,13 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
     await _saveReview(now.copyWith(review: now.review.set(itemId, filled, by: _reviewer)));
   }
 
-  /// 지문이 빈 확인 표시에 지금 라벨의 지문을 채웁니다. 라벨은 기기에서 읽습니다(클라우드 읽기 없음).
+  /// 지문이 빈 확인, 수정 필요 표시에 지금 라벨의 지문을 채웁니다. 라벨은 기기에서 읽습니다(클라우드 읽기 없음).
   Future<Map<String, ReviewMark?>> _withFingerprints(String projectId, Map<String, ReviewMark?> marks) async {
     final need = [
       for (final e in marks.entries)
-        if (e.value?.status == ReviewStatus.approved && e.value!.fingerprint.isEmpty) e.key,
+        if ((e.value?.status == ReviewStatus.approved && e.value!.fingerprint.isEmpty) ||
+            (e.value?.status == ReviewStatus.needsFix && e.value!.flaggedFp.isEmpty))
+          e.key,
     ];
     if (need.isEmpty) return marks;
     final repo = ref.read(labelRepositoryProvider);
@@ -102,7 +104,9 @@ class ProjectListNotifier extends AsyncNotifier<List<Project>> {
       debugPrint('⚠️ 확인 지문용 라벨 읽기 실패: $e');
       return marks;
     }
-    return {for (final e in marks.entries) e.key: need.contains(e.key) ? ReviewMark.approved(labelFingerprint(labels[e.key])) : e.value};
+    ReviewMark fill(ReviewMark m, LabelModel? label) =>
+        m.status == ReviewStatus.approved ? ReviewMark.approved(labelFingerprint(label)) : ReviewMark.needsFix(m.note, labelFingerprint(label));
+    return {for (final e in marks.entries) e.key: need.contains(e.key) ? fill(e.value!, labels[e.key]) : e.value};
   }
 
   /// 지문 없이 남은 예전 확인에 지금 라벨의 지문을 채웁니다(한 번만, 바뀐 게 있을 때만 저장).

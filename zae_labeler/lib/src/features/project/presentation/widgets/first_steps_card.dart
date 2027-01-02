@@ -1,4 +1,5 @@
 // lib/src/features/project/presentation/widgets/first_steps_card.dart
+import 'package:zae_labeler/src/shared/ui/guide/work_cycle_guide.dart' show showWorkCycleGuide;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -163,6 +164,12 @@ class FirstStepsCard extends ConsumerWidget {
                     ],
                   ),
                 ),
+                TextButton.icon(
+                  key: const Key('first-steps-cycle'),
+                  onPressed: () => showWorkCycleGuide(context),
+                  icon: const Icon(LucideIcons.route, size: 18),
+                  label: Text(l.firstSteps_cycle),
+                ),
                 IconButton(
                   key: const Key('first-steps-close'),
                   tooltip: l.common_close,
@@ -280,6 +287,7 @@ Future<void> showFirstStepsDialog(BuildContext context, {required List<Project> 
           iconData: LucideIcons.rocket,
           content: FirstStepsCard(projects: projects, onCreate: onCreate, inDialog: true),
           actions: [
+            TextButton(key: const Key('first-steps-cycle-dialog'), onPressed: () => showWorkCycleGuide(ctx), child: Text(l.firstSteps_cycle)),
             if (dismissed)
               TextButton(
                 key: const Key('first-steps-reopen'),
