@@ -4,9 +4,13 @@
     "en": {
       "nav": "AI pre-labeling",
       "title": "AI pre-labeling with Claude or your agent — ZAE Labeler",
-      "description": "Draft labels with your own Anthropic API key or an AI agent such as Claude Desktop, Cursor or VS Code via MCP, then review AI suggestions before export.",
+      "description": "Draft labels with your own Anthropic API key or an AI agent such as Claude Desktop, Cursor or VS Code via MCP, then review AI drafts before export.",
       "h1": "AI pre-labeling, then human review",
-      "lead": "ZAE Labeler can have AI draft the labels first. Every AI label stays marked as an AI suggestion until a person checks it, so you control what goes into your dataset.",
+      "lead": "ZAE Labeler can have AI draft the labels first. Every AI label stays marked as an AI draft until a person checks it, so you control what goes into your dataset.",
+      "figure": {
+        "image": "ai-overview",
+        "alt": "AI drafts at a glance: open models, Claude, a PC agent or imported predictions make drafts, your own labels serve as examples, and a person checks each draft before review."
+      },
       "steps": {
         "h2": "How to pre-label with your API key",
         "list": [
@@ -14,7 +18,7 @@
           "Enter your Anthropic API key. It is kept only in this browser and removed when you sign out.",
           "Pick a model (Opus is the most accurate, Haiku the cheapest) and whether to label only unlabeled items.",
           "Start. Files go from your device straight to Anthropic, and usage is billed to your key's account.",
-          "Review the AI suggestions: approve, fix or clear them. Labels you approved are never replaced."
+          "Review the AI drafts: approve, fix or clear them. Labels you approved are never replaced."
         ]
       },
       "sections": [
@@ -34,7 +38,7 @@
         {
           "h2": "Bring your own model's predictions",
           "paragraphs": [
-            "You can also import predictions from JSON, JSONL, CSV, COCO, YOLO, Pascal VOC or Label Studio files. They arrive as AI suggestions for review, just like labels from Claude."
+            "You can also import predictions from JSON, JSONL, CSV, COCO, YOLO, Pascal VOC or Label Studio files. They arrive as AI drafts for review, just like labels from Claude."
           ]
         }
       ]
@@ -42,9 +46,13 @@
     "ko": {
       "nav": "AI 초벌 라벨",
       "title": "Claude, AI 에이전트로 초벌 라벨링 — ZAE Labeler",
-      "description": "내 Anthropic API 키나 Claude Desktop, Cursor, VS Code 같은 AI 에이전트(MCP)로 라벨 초벌을 만들고, 내보내기 전에 AI 제안을 검수하세요.",
+      "description": "내 Anthropic API 키나 Claude Desktop, Cursor, VS Code 같은 AI 에이전트(MCP)로 라벨 초벌을 만들고, 내보내기 전에 AI 초벌을 검수하세요.",
       "h1": "AI 초벌 라벨, 그리고 사람의 검수",
-      "lead": "ZAE Labeler에서는 AI가 먼저 라벨 초벌을 만들 수 있습니다. AI 라벨은 사람이 확인할 때까지 'AI 제안'으로 표시되므로, 데이터셋에 무엇이 들어갈지는 직접 정합니다.",
+      "lead": "ZAE Labeler에서는 AI가 먼저 라벨 초벌을 만들 수 있습니다. AI 라벨은 사람이 확인할 때까지 'AI 초벌'로 표시되므로, 데이터셋에 무엇이 들어갈지는 직접 정합니다.",
+      "figure": {
+        "image": "ai-overview",
+        "alt": "AI 초벌 한눈에: 오픈 모델, Claude, PC 에이전트, 가져온 예측이 초벌을 만들고, 사람 라벨이 예시가 되며, 사람이 확인하고 고친 뒤 검수로 갑니다."
+      },
       "steps": {
         "h2": "내 API 키로 초벌을 만드는 방법",
         "list": [
@@ -52,7 +60,7 @@
           "Anthropic API 키를 입력합니다. 키는 이 브라우저에만 보관되고 로그아웃하면 지워집니다.",
           "모델(Opus가 가장 정확, Haiku가 가장 저렴)과 라벨 없는 항목만 할지 고릅니다.",
           "시작합니다. 파일은 내 기기에서 Anthropic으로 바로 가고, 사용료는 키 계정에 청구됩니다.",
-          "AI 제안을 검수합니다. 승인하거나 고치거나 지웁니다. 승인한 라벨은 절대 덮어쓰지 않습니다."
+          "AI 초벌을 검수합니다. 승인하거나 고치거나 지웁니다. 승인한 라벨은 절대 덮어쓰지 않습니다."
         ]
       },
       "sections": [
@@ -72,7 +80,7 @@
         {
           "h2": "내 모델의 예측 불러오기",
           "paragraphs": [
-            "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio 파일로 예측을 불러올 수도 있습니다. Claude가 만든 라벨처럼 'AI 제안'으로 들어와 검수를 기다립니다."
+            "JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio 파일로 예측을 불러올 수도 있습니다. Claude가 만든 라벨처럼 'AI 초벌'로 들어와 검수를 기다립니다."
           ]
         }
       ]
@@ -80,9 +88,13 @@
     "ja": {
       "nav": "AI下書き",
       "title": "ClaudeやAIエージェントでラベルを下書き — ZAE Labeler",
-      "description": "自分のAnthropic APIキーや、Claude Desktop、Cursor、VS CodeなどのAIエージェント（MCP）でラベルを下書きし、書き出す前にAI提案をレビューできます。",
+      "description": "自分のAnthropic APIキーや、Claude Desktop、Cursor、VS CodeなどのAIエージェント（MCP）でラベルを下書きし、書き出す前にAI下書きをレビューできます。",
       "h1": "AIで下書きし、人がレビューする",
-      "lead": "ZAE Labelerでは、AIに先にラベルの下書きを作らせられます。AIのラベルは人が確認するまで「AI提案」として表示されるので、データセットに何を入れるかは自分で決められます。",
+      "lead": "ZAE Labelerでは、AIに先にラベルの下書きを作らせられます。AIのラベルは人が確認するまで「AI下書き」として表示されるので、データセットに何を入れるかは自分で決められます。",
+      "figure": {
+        "image": "ai-overview",
+        "alt": "AI下書きの全体像：オープンモデル、Claude、PCエージェント、読み込んだ予測が下書きを作り、人のラベルが例になり、人が確認、修正してからレビューへ進みます。"
+      },
       "steps": {
         "h2": "自分のAPIキーで下書きを作る方法",
         "list": [
@@ -90,7 +102,7 @@
           "Anthropic APIキーを入力します。キーはこのブラウザにだけ保存され、ログアウトすると削除されます。",
           "モデル（Opusが最も正確、Haikuが最も安価）と、ラベルのない項目だけにするかを選びます。",
           "開始します。ファイルは端末からAnthropicへ直接送られ、利用料はキーのアカウントに請求されます。",
-          "AI提案をレビューします。承認、修正、削除のいずれかを行います。承認したラベルが上書きされることはありません。"
+          "AI下書きをレビューします。承認、修正、削除のいずれかを行います。承認したラベルが上書きされることはありません。"
         ]
       },
       "sections": [
@@ -110,7 +122,7 @@
         {
           "h2": "自分のモデルの予測を読み込む",
           "paragraphs": [
-            "JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studioのファイルで予測を読み込むこともできます。Claudeのラベルと同じく「AI提案」として入り、レビューを待ちます。"
+            "JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studioのファイルで予測を読み込むこともできます。Claudeのラベルと同じく「AI下書き」として入り、レビューを待ちます。"
           ]
         }
       ]
@@ -118,9 +130,13 @@
     "zh": {
       "nav": "AI 预标注",
       "title": "用 Claude 或 AI 智能体预标注 — ZAE Labeler",
-      "description": "用自己的 Anthropic API 密钥，或通过 MCP 使用 Claude Desktop、Cursor、VS Code 等 AI 智能体生成标注初稿，并在导出前审核 AI 建议。",
+      "description": "用自己的 Anthropic API 密钥，或通过 MCP 使用 Claude Desktop、Cursor、VS Code 等 AI 智能体生成标注初稿，并在导出前审核 AI 初稿。",
       "h1": "AI 预标注，人工审核",
-      "lead": "ZAE Labeler 可以先让 AI 生成标注初稿。每条 AI 标注在人工确认之前都会标记为“AI 建议”，数据集中放入什么由你决定。",
+      "lead": "ZAE Labeler 可以先让 AI 生成标注初稿。每条 AI 标注在人工确认之前都会标记为“AI 初稿”，数据集中放入什么由你决定。",
+      "figure": {
+        "image": "ai-overview",
+        "alt": "AI 初稿一览：开放模型、Claude、PC 智能体或导入的预测生成初稿，人工标注作为示例，经人工确认或修改后进入审核。"
+      },
       "steps": {
         "h2": "如何用自己的 API 密钥预标注",
         "list": [
@@ -128,7 +144,7 @@
           "输入 Anthropic API 密钥。密钥只保存在当前浏览器中，退出登录时删除。",
           "选择模型（Opus 最准确，Haiku 最便宜），以及是否只标注尚无标注的项目。",
           "开始。文件从你的设备直接发送给 Anthropic，费用记入该密钥的账户。",
-          "审核 AI 建议：批准、修改或清除。你已批准的标注绝不会被覆盖。"
+          "审核 AI 初稿：批准、修改或清除。你已批准的标注绝不会被覆盖。"
         ]
       },
       "sections": [
@@ -148,7 +164,7 @@
         {
           "h2": "导入你自己模型的预测",
           "paragraphs": [
-            "你也可以从 JSON、JSONL、CSV、COCO、YOLO、Pascal VOC 或 Label Studio 文件导入预测。它们和 Claude 生成的标注一样，作为“AI 建议”等待审核。"
+            "你也可以从 JSON、JSONL、CSV、COCO、YOLO、Pascal VOC 或 Label Studio 文件导入预测。它们和 Claude 生成的标注一样，作为“AI 初稿”等待审核。"
           ]
         }
       ]
@@ -158,7 +174,11 @@
       "title": "Prelabelado con Claude o agentes de IA — ZAE Labeler",
       "description": "Crea borradores de etiquetas con tu clave de API de Anthropic o con agentes como Claude Desktop, Cursor o VS Code (MCP) y revisa lo sugerido antes de exportar.",
       "h1": "La IA hace el borrador, las personas revisan",
-      "lead": "ZAE Labeler puede pedir a la IA un primer borrador de etiquetas. Cada etiqueta de la IA aparece como «Sugerencia de IA» hasta que una persona la revisa, así que tú decides qué entra en el conjunto de datos.",
+      "lead": "ZAE Labeler puede pedir a la IA un primer borrador de etiquetas. Cada etiqueta de la IA aparece como «Borrador de IA» hasta que una persona la revisa, así que tú decides qué entra en el conjunto de datos.",
+      "figure": {
+        "image": "ai-overview",
+        "alt": "Borradores de IA de un vistazo: modelos abiertos, Claude, un agente en el PC o predicciones importadas crean borradores, tus etiquetas sirven de ejemplo y una persona los revisa antes de la revisión final."
+      },
       "steps": {
         "h2": "Cómo prelabelar con tu propia clave de API",
         "list": [
@@ -166,7 +186,7 @@
           "Introduce tu clave de API de Anthropic. Se guarda solo en este navegador y se borra al cerrar sesión.",
           "Elige un modelo (Opus es el más preciso y Haiku el más barato) y si quieres etiquetar solo los elementos sin etiqueta.",
           "Empieza. Los archivos van de tu dispositivo directamente a Anthropic y el uso se cobra a la cuenta de tu clave.",
-          "Revisa las sugerencias de IA: apruébalas, corrígelas o bórralas. Las etiquetas que ya aprobaste nunca se sobrescriben."
+          "Revisa los borradores de IA: apruébalos, corrígelos o bórralos. Las etiquetas que ya aprobaste nunca se sobrescriben."
         ]
       },
       "sections": [
@@ -186,7 +206,7 @@
         {
           "h2": "Importa las predicciones de tu propio modelo",
           "paragraphs": [
-            "También puedes importar predicciones desde archivos JSON, JSONL, CSV, COCO, YOLO, Pascal VOC o Label Studio. Entran como «Sugerencia de IA», igual que las etiquetas de Claude, y esperan tu revisión."
+            "También puedes importar predicciones desde archivos JSON, JSONL, CSV, COCO, YOLO, Pascal VOC o Label Studio. Entran como «Borrador de IA», igual que las etiquetas de Claude, y esperan tu revisión."
           ]
         }
       ]
@@ -194,9 +214,13 @@
     "hi": {
       "nav": "AI ऑटो-लेबल",
       "title": "Claude या AI एजेंट से लेबल का ड्राफ़्ट — ZAE Labeler",
-      "description": "अपनी Anthropic API कुंजी से, या MCP से जुड़े Claude Desktop, Cursor, VS Code जैसे AI एजेंट से लेबल का ड्राफ़्ट बनाएँ और निर्यात से पहले AI सुझाव जाँचें।",
+      "description": "अपनी Anthropic API कुंजी से, या MCP से जुड़े Claude Desktop, Cursor, VS Code जैसे AI एजेंट से लेबल का ड्राफ़्ट बनाएँ और निर्यात से पहले AI ड्राफ़्ट जाँचें।",
       "h1": "AI ड्राफ़्ट बनाए, इंसान समीक्षा करे",
-      "lead": "ZAE Labeler AI से लेबल का पहला ड्राफ़्ट बनवा सकता है। AI का हर लेबल तब तक «AI सुझाव» के रूप में दिखता है जब तक कोई व्यक्ति उसे जाँच न ले, इसलिए डेटासेट में क्या जाएगा यह आप तय करते हैं।",
+      "lead": "ZAE Labeler AI से लेबल का पहला ड्राफ़्ट बनवा सकता है। AI का हर लेबल तब तक «AI ड्राफ़्ट» के रूप में दिखता है जब तक कोई व्यक्ति उसे जाँच न ले, इसलिए डेटासेट में क्या जाएगा यह आप तय करते हैं।",
+      "figure": {
+        "image": "ai-overview",
+        "alt": "AI ड्राफ़्ट एक नज़र में: ओपन मॉडल, Claude, PC एजेंट या आयात किए गए अनुमान ड्राफ़्ट बनाते हैं, आपके लेबल उदाहरण बनते हैं, और व्यक्ति जाँचकर सुधारता है, फिर समीक्षा होती है।"
+      },
       "steps": {
         "h2": "अपनी API कुंजी से ड्राफ़्ट कैसे बनाएँ",
         "list": [
@@ -204,7 +228,7 @@
           "अपनी Anthropic API कुंजी डालें। यह सिर्फ़ इसी ब्राउज़र में सेव होती है और साइन आउट करने पर मिट जाती है।",
           "मॉडल चुनें (Opus सबसे सटीक, Haiku सबसे सस्ता) और तय करें कि सिर्फ़ बिना लेबल वाले आइटम लेबल हों या नहीं।",
           "शुरू करें। फ़ाइलें आपके डिवाइस से सीधे Anthropic को जाती हैं और शुल्क कुंजी के अकाउंट से लिया जाता है।",
-          "AI सुझाव जाँचें: मंज़ूर करें, सुधारें या हटाएँ। जो लेबल आप मंज़ूर कर चुके हैं वे कभी नहीं बदले जाते।"
+          "AI ड्राफ़्ट जाँचें: स्वीकृत करें, सुधारें या हटाएँ। जो लेबल आप स्वीकृत कर चुके हैं वे कभी नहीं बदले जाते।"
         ]
       },
       "sections": [
@@ -224,7 +248,7 @@
         {
           "h2": "अपने मॉडल के अनुमान आयात करें",
           "paragraphs": [
-            "आप JSON, JSONL, CSV, COCO, YOLO, Pascal VOC या Label Studio फ़ाइलों से भी अनुमान आयात कर सकते हैं। Claude के लेबल की तरह ये भी «AI सुझाव» के रूप में आते हैं और समीक्षा का इंतज़ार करते हैं।"
+            "आप JSON, JSONL, CSV, COCO, YOLO, Pascal VOC या Label Studio फ़ाइलों से भी अनुमान आयात कर सकते हैं। Claude के लेबल की तरह ये भी «AI ड्राफ़्ट» के रूप में आते हैं और समीक्षा का इंतज़ार करते हैं।"
           ]
         }
       ]

@@ -7,6 +7,10 @@
       "description": "Share a labeling project by invite link, assign items, review labels, resolve disagreements and measure agreement with blind double labeling and Cohen's kappa.",
       "h1": "Label together, review and measure agreement",
       "lead": "ZAE Labeler lets a small team split one project, review each other's labels and measure how consistent they are, without setting up a server.",
+      "figure": {
+        "image": "collab-overview",
+        "alt": "Working together at a glance: the owner invites editors and viewers by link, editors submit, reviewers approve or send items back."
+      },
       "steps": {
         "h2": "How to label as a team",
         "list": [
@@ -45,6 +49,10 @@
       "description": "초대 링크로 라벨링 프로젝트를 나누고, 항목을 배정하고, 라벨을 검수하고, 불일치를 정리하고, 블라인드 이중 라벨링과 코헨 카파로 일치도를 재세요.",
       "h1": "함께 라벨링하고, 검수하고, 일치도 재기",
       "lead": "ZAE Labeler에서는 작은 팀이 서버를 따로 세우지 않고 프로젝트 하나를 나눠 라벨링하고, 서로의 라벨을 검수하고, 얼마나 일관된지 잴 수 있습니다.",
+      "figure": {
+        "image": "collab-overview",
+        "alt": "공동 작업 한눈에: 소유자가 초대 링크로 편집자와 보기 전용 멤버를 부르고, 편집자가 제출하면 검수자가 승인하거나 수정 필요로 돌려보냅니다."
+      },
       "steps": {
         "h2": "팀으로 라벨링하는 방법",
         "list": [
@@ -83,6 +91,10 @@
       "description": "招待リンクでラベリングプロジェクトを共有し、項目を割り当て、ラベルをレビューし、食い違いを解決し、ブラインド二重ラベリングとコーエンのカッパで一致度を測れます。",
       "h1": "一緒にラベリングし、レビューし、一致度を測る",
       "lead": "ZAE Labelerでは、小さなチームがサーバーを立てずに1つのプロジェクトを分担してラベリングし、互いのラベルをレビューし、どれだけ一貫しているかを測れます。",
+      "figure": {
+        "image": "collab-overview",
+        "alt": "共同作業の全体像：所有者が招待リンクで編集者と閲覧者を招き、編集者が提出し、レビュアーが承認するか要修正で差し戻します。"
+      },
       "steps": {
         "h2": "チームでラベリングする方法",
         "list": [
@@ -121,6 +133,10 @@
       "description": "通过邀请链接共享标注项目、分配项目、审核标注、处理分歧，并用盲法双重标注和 Cohen's kappa 衡量一致性。",
       "h1": "一起标注、审核并衡量一致性",
       "lead": "借助 ZAE Labeler，小团队无需搭建服务器即可分工标注同一个项目、互相审核标注，并衡量标注的一致程度。",
+      "figure": {
+        "image": "collab-overview",
+        "alt": "协作一览：所有者通过邀请链接邀请编辑者和只读成员，编辑者提交后，审核员通过或退回修改。"
+      },
       "steps": {
         "h2": "如何进行团队标注",
         "list": [
@@ -159,6 +175,10 @@
       "description": "Comparte un proyecto con un enlace, asigna elementos, revisa etiquetas, resuelve desacuerdos y mide el acuerdo con doble etiquetado ciego y la kappa de Cohen.",
       "h1": "Etiquetar, revisar y medir el acuerdo en equipo",
       "lead": "Con ZAE Labeler, un equipo pequeño se reparte un proyecto, revisa las etiquetas de los demás y mide su coherencia, sin montar ningún servidor.",
+      "figure": {
+        "image": "collab-overview",
+        "alt": "Trabajo en equipo de un vistazo: el propietario invita por enlace a editores y lectores, los editores envían y los revisores aprueban o devuelven."
+      },
       "steps": {
         "h2": "Cómo etiquetar en equipo",
         "list": [
@@ -197,6 +217,10 @@
       "description": "आमंत्रण लिंक से लेबलिंग प्रोजेक्ट साझा करें, आइटम सौंपें, लेबल की समीक्षा करें, असहमति सुलझाएँ और ब्लाइंड डबल लेबलिंग व Cohen's kappa से सहमति मापें।",
       "h1": "साथ मिलकर लेबल करें, समीक्षा करें और सहमति मापें",
       "lead": "ZAE Labeler से छोटी टीम बिना सर्वर बनाए एक प्रोजेक्ट को बाँटकर लेबल कर सकती है, एक-दूसरे के लेबल की समीक्षा कर सकती है और माप सकती है कि लेबल कितने एक जैसे हैं।",
+      "figure": {
+        "image": "collab-overview",
+        "alt": "साथ काम एक नज़र में: मालिक लिंक से संपादकों और दर्शकों को बुलाता है, संपादक जमा करते हैं, समीक्षक स्वीकृत करते हैं या सुधार के लिए लौटाते हैं।"
+      },
       "steps": {
         "h2": "टीम के साथ कैसे लेबल करें",
         "list": [
@@ -217,7 +241,7 @@
         {
           "h2": "समीक्षा और गुणवत्ता माप",
           "paragraphs": [
-            "समीक्षा स्क्रीन पर आइटम को मंज़ूर करें या नोट के साथ «बदलाव चाहिए» चिह्नित करें। ZAE Labeler हर सदस्य के लिए मंज़ूर हुए लेबल का हिस्सा, कितनी असहमतियों में वह शामिल था और उम्मीदवार लेबल कितने पास थे, यह दिखाता है।",
+            "समीक्षा स्क्रीन पर आइटम को स्वीकृत करें या नोट के साथ «बदलाव चाहिए» चिह्नित करें। ZAE Labeler हर सदस्य के लिए मंज़ूर हुए लेबल का हिस्सा, कितनी असहमतियों में वह शामिल था और उम्मीदवार लेबल कितने पास थे, यह दिखाता है।",
             "ब्लाइंड डबल लेबलिंग में चुने गए हिस्से के आइटम दो सदस्य एक-दूसरे के लेबल देखे बिना लेबल करते हैं। मेल खाएँ तो सहमति गिनी जाती है, न मिलें तो समीक्षा में जाते हैं। एक चुनें वर्गीकरण में ZAE Labeler संयोग हटाकर सहमति, यानी Cohen's kappa (1 = पूरी सहमति, 0 = संयोग जितनी), भी दिखाता है।"
           ]
         },

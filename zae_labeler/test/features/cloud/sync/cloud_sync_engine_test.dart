@@ -23,9 +23,9 @@ LabelModel _label(String id, String v, DateTime t) => SingleClassificationLabelM
 
 /// 한 기기: 로컬 저장소 + 변경 기록 + 동기화 엔진
 class _Device {
-  _Device(this.remote, SharedPreferences prefs) : local = InMemoryStorageHelper(), tracker = SyncTracker(prefs) {
+  _Device(this.remote, SharedPreferences prefs, {bool reviewer = true}) : local = InMemoryStorageHelper(), tracker = SyncTracker(prefs) {
     app = SyncTrackingStorageHelper(local, tracker);
-    engine = CloudSyncEngine(local: local, remote: remote, tracker: tracker);
+    engine = CloudSyncEngine(local: local, remote: remote, tracker: tracker, canReview: (_) => reviewer);
   }
 
   final MemoryCloudSyncRemote remote;
@@ -47,9 +47,9 @@ void main() {
     remote = MemoryCloudSyncRemote();
   });
 
-  Future<_Device> device([Map<String, Object> prefs = const {}]) async {
+  Future<_Device> device([Map<String, Object> prefs = const {}, bool reviewer = true]) async {
     SharedPreferences.setMockInitialValues(prefs);
-    return _Device(remote, await SharedPreferences.getInstance());
+    return _Device(remote, await SharedPreferences.getInstance(), reviewer: reviewer);
   }
 
   test('묶음 번호는 기기와 상관없이 같고 범위 안', () {
@@ -232,6 +232,29 @@ void main() {
       await a.engine.syncPending();
       expect(a.tracker.reviewDirty, isEmpty);
       expect(ProjectReview.fromJson(remote.projects['p1']!['review'])['d0']?.status, ReviewStatus.approved);
+    });
+
+    test('검수 권한이 없는 작업자는 승인, 수정 필요를 올리지 않고 AI 초벌 표시만 올린다(보안 규칙과 같게)', () async {
+      final a = await device();
+      await a.app.saveProjectList([_project()]);
+      await mark(a, 'd0', const ReviewMark.approved('fp'), by: 'u1');
+      await mark(a, 'd1', const ReviewMark.needsFix('다시'), by: 'u1');
+      await a.engine.syncAll();
+      final editor = await device(const {}, false);
+      await editor.engine.syncAll();
+      // 작업자 기기에서 승인을 지우고 스스로 승인하고 AI 초벌을 얹음(앱 화면은 막지만, 예전 앱이나 버그로 생길 수 있음)
+      await mark(editor, 'd0', null);
+      await mark(editor, 'd1', const ReviewMark.approved('x'), by: 'u2');
+      await mark(editor, 'd2', const ReviewMark(ReviewStatus.aiSuggested, 'claude'));
+      await editor.engine.syncPending();
+
+      final onRemote = ProjectReview.fromJson(remote.projects['p1']!['review']);
+      expect(onRemote['d0']?.status, ReviewStatus.approved);
+      expect(onRemote['d1']?.status, ReviewStatus.needsFix);
+      expect(onRemote['d2']?.status, ReviewStatus.aiSuggested);
+      expect(onRemote.reviewers, {'d0': 'u1', 'd1': 'u1'});
+      // 작업자 기기도 원격 검수 표시로 돌아감
+      expect((await projectOf(editor)).review['d0']?.status, ReviewStatus.approved);
     });
 
     test('A는 d0을 확인, B는 d1을 수정 필요로 → 둘 다 남는다', () async {

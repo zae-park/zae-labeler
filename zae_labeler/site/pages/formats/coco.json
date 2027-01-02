@@ -34,7 +34,7 @@
         {
           "h2": "Import COCO back",
           "paragraphs": [
-            "On the review screen, import labels from a COCO file (or a ZIP with one). ZAE Labeler matches images by file name and marks the labels as AI suggestions, so you can check model predictions before they become training data."
+            "On the review screen, import labels from a COCO file (or a ZIP with one). ZAE Labeler matches images by file name and marks the labels as AI drafts, so you can check model predictions before they become training data."
           ]
         }
       ]
@@ -72,7 +72,7 @@
         {
           "h2": "COCO 다시 불러오기",
           "paragraphs": [
-            "검수 화면에서 COCO 파일(또는 그것을 담은 ZIP)로 라벨을 불러옵니다. ZAE Labeler는 파일 이름으로 이미지를 맞추고 라벨을 'AI 제안'으로 표시하므로, 모델 예측을 학습 데이터로 쓰기 전에 확인할 수 있습니다."
+            "검수 화면에서 COCO 파일(또는 그것을 담은 ZIP)로 라벨을 불러옵니다. ZAE Labeler는 파일 이름으로 이미지를 맞추고 라벨을 'AI 초벌'로 표시하므로, 모델 예측을 학습 데이터로 쓰기 전에 확인할 수 있습니다."
           ]
         }
       ]
@@ -110,7 +110,7 @@
         {
           "h2": "COCOを読み込み直す",
           "paragraphs": [
-            "レビュー画面でCOCOファイル（またはそれを含むZIP）からラベルを読み込みます。ZAE Labelerはファイル名で画像を照合し、ラベルを「AI提案」として表示するので、モデルの予測を学習データにする前に確認できます。"
+            "レビュー画面でCOCOファイル（またはそれを含むZIP）からラベルを読み込みます。ZAE Labelerはファイル名で画像を照合し、ラベルを「AI下書き」として表示するので、モデルの予測を学習データにする前に確認できます。"
           ]
         }
       ]
@@ -148,7 +148,7 @@
         {
           "h2": "重新导入 COCO",
           "paragraphs": [
-            "在审核界面中从 COCO 文件（或包含它的 ZIP）导入标注。ZAE Labeler 按文件名匹配图像，并将标注标记为“AI 建议”，让你在模型预测成为训练数据之前先检查。"
+            "在审核界面中从 COCO 文件（或包含它的 ZIP）导入标注。ZAE Labeler 按文件名匹配图像，并将标注标记为“AI 初稿”，让你在模型预测成为训练数据之前先检查。"
           ]
         }
       ]
@@ -186,7 +186,7 @@
         {
           "h2": "Volver a importar COCO",
           "paragraphs": [
-            "En la pantalla de revisión, importa etiquetas desde un archivo COCO (o un ZIP que lo contenga). ZAE Labeler empareja las imágenes por nombre de archivo y marca las etiquetas como «Sugerencia de IA», para que revises las predicciones del modelo antes de usarlas como datos de entrenamiento."
+            "En la pantalla de revisión, importa etiquetas desde un archivo COCO (o un ZIP que lo contenga). ZAE Labeler empareja las imágenes por nombre de archivo y marca las etiquetas como «Borrador de IA», para que revises las predicciones del modelo antes de usarlas como datos de entrenamiento."
           ]
         }
       ]
@@ -224,7 +224,7 @@
         {
           "h2": "COCO को फिर से आयात करें",
           "paragraphs": [
-            "समीक्षा स्क्रीन पर COCO फ़ाइल (या उसे रखने वाले ZIP) से लेबल आयात करें। ZAE Labeler फ़ाइल नाम से इमेज मिलाता है और लेबल को «AI सुझाव» के रूप में चिह्नित करता है, ताकि आप मॉडल के अनुमानों को ट्रेनिंग डेटा बनाने से पहले जाँच सकें।"
+            "समीक्षा स्क्रीन पर COCO फ़ाइल (या उसे रखने वाले ZIP) से लेबल आयात करें। ZAE Labeler फ़ाइल नाम से इमेज मिलाता है और लेबल को «AI ड्राफ़्ट» के रूप में चिह्नित करता है, ताकि आप मॉडल के अनुमानों को ट्रेनिंग डेटा बनाने से पहले जाँच सकें।"
           ]
         }
       ]

@@ -41,7 +41,7 @@
         {
           "h2": "Import YOLO back",
           "paragraphs": [
-            "Import a ZIP with labels/*.txt and classes.txt on the review screen. ZAE Labeler matches the text files to your images by file name and marks the labels as AI suggestions."
+            "Import a ZIP with labels/*.txt and classes.txt on the review screen. ZAE Labeler matches the text files to your images by file name and marks the labels as AI drafts."
           ]
         }
       ]
@@ -86,7 +86,7 @@
         {
           "h2": "YOLO 다시 불러오기",
           "paragraphs": [
-            "검수 화면에서 labels/*.txt와 classes.txt가 든 ZIP을 불러옵니다. ZAE Labeler가 파일 이름으로 텍스트 파일과 이미지를 맞추고 라벨을 'AI 제안'으로 표시합니다."
+            "검수 화면에서 labels/*.txt와 classes.txt가 든 ZIP을 불러옵니다. ZAE Labeler가 파일 이름으로 텍스트 파일과 이미지를 맞추고 라벨을 'AI 초벌'로 표시합니다."
           ]
         }
       ]
@@ -131,7 +131,7 @@
         {
           "h2": "YOLOを読み込み直す",
           "paragraphs": [
-            "レビュー画面でlabels/*.txtとclasses.txtを含むZIPを読み込みます。ZAE Labelerがファイル名でテキストファイルと画像を照合し、ラベルを「AI提案」として表示します。"
+            "レビュー画面でlabels/*.txtとclasses.txtを含むZIPを読み込みます。ZAE Labelerがファイル名でテキストファイルと画像を照合し、ラベルを「AI下書き」として表示します。"
           ]
         }
       ]
@@ -176,7 +176,7 @@
         {
           "h2": "重新导入 YOLO",
           "paragraphs": [
-            "在审核界面导入包含 labels/*.txt 和 classes.txt 的 ZIP。ZAE Labeler 按文件名把文本文件与图像匹配，并将标注标记为“AI 建议”。"
+            "在审核界面导入包含 labels/*.txt 和 classes.txt 的 ZIP。ZAE Labeler 按文件名把文本文件与图像匹配，并将标注标记为“AI 初稿”。"
           ]
         }
       ]
@@ -221,7 +221,7 @@
         {
           "h2": "Volver a importar YOLO",
           "paragraphs": [
-            "Importa un ZIP con labels/*.txt y classes.txt en la pantalla de revisión. ZAE Labeler empareja los archivos de texto con tus imágenes por nombre y marca las etiquetas como «Sugerencia de IA»."
+            "Importa un ZIP con labels/*.txt y classes.txt en la pantalla de revisión. ZAE Labeler empareja los archivos de texto con tus imágenes por nombre y marca las etiquetas como «Borrador de IA»."
           ]
         }
       ]
@@ -266,7 +266,7 @@
         {
           "h2": "YOLO को फिर से आयात करें",
           "paragraphs": [
-            "समीक्षा स्क्रीन पर labels/*.txt और classes.txt वाला ZIP आयात करें। ZAE Labeler फ़ाइल नाम से टेक्स्ट फ़ाइलों को आपकी इमेज से मिलाता है और लेबल को «AI सुझाव» के रूप में चिह्नित करता है।"
+            "समीक्षा स्क्रीन पर labels/*.txt और classes.txt वाला ZIP आयात करें। ZAE Labeler फ़ाइल नाम से टेक्स्ट फ़ाइलों को आपकी इमेज से मिलाता है और लेबल को «AI ड्राफ़्ट» के रूप में चिह्नित करता है।"
           ]
         }
       ]
