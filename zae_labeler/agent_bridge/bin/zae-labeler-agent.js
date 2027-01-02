@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '2.1.0';
+const VERSION = '2.1.1';
 /** 이 브릿지가 할 수 있는 일(탭이 보고 버튼을 보여 줌) */
 const FEATURES = ['relay', 'setup', 'remove'];
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
