@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
+import 'package:zae_labeler/src/core/models/data/series_report.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import '../../../application/view_models/time_span_labeling_view_model.dart';
@@ -15,6 +16,10 @@ import '../../widgets/quick_menu.dart';
 import '../../widgets/segmentation_grid.dart' show segmentationColorFor;
 import '../../widgets/shortcut_help_dialog.dart';
 import 'base_labeling_page.dart';
+
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 시계열 구간 라벨링.
 /// 그래프를 가로로 끌면 고른 클래스로 구간이 생기고, 구간을 누르면 골라집니다.
@@ -83,10 +88,10 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
             count: spans.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.timeSpan_count(vm.spans.length), build: (c) => _spanList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
-          icon: const Icon(Icons.delete_sweep_outlined),
+          icon: const Icon(LucideIcons.trash),
           label: Text(l.timeSpan_clear),
           onPressed: spans.isEmpty ? null : () => _confirmClear(context, vm),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
@@ -104,10 +109,11 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
         Text(isTouchPlatform(context) ? l.timeSpan_inputHintTouch : l.timeSpan_hint, style: muted, textAlign: wide ? TextAlign.start : TextAlign.center),
         if (vm.hasSeries)
           Text(
-            '${l.timeSpan_samples(vm.series.length)} · ${isTouchPlatform(context) ? l.timeSpan_zoomHintTouch : l.timeSpan_zoomHintDesktop}',
+            '${l.timeSpan_samples(vm.series.length)}, ${isTouchPlatform(context) ? l.timeSpan_zoomHintTouch : l.timeSpan_zoomHintDesktop}',
             style: muted,
             textAlign: wide ? TextAlign.start : TextAlign.center,
           ),
+        if (vm.seriesReport case final r? when r.hasNotice) _FormatNotice(report: r, wide: wide),
         if (wide) ...[const SizedBox(height: 16), Text(l.timeSpan_count(spans.length), style: theme.textTheme.titleSmall), _spanList(context, vm)],
         const SizedBox(height: 8),
         tools,
@@ -133,7 +139,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
             onTap: () => vm.selectSpan(i),
             trailing: IconButton(
               tooltip: l.timeSpan_delete,
-              icon: Icon(Icons.close_rounded, size: 18, color: theme.colorScheme.error),
+              icon: Icon(LucideIcons.x, size: 18, color: theme.colorScheme.error),
               onPressed: () => vm.deleteSpan(i),
             ),
           ),
@@ -145,7 +151,7 @@ class TimeSpanLabelingPage extends BaseLabelingPage<TimeSpanLabelingViewModel> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.timeSpan_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),
@@ -401,7 +407,7 @@ class TimeSpanChartState extends State<TimeSpanChart> {
           right: 4,
           child: Material(
             color: scheme.surfaceContainerHigh.withValues(alpha: 0.9),
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(AppTheme.radiusSm),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -409,21 +415,21 @@ class TimeSpanChartState extends State<TimeSpanChart> {
                   key: const Key('time-zoom-out'),
                   visualDensity: VisualDensity.compact,
                   tooltip: l.timeSpan_zoomOut,
-                  icon: const Icon(Icons.zoom_out_rounded, size: 20),
+                  icon: const Icon(LucideIcons.zoomOut, size: 20),
                   onPressed: zoomed ? zoomOut : null,
                 ),
                 IconButton(
                   key: const Key('time-zoom-in'),
                   visualDensity: VisualDensity.compact,
                   tooltip: l.timeSpan_zoomIn,
-                  icon: const Icon(Icons.zoom_in_rounded, size: 20),
+                  icon: const Icon(LucideIcons.zoomIn, size: 20),
                   onPressed: viewLength > _minLength + 0.5 ? zoomIn : null,
                 ),
                 IconButton(
                   key: const Key('time-zoom-fit'),
                   visualDensity: VisualDensity.compact,
                   tooltip: l.timeSpan_zoomFit,
-                  icon: const Icon(Icons.fit_screen_outlined, size: 20),
+                  icon: const Icon(LucideIcons.maximize, size: 20),
                   onPressed: zoomed ? fit : null,
                 ),
               ],
@@ -462,6 +468,45 @@ class TimeSpanChartState extends State<TimeSpanChart> {
 }
 
 /// 확대했을 때 보이는 전체 그래프 띠. 보이는 범위를 상자로 표시하고, 누르거나 끌면 그 위치로 옮깁니다.
+/// CSV 형식 알림: 어느 열을 그렸는지, 건너뛴 칸·칸 수가 다른 줄.
+class _FormatNotice extends StatelessWidget {
+  final SeriesReport report;
+  final bool wide;
+  const _FormatNotice({required this.report, required this.wide});
+
+  static String text(AppLocalizations l, SeriesReport r) {
+    final parts = <String>[
+      if (r.columns > 1 && r.usedColumn != null)
+        l.timeSpan_formatColumn((r.usedColumnName?.isNotEmpty ?? false) ? "'${r.usedColumnName}'" : l.timeSpan_columnNth(r.usedColumn! + 1), r.columns),
+      if (r.skippedIndexColumn != null) l.timeSpan_formatIndex,
+      if (r.skippedCells > 0) l.timeSpan_formatSkipped(r.skippedCells),
+      if (r.raggedRows > 0) l.timeSpan_formatRagged(r.raggedRows),
+    ];
+    return parts.join(', ');
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final color = theme.colorScheme.tertiary;
+    return Padding(
+      key: const Key('series-format-notice'),
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(
+        mainAxisSize: wide ? MainAxisSize.max : MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(LucideIcons.info, size: 16, color: color),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(text(context.l10n, report), style: theme.textTheme.bodySmall?.copyWith(color: color)),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _Overview extends StatelessWidget {
   final double height;
   final String label;
@@ -524,6 +569,18 @@ class _Overview extends StatelessWidget {
       );
     },
   );
+}
+
+final _rangeCache = Expando<(double, double)>('seriesRange');
+
+(double, double) _rangeOf(List<double> series) {
+  var lo = double.infinity, hi = -double.infinity;
+  for (final v in series) {
+    if (!v.isFinite) continue;
+    if (v < lo) lo = v;
+    if (v > hi) hi = v;
+  }
+  return (lo, hi);
 }
 
 class _SeriesPainter extends CustomPainter {
@@ -612,13 +669,9 @@ class _SeriesPainter extends CustomPainter {
       canvas.drawRect(Rect.fromLTRB(x(a), 0, x(b), size.height), Paint()..color = dragColor.withValues(alpha: 0.3));
     }
 
-    // 값 범위: 확대해도 세로 축은 전체 시계열 기준(위아래가 흔들리지 않게)
-    var lo = double.infinity, hi = -double.infinity;
-    for (final v in series) {
-      if (!v.isFinite) continue;
-      lo = math.min(lo, v);
-      hi = math.max(hi, v);
-    }
+    // 값 범위: 확대해도 세로 축은 전체 시계열 기준(위아래가 흔들리지 않게).
+    // 끌기·확대 때마다 전체를 다시 훑지 않도록 시계열마다 한 번만 셉니다.
+    var (lo, hi) = _rangeCache[series] ??= _rangeOf(series);
     if (!lo.isFinite) return;
     if (hi == lo) {
       hi += 1;

@@ -24,6 +24,9 @@ class MemorySharedBackend {
 
   int writes = 0;
 
+  /// pid → uid → 항목 id → 제출 지문
+  final Map<String, Map<String, Map<String, String>>> submissions = {};
+
   /// 사용자들의 Google Drive(데이터 파일)
   final drive = FakeDriveCloud();
 
@@ -113,6 +116,20 @@ class MemorySharedRemote extends SharedProjectsRemote {
       store.remove(i);
       backend.writes++;
     }
+  }
+
+  @override
+  Future<Map<String, Map<String, String>>> getSubmissions(String projectId) async {
+    _need(projectId, (r) => r != null);
+    return {for (final e in (backend.submissions[projectId] ?? const {}).entries) e.key: Map.of(e.value)};
+  }
+
+  @override
+  Future<void> putMySubmissions(String projectId, Map<String, String?> changes) async {
+    _need(projectId, (r) => r?.canEdit ?? false);
+    final mine = backend.submissions.putIfAbsent(projectId, () => {}).putIfAbsent(uid, () => {});
+    changes.forEach((id, fp) => fp == null ? mine.remove(id) : mine[id] = fp);
+    backend.writes++;
   }
 
   @override

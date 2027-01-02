@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/env.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+
 /// 개발 빌드에서만 화면 상단 가운데에 "DEV · 커밋"을 표시합니다. 운영 빌드에서는 아무것도 그리지 않습니다.
 class DevBuildBadge extends StatelessWidget {
   final Widget child;
@@ -9,7 +11,7 @@ class DevBuildBadge extends StatelessWidget {
 
   DevBuildBadge({super.key, required this.child, bool? enabled}) : enabled = enabled ?? isDev;
 
-  static String get label => gitSha.isEmpty ? 'DEV' : 'DEV · ${gitSha.length > 7 ? gitSha.substring(0, 7) : gitSha}';
+  static String get label => gitSha.isEmpty ? 'DEV' : 'DEV ${gitSha.length > 7 ? gitSha.substring(0, 7) : gitSha}';
 
   @override
   Widget build(BuildContext context) {
@@ -31,7 +33,7 @@ class DevBuildBadge extends StatelessWidget {
                 type: MaterialType.transparency,
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-                  decoration: BoxDecoration(color: scheme.tertiary.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(8)),
+                  decoration: BoxDecoration(color: scheme.tertiary.withValues(alpha: 0.9), borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
                   child: Text(
                     label,
                     textDirection: TextDirection.ltr,

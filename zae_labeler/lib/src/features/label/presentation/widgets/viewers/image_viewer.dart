@@ -41,7 +41,7 @@ class ImageViewer extends StatelessWidget {
     }
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: Image.memory(bytes, fit: BoxFit.contain),
+      child: Image.memory(bytes, fit: BoxFit.contain, gaplessPlayback: true),
     );
   }
 
@@ -50,6 +50,20 @@ class ImageViewer extends StatelessWidget {
   /// data URL('data:image/png;base64,...')도 허용하는 안전 디코더
   static Uint8List? _safeDecode(String? b64) {
     if (b64 == null || b64.isEmpty) return null;
+    // 다시 그릴 때마다 풀지 않도록 마지막 결과를 기억합니다(같은 바이트여야 그림 캐시도 맞습니다).
+    // (교차 분류는 한 화면에 두 장이라 몇 장을 기억합니다)
+    final hit = _recent.remove(b64);
+    final bytes = hit ?? _decode(b64);
+    if (bytes != null) {
+      _recent[b64] = bytes;
+      if (_recent.length > 4) _recent.remove(_recent.keys.first);
+    }
+    return bytes;
+  }
+
+  static final Map<String, Uint8List> _recent = {};
+
+  static Uint8List? _decode(String b64) {
     final s = _stripDataUrlPrefix(b64);
     try {
       return base64Decode(s);

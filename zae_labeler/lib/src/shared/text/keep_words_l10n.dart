@@ -50,8 +50,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String projectList_empty = keepWords(_i.projectList_empty);
   @override
-  late final String appbar_onboarding = keepWords(_i.appbar_onboarding);
-  @override
   late final String appbar_refresh = keepWords(_i.appbar_refresh);
   @override
   late final String appbar_language = keepWords(_i.appbar_language);
@@ -182,12 +180,6 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String notFound_goHome = keepWords(_i.notFound_goHome);
   @override
-  late final String onboarding_welcome = keepWords(_i.onboarding_welcome);
-  @override
-  late final String onboarding_project = keepWords(_i.onboarding_project);
-  @override
-  late final String onboarding_label = keepWords(_i.onboarding_label);
-  @override
   late final String common_close = keepWords(_i.common_close);
   @override
   late final String labeling_classes = keepWords(_i.labeling_classes);
@@ -277,6 +269,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   late final String projectList_emptyBody = keepWords(_i.projectList_emptyBody);
   @override
   late final String projectTile_more = keepWords(_i.projectTile_more);
+  @override
+  late final String projectTile_files = keepWords(_i.projectTile_files);
   @override
   late final String projectTile_exportHint = keepWords(_i.projectTile_exportHint);
   @override
@@ -2082,6 +2076,476 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String feedback_report = keepWords(_i.feedback_report);
   @override
+  late final String timeSpan_formatIndex = keepWords(_i.timeSpan_formatIndex);
+  @override
+  late final String nav_guide = keepWords(_i.nav_guide);
+  @override
+  late final String nav_feedback = keepWords(_i.nav_feedback);
+  @override
+  late final String nav_admin = keepWords(_i.nav_admin);
+  @override
+  late final String nav_label = keepWords(_i.nav_label);
+  @override
+  late final String projectTile_notStarted = keepWords(_i.projectTile_notStarted);
+  @override
+  late final String nav_agent = keepWords(_i.nav_agent);
+  @override
+  late final String projectList_newMenu = keepWords(_i.projectList_newMenu);
+  @override
+  late final String projectList_createNew = keepWords(_i.projectList_createNew);
+  @override
+  late final String nav_todo = keepWords(_i.nav_todo);
+  @override
+  late final String nav_activity = keepWords(_i.nav_activity);
+  @override
+  late final String todo_attention = keepWords(_i.todo_attention);
+  @override
+  late final String todo_continue = keepWords(_i.todo_continue);
+  @override
+  late final String todo_setup = keepWords(_i.todo_setup);
+  @override
+  late final String todo_empty = keepWords(_i.todo_empty);
+  @override
+  late final String todo_emptyHint = keepWords(_i.todo_emptyHint);
+  @override
+  late final String activityFeed_hint = keepWords(_i.activityFeed_hint);
+  @override
+  late final String todo_resume = keepWords(_i.todo_resume);
+  @override
+  late final String todo_recent = keepWords(_i.todo_recent);
+  @override
+  late final String todo_seeAll = keepWords(_i.todo_seeAll);
+  @override
+  late final String todo_allClear = keepWords(_i.todo_allClear);
+  @override
+  late final String todo_noContinue = keepWords(_i.todo_noContinue);
+  @override
+  late final String todo_goProjects = keepWords(_i.todo_goProjects);
+  @override
+  late final String nav_models = keepWords(_i.nav_models);
+  @override
+  late final String hub_title = keepWords(_i.hub_title);
+  @override
+  late final String hub_intro = keepWords(_i.hub_intro);
+  @override
+  late final String hub_connected = keepWords(_i.hub_connected);
+  @override
+  late final String hub_claudeTitle = keepWords(_i.hub_claudeTitle);
+  @override
+  late final String hub_claudeDesc = keepWords(_i.hub_claudeDesc);
+  @override
+  late final String hub_keySet = keepWords(_i.hub_keySet);
+  @override
+  late final String hub_keyChange = keepWords(_i.hub_keyChange);
+  @override
+  late final String hub_agentTitle = keepWords(_i.hub_agentTitle);
+  @override
+  late final String hub_agentDesc = keepWords(_i.hub_agentDesc);
+  @override
+  late final String hub_agentOpen = keepWords(_i.hub_agentOpen);
+  @override
+  late final String hub_importTitle = keepWords(_i.hub_importTitle);
+  @override
+  late final String hub_importDesc = keepWords(_i.hub_importDesc);
+  @override
+  late final String hub_pickProject = keepWords(_i.hub_pickProject);
+  @override
+  late final String hub_apply = keepWords(_i.hub_apply);
+  @override
+  late final String hub_importPredictions = keepWords(_i.hub_importPredictions);
+  @override
+  late final String hub_unsupportedMode = keepWords(_i.hub_unsupportedMode);
+  @override
+  late final String hub_noProjects = keepWords(_i.hub_noProjects);
+  @override
+  late final String hub_statusReady = keepWords(_i.hub_statusReady);
+  @override
+  late final String hub_statusNeedsKey = keepWords(_i.hub_statusNeedsKey);
+  @override
+  late final String hub_statusOff = keepWords(_i.hub_statusOff);
+  @override
+  late final String hub_statusUnsupported = keepWords(_i.hub_statusUnsupported);
+  @override
+  late final String local_title = keepWords(_i.local_title);
+  @override
+  late final String local_intro = keepWords(_i.local_intro);
+  @override
+  late final String local_runsHere = keepWords(_i.local_runsHere);
+  @override
+  late final String local_taskClassify = keepWords(_i.local_taskClassify);
+  @override
+  late final String local_taskDetect = keepWords(_i.local_taskDetect);
+  @override
+  late final String local_taskCoco = keepWords(_i.local_taskCoco);
+  @override
+  late final String local_descClassify = keepWords(_i.local_descClassify);
+  @override
+  late final String local_descDetect = keepWords(_i.local_descDetect);
+  @override
+  late final String local_descCoco = keepWords(_i.local_descCoco);
+  @override
+  late final String local_download = keepWords(_i.local_download);
+  @override
+  late final String local_remove = keepWords(_i.local_remove);
+  @override
+  late final String local_ready = keepWords(_i.local_ready);
+  @override
+  late final String local_failed = keepWords(_i.local_failed);
+  @override
+  late final String local_webOnly = keepWords(_i.local_webOnly);
+  @override
+  late final String local_desktopHint = keepWords(_i.local_desktopHint);
+  @override
+  late final String segmentation_toolSmart = keepWords(_i.segmentation_toolSmart);
+  @override
+  late final String segmentation_smartHint = keepWords(_i.segmentation_smartHint);
+  @override
+  late final String segmentation_smartBusy = keepWords(_i.segmentation_smartBusy);
+  @override
+  late final String local_taskSegment = keepWords(_i.local_taskSegment);
+  @override
+  late final String local_descSegment = keepWords(_i.local_descSegment);
+  @override
+  late final String segmentation_smartAdd = keepWords(_i.segmentation_smartAdd);
+  @override
+  late final String segmentation_smartSubtract = keepWords(_i.segmentation_smartSubtract);
+  @override
+  late final String segmentation_smartDone = keepWords(_i.segmentation_smartDone);
+  @override
+  late final String segmentation_smartCancel = keepWords(_i.segmentation_smartCancel);
+  @override
+  late final String shortcut_smartSubtract = keepWords(_i.shortcut_smartSubtract);
+  @override
+  late final String key_click = keepWords(_i.key_click);
+  @override
+  late final String local_gpuTitle = keepWords(_i.local_gpuTitle);
+  @override
+  late final String local_gpuDesc = keepWords(_i.local_gpuDesc);
+  @override
+  late final String local_gpuUnavailable = keepWords(_i.local_gpuUnavailable);
+  @override
+  late final String local_gpuPhone = keepWords(_i.local_gpuPhone);
+  @override
+  late final String local_deviceTitle = keepWords(_i.local_deviceTitle);
+  @override
+  late final String local_fitOk = keepWords(_i.local_fitOk);
+  @override
+  late final String local_fitHard = keepWords(_i.local_fitHard);
+  @override
+  late final String local_whyNoSpace = keepWords(_i.local_whyNoSpace);
+  @override
+  late final String local_whyLowSpace = keepWords(_i.local_whyLowSpace);
+  @override
+  late final String local_whyLowMemory = keepWords(_i.local_whyLowMemory);
+  @override
+  late final String local_whyPhone = keepWords(_i.local_whyPhone);
+  @override
+  late final String local_whySlowCpu = keepWords(_i.local_whySlowCpu);
+  @override
+  late final String local_test = keepWords(_i.local_test);
+  @override
+  late final String local_testRunning = keepWords(_i.local_testRunning);
+  @override
+  late final String projectList_statToday = keepWords(_i.projectList_statToday);
+  @override
+  late final String projectList_statAttention = keepWords(_i.projectList_statAttention);
+  @override
+  late final String local_groupClassify = keepWords(_i.local_groupClassify);
+  @override
+  late final String local_groupBox = keepWords(_i.local_groupBox);
+  @override
+  late final String local_groupRegion = keepWords(_i.local_groupRegion);
+  @override
+  late final String local_groupNoFit = keepWords(_i.local_groupNoFit);
+  @override
+  late final String local_recommended = keepWords(_i.local_recommended);
+  @override
+  late final String configPage_defaultName = keepWords(_i.configPage_defaultName);
+  @override
+  late final String configPage_useExamples = keepWords(_i.configPage_useExamples);
+  @override
+  late final String configPage_needClass = keepWords(_i.configPage_needClass);
+  @override
+  late final String configPage_noDataTitle = keepWords(_i.configPage_noDataTitle);
+  @override
+  late final String configPage_noDataBody = keepWords(_i.configPage_noDataBody);
+  @override
+  late final String configPage_addDataNow = keepWords(_i.configPage_addDataNow);
+  @override
+  late final String configPage_skipData = keepWords(_i.configPage_skipData);
+  @override
+  late final String projectTile_addData = keepWords(_i.projectTile_addData);
+  @override
+  late final String projectTile_noData = keepWords(_i.projectTile_noData);
+  @override
+  late final String projectList_trySample = keepWords(_i.projectList_trySample);
+  @override
+  late final String projectList_trySampleHint = keepWords(_i.projectList_trySampleHint);
+  @override
+  late final String sample_name = keepWords(_i.sample_name);
+  @override
+  late final String sample_circle = keepWords(_i.sample_circle);
+  @override
+  late final String sample_square = keepWords(_i.sample_square);
+  @override
+  late final String sample_triangle = keepWords(_i.sample_triangle);
+  @override
+  late final String review_changedSinceApproval = keepWords(_i.review_changedSinceApproval);
+  @override
+  late final String review_changedShort = keepWords(_i.review_changedShort);
+  @override
+  late final String submit_action = keepWords(_i.submit_action);
+  @override
+  late final String submit_title = keepWords(_i.submit_title);
+  @override
+  late final String submit_hint = keepWords(_i.submit_hint);
+  @override
+  late final String submit_selectAll = keepWords(_i.submit_selectAll);
+  @override
+  late final String submit_none = keepWords(_i.submit_none);
+  @override
+  late final String submit_failed = keepWords(_i.submit_failed);
+  @override
+  late final String submit_warning = keepWords(_i.submit_warning);
+  @override
+  late final String submit_resubmit = keepWords(_i.submit_resubmit);
+  @override
+  late final String submit_submitted = keepWords(_i.submit_submitted);
+  @override
+  late final String submit_withdraw = keepWords(_i.submit_withdraw);
+  @override
+  late final String submit_current = keepWords(_i.submit_current);
+  @override
+  late final String review_submitted = keepWords(_i.review_submitted);
+  @override
+  late final String labeling_export = keepWords(_i.labeling_export);
+  @override
+  late final String projectTile_continue = keepWords(_i.projectTile_continue);
+  @override
+  late final String activity_trendSoon = keepWords(_i.activity_trendSoon);
+  @override
+  late final String common_undo = keepWords(_i.common_undo);
+  @override
+  late final String review_viewList = keepWords(_i.review_viewList);
+  @override
+  late final String review_viewGrid = keepWords(_i.review_viewGrid);
+  @override
+  late final String review_viewByClass = keepWords(_i.review_viewByClass);
+  @override
+  late final String review_previewEmpty = keepWords(_i.review_previewEmpty);
+  @override
+  late final String review_openInLabeling = keepWords(_i.review_openInLabeling);
+  @override
+  late final String review_noPreview = keepWords(_i.review_noPreview);
+  @override
+  late final String dispute_compare = keepWords(_i.dispute_compare);
+  @override
+  late final String dispute_compareHint = keepWords(_i.dispute_compareHint);
+  @override
+  late final String projectTile_submittedTip = keepWords(_i.projectTile_submittedTip);
+  @override
+  late final String common_save = keepWords(_i.common_save);
+  @override
+  late final String review_noteTitle = keepWords(_i.review_noteTitle);
+  @override
+  late final String review_noteDelete = keepWords(_i.review_noteDelete);
+  @override
+  late final String review_reasonClass = keepWords(_i.review_reasonClass);
+  @override
+  late final String review_reasonBounds = keepWords(_i.review_reasonBounds);
+  @override
+  late final String review_reasonMissing = keepWords(_i.review_reasonMissing);
+  @override
+  late final String review_reasonExtra = keepWords(_i.review_reasonExtra);
+  @override
+  late final String review_reasonUnclear = keepWords(_i.review_reasonUnclear);
+  @override
+  late final String review_notePeek = keepWords(_i.review_notePeek);
+  @override
+  late final String local_fitNote = keepWords(_i.local_fitNote);
+  @override
+  late final String review_addNote = keepWords(_i.review_addNote);
+  @override
+  late final String review_editNote = keepWords(_i.review_editNote);
+  @override
+  late final String firstSteps_title = keepWords(_i.firstSteps_title);
+  @override
+  late final String firstSteps_body = keepWords(_i.firstSteps_body);
+  @override
+  late final String firstSteps_create = keepWords(_i.firstSteps_create);
+  @override
+  late final String firstSteps_label = keepWords(_i.firstSteps_label);
+  @override
+  late final String firstSteps_review = keepWords(_i.firstSteps_review);
+  @override
+  late final String firstSteps_export = keepWords(_i.firstSteps_export);
+  @override
+  late final String firstSteps_go = keepWords(_i.firstSteps_go);
+  @override
+  late final String firstSteps_allDone = keepWords(_i.firstSteps_allDone);
+  @override
+  late final String firstSteps_showOnList = keepWords(_i.firstSteps_showOnList);
+  @override
+  late final String tip_review = keepWords(_i.tip_review);
+  @override
+  late final String tip_project = keepWords(_i.tip_project);
+  @override
+  late final String firstSteps_createHint = keepWords(_i.firstSteps_createHint);
+  @override
+  late final String firstSteps_labelHint = keepWords(_i.firstSteps_labelHint);
+  @override
+  late final String firstSteps_reviewHint = keepWords(_i.firstSteps_reviewHint);
+  @override
+  late final String firstSteps_exportHint = keepWords(_i.firstSteps_exportHint);
+  @override
+  late final String projectList_orOwnData = keepWords(_i.projectList_orOwnData);
+  @override
+  late final String data_pickFolder = keepWords(_i.data_pickFolder);
+  @override
+  late final String data_pickFiles = keepWords(_i.data_pickFiles);
+  @override
+  late final String data_moreSources = keepWords(_i.data_moreSources);
+  @override
+  late final String data_dropTitle = keepWords(_i.data_dropTitle);
+  @override
+  late final String data_addTitle = keepWords(_i.data_addTitle);
+  @override
+  late final String data_sourceBodyFolder = keepWords(_i.data_sourceBodyFolder);
+  @override
+  late final String data_sourceBodyFiles = keepWords(_i.data_sourceBodyFiles);
+  @override
+  late final String data_dropMore = keepWords(_i.data_dropMore);
+  @override
+  late final String data_useAsClasses = keepWords(_i.data_useAsClasses);
+  @override
+  late final String projectList_quickFolder = keepWords(_i.projectList_quickFolder);
+  @override
+  late final String projectList_quickFiles = keepWords(_i.projectList_quickFiles);
+  @override
+  late final String projectList_quickHint = keepWords(_i.projectList_quickHint);
+  @override
+  late final String projectList_dropToStart = keepWords(_i.projectList_dropToStart);
+  @override
+  late final String class_rename = keepWords(_i.class_rename);
+  @override
+  late final String ai_examplesTitle = keepWords(_i.ai_examplesTitle);
+  @override
+  late final String ai_examplesNone = keepWords(_i.ai_examplesNone);
+  @override
+  late final String ai_examplesNeedAll = keepWords(_i.ai_examplesNeedAll);
+  @override
+  late final String ai_checkHint = keepWords(_i.ai_checkHint);
+  @override
+  late final String ai_checkRunning = keepWords(_i.ai_checkRunning);
+  @override
+  late final String ai_scopeAllHint = keepWords(_i.ai_scopeAllHint);
+  @override
+  late final String ai_overwriteTitle = keepWords(_i.ai_overwriteTitle);
+  @override
+  late final String ai_overwriteConfirm = keepWords(_i.ai_overwriteConfirm);
+  @override
+  late final String ai_undo = keepWords(_i.ai_undo);
+  @override
+  late final String labeling_aiDraftBodyWorker = keepWords(_i.labeling_aiDraftBodyWorker);
+  @override
+  late final String labeling_aiNext = keepWords(_i.labeling_aiNext);
+  @override
+  late final String ai_reviewNow = keepWords(_i.ai_reviewNow);
+  @override
+  late final String review_discardDrafts = keepWords(_i.review_discardDrafts);
+  @override
+  late final String review_discard = keepWords(_i.review_discard);
+  @override
+  late final String submit_aiDraft = keepWords(_i.submit_aiDraft);
+  @override
+  late final String stage_empty = keepWords(_i.stage_empty);
+  @override
+  late final String stage_aiDraft = keepWords(_i.stage_aiDraft);
+  @override
+  late final String stage_labeled = keepWords(_i.stage_labeled);
+  @override
+  late final String stage_submitted = keepWords(_i.stage_submitted);
+  @override
+  late final String stage_needsFix = keepWords(_i.stage_needsFix);
+  @override
+  late final String stage_approved = keepWords(_i.stage_approved);
+  @override
+  late final String stage_changed = keepWords(_i.stage_changed);
+  @override
+  late final String labeling_changedTitle = keepWords(_i.labeling_changedTitle);
+  @override
+  late final String labeling_changedBody = keepWords(_i.labeling_changedBody);
+  @override
+  late final String review_sortLowConfidence = keepWords(_i.review_sortLowConfidence);
+  @override
+  late final String review_noScore = keepWords(_i.review_noScore);
+  @override
+  late final String labeling_needsFixTitle = keepWords(_i.labeling_needsFixTitle);
+  @override
+  late final String labeling_needsFixBody = keepWords(_i.labeling_needsFixBody);
+  @override
+  late final String labeling_needsFixSubmit = keepWords(_i.labeling_needsFixSubmit);
+  @override
+  late final String labeling_fixedTitle = keepWords(_i.labeling_fixedTitle);
+  @override
+  late final String labeling_fixedBody = keepWords(_i.labeling_fixedBody);
+  @override
+  late final String labeling_fixedSubmit = keepWords(_i.labeling_fixedSubmit);
+  @override
+  late final String review_fixedSinceFlag = keepWords(_i.review_fixedSinceFlag);
+  @override
+  late final String cycle_review = keepWords(_i.cycle_review);
+  @override
+  late final String cycle_byHand = keepWords(_i.cycle_byHand);
+  @override
+  late final String cycle_fixAgain = keepWords(_i.cycle_fixAgain);
+  @override
+  late final String cycle_changed = keepWords(_i.cycle_changed);
+  @override
+  late final String guide_cycle_t = keepWords(_i.guide_cycle_t);
+  @override
+  late final String guide_cycle_b = keepWords(_i.guide_cycle_b);
+  @override
+  late final String firstSteps_cycle = keepWords(_i.firstSteps_cycle);
+  @override
+  late final String flow_kind = keepWords(_i.flow_kind);
+  @override
+  late final String flow_data = keepWords(_i.flow_data);
+  @override
+  late final String flow_classes = keepWords(_i.flow_classes);
+  @override
+  late final String flow_labeling = keepWords(_i.flow_labeling);
+  @override
+  late final String flow_suggest = keepWords(_i.flow_suggest);
+  @override
+  late final String flow_invite = keepWords(_i.flow_invite);
+  @override
+  late final String flow_submit = keepWords(_i.flow_submit);
+  @override
+  late final String flow_readOnly = keepWords(_i.flow_readOnly);
+  @override
+  late final String flow_agent = keepWords(_i.flow_agent);
+  @override
+  late final String flow_import = keepWords(_i.flow_import);
+  @override
+  late final String flow_examples = keepWords(_i.flow_examples);
+  @override
+  late final String flow_checkFix = keepWords(_i.flow_checkFix);
+  @override
+  late final String guide_pc0_t = keepWords(_i.guide_pc0_t);
+  @override
+  late final String guide_pc0_b = keepWords(_i.guide_pc0_b);
+  @override
+  late final String guide_cb0_t = keepWords(_i.guide_cb0_t);
+  @override
+  late final String guide_cb0_b = keepWords(_i.guide_cb0_b);
+  @override
+  late final String guide_ai0_t = keepWords(_i.guide_ai0_t);
+  @override
+  late final String guide_ai0_b = keepWords(_i.guide_ai0_b);
+  @override
+  late final String guide_title_ai = keepWords(_i.guide_title_ai);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2447,6 +2911,122 @@ class KeepWordsLocalizations extends AppLocalizations {
   String feedback_errorText(Object message) => keepWords(_i.feedback_errorText(message));
   @override
   String agentProposal_title(Object count) => keepWords(_i.agentProposal_title(count));
+  @override
+  String timeSpan_formatColumn(String column, int total) => keepWords(_i.timeSpan_formatColumn(column, total));
+  @override
+  String timeSpan_columnNth(int n) => keepWords(_i.timeSpan_columnNth(n));
+  @override
+  String timeSpan_formatSkipped(int count) => keepWords(_i.timeSpan_formatSkipped(count));
+  @override
+  String timeSpan_formatRagged(int count) => keepWords(_i.timeSpan_formatRagged(count));
+  @override
+  String projectTile_members(int count) => keepWords(_i.projectTile_members(count));
+  @override
+  String todo_conflicts(int count) => keepWords(_i.todo_conflicts(count));
+  @override
+  String todo_warnings(int count) => keepWords(_i.todo_warnings(count));
+  @override
+  String todo_remaining(int count) => keepWords(_i.todo_remaining(count));
+  @override
+  String local_sizeApprox(int mb) => keepWords(_i.local_sizeApprox(mb));
+  @override
+  String local_size(int mb) => keepWords(_i.local_size(mb));
+  @override
+  String local_downloading(int pct) => keepWords(_i.local_downloading(pct));
+  @override
+  String segmentation_smartModel(String model) => keepWords(_i.segmentation_smartModel(model));
+  @override
+  String segmentation_smartFailed(String error) => keepWords(_i.segmentation_smartFailed(error));
+  @override
+  String segmentation_smartPoints(int count) => keepWords(_i.segmentation_smartPoints(count));
+  @override
+  String segmentation_smartModelGpu(String model) => keepWords(_i.segmentation_smartModelGpu(model));
+  @override
+  String local_deviceGpu(String name) => keepWords(_i.local_deviceGpu(name));
+  @override
+  String local_deviceMemory(String gb) => keepWords(_i.local_deviceMemory(gb));
+  @override
+  String local_deviceFree(String size) => keepWords(_i.local_deviceFree(size));
+  @override
+  String local_testOk(String sec, String device) => keepWords(_i.local_testOk(sec, device));
+  @override
+  String local_testFailed(String error) => keepWords(_i.local_testFailed(error));
+  @override
+  String todo_todayDone(int count) => keepWords(_i.todo_todayDone(count));
+  @override
+  String todo_moreActive(int count) => keepWords(_i.todo_moreActive(count));
+  @override
+  String local_groupFits(int count) => keepWords(_i.local_groupFits(count));
+  @override
+  String hub_lastUse(String project, int count, String when) => keepWords(_i.hub_lastUse(project, count, when));
+  @override
+  String configPage_classExamples(String examples) => keepWords(_i.configPage_classExamples(examples));
+  @override
+  String projectTile_approved(int approved) => keepWords(_i.projectTile_approved(approved));
+  @override
+  String projectTile_changed(int count) => keepWords(_i.projectTile_changed(count));
+  @override
+  String projectList_statApproved(int percent) => keepWords(_i.projectList_statApproved(percent));
+  @override
+  String submit_button(int count) => keepWords(_i.submit_button(count));
+  @override
+  String submit_done(int count) => keepWords(_i.submit_done(count));
+  @override
+  String review_submittedBy(String name) => keepWords(_i.review_submittedBy(name));
+  @override
+  String review_approvedOne(String name) => keepWords(_i.review_approvedOne(name));
+  @override
+  String review_approvedMany(int count) => keepWords(_i.review_approvedMany(count));
+  @override
+  String review_position(int index, int total) => keepWords(_i.review_position(index, total));
+  @override
+  String projectTile_submitted(int count) => keepWords(_i.projectTile_submitted(count));
+  @override
+  String data_classesFoundFolders(int count) => keepWords(_i.data_classesFoundFolders(count));
+  @override
+  String data_classesFoundFiles(int count) => keepWords(_i.data_classesFoundFiles(count));
+  @override
+  String data_classesAdded(int count) => keepWords(_i.data_classesAdded(count));
+  @override
+  String quick_ready(int count, int classes) => keepWords(_i.quick_ready(count, classes));
+  @override
+  String quick_readyNoClass(int count) => keepWords(_i.quick_readyNoClass(count));
+  @override
+  String class_renamedLabels(int count) => keepWords(_i.class_renamedLabels(count));
+  @override
+  String class_deleteTitle(String name) => keepWords(_i.class_deleteTitle(name));
+  @override
+  String class_deleteInUse(int count) => keepWords(_i.class_deleteInUse(count));
+  @override
+  String data_showFiles(int count) => keepWords(_i.data_showFiles(count));
+  @override
+  String ai_examplesOn(int count) => keepWords(_i.ai_examplesOn(count));
+  @override
+  String ai_examplesLocal(int count) => keepWords(_i.ai_examplesLocal(count));
+  @override
+  String ai_checkButton(int count) => keepWords(_i.ai_checkButton(count));
+  @override
+  String ai_checkResult(int agreed, int total) => keepWords(_i.ai_checkResult(agreed, total));
+  @override
+  String ai_checkFailed(int count) => keepWords(_i.ai_checkFailed(count));
+  @override
+  String ai_examplesThreshold(int count) => keepWords(_i.ai_examplesThreshold(count));
+  @override
+  String ai_scopeAiDrafts(int count) => keepWords(_i.ai_scopeAiDrafts(count));
+  @override
+  String ai_overwriteBody(int count) => keepWords(_i.ai_overwriteBody(count));
+  @override
+  String ai_undone(int count) => keepWords(_i.ai_undone(count));
+  @override
+  String ai_undoKept(int count) => keepWords(_i.ai_undoKept(count));
+  @override
+  String review_discardDraftsConfirm(int count) => keepWords(_i.review_discardDraftsConfirm(count));
+  @override
+  String review_discarded(int count) => keepWords(_i.review_discarded(count));
+  @override
+  String review_confidence(int percent) => keepWords(_i.review_confidence(percent));
+  @override
+  String export_unreviewedWarn(int ai, int fix) => keepWords(_i.export_unreviewedWarn(ai, fix));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

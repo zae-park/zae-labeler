@@ -16,12 +16,20 @@ const _breakAfter = {0x00B7, 0x002F, 0x002C, 0x2014, 0x2013, 0x30FB, 0x2192};
 final _hangul = RegExp('[\u1100-\u11FF\u3130-\u318F\uAC00-\uD7A3]');
 
 /// 한글이 붙은 단어 안에서는 줄을 바꾸지 않게 합니다. 한글이 없으면 그대로 돌려줍니다.
+/// 이미 처리한 값이 끼어 있어도(번역 문장에 번역된 이름을 넣은 경우) 나머지 부분을 마저 처리하고, 같은 자리에 두 번 넣지 않습니다.
 String keepWords(String s) {
-  if (!_hangul.hasMatch(s) || s.contains('\u2060')) return s;
+  if (!_hangul.hasMatch(s)) return s;
   final b = StringBuffer();
   int? prev;
   for (final c in s.runes) {
-    if (prev != null && !_isSpace(prev) && !_isSpace(c) && (_isHangul(prev) || _isHangul(c)) && !_breakAfter.contains(prev) && c != 0x28) {
+    if (prev != null &&
+        prev != _wj &&
+        c != _wj &&
+        !_isSpace(prev) &&
+        !_isSpace(c) &&
+        (_isHangul(prev) || _isHangul(c)) &&
+        !_breakAfter.contains(prev) &&
+        c != 0x28) {
       b.writeCharCode(_wj);
     }
     b.writeCharCode(c);

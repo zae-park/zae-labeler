@@ -65,6 +65,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
+    expect(find.byKey(const ValueKey('guide-scene-collab-overview')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-next')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Send an invite link'), findsOneWidget);
   });
 
@@ -106,13 +110,13 @@ void main() {
     await c.read(sharedRegistryProvider.notifier).put(SharedProjectMeta.fromDoc('p1', backend.docs['p1']!)!);
     await tester.pumpAndSettle();
     expect(find.descendant(of: find.byKey(const ValueKey('collab-member-bob')), matching: find.text('Bob')), findsOneWidget);
-    expect(find.text('Edit · 0 labels'), findsOneWidget);
+    expect(find.text('Edit, 0 labels'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('collab-member-menu-bob')));
     await tester.pumpAndSettle();
     await tester.tap(find.text('View').last);
     await tester.pumpAndSettle();
     expect((backend.docs['p1']!['roles'] as Map)['bob'], 'viewer');
-    expect(find.text('View · 0 labels'), findsOneWidget);
+    expect(find.text('View, 0 labels'), findsOneWidget);
 
     // 검수자: 의견 불일치를 확정할 수 있는 권한
     await tester.tap(find.byKey(const ValueKey('collab-member-menu-bob')));
@@ -120,7 +124,7 @@ void main() {
     await tester.tap(find.text('Reviewer').last);
     await tester.pumpAndSettle();
     expect((backend.docs['p1']!['roles'] as Map)['bob'], 'reviewer');
-    expect(find.text('Reviewer · 0 labels'), findsOneWidget);
+    expect(find.text('Reviewer, 0 labels'), findsOneWidget);
     expect(SharedRole.reviewer.canResolve && SharedRole.owner.canResolve && !SharedRole.editor.canResolve, isTrue);
     await tester.pump(const Duration(seconds: 4));
   });
@@ -144,7 +148,7 @@ void main() {
     }
     expect(c.read(projectListProvider).value!.single.assignees, ['alice', 'bob'], reason: '고른 순서가 아니라 멤버 순서');
     expect(((backend.docs['p1']!['project'] as Map)['qa'] as Map)['assign'], ['alice', 'bob'], reason: '공동 작업 저장소로 올라감');
-    expect(find.text('Edit · 0 labels · 0 assigned'), findsOneWidget);
+    expect(find.text('Edit, 0 labels, 0 assigned'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('collab-member-menu-bob')));
     await tester.pumpAndSettle();

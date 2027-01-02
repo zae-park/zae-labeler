@@ -258,7 +258,9 @@ void main() {
 
       expect(await n.confirm(a.id), isTrue);
       p = (await c.read(projectListProvider.future)).single;
-      expect(p.review.marks['d0'], const ReviewMark(ReviewStatus.needsFix, 'Check the ears'));
+      expect(p.review.marks['d0']?.status, ReviewStatus.needsFix);
+      expect(p.review.marks['d0']?.note, 'Check the ears');
+      expect(p.review.marks['d0']?.flaggedFp, isNotEmpty, reason: '돌려보낼 때의 라벨 지문(고쳤는지 보려고)');
       expect(c.read(askAiProvider('p')).messages.last.actions.single.state, AiActionState.done);
       expect(await n.confirm(a.id), isFalse, reason: '두 번 실행하지 않음');
     });

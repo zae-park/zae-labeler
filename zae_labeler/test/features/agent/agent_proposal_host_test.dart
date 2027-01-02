@@ -64,7 +64,7 @@ void main() {
     n.add(make(const AiAction(id: 2, kind: AiActionKind.needsFix, itemIds: ['d1'], itemNames: ['img_1.png'], note: 'ears', reason: 'Fox')));
     await tester.pumpAndSettle();
     expect(find.text('Agent suggestions (2 waiting)'), findsOneWidget);
-    expect(find.text('Claude · Pets'), findsNWidgets(2));
+    expect(find.text('Claude, Pets'), findsNWidgets(2));
     expect(find.text('Send 1 items back as needs fix'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('ask-ai-action-run-2')));

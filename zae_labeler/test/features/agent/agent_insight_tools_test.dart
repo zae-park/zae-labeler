@@ -9,6 +9,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:zae_labeler/src/core/di/providers.dart';
+import 'package:zae_labeler/src/core/models/label/label_fingerprint.dart';
+import 'package:zae_labeler/src/features/cloud/cloud.dart' show ProjectSubmissions;
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
@@ -104,7 +106,7 @@ void main() {
     expect(s.containsKey('rare_classes'), isFalse); // dog 1개는 cat 4개의 1/4 이상
     final steps = (s['next_steps'] as List).join('\n');
     expect(steps, contains('1 items were sent back'));
-    expect(steps, contains('1 AI suggestions'));
+    expect(steps, contains('1 AI drafts'));
     expect(steps, contains('1 items are still unlabeled'));
     expect(steps, contains('label_project'));
     expect(steps, contains('mouse'));
@@ -180,6 +182,47 @@ void main() {
     final unknown = await h.call('list_items', {'project_id': 'p', 'filter': 'all', 'class': 'horse'});
     expect(unknown['isError'], isTrue);
     expect(unknown['content'][0]['text'], contains('cat, dog, mouse'));
+  });
+
+  test('제출 현황: 낸 그대로인 것만 세고, 확인 안 된 것은 filter "submitted"로', () async {
+    await setUpContainer(_project(review: _review));
+    final subs = ProjectSubmissions({
+      'u1': {'d0': labelFingerprint(_l('d0', 'cat'))}, // 냈고 확인됨
+      'u2': {
+        'd3': labelFingerprint(_l('d3', 'cat')), // 냈고 아직 확인 안 됨
+        'd4': labelFingerprint(_l('d4', 'cat')), // 낸 뒤 dog로 바뀜 → 제출 아님
+      },
+    });
+    final h = handler(
+      collab: (p, progress) => CollabReview(names: const {'u1': 'Lee', 'u2': 'Kim'}, me: 'u1', submissions: subs),
+    );
+    final items = _json(await h.call('list_items', {'project_id': 'p', 'filter': 'submitted'}))['items'] as List;
+    expect([for (final i in items) i['item_id']], ['d3']);
+
+    final status = _json(await h.call('project_status', {'project_id': 'p'}));
+    expect(status['team']['submissions'], {
+      'submitted': 2,
+      'waiting_for_review': 1,
+      'by_member': {'you': 1, 'Kim': 1},
+      'note': 'A label counts as submitted only while it is unchanged since submission; edited labels must be submitted again.',
+    });
+    expect(status['next_steps'], contains(contains('filter "submitted"')));
+
+    // 혼자 쓰는 프로젝트에는 제출이 없음
+    final solo = await handler().call('list_items', {'project_id': 'p', 'filter': 'submitted'});
+    expect(solo['isError'], isTrue);
+  });
+
+  test('SubmissionStatus: 낸 뒤 바뀐 라벨과 목록에 없는 항목은 빠진다', () {
+    final subs = ProjectSubmissions({
+      'a': {'x': labelFingerprint(_l('x', 'cat')), 'gone': 'zzz'},
+      'b': {'y': labelFingerprint(_l('y', 'cat'))},
+    });
+    final s = SubmissionStatus.of(subs, {'x': _l('x', 'cat'), 'y': _l('y', 'dog')}, (id) => id == 'x' ? const ReviewMark.approved() : null);
+    expect(s.submitted, {'x': 'a'});
+    expect(s.waiting, isEmpty);
+    expect(s.byUser, {'a': 1});
+    expect(SubmissionStatus.of(ProjectSubmissions.empty, const {}, (_) => null).submitted, isEmpty);
   });
 
   test('혼자 쓰는 프로젝트: disputed 필터는 안내 오류, get_quality는 안내', () async {

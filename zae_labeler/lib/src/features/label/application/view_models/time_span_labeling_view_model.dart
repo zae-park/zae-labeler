@@ -1,5 +1,6 @@
 // lib/src/features/label/application/view_models/time_span_labeling_view_model.dart
 import 'package:zae_labeler/src/core/models/data/file_type.dart';
+import 'package:zae_labeler/src/core/models/data/series_report.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
 
 import 'labeling_view_model.dart';
@@ -13,6 +14,9 @@ class TimeSpanLabelingViewModel extends LabelingViewModel implements MarkTagging
 
   bool get hasSeries => currentData.fileType == FileType.series && (currentData.seriesData?.isNotEmpty ?? false);
   List<double> get series => currentData.seriesData ?? const [];
+
+  /// CSV 형식 보고(열을 골랐거나 칸을 건너뛰었으면 화면에 알림).
+  SeriesReport? get seriesReport => currentData.seriesReport;
 
   List<TimeSpan> get spans {
     final l = currentLabel;

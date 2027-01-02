@@ -14,6 +14,7 @@ import 'collab_providers.dart';
 import 'dispute_service.dart';
 import '../domain/label_dispute.dart';
 import 'label_disputes.dart';
+import 'label_submissions.dart';
 import '../data/shared_remote.dart';
 import 'cloud_sync_engine.dart';
 import '../data/cloud_sync_remote.dart';
@@ -116,6 +117,8 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
         }
       },
       heldOf: (pid) async {
+        // 제출 기록도 이때 함께 받습니다(프로젝트를 동기화할 때 한 번).
+        await ref.read(submissionServiceProvider).refresh(remote, pid);
         Map<String, LabelDispute> all;
         try {
           all = await ref.read(disputeServiceProvider).refresh(remote, pid);
@@ -162,6 +165,7 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
     await reg.removeAll(gone);
     for (final id in gone) {
       await ref.read(labelDisputesProvider.notifier).clearProject(id);
+      await ref.read(labelSubmissionsCacheProvider.notifier).clearProject(id);
     }
     // 내보내졌거나 끝난 프로젝트는 이 기기에 개인 프로젝트로 남깁니다(개인 동기화가 켜져 있으면 올라감).
     for (final id in gone) {

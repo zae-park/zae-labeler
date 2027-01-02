@@ -14,6 +14,9 @@ import '../../widgets/shortcut_help_dialog.dart';
 import '../../widgets/viewers/text_viewer.dart';
 import 'base_labeling_page.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 텍스트 구간(개체명) 라벨링.
 /// 본문에서 글자를 끌어 고른 뒤 클래스 칩(또는 숫자 키·Enter)으로 구간을 만듭니다.
 /// 구간을 누르면 골라지고, 다른 클래스를 누르면 바뀌며, Delete로 지웁니다.
@@ -149,10 +152,10 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
             count: spans.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.textSpan_count(vm.spans.length), build: (c) => _spanList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
         OutlinedButton.icon(
-          icon: const Icon(Icons.delete_sweep_outlined),
+          icon: const Icon(LucideIcons.trash),
           label: Text(l.textSpan_clear),
           onPressed: spans.isEmpty ? null : () => _confirmClear(context, vm),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
@@ -193,7 +196,7 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
             onTap: () => vm.selectSpan(i),
             trailing: IconButton(
               tooltip: l.textSpan_delete,
-              icon: Icon(Icons.close_rounded, size: 18, color: theme.colorScheme.error),
+              icon: Icon(LucideIcons.x, size: 18, color: theme.colorScheme.error),
               onPressed: () => vm.deleteSpan(i),
             ),
           ),
@@ -205,7 +208,7 @@ class TextSpanLabelingPage extends BaseLabelingPage<TextSpanLabelingViewModel> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.textSpan_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),

@@ -47,12 +47,16 @@ class FakeDriveCloud {
 }
 
 class FakeDataDrive implements DataDrive {
-  FakeDataDrive(this.cloud, this.account, {this.available = true});
+  FakeDataDrive(this.cloud, this.account, {this.available = true, bool? canPick}) : canPick = canPick ?? available;
 
   final FakeDriveCloud cloud;
   final String account;
   @override
   final bool available;
+
+  /// 피커까지 되는지(웹). 데스크톱 앱은 false.
+  @override
+  final bool canPick;
 
   bool _connected = false;
   int connects = 0;

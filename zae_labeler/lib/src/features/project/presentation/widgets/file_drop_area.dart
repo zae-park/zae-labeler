@@ -8,6 +8,9 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../infra/drop/file_drop.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 final fileDropTargetProvider = Provider<FileDropTarget>((ref) => createFileDropTarget());
 
 class FileDropArea extends ConsumerStatefulWidget {
@@ -15,7 +18,10 @@ class FileDropArea extends ConsumerStatefulWidget {
   final Future<void> Function(DroppedItems items) onDrop;
   final bool enabled;
 
-  const FileDropArea({super.key, required this.child, required this.onDrop, this.enabled = true});
+  /// 끄는 동안 보일 안내(없으면 "놓으면 추가")
+  final String? label;
+
+  const FileDropArea({super.key, required this.child, required this.onDrop, this.enabled = true, this.label});
 
   @override
   ConsumerState<FileDropArea> createState() => _FileDropAreaState();
@@ -33,13 +39,16 @@ class _FileDropAreaState extends ConsumerState<FileDropArea> {
         .listen(
           onHover: (on) {
             if (!mounted) return;
-            on && widget.enabled ? _overlay.show() : _overlay.hide();
+            on && _active ? _overlay.show() : _overlay.hide();
           },
           onDrop: (items) {
-            if (mounted && widget.enabled) widget.onDrop(items);
+            if (mounted && _active) widget.onDrop(items);
           },
         );
   }
+
+  /// 켜져 있고, 이 화면이 맨 위에 있을 때만 받습니다(위에 다른 화면이 열려 있으면 그 화면이 받음).
+  bool get _active => widget.enabled && (ModalRoute.of(context)?.isCurrent ?? true);
 
   @override
   void dispose() {
@@ -59,7 +68,7 @@ class _FileDropAreaState extends ConsumerState<FileDropArea> {
               margin: const EdgeInsets.all(12),
               decoration: BoxDecoration(
                 color: theme.colorScheme.primary.withValues(alpha: 0.08),
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                 border: Border.all(color: theme.colorScheme.primary, width: 2),
               ),
               alignment: Alignment.center,
@@ -71,9 +80,12 @@ class _FileDropAreaState extends ConsumerState<FileDropArea> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.file_download_outlined, color: theme.colorScheme.onPrimaryContainer),
+                      Icon(LucideIcons.fileDown, color: theme.colorScheme.onPrimaryContainer),
                       const SizedBox(width: 8),
-                      Text(context.l10n.data_dropHere, style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onPrimaryContainer)),
+                      Text(
+                        widget.label ?? context.l10n.data_dropHere,
+                        style: theme.textTheme.titleMedium?.copyWith(color: theme.colorScheme.onPrimaryContainer),
+                      ),
                     ],
                   ),
                 ),

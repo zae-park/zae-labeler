@@ -8,6 +8,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import 'package:zae_labeler/src/shared/ui/platform.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 export 'package:zae_labeler/src/shared/ui/platform.dart' show isTouchPlatform;
 
@@ -97,7 +99,7 @@ class _LabelQuickMenu extends StatelessWidget {
       key: const Key('label-quick-menu'),
       elevation: 8,
       color: theme.colorScheme.surfaceContainer,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppTheme.radiusLg),
       clipBehavior: Clip.antiAlias,
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 8),
@@ -123,7 +125,7 @@ class _LabelQuickMenu extends StatelessWidget {
                         visualDensity: VisualDensity.compact,
                         avatar: CircleAvatar(
                           backgroundColor: chips[i].color,
-                          child: chips[i].done ? const Icon(Icons.check_rounded, size: 12, color: Colors.white) : null,
+                          child: chips[i].done ? const Icon(LucideIcons.check, size: 12, color: Colors.white) : null,
                         ),
                         label: Text(chips[i].label),
                         selected: chips[i].selected,
@@ -211,12 +213,8 @@ class ObjectListButton extends StatelessWidget {
   const ObjectListButton({super.key, required this.label, required this.count, required this.onPressed});
 
   @override
-  Widget build(BuildContext context) => TextButton.icon(
-    key: const Key('object-list-button'),
-    icon: const Icon(Icons.list_alt_rounded, size: 18),
-    label: Text('$label ($count)'),
-    onPressed: onPressed,
-  );
+  Widget build(BuildContext context) =>
+      TextButton.icon(key: const Key('object-list-button'), icon: const Icon(LucideIcons.list, size: 18), label: Text('$label ($count)'), onPressed: onPressed);
 }
 
 /// 입력 방법 안내: 터치 환경과 마우스 환경에 맞는 문구를 고릅니다.

@@ -11,6 +11,8 @@ import '../data/activity_log.dart';
 import '../application/activity_providers.dart';
 import 'activity_widgets.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 📜 프로젝트 작업 이력: 진행 추이, 작업자별 기여, 날짜별 기록.
 class ActivityPage extends ConsumerStatefulWidget {
   final String projectId;
@@ -132,7 +134,7 @@ class _ActivityPageState extends ConsumerState<ActivityPage> {
                     for (final a in actors)
                       ChoiceChip(
                         key: ValueKey('activity-actor-${a.id}'),
-                        avatar: Icon(a.isAgent ? Icons.smart_toy_outlined : Icons.person_outline, size: 18),
+                        avatar: Icon(a.isAgent ? LucideIcons.bot : LucideIcons.user, size: 18),
                         label: Text('${actorLabel(l, a)} ${byActor[a]}'),
                         selected: _actor == a,
                         onSelected: (_) => setState(() => _actor = _actor == a ? null : a),
@@ -213,7 +215,7 @@ class ActivitySummaryCard extends ConsumerWidget {
           child: TextButton.icon(
             key: const Key('open-activity'),
             onPressed: () => openActivityPage(context, project.id),
-            icon: const Icon(Icons.timeline_rounded, size: 18),
+            icon: const Icon(LucideIcons.history, size: 18),
             label: Text(l.activity_open),
           ),
         ),

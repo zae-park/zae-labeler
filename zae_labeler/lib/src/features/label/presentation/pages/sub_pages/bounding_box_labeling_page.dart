@@ -16,7 +16,14 @@ import '../../widgets/viewers/image_aligned_overlay.dart';
 import 'base_labeling_page.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewModel> {
+  /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
+  @override
+  ImageProvider? viewerProviderFor(Object source) => rawImageProvider(source);
+
   const BoundingBoxLabelingPage({super.key, required super.viewModel});
 
   /// 끌기가 그리기이므로 확대/이동은 끕니다.
@@ -50,18 +57,18 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
     showLabelQuickMenu(
       context,
       globalPosition,
-      title: sel != null ? '${l.bbox_boxes} ${sel + 1} · ${vm.boxes[sel].classLabel}' : null,
+      title: sel != null ? '${l.bbox_boxes} ${sel + 1}, ${vm.boxes[sel].classLabel}' : null,
       chips: [
         for (var i = 0; i < classes.length; i++)
           (label: classes[i], color: segmentationColorFor(i), selected: current == classes[i], done: false, onTap: () => vm.setSelectedClass(classes[i])),
       ],
       actions: [
-        if (sel != null) quickAction('zoom-box', Icons.center_focus_strong_rounded, l.bbox_zoomToBox, () => vm.requestFocus(sel)),
-        if (sel != null) quickAction('duplicate', Icons.copy_all_rounded, l.bbox_duplicate, vm.duplicateSelected),
-        if (sel != null) quickAction('deselect', Icons.deselect_rounded, l.shortcut_deselect, () => vm.selectBox(null)),
-        if (sel != null) quickAction('delete', Icons.delete_outline, l.shortcut_deleteBox, vm.deleteSelected, destructive: true),
-        quickAction('undo', Icons.undo_rounded, l.segmentation_undo, vm.canUndo ? vm.undo : null),
-        quickAction('redo', Icons.redo_rounded, l.segmentation_redo, vm.canRedo ? vm.redo : null),
+        if (sel != null) quickAction('zoom-box', LucideIcons.focus, l.bbox_zoomToBox, () => vm.requestFocus(sel)),
+        if (sel != null) quickAction('duplicate', LucideIcons.copyCheck, l.bbox_duplicate, vm.duplicateSelected),
+        if (sel != null) quickAction('deselect', LucideIcons.squareDashed, l.shortcut_deselect, () => vm.selectBox(null)),
+        if (sel != null) quickAction('delete', LucideIcons.trash2, l.shortcut_deleteBox, vm.deleteSelected, destructive: true),
+        quickAction('undo', LucideIcons.undo2, l.segmentation_undo, vm.canUndo ? vm.undo : null),
+        quickAction('redo', LucideIcons.redo2, l.segmentation_redo, vm.canRedo ? vm.redo : null),
       ],
     );
   }
@@ -78,7 +85,7 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
         for (var i = 0; i < classes.length; i++)
           (label: classes[i], color: segmentationColorFor(i), selected: current == classes[i], done: false, onTap: () => vm.setBoxClass(index, classes[i])),
       ],
-      actions: [quickAction('delete', Icons.delete_outline, context.l10n.shortcut_deleteBox, () => vm.deleteBox(index), destructive: true)],
+      actions: [quickAction('delete', LucideIcons.trash2, context.l10n.shortcut_deleteBox, () => vm.deleteBox(index), destructive: true)],
     );
   }
 
@@ -109,7 +116,7 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
     final next = IconButton(
       key: const Key('bbox-next'),
       tooltip: l.bbox_nextBox,
-      icon: const Icon(Icons.skip_next_rounded),
+      icon: const Icon(LucideIcons.skipForward),
       onPressed: boxes.isEmpty ? null : () => _stepBox(context, vm),
     );
     final list = ObjectListButton(
@@ -124,37 +131,32 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
             tools: [
               if (!wide) list,
               next,
-              IconButton(
-                key: const Key('bbox-duplicate'),
-                tooltip: l.bbox_duplicate,
-                icon: const Icon(Icons.copy_all_rounded),
-                onPressed: vm.duplicateSelected,
-              ),
+              IconButton(key: const Key('bbox-duplicate'), tooltip: l.bbox_duplicate, icon: const Icon(LucideIcons.copyCheck), onPressed: vm.duplicateSelected),
               IconButton(
                 key: const Key('bbox-delete'),
                 tooltip: l.shortcut_deleteBox,
-                icon: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.error),
+                icon: Icon(LucideIcons.trash2, color: Theme.of(context).colorScheme.error),
                 onPressed: vm.deleteSelected,
               ),
             ],
             trailing: IconButton(
               key: const Key('bbox-deselect'),
               tooltip: l.shortcut_deselect,
-              icon: const Icon(Icons.close_rounded),
+              icon: const Icon(LucideIcons.x),
               onPressed: () => vm.selectBox(null),
             ),
           )
         : PanelToolbar(
             tools: [
               if (!wide) list,
-              IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-              IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+              IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+              IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
               next,
             ],
             trailing: IconButton(
               key: const Key('bbox-clear'),
               tooltip: l.bbox_clear,
-              icon: Icon(Icons.delete_sweep_outlined, color: boxes.isEmpty ? null : Theme.of(context).colorScheme.error),
+              icon: Icon(LucideIcons.trash, color: boxes.isEmpty ? null : Theme.of(context).colorScheme.error),
               onPressed: boxes.isEmpty ? null : () => _confirmClear(context, vm),
             ),
           );
@@ -226,7 +228,7 @@ class BoundingBoxLabelingPage extends BaseLabelingPage<BoundingBoxLabelingViewMo
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.bbox_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),

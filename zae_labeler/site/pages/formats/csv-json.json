@@ -45,10 +45,10 @@
       ]
     },
     "ko": {
-      "nav": "CSV·JSON Lines",
-      "title": "라벨을 CSV·JSON Lines로 내보내기 — ZAE Labeler",
+      "nav": "CSV, JSON Lines",
+      "title": "라벨을 CSV, JSON Lines로 내보내기 — ZAE Labeler",
       "description": "분류, 박스, 폴리곤, 키포인트, 시계열 라벨을 브라우저에서 CSV나 JSON Lines로 내보내세요. 원-핫 CSV와 클래스별 폴더도 지원.",
-      "h1": "CSV·JSON Lines 내보내기",
+      "h1": "CSV, JSON Lines 내보내기",
       "lead": "ZAE Labeler는 세그멘테이션 마스크를 뺀 모든 프로젝트를 CSV(엑셀에서 열림)와 JSON Lines(한 줄에 항목 하나, 스크립트에 편함)로 내보냅니다. 분류 프로젝트는 원-핫 CSV와 클래스별 폴더도 받을 수 있습니다.",
       "steps": {
         "h2": "ZAE Labeler에서 CSV나 JSON Lines로 내보내는 방법",
@@ -63,7 +63,7 @@
         {
           "h2": "CSV",
           "paragraphs": [
-            "분류 프로젝트는 항목마다 한 줄입니다. 박스, 폴리곤, 키포인트 프로젝트는 표시마다 한 줄이고, 박스의 열은 이미지, 클래스, 픽셀 단위 모서리, 이미지 크기(태그를 썼다면 태그도)입니다. 시계열 프로젝트는 구간마다 파일 이름·시작·끝·클래스(샘플 번호)가 한 줄입니다."
+            "분류 프로젝트는 항목마다 한 줄입니다. 박스, 폴리곤, 키포인트 프로젝트는 표시마다 한 줄이고, 박스의 열은 이미지, 클래스, 픽셀 단위 모서리, 이미지 크기(태그를 썼다면 태그도)입니다. 시계열 프로젝트는 구간마다 파일 이름, 시작, 끝, 클래스(샘플 번호)가 한 줄입니다."
           ],
           "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
         },
@@ -88,10 +88,10 @@
       ]
     },
     "ja": {
-      "nav": "CSV・JSON Lines",
-      "title": "ラベルをCSV・JSON Linesで書き出し — ZAE Labeler",
+      "nav": "CSV、JSON Lines",
+      "title": "ラベルをCSV、JSON Linesで書き出し — ZAE Labeler",
       "description": "分類、ボックス、ポリゴン、キーポイント、時系列のラベルをブラウザでCSVやJSON Linesに書き出せます。ワンホットCSVとクラス別フォルダにも対応。",
-      "h1": "CSV・JSON Linesの書き出し",
+      "h1": "CSV、JSON Linesの書き出し",
       "lead": "ZAE Labelerはセグメンテーションマスク以外のすべてのプロジェクトを、CSV（Excelで開ける）とJSON Lines（1行に1項目、スクリプト向き）で書き出します。分類のプロジェクトはワンホットCSVとクラス別フォルダでも受け取れます。",
       "steps": {
         "h2": "ZAE LabelerからCSVやJSON Linesで書き出す方法",
@@ -106,7 +106,7 @@
         {
           "h2": "CSV",
           "paragraphs": [
-            "分類のプロジェクトは項目ごとに1行です。ボックス、ポリゴン、キーポイントのプロジェクトはマークごとに1行で、ボックスの列は画像、クラス、ピクセル単位の角、画像サイズ（タグを使った場合はタグも）です。時系列のプロジェクトは範囲ごとにファイル名・開始・終了・クラス（サンプル番号）が1行になります。"
+            "分類のプロジェクトは項目ごとに1行です。ボックス、ポリゴン、キーポイントのプロジェクトはマークごとに1行で、ボックスの列は画像、クラス、ピクセル単位の角、画像サイズ（タグを使った場合はタグも）です。時系列のプロジェクトは範囲ごとにファイル名、開始、終了、クラス（サンプル番号）が1行になります。"
           ],
           "code": "labels.csv\nfile_name,class,x_min,y_min,x_max,y_max,image_width,image_height\nstreet_01.jpg,person,412.5,220,508.5,400.5,1280,720"
         },

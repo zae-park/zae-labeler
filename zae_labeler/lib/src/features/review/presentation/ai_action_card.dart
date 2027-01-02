@@ -7,6 +7,9 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../domain/ai_action.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// AI 제안 카드: 무엇을 할지 보여 주고, 사용자가 눌러야 실행합니다.
 class AiActionCard extends StatelessWidget {
   final AiAction action;
@@ -25,12 +28,12 @@ class AiActionCard extends StatelessWidget {
     final a = action;
     final n = a.itemIds.length;
     final (icon, title) = switch (a.kind) {
-      AiActionKind.approve => (Icons.verified_rounded, l.askAi_actApprove(n)),
-      AiActionKind.needsFix => (Icons.flag_rounded, l.askAi_actNeedsFix(n)),
-      AiActionKind.clearMark => (Icons.backspace_outlined, l.askAi_actClear(n)),
-      AiActionKind.openItem => (Icons.open_in_new_rounded, l.askAi_actOpen(a.itemNames.isEmpty ? '' : a.itemNames.first)),
-      AiActionKind.autoLabel => (Icons.auto_awesome, l.askAi_actAutoLabel),
-      AiActionKind.requestFeature => (Icons.lightbulb_outline_rounded, l.askAi_actRequest),
+      AiActionKind.approve => (LucideIcons.badgeCheck, l.askAi_actApprove(n)),
+      AiActionKind.needsFix => (LucideIcons.flag, l.askAi_actNeedsFix(n)),
+      AiActionKind.clearMark => (LucideIcons.eraser, l.askAi_actClear(n)),
+      AiActionKind.openItem => (LucideIcons.externalLink, l.askAi_actOpen(a.itemNames.isEmpty ? '' : a.itemNames.first)),
+      AiActionKind.autoLabel => (LucideIcons.sparkles, l.askAi_actAutoLabel),
+      AiActionKind.requestFeature => (LucideIcons.lightbulb, l.askAi_actRequest),
     };
     final preview = a.kind == AiActionKind.openItem || a.itemNames.isEmpty ? null : [...a.itemNames.take(3), if (n > 3) l.askAi_actMore(n - 3)].join(', ');
     final opens = a.kind == AiActionKind.openItem || a.kind == AiActionKind.autoLabel || a.kind == AiActionKind.requestFeature;
@@ -64,7 +67,7 @@ class AiActionCard extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.only(top: 4),
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+                    decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
                     child: Text(a.note, maxLines: 6, overflow: TextOverflow.ellipsis),
                   ),
                 if (preview != null) Text(preview, style: muted, maxLines: 2, overflow: TextOverflow.ellipsis),
@@ -79,9 +82,9 @@ class AiActionCard extends StatelessWidget {
                       FilledButton(key: ValueKey('ask-ai-action-run-${a.id}'), onPressed: onRun, child: Text(opens ? l.askAi_actOpenButton : l.askAi_actRun)),
                     ],
                   ),
-                  AiActionState.done => _StateLine(Icons.check_circle_outline_rounded, l.askAi_actDone),
-                  AiActionState.dismissed => _StateLine(Icons.remove_circle_outline_rounded, l.askAi_actDismissed),
-                  AiActionState.failed => _StateLine(Icons.error_outline_rounded, l.askAi_actFailed),
+                  AiActionState.done => _StateLine(LucideIcons.circleCheck, l.askAi_actDone),
+                  AiActionState.dismissed => _StateLine(LucideIcons.circleMinus, l.askAi_actDismissed),
+                  AiActionState.failed => _StateLine(LucideIcons.circleAlert, l.askAi_actFailed),
                 },
               ],
             ),

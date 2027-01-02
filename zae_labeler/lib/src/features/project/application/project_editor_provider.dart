@@ -21,6 +21,8 @@ import '../../../core/models/label/data_compatibility.dart';
 import '../../../core/models/label/label_model.dart' show LabelingMode;
 import '../../../core/models/project/project_model.dart';
 import '../../datasource/datasource.dart' show expandZip, inlineBytesOf, isZipName;
+import '../../../core/models/label/label_model_converter.dart';
+import '../domain/class_rename.dart';
 import '../domain/project_validator.dart';
 import 'edit_project_use_case.dart';
 
@@ -92,7 +94,9 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
 
     _latest =
         initial ??
-        Project(id: const Uuid().v4(), name: 'New Project', mode: LabelingMode.singleClassification, classes: LabelingMode.singleClassification.defaultClasses);
+        // 새 프로젝트: 이름은 비워 두고(화면이 언어에 맞는 기본 이름을 보여 줌), 클래스도 비워 둡니다.
+        // 예시 클래스를 미리 채우면 지우지 않고 넘어가 쓰지 않는 클래스가 남기 쉽습니다(화면에서 "예시로 채우기"로 넣을 수 있음).
+        Project(id: const Uuid().v4(), name: '', mode: LabelingMode.singleClassification, classes: const []);
     return ProjectEditorState(project: _latest, isEditing: initial != null);
   }
 
@@ -121,7 +125,10 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   /// 사용자에게 보여줄 오류 문장(앞의 기호 표시는 뗍니다).
   static String _messageOf(Object e) => (e is ArgumentError ? '${e.message}' : '$e').replaceFirst(RegExp(r'^[❌⚠️\s]+'), '');
 
-  EditProjectUseCase get _editor => ref.read(projectUseCasesProvider).editor;
+  EditProjectUseCase get _editor {
+    final editor = ref.read(projectUseCasesProvider).editor;
+    return state.isEditing ? editor : editor.forDraft;
+  }
 
   /// 화면에는 즉시 반영하고, 저장은 [renameDebounce] 뒤 한 번만 합니다.
   void setName(String name) {
@@ -143,12 +150,7 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   /// 모드를 바꾸면 기존 라벨은 삭제됩니다(EditProjectUseCase 기본 정책).
   Future<bool> setLabelingMode(LabelingMode mode) async {
     if (state.project.mode == mode) return true;
-    // 새 프로젝트에서 클래스를 아직 손대지 않았다면 새 모드의 예시 클래스로 바꿉니다.
-    final untouched = !state.isEditing && listEquals(state.project.classes, state.project.mode.defaultClasses);
-    return _apply((p) async {
-      final changed = await _editor.changeMode(p, mode);
-      return untouched ? _editor.setClasses(changed, mode.defaultClasses) : changed;
-    });
+    return _apply((p) => _editor.changeMode(p, mode));
   }
 
   Future<bool> addClass(String className) async {
@@ -158,6 +160,54 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
   }
 
   Future<bool> editClass(int index, String newName) => _apply((p) => _editor.editClass(p, index, newName));
+
+  /// 클래스 이름을 바꾸고, 이미 붙은 라벨 속 이름도 같이 바꿉니다. 바꾼 라벨 수를 돌려주고 실패하면 -1.
+  Future<int> renameClass(int index, String newName) async {
+    final classes = state.project.classes;
+    if (index < 0 || index >= classes.length) return -1;
+    final from = classes[index];
+    final to = newName.trim();
+    if (to.isEmpty || to == from) return 0;
+    if (!await _apply((p) => _editor.editClass(p, index, to))) return -1;
+    if (!state.isEditing) return 0;
+    try {
+      final repo = ref.read(labelRepositoryProvider);
+      final all = await repo.loadAllLabels(state.project.id);
+      var changed = 0;
+      final now = DateTime.now();
+      final next = [
+        for (final m in all)
+          if (payloadUsesClass(LabelModelConverter.toJson(m), from))
+            () {
+              changed++;
+              return LabelModelConverter.fromJson(m.mode, {
+                'data_id': m.dataId,
+                'data_path': m.dataPath,
+                'labeled_at': now.toIso8601String(),
+                'label_data': renameClassInPayload(LabelModelConverter.toJson(m), from, to),
+              });
+            }()
+          else
+            m,
+      ];
+      if (changed > 0) await repo.saveAllLabels(state.project.id, next);
+      return changed;
+    } catch (e) {
+      debugPrint('❌ class rename in labels failed: $e');
+      return 0;
+    }
+  }
+
+  /// 이 클래스를 쓰는 저장된 라벨 수(지우기 전 확인용). 새 프로젝트는 0.
+  Future<int> labelsUsingClass(String name) async {
+    if (!state.isEditing) return 0;
+    try {
+      final all = await ref.read(labelRepositoryProvider).loadAllLabels(state.project.id);
+      return all.where((m) => payloadUsesClass(LabelModelConverter.toJson(m), name)).length;
+    } catch (_) {
+      return 0;
+    }
+  }
 
   Future<bool> removeClass(int index) => _apply((p) => _editor.removeClass(p, index));
 
@@ -274,11 +324,41 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     try {
       final folder = await ref.read(folderAccessProvider).pickFolder();
       if (folder == null) return 0;
-      final infos = _folderInfos(folder, {for (final d in state.project.dataInfos) d.filePath});
-      return (await _addAccepted(infos)).clamp(0, infos.length);
+      return await _addFolder(folder);
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
     }
+  }
+
+  /// 이미 연결한 폴더(목록 화면에서 고른 폴더 등)를 데이터로 넣습니다. 추가한 개수.
+  Future<int> addLinkedFolder(LinkedFolder folder) async {
+    state = state.copyWith(isBusy: true);
+    try {
+      return await _addFolder(folder);
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
+  }
+
+  Future<int> _addFolder(LinkedFolder folder) async {
+    final infos = _folderInfos(folder, {for (final d in state.project.dataInfos) d.filePath});
+    final added = (await _addAccepted(infos)).clamp(0, infos.length);
+    if (added > 0) await _autoName(folder.name);
+    return added;
+  }
+
+  /// 새 프로젝트의 이름이 비어 있으면 처음 넣은 폴더(또는 ZIP) 이름으로 채웁니다.
+  Future<void> _autoName(String candidate) async {
+    final name = candidate.trim();
+    if (state.isEditing || name.isEmpty || state.project.name.trim().isNotEmpty || _pendingName != null) return;
+    await _apply((p) => _editor.rename(p, name));
+  }
+
+  /// 파일 이름에서 확장자를 뗀 이름(`animals.zip` → animals).
+  static String _stem(String name) {
+    final base = name.split(RegExp(r'[\\/]')).last;
+    final dot = base.lastIndexOf('.');
+    return dot > 0 ? base.substring(0, dot) : base;
   }
 
   static List<DataInfo> _folderInfos(LinkedFolder folder, Set<String?> existing) => [
@@ -294,9 +374,11 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     try {
       final existing = <String?>{for (final d in state.project.dataInfos) d.filePath};
       final infos = <DataInfo>[];
+      String? nameHint;
       for (final f in items.files) {
         if (isZipName(f.name)) {
           infos.addAll(_zipInfos(f.bytes));
+          nameHint ??= _stem(f.name);
           continue;
         }
         final mime = _mimeOf(f.name) ?? f.mimeType;
@@ -307,10 +389,14 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
       }
       for (final handle in items.folders) {
         final folder = await ref.read(folderAccessProvider).linkDropped(handle);
-        if (folder != null) infos.addAll(_folderInfos(folder, existing));
+        if (folder == null) continue;
+        infos.addAll(_folderInfos(folder, existing));
+        nameHint = folder.name; // 폴더 이름을 ZIP 이름보다 먼저 씁니다
       }
       if (infos.isEmpty) return 0;
-      return (await _addAccepted(infos)).clamp(0, infos.length);
+      final added = (await _addAccepted(infos)).clamp(0, infos.length);
+      if (added > 0 && nameHint != null) await _autoName(nameHint);
+      return added;
     } finally {
       if (ref.mounted) state = state.copyWith(isBusy: false);
     }
@@ -429,20 +515,8 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     state = state.copyWith(isBusy: true);
     try {
       final picked = await ref.read(dataInfoPickerProvider).pick(extensions: [...state.project.mode.acceptedExtensions, 'zip']);
-      final infos = <DataInfo>[];
-      for (final d in picked) {
-        if (!isZipName(d.fileName)) {
-          infos.add(d);
-          continue;
-        }
-        final bytes = inlineBytesOf(d) ?? await ref.read(switchableStorageProvider).readDataBytes(d);
-        infos.addAll(_zipInfos(bytes));
-      }
-      if (infos.isEmpty) {
-        debugPrint('⚠️ picker returned empty. check factory wiring / upload / permissions');
-        return;
-      }
-      await addDataInfos(infos);
+      if (picked.isEmpty) return;
+      await _addPicked(picked);
     } catch (e, st) {
       debugPrint('❌ pickAndAddDataInfos error: $e\n$st');
     } finally {
@@ -450,9 +524,59 @@ class ProjectEditorNotifier extends Notifier<ProjectEditorState> {
     }
   }
 
+  /// 이미 고른 파일(목록 화면에서 고른 파일 등)을 넣습니다. ZIP은 풀어서 넣습니다. 추가한 개수.
+  Future<int> addPickedFiles(List<DataInfo> picked) async {
+    state = state.copyWith(isBusy: true);
+    try {
+      return await _addPicked(picked);
+    } catch (e, st) {
+      debugPrint('❌ addPickedFiles error: $e\n$st');
+      return 0;
+    } finally {
+      if (ref.mounted) state = state.copyWith(isBusy: false);
+    }
+  }
+
+  Future<int> _addPicked(List<DataInfo> picked) async {
+    final infos = <DataInfo>[];
+    String? nameHint;
+    for (final d in picked) {
+      if (!isZipName(d.fileName)) {
+        infos.add(d);
+        continue;
+      }
+      final bytes = inlineBytesOf(d) ?? await ref.read(switchableStorageProvider).readDataBytes(d);
+      infos.addAll(_zipInfos(bytes));
+      nameHint ??= _stem(d.fileName);
+    }
+    // 데스크톱: 고른 폴더의 파일은 같은 상위 폴더를 가집니다.
+    nameHint ??= _commonFolder(picked);
+    if (infos.isEmpty) return 0;
+    final added = (await _addAccepted(infos)).clamp(0, infos.length);
+    if (added > 0 && nameHint != null) await _autoName(nameHint);
+    return added;
+  }
+
+  /// 모든 파일이 같은 폴더 안에 있으면 그 폴더 이름(데스크톱 경로 기준). 아니면 null.
+  static String? _commonFolder(List<DataInfo> picked) {
+    String? common;
+    for (final d in picked) {
+      final path = d.filePath;
+      if (path == null || path.startsWith('http')) return null;
+      final parts = path.split(RegExp(r'[\\/]')).where((s) => s.isNotEmpty).toList();
+      if (parts.length < 2) return null;
+      final parent = parts[parts.length - 2];
+      if (common != null && common != parent) return null;
+      common = parent;
+    }
+    return common;
+  }
+
   /// 확정: 목록에 반영하고 목록 전체를 저장합니다.
   /// 검증에 실패하면 저장하지 않고 null을 돌려줍니다(이유는 [ProjectEditorState.error]).
-  Future<Project?> confirm() async {
+  /// [defaultName]: 이름을 비워 뒀을 때 쓸 이름(화면 언어에 맞춘 "새 프로젝트").
+  Future<Project?> confirm({String? defaultName}) async {
+    if (defaultName != null && state.project.name.trim().isEmpty) setName(defaultName);
     if (!await flushPendingName()) return null;
     final project = state.project;
     try {

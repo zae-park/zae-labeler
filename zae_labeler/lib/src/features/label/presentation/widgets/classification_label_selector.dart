@@ -1,7 +1,12 @@
 // lib/src/features/label/presentation/widgets/classification_label_selector.dart
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../shared/ui/platform.dart';
+
 import 'segmentation_grid.dart' show segmentationColorFor;
+
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 클래스 순서에 따른 색(세그멘테이션·박스와 같은 색표)
 Color classColorFor(int index) => segmentationColorFor(index);
@@ -100,13 +105,13 @@ class LabelButton extends StatelessWidget {
         duration: const Duration(milliseconds: 140),
         decoration: BoxDecoration(
           color: bg,
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           border: Border.all(color: border, width: isSelected ? 1.6 : 1),
         ),
         child: Material(
           type: MaterialType.transparency,
           child: InkWell(
-            borderRadius: BorderRadius.circular(12),
+            borderRadius: BorderRadius.circular(AppTheme.radiusMd),
             onTap: onPressed,
             child: Padding(
               padding: dense ? const EdgeInsets.fromLTRB(10, 7, 8, 7) : const EdgeInsets.fromLTRB(12, 11, 10, 11),
@@ -122,7 +127,7 @@ class LabelButton extends StatelessWidget {
                       shape: BoxShape.circle,
                       boxShadow: isSelected ? [BoxShadow(color: accent.withValues(alpha: 0.45), blurRadius: 6)] : null,
                     ),
-                    child: done ? const Icon(Icons.check_rounded, size: 10, color: Colors.white) : null,
+                    child: done ? const Icon(LucideIcons.check, size: 10, color: Colors.white) : null,
                   ),
                   SizedBox(width: dense ? 7 : 10),
                   if (expand) Expanded(child: name) else Flexible(child: name),
@@ -130,9 +135,10 @@ class LabelButton extends StatelessWidget {
                   if (isSelected)
                     Padding(
                       padding: const EdgeInsets.only(right: 6),
-                      child: Icon(Icons.check_circle_rounded, size: 18, color: accent),
+                      child: Icon(LucideIcons.circleCheck, size: 18, color: accent),
                     ),
-                  if (shortcut != null) _KeyCap(shortcut!),
+                  // 터치 기기는 숫자 키가 없으니 단축키 표시를 뺍니다.
+                  if (shortcut != null && !isTouchPlatform(context)) _KeyCap(shortcut!),
                 ],
               ),
             ),

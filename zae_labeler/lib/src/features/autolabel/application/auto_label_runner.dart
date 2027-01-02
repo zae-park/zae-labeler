@@ -7,7 +7,10 @@ import 'dart:async';
 import '../../../core/models/project/project_model.dart';
 import '../../label/label.dart';
 import '../../../core/codec/label_codec.dart';
+import '../../../core/models/label/label_fingerprint.dart';
 import '../data/claude_labeler.dart';
+import '../domain/open_models.dart' show aiScoreKey;
+import 'auto_label_undo.dart';
 
 typedef LoadFiles = Future<List<AutoLabelFile>> Function(String itemId);
 typedef AskLabel = Future<Map<String, dynamic>> Function(List<AutoLabelFile> files);
@@ -38,6 +41,11 @@ class AutoLabelRunner {
 
   bool _cancelled = false;
 
+  /// 이번 실행에서 저장한 항목마다 이전 라벨과 검수 표시(되돌리기에 씀)
+  final changes = <String, AutoLabelChange>{};
+
+  AutoLabelRunRecord get record => AutoLabelRunRecord(projectId: project.id, source: source, at: DateTime.now(), changes: Map.unmodifiable(changes));
+
   AutoLabelRunner({
     required this.project,
     required this.loadFiles,
@@ -55,6 +63,7 @@ class AutoLabelRunner {
   Future<AutoLabelProgress> run(List<String> itemIds, {void Function(AutoLabelProgress)? onProgress}) async {
     final codec = LabelCodec(project);
     final paths = {for (final d in project.dataInfos) d.id: d.filePath ?? ''};
+    final before = await labels.loadMap(project.id);
     final queue = [
       for (final id in itemIds)
         if (project.review[id]?.status != ReviewStatus.approved) id,
@@ -74,7 +83,17 @@ class AutoLabelRunner {
           final out = await ask(files);
           final model = codec.build(id, out, text: files.length == 1 ? files.single.text : null);
           await labels.save(projectId: project.id, dataId: id, dataPath: paths[id] ?? '', model: model);
-          await markReview(project.id, {id: ReviewMark(ReviewStatus.aiSuggested, source)});
+          final prev = before[id];
+          changes[id] = AutoLabelChange(
+            before: prev != null && prev.isLabeled ? prev : null,
+            beforeMark: project.review[id],
+            afterFingerprint: labelFingerprint(model),
+          );
+          // 검수자가 "수정 필요"로 돌려보낸 항목은 그 표시(메모)를 지킵니다. AI는 고치기를 도울 뿐, 검수 요청은 그대로 남습니다.
+          if (project.review[id]?.status != ReviewStatus.needsFix) {
+            final score = out[aiScoreKey];
+            await markReview(project.id, {id: ReviewMark(ReviewStatus.aiSuggested, source, false, score is num ? score.round().clamp(0, 100) : null)});
+          }
           saved++;
         } on ClaudeError catch (e) {
           if (e.stopsRun) {

@@ -1,6 +1,7 @@
 // lib/src/features/label/presentation/widgets/guide/labeling_guide.dart
 //
 // 라벨링 사용법 안내: 라벨링 종류마다 몇 장의 단계(움직이는 그림 + 짧은 설명)를 넘겨 봅니다.
+import 'package:zae_labeler/src/shared/ui/guide/work_cycle_guide.dart' show workCycleGuideStep;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
@@ -30,7 +31,8 @@ List<GuideStep> guideStepsFor(LabelKind kind, AppLocalizations l) {
   );
   final zoom = step(GuideScene.zoom, l.guide_zoom_t, l.guide_zoom_bTouch, bodyDesktop: l.guide_zoom_bDesktop);
   final nav = step(GuideScene.nav, l.guide_nav_t, l.guide_nav_bTouch, bodyDesktop: l.guide_nav_bDesktop, keys: const ['←', '→', 'N', '?']);
-  return switch (kind) {
+  // 마지막 장: 라벨링이 검수까지 어떻게 이어지는지(작업 흐름)
+  final steps = switch (kind) {
     LabelKind.box => [
       step(GuideScene.boxDraw, l.guide_box1_t, l.guide_box1_b, keys: const ['1–9']),
       step(GuideScene.boxTag, l.guide_box2_t, l.guide_box2_b),
@@ -73,6 +75,7 @@ List<GuideStep> guideStepsFor(LabelKind kind, AppLocalizations l) {
       nav,
     ],
   };
+  return [...steps, workCycleGuideStep(l)];
 }
 
 /// 라벨링 사용법 안내를 엽니다.

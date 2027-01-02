@@ -149,6 +149,8 @@ void main() {
           storageHelperProvider.overrideWithValue(InMemoryStorageHelper()),
           localFileStoreProvider.overrideWithValue(MemoryLocalFileStore()),
           sharedPreferencesProvider.overrideWithValue(prefs),
+          // 테스트는 VM을 직접 부르므로 자동 넘김을 바로 합니다
+          labelAdvanceDelayProvider.overrideWithValue(Duration.zero),
           if (uid != null) currentUidProvider.overrideWithValue(uid),
         ],
       );
@@ -213,13 +215,17 @@ void main() {
 
       await tester.enterText(find.byKey(const Key('item-search')), '');
       await tester.pump();
-      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-complete')), matching: find.text('Done 1')), findsOneWidget);
-      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-incomplete')), matching: find.text('Not done 39')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-complete')), matching: find.text('Labeled 1')), findsOneWidget);
+      expect(find.descendant(of: find.byKey(const ValueKey('item-filter-incomplete')), matching: find.text('Empty 39')), findsOneWidget);
+      await tester.ensureVisible(find.byKey(const ValueKey('item-filter-complete')));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('item-filter-complete')));
       await tester.pump();
       expect(find.byKey(const ValueKey('item-row-0')), findsOneWidget);
       expect(find.byKey(const ValueKey('item-row-1')), findsNothing);
 
+      await tester.ensureVisible(find.byKey(const ValueKey('item-filter-incomplete')));
+      await tester.pump();
       await tester.tap(find.byKey(const ValueKey('item-filter-incomplete')));
       await tester.pump();
       expect(find.byKey(const ValueKey('item-row-0')), findsNothing);
@@ -253,7 +259,7 @@ void main() {
       await tester.runAsync(() => container.read(labelDisputesProvider.notifier).setProject('p', {'d0': dispute('d0'), 'd3': dispute('d3')}));
       await settle(tester);
       expect(find.byKey(const Key('dispute-banner')), findsOneWidget);
-      expect(find.text('Labeled differently by Another member · awaiting review'), findsOneWidget);
+      expect(find.text('Labeled differently by Another member, awaiting review'), findsOneWidget);
 
       // 확정 권한이 없으면 후보만 봅니다.
       await tester.tap(find.byKey(const Key('dispute-open-dialog')));
@@ -323,7 +329,7 @@ void main() {
       await tester.pump();
       expect(find.byKey(const ValueKey('item-row-7')), findsOneWidget);
       expect(find.text('1 of 40'), findsOneWidget);
-      expect(find.text('img_7.png · Note: Blurry edge'), findsOneWidget);
+      expect(find.text('img_7.png, Note: Blurry edge'), findsOneWidget);
     });
 
     testWidgets('휴대폰: 가운데 진행률을 누르면 항목 찾기 시트가 열린다', (tester) async {

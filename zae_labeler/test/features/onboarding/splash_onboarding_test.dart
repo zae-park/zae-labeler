@@ -21,6 +21,8 @@ import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 import '../../support/fake_auth.dart';
 import '../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 void main() {
   late SharedPreferences prefs;
   late FakeAuth auth;
@@ -67,16 +69,16 @@ void main() {
     testWidgets('좁은 화면에서는 기능 알약 일부만 보이고 +N으로 펼친다', (tester) async {
       await pump(tester, const SplashScreen(), size: const Size(390, 1400));
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('COCO/YOLO format support'), findsNothing);
+      expect(find.text('Export to COCO & YOLO'), findsNothing);
       await tester.tap(find.text('5'));
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('COCO/YOLO format support'), findsOneWidget);
+      expect(find.text('Export to COCO & YOLO'), findsOneWidget);
     });
 
     testWidgets('넓은 화면에서는 기능 알약이 모두 보인다', (tester) async {
       await pump(tester, const SplashScreen());
       await tester.pump(const Duration(seconds: 2));
-      expect(find.text('COCO/YOLO format support'), findsOneWidget);
+      expect(find.text('Export to COCO & YOLO'), findsOneWidget);
     });
 
     testWidgets('로그인 없이 시작: 앱 안에서 목록으로 가고 선택을 기억한다', (tester) async {
@@ -107,10 +109,12 @@ void main() {
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
       expect(prefs.getStringList('labeling_guide_seen'), ['item']);
-      // 분류는 "클래스 고르기 → 다음 항목" 두 장
-      await tester.tap(find.byKey(const Key('guide-next')));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 400));
+      // 분류는 "클래스 고르기 → 다음 항목 → 작업 흐름" 세 장
+      for (var i = 0; i < 2; i++) {
+        await tester.tap(find.byKey(const Key('guide-next')));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 400));
+      }
       expect(find.text('Get started'), findsOneWidget);
       await tester.tap(find.byKey(const Key('guide-next')));
       await tester.pump();
@@ -129,7 +133,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('guide-banner')), findsOneWidget);
-      await tester.tap(find.descendant(of: find.byKey(const Key('guide-banner')), matching: find.byIcon(Icons.close_rounded)));
+      await tester.tap(find.descendant(of: find.byKey(const Key('guide-banner')), matching: find.byIcon(LucideIcons.x)));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('guide-banner')), findsNothing);
       expect(prefs.getStringList('labeling_guide_seen'), ['box', 'item']);

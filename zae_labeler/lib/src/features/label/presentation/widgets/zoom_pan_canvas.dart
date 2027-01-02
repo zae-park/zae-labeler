@@ -17,6 +17,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 안쪽 그리기 위젯이 "지금 두 손가락으로 확대 중인지" 알 수 있게 합니다.
 /// 확대 중에는 끌던 상자·점을 버리면 됩니다([isPinching]).
@@ -395,7 +396,7 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          const Icon(Icons.zoom_out_map_rounded, size: 16),
+                          const Icon(LucideIcons.maximize2, size: 16),
                           const SizedBox(width: 6),
                           Text('${(scale * 100).round()}%', style: theme.textTheme.labelMedium),
                         ],
@@ -459,7 +460,7 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            btn(const Key('zoom-out'), Icons.remove_rounded, '−', zoomed ? () => zoomBy(1 / 1.25, center) : null),
+            btn(const Key('zoom-out'), LucideIcons.minus, '−', zoomed ? () => zoomBy(1 / 1.25, center) : null),
             SizedBox(
               width: 46,
               child: Text(
@@ -468,8 +469,8 @@ class ZoomPanCanvasState extends State<ZoomPanCanvas> {
                 style: theme.textTheme.labelMedium?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
               ),
             ),
-            btn(const Key('zoom-in'), Icons.add_rounded, '+', scale < widget.maxScale - 0.01 ? () => zoomBy(1.25, center) : null),
-            if (zoomed) btn(const Key('zoom-reset'), Icons.fit_screen_outlined, l.expandedIconTapHint, reset),
+            btn(const Key('zoom-in'), LucideIcons.plus, '+', scale < widget.maxScale - 0.01 ? () => zoomBy(1.25, center) : null),
+            if (zoomed) btn(const Key('zoom-reset'), LucideIcons.maximize, l.expandedIconTapHint, reset),
           ],
         ),
       ),

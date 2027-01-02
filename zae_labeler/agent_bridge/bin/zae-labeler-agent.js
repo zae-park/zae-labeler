@@ -16,7 +16,7 @@ const http = require('node:http');
 const crypto = require('node:crypto');
 const readline = require('node:readline');
 
-const VERSION = '2.0.0';
+const VERSION = '2.1.0';
 /** 이 브릿지가 할 수 있는 일(탭이 보고 버튼을 보여 줌) */
 const FEATURES = ['relay', 'setup', 'remove'];
 const PORT_FIRST = Number(process.env.ZAE_LABELER_PORT || 47821);
@@ -91,7 +91,8 @@ const TOOLS = [
       'filter: "unlabeled" (default), "all", "labeled_with_problems", "not_reviewed" (labeled, no review mark yet), "approved", ' +
       '"needs_fix" (marked for fixing by a reviewer, with a note), "ai_suggested" (AI labels waiting for review), ' +
       '"corrected" (AI labels a person corrected — compare them with what you would have labeled to avoid repeating mistakes) ' +
-      'or "disputed" (team projects: members labeled the item differently and a reviewer has not settled it). ' +
+      '"disputed" (team projects: members labeled the item differently and a reviewer has not settled it) ' +
+      'or "submitted" (team projects: a member submitted the label for review and no one has approved it yet). ' +
       'class: only items that use this class.',
     inputSchema: {
       type: 'object',
@@ -99,7 +100,7 @@ const TOOLS = [
         project_id: { type: 'string' },
         filter: {
           type: 'string',
-          enum: ['unlabeled', 'all', 'labeled_with_problems', 'not_reviewed', 'approved', 'needs_fix', 'ai_suggested', 'corrected', 'disputed'],
+          enum: ['unlabeled', 'all', 'labeled_with_problems', 'not_reviewed', 'approved', 'needs_fix', 'ai_suggested', 'corrected', 'disputed', 'submitted'],
         },
         class: { type: 'string', description: 'Only items with this class (one of the project classes).' },
         offset: { type: 'integer', minimum: 0 },

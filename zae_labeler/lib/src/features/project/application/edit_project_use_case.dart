@@ -32,13 +32,19 @@ class EditProjectUseCase {
   final ProjectRepository _projects;
   final LabelRepository _labels;
 
+  /// 만드는 중인 새 프로젝트용: 이름·클래스가 비어 있어도 저장합니다(만들기 직전에 전체 검증).
+  final bool draft;
+
   /// {@macro edit_project_use_case}
   ///
   /// - [projectRepository]: 프로젝트 영속화(저장/교체) 책임.
   /// - [labelRepository]: 라벨 정리/일괄 처리 책임.
-  EditProjectUseCase({required ProjectRepository projectRepository, required LabelRepository labelRepository})
+  EditProjectUseCase({required ProjectRepository projectRepository, required LabelRepository labelRepository, this.draft = false})
     : _projects = projectRepository,
       _labels = labelRepository;
+
+  /// 같은 저장소를 쓰는 새 프로젝트(초안)용 편집기.
+  EditProjectUseCase get forDraft => draft ? this : EditProjectUseCase(projectRepository: _projects, labelRepository: _labels, draft: true);
 
   // ---------------------------
   // 공통 유틸
@@ -57,7 +63,7 @@ class EditProjectUseCase {
   /// 3) 저장된 스냅샷을 그대로 반환
   Future<Project> _save(Project p) async {
     // 저장 전 전체 유효성 검증
-    ProjectValidator.validate(p);
+    ProjectValidator.validate(p, draft: draft);
     await _projects.saveProject(p);
     return p;
   }
@@ -71,7 +77,7 @@ class EditProjectUseCase {
   /// - [name]은 공백 불가 및 길이/형식 검증을 수행한다(자세한 규칙은 [ProjectValidator.checkProjectName]).
   /// - 성공 시 변경된 프로젝트 스냅샷을 저장하고 반환한다.
   Future<Project> rename(Project p, String name) async {
-    ProjectValidator.checkProjectName(name);
+    if (!draft || name.trim().isNotEmpty) ProjectValidator.checkProjectName(name);
     final np = _touch(p.copyWith(name: name));
     return _save(np);
   }
@@ -132,7 +138,7 @@ class EditProjectUseCase {
   Future<Project> addClass(Project p, String name) async {
     final set = {...p.classes, name.trim()};
     final classes = set.toList();
-    ProjectValidator.checkClasses(classes);
+    ProjectValidator.checkClasses(classes, allowEmpty: draft);
     final np = _touch(p.copyWith(classes: classes));
     return _save(np);
   }
@@ -147,7 +153,7 @@ class EditProjectUseCase {
       throw RangeError.index(index, p.classes, 'index');
     }
     final classes = [...p.classes]..[index] = newName.trim();
-    ProjectValidator.checkClasses(classes);
+    ProjectValidator.checkClasses(classes, allowEmpty: draft);
     final np = _touch(p.copyWith(classes: classes));
     return _save(np);
   }
@@ -158,7 +164,7 @@ class EditProjectUseCase {
   /// - 분류 라벨은 클래스 이름으로 저장되므로 순서를 바꿔도 라벨은 유지된다.
   Future<Project> setClasses(Project p, List<String> classes) async {
     final list = [for (final c in classes) c.trim()];
-    ProjectValidator.checkClasses(list);
+    ProjectValidator.checkClasses(list, allowEmpty: draft);
     final np = _touch(p.copyWith(classes: list));
     return _save(np);
   }
@@ -184,7 +190,7 @@ class EditProjectUseCase {
       throw RangeError.index(index, p.classes, 'index');
     }
     final classes = [...p.classes]..removeAt(index);
-    ProjectValidator.checkClasses(classes);
+    ProjectValidator.checkClasses(classes, allowEmpty: draft);
     final np = _touch(p.copyWith(classes: classes));
     return _save(np);
   }

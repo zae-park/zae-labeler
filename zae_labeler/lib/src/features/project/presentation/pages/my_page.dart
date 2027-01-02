@@ -9,7 +9,6 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../../../core/models/project/project_model.dart';
 import '../../../../infra/web/storage_estimate.dart';
-import '../../../activity/activity.dart';
 import '../../../auth/auth.dart';
 import '../../../cloud/cloud.dart';
 import '../../../label/label.dart';
@@ -17,6 +16,8 @@ import '../../../settings/settings.dart';
 import '../../application/my_page_providers.dart';
 import '../../application/project_providers.dart';
 import '../widgets/mode_icon.dart';
+
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 void openMyPage(BuildContext context) => Navigator.push(
   context,
@@ -39,7 +40,7 @@ class MyPage extends ConsumerWidget {
           IconButton(
             key: const Key('my-page-settings'),
             tooltip: l.settings_title,
-            icon: const Icon(Icons.settings_outlined),
+            icon: const Icon(LucideIcons.settings),
             onPressed: () => Navigator.push(
               context,
               MaterialPageRoute(
@@ -179,7 +180,7 @@ class _WorkCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _CardTitle(Icons.insights_outlined, l.myPage_work),
+            _CardTitle(LucideIcons.chartColumn, l.myPage_work),
             switch (work) {
               AsyncData(value: final w) when w.isEmpty => Text(l.myPage_noWork, key: const Key('my-page-no-work'), style: theme.textTheme.bodyMedium),
               AsyncData(value: final w) => Column(
@@ -237,7 +238,7 @@ class _DailyBars extends StatelessWidget {
               for (final (i, n) in daily.indexed)
                 Expanded(
                   child: Tooltip(
-                    message: '${MaterialLocalizations.of(context).formatShortMonthDay(today.subtract(Duration(days: 13 - i)))} · $n',
+                    message: '${MaterialLocalizations.of(context).formatShortMonthDay(today.subtract(Duration(days: 13 - i)))}, $n',
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 2),
                       height: n == 0 ? 3 : 6 + 66 * n / top,
@@ -281,7 +282,7 @@ class _ProjectsCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _CardTitle(Icons.folder_outlined, l.myPage_projects(projects.length)),
+            _CardTitle(LucideIcons.folder, l.myPage_projects(projects.length)),
             if (projects.isEmpty)
               Padding(
                 padding: const EdgeInsets.only(bottom: 8),
@@ -304,7 +305,7 @@ class _ProjectRow extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final summary = ref.watch(projectSummaryProvider(project.id)).value;
+    final summary = ref.watch(projectProgressProvider(project.id)).value;
     final meta = ref.watch(sharedMetaProvider(project.id));
     final role = meta?.roleOf(ref.watch(currentUidProvider));
     final muted = theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant);
@@ -324,12 +325,12 @@ class _ProjectRow extends ConsumerWidget {
               if (summary != null) l.myPage_progress(summary.complete, summary.total),
               meta == null ? l.myPage_personal : (role == null ? l.myPage_shared : roleLabel(l, role)),
               if (work > 0) l.myPage_myWork(work),
-            ].join(' · '),
+            ].join(', '),
             style: muted,
           ),
         ],
       ),
-      trailing: const Icon(Icons.chevron_right_rounded),
+      trailing: const Icon(LucideIcons.chevronRight),
       onTap: () async {
         await Navigator.push(
           context,
@@ -363,7 +364,7 @@ class _DeviceCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            _CardTitle(Icons.devices_outlined, l.myPage_device),
+            _CardTitle(LucideIcons.monitorSmartphone, l.myPage_device),
             Text(l.myPage_deviceCounts(projects.length, items), key: const Key('my-page-device-counts'), style: theme.textTheme.bodyMedium),
             if (storage != null) ...[
               const SizedBox(height: 10),
@@ -376,7 +377,7 @@ class _DeviceCard extends ConsumerWidget {
                   alignment: Alignment.centerLeft,
                   child: TextButton.icon(
                     key: const Key('my-page-persist'),
-                    icon: const Icon(Icons.lock_outline_rounded, size: 18),
+                    icon: const Icon(LucideIcons.lock, size: 18),
                     label: Text(l.myPage_persist),
                     onPressed: () async {
                       final ok = await requestPersist();
@@ -396,7 +397,7 @@ class _DeviceCard extends ConsumerWidget {
                 alignment: Alignment.centerLeft,
                 child: OutlinedButton.icon(
                   key: const Key('my-page-clear-device'),
-                  icon: const Icon(Icons.cleaning_services_outlined, size: 18),
+                  icon: const Icon(LucideIcons.eraser, size: 18),
                   label: Text(l.clearDevice_title),
                   onPressed: ref.watch(canClearOnSignOutProvider)
                       ? () async {

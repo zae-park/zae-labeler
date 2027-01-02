@@ -149,6 +149,20 @@ jobs:
         working-directory: ./zae_labeler
         run: flutter create --platforms=windows .
 
+      # 생성된 기본값(zae_labeler·com.example) 대신 보이는 이름만 고칩니다.
+      # CompanyName·ProductName은 AppData 저장 위치를 정하므로 그대로 둡니다(기존 사용자 데이터 보존).
+      - name: Set Windows display name
+        if: runner.os == 'Windows'
+        shell: bash
+        working-directory: ./zae_labeler/windows/runner
+        run: |
+          set -e
+          sed -i 's/window.Create(L"zae_labeler"/window.Create(L"ZAE Labeler"/' main.cpp
+          sed -i 's/VALUE "FileDescription", "zae_labeler"/VALUE "FileDescription", "ZAE Labeler"/' Runner.rc
+          sed -i -E 's/VALUE "LegalCopyright", "[^"]*"/VALUE "LegalCopyright", "Copyright (C) zae-park. MIT License."/' Runner.rc
+          grep -q 'L"ZAE Labeler"' main.cpp
+          grep -q '"FileDescription", "ZAE Labeler"' Runner.rc
+
       - name: Ensure Linux platform project
         if: runner.os == 'Linux'
         working-directory: ./zae_labeler
@@ -172,11 +186,16 @@ jobs:
       - name: Build desktop
         shell: bash
         working-directory: ./zae_labeler
+        # 데스크톱 Google 로그인·Drive 연결용 "데스크톱 앱" OAuth 클라이언트. 저장소 시크릿이 없으면 빈 값이라 그 기능만 숨겨집니다.
+        env:
+          GOOGLE_DESKTOP_CLIENT_ID: ${{ secrets.GOOGLE_DESKTOP_CLIENT_ID }}
+          GOOGLE_DESKTOP_CLIENT_SECRET: ${{ secrets.GOOGLE_DESKTOP_CLIENT_SECRET }}
         run: |
+          DEFINES=(--dart-define=FLAVOR=production --dart-define=GOOGLE_DESKTOP_CLIENT_ID="$GOOGLE_DESKTOP_CLIENT_ID" --dart-define=GOOGLE_DESKTOP_CLIENT_SECRET="$GOOGLE_DESKTOP_CLIENT_SECRET")
           case "$RUNNER_OS" in
-            Windows) flutter build windows --release --dart-define=FLAVOR=production ;;
-            macOS)   flutter build macos   --release --dart-define=FLAVOR=production ;;
-            Linux)   flutter build linux   --release --dart-define=FLAVOR=production ;;
+            Windows) flutter build windows --release "${DEFINES[@]}" ;;
+            macOS)   flutter build macos   --release "${DEFINES[@]}" ;;
+            Linux)   flutter build linux   --release "${DEFINES[@]}" ;;
           esac
 
       - name: Package artifact

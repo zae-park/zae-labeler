@@ -5,6 +5,8 @@ import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 class AgentSectionTitle extends StatelessWidget {
   final String title;
@@ -37,7 +39,7 @@ class AgentCopyBox extends StatelessWidget {
     final theme = Theme.of(context);
     final l = context.l10n;
     return Container(
-      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(color: theme.colorScheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
       padding: const EdgeInsets.fromLTRB(12, 4, 4, 4),
       child: Row(
         children: [
@@ -46,7 +48,7 @@ class AgentCopyBox extends StatelessWidget {
           ),
           IconButton(
             tooltip: l.agent_copy,
-            icon: const Icon(Icons.copy_rounded, size: 18),
+            icon: const Icon(LucideIcons.copy, size: 18),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: text));
               if (context.mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.agent_copied)));
@@ -93,7 +95,7 @@ class AgentNodeNote extends StatelessWidget {
     final theme = Theme.of(context);
     return Row(
       children: [
-        Icon(Icons.info_outline_rounded, size: 16, color: theme.colorScheme.onSurfaceVariant),
+        Icon(LucideIcons.info, size: 16, color: theme.colorScheme.onSurfaceVariant),
         const SizedBox(width: 6),
         Expanded(
           child: Text(context.l10n.agent_nodeHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),

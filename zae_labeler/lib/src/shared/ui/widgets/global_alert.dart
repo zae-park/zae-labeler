@@ -1,6 +1,8 @@
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum AlertType { info, success, error }
 
@@ -78,25 +80,20 @@ class _GlobalAlertWidget extends StatelessWidget {
 
   const _GlobalAlertWidget({required this.message, required this.type, this.onReport});
 
-  Color get backgroundColor {
-    switch (type) {
-      case AlertType.success:
-        return Colors.green.shade600;
-      case AlertType.error:
-        return Colors.red.shade600;
-      case AlertType.info:
-        return Colors.black87;
-    }
-  }
+  Color backgroundColor(BuildContext context) => switch (type) {
+    AlertType.success => context.tones.success,
+    AlertType.error => Theme.of(context).colorScheme.error,
+    AlertType.info => Colors.black87,
+  };
 
   IconData get icon {
     switch (type) {
       case AlertType.success:
-        return Icons.check_circle_rounded;
+        return LucideIcons.circleCheck;
       case AlertType.error:
-        return Icons.error_rounded;
+        return LucideIcons.circleAlert;
       case AlertType.info:
-        return Icons.info_rounded;
+        return LucideIcons.info;
     }
   }
 
@@ -114,7 +111,7 @@ class _GlobalAlertWidget extends StatelessWidget {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
             decoration: BoxDecoration(
-              color: backgroundColor,
+              color: backgroundColor(context),
               borderRadius: BorderRadius.circular(30),
               boxShadow: const [BoxShadow(color: Colors.black26, blurRadius: 8, offset: Offset(0, 4))],
             ),

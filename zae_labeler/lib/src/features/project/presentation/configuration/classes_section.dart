@@ -10,6 +10,9 @@ import '../../../label/label.dart' show segmentationColorFor;
 import '../../domain/class_suggest.dart';
 import '../../application/project_editor_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class ConfigClassesSection extends StatefulWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
@@ -27,6 +30,53 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
   /// 클래스가 많으면 앞의 몇 개만 보이고 '모두 보기'로 펼칩니다(모바일에서 화면을 다 차지하지 않게).
   static const _collapsedCount = 8;
   bool _showAll = false;
+
+  /// 이름 바꾸기 창. 바꾼 뒤 라벨 속 이름도 바뀌었으면 몇 개인지 알려 줍니다.
+  Future<void> _rename(int i) async {
+    final classes = widget.state.project.classes;
+    if (i >= classes.length) return;
+    final name = await showDialog<String>(
+      context: context,
+      builder: (_) => _RenameClassDialog(initial: classes[i], taken: {...classes}..remove(classes[i])),
+    );
+    if (name == null || !mounted) return;
+    final changed = await widget.editor.renameClass(i, name);
+    if (!mounted || changed <= 0) return;
+    ScaffoldMessenger.maybeOf(context)?.showSnackBar(SnackBar(content: Text(context.l10n.class_renamedLabels(changed))));
+  }
+
+  /// 지우기. 이미 라벨이 붙은 클래스면 먼저 묻습니다(라벨은 이름으로 저장되어 갈 곳 없이 남기 때문).
+  Future<void> _remove(int i) async {
+    final classes = widget.state.project.classes;
+    if (i >= classes.length) return;
+    final name = classes[i];
+    final used = await widget.editor.labelsUsingClass(name);
+    if (!mounted) return;
+    if (used > 0) {
+      final l = context.l10n;
+      final choice = await showDialog<String>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(l.class_deleteTitle(name)),
+          content: Text(l.class_deleteInUse(used)),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l.common_cancel)),
+            TextButton(key: const ValueKey('class-rename-instead'), onPressed: () => Navigator.pop(ctx, 'rename'), child: Text(l.class_rename)),
+            FilledButton(
+              key: const ValueKey('class-delete-confirm'),
+              style: FilledButton.styleFrom(backgroundColor: Theme.of(ctx).colorScheme.error),
+              onPressed: () => Navigator.pop(ctx, 'delete'),
+              child: Text(l.projectTile_delete),
+            ),
+          ],
+        ),
+      );
+      if (!mounted) return;
+      if (choice == 'rename') return _rename(i);
+      if (choice != 'delete') return;
+    }
+    await widget.editor.removeClass(i);
+  }
 
   @override
   void dispose() {
@@ -50,14 +100,6 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
     final collapsible = classes.length > _collapsedCount + 2;
     final shown = collapsible && !_showAll ? _collapsedCount : classes.length;
     // 세그멘테이션·바운딩 박스는 클래스마다 색이 있으므로 함께 보여 줍니다.
-    final segmentation = const {
-      LabelingMode.singleClassSegmentation,
-      LabelingMode.multiClassSegmentation,
-      LabelingMode.boundingBox,
-      LabelingMode.polygon,
-      LabelingMode.keypoint,
-      LabelingMode.timeSeriesSpan,
-    }.contains(widget.state.project.mode);
     final keypoint = widget.state.project.mode == LabelingMode.keypoint;
 
     return Column(
@@ -71,7 +113,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
             labelText: keypoint ? l.keypoint_nameLabel : l.configPage_className,
             helperText: keypoint ? l.keypoint_nameHint : l.configPage_classHint,
             helperMaxLines: 2,
-            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(Icons.add_rounded), onPressed: _submit),
+            suffixIcon: IconButton(tooltip: l.add_class, icon: const Icon(LucideIcons.plus), onPressed: _submit),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -82,9 +124,9 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
         if (_suggestable(widget.state.project.mode)) ...[const SizedBox(height: 12), _SuggestionPanel(state: widget.state, editor: widget.editor)],
         const SizedBox(height: 16),
         if (classes.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Text(l.configPage_noClasses, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+          _NoClasses(
+            examples: widget.state.project.mode.defaultClasses,
+            onUse: () => widget.editor.addClasses(widget.state.project.mode.defaultClasses.join('\n')),
           )
         else ...[
           Text(l.configPage_classOrderHint, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
@@ -101,16 +143,31 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
               leading: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ReorderableDragStartListener(index: i, child: const Icon(Icons.drag_indicator_rounded)),
+                  ReorderableDragStartListener(index: i, child: const Icon(LucideIcons.gripVertical)),
                   const SizedBox(width: 8),
-                  _ShortcutBadge(index: i, color: segmentation ? segmentationColorFor(i) : null),
+                  // 라벨링 화면과 같은 색(분류 버튼의 점, 그리기 색)
+                  _ShortcutBadge(index: i, color: segmentationColorFor(i)),
                 ],
               ),
               title: Text(classes[i]),
-              trailing: IconButton(
-                tooltip: l.projectTile_delete,
-                icon: Icon(Icons.close_rounded, color: theme.colorScheme.error),
-                onPressed: () => widget.editor.removeClass(i),
+              // 이름을 누르면 바꾸기(이미 붙은 라벨 속 이름도 같이)
+              onTap: () => _rename(i),
+              trailing: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    key: ValueKey('class-rename-$i'),
+                    tooltip: l.class_rename,
+                    icon: const Icon(LucideIcons.pencil, size: 18),
+                    onPressed: () => _rename(i),
+                  ),
+                  IconButton(
+                    key: ValueKey('class-delete-$i'),
+                    tooltip: l.projectTile_delete,
+                    icon: Icon(LucideIcons.trash2, size: 18, color: theme.colorScheme.error),
+                    onPressed: () => _remove(i),
+                  ),
+                ],
               ),
             ),
           ),
@@ -120,7 +177,7 @@ class _ClassesSectionState extends State<ConfigClassesSection> {
               child: TextButton.icon(
                 key: const ValueKey('classes-toggle'),
                 onPressed: () => setState(() => _showAll = !_showAll),
-                icon: Icon(_showAll ? Icons.expand_less_rounded : Icons.expand_more_rounded),
+                icon: Icon(_showAll ? LucideIcons.chevronUp : LucideIcons.chevronDown),
                 label: Text(_showAll ? l.common_collapse : l.common_showAllCount(classes.length)),
               ),
             ),
@@ -174,7 +231,7 @@ class _TagsEditorState extends State<_TagsEditor> {
           controller: _controller,
           decoration: InputDecoration(
             labelText: l.tags_inputHint,
-            suffixIcon: IconButton(tooltip: l.tags_inputHint, icon: const Icon(Icons.add_rounded), onPressed: _submit),
+            suffixIcon: IconButton(tooltip: l.tags_inputHint, icon: const Icon(LucideIcons.plus), onPressed: _submit),
           ),
           onSubmitted: (_) => _submit(),
         ),
@@ -226,7 +283,7 @@ class _SuggestionPanel extends StatelessWidget {
       if (infos.isNotEmpty) return const SizedBox.shrink();
       return Row(
         children: [
-          Icon(Icons.tips_and_updates_outlined, size: 18, color: scheme.onSurfaceVariant),
+          Icon(LucideIcons.lightbulb, size: 18, color: scheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Expanded(
             child: Text(l.classSuggest_addDataFirst, style: theme.textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
@@ -242,13 +299,13 @@ class _SuggestionPanel extends StatelessWidget {
     return Container(
       key: const ValueKey('class-suggestions'),
       padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(color: scheme.primaryContainer.withValues(alpha: 0.35), borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Icon(Icons.auto_awesome_rounded, size: 18, color: scheme.primary),
+              Icon(LucideIcons.sparkles, size: 18, color: scheme.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -273,7 +330,7 @@ class _SuggestionPanel extends StatelessWidget {
                 FilterChip(
                   key: ValueKey('class-suggest-${s.name}'),
                   selected: have.contains(s.name.toLowerCase()),
-                  label: Text('${s.name} · ${s.count}'),
+                  label: Text('${s.name}, ${s.count}'),
                   onSelected: have.contains(s.name.toLowerCase()) || state.isBusy ? null : (_) => editor.addClasses(s.name),
                 ),
             ],
@@ -306,6 +363,91 @@ class _ShortcutBadge extends StatelessWidget {
         index < 9 ? '${index + 1}' : '',
         style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: color != null ? Colors.white : scheme.onSurfaceVariant),
       ),
+    );
+  }
+}
+
+/// 클래스가 없을 때: 이 라벨링 종류의 예시를 흐리게 보여 주고, 원하면 한 번에 채웁니다.
+class _NoClasses extends StatelessWidget {
+  final List<String> examples;
+  final VoidCallback onUse;
+  const _NoClasses({required this.examples, required this.onUse});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final theme = Theme.of(context);
+    return Container(
+      key: const Key('no-classes'),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        border: Border.all(color: theme.colorScheme.outlineVariant),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+      ),
+      child: Column(
+        children: [
+          Text(l.configPage_noClasses, textAlign: TextAlign.center, style: theme.textTheme.bodyMedium),
+          if (examples.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(
+              l.configPage_classExamples(examples.join(', ')),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 4),
+            TextButton(key: const Key('use-example-classes'), onPressed: onUse, child: Text(l.configPage_useExamples)),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// 클래스 이름 바꾸기 창: 빈 이름과 이미 있는 이름은 막습니다.
+class _RenameClassDialog extends StatefulWidget {
+  final String initial;
+  final Set<String> taken;
+  const _RenameClassDialog({required this.initial, required this.taken});
+
+  @override
+  State<_RenameClassDialog> createState() => _RenameClassDialogState();
+}
+
+class _RenameClassDialogState extends State<_RenameClassDialog> {
+  late final _c = TextEditingController(text: widget.initial)..selection = TextSelection(baseOffset: 0, extentOffset: widget.initial.length);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  bool get _valid {
+    final v = _c.text.trim();
+    return v.isNotEmpty && !widget.taken.contains(v);
+  }
+
+  void _submit() {
+    if (_valid) Navigator.pop(context, _c.text.trim());
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return AlertDialog(
+      title: Text(l.class_rename),
+      content: TextField(
+        key: const ValueKey('class-rename-field'),
+        controller: _c,
+        autofocus: true,
+        maxLength: 64,
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (_) => _submit(),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.common_cancel)),
+        FilledButton(key: const ValueKey('class-rename-save'), onPressed: _valid ? _submit : null, child: Text(l.common_save)),
+      ],
     );
   }
 }

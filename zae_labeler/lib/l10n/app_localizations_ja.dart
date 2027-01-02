@@ -65,9 +65,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get projectList_empty => 'プロジェクトがありません。プロジェクトを作成してください。';
 
   @override
-  String get appbar_onboarding => 'はじめにをもう一度';
-
-  @override
   String get appbar_refresh => '更新';
 
   @override
@@ -122,10 +119,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get configPage_confirm => '確認';
 
   @override
-  String get progressBar_complete => '完了';
+  String get progressBar_complete => 'ラベルあり';
 
   @override
-  String get progressBar_incomplete => '未完了';
+  String get progressBar_incomplete => '未入力';
 
   @override
   String get progressBar_warning => '警告';
@@ -136,7 +133,7 @@ class AppLocalizationsJa extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return '完了: $complete  |  警告: $warning  |  未完了: $incomplete';
+    return 'ラベルあり: $complete  |  警告: $warning  |  未入力: $incomplete';
   }
 
   @override
@@ -197,19 +194,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get theme_dark => 'ダーク';
 
   @override
-  String get mode_singleClassification => '分類（1つ選択）';
+  String get mode_singleClassification => '項目ごとに分類（1つ選択）';
 
   @override
-  String get mode_multiClassification => '分類（複数選択）';
+  String get mode_multiClassification => '項目ごとに分類（複数選択）';
 
   @override
-  String get mode_crossClassification => 'ペア分類';
+  String get mode_crossClassification => 'ペアを比較';
 
   @override
-  String get mode_singleClassSegmentation => 'セグメンテーション（2値）';
+  String get mode_singleClassSegmentation => '領域を塗る（2値）';
 
   @override
-  String get mode_multiClassSegmentation => 'セグメンテーション（複数クラス）';
+  String get mode_multiClassSegmentation => '領域を塗る（複数クラス）';
 
   @override
   String projectList_loadFailed(String error) {
@@ -271,7 +268,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return '$position件目 · $name';
+    return '$position件目、$name';
   }
 
   @override
@@ -302,15 +299,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get notFound_goHome => '今すぐホームへ';
 
   @override
-  String get onboarding_welcome => 'ZAE Labelerへようこそ！';
-
-  @override
-  String get onboarding_project => 'プロジェクトを作成するか、読み込みましょう。';
-
-  @override
-  String get onboarding_label => 'データを追加してラベリングを始めましょう。';
-
-  @override
   String get common_close => '閉じる';
 
   @override
@@ -320,7 +308,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labeling_autoAdvance => 'ラベル付け後に次へ移動';
 
   @override
-  String get labeling_nextIncomplete => '次の未完了';
+  String get labeling_nextIncomplete => '次の未ラベル';
 
   @override
   String get labeling_allComplete => 'すべての項目にラベルが付きました。';
@@ -350,7 +338,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortcut_firstLast => '最初 / 最後の項目';
 
   @override
-  String get shortcut_nextIncomplete => '次の未完了項目';
+  String get shortcut_nextIncomplete => 'ラベルのない次の項目';
 
   @override
   String get shortcut_selectClass => 'クラス 1〜9 を選択';
@@ -447,7 +435,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      'プロジェクトを作成してラベリングを始めるか、プロジェクトファイルを読み込みましょう。';
+      'プロジェクトは、ラベルを付けたい画像やテキストと、付ける名前をまとめたものです。初めてならサンプルから試してください。';
 
   @override
   String projectTile_dataCount(int count) {
@@ -463,14 +451,17 @@ class AppLocalizationsJa extends AppLocalizations {
   String get projectTile_more => 'その他の操作';
 
   @override
-  String get projectTile_exportHint => 'COCO・YOLOなどの学習用形式';
+  String get projectTile_files => '書き出し、バックアップ';
+
+  @override
+  String get projectTile_exportHint => 'COCO、YOLOなどの学習用形式';
 
   @override
   String get projectTile_downloadHint => '設定とラベルを1つのファイルに（別の端末で読み込み用）';
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total 完了';
+    return 'ラベル $complete / $total';
   }
 
   @override
@@ -481,7 +472,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      'ログインすると、プロジェクトとラベルを端末間で同期できます。データファイルは各端末に残ります。';
+      'ログインすると、プロジェクトとラベルを別の端末でも続けて作業できます。\nデータファイルは端末ごとに保存されます。';
 
   @override
   String get account_signIn => 'ログイン';
@@ -535,10 +526,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get configPage_create => 'プロジェクトを作成';
 
   @override
-  String get configPage_classHint => 'クラス名を入力してEnter。カンマ区切りで貼り付けると一度に追加できます。';
+  String get configPage_classHint =>
+      'クラスは項目に付ける名前です（例：猫、犬）。入力してEnterを押すか、カンマ区切りでまとめて貼り付けます。';
 
   @override
-  String get configPage_classOrderHint => 'ドラッグで並べ替え。先頭の9個に1〜9のショートカットが付きます。';
+  String get configPage_classOrderHint =>
+      '名前をタップで変更、ドラッグで並べ替え。先頭の9個に1〜9のショートカットが付きます。';
 
   @override
   String get configPage_noClasses => 'クラスがまだありません。';
@@ -600,7 +593,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_continueGuest => 'ログインせずに続ける';
 
   @override
-  String get splash_guestInfo => 'ログインしない場合、プロジェクトとラベルはこのブラウザにのみ保存されます。';
+  String get splash_guestInfo => 'ログインしない場合、プロジェクトとラベルはこのブラウザだけに保存されます。';
 
   @override
   String splash_conflict(String email) {
@@ -664,7 +657,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fmt_csv => 'CSV';
 
   @override
-  String get fmt_csv_desc => '1項目につき1行（図形モードでは箱・ポリゴン・物体ごと）。Excelで開けます。';
+  String get fmt_csv_desc => '1項目につき1行（図形モードでは箱、ポリゴン、物体ごと）。Excelで開けます。';
 
   @override
   String get fmt_jsonl => 'JSON Lines';
@@ -688,7 +681,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fmt_pairCsv => 'ペアCSV';
 
   @override
-  String get fmt_pairCsv_desc => '1行に基準・比較ファイルと関係。';
+  String get fmt_pairCsv_desc => '1行に基準、比較ファイルと関係。';
 
   @override
   String get fmt_maskPng => 'マスクPNG';
@@ -838,7 +831,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get folder_unknown => 'リンクしたフォルダ';
 
   @override
-  String get mode_boundingBox => 'バウンディングボックス';
+  String get mode_boundingBox => 'ボックス';
 
   @override
   String get mode_desc_boundingBox => '物体を箱で囲み、それぞれにクラスを付けます。';
@@ -854,8 +847,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bbox_boxes => 'ボックス';
 
   @override
-  String get bbox_hint =>
-      'ドラッグで描く · タップで選択（重なりはもう一度タップ） · ハンドルや辺をドラッグでサイズ変更、内側で移動';
+  String get bbox_hint => 'ドラッグで描く、タップで選択（重なりはもう一度タップ）、ハンドルや辺をドラッグでサイズ変更、内側で移動';
 
   @override
   String get bbox_noBoxes => 'ボックスがまだありません。画像上をドラッグして描いてください。';
@@ -876,7 +868,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortcut_boxClass => 'クラスを指定（選択中のボックスも変更）';
 
   @override
-  String get review_title => 'レビュー・統計';
+  String get review_title => 'レビューと統計';
 
   @override
   String get review_needsFix => '要修正';
@@ -888,13 +880,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_noteHint => '何を直す必要がありますか？（任意）';
 
   @override
-  String get review_approved => '確認済み';
+  String get review_approved => '承認済み';
 
   @override
-  String get review_approve => '確認';
+  String get review_approve => '承認';
 
   @override
-  String get review_markNeedsFix => '要修正…';
+  String get review_markNeedsFix => '要修正';
 
   @override
   String get review_clear => 'マークを外す';
@@ -960,11 +952,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_noMatch => '条件に合う項目がありません。';
 
   @override
-  String get review_approveShown => '表示中をすべて確認';
+  String get review_approveShown => '表示中をすべて承認';
 
   @override
   String review_approveShownConfirm(Object count) {
-    return 'この一覧のラベル付き$count件を確認済みにしますか？';
+    return 'この一覧のラベル付き$count件を承認済みにしますか？';
   }
 
   @override
@@ -988,16 +980,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_clearFilters => '絞り込みを解除';
 
   @override
-  String get status_complete => '完了';
+  String get status_complete => 'ラベルあり';
 
   @override
   String get status_warning => '警告';
 
   @override
-  String get status_incomplete => '未完了';
+  String get status_incomplete => '未入力';
 
   @override
-  String get shortcut_reviewApprove => '確認済みにする（もう一度押すと解除）';
+  String get shortcut_reviewApprove => '承認済みにする（もう一度押すと解除）';
 
   @override
   String get shortcut_reviewNeedsFix => '要修正にする（もう一度押すと解除）';
@@ -1006,15 +998,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_class => 'クラス';
 
   @override
-  String get export_approvedOnly => '確認済みの項目のみ';
+  String get export_approvedOnly => '承認済みの項目のみ';
 
   @override
   String export_approvedOnlyHint(int count) {
-    return 'レビューで確認済みの項目 $count件';
+    return 'レビューで承認済みの項目 $count件';
   }
 
   @override
-  String get review_aiSuggested => 'AI提案';
+  String get review_aiSuggested => 'AI下書き';
 
   @override
   String get agent_title => 'AIエージェントを接続';
@@ -1098,7 +1090,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      'エージェントが保存したラベルは、レビュー画面で「AI提案」と表示されるので確認してください。';
+      'エージェントが保存したラベルは、レビュー画面で「AI下書き」と表示されるので確認してください。';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1164,7 +1156,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      '読み込んだラベルは「AI提案」としてレビュー対象になります。確認済みのラベルが置き換わることはありません。';
+      '読み込んだラベルは「AI下書き」としてレビュー対象になります。承認済みのラベルが置き換わることはありません。';
 
   @override
   String predict_unmatched(int count) {
@@ -1189,7 +1181,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return '$count件のラベルをAI提案として読み込みました';
+    return '$count件のラベルをAI下書きとして読み込みました';
   }
 
   @override
@@ -1221,12 +1213,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return '未ラベルの項目（$count件）';
+    return '未入力の項目（$count件）';
   }
 
   @override
   String ai_scopeAll(int count) {
-    return '未確認のすべての項目（$count件）— ラベルを置き換えます';
+    return '人のラベルも含め、承認されていないすべての項目 ($count 件)';
   }
 
   @override
@@ -1243,7 +1235,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$total件中$done件 · $saved件保存';
+    return '$total件中$done件、$saved件保存';
   }
 
   @override
@@ -1258,7 +1250,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return '$count件のラベルをAI提案として保存しました。このページで確認してください。';
+    return '$count件のラベルをAI下書きとして保存しました。このページで確認してください。';
   }
 
   @override
@@ -1298,7 +1290,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'クリックで点を追加 · 最初の点をクリックかEnterで閉じる · 図形をクリックで選択 · 点をドラッグで移動';
+      'クリックで点を追加、最初の点をクリックかEnterで閉じる、図形をクリックで選択、点をドラッグで移動';
 
   @override
   String get polygon_noPolygons => 'ポリゴンがまだありません。画像をクリックして始めてください。';
@@ -1327,7 +1319,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shortcut_polygonEsc => '描いている図形をキャンセル、または選択解除';
 
   @override
-  String get keypoint_hint => '点の名前を選んで画像をクリック · 次の未配置の点が自動で選ばれます · 点をドラッグで移動';
+  String get keypoint_hint => '点の名前を選んで画像をクリック、次の未配置の点が自動で選ばれます、点をドラッグで移動';
 
   @override
   String keypoint_object(int n) {
@@ -1393,7 +1385,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get fileType_text => 'テキスト';
 
   @override
-  String get mode_textSpan => 'テキスト範囲（NER）';
+  String get mode_textSpan => 'テキスト範囲';
 
   @override
   String get mode_desc_textSpan =>
@@ -1441,10 +1433,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'ホイール: 拡大縮小 · Shift+ホイール: ブラシサイズ · ホイールドラッグ: 移動 · 右クリックまたはホイールクリック: クイックメニュー';
+      'ホイール: 拡大縮小、Shift+ホイール: ブラシサイズ、ホイールドラッグ: 移動、右クリックまたはホイールクリック: クイックメニュー';
 
   @override
-  String get segmentation_inputHintTouch => '長押し: クイックメニュー · 2本指: 拡大と移動';
+  String get segmentation_inputHintTouch => '長押し: クイックメニュー、2本指: 拡大と移動';
 
   @override
   String get key_wheel => 'ホイール';
@@ -1546,7 +1538,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String activity_reviewApproved(String name) {
-    return '$name を確認済みにしました';
+    return '$name を承認済みにしました';
   }
 
   @override
@@ -1556,7 +1548,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return '$name をAI提案にしました';
+    return '$name をAI下書きにしました';
   }
 
   @override
@@ -1604,7 +1596,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return '最終作業 $when · $who';
+    return '最終作業 $when、$who';
   }
 
   @override
@@ -1612,10 +1604,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      '右クリック / ホイールクリック: クイックメニュー · ホイール: 拡大縮小 · ホイールドラッグ: 移動';
+      '右クリック / ホイールクリック: クイックメニュー、ホイール: 拡大縮小、ホイールドラッグ: 移動';
 
   @override
-  String get canvas_inputHintTouch => '長押し: クイックメニュー · 2本指: 拡大 / 移動';
+  String get canvas_inputHintTouch => '長押し: クイックメニュー、2本指: 拡大 / 移動';
 
   @override
   String get canvas_removeLastPoint => '最後の点を削除';
@@ -1624,10 +1616,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get canvas_objects => '一覧';
 
   @override
-  String get classify_swipeHint => '左右にスワイプで項目を移動 · ピンチで拡大';
+  String get classify_swipeHint => '左右にスワイプで項目を移動、ピンチで拡大';
 
   @override
-  String get classify_wheelHint => 'ホイール: 拡大縮小 · ←/→: 前 / 次';
+  String get classify_wheelHint => 'ホイール: 拡大縮小、←/→: 前 / 次';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1639,10 +1631,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '語を選んでクラスをタップします（選択メニューからも可）。ハイライトされた範囲をタップで選択します。';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K: 移動 · Enter: 開く · A: 確認 · F: 要修正';
+  String get review_keyboardHint => '↑↓ / J K: 移動、Enter: 開く、A: 承認、F: 要修正';
 
   @override
-  String get review_swipeHint => '右にスワイプで確認、左で要修正';
+  String get review_swipeHint => '右にスワイプで承認、左で要修正';
 
   @override
   String get configPage_changeMode => '別の種類にする';
@@ -1668,7 +1660,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get agent_heroConnectedDesc =>
-      'エージェントにラベリングを頼むと、結果がレビューにAI提案として表示されます。';
+      'エージェントにラベリングを頼むと、結果がレビューにAI下書きとして表示されます。';
 
   @override
   String get agent_turnOn => 'オンにする';
@@ -1699,7 +1691,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agent_noNodeNeeded => '他にインストールは不要です。';
 
   @override
-  String get projectList_searchHint => '名前・ファイル・クラス・作業者・メモで検索';
+  String get projectList_searchHint => '名前、ファイル、クラス、作業者、メモ';
 
   @override
   String projectList_matchClass(String names) {
@@ -1832,7 +1824,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get collab_copy => 'コピー';
 
   @override
-  String get collab_linkValid => '7日間有効 · リンクを持つ人は誰でも参加できるので、必要な人にだけ送ってください。';
+  String get collab_linkValid => '7日間有効、リンクを持つ人は誰でも参加できるので、必要な人にだけ送ってください。';
 
   @override
   String get collab_revokeLinks => 'すべての招待リンクを無効にする';
@@ -2161,7 +2153,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · その他';
+  String get bucket_kindNas => 'NAS、その他';
 
   @override
   String get bucket_inputLabel => 'バケットのアドレスまたはファイルURL';
@@ -2279,7 +2271,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '$count件のファイルを読み込めます · 非対応の$skipped件はスキップ';
+    return '$count件のファイルを読み込めます、非対応の$skipped件はスキップ';
   }
 
   @override
@@ -2617,7 +2609,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get admin_linkApis => '有効な API（Google Cloud）';
 
   @override
-  String get admin_linkOauth => 'OAuth クライアント · API キー';
+  String get admin_linkOauth => 'OAuth クライアント、API キー';
 
   @override
   String get admin_linkUsage => '使用量と請求';
@@ -2728,7 +2720,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get taxo_fixed => 'ラベルごとにクラス1つ。';
 
   @override
-  String get mode_timeSeriesSpan => '時系列の範囲';
+  String get mode_timeSeriesSpan => '時間範囲';
 
   @override
   String get mode_desc_timeSeriesSpan =>
@@ -2781,10 +2773,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'ホイール: 拡大・縮小 · Shift+ホイール、横スクロール、ホイールドラッグ: 移動 · トラックパッドはピンチ';
+      'ホイール: 拡大、縮小、Shift+ホイール、横スクロール、ホイールドラッグ: 移動、トラックパッドはピンチ';
 
   @override
-  String get timeSpan_zoomHintTouch => '2本指: 拡大・移動';
+  String get timeSpan_zoomHintTouch => '2本指: 拡大、移動';
 
   @override
   String get timeSpan_overview => '系列全体 — ドラッグで表示位置を移動';
@@ -2818,7 +2810,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '相違 $count件 · 平均一致度 $percent';
+    return '相違 $count件、平均一致度 $percent';
   }
 
   @override
@@ -2828,10 +2820,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quality_labels => 'ラベル';
 
   @override
-  String get quality_approval => '確認済み';
+  String get quality_approval => '承認済み';
 
   @override
-  String get quality_approvalHint => 'このメンバーのレビュー済みラベルのうち確認済みになった割合';
+  String get quality_approvalHint => 'このメンバーのレビュー済みラベルのうち承認済みになった割合';
 
   @override
   String get quality_needsFix => '要修正';
@@ -2870,7 +2862,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return '$names が違うラベルを付けました · レビュー待ち';
+    return '$names が違うラベルを付けました、レビュー待ち';
   }
 
   @override
@@ -2972,12 +2964,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return '二重ラベリングが $names と異なります · レビュー待ち';
+    return '二重ラベリングが $names と異なります、レビュー待ち';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'ブラインド二重ラベリング: $count件 · 一致度 $percent · κ $kappa';
+    return 'ブラインド二重ラベリング: $count件、一致度 $percent、κ $kappa';
   }
 
   @override
@@ -3006,7 +2998,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quality_assigned => '割り当て';
 
   @override
-  String get quality_assignedHint => '項目割り当てでの完了 / 割り当て件数';
+  String get quality_assignedHint => '項目割り当てでのラベル済み / 割り当て件数';
 
   @override
   String get agent_setupTitle => 'すべてのアプリに一度に';
@@ -3020,13 +3012,13 @@ class AppLocalizationsJa extends AppLocalizations {
       '終わったらエージェントアプリを終了して開き直してください。Webページはパソコンのアプリを調べられないため、このコマンド1つで調べます。';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · その他のアプリ（ターミナル）';
+  String get agent_manualTitle => 'Claude Code、Codex、その他のアプリ（ターミナル）';
 
   @override
   String get agent_claudeDesktopPart => 'Claude デスクトップアプリ';
 
   @override
-  String get agent_claudeCodePart => 'Claude Code（ターミナル · デスクトップアプリの Code タブ）';
+  String get agent_claudeCodePart => 'Claude Code（ターミナル、デスクトップアプリの Code タブ）';
 
   @override
   String get agent_copilotDesc =>
@@ -3195,10 +3187,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get agent_stepPermissionAsk => 'ブラウザに聞かれたら「許可」を押してください';
 
   @override
-  String get splash_featClassify => '画像に分類を付ける';
+  String get splash_featClassify => '項目の分類';
 
   @override
-  String get splash_featBox => '物体を箱で囲む';
+  String get splash_featBox => 'ボックスを描く';
 
   @override
   String get splash_featSeg => '領域を塗る';
@@ -3210,16 +3202,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_or => 'または';
 
   @override
-  String get splash_subline => '画像、時系列、JSON — データは端末の中にとどまります。';
+  String get splash_subline => 'データはサーバーにアップロードされず、端末の中だけに保存されます。';
 
   @override
-  String get splash_featPolygon => '形を囲む';
+  String get splash_featPolygon => 'ポリゴンで囲む';
 
   @override
-  String get splash_featKeypoint => '点を打つ（ランドマーク）';
+  String get splash_featKeypoint => 'キーポイントを打つ';
 
   @override
-  String get splash_featTimeseries => 'グラフで範囲を指定';
+  String get splash_featTimeseries => 'テキスト、時間範囲';
 
   @override
   String get splash_featCollab => 'みんなでラベリング';
@@ -3228,7 +3220,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get splash_featReview => 'レビューと比較';
 
   @override
-  String get splash_featExport => 'COCO/YOLO 形式に対応';
+  String get splash_featExport => 'COCO、YOLO で書き出し';
 
   @override
   String get common_clear => 'クリア';
@@ -3241,7 +3233,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return '完了（$percent%）';
+    return 'ラベル済み ($percent%)';
   }
 
   @override
@@ -3291,7 +3283,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return '$agent による下書き';
+    return '$agent による提案';
   }
 
   @override
@@ -3308,11 +3300,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% がそのまま採用（確定 $count件）';
+    return '$percent% がそのまま採用（承認 $count件）';
   }
 
   @override
-  String get review_aiNoneConfirmed => 'まだ確定したものはありません';
+  String get review_aiNoneConfirmed => 'まだ承認したものはありません';
 
   @override
   String get review_aiAsIs => 'そのまま採用';
@@ -3436,7 +3428,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'この端末 $here · ドライブ $drive · 合計 $total';
+    return 'この端末 $here、ドライブ $drive、合計 $total';
   }
 
   @override
@@ -3526,7 +3518,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      '完成したラベルとして保存します（AI提案の印なし）。確認済みのラベルは変わりません。';
+      '通常のラベルとして保存します（AI下書きの印なし）。承認済みのラベルは変わりません。';
 
   @override
   String get export_preview => 'プレビュー';
@@ -3614,22 +3606,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_box1_t => 'ドラッグで描く';
 
   @override
-  String get guide_box1_b =>
-      'クラスを選び、物体の角から反対側の角までドラッグします。別のボックスの内側から始めても新しいボックスが描けます。';
+  String get guide_box1_b => 'クラスを選び、物体の角から反対の角までドラッグします。';
 
   @override
   String get guide_box2_t => 'クラスはすぐに直せます';
 
   @override
-  String get guide_box2_b =>
-      '描いたばかりのボックスのタグをタップすると、そのボックスだけ変わります。クラスのチップは常に次の新しいボックスのクラスを決めます。';
+  String get guide_box2_b => 'クラスを間違えたら、そのボックスのタグをタップして選び直します。';
 
   @override
   String get guide_box3_t => 'タップで選択して調整';
 
   @override
-  String get guide_box3_b =>
-      'ボックスをタップするとハンドルが出ます。ハンドルや辺をドラッグでサイズ変更、内側をドラッグで移動。このときチップはこのボックスのクラスを変えます。';
+  String get guide_box3_b => 'ボックスをタップするとハンドルが出ます。ドラッグで大きさや位置を変え、チップでクラスを変えます。';
 
   @override
   String get guide_box4_t => '重なったボックスの選び方';
@@ -3649,7 +3638,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_zoom_bTouch =>
-      '2本指でピンチして拡大・移動します。描いたりサイズを変えたりする間は、ルーペが指の下を見せます。長押しでクイックメニュー。';
+      '2本指でピンチして拡大、移動します。描いたりサイズを変えたりする間は、ルーペが指の下を見せます。長押しでクイックメニュー。';
 
   @override
   String get guide_zoom_bDesktop =>
@@ -3664,7 +3653,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      '← → で移動、N で次の未完了の項目へ。? ですべてのショートカットを表示。すべて自動で保存されます。';
+      '← → で移動、N でラベルのない次の項目へ。? ですべてのショートカットを表示。すべて自動で保存されます。';
 
   @override
   String get guide_poly1_t => '点をクリックして囲む';
@@ -3746,8 +3735,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_pc1_t => '名前とラベリングの種類';
 
   @override
-  String get guide_pc1_b =>
-      'プロジェクト名を付け、作業（分類・ボックス・輪郭・点・領域塗り・範囲など）を選びます。種類に合うデータ形式だけ受け付けます。';
+  String get guide_pc1_b => '名前を付けて作業の種類を選びます。種類に合うデータだけ受け付けます。';
 
   @override
   String get guide_pc2_t => 'データを入れる';
@@ -3758,43 +3746,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_pc2_bDesktop =>
-      'ファイル・フォルダ・ZIPをウィンドウにドラッグするか、ボタンを使います。Webアドレスの一覧を貼り付けることもできます。データはこの端末に保存されます。';
+      'ファイル、フォルダ、ZIPをウィンドウにドラッグするか、ボタンを使います。Webアドレスの一覧を貼り付けることもできます。データはこの端末に保存されます。';
 
   @override
-  String get guide_pc3_t => 'クラスを決める';
+  String get guide_pc3_t => 'クラス（名前）を決める';
 
   @override
   String get guide_pc3_b =>
-      '先にデータを入れると、フォルダ名やファイル名から候補が出ます。タップで追加、ドラッグで並べ替え。先頭の9個に1〜9のショートカットが付きます。';
+      'ファイル名から見つけた候補をタップして追加し、ドラッグで並べ替えます。最初の9個は1〜9キーで選べます。';
 
   @override
   String get guide_pc4_t => 'ラベリング開始';
 
   @override
-  String get guide_pc4_b =>
-      'プロジェクトカードの「ラベリング」をタップして始めます。他のツールで作ったラベルは、レビュー画面で読み込んで下書きとして使えます。';
+  String get guide_pc4_b => 'プロジェクトカードの「ラベリング」をタップして始めます。保存は自動です。';
 
   @override
   String get guide_rv1_t => 'ひと目で把握';
 
   @override
-  String get guide_rv1_b => '完了・警告・未完了とクラスの分布を見て、状態・レビュー・クラスの絞り込みで一覧を絞ります。';
+  String get guide_rv1_b => '概要でどれだけラベルが付いたかを見ます。絞り込みで必要な項目だけ表示します。';
 
   @override
-  String get guide_rv2_t => '確認 / 要修正の印';
+  String get guide_rv2_t => '承認 / 要修正の印';
 
   @override
-  String get guide_rv2_bTouch => '項目を右にスワイプで確認、左で要修正にします。要修正にはメモを残せます。';
+  String get guide_rv2_bTouch => '項目を右にスワイプで承認、左で要修正にします。要修正にはメモを残せます。';
 
   @override
-  String get guide_rv2_bDesktop => '↑↓ で移動し、A で確認、F で要修正。Enter で項目を開いてすぐに直せます。';
+  String get guide_rv2_bDesktop => '↑↓ で移動し、A で承認、F で要修正。Enter で項目を開いてすぐに直せます。';
 
   @override
-  String get guide_rv3_t => '読み込んだラベルとAI下書き';
+  String get guide_rv3_t => 'AI下書き';
 
   @override
   String get guide_rv3_b =>
-      '他のツール（COCO、YOLO など）のラベルやAI下書きは「AI提案」と表示されます。ラベリング画面で確定するか直してください。';
+      'AIが付けたラベルや他のツールから読み込んだラベルは「AI下書き」と表示されます。一つずつ開いて、合っていれば承認、違えば直します。';
 
   @override
   String get guide_rv4_t => '書き出し';
@@ -3806,15 +3793,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_cb1_t => '招待リンクを送る';
 
   @override
-  String get guide_cb1_b =>
-      '共同作業を始めて権限を選び、招待リンクを作ります。リンクは7日間有効で、ログインして開いた人が参加します。';
+  String get guide_cb1_b => '権限を選んで招待リンクを作ります。リンクは7日間使えます。';
 
   @override
   String get guide_cb2_t => '権限';
 
   @override
   String get guide_cb2_b =>
-      '編集はラベリング、レビューはラベリングと意見の相違の決定、閲覧は見るだけです。メンバー一覧でいつでも変えられます。';
+      '編集：ラベル付けできます。レビュー：意見の相違も決めます。閲覧：見るだけです。メンバー一覧でいつでも変えられます。';
 
   @override
   String get guide_cb3_t => 'データを共有';
@@ -3842,7 +3828,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get askAi_privacy =>
-      'プロジェクト名・クラス・件数・ファイル名・ラベルがこの端末から Anthropic に送られます。データファイルは送りません。料金はキーのアカウントに請求されます。';
+      'プロジェクト名、クラス、件数、ファイル名、ラベルがこの端末から Anthropic に送られます。データファイルは送りません。料金はキーのアカウントに請求されます。';
 
   @override
   String get askAi_hint => '質問を入力';
@@ -3985,7 +3971,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return '直近 30 日: ラベル $labels · レビュー $reviews · AI・エージェント $ai';
+    return '直近 30 日: ラベル $labels、レビュー $reviews、AI、エージェント $ai';
   }
 
   @override
@@ -4012,7 +3998,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total 完了';
+    return 'ラベル $done/$total';
   }
 
   @override
@@ -4031,7 +4017,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return 'プロジェクト $projects 件 · 項目 $items 件';
+    return 'プロジェクト $projects 件、項目 $items 件';
   }
 
   @override
@@ -4048,7 +4034,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get myPage_deviceHint =>
-      'データファイル(画像・テキストなど)は、Google Drive に保管しない限りこの端末にだけあります。';
+      'データファイル(画像、テキストなど)は、Google Drive に保管しない限りこの端末にだけあります。';
 
   @override
   String get myPage_persist => 'ブラウザーに保持を依頼';
@@ -4062,7 +4048,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get clearDevice_confirm =>
-      'まず変更をすべてアップロードしてから、この端末のプロジェクト・ラベル・データファイルを削除し、プロジェクトとラベルをクラウドから取り直します。Google Drive に保管していないデータファイルは選び直す必要があります。';
+      'まず変更をすべてアップロードしてから、この端末のプロジェクト、ラベル、データファイルを削除し、プロジェクトとラベルをクラウドから取り直します。Google Drive に保管していないデータファイルは選び直す必要があります。';
 
   @override
   String get clearDevice_action => '空にする';
@@ -4083,10 +4069,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_q5 => 'このプロジェクトをYOLOで書き出すには?';
 
   @override
-  String get feedback_menu => 'ご意見・機能リクエストを送る';
+  String get feedback_menu => 'ご意見、機能リクエストを送る';
 
   @override
-  String get feedback_title => 'ご意見・機能リクエスト';
+  String get feedback_title => 'ご意見、機能リクエスト';
 
   @override
   String get feedback_intro => 'ほしい機能や不便だった点を教えてください。開発者がすべて読みます。';
@@ -4095,7 +4081,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedback_kindFeature => '機能リクエスト';
 
   @override
-  String get feedback_kindProblem => '不便・問題';
+  String get feedback_kindProblem => '不便、問題';
 
   @override
   String get feedback_kindOther => 'その他';
@@ -4131,7 +4117,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get feedback_none => 'まだ届いたご意見はありません。';
 
   @override
-  String get feedback_adminSection => 'ご意見・機能リクエスト';
+  String get feedback_adminSection => 'ご意見、機能リクエスト';
 
   @override
   String get feedback_wantDesktopDrive => 'デスクトップアプリでも使いたい';
@@ -4142,7 +4128,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String askAi_actApprove(Object count) {
-    return '$count件を確認済みにする';
+    return '$count件を承認済みにする';
   }
 
   @override
@@ -4194,16 +4180,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get askAi_actDismissed => '実行しませんでした。';
 
   @override
-  String get askAi_actFailed => '実行できませんでした。確認・統計画面からもう一度お試しください。';
+  String get askAi_actFailed => '実行できませんでした。確認、統計画面からもう一度お試しください。';
 
   @override
   String get askAi_toolPropose => '提案';
 
   @override
-  String get projectTile_askAiHint => '進み具合・品質・使い方を質問';
+  String get projectTile_askAiHint => '進み具合、品質、使い方を質問';
 
   @override
-  String get feedback_respond => '状況・返信';
+  String get feedback_respond => '状況、返信';
 
   @override
   String get feedback_delete => '削除';
@@ -4299,4 +4285,1014 @@ class AppLocalizationsJa extends AppLocalizations {
   String agentProposal_title(Object count) {
     return 'PCエージェントの提案(待機中 $count件)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return '$total 列のうち $column 列だけを表示します';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '$n 番目の';
+  }
+
+  @override
+  String get timeSpan_formatIndex => '時刻、番号らしき列は飛ばしました';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '空または数値でないセル $count 個を飛ばしました';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return 'セル数が異なる行が $count 行あります';
+  }
+
+  @override
+  String get nav_guide => 'ガイド';
+
+  @override
+  String get nav_feedback => 'ご意見';
+
+  @override
+  String get nav_admin => '運営';
+
+  @override
+  String get nav_label => 'メインメニュー';
+
+  @override
+  String get projectTile_notStarted => '未着手';
+
+  @override
+  String projectTile_members(int count) {
+    return 'メンバー $count人';
+  }
+
+  @override
+  String get nav_agent => 'PC 連携';
+
+  @override
+  String get projectList_newMenu => 'ほかの追加方法';
+
+  @override
+  String get projectList_createNew => '新規作成';
+
+  @override
+  String get nav_todo => 'やること';
+
+  @override
+  String get nav_activity => 'アクティビティ';
+
+  @override
+  String get todo_attention => '確認が必要';
+
+  @override
+  String get todo_continue => '続きから';
+
+  @override
+  String todo_conflicts(int count) {
+    return 'ラベルの食い違い $count件';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '警告 $count件';
+  }
+
+  @override
+  String get todo_setup => '共同作業の設定を完了';
+
+  @override
+  String get todo_empty => '今やることはありません。';
+
+  @override
+  String get todo_emptyHint => 'ラベル付けを始めたプロジェクトがここに集まり、続きから作業できます。';
+
+  @override
+  String get activityFeed_hint => 'すべてのプロジェクトの最近の作業';
+
+  @override
+  String todo_remaining(int count) {
+    return '残り $count件';
+  }
+
+  @override
+  String get todo_resume => '続ける';
+
+  @override
+  String get todo_recent => '最近のアクティビティ';
+
+  @override
+  String get todo_seeAll => 'すべて見る';
+
+  @override
+  String get todo_allClear => '確認事項はありません。';
+
+  @override
+  String get todo_noContinue => 'ラベル付けを始めたプロジェクトがここに表示されます。';
+
+  @override
+  String get todo_goProjects => 'プロジェクトへ';
+
+  @override
+  String get nav_models => 'モデル';
+
+  @override
+  String get hub_title => 'AI モデル';
+
+  @override
+  String get hub_intro => 'ラベル付けを手伝う AI をつなぎ、プロジェクトにすぐ使えます。';
+
+  @override
+  String get hub_connected => 'つないだ AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc => '画像やテキストを見てラベルを提案します。自分の API キーでこの端末から直接呼び出します。';
+
+  @override
+  String get hub_keySet => 'キーを入力';
+
+  @override
+  String get hub_keyChange => 'キーを変更';
+
+  @override
+  String get hub_agentTitle => 'PC エージェント (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Claude Desktop や Cursor など、使っているエージェントがデータを見てラベルを提案します。';
+
+  @override
+  String get hub_agentOpen => '接続設定';
+
+  @override
+  String get hub_importTitle => '自分のモデルの予測';
+
+  @override
+  String get hub_importDesc =>
+      '自分で動かしたモデルの結果（COCO、YOLO、JSON など）を取り込み、検収画面で確認します。';
+
+  @override
+  String get hub_pickProject => 'プロジェクトを選ぶ';
+
+  @override
+  String get hub_apply => 'プロジェクトに使う';
+
+  @override
+  String get hub_importPredictions => '予測を取り込む';
+
+  @override
+  String get hub_unsupportedMode => 'この種類はまだ AI 自動ラベル付けに対応していません';
+
+  @override
+  String get hub_noProjects => 'プロジェクトを作るとここで AI を使えます。';
+
+  @override
+  String get hub_statusReady => '利用可能';
+
+  @override
+  String get hub_statusNeedsKey => 'キーが必要';
+
+  @override
+  String get hub_statusOff => '未接続';
+
+  @override
+  String get hub_statusUnsupported => 'パソコンのみ';
+
+  @override
+  String get local_title => 'オープンモデル';
+
+  @override
+  String get local_intro =>
+      'Apache、MIT ライセンスのモデルをこのブラウザに取り込んで使います。ファイルは端末の外に出ません。';
+
+  @override
+  String get local_runsHere =>
+      'この端末で実行し、ファイルはどこにも送りません。初回はモデルのダウンロードに時間がかかります。';
+
+  @override
+  String get local_taskClassify => '分類';
+
+  @override
+  String get local_taskDetect => 'ボックス';
+
+  @override
+  String get local_taskCoco => 'ボックス、80種';
+
+  @override
+  String get local_descClassify => '学習なしでクラス名だけで画像を分類します。';
+
+  @override
+  String get local_descDetect => 'クラス名で物体を探してボックスを付けます。';
+
+  @override
+  String get local_descCoco =>
+      'よくある物体80種（person, car, dog…）を探します。クラス名は英語にしてください。';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '約 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => 'ダウンロード';
+
+  @override
+  String get local_remove => '削除';
+
+  @override
+  String local_downloading(int pct) {
+    return 'ダウンロード中 $pct%';
+  }
+
+  @override
+  String get local_ready => 'ダウンロード済み';
+
+  @override
+  String get local_failed => 'ダウンロード失敗';
+
+  @override
+  String get local_webOnly => 'Web アプリ（Chrome、Edge）で使えます。';
+
+  @override
+  String get local_desktopHint =>
+      'そこでAIに先にラベルを付けさせると、ラベルはこのアプリとスマホに同期され、Drive保管をオンにするとファイルも届きます。';
+
+  @override
+  String get segmentation_toolSmart => 'AI選択';
+
+  @override
+  String get segmentation_smartHint => '物体を押すと AI が領域を塗ります。点を追加して調整します。';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model (CPU)';
+  }
+
+  @override
+  String get segmentation_smartBusy => '領域を探しています…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI選択に失敗: $error';
+  }
+
+  @override
+  String get local_taskSegment => '領域';
+
+  @override
+  String get local_descSegment => '「AI 選択」ツール用です。物体を押すと領域を切り出します。';
+
+  @override
+  String get segmentation_smartAdd => '追加';
+
+  @override
+  String get segmentation_smartSubtract => '除外';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '点 $count 個';
+  }
+
+  @override
+  String get segmentation_smartDone => '完了';
+
+  @override
+  String get segmentation_smartCancel => '取り消し';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model (GPU)';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI選択: その部分を除外';
+
+  @override
+  String get key_click => 'クリック';
+
+  @override
+  String get local_gpuTitle => 'GPU アクセラレーション (WebGPU)';
+
+  @override
+  String get local_gpuDesc => '高速ですが、ダウンロードが約4倍になります。失敗時は CPU で実行します。';
+
+  @override
+  String get local_gpuUnavailable => 'このブラウザは非対応のため CPU で実行します。';
+
+  @override
+  String get local_gpuPhone => 'スマートフォンでは初期設定でオフです。';
+
+  @override
+  String get local_deviceTitle => 'この端末:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return 'メモリ ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '空き $size';
+  }
+
+  @override
+  String get local_fitOk => 'この端末で動きそう';
+
+  @override
+  String get local_fitHard => 'この端末には重そう';
+
+  @override
+  String get local_whyNoSpace => '空き容量不足';
+
+  @override
+  String get local_whyLowSpace => '空き容量わずか';
+
+  @override
+  String get local_whyLowMemory => 'メモリが足りないかも';
+
+  @override
+  String get local_whyPhone => 'スマホには重いかも';
+
+  @override
+  String get local_whySlowCpu => 'GPUなしでは遅いかも';
+
+  @override
+  String get local_test => 'テスト実行';
+
+  @override
+  String get local_testRunning => 'テスト実行中…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'テスト成功、$sec秒、$device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'テスト失敗: $error';
+  }
+
+  @override
+  String get projectList_statToday => '今日のラベル';
+
+  @override
+  String get projectList_statAttention => '要確認';
+
+  @override
+  String todo_todayDone(int count) {
+    return '今日 $count 件ラベル';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return 'ほかに進行中 $count 件';
+  }
+
+  @override
+  String get local_groupClassify => '項目ごとに分類';
+
+  @override
+  String get local_groupBox => 'ボックス';
+
+  @override
+  String get local_groupRegion => '領域を塗る、ポリゴン';
+
+  @override
+  String local_groupFits(int count) {
+    return 'あなたのプロジェクト $count 件で使えます';
+  }
+
+  @override
+  String get local_groupNoFit => 'まだ合うプロジェクトはありません';
+
+  @override
+  String get local_recommended => 'おすすめ';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return '最近の適用: $project、提案 $count 件、$when';
+  }
+
+  @override
+  String get configPage_defaultName => '新しいプロジェクト';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return '例: $examples';
+  }
+
+  @override
+  String get configPage_useExamples => '例を入れる';
+
+  @override
+  String get configPage_needClass => 'クラスを1つ以上追加すると作成できます。';
+
+  @override
+  String get configPage_noDataTitle => 'データなしで進みますか？';
+
+  @override
+  String get configPage_noDataBody =>
+      'ラベル付けするファイルがまだありません。あとでプロジェクト設定から追加できます。';
+
+  @override
+  String get configPage_addDataNow => 'データを入れる';
+
+  @override
+  String get configPage_skipData => 'あとで入れる';
+
+  @override
+  String get projectTile_addData => 'データを追加';
+
+  @override
+  String get projectTile_noData => 'データなし';
+
+  @override
+  String get projectList_trySample => 'サンプルで試す';
+
+  @override
+  String get projectList_trySampleHint => '図形画像9枚、1分ほどで終わります。試したあと削除できます。';
+
+  @override
+  String get sample_name => 'サンプル: 図形の分類';
+
+  @override
+  String get sample_circle => '丸';
+
+  @override
+  String get sample_square => '四角';
+
+  @override
+  String get sample_triangle => '三角';
+
+  @override
+  String get review_changedSinceApproval => '承認後にラベルが変わりました。もう一度レビューしてください。';
+
+  @override
+  String get review_changedShort => '承認後に変更';
+
+  @override
+  String projectTile_approved(int approved) {
+    return '承認 $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '確認後に変更 $count';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return '承認済み ($percent%)';
+  }
+
+  @override
+  String get submit_action => '提出';
+
+  @override
+  String get submit_title => 'レビューに提出';
+
+  @override
+  String get submit_hint => 'レビュアーには提出したラベルだけが表示されます。提出後に直したら、もう一度提出してください。';
+
+  @override
+  String get submit_selectAll => 'すべて選択';
+
+  @override
+  String submit_button(int count) {
+    return '$count件を提出';
+  }
+
+  @override
+  String get submit_none => '新しく提出するラベルはありません';
+
+  @override
+  String submit_done(int count) {
+    return '$count件を提出しました';
+  }
+
+  @override
+  String get submit_failed => '提出できませんでした。接続を確認して、もう一度お試しください。';
+
+  @override
+  String get submit_warning => '問題あり';
+
+  @override
+  String get submit_resubmit => '提出後に修正';
+
+  @override
+  String get submit_submitted => '提出済み';
+
+  @override
+  String get submit_withdraw => '提出を取り消す';
+
+  @override
+  String get submit_current => 'この項目を提出';
+
+  @override
+  String get review_submitted => '提出済み';
+
+  @override
+  String review_submittedBy(String name) {
+    return '$nameが提出';
+  }
+
+  @override
+  String get labeling_export => '書き出し';
+
+  @override
+  String get projectTile_continue => '続ける';
+
+  @override
+  String get activity_trendSoon => '2日以上記録されると推移の線が表示されます。';
+
+  @override
+  String get common_undo => '元に戻す';
+
+  @override
+  String review_approvedOne(String name) {
+    return '承認しました: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '$count件を承認しました';
+  }
+
+  @override
+  String get review_viewList => 'リスト';
+
+  @override
+  String get review_viewGrid => 'グリッド';
+
+  @override
+  String get review_viewByClass => 'クラス別';
+
+  @override
+  String get review_previewEmpty => '項目を選ぶとここに大きく表示されます';
+
+  @override
+  String get review_openInLabeling => 'ラベリング画面で開く';
+
+  @override
+  String get review_noPreview => '画像のない項目です。ラベリング画面でデータを確認してください。';
+
+  @override
+  String review_position(int index, int total) {
+    return '$index / $total';
+  }
+
+  @override
+  String get dispute_compare => '重ねて表示';
+
+  @override
+  String get dispute_compareHint => '人ごとに色を変えて重ねています。名前をタップで表示を切り替え。';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '提出 $count';
+  }
+
+  @override
+  String get projectTile_submittedTip => 'レビューに提出され、まだ承認されていないラベル';
+
+  @override
+  String get common_save => '保存';
+
+  @override
+  String get review_noteTitle => '修正メモ';
+
+  @override
+  String get review_noteDelete => 'メモを削除';
+
+  @override
+  String get review_reasonClass => 'クラスが違う';
+
+  @override
+  String get review_reasonBounds => '境界が不正確';
+
+  @override
+  String get review_reasonMissing => '付け漏れあり';
+
+  @override
+  String get review_reasonExtra => '不要な印';
+
+  @override
+  String get review_reasonUnclear => '判断が難しい';
+
+  @override
+  String get review_notePeek => 'メモ';
+
+  @override
+  String get local_fitNote =>
+      'ブラウザが知らせる端末情報(メモリ、空き容量)からの目安です。確かめるにはテスト実行を押してください。';
+
+  @override
+  String get review_addNote => 'メモを追加';
+
+  @override
+  String get review_editNote => 'メモを編集';
+
+  @override
+  String get firstSteps_title => 'はじめの一歩';
+
+  @override
+  String get firstSteps_body => '4つのステップを一度ずつ試すと、全体の流れがわかります。';
+
+  @override
+  String get firstSteps_create => 'プロジェクトを作る';
+
+  @override
+  String get firstSteps_label => 'ラベルを付ける';
+
+  @override
+  String get firstSteps_review => 'レビューしてみる';
+
+  @override
+  String get firstSteps_export => '書き出す';
+
+  @override
+  String get firstSteps_go => '試す';
+
+  @override
+  String get firstSteps_allDone => 'すべてのステップを試しました。自分のデータで始めましょう。';
+
+  @override
+  String get firstSteps_showOnList => 'プロジェクト一覧に再表示';
+
+  @override
+  String get tip_review => 'ここでラベルを承認したり、修正が必要と印を付けたりします。初めてなら使い方を先に見てください。';
+
+  @override
+  String get tip_project =>
+      'データを入れて付ける名前（クラス）を決めれば、すぐにラベル付けできます。初めてなら使い方を先に見てください。';
+
+  @override
+  String get firstSteps_createHint => 'データと名前をまとめます';
+
+  @override
+  String get firstSteps_labelHint => '項目ごとに合う名前を選びます';
+
+  @override
+  String get firstSteps_reviewHint => '合っていれば承認、違えば要修正にします';
+
+  @override
+  String get firstSteps_exportHint => '学習用のファイル（COCO、YOLOなど）で受け取ります';
+
+  @override
+  String get projectList_orOwnData => 'または自分のデータで始める';
+
+  @override
+  String get data_pickFolder => 'フォルダを選ぶ';
+
+  @override
+  String get data_pickFiles => 'ファイルを選ぶ';
+
+  @override
+  String get data_moreSources => 'ほかの場所から';
+
+  @override
+  String get data_dropTitle => 'フォルダやファイルをここにドロップ';
+
+  @override
+  String get data_addTitle => 'ラベル付けするデータを追加';
+
+  @override
+  String get data_sourceBodyFolder =>
+      'フォルダはコピーせずその場で読み込みます。選んだファイルはこのブラウザに保存します。ZIPも使えます。';
+
+  @override
+  String get data_sourceBodyFiles => '選んだファイルはこのブラウザに保存します。ZIPも使えます。';
+
+  @override
+  String get data_dropMore => '追加するには、この画面のどこにでもドロップしてください。';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return 'フォルダ名からクラス候補を$count件見つけました。';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return 'ファイル名からクラス候補を$count件見つけました。';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return '名前から見つけたクラスを$count件設定しました。次のステップで変更できます。';
+  }
+
+  @override
+  String get data_useAsClasses => 'クラスにする';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return 'データ$count件と、フォルダ名から見つけたクラス$classes件を追加しました。確認して「作成」を押してください。名前とラベルの種類はステップ1で変更できます。';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return 'データを$count件追加しました。付けるクラス（名札）を決めて「作成」を押してください。';
+  }
+
+  @override
+  String get projectList_quickFolder => 'フォルダからすぐ始める';
+
+  @override
+  String get projectList_quickFiles => 'ファイルからすぐ始める';
+
+  @override
+  String get projectList_quickHint =>
+      'フォルダ名がプロジェクト名に、サブフォルダ名がクラスになります。この画面にフォルダをドロップしても始められます。';
+
+  @override
+  String get projectList_dropToStart => 'ドロップすると新しいプロジェクトを始めます';
+
+  @override
+  String get class_rename => 'クラス名を変更';
+
+  @override
+  String class_renamedLabels(int count) {
+    return 'ラベル $count 件の名前も変更しました。';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return 'クラス「$name」を削除しますか?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return 'このクラスを使ったラベルが $count 件あります。削除してもラベルは残りますが、クラス一覧にない名前になります。名前だけ変えるなら、削除せずに名前を変更してください。';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return 'ファイル一覧を表示 ($count)';
+  }
+
+  @override
+  String get ai_examplesTitle => '人のラベルを参考にする';
+
+  @override
+  String ai_examplesOn(int count) {
+    return '人が付けたラベル $count 件を例として一緒に送り、このプロジェクトの基準に合わせます。リクエストは大きくなりますが、2 件目からは例の部分がキャッシュされて費用が下がります。';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return '人が付けたラベル $count 件から、このプロジェクトで各クラスがどう見えるかの基準を作ります。';
+  }
+
+  @override
+  String get ai_examplesNone => '人が付けた、または確認したラベルがまだありません。いくつか付けると例として参考にします。';
+
+  @override
+  String get ai_examplesNeedAll => 'このモデルで例を使うには、クラスごとに人のラベルが 1 件以上必要です。';
+
+  @override
+  String ai_checkButton(int count) {
+    return '人のラベル $count 件で先に試す';
+  }
+
+  @override
+  String get ai_checkHint => '例に使っていない人のラベルで AI を動かして比べます。結果は保存しません。';
+
+  @override
+  String get ai_checkRunning => '人のラベルと比べています';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return '人のラベル $total 件中 $agreed 件が一致しました。';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count 件は確認できませんでした。';
+  }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return '人がラベルを付けた $count 件でモデルを先に動かし、クラスごとに箱を残す基準スコアを合わせます。';
+  }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return '未確認の AI 下書きをやり直す ($count 件)';
+  }
+
+  @override
+  String get ai_scopeAllHint => '人が付けた、または直したラベルも AI の答えに置き換えます。';
+
+  @override
+  String get ai_overwriteTitle => '人のラベルを置き換えますか?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '人が付けた、または直したラベル $count 件が AI の答えに置き換わります。終わった後で元に戻せます。';
+  }
+
+  @override
+  String get ai_overwriteConfirm => '置き換える';
+
+  @override
+  String get ai_undo => '今回の AI 下書きを元に戻す';
+
+  @override
+  String ai_undone(int count) {
+    return '$count 件を AI 下書きの前に戻しました。';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count 件はその後に人が直したか確認したので、そのままにしました。';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      '合っていればそのまま、違っていれば直してください。提出すると検収者が確認します。';
+
+  @override
+  String get labeling_aiNext => '次へ';
+
+  @override
+  String get ai_reviewNow => '今すぐ確認';
+
+  @override
+  String get review_discardDrafts => '表示中の AI 下書きを破棄';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return '誰も直していない AI 下書き $count 件のラベルを消しますか? 人が直した下書きはそのまま残します。';
+  }
+
+  @override
+  String get review_discard => '破棄';
+
+  @override
+  String review_discarded(int count) {
+    return 'AI 下書き $count 件を破棄しました。';
+  }
+
+  @override
+  String get submit_aiDraft => 'AI 下書きのまま(まだ見ていない)';
+
+  @override
+  String get stage_empty => '未入力';
+
+  @override
+  String get stage_aiDraft => 'AI下書き';
+
+  @override
+  String get stage_labeled => 'ラベルあり';
+
+  @override
+  String get stage_submitted => '提出済み';
+
+  @override
+  String get stage_needsFix => '要修正';
+
+  @override
+  String get stage_approved => '承認済み';
+
+  @override
+  String get stage_changed => '承認後に変更';
+
+  @override
+  String get labeling_changedTitle => '承認後に変更されたラベルです';
+
+  @override
+  String get labeling_changedBody => 'このままだとレビュー担当者がもう一度確認します。';
+
+  @override
+  String get review_sortLowConfidence => '確信度の低い順';
+
+  @override
+  String review_confidence(int percent) {
+    return '確信度 $percent%';
+  }
+
+  @override
+  String get review_noScore => 'スコアなし';
+
+  @override
+  String get labeling_needsFixTitle => 'レビュー担当者が修正を依頼しました';
+
+  @override
+  String get labeling_needsFixBody => 'ラベルを直すとレビュー担当者がもう一度確認します。';
+
+  @override
+  String get labeling_needsFixSubmit => 'ラベルを直してから、もう一度レビューに提出してください。';
+
+  @override
+  String get labeling_fixedTitle => '修正済み、レビュー待ちです';
+
+  @override
+  String get labeling_fixedBody => 'レビュー担当者が承認すれば完了です。';
+
+  @override
+  String get labeling_fixedSubmit => 'もう一度提出すると、レビュー担当者が承認できます。';
+
+  @override
+  String get review_fixedSinceFlag => '依頼後に修正';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return '未確認のAI下書き$ai件と要修正$fix件も含まれます。';
+  }
+
+  @override
+  String get cycle_review => 'レビュー';
+
+  @override
+  String get cycle_byHand => '手でラベル付け';
+
+  @override
+  String get cycle_fixAgain => '直して再提出';
+
+  @override
+  String get cycle_changed => '承認後に変えると再レビュー';
+
+  @override
+  String get guide_cycle_t => 'ラベル付けから承認まで';
+
+  @override
+  String get guide_cycle_b => '要修正で戻ったら、直してもう一度レビューを受けます。承認後に変えると再レビューです。';
+
+  @override
+  String get firstSteps_cycle => '流れを見る';
+
+  @override
+  String get flow_kind => '名前と種類';
+
+  @override
+  String get flow_data => 'データ';
+
+  @override
+  String get flow_classes => 'クラス';
+
+  @override
+  String get flow_labeling => 'ラベル付け';
+
+  @override
+  String get flow_suggest => '名前から候補';
+
+  @override
+  String get flow_invite => '招待リンク';
+
+  @override
+  String get flow_submit => '提出';
+
+  @override
+  String get flow_readOnly => '閲覧のみ';
+
+  @override
+  String get flow_agent => 'PCエージェント';
+
+  @override
+  String get flow_import => '予測の取り込み';
+
+  @override
+  String get flow_examples => '人のラベル例';
+
+  @override
+  String get flow_checkFix => '確認、修正';
+
+  @override
+  String get guide_pc0_t => 'プロジェクトの全体像';
+
+  @override
+  String get guide_pc0_b =>
+      '作って、ラベルを付け、レビューして書き出します。先にデータを入れると、ファイル名からクラス候補を見つけます。';
+
+  @override
+  String get guide_cb0_t => '共同作業の全体像';
+
+  @override
+  String get guide_cb0_b =>
+      'オーナーが招待リンクでメンバーを呼びます。編集メンバーが提出したラベルを、レビューメンバーが承認するか差し戻します。';
+
+  @override
+  String get guide_ai0_t => 'AI下書きの全体像';
+
+  @override
+  String get guide_ai0_b =>
+      'どの方法で動かしても、結果はAI下書きとして入ります。人が確認か修正をするとラベルになり、人のラベルをいくつか例にするとよく合います。';
+
+  @override
+  String get guide_title_ai => 'AI下書きの使い方';
 }

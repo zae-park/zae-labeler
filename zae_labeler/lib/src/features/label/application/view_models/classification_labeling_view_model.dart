@@ -41,7 +41,17 @@ class ClassificationLabelingViewModel extends LabelingViewModel {
   /// 단일 분류 선택 → (켜져 있으면) 다음 항목으로.
   Future<void> _selectSingle(String labelItem) async {
     await applyInput(labelItem);
-    await advanceIfEnabled();
+    final i = project.classes.indexOf(labelItem);
+    await advanceIfEnabled(picked: labelItem, classIndex: i < 0 ? null : i);
+  }
+
+  @override
+  int? classIndexAt(int index) {
+    final v = savedLabelOf(itemIdAt(index))?.label;
+    final name = v is String ? v : (v is Set<String> && v.length == 1 ? v.first : null);
+    if (name == null) return null;
+    final i = project.classes.indexOf(name);
+    return i < 0 ? null : i;
   }
 }
 
@@ -98,7 +108,10 @@ class CrossClassificationLabelingViewModel extends LabelingViewModel {
       dataPath: '',
     );
     await commitLabel(id, model);
-    if (relation.isNotEmpty) await advanceIfEnabled();
+    if (relation.isNotEmpty) {
+      final i = project.classes.indexOf(relation);
+      await advanceIfEnabled(picked: relation, classIndex: i < 0 ? null : i);
+    }
   }
 
   /// 같은 relation을 다시 누르면 해제.
@@ -157,6 +170,16 @@ class CrossClassificationLabelingViewModel extends LabelingViewModel {
 
   @override
   String itemIdAt(int index) => _pairs[index].pairId;
+
+  /// 쌍 번호와 데이터 번호가 달라 이웃 그림 미리 풀기는 하지 않습니다.
+  @override
+  List<Object> neighborImageSources() => const [];
+
+  @override
+  int? classIndexAt(int index) {
+    final i = project.classes.indexOf(relationOf(_pairs[index]));
+    return i < 0 ? null : i;
+  }
 
   @override
   String itemNameAt(int index) {

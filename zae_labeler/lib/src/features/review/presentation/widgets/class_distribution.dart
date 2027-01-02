@@ -11,6 +11,8 @@ import '../../../../core/modes/label_mode_spec.dart';
 import '../../../label/label.dart' show segmentationColorFor;
 import '../../domain/project_stats.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class ClassDistribution extends StatelessWidget {
   final Project project;
   final ProjectStats stats;
@@ -31,17 +33,20 @@ class ClassDistribution extends StatelessWidget {
         const SizedBox(height: 8),
         for (final (i, c) in stats.classes.indexed)
           InkWell(
-            borderRadius: BorderRadius.circular(8),
+            borderRadius: BorderRadius.circular(AppTheme.radiusXs),
             onTap: () => onSelect(c.name),
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              decoration: BoxDecoration(color: selected == c.name ? theme.colorScheme.secondaryContainer : null, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(
+                color: selected == c.name ? theme.colorScheme.secondaryContainer : null,
+                borderRadius: BorderRadius.circular(AppTheme.radiusXs),
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Row(
                     children: [
-                      CircleAvatar(radius: 5, backgroundColor: c.unknown ? Colors.grey : segmentationColorFor(i)),
+                      CircleAvatar(radius: 5, backgroundColor: c.unknown ? context.tones.unknown : segmentationColorFor(i)),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(c.name, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
@@ -49,7 +54,7 @@ class ClassDistribution extends StatelessWidget {
                       if (c.unknown)
                         Tooltip(
                           message: l.review_unknownClass,
-                          child: Icon(Icons.warning_amber_rounded, size: 16, color: StatusColors.of(context).warning),
+                          child: Icon(LucideIcons.triangleAlert, size: 16, color: StatusColors.of(context).warning),
                         ),
                       const SizedBox(width: 8),
                       Text(_countText(l, c, instances), style: theme.textTheme.bodySmall),
@@ -61,7 +66,7 @@ class ClassDistribution extends StatelessWidget {
                     child: LinearProgressIndicator(
                       minHeight: 5,
                       value: max == 0 ? 0 : c.items / max,
-                      color: c.unknown ? Colors.grey : segmentationColorFor(i),
+                      color: c.unknown ? context.tones.unknown : segmentationColorFor(i),
                       backgroundColor: theme.colorScheme.surfaceContainerHighest,
                     ),
                   ),
@@ -82,6 +87,6 @@ class ClassDistribution extends StatelessWidget {
       LabelCountUnit.cell => l.review_cellsCount(c.instances),
       LabelCountUnit.item => items,
     };
-    return '$items · $n';
+    return '$items, $n';
   }
 }

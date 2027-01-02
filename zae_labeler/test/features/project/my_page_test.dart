@@ -84,7 +84,9 @@ void main() {
       tester.view.physicalSize = const Size(1000, 1600);
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({'has_seen_onboarding': true});
+      SharedPreferences.setMockInitialValues({
+        'first_steps': ['dismissed', 'tip:project', 'tip:review'],
+      });
       final prefs = await SharedPreferences.getInstance();
       final storage = InMemoryStorageHelper()..projects = projects ?? [_p('a', 'Cats', 3), _p('b', 'Dogs', 2)];
       final c = ProviderContainer(
@@ -129,7 +131,7 @@ void main() {
       expect(find.byKey(const Key('my-page-sign-in')), findsOneWidget);
       expect(find.byKey(const Key('my-page-no-work')), findsOneWidget);
       expect(find.text('No projects yet.'), findsOneWidget);
-      expect(find.text('0 projects · 0 items'), findsOneWidget);
+      expect(find.text('0 projects, 0 items'), findsOneWidget);
     });
 
     testWidgets('작업량·프로젝트(많이 작업한 순)·기기 정보를 보여 준다', (tester) async {
@@ -158,14 +160,14 @@ void main() {
       expect(find.byKey(const Key('my-page-name')), findsOneWidget);
       expect(find.text('Me'), findsOneWidget);
       expect(find.text('5'), findsNWidgets(2), reason: '최근 7일·30일 모두 5건(Bob 제외)');
-      expect(find.text('Last 30 days: labels 4 · reviews 1 · AI and agent 0'), findsOneWidget);
+      expect(find.text('Last 30 days: labels 4, reviews 1, AI and agent 0'), findsOneWidget);
       expect(find.text('My projects (2)'), findsOneWidget);
       final dogs = tester.getTopLeft(find.byKey(const ValueKey('my-page-project-b'))).dy;
       final cats = tester.getTopLeft(find.byKey(const ValueKey('my-page-project-a'))).dy;
       expect(dogs, lessThan(cats), reason: '최근에 더 많이 작업한 프로젝트가 위');
       expect(find.textContaining('my work 4 (30 days)'), findsOneWidget);
       expect(find.textContaining('Personal'), findsNWidgets(2));
-      expect(find.text('2 projects · 5 items'), findsOneWidget);
+      expect(find.text('2 projects, 5 items'), findsOneWidget);
       await tester.scrollUntilVisible(find.byKey(const Key('my-page-clear-device')), 200);
       expect(tester.widget<OutlinedButton>(find.byKey(const Key('my-page-clear-device'))).onPressed, isNull, reason: '클라우드 사본이 없으면 비우기 못 함');
       expect(find.text('Turn on cloud sync to use this, so nothing is lost.'), findsWidgets);

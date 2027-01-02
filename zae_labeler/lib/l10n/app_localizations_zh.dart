@@ -65,9 +65,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectList_empty => '暂无项目，请创建一个项目。';
 
   @override
-  String get appbar_onboarding => '重新查看引导';
-
-  @override
   String get appbar_refresh => '刷新';
 
   @override
@@ -122,10 +119,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get configPage_confirm => '确认';
 
   @override
-  String get progressBar_complete => '已完成';
+  String get progressBar_complete => '已标注';
 
   @override
-  String get progressBar_incomplete => '未完成';
+  String get progressBar_incomplete => '空白';
 
   @override
   String get progressBar_warning => '警告';
@@ -136,7 +133,7 @@ class AppLocalizationsZh extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return '已完成: $complete  |  警告: $warning  |  未完成: $incomplete';
+    return '已标注: $complete  |  警告: $warning  |  空白: $incomplete';
   }
 
   @override
@@ -197,19 +194,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get theme_dark => '深色';
 
   @override
-  String get mode_singleClassification => '分类（单选）';
+  String get mode_singleClassification => '逐项分类（单选）';
 
   @override
-  String get mode_multiClassification => '分类（多选）';
+  String get mode_multiClassification => '逐项分类（多选）';
 
   @override
-  String get mode_crossClassification => '交叉分类';
+  String get mode_crossClassification => '配对比较';
 
   @override
-  String get mode_singleClassSegmentation => '分割（二值）';
+  String get mode_singleClassSegmentation => '涂抹区域（二值）';
 
   @override
-  String get mode_multiClassSegmentation => '分割（多类别）';
+  String get mode_multiClassSegmentation => '涂抹区域（多类别）';
 
   @override
   String projectList_loadFailed(String error) {
@@ -271,7 +268,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return '第 $position 项 · $name';
+    return '第 $position 项、$name';
   }
 
   @override
@@ -302,15 +299,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notFound_goHome => '立即返回首页';
 
   @override
-  String get onboarding_welcome => '欢迎使用 ZAE Labeler！';
-
-  @override
-  String get onboarding_project => '创建或导入一个项目。';
-
-  @override
-  String get onboarding_label => '添加数据并开始标注。';
-
-  @override
   String get common_close => '关闭';
 
   @override
@@ -320,7 +308,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labeling_autoAdvance => '标注后跳到下一项';
 
   @override
-  String get labeling_nextIncomplete => '下一个未完成';
+  String get labeling_nextIncomplete => '下一个未标注';
 
   @override
   String get labeling_allComplete => '所有项目均已标注。';
@@ -350,7 +338,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shortcut_firstLast => '第一项 / 最后一项';
 
   @override
-  String get shortcut_nextIncomplete => '下一个未完成项';
+  String get shortcut_nextIncomplete => '下一个没有标注的项';
 
   @override
   String get shortcut_selectClass => '选择类别 1–9';
@@ -446,7 +434,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectList_emptyTitle => '还没有项目';
 
   @override
-  String get projectList_emptyBody => '创建项目开始标注，或导入项目文件。';
+  String get projectList_emptyBody => '项目把要标注的图片或文本和要贴的名称放在一起。第一次使用？先试试示例。';
 
   @override
   String projectTile_dataCount(int count) {
@@ -462,6 +450,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get projectTile_more => '更多操作';
 
   @override
+  String get projectTile_files => '导出与备份';
+
+  @override
   String get projectTile_exportHint => 'COCO、YOLO 等训练格式';
 
   @override
@@ -469,7 +460,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '已完成 $complete / $total';
+    return '已标注 $complete / $total';
   }
 
   @override
@@ -479,7 +470,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get account_localOnly => '项目仅保存在此设备上。';
 
   @override
-  String get account_syncInfo => '登录后可在多台设备间同步项目和标注。数据文件保留在各自设备上。';
+  String get account_syncInfo => '登录后，可在任何设备上继续处理项目和标注。\n数据文件分别保存在各台设备上。';
 
   @override
   String get account_signIn => '登录';
@@ -533,10 +524,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get configPage_create => '创建项目';
 
   @override
-  String get configPage_classHint => '输入类别后按 Enter。粘贴逗号分隔的列表可一次添加多个。';
+  String get configPage_classHint =>
+      '类别就是给每一项贴的名称（如：猫、狗）。输入后按 Enter，或粘贴逗号分隔的列表。';
 
   @override
-  String get configPage_classOrderHint => '拖动可调整顺序。前九个对应快捷键 1–9。';
+  String get configPage_classOrderHint => '点按名称可重命名,拖动可调整顺序。前九个对应快捷键 1–9。';
 
   @override
   String get configPage_noClasses => '还没有类别。';
@@ -597,7 +589,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_continueGuest => '不登录继续';
 
   @override
-  String get splash_guestInfo => '不登录时，项目和标注仅保存在此浏览器中。';
+  String get splash_guestInfo => '不登录时，项目和标注只保存在此浏览器中。';
 
   @override
   String splash_conflict(String email) {
@@ -828,7 +820,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get folder_unknown => '已关联的文件夹';
 
   @override
-  String get mode_boundingBox => '边界框';
+  String get mode_boundingBox => '框';
 
   @override
   String get mode_desc_boundingBox => '用框圈出物体，并为每个框指定类别。';
@@ -844,7 +836,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bbox_boxes => '框';
 
   @override
-  String get bbox_hint => '拖动绘制 · 点击选中（重叠时再点一次） · 拖动手柄或边缘调整大小，拖动内部移动';
+  String get bbox_hint => '拖动绘制、点击选中（重叠时再点一次）、拖动手柄或边缘调整大小，拖动内部移动';
 
   @override
   String get bbox_noBoxes => '还没有框。在图片上拖动即可绘制。';
@@ -877,13 +869,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_noteHint => '需要修改什么？（可选）';
 
   @override
-  String get review_approved => '已确认';
+  String get review_approved => '已通过';
 
   @override
-  String get review_approve => '确认';
+  String get review_approve => '通过';
 
   @override
-  String get review_markNeedsFix => '需修改…';
+  String get review_markNeedsFix => '需修改';
 
   @override
   String get review_clear => '清除标记';
@@ -949,11 +941,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_noMatch => '没有符合筛选条件的项。';
 
   @override
-  String get review_approveShown => '确认显示的项';
+  String get review_approveShown => '通过显示的项';
 
   @override
   String review_approveShownConfirm(Object count) {
-    return '将列表中 $count 个已标注项标为已确认？';
+    return '将列表中 $count 个已标注项标为已通过？';
   }
 
   @override
@@ -977,16 +969,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_clearFilters => '清除筛选';
 
   @override
-  String get status_complete => '已完成';
+  String get status_complete => '已标注';
 
   @override
   String get status_warning => '警告';
 
   @override
-  String get status_incomplete => '未完成';
+  String get status_incomplete => '空白';
 
   @override
-  String get shortcut_reviewApprove => '标为已确认（再按一次取消）';
+  String get shortcut_reviewApprove => '标为已通过（再按一次取消）';
 
   @override
   String get shortcut_reviewNeedsFix => '标为需修改（再按一次取消）';
@@ -995,15 +987,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_class => '类别';
 
   @override
-  String get export_approvedOnly => '仅已确认项';
+  String get export_approvedOnly => '仅已通过项';
 
   @override
   String export_approvedOnlyHint(int count) {
-    return '审核中已确认 $count 项';
+    return '审核中已通过 $count 项';
   }
 
   @override
-  String get review_aiSuggested => 'AI 建议';
+  String get review_aiSuggested => 'AI 初稿';
 
   @override
   String get agent_title => '连接 AI 智能体';
@@ -1083,7 +1075,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_useTitle => '2. 向智能体提出请求';
 
   @override
-  String get agent_reviewHint => '智能体保存的标注会在审核页面标为“AI 建议”，供你检查。';
+  String get agent_reviewHint => '智能体保存的标注会在审核页面标为“AI 初稿”，供你检查。';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1146,7 +1138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get predict_overwrite => '替换现有标注';
 
   @override
-  String get predict_approvedKept => '导入的标注会标为“AI 建议”以供审核。已确认的标注永远不会被替换。';
+  String get predict_approvedKept => '导入的标注会标为“AI 初稿”以供审核。已通过的标注永远不会被替换。';
 
   @override
   String predict_unmatched(int count) {
@@ -1171,7 +1163,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return '已将 $count 个标注导入为 AI 建议';
+    return '已将 $count 个标注导入为 AI 初稿';
   }
 
   @override
@@ -1203,12 +1195,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return '未标注的项（$count）';
+    return '空白项（$count）';
   }
 
   @override
   String ai_scopeAll(int count) {
-    return '所有未确认的项（$count）— 将替换其标注';
+    return '包括人工标签在内的所有未确认项 ($count 项)';
   }
 
   @override
@@ -1225,7 +1217,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$done / $total · 已保存 $saved';
+    return '$done / $total、已保存 $saved';
   }
 
   @override
@@ -1240,7 +1232,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return '已将 $count 个标注保存为 AI 建议，请在本页审核。';
+    return '已将 $count 个标注保存为 AI 初稿，请在本页审核。';
   }
 
   @override
@@ -1279,7 +1271,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get polygon_polygons => '多边形';
 
   @override
-  String get polygon_hint => '点击添加点 · 点击第一个点或按 Enter 闭合 · 点击形状选中 · 拖动点可移动';
+  String get polygon_hint => '点击添加点、点击第一个点或按 Enter 闭合、点击形状选中、拖动点可移动';
 
   @override
   String get polygon_noPolygons => '还没有多边形。点击图片开始绘制。';
@@ -1308,7 +1300,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shortcut_polygonEsc => '取消正在绘制的形状或取消选择';
 
   @override
-  String get keypoint_hint => '选择点名称后点击图片 · 会自动选中下一个缺少的点 · 拖动点可移动';
+  String get keypoint_hint => '选择点名称后点击图片、会自动选中下一个缺少的点、拖动点可移动';
 
   @override
   String keypoint_object(int n) {
@@ -1374,7 +1366,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get fileType_text => '文本';
 
   @override
-  String get mode_textSpan => '文本片段（NER）';
+  String get mode_textSpan => '文本范围';
 
   @override
   String get mode_desc_textSpan => '在 .txt / .md 文档中选择词语并标注类别（命名实体、关键词、个人信息等）。';
@@ -1420,10 +1412,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      '滚轮：缩放 · Shift+滚轮：画笔大小 · 按住滚轮拖动：平移 · 右键或滚轮单击：快捷菜单';
+      '滚轮：缩放、Shift+滚轮：画笔大小、按住滚轮拖动：平移、右键或滚轮单击：快捷菜单';
 
   @override
-  String get segmentation_inputHintTouch => '长按：快捷菜单 · 双指：缩放和移动';
+  String get segmentation_inputHintTouch => '长按：快捷菜单、双指：缩放和移动';
 
   @override
   String get key_wheel => '滚轮';
@@ -1525,7 +1517,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String activity_reviewApproved(String name) {
-    return '确认了 $name';
+    return '通过了 $name';
   }
 
   @override
@@ -1535,7 +1527,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return '将 $name 标为 AI 建议';
+    return '将 $name 标为 AI 初稿';
   }
 
   @override
@@ -1583,17 +1575,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return '最近活动 $when · $who';
+    return '最近活动 $when、$who';
   }
 
   @override
   String get activity_recent => '最近活动';
 
   @override
-  String get canvas_inputHintDesktop => '右键 / 滚轮单击：快捷菜单 · 滚轮：缩放 · 按住滚轮拖动：平移';
+  String get canvas_inputHintDesktop => '右键 / 滚轮单击：快捷菜单、滚轮：缩放、按住滚轮拖动：平移';
 
   @override
-  String get canvas_inputHintTouch => '长按：快捷菜单 · 双指：缩放 / 平移';
+  String get canvas_inputHintTouch => '长按：快捷菜单、双指：缩放 / 平移';
 
   @override
   String get canvas_removeLastPoint => '删除最后一个点';
@@ -1602,10 +1594,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get canvas_objects => '列表';
 
   @override
-  String get classify_swipeHint => '左右滑动切换项目 · 双指捏合缩放';
+  String get classify_swipeHint => '左右滑动切换项目、双指捏合缩放';
 
   @override
-  String get classify_wheelHint => '滚轮：缩放 · ←/→：上一项 / 下一项';
+  String get classify_wheelHint => '滚轮：缩放、←/→：上一项 / 下一项';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1616,10 +1608,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get textSpan_inputHintTouch => '选择词语后点击类别（也可在选择菜单中）。点击高亮片段可选中。';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K：移动 · Enter：打开 · A：确认 · F：需修改';
+  String get review_keyboardHint => '↑↓ / J K：移动、Enter：打开、A：通过、F：需修改';
 
   @override
-  String get review_swipeHint => '向右滑动确认，向左滑动标为需修改';
+  String get review_swipeHint => '向右滑动通过，向左滑动标为需修改';
 
   @override
   String get configPage_changeMode => '切换到其他类型';
@@ -1643,7 +1635,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_heroWaitingDesc => '智能体应用运行时会自动连接。如果之前已打开，请退出后重新打开。';
 
   @override
-  String get agent_heroConnectedDesc => '让智能体进行标注，结果会作为 AI 建议显示在审核中。';
+  String get agent_heroConnectedDesc => '让智能体进行标注，结果会作为 AI 初稿显示在审核中。';
 
   @override
   String get agent_turnOn => '开启';
@@ -1673,7 +1665,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_noNodeNeeded => '无需安装其他内容。';
 
   @override
-  String get projectList_searchHint => '搜索名称、文件、类别、成员、备注';
+  String get projectList_searchHint => '名称、文件、类别、标注者、备注';
 
   @override
   String projectList_matchClass(String names) {
@@ -1803,7 +1795,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get collab_copy => '复制';
 
   @override
-  String get collab_linkValid => '7 天内有效 · 任何拿到链接的人都能加入，请只发给需要的人。';
+  String get collab_linkValid => '7 天内有效、任何拿到链接的人都能加入，请只发给需要的人。';
 
   @override
   String get collab_revokeLinks => '撤销所有邀请链接';
@@ -2130,7 +2122,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · 其他';
+  String get bucket_kindNas => 'NAS、其他';
 
   @override
   String get bucket_inputLabel => '存储桶地址或文件 URL';
@@ -2245,7 +2237,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '可导入 $count 个文件 · 已跳过 $skipped 个不支持的文件';
+    return '可导入 $count 个文件、已跳过 $skipped 个不支持的文件';
   }
 
   @override
@@ -2569,7 +2561,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get admin_linkApis => '已启用的 API（Google Cloud）';
 
   @override
-  String get admin_linkOauth => 'OAuth 客户端 · API 密钥';
+  String get admin_linkOauth => 'OAuth 客户端、API 密钥';
 
   @override
   String get admin_linkUsage => '用量与结算';
@@ -2679,7 +2671,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get taxo_fixed => '每个标注一个类别。';
 
   @override
-  String get mode_timeSeriesSpan => '时间序列范围';
+  String get mode_timeSeriesSpan => '时间范围';
 
   @override
   String get mode_desc_timeSeriesSpan => '在 .csv 序列上拖动，为范围（事件、异常、活动）标注类别。';
@@ -2730,7 +2722,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      '滚轮：缩放 · Shift+滚轮、横向滚动或按住滚轮拖动：移动 · 触控板双指捏合';
+      '滚轮：缩放、Shift+滚轮、横向滚动或按住滚轮拖动：移动、触控板双指捏合';
 
   @override
   String get timeSpan_zoomHintTouch => '双指：缩放和移动';
@@ -2766,7 +2758,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count 处分歧 · 平均一致度 $percent';
+    return '$count 处分歧、平均一致度 $percent';
   }
 
   @override
@@ -2776,10 +2768,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quality_labels => '标注';
 
   @override
-  String get quality_approval => '已确认';
+  String get quality_approval => '已通过';
 
   @override
-  String get quality_approvalHint => '该成员已审核标注中被确认的比例';
+  String get quality_approvalHint => '该成员已审核标注中被通过的比例';
 
   @override
   String get quality_needsFix => '需修改';
@@ -2817,7 +2809,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return '$names 的标注不同 · 等待审核';
+    return '$names 的标注不同、等待审核';
   }
 
   @override
@@ -2918,12 +2910,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return '与 $names 的双重标注不一致 · 等待审核';
+    return '与 $names 的双重标注不一致、等待审核';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return '盲审双重标注：$count · 一致度 $percent · κ $kappa';
+    return '盲审双重标注：$count、一致度 $percent、κ $kappa';
   }
 
   @override
@@ -2952,7 +2944,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quality_assigned => '已分配';
 
   @override
-  String get quality_assignedHint => '项目分配下的已完成 / 已分配';
+  String get quality_assignedHint => '项目分配下的已标注 / 已分配';
 
   @override
   String get agent_setupTitle => '一次添加到所有应用';
@@ -2965,13 +2957,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_setupNote => '完成后请退出并重新打开智能体应用。网页无法查看电脑上的应用，所以由这条命令完成扫描。';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · 其他应用（终端）';
+  String get agent_manualTitle => 'Claude Code、Codex、其他应用（终端）';
 
   @override
   String get agent_claudeDesktopPart => 'Claude 桌面应用';
 
   @override
-  String get agent_claudeCodePart => 'Claude Code（终端 · 桌面应用的 Code 标签页）';
+  String get agent_claudeCodePart => 'Claude Code（终端、桌面应用的 Code 标签页）';
 
   @override
   String get agent_copilotDesc =>
@@ -3133,10 +3125,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_stepPermissionAsk => '浏览器询问时点击“允许”';
 
   @override
-  String get splash_featClassify => '给图片分类';
+  String get splash_featClassify => '逐项分类';
 
   @override
-  String get splash_featBox => '用框圈出物体';
+  String get splash_featBox => '画框';
 
   @override
   String get splash_featSeg => '涂抹区域';
@@ -3148,16 +3140,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_or => '或';
 
   @override
-  String get splash_subline => '图片、时间序列和 JSON — 你的数据留在你的设备上。';
+  String get splash_subline => '数据不会上传到服务器，只保存在你的设备上。';
 
   @override
-  String get splash_featPolygon => '勾勒形状';
+  String get splash_featPolygon => '多边形轮廓';
 
   @override
-  String get splash_featKeypoint => '标记点（特征点）';
+  String get splash_featKeypoint => '标关键点';
 
   @override
-  String get splash_featTimeseries => '在图表上标记范围';
+  String get splash_featTimeseries => '文本、时间范围';
 
   @override
   String get splash_featCollab => '多人协作标注';
@@ -3166,7 +3158,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get splash_featReview => '审核与比较';
 
   @override
-  String get splash_featExport => '支持 COCO/YOLO 格式';
+  String get splash_featExport => '导出为 COCO/YOLO';
 
   @override
   String get common_clear => '清除';
@@ -3179,7 +3171,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return '已完成（$percent%）';
+    return '已标注 ($percent%)';
   }
 
   @override
@@ -3225,11 +3217,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get segmentation_toolsTitle => '工具';
 
   @override
-  String get status_aiDraft => 'AI 草稿';
+  String get status_aiDraft => 'AI 初稿';
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return '由 $agent 起草';
+    return '$agent 的建议';
   }
 
   @override
@@ -3242,15 +3234,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labeling_aiConfirmNext => '确认并下一项';
 
   @override
-  String get review_aiAccuracy => 'AI 草稿准确率';
+  String get review_aiAccuracy => 'AI 初稿准确率';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% 原样保留（已确认 $count）';
+    return '$percent% 原样保留（已通过 $count）';
   }
 
   @override
-  String get review_aiNoneConfirmed => '尚无确认';
+  String get review_aiNoneConfirmed => '尚无通过';
 
   @override
   String get review_aiAsIs => '原样保留';
@@ -3373,7 +3365,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return '此设备 $here · 云端硬盘 $drive · 共 $total';
+    return '此设备 $here、云端硬盘 $drive、共 $total';
   }
 
   @override
@@ -3461,7 +3453,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get predict_confirmedKept => '保存为已完成标注（无 AI 建议标记）。已确认的标注不会改变。';
+  String get predict_confirmedKept => '保存为普通标注（无 AI 初稿标记）。已通过的标注不会改变。';
 
   @override
   String get export_preview => '预览';
@@ -3549,19 +3541,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_box1_t => '拖动绘制';
 
   @override
-  String get guide_box1_b => '选择类别，然后从物体一角拖到对角。即使从另一个框内开始，也会绘制新框。';
+  String get guide_box1_b => '选好类别，从物体的一角拖到对角。';
 
   @override
   String get guide_box2_t => '立即修改类别';
 
   @override
-  String get guide_box2_b => '点击刚绘制的框上的标签，只更改该框。类别标签始终决定下一个新框的类别。';
+  String get guide_box2_b => '类别选错了？点击该框上的标签重新选择。';
 
   @override
   String get guide_box3_t => '点击选中后调整';
 
   @override
-  String get guide_box3_b => '点击框显示手柄。拖动手柄或边缘调整大小，拖动内部移动。此时类别标签会更改此框的类别。';
+  String get guide_box3_b => '点一下框会出现手柄。拖动可改大小和位置，点标签可改类别。';
 
   @override
   String get guide_box4_t => '选择重叠的框';
@@ -3573,7 +3565,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_box5_t => '逐个检查';
 
   @override
-  String get guide_box5_b => '“下一个框”会依次放大每个框——便于检查 AI 草稿或他人的工作。';
+  String get guide_box5_b => '“下一个框”会依次放大每个框——便于检查 AI 初稿或他人的工作。';
 
   @override
   String get guide_zoom_t => '放大以求精确';
@@ -3591,7 +3583,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_nav_bTouch => '使用底部的“下一个”。点击中间的计数可打开完整项目列表。所有内容自动保存。';
 
   @override
-  String get guide_nav_bDesktop => '用 ← → 移动，N 跳到下一个未完成项。按 ? 查看全部快捷键。所有内容自动保存。';
+  String get guide_nav_bDesktop => '用 ← → 移动，N 跳到下一个未标注项。按 ? 查看全部快捷键。所有内容自动保存。';
 
   @override
   String get guide_poly1_t => '点击各点勾勒轮廓';
@@ -3672,7 +3664,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_pc1_t => '名称和标注类型';
 
   @override
-  String get guide_pc1_b => '为项目命名并选择任务（分类、框、轮廓、点、涂抹区域、片段等）。只接受适合该类型的数据格式。';
+  String get guide_pc1_b => '填写名称并选择任务类型。只接受符合该类型的数据。';
 
   @override
   String get guide_pc2_t => '添加数据';
@@ -3686,38 +3678,37 @@ class AppLocalizationsZh extends AppLocalizations {
       '将文件、文件夹或 ZIP 拖到窗口中，或使用按钮。也可以粘贴网址列表。数据保存在此设备上。';
 
   @override
-  String get guide_pc3_t => '设置类别';
+  String get guide_pc3_t => '设置类别（名称）';
 
   @override
-  String get guide_pc3_b => '先添加数据，就会根据文件夹和文件名给出建议。点击添加，拖动排序。前九个对应快捷键 1–9。';
+  String get guide_pc3_b => '点击从文件名找到的候选即可添加，拖动可调整顺序。前 9 个可用 1–9 键选择。';
 
   @override
   String get guide_pc4_t => '开始标注';
 
   @override
-  String get guide_pc4_b => '点击项目卡片上的“标注”开始。其他工具的标注可在审核页面导入并作为草稿使用。';
+  String get guide_pc4_b => '点击项目卡片上的“标注”即可开始。会自动保存。';
 
   @override
   String get guide_rv1_t => '一目了然';
 
   @override
-  String get guide_rv1_b => '查看已完成 / 警告 / 未完成和类别分布，再用状态、审核和类别筛选缩小列表。';
+  String get guide_rv1_b => '摘要显示标注了多少。用筛选只看需要的项。';
 
   @override
-  String get guide_rv2_t => '确认或标记需修改';
+  String get guide_rv2_t => '通过或标记需修改';
 
   @override
-  String get guide_rv2_bTouch => '向右滑动项目以确认，向左滑动标为需修改。可为需修改留下备注。';
+  String get guide_rv2_bTouch => '向右滑动项目以通过，向左滑动标为需修改。可为需修改留下备注。';
 
   @override
-  String get guide_rv2_bDesktop => '用 ↑↓ 移动，按 A 确认，按 F 标为需修改。Enter 打开该项即可立即修改。';
+  String get guide_rv2_bDesktop => '用 ↑↓ 移动，按 A 通过，按 F 标为需修改。Enter 打开该项即可立即修改。';
 
   @override
-  String get guide_rv3_t => '导入的标注与 AI 草稿';
+  String get guide_rv3_t => 'AI 初稿';
 
   @override
-  String get guide_rv3_b =>
-      '来自其他工具（COCO、YOLO 等）的标注或 AI 草稿会标为“AI 建议”。请在标注页面确认或修改。';
+  String get guide_rv3_b => 'AI 贴的标注或从其他工具导入的标注会显示为“AI 初稿”。逐个打开，对的就通过，不对就修改。';
 
   @override
   String get guide_rv4_t => '导出';
@@ -3729,13 +3720,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_cb1_t => '发送邀请链接';
 
   @override
-  String get guide_cb1_b => '开始协作，选择角色并创建邀请链接。链接有效 7 天，登录后打开的人即可加入。';
+  String get guide_cb1_b => '选择权限并创建邀请链接。链接 7 天内有效。';
 
   @override
   String get guide_cb2_t => '角色';
 
   @override
-  String get guide_cb2_b => '编辑可标注，审核可标注并裁定分歧，查看只能阅读。可随时在成员列表中更改角色。';
+  String get guide_cb2_b => '编辑：可以标注。审核：还能裁定分歧。查看：只读。可随时在成员列表中更改。';
 
   @override
   String get guide_cb3_t => '共享数据';
@@ -3903,7 +3894,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return '最近 30 天: 标注 $labels · 审核 $reviews · AI 和代理 $ai';
+    return '最近 30 天: 标注 $labels、审核 $reviews、AI 和代理 $ai';
   }
 
   @override
@@ -3930,7 +3921,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '已完成 $done/$total';
+    return '已标注 $done/$total';
   }
 
   @override
@@ -3949,7 +3940,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects 个项目 · $items 个数据项';
+    return '$projects 个项目、$items 个数据项';
   }
 
   @override
@@ -4053,7 +4044,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String askAi_actApprove(Object count) {
-    return '将 $count 个项目标为已确认';
+    return '将 $count 个项目标为已通过';
   }
 
   @override
@@ -4210,4 +4201,1001 @@ class AppLocalizationsZh extends AppLocalizations {
   String agentProposal_title(Object count) {
     return '电脑智能体的建议(待处理 $count 个)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return '共 $total 列，只显示 $column 列';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '第 $n';
+  }
+
+  @override
+  String get timeSpan_formatIndex => '已跳过看似时间或序号的列';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '已跳过 $count 个空白或非数字单元格';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return '有 $count 行的单元格数量不同';
+  }
+
+  @override
+  String get nav_guide => '指南';
+
+  @override
+  String get nav_feedback => '反馈';
+
+  @override
+  String get nav_admin => '运营';
+
+  @override
+  String get nav_label => '主菜单';
+
+  @override
+  String get projectTile_notStarted => '未开始';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count 位成员';
+  }
+
+  @override
+  String get nav_agent => 'PC 连接';
+
+  @override
+  String get projectList_newMenu => '更多添加方式';
+
+  @override
+  String get projectList_createNew => '新建';
+
+  @override
+  String get nav_todo => '待办';
+
+  @override
+  String get nav_activity => '动态';
+
+  @override
+  String get todo_attention => '需要处理';
+
+  @override
+  String get todo_continue => '继续上次的工作';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count 处标注冲突';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count 项有警告';
+  }
+
+  @override
+  String get todo_setup => '完成协作设置';
+
+  @override
+  String get todo_empty => '目前没有待办事项。';
+
+  @override
+  String get todo_emptyHint => '开始标注的项目会显示在这里，方便继续工作。';
+
+  @override
+  String get activityFeed_hint => '所有项目的最近工作';
+
+  @override
+  String todo_remaining(int count) {
+    return '剩余 $count 项';
+  }
+
+  @override
+  String get todo_resume => '继续标注';
+
+  @override
+  String get todo_recent => '最近动态';
+
+  @override
+  String get todo_seeAll => '查看全部';
+
+  @override
+  String get todo_allClear => '没有需要处理的事项。';
+
+  @override
+  String get todo_noContinue => '开始标注的项目会显示在这里。';
+
+  @override
+  String get todo_goProjects => '前往项目';
+
+  @override
+  String get nav_models => '模型';
+
+  @override
+  String get hub_title => 'AI 模型';
+
+  @override
+  String get hub_intro => '连接帮助标注的 AI，并直接应用到项目。';
+
+  @override
+  String get hub_connected => '已连接的 AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc => '查看图片和文本并建议标注。使用你自己的 API 密钥从本设备直接调用。';
+
+  @override
+  String get hub_keySet => '输入密钥';
+
+  @override
+  String get hub_keyChange => '更换密钥';
+
+  @override
+  String get hub_agentTitle => 'PC 智能体 (MCP)';
+
+  @override
+  String get hub_agentDesc => '让你已在用的智能体（Claude Desktop、Cursor 等）查看数据并建议标注。';
+
+  @override
+  String get hub_agentOpen => '连接设置';
+
+  @override
+  String get hub_importTitle => '导入自己模型的预测';
+
+  @override
+  String get hub_importDesc => '导入自己运行的模型结果（COCO、YOLO、JSON 等），在审核页面查看。';
+
+  @override
+  String get hub_pickProject => '选择项目';
+
+  @override
+  String get hub_apply => '应用到项目';
+
+  @override
+  String get hub_importPredictions => '导入预测';
+
+  @override
+  String get hub_unsupportedMode => '此类型暂不支持 AI 自动标注';
+
+  @override
+  String get hub_noProjects => '创建项目后即可在此应用 AI。';
+
+  @override
+  String get hub_statusReady => '可用';
+
+  @override
+  String get hub_statusNeedsKey => '需要密钥';
+
+  @override
+  String get hub_statusOff => '未连接';
+
+  @override
+  String get hub_statusUnsupported => '仅限电脑';
+
+  @override
+  String get local_title => '开源模型';
+
+  @override
+  String get local_intro => 'Apache、MIT 许可的模型，下载到此浏览器使用。文件不会离开本设备。';
+
+  @override
+  String get local_runsHere => '在本设备上运行，文件不会发送到任何地方。首次运行需要时间下载模型。';
+
+  @override
+  String get local_taskClassify => '分类';
+
+  @override
+  String get local_taskDetect => '边框';
+
+  @override
+  String get local_taskCoco => '边框、80 类';
+
+  @override
+  String get local_descClassify => '无需训练，仅凭类别名称分类图像。';
+
+  @override
+  String get local_descDetect => '按类别名称查找物体并画框。';
+
+  @override
+  String get local_descCoco => '查找 80 类常见物体（person, car, dog…）。类别名称请用英文。';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return '约 ${mb}MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '${mb}MB';
+  }
+
+  @override
+  String get local_download => '下载';
+
+  @override
+  String get local_remove => '删除';
+
+  @override
+  String local_downloading(int pct) {
+    return '下载中 $pct%';
+  }
+
+  @override
+  String get local_ready => '已下载';
+
+  @override
+  String get local_failed => '下载失败';
+
+  @override
+  String get local_webOnly => '可在网页版（Chrome、Edge）中使用。';
+
+  @override
+  String get local_desktopHint =>
+      '先在那里让 AI 标注，标签会同步到此应用和手机；开启 Drive 备份后文件也会同步过来。';
+
+  @override
+  String get segmentation_toolSmart => 'AI 选择';
+
+  @override
+  String get segmentation_smartHint => '点击物体，AI 会涂出区域。添加更多点来微调。';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model (CPU)';
+  }
+
+  @override
+  String get segmentation_smartBusy => '正在查找区域…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI 选择失败：$error';
+  }
+
+  @override
+  String get local_taskSegment => '区域';
+
+  @override
+  String get local_descSegment => '用于“AI 选择”工具：点击物体即可取出区域。';
+
+  @override
+  String get segmentation_smartAdd => '添加';
+
+  @override
+  String get segmentation_smartSubtract => '排除';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count 个点';
+  }
+
+  @override
+  String get segmentation_smartDone => '完成';
+
+  @override
+  String get segmentation_smartCancel => '取消';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model (GPU)';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI 选择：排除该部分';
+
+  @override
+  String get key_click => '点击';
+
+  @override
+  String get local_gpuTitle => 'GPU 加速 (WebGPU)';
+
+  @override
+  String get local_gpuDesc => '更快，但下载约大 4 倍。失败时改用 CPU。';
+
+  @override
+  String get local_gpuUnavailable => '此浏览器不支持，改用 CPU 运行。';
+
+  @override
+  String get local_gpuPhone => '手机上默认关闭。';
+
+  @override
+  String get local_deviceTitle => '本设备：';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '内存 ${gb}GB';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '剩余 $size';
+  }
+
+  @override
+  String get local_fitOk => '此设备应可运行';
+
+  @override
+  String get local_fitHard => '此设备可能带不动';
+
+  @override
+  String get local_whyNoSpace => '存储空间不足';
+
+  @override
+  String get local_whyLowSpace => '存储空间紧张';
+
+  @override
+  String get local_whyLowMemory => '内存可能不足';
+
+  @override
+  String get local_whyPhone => '对手机可能偏重';
+
+  @override
+  String get local_whySlowCpu => '无GPU时可能较慢';
+
+  @override
+  String get local_test => '试运行';
+
+  @override
+  String get local_testRunning => '正在试运行…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return '测试通过、$sec 秒、$device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return '测试失败：$error';
+  }
+
+  @override
+  String get projectList_statToday => '今日标注';
+
+  @override
+  String get projectList_statAttention => '待处理';
+
+  @override
+  String todo_todayDone(int count) {
+    return '今日标注 $count 个';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return '另有 $count 个进行中';
+  }
+
+  @override
+  String get local_groupClassify => '逐项分类';
+
+  @override
+  String get local_groupBox => '框';
+
+  @override
+  String get local_groupRegion => '涂抹区域、多边形';
+
+  @override
+  String local_groupFits(int count) {
+    return '适用于你的 $count 个项目';
+  }
+
+  @override
+  String get local_groupNoFit => '暂无匹配的项目';
+
+  @override
+  String get local_recommended => '推荐';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return '最近应用：$project、$count 条建议、$when';
+  }
+
+  @override
+  String get configPage_defaultName => '新项目';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return '例如：$examples';
+  }
+
+  @override
+  String get configPage_useExamples => '填入示例';
+
+  @override
+  String get configPage_needClass => '至少添加一个类别后即可创建。';
+
+  @override
+  String get configPage_noDataTitle => '不添加数据继续吗？';
+
+  @override
+  String get configPage_noDataBody => '还没有要标注的文件。之后可以在项目设置中添加。';
+
+  @override
+  String get configPage_addDataNow => '添加数据';
+
+  @override
+  String get configPage_skipData => '稍后添加';
+
+  @override
+  String get projectTile_addData => '添加数据';
+
+  @override
+  String get projectTile_noData => '暂无数据';
+
+  @override
+  String get projectList_trySample => '用示例试试';
+
+  @override
+  String get projectList_trySampleHint => '9 张图形图片，大约一分钟。试完可以删除。';
+
+  @override
+  String get sample_name => '示例：图形分类';
+
+  @override
+  String get sample_circle => '圆形';
+
+  @override
+  String get sample_square => '方形';
+
+  @override
+  String get sample_triangle => '三角形';
+
+  @override
+  String get review_changedSinceApproval => '通过后标注已更改，请重新审核。';
+
+  @override
+  String get review_changedShort => '通过后已更改';
+
+  @override
+  String projectTile_approved(int approved) {
+    return '已通过 $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '确认后更改 $count';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return '已通过 ($percent%)';
+  }
+
+  @override
+  String get submit_action => '提交';
+
+  @override
+  String get submit_title => '提交审核';
+
+  @override
+  String get submit_hint => '审核者只能看到你提交的标注。提交后再修改，需要重新提交。';
+
+  @override
+  String get submit_selectAll => '全选';
+
+  @override
+  String submit_button(int count) {
+    return '提交 $count 项';
+  }
+
+  @override
+  String get submit_none => '没有需要提交的新标注';
+
+  @override
+  String submit_done(int count) {
+    return '已提交 $count 项';
+  }
+
+  @override
+  String get submit_failed => '提交失败。请检查网络后重试。';
+
+  @override
+  String get submit_warning => '有问题';
+
+  @override
+  String get submit_resubmit => '提交后已修改';
+
+  @override
+  String get submit_submitted => '已提交';
+
+  @override
+  String get submit_withdraw => '撤回提交';
+
+  @override
+  String get submit_current => '提交此项';
+
+  @override
+  String get review_submitted => '已提交';
+
+  @override
+  String review_submittedBy(String name) {
+    return '$name 已提交';
+  }
+
+  @override
+  String get labeling_export => '导出';
+
+  @override
+  String get projectTile_continue => '继续';
+
+  @override
+  String get activity_trendSoon => '记录满两天后会显示趋势线。';
+
+  @override
+  String get common_undo => '撤销';
+
+  @override
+  String review_approvedOne(String name) {
+    return '已通过：$name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '已通过 $count 项';
+  }
+
+  @override
+  String get review_viewList => '列表';
+
+  @override
+  String get review_viewGrid => '网格';
+
+  @override
+  String get review_viewByClass => '按类别';
+
+  @override
+  String get review_previewEmpty => '选择一个项目即可在此放大查看';
+
+  @override
+  String get review_openInLabeling => '在标注界面打开';
+
+  @override
+  String get review_noPreview => '此项目没有图片。请在标注界面查看数据。';
+
+  @override
+  String review_position(int index, int total) {
+    return '第 $index / $total 项';
+  }
+
+  @override
+  String get dispute_compare => '叠加对比';
+
+  @override
+  String get dispute_compareHint => '每个人用不同颜色叠加。点按名字可显示或隐藏。';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '已提交 $count';
+  }
+
+  @override
+  String get projectTile_submittedTip => '已提交审核但尚未通过的标注';
+
+  @override
+  String get common_save => '保存';
+
+  @override
+  String get review_noteTitle => '修改备注';
+
+  @override
+  String get review_noteDelete => '删除备注';
+
+  @override
+  String get review_reasonClass => '类别错误';
+
+  @override
+  String get review_reasonBounds => '边界不准';
+
+  @override
+  String get review_reasonMissing => '有遗漏';
+
+  @override
+  String get review_reasonExtra => '多余标注';
+
+  @override
+  String get review_reasonUnclear => '难以判断';
+
+  @override
+  String get review_notePeek => '备注';
+
+  @override
+  String get local_fitNote => '根据浏览器提供的设备信息(内存、存储)估算。要确认请点“试运行”。';
+
+  @override
+  String get review_addNote => '添加备注';
+
+  @override
+  String get review_editNote => '编辑备注';
+
+  @override
+  String get firstSteps_title => '入门步骤';
+
+  @override
+  String get firstSteps_body => '把这四步各做一次，就能掌握整个流程。';
+
+  @override
+  String get firstSteps_create => '创建项目';
+
+  @override
+  String get firstSteps_label => '添加标签';
+
+  @override
+  String get firstSteps_review => '审核标签';
+
+  @override
+  String get firstSteps_export => '导出';
+
+  @override
+  String get firstSteps_go => '去试试';
+
+  @override
+  String get firstSteps_allDone => '所有步骤都试过了。现在用你自己的数据开始吧。';
+
+  @override
+  String get firstSteps_showOnList => '在项目列表中重新显示';
+
+  @override
+  String get tip_review => '在这里通过标签，或标记需要修改的标签。第一次审核？先看看使用方法。';
+
+  @override
+  String get tip_project => '添加数据，再定好要贴的名称（类别），就能开始标注。第一次创建项目？先看看使用方法。';
+
+  @override
+  String get firstSteps_createHint => '把数据和名称放在一起';
+
+  @override
+  String get firstSteps_labelHint => '为每一项选对名称';
+
+  @override
+  String get firstSteps_reviewHint => '对的点通过，错的标为需修改';
+
+  @override
+  String get firstSteps_exportHint => '下载训练用文件（COCO、YOLO 等）';
+
+  @override
+  String get projectList_orOwnData => '或用自己的数据开始';
+
+  @override
+  String get data_pickFolder => '选择文件夹';
+
+  @override
+  String get data_pickFiles => '选择文件';
+
+  @override
+  String get data_moreSources => '从其他位置';
+
+  @override
+  String get data_dropTitle => '把文件夹或文件拖到这里';
+
+  @override
+  String get data_addTitle => '添加要标注的数据';
+
+  @override
+  String get data_sourceBodyFolder => '文件夹不复制，直接读取原位置。选择的文件保存在此浏览器中。也支持 ZIP。';
+
+  @override
+  String get data_sourceBodyFiles => '选择的文件保存在此浏览器中。也支持 ZIP。';
+
+  @override
+  String get data_dropMore => '要添加更多，拖到此页面任意位置即可。';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return '从文件夹名中找到 $count 个类别候选。';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return '从文件名中找到 $count 个类别候选。';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return '已设置从名称中找到的 $count 个类别。可在下一步修改。';
+  }
+
+  @override
+  String get data_useAsClasses => '设为类别';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return '已添加 $count 条数据和从文件夹名中找到的 $classes 个类别。确认后点“创建”。名称和标注类型可在第 1 步修改。';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return '已添加 $count 条数据。设置要贴的类别（标签名）后点“创建”。';
+  }
+
+  @override
+  String get projectList_quickFolder => '从文件夹直接开始';
+
+  @override
+  String get projectList_quickFiles => '从文件直接开始';
+
+  @override
+  String get projectList_quickHint => '文件夹名会成为项目名，子文件夹名会成为类别。也可以把文件夹拖到此页面。';
+
+  @override
+  String get projectList_dropToStart => '松开即可新建项目';
+
+  @override
+  String get class_rename => '重命名类别';
+
+  @override
+  String class_renamedLabels(int count) {
+    return '已同时修改 $count 个标注中的名称。';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return '删除类别“$name”?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '有 $count 个标注使用了此类别。删除后标注仍会保留,但名称将不在类别列表中。如只想改名,请使用重命名。';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return '显示文件列表 ($count)';
+  }
+
+  @override
+  String get ai_examplesTitle => '参考人工标注';
+
+  @override
+  String ai_examplesOn(int count) {
+    return '将人工标注的 $count 条标签作为示例一起发送，让 AI 遵循本项目的标准。请求会变大，但从第二项开始示例部分会被缓存，费用随之降低。';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return '用人工标注的 $count 条标签，为本项目中每个类别建立外观基准。';
+  }
+
+  @override
+  String get ai_examplesNone => '还没有人工标注或已确认的标签。标注几项之后，AI 就能把它们当作示例参考。';
+
+  @override
+  String get ai_examplesNeedAll => '要让此模型使用示例，每个类别至少需要一条人工标签。';
+
+  @override
+  String ai_checkButton(int count) {
+    return '先用 $count 条人工标签试一试';
+  }
+
+  @override
+  String get ai_checkHint => '在未用作示例的人工标签上运行 AI 并进行比较，结果不会保存。';
+
+  @override
+  String get ai_checkRunning => '正在与人工标签比较';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return '$total 条人工标签中有 $agreed 条一致。';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '有 $count 条无法检查。';
+  }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return '先在人工标注的 $count 项上运行模型，为每个类别调整保留框所需的分数阈值。';
+  }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return '重做未确认的 AI 初稿 ($count 项)';
+  }
+
+  @override
+  String get ai_scopeAllHint => '人工标注或修改过的标签也会被 AI 的答案替换。';
+
+  @override
+  String get ai_overwriteTitle => '要替换人工标签吗？';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '人工标注或修改过的 $count 条标签将被 AI 的答案替换。完成后可以撤销。';
+  }
+
+  @override
+  String get ai_overwriteConfirm => '替换';
+
+  @override
+  String get ai_undo => '撤销本次 AI 初稿';
+
+  @override
+  String ai_undone(int count) {
+    return '已将 $count 项恢复到 AI 初稿之前。';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '有 $count 项之后被人修改或确认过，因此保持不变。';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker => '正确就保留，不对就修改。提交后由审核者确认。';
+
+  @override
+  String get labeling_aiNext => '下一个';
+
+  @override
+  String get ai_reviewNow => '现在确认';
+
+  @override
+  String get review_discardDrafts => '丢弃显示的 AI 初稿';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return '要清除 $count 个无人修改过的 AI 初稿的标签吗？人工修改过的初稿会保留。';
+  }
+
+  @override
+  String get review_discard => '丢弃';
+
+  @override
+  String review_discarded(int count) {
+    return '已丢弃 $count 个 AI 初稿。';
+  }
+
+  @override
+  String get submit_aiDraft => '仍是 AI 初稿（尚未查看）';
+
+  @override
+  String get stage_empty => '空白';
+
+  @override
+  String get stage_aiDraft => 'AI 初稿';
+
+  @override
+  String get stage_labeled => '已标注';
+
+  @override
+  String get stage_submitted => '已提交';
+
+  @override
+  String get stage_needsFix => '需修改';
+
+  @override
+  String get stage_approved => '已通过';
+
+  @override
+  String get stage_changed => '通过后有改动';
+
+  @override
+  String get labeling_changedTitle => '这个标注在通过后被改动了';
+
+  @override
+  String get labeling_changedBody => '保持现状的话，审核者会再次检查。';
+
+  @override
+  String get review_sortLowConfidence => '置信度从低到高';
+
+  @override
+  String review_confidence(int percent) {
+    return '置信度 $percent%';
+  }
+
+  @override
+  String get review_noScore => '无分数';
+
+  @override
+  String get labeling_needsFixTitle => '审核者要求修改';
+
+  @override
+  String get labeling_needsFixBody => '改好标注后，审核者会再次检查。';
+
+  @override
+  String get labeling_needsFixSubmit => '改好标注后，请重新提交审核。';
+
+  @override
+  String get labeling_fixedTitle => '已修改，等待审核';
+
+  @override
+  String get labeling_fixedBody => '审核者通过后即完成。';
+
+  @override
+  String get labeling_fixedSubmit => '重新提交后，审核者就可以通过。';
+
+  @override
+  String get review_fixedSinceFlag => '要求后已修改';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return '未确认的 AI 初稿 $ai 个和需修改的 $fix 个也会一并导出。';
+  }
+
+  @override
+  String get cycle_review => '审核';
+
+  @override
+  String get cycle_byHand => '手动标注';
+
+  @override
+  String get cycle_fixAgain => '改好再审';
+
+  @override
+  String get cycle_changed => '通过后改动需重新审核';
+
+  @override
+  String get guide_cycle_t => '从标注到通过';
+
+  @override
+  String get guide_cycle_b => '被退回需修改时，改好后再审核。通过后再修改，需要重新审核。';
+
+  @override
+  String get firstSteps_cycle => '查看流程';
+
+  @override
+  String get flow_kind => '名称和类型';
+
+  @override
+  String get flow_data => '数据';
+
+  @override
+  String get flow_classes => '类别';
+
+  @override
+  String get flow_labeling => '标注';
+
+  @override
+  String get flow_suggest => '从名称推荐';
+
+  @override
+  String get flow_invite => '邀请链接';
+
+  @override
+  String get flow_submit => '提交';
+
+  @override
+  String get flow_readOnly => '只读';
+
+  @override
+  String get flow_agent => 'PC 代理';
+
+  @override
+  String get flow_import => '导入预测';
+
+  @override
+  String get flow_examples => '人工标注示例';
+
+  @override
+  String get flow_checkFix => '确认或修改';
+
+  @override
+  String get guide_pc0_t => '项目一览';
+
+  @override
+  String get guide_pc0_b => '创建、标注、审核，然后导出。先添加数据，会从文件名中找出类别候选。';
+
+  @override
+  String get guide_cb0_t => '协作一览';
+
+  @override
+  String get guide_cb0_b => '所有者用邀请链接邀请成员。编辑成员提交的标注由审核成员通过或退回。';
+
+  @override
+  String get guide_ai0_t => 'AI 初稿一览';
+
+  @override
+  String get guide_ai0_b =>
+      '无论用哪种方式运行，结果都会作为 AI 初稿进入。经人确认或修改后成为标注；给几个人工标注作示例，结果会更准。';
+
+  @override
+  String get guide_title_ai => 'AI 初稿使用方法';
 }

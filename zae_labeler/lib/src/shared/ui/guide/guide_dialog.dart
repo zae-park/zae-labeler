@@ -9,6 +9,9 @@ import '../platform.dart';
 import '../widgets/key_cap.dart';
 import 'guide_painter.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 진행도 [t]와 입력 환경으로 그림을 만듭니다.
 typedef GuideSceneBuilder = GuidePainter Function(double t, bool touch, ThemeData theme);
 
@@ -39,7 +42,7 @@ class GuideButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      IconButton(key: const Key('guide-button'), icon: const Icon(Icons.help_outline_rounded), tooltip: context.l10n.guide_title, onPressed: onPressed);
+      IconButton(key: const Key('guide-button'), icon: const Icon(LucideIcons.circleQuestionMark), tooltip: context.l10n.guide_title, onPressed: onPressed);
 }
 
 class GuideDialog extends StatefulWidget {
@@ -95,7 +98,7 @@ class _GuideDialogState extends State<GuideDialog> with SingleTickerProviderStat
               padding: const EdgeInsets.fromLTRB(20, 12, 8, 0),
               child: Row(
                 children: [
-                  Icon(Icons.school_outlined, size: 20, color: scheme.primary),
+                  Icon(LucideIcons.graduationCap, size: 20, color: scheme.primary),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
@@ -105,7 +108,7 @@ class _GuideDialogState extends State<GuideDialog> with SingleTickerProviderStat
                     ),
                   ),
                   Text('${_page + 1} / ${steps.length}', style: theme.textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
-                  IconButton(tooltip: l.common_close, icon: const Icon(Icons.close_rounded), onPressed: () => Navigator.pop(context)),
+                  IconButton(tooltip: l.common_close, icon: const Icon(LucideIcons.x), onPressed: () => Navigator.pop(context)),
                 ],
               ),
             ),
@@ -184,7 +187,7 @@ class _StepView extends StatelessWidget {
           AspectRatio(
             aspectRatio: 16 / 9,
             child: DecoratedBox(
-              decoration: BoxDecoration(color: scheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(14)),
+              decoration: BoxDecoration(color: scheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
               child: RepaintBoundary(
                 child: AnimatedBuilder(
                   animation: anim,

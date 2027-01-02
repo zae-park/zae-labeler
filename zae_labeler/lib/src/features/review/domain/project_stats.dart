@@ -1,6 +1,7 @@
 // lib/src/features/review/domain/project_stats.dart
 //
 // 검수·통계 화면에 필요한 값을 한 번에 계산합니다(순수 함수, 저장소 접근 없음).
+import '../../../core/logic/item_stage.dart';
 import '../../../core/models/label/label_model.dart';
 import '../../../core/models/project/project_model.dart';
 import '../../../core/logic/cross_pairing.dart';
@@ -32,6 +33,12 @@ class ReviewItem {
   /// 저장된 라벨(썸네일 겹침용). 없으면 null.
   final LabelModel? label;
 
+  /// 확인했지만 그 뒤에 라벨이 바뀜(다시 검수 필요). 이때 [mark]는 null입니다.
+  final bool changedSinceApproval;
+
+  /// 수정 필요로 돌려보낸 뒤 라벨을 고침(다시 검수 대기)
+  final bool fixedSinceFlag;
+
   const ReviewItem({
     required this.index,
     required this.id,
@@ -42,7 +49,13 @@ class ReviewItem {
     required this.mark,
     this.aiDraft,
     this.label,
+    this.changedSinceApproval = false,
+    this.fixedSinceFlag = false,
   });
+
+  /// 단계(빈칸, AI 초벌, 라벨 있음, 제출됨, 수정 필요, 승인됨). [submitted]: 지금 내용으로 검수에 냄.
+  ItemStage stage({bool submitted = false}) =>
+      itemStageOf(labeled: status != LabelStatus.incomplete, mark: mark, changedSinceApproval: changedSinceApproval, submitted: submitted);
 }
 
 /// 클래스 하나의 통계.
@@ -95,8 +108,11 @@ class ProjectStats {
 
   int get total => items.length;
 
-  /// 아무 표시가 없는 항목(AI 제안은 따로 셈)
-  int get unreviewed => total - approved - needsFix - aiSuggested;
+  /// 라벨이 있는데 아무 표시가 없는 항목(AI 제안은 따로, 라벨 없는 항목은 검수할 것이 없어 뺌)
+  int get unreviewed => items.where((i) => i.status != LabelStatus.incomplete && i.mark == null).length;
+
+  /// 확인할 수 있는 항목인지: 라벨이 있어야 확인합니다(이미 확인한 것은 해제할 수 있게 둠).
+  static bool canBeApproved(ReviewItem i) => i.status != LabelStatus.incomplete || i.mark?.status == ReviewStatus.approved;
 
   /// 사람이 아직 확인하지 않은 라벨(표시 없음 또는 AI 제안). "보이는 항목 확인"의 대상입니다.
   static bool awaitsApproval(ReviewItem i) => i.status != LabelStatus.incomplete && (i.mark == null || i.mark!.status == ReviewStatus.aiSuggested);
@@ -132,9 +148,11 @@ ReviewItem reviewItemOf(Project project, int index, String id, String name, Labe
     status: LabelValidator.getStatus(project, label),
     classes: counts.keys.toSet(),
     counts: counts,
-    mark: project.review[id],
+    mark: project.review.effectiveMark(id, label),
     aiDraft: project.review.aiDraftOf(id),
     label: label,
+    changedSinceApproval: project.review.isChangedSinceApproval(id, label),
+    fixedSinceFlag: project.review.isFixedSinceFlag(id, label),
   );
 }
 
@@ -191,6 +209,19 @@ ProjectStats computeProjectStats(Project project, List<LabelModel> labels) {
 
 enum StatusFilter { all, complete, warning, incomplete }
 
+/// AI 초벌을 확신 낮은 순으로(점수 없는 항목은 원래 순서대로 뒤에). 같은 점수는 원래 순서를 지킵니다.
+List<ReviewItem> sortByConfidence(List<ReviewItem> items) {
+  int? scoreOf(ReviewItem i) => i.mark?.status == ReviewStatus.aiSuggested ? i.mark!.score : null;
+  final indexed = [...items.indexed];
+  indexed.sort((a, b) {
+    final sa = scoreOf(a.$2), sb = scoreOf(b.$2);
+    if (sa != null && sb != null && sa != sb) return sa.compareTo(sb);
+    if ((sa == null) != (sb == null)) return sa == null ? 1 : -1;
+    return a.$1.compareTo(b.$1);
+  });
+  return [for (final (_, i) in indexed) i];
+}
+
 enum ReviewFilter {
   all,
   unreviewed,
@@ -203,6 +234,9 @@ enum ReviewFilter {
 
   /// 공동 작업에서 의견이 갈려 검수 대기 중인 항목
   disputed,
+
+  /// 공동 작업에서 작업자가 낸 그대로이고 아직 확인하지 않은 항목(검수 대기열)
+  submitted,
 }
 
 /// 검수 목록 거르기. [classFilter]가 있으면 그 클래스가 쓰인 항목만. [disputed]: 검수 대기 중인 항목 id.
@@ -213,6 +247,7 @@ List<ReviewItem> filterReviewItems(
   String? classFilter,
   String query = '',
   Set<String> disputed = const {},
+  Set<String> submitted = const {},
 }) {
   final q = query.trim().toLowerCase();
   return [
@@ -225,12 +260,13 @@ List<ReviewItem> filterReviewItems(
           } &&
           switch (review) {
             ReviewFilter.all => true,
-            ReviewFilter.unreviewed => it.mark == null,
+            ReviewFilter.unreviewed => it.status != LabelStatus.incomplete && it.mark == null,
             ReviewFilter.approved => it.mark?.status == ReviewStatus.approved,
             ReviewFilter.needsFix => it.mark?.status == ReviewStatus.needsFix,
             ReviewFilter.aiSuggested => it.mark?.status == ReviewStatus.aiSuggested,
             ReviewFilter.aiEdited => it.aiDraft?.edited ?? false,
             ReviewFilter.disputed => disputed.contains(it.id),
+            ReviewFilter.submitted => submitted.contains(it.id) && it.mark?.status != ReviewStatus.approved,
           } &&
           (classFilter == null || it.classes.contains(classFilter)) &&
           (q.isEmpty || it.name.toLowerCase().contains(q)))

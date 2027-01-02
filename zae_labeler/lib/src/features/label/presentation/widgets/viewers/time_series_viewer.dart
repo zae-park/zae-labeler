@@ -73,11 +73,25 @@ class TimeSeriesChart extends StatelessWidget {
     );
   }
 
-  // 시계열 데이터를 FlSpot 리스트로 변환
+  /// 그릴 점 수 한도. 넘으면 구간마다 최소·최대만 남겨 모양을 지키며 줄입니다.
+  static const int maxSpots = 4000;
+
+  // 시계열 데이터를 FlSpot 리스트로 변환(큰 파일은 줄여서)
   List<FlSpot> generateSpots(List<double> data) {
-    List<FlSpot> spots = [];
-    for (int i = 0; i < data.length; i++) {
-      spots.add(FlSpot(i.toDouble(), data[i]));
+    final n = data.length;
+    if (n <= maxSpots) return [for (var i = 0; i < n; i++) FlSpot(i.toDouble(), data[i])];
+    final buckets = maxSpots ~/ 2;
+    final spots = <FlSpot>[];
+    for (var b = 0; b < buckets; b++) {
+      final from = b * n ~/ buckets, to = (b + 1) * n ~/ buckets;
+      var lo = from, hi = from;
+      for (var i = from + 1; i < to; i++) {
+        if (data[i] < data[lo]) lo = i;
+        if (data[i] > data[hi]) hi = i;
+      }
+      final (a, c) = lo <= hi ? (lo, hi) : (hi, lo);
+      spots.add(FlSpot(a.toDouble(), data[a]));
+      if (c != a) spots.add(FlSpot(c.toDouble(), data[c]));
     }
     return spots;
   }

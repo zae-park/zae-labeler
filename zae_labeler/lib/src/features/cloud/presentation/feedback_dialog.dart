@@ -15,6 +15,10 @@ import '../../auth/auth.dart';
 import '../application/app_features.dart';
 import '../application/feedback.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 const _githubIssues = 'https://github.com/zae-park/zae-labeler/issues/new/choose';
 
 /// [topic]과 [initialText]는 화면에서 미리 채울 때(예: 데스크톱 Drive 요청).
@@ -99,11 +103,13 @@ class _FeedbackDialogState extends ConsumerState<FeedbackDialog> {
     final guest = !signedIn && _guestAllowed;
     final github = TextButton.icon(
       key: const Key('feedback-github'),
-      icon: const Icon(Icons.open_in_new_rounded, size: 18),
+      icon: const Icon(LucideIcons.externalLink, size: 18),
       label: Text(l.feedback_github),
       onPressed: () => launchUrl(Uri.parse(_githubIssues), webOnlyWindowName: '_blank'),
     );
-    return AlertDialog(
+    return AppDialog(
+      iconData: LucideIcons.messageCircle,
+      tone: DialogTone.primary,
       title: Text(l.feedback_title),
       content: SizedBox(
         width: 480,
@@ -193,9 +199,9 @@ class FeedbackList extends ConsumerWidget {
                         key: ValueKey('feedback-${e.id}'),
                         contentPadding: EdgeInsets.zero,
                         leading: Icon(switch (e.kind) {
-                          FeedbackKind.feature => Icons.lightbulb_outline_rounded,
-                          FeedbackKind.problem => Icons.report_problem_outlined,
-                          FeedbackKind.other => Icons.chat_bubble_outline_rounded,
+                          FeedbackKind.feature => LucideIcons.lightbulb,
+                          FeedbackKind.problem => LucideIcons.triangleAlert,
+                          FeedbackKind.other => LucideIcons.messageCircle,
                         }),
                         title: Text(e.text),
                         subtitle: Text(
@@ -210,7 +216,7 @@ class FeedbackList extends ConsumerWidget {
                             if (e.email.isNotEmpty) e.email,
                             [e.platform, e.lang].where((s) => s.isNotEmpty).join('/'),
                             if (e.createdAt != null) loc.formatShortDate(e.createdAt!),
-                          ].where((s) => s.isNotEmpty).join(' · '),
+                          ].where((s) => s.isNotEmpty).join(', '),
                         ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -218,13 +224,13 @@ class FeedbackList extends ConsumerWidget {
                             if (e.email.isNotEmpty)
                               IconButton(
                                 tooltip: l.featureRequest_copyEmail,
-                                icon: const Icon(Icons.copy_rounded),
+                                icon: const Icon(LucideIcons.copy),
                                 onPressed: () => Clipboard.setData(ClipboardData(text: e.email)),
                               ),
                             IconButton(
                               key: ValueKey('feedback-respond-${e.id}'),
                               tooltip: l.feedback_respond,
-                              icon: Badge(isLabelVisible: e.isNew, smallSize: 8, child: const Icon(Icons.reply_rounded)),
+                              icon: Badge(isLabelVisible: e.isNew, smallSize: 8, child: const Icon(LucideIcons.reply)),
                               onPressed: () => showDialog<void>(
                                 context: context,
                                 builder: (_) => _RespondDialog(entry: e),
@@ -233,7 +239,7 @@ class FeedbackList extends ConsumerWidget {
                             IconButton(
                               key: ValueKey('feedback-done-${e.id}'),
                               tooltip: l.feedback_delete,
-                              icon: const Icon(Icons.delete_outline_rounded),
+                              icon: const Icon(LucideIcons.trash2),
                               onPressed: () async {
                                 await ref.read(feedbackServiceProvider).dismiss(e);
                                 ref.invalidate(feedbackListProvider);
@@ -295,7 +301,9 @@ class _RespondDialogState extends ConsumerState<_RespondDialog> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final muted = Theme.of(context).textTheme.bodySmall?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant);
-    return AlertDialog(
+    return AppDialog(
+      iconData: LucideIcons.reply,
+      tone: DialogTone.primary,
       title: Text(l.feedback_respond),
       content: SizedBox(
         width: 480,
@@ -356,7 +364,7 @@ class FeedbackRequestLink extends StatelessWidget {
   Widget build(BuildContext context) => TextButton.icon(
     key: ValueKey('feedback-request-$topic'),
     style: TextButton.styleFrom(visualDensity: VisualDensity.compact),
-    icon: const Icon(Icons.lightbulb_outline_rounded, size: 18),
+    icon: const Icon(LucideIcons.lightbulb, size: 18),
     label: Text(label ?? context.l10n.feedback_requestThis),
     onPressed: () => showFeedbackDialog(context, kind: kind, topic: topic, initialText: initialText),
   );
@@ -383,12 +391,12 @@ class MyFeedbackCard extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Icon(Icons.rate_review_outlined, size: 20, color: theme.colorScheme.primary),
+                Icon(LucideIcons.messageSquareText, size: 20, color: theme.colorScheme.primary),
                 const SizedBox(width: 8),
                 Expanded(child: Text(l.feedback_mineTitle, style: theme.textTheme.titleMedium)),
                 FilledButton.tonalIcon(
                   key: const Key('my-feedback-send'),
-                  icon: const Icon(Icons.add_comment_outlined, size: 18),
+                  icon: const Icon(LucideIcons.messageSquarePlus, size: 18),
                   label: Text(l.feedback_mineSend),
                   onPressed: () async {
                     await showFeedbackDialog(context);
@@ -415,7 +423,7 @@ class MyFeedbackCard extends ConsumerWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.subdirectory_arrow_right_rounded, size: 16, color: theme.colorScheme.primary),
+                      Icon(LucideIcons.cornerDownRight, size: 16, color: theme.colorScheme.primary),
                       const SizedBox(width: 4),
                       Expanded(child: Text(l.feedback_mineReply(e.reply), key: ValueKey('my-feedback-reply-${e.id}'))),
                     ],
@@ -444,7 +452,7 @@ class _StatusChip extends StatelessWidget {
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(color: bg, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
       child: Text(feedbackStatusLabel(context.l10n, status), style: Theme.of(context).textTheme.labelSmall?.copyWith(color: fg)),
     );
   }

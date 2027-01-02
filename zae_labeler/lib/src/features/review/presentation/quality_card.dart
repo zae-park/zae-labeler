@@ -100,11 +100,11 @@ class QualityCard extends ConsumerWidget {
                     DataCell(Text(pct(m.approvalRate))),
                     if (assigning)
                       DataCell(
-                        Text(m.assigned == 0 ? '–' : '${m.assignedDone}/${m.assigned} · ${pct(m.assignedRate)}', key: ValueKey('quality-assigned-${m.uid}')),
+                        Text(m.assigned == 0 ? '–' : '${m.assignedDone}/${m.assigned}, ${pct(m.assignedRate)}', key: ValueKey('quality-assigned-${m.uid}')),
                       ),
                     DataCell(Text('${m.needsFix}')),
                     DataCell(Text('${m.reviewsGiven}')),
-                    DataCell(Text(m.conflicts == 0 ? '0' : '${m.conflicts} · ${pct(m.meanAgreement)}')),
+                    DataCell(Text(m.conflicts == 0 ? '0' : '${m.conflicts}, ${pct(m.meanAgreement)}')),
                   ],
                 ),
             ],

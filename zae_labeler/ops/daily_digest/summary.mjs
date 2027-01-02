@@ -156,8 +156,8 @@ export function weeklySummary(feedback, now) {
   return { start, week, ranking, unhandled, oldestDays };
 }
 
-export function hasWeekly(w, ga) {
-  return w.week > 0 || w.unhandled > 0 || (ga?.users ?? 0) > 0;
+export function hasWeekly(w, ga, extra = {}) {
+  return w.week > 0 || w.unhandled > 0 || (ga?.users ?? 0) > 0 || (extra.fb?.signups ?? 0) > 0 || (extra.dev?.toDev?.length ?? 0) > 0;
 }
 
 // ── 주간 방문(GA4) ───────────────────────────────────────────────────────────
@@ -184,7 +184,10 @@ export function publicPath(path) {
 }
 
 /**
- * @param {{users: number, prevUsers: number, views: number, pages: [string, number][], sources: [string, number][]}} raw
+ * GA4 지난 7일 요약. trend는 오래된 주부터 4주 방문자 수(마지막이 이번 주).
+ * @param {{users: number, prevUsers?: number, views: number, pages: [string, number][], sources: [string, number][],
+ *   trend?: number[], newUsers?: number, sessions?: number, engagementSec?: number, engagementRate?: number,
+ *   devices?: [string, number][], countries?: [string, number][]}} raw
  */
 export function gaSummary(raw) {
   const groups = {};
@@ -198,15 +201,25 @@ export function gaSummary(raw) {
     const k = publicPath(p);
     pages[k] = (pages[k] || 0) + n;
   }
+  const trend = raw.trend ?? [raw.prevUsers ?? 0, raw.users];
+  const top = (rows) => [...(rows ?? [])].filter(([k]) => k && k !== '(not set)').sort((a, b) => b[1] - a[1]).slice(0, 3);
   return {
     users: raw.users,
-    prevUsers: raw.prevUsers,
+    prevUsers: raw.prevUsers ?? trend[trend.length - 2] ?? 0,
+    trend,
     views: raw.views,
+    newUsers: raw.newUsers ?? null,
+    sessions: raw.sessions ?? null,
+    // 사용자 한 명이 실제로 화면을 보고 있던 평균 시간(초)
+    avgEngageSec: raw.engagementSec != null && raw.users > 0 ? Math.round(raw.engagementSec / raw.users) : null,
+    engagementRate: raw.engagementRate ?? null,
     groups: Object.entries(groups).sort((a, b) => b[1] - a[1]),
     ai,
     pages: Object.entries(pages)
       .sort((a, b) => b[1] - a[1])
       .slice(0, 5),
+    devices: top(raw.devices),
+    countries: top(raw.countries),
   };
 }
 
@@ -216,47 +229,163 @@ function change(now, prev) {
   return pct === 0 ? '변화 없음' : `${pct > 0 ? '+' : ''}${pct}%`;
 }
 
+const DEVICE_NAMES = { desktop: '컴퓨터', mobile: '휴대폰', tablet: '태블릿' };
+const secText = (s) => (s >= 60 ? `${Math.floor(s / 60)}분 ${s % 60}초` : `${s}초`);
+const signed = (n) => (n > 0 ? `+${n}` : `${n}`);
+
 export function gaLines(ga) {
   if (!ga) return [];
   if (ga.error) return ['## 방문', '', `방문 수를 읽지 못했어요: ${ga.error}`, ''];
-  return [
-    '## 방문 (Google Analytics)',
-    '',
-    `방문자 ${ga.users}명(그 전 주 ${ga.prevUsers}명, ${change(ga.users, ga.prevUsers)}) · 페이지 보기 ${ga.views}회`,
-    '',
-    ...(ga.groups.length
-      ? ['| 들어온 경로 | 방문(세션) |', '|---|---:|', ...ga.groups.map(([g, n]) => `| ${GROUP_NAMES[g] || g} | ${n} |`), '']
-      : []),
-    ...(ga.ai.length ? [`AI 답변에서 온 방문: ${ga.ai.map(([s, n]) => `${s} ${n}`).join(', ')}`, ''] : []),
-    ...(ga.pages.length
-      ? ['| 많이 본 페이지 | 보기 |', '|---|---:|', ...ga.pages.map(([p, n]) => `| \`${p}\` | ${n} |`), '']
-      : []),
-  ];
+  const lines = ['## 방문 자세히 (Google Analytics)', ''];
+  lines.push(`- 방문자 ${ga.users}명(그 전 주 ${ga.prevUsers}명, ${change(ga.users, ga.prevUsers)}) · 페이지 보기 ${ga.views}회`);
+  if (ga.devices?.length) lines.push(`- 기기: ${ga.devices.map(([d, n]) => `${DEVICE_NAMES[d] || d} ${n}`).join(', ')}`);
+  if (ga.countries?.length) lines.push(`- 나라: ${ga.countries.map(([c, n]) => `${c} ${n}`).join(', ')}`);
+  lines.push('');
+  if (ga.groups.length) lines.push('| 들어온 경로 | 방문(세션) |', '|---|---:|', ...ga.groups.map(([g, n]) => `| ${GROUP_NAMES[g] || g} | ${n} |`), '');
+  if (ga.ai.length) lines.push(`AI 답변에서 온 방문: ${ga.ai.map(([s, n]) => `${s} ${n}`).join(', ')}`, '');
+  if (ga.pages.length) lines.push('| 많이 본 페이지 | 보기 |', '|---|---:|', ...ga.pages.map(([p, n]) => `| \`${p}\` | ${n} |`), '');
+  return lines;
 }
 
-export function weeklyTitle(w, end, ga) {
+// ── 주간: 가입·공동 작업(Firebase), 개발(GitHub) ─────────────────────────────
+
+/** 지난 7일 가입·공유 프로젝트·초대·기능 요청과 누적 가입자. */
+export function weeklyFirebase(raw, now) {
+  const start = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
+  const prevStart = new Date(now.getTime() - 14 * 24 * 3600 * 1000);
+  const inWeek = (t) => after(t, start, now);
+  return {
+    signups: raw.users.filter(inWeek).length,
+    prevSignups: raw.users.filter((t) => after(t, prevStart, start)).length,
+    totalUsers: raw.users.length,
+    shared: raw.shared.filter(inWeek).length,
+    invites: raw.invites.filter(inWeek).length,
+    requests: raw.requests.filter((r) => inWeek(r.at)).length,
+  };
+}
+
+/**
+ * 지난 7일 머지된 PR. 운영 배포는 release로 머지된 PR, 개발은 dev로 머지된 PR(버전 올리기 제외 안 함).
+ * @param {{number: number, title: string, base: string, merged_at: string|null}[]} prs
+ */
+export function weeklyDev(prs, now, repo = {}) {
+  const start = new Date(now.getTime() - 7 * 24 * 3600 * 1000);
+  const merged = prs.filter((p) => p.merged_at && after(new Date(p.merged_at), start, now));
+  return {
+    toDev: merged.filter((p) => p.base === 'dev').sort((a, b) => a.number - b.number),
+    deploys: merged.filter((p) => p.base === 'release').length,
+    stars: repo.stars ?? null,
+    forks: repo.forks ?? null,
+  };
+}
+
+/** 지난 주 이슈 본문에 숨겨 둔 숫자(누적 비교용). */
+export function readStats(body) {
+  const m = /<!-- digest-stats (\{.*?\}) -->/.exec(body || '');
+  if (!m) return null;
+  try {
+    return JSON.parse(m[1]);
+  } catch {
+    return null;
+  }
+}
+
+export function statsComment(fb, dev) {
+  return `<!-- digest-stats ${JSON.stringify({ users: fb?.totalUsers ?? null, stars: dev?.stars ?? null, forks: dev?.forks ?? null })} -->`;
+}
+
+/**
+ * 숫자를 문장으로: 한눈에(요약)와 해 볼 만한 것(최대 3개).
+ * 방문 수가 작을 때는 비율 대신 사람 수로 말합니다.
+ */
+export function weeklyInsights({ w, ga, fb, dev, prev }) {
+  const summary = [];
+  const actions = [];
+  const okGa = ga && !ga.error;
+
+  if (okGa) {
+    const trend = ga.trend.length > 1 ? ` 4주 흐름: ${ga.trend.join(' → ')}.` : '';
+    const small = ga.users < 30 && ga.trend.length > 1 ? ' 아직 수가 작아 주마다 크게 흔들려요.' : '';
+    summary.push(`방문자 **${ga.users}명**(그 전 주 ${ga.prevUsers}명).${trend}${small}`);
+    const parts = [];
+    if (ga.newUsers != null) parts.push(`처음 온 사람 ${ga.newUsers}명, 다시 온 사람 ${Math.max(0, ga.users - ga.newUsers)}명`);
+    if (ga.avgEngageSec != null) parts.push(`한 사람이 머문 시간 평균 ${secText(ga.avgEngageSec)}`);
+    if (ga.sessions) parts.push(`방문 한 번에 ${(ga.views / ga.sessions).toFixed(1)}페이지`);
+    if (parts.length) summary.push(`${parts.join(' · ')}.`);
+    const total = ga.groups.reduce((a, [, n]) => a + n, 0);
+    const of = (g) => ga.groups.find(([k]) => k === g)?.[1] ?? 0;
+    if (total > 0) {
+      const [g, n] = ga.groups[0];
+      const share = Math.round((n / total) * 100);
+      summary.push(`가장 많이 들어온 길: ${GROUP_NAMES[g] || g}(${share}%). 검색 ${of('search')} · AI 답변 ${of('ai')} · GitHub ${of('github')}.`);
+      if (of('search') + of('ai') === 0) {
+        actions.push('검색·AI 답변에서 온 방문이 없어요. Google Search Console에서 소개 페이지가 색인됐는지, 사이트맵이 제출됐는지 확인해 보세요.');
+      }
+    }
+    if (ga.avgEngageSec != null && ga.users >= 3 && ga.avgEngageSec < 20) {
+      actions.push(`머문 시간이 평균 ${secText(ga.avgEngageSec)}로 짧아요. 첫 화면에서 바로 써 볼 수 있는 예시 프로젝트나 "앱 열기" 버튼을 더 눈에 띄게 해 보세요.`);
+    }
+  }
+
+  if (fb) {
+    const conv = okGa && ga.newUsers ? ` 처음 온 ${ga.newUsers}명 중 가입 ${fb.signups}명.` : '';
+    summary.push(`새 가입 **${fb.signups}명**(그 전 주 ${fb.prevSignups}명, 누적 ${fb.totalUsers}명).${conv}`);
+    const collab = [fb.shared && `공유 프로젝트 ${fb.shared}개`, fb.invites && `초대 링크 ${fb.invites}개`, fb.requests && `기능 요청 ${fb.requests}건`].filter(Boolean);
+    if (collab.length) summary.push(`공동 작업·요청: ${collab.join(', ')}.`);
+    if (okGa && ga.newUsers >= 5 && fb.signups === 0) {
+      actions.push(`처음 온 사람이 ${ga.newUsers}명인데 가입은 없었어요. 로그인 없이도 쓸 수 있다는 점과 가입하면 좋은 점(클라우드 백업·공동 작업)을 첫 화면에 보여 주세요.`);
+    }
+  }
+
+  if (dev) {
+    const parts = [];
+    if (dev.toDev.length) parts.push(`dev에 머지한 PR ${dev.toDev.length}개`);
+    if (dev.deploys) parts.push(`운영 배포 ${dev.deploys}번`);
+    if (dev.stars != null) {
+      const d = prev?.stars != null && prev.stars !== dev.stars ? `(${signed(dev.stars - prev.stars)})` : '';
+      parts.push(`GitHub 스타 ${dev.stars}${d}`);
+    }
+    if (parts.length) summary.push(`${parts.join(' · ')}.`);
+    if (dev.toDev.length >= 3 && !dev.deploys) {
+      actions.push(`dev에 쌓인 변경이 ${dev.toDev.length}개인데 이번 주 운영 배포는 없었어요. 사용자에게 보이려면 배포를 고려해 보세요.`);
+    }
+  }
+
+  summary.push(`의견 ${w.week}건 · 처리 전 ${w.unhandled}건${w.unhandled ? `(가장 오래된 것 ${w.oldestDays}일 전)` : ''}.`);
+  if (w.unhandled && w.oldestDays >= 7) actions.unshift(`처리 전 의견 ${w.unhandled}건 중 가장 오래된 것이 ${w.oldestDays}일 됐어요. 운영자 화면에서 상태나 답을 남겨 주세요.`);
+
+  return { summary, actions: actions.slice(0, 3) };
+}
+
+export function weeklyTitle(w, end, ga, fb) {
   const day = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' }).format(end);
-  const visit = ga && !ga.error ? ` · 방문자 ${ga.users}` : '';
-  return `[주간 정리] ${day}${visit} · 의견 ${w.week} · 처리 전 ${w.unhandled}`;
+  const visit = ga && !ga.error ? ` · 방문자 ${ga.users}(${signed(ga.users - ga.prevUsers)})` : '';
+  const join = fb ? ` · 가입 ${fb.signups}` : '';
+  return `[주간 정리] ${day}${visit}${join} · 의견 ${w.week} · 처리 전 ${w.unhandled}`;
 }
 
-export function weeklyBody(w, end, mention, ga) {
+/**
+ * @param {{fb?: object, dev?: object, prev?: object}} [extra] 가입·개발 요약과 지난주 숫자
+ */
+export function weeklyBody(w, end, mention, ga, extra = {}) {
+  const { fb, dev, prev } = extra;
+  const { summary, actions } = weeklyInsights({ w, ga, fb, dev, prev });
   return [
-    `${mention ? `@${mention} ` : ''}지난 7일 방문과 의견 정리입니다. 무엇을 먼저 할지 정할 때 참고하세요.`,
+    `${mention ? `@${mention} ` : ''}지난 7일 정리입니다.`,
     '',
     `기간: ${kst(w.start)} ~ ${kst(end)} (한국 시간)`,
     '',
+    '## 한눈에',
+    '',
+    ...summary.map((s) => `- ${s}`),
+    '',
+    ...(actions.length ? ['## 해 볼 만한 것', '', ...actions.map((a) => `- [ ] ${a}`), ''] : []),
     ...gaLines(ga),
-    '## 의견',
-    '',
+    ...(dev?.toDev.length ? ['## 이번 주 dev에 들어간 변경', '', ...dev.toDev.slice(0, 15).map((p) => `- #${p.number} ${p.title}`), ''] : []),
     ...(w.ranking.length
-      ? ['| 순위 | 주제 | 개수 |', '|---:|---|---:|', ...w.ranking.map(([k, n], i) => `| ${i + 1} | ${feedbackName(k)} | ${n} |`)]
-      : ['지난 7일 동안 새 의견은 없었어요.']),
-    '',
-    `아직 상태·답을 남기지 않은 의견: ${w.unhandled}건${w.unhandled ? ` (가장 오래된 것 ${w.oldestDays}일 전)` : ''}`,
-    '',
-    '같은 글은 한 번만 셌어요. 내용은 앱의 계정 메뉴 → 운영자 화면에서 볼 수 있어요.',
-    '',
+      ? ['## 의견', '', '| 순위 | 주제 | 개수 |', '|---:|---|---:|', ...w.ranking.map(([k, n], i) => `| ${i + 1} | ${feedbackName(k)} | ${n} |`), '', '같은 글은 한 번만 셌어요. 내용은 앱의 계정 메뉴 → 운영자 화면에서 볼 수 있어요.', '']
+      : []),
     '_매주 월요일 자동으로 만들어지는 이슈입니다(`.github/workflows/weekly_digest.yml`). 이전 주간 정리는 자동으로 닫힙니다._',
+    statsComment(fb, dev),
   ].join('\n');
 }

@@ -16,7 +16,15 @@ import '../../widgets/viewers/image_aligned_overlay.dart';
 import 'base_labeling_page.dart';
 import '../../widgets/zoom_pan_canvas.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
+  /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
+  @override
+  ImageProvider? viewerProviderFor(Object source) => rawImageProvider(source);
+
   const PolygonLabelingPage({super.key, required super.viewModel});
 
   /// 누르기·끌기가 그리기/편집이므로 확대/이동은 끕니다.
@@ -54,7 +62,7 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
       title: vm.isDrawing
           ? l.polygon_points(vm.draft.length)
           : sel != null
-          ? '${l.polygon_polygons} ${sel + 1} · ${vm.polygons[sel].classLabel}'
+          ? '${l.polygon_polygons} ${sel + 1}, ${vm.polygons[sel].classLabel}'
           : null,
       chips: [
         for (var i = 0; i < classes.length; i++)
@@ -62,14 +70,14 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
       ],
       actions: [
         if (vm.isDrawing) ...[
-          quickAction('finish', Icons.check_rounded, l.polygon_finish, vm.canFinishDraft ? vm.finishDraft : null),
-          quickAction('remove-last', Icons.backspace_outlined, l.canvas_removeLastPoint, vm.removeLastDraftPoint),
-          quickAction('cancel', Icons.close_rounded, l.polygon_cancel, vm.cancelDraft, destructive: true),
+          quickAction('finish', LucideIcons.check, l.polygon_finish, vm.canFinishDraft ? vm.finishDraft : null),
+          quickAction('remove-last', LucideIcons.delete, l.canvas_removeLastPoint, vm.removeLastDraftPoint),
+          quickAction('cancel', LucideIcons.x, l.polygon_cancel, vm.cancelDraft, destructive: true),
         ] else ...[
-          if (sel != null) quickAction('deselect', Icons.deselect_rounded, l.shortcut_deselect, () => vm.selectPolygon(null)),
-          if (sel != null) quickAction('delete', Icons.delete_outline, l.shortcut_deletePolygon, vm.deleteSelected, destructive: true),
-          quickAction('undo', Icons.undo_rounded, l.segmentation_undo, vm.canUndo ? vm.undo : null),
-          quickAction('redo', Icons.redo_rounded, l.segmentation_redo, vm.canRedo ? vm.redo : null),
+          if (sel != null) quickAction('deselect', LucideIcons.squareDashed, l.shortcut_deselect, () => vm.selectPolygon(null)),
+          if (sel != null) quickAction('delete', LucideIcons.trash2, l.shortcut_deletePolygon, vm.deleteSelected, destructive: true),
+          quickAction('undo', LucideIcons.undo2, l.segmentation_undo, vm.canUndo ? vm.undo : null),
+          quickAction('redo', LucideIcons.redo2, l.segmentation_redo, vm.canRedo ? vm.redo : null),
         ],
       ],
     );
@@ -93,20 +101,23 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
         ? Container(
             key: const Key('polygon-drawing'),
             padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
-            decoration: BoxDecoration(color: theme.colorScheme.primaryContainer.withValues(alpha: 0.55), borderRadius: BorderRadius.circular(12)),
+            decoration: BoxDecoration(
+              color: theme.colorScheme.primaryContainer.withValues(alpha: 0.55),
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Row(
                   children: [
-                    Icon(Icons.edit_rounded, size: 16, color: theme.colorScheme.onPrimaryContainer),
+                    Icon(LucideIcons.pencil, size: 16, color: theme.colorScheme.onPrimaryContainer),
                     const SizedBox(width: 8),
                     Expanded(child: Text(l.polygon_points(vm.draft.length), style: theme.textTheme.labelLarge)),
                     IconButton(
                       key: const Key('polygon-remove-last'),
                       tooltip: l.canvas_removeLastPoint,
                       visualDensity: VisualDensity.compact,
-                      icon: const Icon(Icons.backspace_outlined, size: 18),
+                      icon: const Icon(LucideIcons.delete, size: 18),
                       onPressed: vm.removeLastDraftPoint,
                     ),
                   ],
@@ -132,14 +143,10 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
             count: polygons.length,
             onPressed: () => showObjectListSheet(context, listenable: vm, title: l.polygon_polygons, build: (c) => _polygonList(c, vm)),
           ),
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
-      trailing: DangerTextButton(
-        icon: Icons.delete_sweep_outlined,
-        label: l.polygon_clear,
-        onPressed: polygons.isEmpty ? null : () => _confirmClear(context, vm),
-      ),
+      trailing: DangerTextButton(icon: LucideIcons.trash, label: l.polygon_clear, onPressed: polygons.isEmpty ? null : () => _confirmClear(context, vm)),
     );
     final hint = PanelHint([l.polygon_hint, canvasInputHint(context)], center: !wide);
 
@@ -196,7 +203,7 @@ class PolygonLabelingPage extends BaseLabelingPage<PolygonLabelingViewModel> {
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (c) => AlertDialog(
+      builder: (c) => AppDialog(
         content: Text(l.polygon_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.common_cancel)),

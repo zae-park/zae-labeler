@@ -5,6 +5,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 /// 안내 그림의 무대 크기(이 좌표로 그리면 실제 크기에 맞게 늘어납니다)
 const Size kGuideStage = Size(320, 180);
@@ -31,7 +32,7 @@ abstract class GuidePainter extends CustomPainter {
     canvas.save();
     canvas.translate((size.width - kGuideStage.width * s) / 2, (size.height - kGuideStage.height * s) / 2);
     canvas.scale(s);
-    canvas.clipRRect(RRect.fromRectAndRadius(Offset.zero & kGuideStage, const Radius.circular(12)));
+    canvas.clipRRect(RRect.fromRectAndRadius(Offset.zero & kGuideStage, const Radius.circular(AppTheme.radiusMd)));
     paintScene(canvas);
     canvas.restore();
   }
@@ -62,15 +63,17 @@ abstract class GuidePainter extends CustomPainter {
 
   // ── 글자 ──
 
-  TextPainter textPainter(String s, Color color, {double size = 10, bool bold = false, double? maxWidth}) => TextPainter(
-    text: TextSpan(
-      text: s,
-      style: textStyle.copyWith(color: color, fontSize: size, fontWeight: bold ? FontWeight.w700 : FontWeight.w500, height: 1.2),
-    ),
-    maxLines: 1,
-    ellipsis: maxWidth == null ? null : '…',
-    textDirection: TextDirection.ltr,
-  )..layout(maxWidth: maxWidth ?? double.infinity);
+  TextPainter textPainter(String s, Color color, {double size = 10, bool bold = false, double? maxWidth, int maxLines = 1, TextAlign align = TextAlign.left}) =>
+      TextPainter(
+        text: TextSpan(
+          text: s,
+          style: textStyle.copyWith(color: color, fontSize: size, fontWeight: bold ? FontWeight.w700 : FontWeight.w500, height: 1.2),
+        ),
+        maxLines: maxLines,
+        textAlign: align,
+        ellipsis: maxWidth == null ? null : '…',
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: maxWidth ?? double.infinity);
 
   /// [p]에 글자를 그립니다(왼쪽 위 기준, [center]면 가운데).
   Size drawText(Canvas c, String s, Offset p, {Color? color, double size = 10, bool bold = false, bool center = false, double? maxWidth}) {

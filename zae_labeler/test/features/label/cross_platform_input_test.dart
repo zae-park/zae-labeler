@@ -38,6 +38,8 @@ import 'package:zae_labeler/src/infra/files/local_file_store.dart';
 
 import '../../support/in_memory_storage_helper.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 const _desktop = Size(1400, 1000);
 const _phone = Size(400, 860);
 
@@ -173,7 +175,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('object-list-sheet')), findsOneWidget);
       expect(find.byKey(const ValueKey('box-0')), findsOneWidget);
-      await tester.tap(find.descendant(of: find.byKey(const ValueKey('box-0')), matching: find.byIcon(Icons.close_rounded)));
+      await tester.tap(find.descendant(of: find.byKey(const ValueKey('box-0')), matching: find.byIcon(LucideIcons.x)));
       await tester.pumpAndSettle();
       expect(vm.boxes, isEmpty);
     });
