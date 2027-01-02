@@ -3541,7 +3541,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_box1_t => '拖动绘制';
 
   @override
-  String get guide_box1_b => '选择类别，然后从物体一角拖到对角。即使从另一个框内开始，也会绘制新框。';
+  String get guide_box1_b => '选好类别，从物体的一角拖到对角。';
 
   @override
   String get guide_box2_t => '立即修改类别';
@@ -3553,7 +3553,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_box3_t => '点击选中后调整';
 
   @override
-  String get guide_box3_b => '点击框显示手柄。拖动手柄或边缘调整大小，拖动内部移动。此时类别标签会更改此框的类别。';
+  String get guide_box3_b => '点一下框会出现手柄。拖动可改大小和位置，点标签可改类别。';
 
   @override
   String get guide_box4_t => '选择重叠的框';
@@ -3664,7 +3664,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_pc1_t => '名称和标注类型';
 
   @override
-  String get guide_pc1_b => '为项目命名并选择任务（分类、框、轮廓、点、涂抹区域、片段等）。只接受适合该类型的数据格式。';
+  String get guide_pc1_b => '填写名称并选择任务类型。只接受符合该类型的数据。';
 
   @override
   String get guide_pc2_t => '添加数据';
@@ -3681,7 +3681,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_pc3_t => '设置类别（名称）';
 
   @override
-  String get guide_pc3_b => '先添加数据，就会根据文件夹和文件名给出建议。点击添加，拖动排序。前九个对应快捷键 1–9。';
+  String get guide_pc3_b => '点击从文件名找到的候选即可添加，拖动可调整顺序。前 9 个可用 1–9 键选择。';
 
   @override
   String get guide_pc4_t => '开始标注';
@@ -3708,7 +3708,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_rv3_t => 'AI 建议';
 
   @override
-  String get guide_rv3_b => 'AI 贴的标注或从其他工具导入的标注会显示为“AI 建议”。逐个打开，对的就确认，不对就修改。';
+  String get guide_rv3_b => 'AI 贴的标注或从其他工具导入的标注会显示为“AI 初稿”。逐个打开，对的就确认，不对就修改。';
 
   @override
   String get guide_rv4_t => '导出';
@@ -3720,7 +3720,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_cb1_t => '发送邀请链接';
 
   @override
-  String get guide_cb1_b => '开始协作，选择角色并创建邀请链接。链接有效 7 天，登录后打开的人即可加入。';
+  String get guide_cb1_b => '选择权限并创建邀请链接。链接 7 天内有效。';
 
   @override
   String get guide_cb2_t => '角色';
@@ -5136,9 +5136,66 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_cycle_t => '从标注到通过';
 
   @override
-  String get guide_cycle_b =>
-      '空白项可以手动标注，也可以用 AI 初稿填充。审核通过即完成；被退回需修改时，改好后再次审核。通过后再改标注，需要重新审核。共同作业中，提交标注后审核者才能看到。';
+  String get guide_cycle_b => '被退回需修改时，改好后再审核。通过后再修改，需要重新审核。';
 
   @override
   String get firstSteps_cycle => '查看流程';
+
+  @override
+  String get flow_kind => '名称和类型';
+
+  @override
+  String get flow_data => '数据';
+
+  @override
+  String get flow_classes => '类别';
+
+  @override
+  String get flow_labeling => '标注';
+
+  @override
+  String get flow_suggest => '从名称推荐';
+
+  @override
+  String get flow_invite => '邀请链接';
+
+  @override
+  String get flow_submit => '提交';
+
+  @override
+  String get flow_readOnly => '只读';
+
+  @override
+  String get flow_agent => 'PC 代理';
+
+  @override
+  String get flow_import => '导入预测';
+
+  @override
+  String get flow_examples => '人工标注示例';
+
+  @override
+  String get flow_checkFix => '确认或修改';
+
+  @override
+  String get guide_pc0_t => '项目一览';
+
+  @override
+  String get guide_pc0_b => '创建、标注、审核，然后导出。先添加数据，会从文件名中找出类别候选。';
+
+  @override
+  String get guide_cb0_t => '协作一览';
+
+  @override
+  String get guide_cb0_b => '所有者用邀请链接邀请成员。编辑成员提交的标注由审核成员通过或退回。';
+
+  @override
+  String get guide_ai0_t => 'AI 初稿一览';
+
+  @override
+  String get guide_ai0_b =>
+      '无论用哪种方式运行，结果都会作为 AI 初稿进入。经人确认或修改后成为标注；给几个人工标注作示例，结果会更准。';
+
+  @override
+  String get guide_title_ai => 'AI 初稿使用方法';
 }

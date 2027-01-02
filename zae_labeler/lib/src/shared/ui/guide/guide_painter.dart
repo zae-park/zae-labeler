@@ -63,15 +63,17 @@ abstract class GuidePainter extends CustomPainter {
 
   // ── 글자 ──
 
-  TextPainter textPainter(String s, Color color, {double size = 10, bool bold = false, double? maxWidth}) => TextPainter(
-    text: TextSpan(
-      text: s,
-      style: textStyle.copyWith(color: color, fontSize: size, fontWeight: bold ? FontWeight.w700 : FontWeight.w500, height: 1.2),
-    ),
-    maxLines: 1,
-    ellipsis: maxWidth == null ? null : '…',
-    textDirection: TextDirection.ltr,
-  )..layout(maxWidth: maxWidth ?? double.infinity);
+  TextPainter textPainter(String s, Color color, {double size = 10, bool bold = false, double? maxWidth, int maxLines = 1, TextAlign align = TextAlign.left}) =>
+      TextPainter(
+        text: TextSpan(
+          text: s,
+          style: textStyle.copyWith(color: color, fontSize: size, fontWeight: bold ? FontWeight.w700 : FontWeight.w500, height: 1.2),
+        ),
+        maxLines: maxLines,
+        textAlign: align,
+        ellipsis: maxWidth == null ? null : '…',
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: maxWidth ?? double.infinity);
 
   /// [p]에 글자를 그립니다(왼쪽 위 기준, [center]면 가운데).
   Size drawText(Canvas c, String s, Offset p, {Color? color, double size = 10, bool bold = false, bool center = false, double? maxWidth}) {

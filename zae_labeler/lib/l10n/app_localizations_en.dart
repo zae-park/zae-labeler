@@ -3733,7 +3733,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_box1_b =>
-      'Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.';
+      'Pick a class, then drag from one corner of the object to the opposite one.';
 
   @override
   String get guide_box2_t => 'Fix the class right away';
@@ -3747,7 +3747,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_box3_b =>
-      'Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.';
+      'Tap a box for handles. Drag to resize or move; tap a chip to change its class.';
 
   @override
   String get guide_box4_t => 'Picking overlapping boxes';
@@ -3876,7 +3876,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_pc1_b =>
-      'Name the project and pick the task (classification, boxes, outlines, points, painting regions, spans, …). Only data formats that fit the type are accepted.';
+      'Name it and pick the task type. Only data that fits the type is accepted.';
 
   @override
   String get guide_pc2_t => 'Add data';
@@ -3894,7 +3894,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_pc3_b =>
-      'Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.';
+      'Tap suggestions from file names to add them, drag to reorder. The first nine get keys 1–9.';
 
   @override
   String get guide_pc4_t => 'Start labeling';
@@ -3926,7 +3926,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_rv3_b =>
-      'Labels made by AI or brought in from another tool show as “AI suggestion”. Open each one to confirm or fix it.';
+      'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to confirm or fix it.';
 
   @override
   String get guide_rv4_t => 'Export';
@@ -3940,7 +3940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_cb1_b =>
-      'Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.';
+      'Pick a role and create an invite link. It works for 7 days.';
 
   @override
   String get guide_cb2_t => 'Roles';
@@ -5432,8 +5432,68 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_cycle_b =>
-      'Label an item yourself or let AI draft it. A reviewer then approves it, or sends it back as needs fix. Fix it and it goes back to review. If you change a label after approval, it is reviewed again. In shared projects, submit your labels so the reviewer sees them.';
+      'Items sent back as needs fix go to review again once fixed. Changing an approved label sends it back to review.';
 
   @override
   String get firstSteps_cycle => 'See the flow';
+
+  @override
+  String get flow_kind => 'Name and type';
+
+  @override
+  String get flow_data => 'Data';
+
+  @override
+  String get flow_classes => 'Classes';
+
+  @override
+  String get flow_labeling => 'Labeling';
+
+  @override
+  String get flow_suggest => 'Ideas from names';
+
+  @override
+  String get flow_invite => 'Invite link';
+
+  @override
+  String get flow_submit => 'Submit';
+
+  @override
+  String get flow_readOnly => 'Read only';
+
+  @override
+  String get flow_agent => 'PC agent';
+
+  @override
+  String get flow_import => 'Import predictions';
+
+  @override
+  String get flow_examples => 'Human examples';
+
+  @override
+  String get flow_checkFix => 'Check or fix';
+
+  @override
+  String get guide_pc0_t => 'The project at a glance';
+
+  @override
+  String get guide_pc0_b =>
+      'Set it up, label, review, export. Add data first and file names suggest your classes.';
+
+  @override
+  String get guide_cb0_t => 'Working together at a glance';
+
+  @override
+  String get guide_cb0_b =>
+      'The owner invites members with a link. Reviewers approve what editors submit, or send it back.';
+
+  @override
+  String get guide_ai0_t => 'AI drafts at a glance';
+
+  @override
+  String get guide_ai0_b =>
+      'Whichever way you run it, results arrive as AI drafts. A person\'s check or fix turns them into labels. A few human labels as examples help the AI match.';
+
+  @override
+  String get guide_title_ai => 'Using AI drafts';
 }

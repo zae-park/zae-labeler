@@ -3606,8 +3606,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_box1_t => 'ドラッグで描く';
 
   @override
-  String get guide_box1_b =>
-      'クラスを選び、物体の角から反対側の角までドラッグします。別のボックスの内側から始めても新しいボックスが描けます。';
+  String get guide_box1_b => 'クラスを選び、物体の角から反対の角までドラッグします。';
 
   @override
   String get guide_box2_t => 'クラスはすぐに直せます';
@@ -3619,8 +3618,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_box3_t => 'タップで選択して調整';
 
   @override
-  String get guide_box3_b =>
-      'ボックスをタップするとハンドルが出ます。ハンドルや辺をドラッグでサイズ変更、内側をドラッグで移動。このときチップはこのボックスのクラスを変えます。';
+  String get guide_box3_b => 'ボックスをタップするとハンドルが出ます。ドラッグで大きさや位置を変え、チップでクラスを変えます。';
 
   @override
   String get guide_box4_t => '重なったボックスの選び方';
@@ -3737,8 +3735,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_pc1_t => '名前とラベリングの種類';
 
   @override
-  String get guide_pc1_b =>
-      'プロジェクト名を付け、作業（分類、ボックス、輪郭、点、領域塗り、範囲など）を選びます。種類に合うデータ形式だけ受け付けます。';
+  String get guide_pc1_b => '名前を付けて作業の種類を選びます。種類に合うデータだけ受け付けます。';
 
   @override
   String get guide_pc2_t => 'データを入れる';
@@ -3756,7 +3753,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_pc3_b =>
-      '先にデータを入れると、フォルダ名やファイル名から候補が出ます。タップで追加、ドラッグで並べ替え。先頭の9個に1〜9のショートカットが付きます。';
+      'ファイル名から見つけた候補をタップして追加し、ドラッグで並べ替えます。最初の9個は1〜9キーで選べます。';
 
   @override
   String get guide_pc4_t => 'ラベリング開始';
@@ -3784,7 +3781,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get guide_rv3_b =>
-      'AIが付けたラベルや他のツールから読み込んだラベルは「AI提案」と表示されます。一つずつ開いて、合っていれば確認、違えば直します。';
+      'AIが付けたラベルや他のツールから読み込んだラベルは「AI下書き」と表示されます。一つずつ開いて、合っていれば確認、違えば直します。';
 
   @override
   String get guide_rv4_t => '書き出し';
@@ -3796,8 +3793,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_cb1_t => '招待リンクを送る';
 
   @override
-  String get guide_cb1_b =>
-      '共同作業を始めて権限を選び、招待リンクを作ります。リンクは7日間有効で、ログインして開いた人が参加します。';
+  String get guide_cb1_b => '権限を選んで招待リンクを作ります。リンクは7日間使えます。';
 
   @override
   String get guide_cb2_t => '権限';
@@ -5235,9 +5231,68 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_cycle_t => 'ラベル付けから承認まで';
 
   @override
-  String get guide_cycle_b =>
-      '空欄は手でラベル付けするか、AI下書きで埋めます。レビューで承認されれば完了、要修正で戻ってきたら直してもう一度レビューを受けます。承認後にラベルを変えると再レビューです。共同作業ではラベルを提出するとレビュー担当者が確認できます。';
+  String get guide_cycle_b => '要修正で戻ったら、直してもう一度レビューを受けます。承認後に変えると再レビューです。';
 
   @override
   String get firstSteps_cycle => '流れを見る';
+
+  @override
+  String get flow_kind => '名前と種類';
+
+  @override
+  String get flow_data => 'データ';
+
+  @override
+  String get flow_classes => 'クラス';
+
+  @override
+  String get flow_labeling => 'ラベル付け';
+
+  @override
+  String get flow_suggest => '名前から候補';
+
+  @override
+  String get flow_invite => '招待リンク';
+
+  @override
+  String get flow_submit => '提出';
+
+  @override
+  String get flow_readOnly => '閲覧のみ';
+
+  @override
+  String get flow_agent => 'PCエージェント';
+
+  @override
+  String get flow_import => '予測の取り込み';
+
+  @override
+  String get flow_examples => '人のラベル例';
+
+  @override
+  String get flow_checkFix => '確認、修正';
+
+  @override
+  String get guide_pc0_t => 'プロジェクトの全体像';
+
+  @override
+  String get guide_pc0_b =>
+      '作って、ラベルを付け、レビューして書き出します。先にデータを入れると、ファイル名からクラス候補を見つけます。';
+
+  @override
+  String get guide_cb0_t => '共同作業の全体像';
+
+  @override
+  String get guide_cb0_b =>
+      'オーナーが招待リンクでメンバーを呼びます。編集メンバーが提出したラベルを、レビューメンバーが承認するか差し戻します。';
+
+  @override
+  String get guide_ai0_t => 'AI下書きの全体像';
+
+  @override
+  String get guide_ai0_b =>
+      'どの方法で動かしても、結果はAI下書きとして入ります。人が確認か修正をするとラベルになり、人のラベルをいくつか例にするとよく合います。';
+
+  @override
+  String get guide_title_ai => 'AI下書きの使い方';
 }

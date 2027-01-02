@@ -5,6 +5,7 @@
 // - PC 에이전트(MCP): 연결 상태, 연결 설정
 // - 내 모델 예측 가져오기: 프로젝트를 골라 가져오기
 // - 브라우저에서 도는 모델: 준비 중 안내
+import 'package:zae_labeler/src/shared/ui/guide/overview_diagrams.dart' show showAiGuide;
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb, TargetPlatform;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -143,7 +144,22 @@ class ModelHubView extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Text(l.hub_intro, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: Text(l.hub_intro, style: theme.textTheme.bodyLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                      ),
+                      const SizedBox(width: 8),
+                      // AI 초벌이 어떻게 흘러가는지 그림으로
+                      TextButton.icon(
+                        key: const Key('hub-guide'),
+                        onPressed: () => showAiGuide(context),
+                        icon: const Icon(LucideIcons.route, size: 18),
+                        label: Text(l.firstSteps_cycle),
+                      ),
+                    ],
+                  ),
                   const SizedBox(height: 20),
                   Text(l.hub_connected, style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w600)),
                   const SizedBox(height: 12),

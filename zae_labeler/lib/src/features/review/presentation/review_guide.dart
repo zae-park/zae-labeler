@@ -1,6 +1,8 @@
 // lib/src/features/review/presentation/review_guide.dart
 //
 // 검수 화면 사용법 안내: 한눈에 보기 → 확인/수정 필요 → 가져온 라벨·AI 초벌 → 내보내기.
+import 'package:zae_labeler/src/core/logic/item_stage.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart' show stageName;
 import 'package:zae_labeler/src/shared/ui/guide/work_cycle_guide.dart' show workCycleGuideStep;
 import 'package:material_ui/material_ui.dart';
 
@@ -239,12 +241,12 @@ class ReviewGuidePainter extends GuidePainter {
 /// 검수 화면 안내 단계
 List<GuideStep> reviewGuideSteps(AppLocalizations l) {
   final texts = ReviewGuideTexts(
-    complete: l.status_complete,
+    complete: stageName(l, ItemStage.labeled),
     warning: l.status_warning,
-    incomplete: l.status_incomplete,
+    incomplete: stageName(l, ItemStage.empty),
     approve: l.review_approve,
     needsFix: l.review_needsFix,
-    ai: l.review_aiSuggested,
+    ai: stageName(l, ItemStage.aiDraft),
     export: l.export_run,
     formats: const ['COCO JSON', 'CSV', 'YOLO', 'Pascal VOC', 'Label Studio'],
   );

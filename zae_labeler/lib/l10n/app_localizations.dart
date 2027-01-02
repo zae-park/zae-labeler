@@ -6203,7 +6203,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box1_b.
   ///
   /// In en, this message translates to:
-  /// **'Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.'**
+  /// **'Pick a class, then drag from one corner of the object to the opposite one.'**
   String get guide_box1_b;
 
   /// No description provided for @guide_box2_t.
@@ -6227,7 +6227,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box3_b.
   ///
   /// In en, this message translates to:
-  /// **'Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.'**
+  /// **'Tap a box for handles. Drag to resize or move; tap a chip to change its class.'**
   String get guide_box3_b;
 
   /// No description provided for @guide_box4_t.
@@ -6449,7 +6449,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_pc1_b.
   ///
   /// In en, this message translates to:
-  /// **'Name the project and pick the task (classification, boxes, outlines, points, painting regions, spans, …). Only data formats that fit the type are accepted.'**
+  /// **'Name it and pick the task type. Only data that fits the type is accepted.'**
   String get guide_pc1_b;
 
   /// No description provided for @guide_pc2_t.
@@ -6479,7 +6479,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_pc3_b.
   ///
   /// In en, this message translates to:
-  /// **'Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.'**
+  /// **'Tap suggestions from file names to add them, drag to reorder. The first nine get keys 1–9.'**
   String get guide_pc3_b;
 
   /// No description provided for @guide_pc4_t.
@@ -6533,7 +6533,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_rv3_b.
   ///
   /// In en, this message translates to:
-  /// **'Labels made by AI or brought in from another tool show as “AI suggestion”. Open each one to confirm or fix it.'**
+  /// **'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to confirm or fix it.'**
   String get guide_rv3_b;
 
   /// No description provided for @guide_rv4_t.
@@ -6557,7 +6557,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_cb1_b.
   ///
   /// In en, this message translates to:
-  /// **'Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.'**
+  /// **'Pick a role and create an invite link. It works for 7 days.'**
   String get guide_cb1_b;
 
   /// No description provided for @guide_cb2_t.
@@ -9029,7 +9029,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_cycle_b.
   ///
   /// In en, this message translates to:
-  /// **'Label an item yourself or let AI draft it. A reviewer then approves it, or sends it back as needs fix. Fix it and it goes back to review. If you change a label after approval, it is reviewed again. In shared projects, submit your labels so the reviewer sees them.'**
+  /// **'Items sent back as needs fix go to review again once fixed. Changing an approved label sends it back to review.'**
   String get guide_cycle_b;
 
   /// No description provided for @firstSteps_cycle.
@@ -9037,6 +9037,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See the flow'**
   String get firstSteps_cycle;
+
+  /// No description provided for @flow_kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and type'**
+  String get flow_kind;
+
+  /// No description provided for @flow_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get flow_data;
+
+  /// No description provided for @flow_classes.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get flow_classes;
+
+  /// No description provided for @flow_labeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeling'**
+  String get flow_labeling;
+
+  /// No description provided for @flow_suggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas from names'**
+  String get flow_suggest;
+
+  /// No description provided for @flow_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get flow_invite;
+
+  /// No description provided for @flow_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get flow_submit;
+
+  /// No description provided for @flow_readOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get flow_readOnly;
+
+  /// No description provided for @flow_agent.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent'**
+  String get flow_agent;
+
+  /// No description provided for @flow_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import predictions'**
+  String get flow_import;
+
+  /// No description provided for @flow_examples.
+  ///
+  /// In en, this message translates to:
+  /// **'Human examples'**
+  String get flow_examples;
+
+  /// No description provided for @flow_checkFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Check or fix'**
+  String get flow_checkFix;
+
+  /// No description provided for @guide_pc0_t.
+  ///
+  /// In en, this message translates to:
+  /// **'The project at a glance'**
+  String get guide_pc0_t;
+
+  /// No description provided for @guide_pc0_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it up, label, review, export. Add data first and file names suggest your classes.'**
+  String get guide_pc0_b;
+
+  /// No description provided for @guide_cb0_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Working together at a glance'**
+  String get guide_cb0_t;
+
+  /// No description provided for @guide_cb0_b.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner invites members with a link. Reviewers approve what editors submit, or send it back.'**
+  String get guide_cb0_b;
+
+  /// No description provided for @guide_ai0_t.
+  ///
+  /// In en, this message translates to:
+  /// **'AI drafts at a glance'**
+  String get guide_ai0_t;
+
+  /// No description provided for @guide_ai0_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Whichever way you run it, results arrive as AI drafts. A person\'s check or fix turns them into labels. A few human labels as examples help the AI match.'**
+  String get guide_ai0_b;
+
+  /// No description provided for @guide_title_ai.
+  ///
+  /// In en, this message translates to:
+  /// **'Using AI drafts'**
+  String get guide_title_ai;
 }
 
 class _AppLocalizationsDelegate
