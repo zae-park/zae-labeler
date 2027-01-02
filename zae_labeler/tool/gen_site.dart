@@ -68,6 +68,7 @@ const contentPageSlugs = [
   'features/time-series',
   'features/text-spans',
   'features/team-labeling',
+  'features/review-approval',
   'features/ai-pre-labeling',
   'formats/coco',
   'formats/yolo',
@@ -270,6 +271,9 @@ const _css = '''
     .related a { color: #6D5DF6; }
     .top a[aria-current] { font-weight: 700; text-decoration: underline; }
     article .center { text-align: center; margin-top: 28px; }
+    figure { margin: 4px 0 24px; }
+    figure img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    figcaption { font-size: 13px; color: #79767F; text-align: center; margin-top: 6px; }
     @media (prefers-color-scheme: dark) {
       body { background: #141218; color: #E6E1E5; }
       .sub, section.facts, article .lead { color: #CAC4D0; }
@@ -418,8 +422,22 @@ String _pageJsonLd(ContentPage p, SiteLanguage lang, List<ContentPage> pages) {
   });
 }
 
+/// 흐름 그림 PNG가 있는 폴더(tool/site_images/site_images_test.dart가 만듦). 배포 때 web/ 그대로 올라갑니다.
+const siteImageDir = 'web/site-img';
+
+/// 페이지의 `figure: {image, alt}` → 그 언어 그림(없으면 영어 그림) 한 장
+String _figure(Map<String, dynamic> c, String code) {
+  final f = c['figure'] as Map<String, dynamic>?;
+  if (f == null) return '';
+  final image = f['image'] as String;
+  final lang = File('$siteImageDir/$image-$code.png').existsSync() ? code : 'en';
+  final alt = esc(f['alt'] as String);
+  return '      <figure><img src="/site-img/$image-$lang.png" alt="$alt" width="960" height="540" loading="lazy" decoding="async"><figcaption>$alt</figcaption></figure>\n';
+}
+
 String _pageBody(ContentPage p, Map<String, dynamic> c, String code, List<ContentPage> pages) {
   final b = StringBuffer();
+  b.write(_figure(c, code));
   final children = [
     for (final o in pages)
       if (o.parent == p.slug) o,
