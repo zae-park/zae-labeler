@@ -125,7 +125,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get progressBar_complete => 'labeled';
 
   @override
-  String get progressBar_incomplete => 'not labeled';
+  String get progressBar_incomplete => 'empty';
 
   @override
   String get progressBar_warning => 'warning';
@@ -136,7 +136,7 @@ class AppLocalizationsEn extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'Labeled: $complete  |  Warning: $warning  |  Not labeled: $incomplete';
+    return 'Labeled: $complete  |  Warning: $warning  |  Empty: $incomplete';
   }
 
   @override
@@ -1022,7 +1022,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get status_warning => 'Warning';
 
   @override
-  String get status_incomplete => 'Not labeled';
+  String get status_incomplete => 'Empty';
 
   @override
   String get shortcut_reviewApprove => 'Mark approved (press again to clear)';
@@ -1042,7 +1042,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get review_aiSuggested => 'AI suggestion';
+  String get review_aiSuggested => 'AI draft';
 
   @override
   String get agent_title => 'Connect an AI agent';
@@ -1128,7 +1128,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.';
+      'Labels the agent saves are marked “AI draft” on the review screen for you to check.';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1195,7 +1195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.';
+      'Imported labels are marked “AI draft” for review. Labels you approved are never replaced.';
 
   @override
   String predict_unmatched(int count) {
@@ -1220,7 +1220,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return 'Imported $count labels as AI suggestions';
+    return 'Imported $count labels as AI drafts';
   }
 
   @override
@@ -1254,7 +1254,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return 'Unlabeled items ($count)';
+    return 'Empty items ($count)';
   }
 
   @override
@@ -1291,7 +1291,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return 'Saved $count labels as AI suggestions. Review them on this page.';
+    return 'Saved $count labels as AI drafts. Review them on this page.';
   }
 
   @override
@@ -1600,7 +1600,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return 'Marked $name as AI suggestion';
+    return 'Marked $name as AI draft';
   }
 
   @override
@@ -1717,7 +1717,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_heroConnectedDesc =>
-      'Ask your agent to label — results show up in Review as AI suggestions.';
+      'Ask your agent to label — results show up in Review as AI drafts.';
 
   @override
   String get agent_turnOn => 'Turn on';
@@ -3392,7 +3392,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get segmentation_toolsTitle => 'Tools';
 
   @override
-  String get status_aiDraft => 'AI suggestion';
+  String get status_aiDraft => 'AI draft';
 
   @override
   String labeling_aiDraftTitle(String agent) {
@@ -3410,15 +3410,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labeling_aiConfirmNext => 'Confirm & next';
 
   @override
-  String get review_aiAccuracy => 'AI suggestion accuracy';
+  String get review_aiAccuracy => 'AI draft accuracy';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% kept as is ($count confirmed)';
+    return '$percent% kept as is ($count approved)';
   }
 
   @override
-  String get review_aiNoneConfirmed => 'None confirmed yet';
+  String get review_aiNoneConfirmed => 'None approved yet';
 
   @override
   String get review_aiAsIs => 'Kept as is';
@@ -3641,7 +3641,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'Saved as regular labels (no AI-suggestion mark). Labels you approved are not changed.';
+      'Saved as regular labels (no AI draft mark). Labels you approved are not changed.';
 
   @override
   String get export_preview => 'Preview';
@@ -3761,7 +3761,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '“Next box” zooms into each box in turn — handy for checking AI suggestions or someone else’s work.';
+      '“Next box” zooms into each box in turn — handy for checking AI drafts or someone else’s work.';
 
   @override
   String get guide_zoom_t => 'Zoom in for precision';
@@ -3922,11 +3922,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.';
 
   @override
-  String get guide_rv3_t => 'AI suggestions';
+  String get guide_rv3_t => 'AI drafts';
 
   @override
   String get guide_rv3_b =>
-      'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to confirm or fix it.';
+      'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to approve or fix it.';
 
   @override
   String get guide_rv4_t => 'Export';

@@ -106,7 +106,7 @@ void main() {
     expect(s.containsKey('rare_classes'), isFalse); // dog 1개는 cat 4개의 1/4 이상
     final steps = (s['next_steps'] as List).join('\n');
     expect(steps, contains('1 items were sent back'));
-    expect(steps, contains('1 AI suggestions'));
+    expect(steps, contains('1 AI drafts'));
     expect(steps, contains('1 items are still unlabeled'));
     expect(steps, contains('label_project'));
     expect(steps, contains('mouse'));

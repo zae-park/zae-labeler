@@ -356,7 +356,7 @@ class AgentToolHandler {
       onLabelsChanged(p.id);
     }
     if (saved.isEmpty && failed.length == 1) throw AgentToolError(failed.single['error']!);
-    return {'saved': saved.length, if (failed.isNotEmpty) 'failed': failed, 'note': 'Saved labels are marked "AI suggestion" for a person to review.'};
+    return {'saved': saved.length, if (failed.isNotEmpty) 'failed': failed, 'note': 'Saved labels are marked "AI draft" for a person to review.'};
   }
 
   Future<Map<String, dynamic>> _projectStatus(Map<String, dynamic> args) async {

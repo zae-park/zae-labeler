@@ -122,7 +122,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get progressBar_complete => 'ラベルあり';
 
   @override
-  String get progressBar_incomplete => 'ラベルなし';
+  String get progressBar_incomplete => '未入力';
 
   @override
   String get progressBar_warning => '警告';
@@ -133,7 +133,7 @@ class AppLocalizationsJa extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'ラベルあり: $complete  |  警告: $warning  |  ラベルなし: $incomplete';
+    return 'ラベルあり: $complete  |  警告: $warning  |  未入力: $incomplete';
   }
 
   @override
@@ -880,10 +880,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_noteHint => '何を直す必要がありますか？（任意）';
 
   @override
-  String get review_approved => '確認済み';
+  String get review_approved => '承認済み';
 
   @override
-  String get review_approve => '確認';
+  String get review_approve => '承認';
 
   @override
   String get review_markNeedsFix => '要修正';
@@ -952,11 +952,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_noMatch => '条件に合う項目がありません。';
 
   @override
-  String get review_approveShown => '表示中をすべて確認';
+  String get review_approveShown => '表示中をすべて承認';
 
   @override
   String review_approveShownConfirm(Object count) {
-    return 'この一覧のラベル付き$count件を確認済みにしますか？';
+    return 'この一覧のラベル付き$count件を承認済みにしますか？';
   }
 
   @override
@@ -986,10 +986,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get status_warning => '警告';
 
   @override
-  String get status_incomplete => 'ラベルなし';
+  String get status_incomplete => '未入力';
 
   @override
-  String get shortcut_reviewApprove => '確認済みにする（もう一度押すと解除）';
+  String get shortcut_reviewApprove => '承認済みにする（もう一度押すと解除）';
 
   @override
   String get shortcut_reviewNeedsFix => '要修正にする（もう一度押すと解除）';
@@ -998,15 +998,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get review_class => 'クラス';
 
   @override
-  String get export_approvedOnly => '確認済みの項目のみ';
+  String get export_approvedOnly => '承認済みの項目のみ';
 
   @override
   String export_approvedOnlyHint(int count) {
-    return 'レビューで確認済みの項目 $count件';
+    return 'レビューで承認済みの項目 $count件';
   }
 
   @override
-  String get review_aiSuggested => 'AI提案';
+  String get review_aiSuggested => 'AI下書き';
 
   @override
   String get agent_title => 'AIエージェントを接続';
@@ -1090,7 +1090,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      'エージェントが保存したラベルは、レビュー画面で「AI提案」と表示されるので確認してください。';
+      'エージェントが保存したラベルは、レビュー画面で「AI下書き」と表示されるので確認してください。';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1156,7 +1156,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      '読み込んだラベルは「AI提案」としてレビュー対象になります。確認済みのラベルが置き換わることはありません。';
+      '読み込んだラベルは「AI下書き」としてレビュー対象になります。承認済みのラベルが置き換わることはありません。';
 
   @override
   String predict_unmatched(int count) {
@@ -1181,7 +1181,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return '$count件のラベルをAI提案として読み込みました';
+    return '$count件のラベルをAI下書きとして読み込みました';
   }
 
   @override
@@ -1213,7 +1213,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return '未ラベルの項目（$count件）';
+    return '未入力の項目（$count件）';
   }
 
   @override
@@ -1250,7 +1250,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return '$count件のラベルをAI提案として保存しました。このページで確認してください。';
+    return '$count件のラベルをAI下書きとして保存しました。このページで確認してください。';
   }
 
   @override
@@ -1538,7 +1538,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String activity_reviewApproved(String name) {
-    return '$name を確認済みにしました';
+    return '$name を承認済みにしました';
   }
 
   @override
@@ -1548,7 +1548,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return '$name をAI提案にしました';
+    return '$name をAI下書きにしました';
   }
 
   @override
@@ -1631,10 +1631,10 @@ class AppLocalizationsJa extends AppLocalizations {
       '語を選んでクラスをタップします（選択メニューからも可）。ハイライトされた範囲をタップで選択します。';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K: 移動、Enter: 開く、A: 確認、F: 要修正';
+  String get review_keyboardHint => '↑↓ / J K: 移動、Enter: 開く、A: 承認、F: 要修正';
 
   @override
-  String get review_swipeHint => '右にスワイプで確認、左で要修正';
+  String get review_swipeHint => '右にスワイプで承認、左で要修正';
 
   @override
   String get configPage_changeMode => '別の種類にする';
@@ -1660,7 +1660,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get agent_heroConnectedDesc =>
-      'エージェントにラベリングを頼むと、結果がレビューにAI提案として表示されます。';
+      'エージェントにラベリングを頼むと、結果がレビューにAI下書きとして表示されます。';
 
   @override
   String get agent_turnOn => 'オンにする';
@@ -2820,10 +2820,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get quality_labels => 'ラベル';
 
   @override
-  String get quality_approval => '確認済み';
+  String get quality_approval => '承認済み';
 
   @override
-  String get quality_approvalHint => 'このメンバーのレビュー済みラベルのうち確認済みになった割合';
+  String get quality_approvalHint => 'このメンバーのレビュー済みラベルのうち承認済みになった割合';
 
   @override
   String get quality_needsFix => '要修正';
@@ -3279,7 +3279,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get segmentation_toolsTitle => 'ツール';
 
   @override
-  String get status_aiDraft => 'AI提案';
+  String get status_aiDraft => 'AI下書き';
 
   @override
   String labeling_aiDraftTitle(String agent) {
@@ -3296,15 +3296,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get labeling_aiConfirmNext => '確定して次へ';
 
   @override
-  String get review_aiAccuracy => 'AI提案の正確さ';
+  String get review_aiAccuracy => 'AI下書きの正確さ';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% がそのまま採用（確定 $count件）';
+    return '$percent% がそのまま採用（承認 $count件）';
   }
 
   @override
-  String get review_aiNoneConfirmed => 'まだ確定したものはありません';
+  String get review_aiNoneConfirmed => 'まだ承認したものはありません';
 
   @override
   String get review_aiAsIs => 'そのまま採用';
@@ -3518,7 +3518,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      '通常のラベルとして保存します（AI提案の印なし）。確認済みのラベルは変わりません。';
+      '通常のラベルとして保存します（AI下書きの印なし）。承認済みのラベルは変わりません。';
 
   @override
   String get export_preview => 'プレビュー';
@@ -3631,7 +3631,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_box5_t => '1つずつ確認';
 
   @override
-  String get guide_box5_b => '「次のボックス」で各ボックスを順に拡大します。AI提案や他の人の作業を確認するときに便利です。';
+  String get guide_box5_b => '「次のボックス」で各ボックスを順に拡大します。AI下書きや他の人の作業を確認するときに便利です。';
 
   @override
   String get guide_zoom_t => '拡大して正確に';
@@ -3768,20 +3768,20 @@ class AppLocalizationsJa extends AppLocalizations {
   String get guide_rv1_b => '概要でどれだけラベルが付いたかを見ます。絞り込みで必要な項目だけ表示します。';
 
   @override
-  String get guide_rv2_t => '確認 / 要修正の印';
+  String get guide_rv2_t => '承認 / 要修正の印';
 
   @override
-  String get guide_rv2_bTouch => '項目を右にスワイプで確認、左で要修正にします。要修正にはメモを残せます。';
+  String get guide_rv2_bTouch => '項目を右にスワイプで承認、左で要修正にします。要修正にはメモを残せます。';
 
   @override
-  String get guide_rv2_bDesktop => '↑↓ で移動し、A で確認、F で要修正。Enter で項目を開いてすぐに直せます。';
+  String get guide_rv2_bDesktop => '↑↓ で移動し、A で承認、F で要修正。Enter で項目を開いてすぐに直せます。';
 
   @override
-  String get guide_rv3_t => 'AI提案';
+  String get guide_rv3_t => 'AI下書き';
 
   @override
   String get guide_rv3_b =>
-      'AIが付けたラベルや他のツールから読み込んだラベルは「AI下書き」と表示されます。一つずつ開いて、合っていれば確認、違えば直します。';
+      'AIが付けたラベルや他のツールから読み込んだラベルは「AI下書き」と表示されます。一つずつ開いて、合っていれば承認、違えば直します。';
 
   @override
   String get guide_rv4_t => '書き出し';
@@ -4128,7 +4128,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String askAi_actApprove(Object count) {
-    return '$count件を確認済みにする';
+    return '$count件を承認済みにする';
   }
 
   @override
@@ -4740,14 +4740,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get sample_triangle => '三角';
 
   @override
-  String get review_changedSinceApproval => '確認後にラベルが変わりました。もう一度確認してください。';
+  String get review_changedSinceApproval => '承認後にラベルが変わりました。もう一度レビューしてください。';
 
   @override
-  String get review_changedShort => '確認後に変更';
+  String get review_changedShort => '承認後に変更';
 
   @override
   String projectTile_approved(int approved) {
-    return '確認 $approved';
+    return '承認 $approved';
   }
 
   @override
@@ -4757,7 +4757,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String projectList_statApproved(int percent) {
-    return '確認済み ($percent%)';
+    return '承認済み ($percent%)';
   }
 
   @override
@@ -4825,12 +4825,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String review_approvedOne(String name) {
-    return '確認しました: $name';
+    return '承認しました: $name';
   }
 
   @override
   String review_approvedMany(int count) {
-    return '$count件を確認しました';
+    return '$count件を承認しました';
   }
 
   @override
@@ -4868,7 +4868,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get projectTile_submittedTip => 'レビューに提出され、まだ確認されていないラベル';
+  String get projectTile_submittedTip => 'レビューに提出され、まだ承認されていないラベル';
 
   @override
   String get common_save => '保存';
@@ -4935,7 +4935,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstSteps_showOnList => 'プロジェクト一覧に再表示';
 
   @override
-  String get tip_review => 'ここでラベルを確認したり、修正が必要と印を付けたりします。初めてなら使い方を先に見てください。';
+  String get tip_review => 'ここでラベルを承認したり、修正が必要と印を付けたりします。初めてなら使い方を先に見てください。';
 
   @override
   String get tip_project =>
@@ -4948,7 +4948,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get firstSteps_labelHint => '項目ごとに合う名前を選びます';
 
   @override
-  String get firstSteps_reviewHint => '合っていれば確認、違えば要修正にします';
+  String get firstSteps_reviewHint => '合っていれば承認、違えば要修正にします';
 
   @override
   String get firstSteps_exportHint => '学習用のファイル（COCO、YOLOなど）で受け取ります';

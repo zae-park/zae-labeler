@@ -331,7 +331,7 @@ abstract class AppLocalizations {
   /// No description provided for @progressBar_incomplete.
   ///
   /// In en, this message translates to:
-  /// **'not labeled'**
+  /// **'empty'**
   String get progressBar_incomplete;
 
   /// No description provided for @progressBar_warning.
@@ -343,7 +343,7 @@ abstract class AppLocalizations {
   /// 라벨링 진행 요약
   ///
   /// In en, this message translates to:
-  /// **'Labeled: {complete}  |  Warning: {warning}  |  Not labeled: {incomplete}'**
+  /// **'Labeled: {complete}  |  Warning: {warning}  |  Empty: {incomplete}'**
   String labeling_status_summary(
     Object complete,
     Object warning,
@@ -1901,7 +1901,7 @@ abstract class AppLocalizations {
   /// No description provided for @status_incomplete.
   ///
   /// In en, this message translates to:
-  /// **'Not labeled'**
+  /// **'Empty'**
   String get status_incomplete;
 
   /// No description provided for @shortcut_reviewApprove.
@@ -1937,7 +1937,7 @@ abstract class AppLocalizations {
   /// No description provided for @review_aiSuggested.
   ///
   /// In en, this message translates to:
-  /// **'AI suggestion'**
+  /// **'AI draft'**
   String get review_aiSuggested;
 
   /// No description provided for @agent_title.
@@ -2081,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_reviewHint.
   ///
   /// In en, this message translates to:
-  /// **'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.'**
+  /// **'Labels the agent saves are marked “AI draft” on the review screen for you to check.'**
   String get agent_reviewHint;
 
   /// No description provided for @agent_examplePrompt.
@@ -2189,7 +2189,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_approvedKept.
   ///
   /// In en, this message translates to:
-  /// **'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.'**
+  /// **'Imported labels are marked “AI draft” for review. Labels you approved are never replaced.'**
   String get predict_approvedKept;
 
   /// No description provided for @predict_unmatched.
@@ -2225,7 +2225,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_done.
   ///
   /// In en, this message translates to:
-  /// **'Imported {count} labels as AI suggestions'**
+  /// **'Imported {count} labels as AI drafts'**
   String predict_done(int count);
 
   /// No description provided for @predict_failed.
@@ -2279,7 +2279,7 @@ abstract class AppLocalizations {
   /// No description provided for @ai_scopeUnlabeled.
   ///
   /// In en, this message translates to:
-  /// **'Unlabeled items ({count})'**
+  /// **'Empty items ({count})'**
   String ai_scopeUnlabeled(int count);
 
   /// No description provided for @ai_scopeAll.
@@ -2333,7 +2333,7 @@ abstract class AppLocalizations {
   /// No description provided for @ai_finished.
   ///
   /// In en, this message translates to:
-  /// **'Saved {count} labels as AI suggestions. Review them on this page.'**
+  /// **'Saved {count} labels as AI drafts. Review them on this page.'**
   String ai_finished(int count);
 
   /// No description provided for @ai_nothing.
@@ -2843,7 +2843,7 @@ abstract class AppLocalizations {
   /// No description provided for @activity_reviewAiSuggested.
   ///
   /// In en, this message translates to:
-  /// **'Marked {name} as AI suggestion'**
+  /// **'Marked {name} as AI draft'**
   String activity_reviewAiSuggested(String name);
 
   /// No description provided for @activity_reviewCleared.
@@ -3017,7 +3017,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_heroConnectedDesc.
   ///
   /// In en, this message translates to:
-  /// **'Ask your agent to label — results show up in Review as AI suggestions.'**
+  /// **'Ask your agent to label — results show up in Review as AI drafts.'**
   String get agent_heroConnectedDesc;
 
   /// No description provided for @agent_turnOn.
@@ -5705,7 +5705,7 @@ abstract class AppLocalizations {
   /// No description provided for @status_aiDraft.
   ///
   /// In en, this message translates to:
-  /// **'AI suggestion'**
+  /// **'AI draft'**
   String get status_aiDraft;
 
   /// No description provided for @labeling_aiDraftTitle.
@@ -5735,19 +5735,19 @@ abstract class AppLocalizations {
   /// No description provided for @review_aiAccuracy.
   ///
   /// In en, this message translates to:
-  /// **'AI suggestion accuracy'**
+  /// **'AI draft accuracy'**
   String get review_aiAccuracy;
 
   /// No description provided for @review_aiAcceptRate.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% kept as is ({count} confirmed)'**
+  /// **'{percent}% kept as is ({count} approved)'**
   String review_aiAcceptRate(int percent, int count);
 
   /// No description provided for @review_aiNoneConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'None confirmed yet'**
+  /// **'None approved yet'**
   String get review_aiNoneConfirmed;
 
   /// No description provided for @review_aiAsIs.
@@ -6053,7 +6053,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_confirmedKept.
   ///
   /// In en, this message translates to:
-  /// **'Saved as regular labels (no AI-suggestion mark). Labels you approved are not changed.'**
+  /// **'Saved as regular labels (no AI draft mark). Labels you approved are not changed.'**
   String get predict_confirmedKept;
 
   /// No description provided for @export_preview.
@@ -6251,7 +6251,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box5_b.
   ///
   /// In en, this message translates to:
-  /// **'“Next box” zooms into each box in turn — handy for checking AI suggestions or someone else’s work.'**
+  /// **'“Next box” zooms into each box in turn — handy for checking AI drafts or someone else’s work.'**
   String get guide_box5_b;
 
   /// No description provided for @guide_zoom_t.
@@ -6527,13 +6527,13 @@ abstract class AppLocalizations {
   /// No description provided for @guide_rv3_t.
   ///
   /// In en, this message translates to:
-  /// **'AI suggestions'**
+  /// **'AI drafts'**
   String get guide_rv3_t;
 
   /// No description provided for @guide_rv3_b.
   ///
   /// In en, this message translates to:
-  /// **'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to confirm or fix it.'**
+  /// **'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to approve or fix it.'**
   String get guide_rv3_b;
 
   /// No description provided for @guide_rv4_t.

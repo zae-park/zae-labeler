@@ -124,7 +124,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get progressBar_complete => 'etiquetado';
 
   @override
-  String get progressBar_incomplete => 'sin etiqueta';
+  String get progressBar_incomplete => 'vacío';
 
   @override
   String get progressBar_warning => 'advertencia';
@@ -135,7 +135,7 @@ class AppLocalizationsEs extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'Etiquetados: $complete  |  Advertencias: $warning  |  Sin etiqueta: $incomplete';
+    return 'Etiquetados: $complete  |  Advertencias: $warning  |  Vacíos: $incomplete';
   }
 
   @override
@@ -1031,7 +1031,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get status_warning => 'Advertencia';
 
   @override
-  String get status_incomplete => 'Sin etiqueta';
+  String get status_incomplete => 'Vacío';
 
   @override
   String get shortcut_reviewApprove =>
@@ -1053,7 +1053,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get review_aiSuggested => 'Sugerencia de IA';
+  String get review_aiSuggested => 'Borrador de IA';
 
   @override
   String get agent_title => 'Conectar un agente de IA';
@@ -1139,7 +1139,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      'Las etiquetas que guarda el agente aparecen como «Sugerencia de IA» en la pantalla de revisión para que las compruebes.';
+      'Las etiquetas que guarda el agente aparecen como «Borrador de IA» en la pantalla de revisión para que las compruebes.';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1206,7 +1206,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      'Las etiquetas importadas se marcan como «Sugerencia de IA» para revisar. Las etiquetas aprobadas nunca se reemplazan.';
+      'Las etiquetas importadas se marcan como «Borrador de IA» para revisar. Las etiquetas aprobadas nunca se reemplazan.';
 
   @override
   String predict_unmatched(int count) {
@@ -1265,7 +1265,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return 'Elementos sin etiqueta ($count)';
+    return 'Elementos vacíos ($count)';
   }
 
   @override
@@ -1617,7 +1617,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return 'Marcó $name como sugerencia de IA';
+    return 'Marcó $name como borrador de IA';
   }
 
   @override
@@ -3432,7 +3432,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get segmentation_toolsTitle => 'Herramientas';
 
   @override
-  String get status_aiDraft => 'Sugerencia de IA';
+  String get status_aiDraft => 'Borrador de IA';
 
   @override
   String labeling_aiDraftTitle(String agent) {
@@ -3454,11 +3454,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent % se mantuvo tal cual ($count confirmados)';
+    return '$percent % se mantuvo tal cual ($count aprobados)';
   }
 
   @override
-  String get review_aiNoneConfirmed => 'Aún no hay confirmados';
+  String get review_aiNoneConfirmed => 'Aún no hay aprobados';
 
   @override
   String get review_aiAsIs => 'Tal cual';
@@ -3684,7 +3684,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'Se guardan como etiquetas normales (sin marca de sugerencia de IA). Las etiquetas aprobadas no cambian.';
+      'Se guardan como etiquetas normales (sin marca de borrador de IA). Las etiquetas aprobadas no cambian.';
 
   @override
   String get export_preview => 'Vista previa';
@@ -3969,7 +3969,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_rv3_b =>
-      'Las etiquetas hechas por IA o importadas de otra herramienta aparecen como «Borrador de IA». Abre cada una y confírmala o corrígela.';
+      'Las etiquetas hechas por IA o importadas de otra herramienta aparecen como «Borrador de IA». Abre cada una y apruébala o corrígela.';
 
   @override
   String get guide_rv4_t => 'Exportar';

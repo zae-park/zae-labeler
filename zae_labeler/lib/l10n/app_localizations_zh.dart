@@ -122,7 +122,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get progressBar_complete => '已标注';
 
   @override
-  String get progressBar_incomplete => '未标注';
+  String get progressBar_incomplete => '空白';
 
   @override
   String get progressBar_warning => '警告';
@@ -133,7 +133,7 @@ class AppLocalizationsZh extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return '已标注: $complete  |  警告: $warning  |  未标注: $incomplete';
+    return '已标注: $complete  |  警告: $warning  |  空白: $incomplete';
   }
 
   @override
@@ -869,10 +869,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_noteHint => '需要修改什么？（可选）';
 
   @override
-  String get review_approved => '已确认';
+  String get review_approved => '已通过';
 
   @override
-  String get review_approve => '确认';
+  String get review_approve => '通过';
 
   @override
   String get review_markNeedsFix => '需修改';
@@ -941,11 +941,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_noMatch => '没有符合筛选条件的项。';
 
   @override
-  String get review_approveShown => '确认显示的项';
+  String get review_approveShown => '通过显示的项';
 
   @override
   String review_approveShownConfirm(Object count) {
-    return '将列表中 $count 个已标注项标为已确认？';
+    return '将列表中 $count 个已标注项标为已通过？';
   }
 
   @override
@@ -975,10 +975,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get status_warning => '警告';
 
   @override
-  String get status_incomplete => '未标注';
+  String get status_incomplete => '空白';
 
   @override
-  String get shortcut_reviewApprove => '标为已确认（再按一次取消）';
+  String get shortcut_reviewApprove => '标为已通过（再按一次取消）';
 
   @override
   String get shortcut_reviewNeedsFix => '标为需修改（再按一次取消）';
@@ -987,15 +987,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get review_class => '类别';
 
   @override
-  String get export_approvedOnly => '仅已确认项';
+  String get export_approvedOnly => '仅已通过项';
 
   @override
   String export_approvedOnlyHint(int count) {
-    return '审核中已确认 $count 项';
+    return '审核中已通过 $count 项';
   }
 
   @override
-  String get review_aiSuggested => 'AI 建议';
+  String get review_aiSuggested => 'AI 初稿';
 
   @override
   String get agent_title => '连接 AI 智能体';
@@ -1075,7 +1075,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_useTitle => '2. 向智能体提出请求';
 
   @override
-  String get agent_reviewHint => '智能体保存的标注会在审核页面标为“AI 建议”，供你检查。';
+  String get agent_reviewHint => '智能体保存的标注会在审核页面标为“AI 初稿”，供你检查。';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1138,7 +1138,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get predict_overwrite => '替换现有标注';
 
   @override
-  String get predict_approvedKept => '导入的标注会标为“AI 建议”以供审核。已确认的标注永远不会被替换。';
+  String get predict_approvedKept => '导入的标注会标为“AI 初稿”以供审核。已通过的标注永远不会被替换。';
 
   @override
   String predict_unmatched(int count) {
@@ -1163,7 +1163,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return '已将 $count 个标注导入为 AI 建议';
+    return '已将 $count 个标注导入为 AI 初稿';
   }
 
   @override
@@ -1195,7 +1195,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return '未标注的项（$count）';
+    return '空白项（$count）';
   }
 
   @override
@@ -1232,7 +1232,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return '已将 $count 个标注保存为 AI 建议，请在本页审核。';
+    return '已将 $count 个标注保存为 AI 初稿，请在本页审核。';
   }
 
   @override
@@ -1517,7 +1517,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String activity_reviewApproved(String name) {
-    return '确认了 $name';
+    return '通过了 $name';
   }
 
   @override
@@ -1527,7 +1527,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return '将 $name 标为 AI 建议';
+    return '将 $name 标为 AI 初稿';
   }
 
   @override
@@ -1608,10 +1608,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get textSpan_inputHintTouch => '选择词语后点击类别（也可在选择菜单中）。点击高亮片段可选中。';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K：移动、Enter：打开、A：确认、F：需修改';
+  String get review_keyboardHint => '↑↓ / J K：移动、Enter：打开、A：通过、F：需修改';
 
   @override
-  String get review_swipeHint => '向右滑动确认，向左滑动标为需修改';
+  String get review_swipeHint => '向右滑动通过，向左滑动标为需修改';
 
   @override
   String get configPage_changeMode => '切换到其他类型';
@@ -1635,7 +1635,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get agent_heroWaitingDesc => '智能体应用运行时会自动连接。如果之前已打开，请退出后重新打开。';
 
   @override
-  String get agent_heroConnectedDesc => '让智能体进行标注，结果会作为 AI 建议显示在审核中。';
+  String get agent_heroConnectedDesc => '让智能体进行标注，结果会作为 AI 初稿显示在审核中。';
 
   @override
   String get agent_turnOn => '开启';
@@ -2768,10 +2768,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get quality_labels => '标注';
 
   @override
-  String get quality_approval => '已确认';
+  String get quality_approval => '已通过';
 
   @override
-  String get quality_approvalHint => '该成员已审核标注中被确认的比例';
+  String get quality_approvalHint => '该成员已审核标注中被通过的比例';
 
   @override
   String get quality_needsFix => '需修改';
@@ -3217,7 +3217,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get segmentation_toolsTitle => '工具';
 
   @override
-  String get status_aiDraft => 'AI 建议';
+  String get status_aiDraft => 'AI 初稿';
 
   @override
   String labeling_aiDraftTitle(String agent) {
@@ -3234,15 +3234,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get labeling_aiConfirmNext => '确认并下一项';
 
   @override
-  String get review_aiAccuracy => 'AI 建议准确率';
+  String get review_aiAccuracy => 'AI 初稿准确率';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% 原样保留（已确认 $count）';
+    return '$percent% 原样保留（已通过 $count）';
   }
 
   @override
-  String get review_aiNoneConfirmed => '尚无确认';
+  String get review_aiNoneConfirmed => '尚无通过';
 
   @override
   String get review_aiAsIs => '原样保留';
@@ -3453,7 +3453,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get predict_confirmedKept => '保存为普通标注（无 AI 建议标记）。已确认的标注不会改变。';
+  String get predict_confirmedKept => '保存为普通标注（无 AI 初稿标记）。已通过的标注不会改变。';
 
   @override
   String get export_preview => '预览';
@@ -3565,7 +3565,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_box5_t => '逐个检查';
 
   @override
-  String get guide_box5_b => '“下一个框”会依次放大每个框——便于检查 AI 建议或他人的工作。';
+  String get guide_box5_b => '“下一个框”会依次放大每个框——便于检查 AI 初稿或他人的工作。';
 
   @override
   String get guide_zoom_t => '放大以求精确';
@@ -3696,19 +3696,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get guide_rv1_b => '摘要显示标注了多少。用筛选只看需要的项。';
 
   @override
-  String get guide_rv2_t => '确认或标记需修改';
+  String get guide_rv2_t => '通过或标记需修改';
 
   @override
-  String get guide_rv2_bTouch => '向右滑动项目以确认，向左滑动标为需修改。可为需修改留下备注。';
+  String get guide_rv2_bTouch => '向右滑动项目以通过，向左滑动标为需修改。可为需修改留下备注。';
 
   @override
-  String get guide_rv2_bDesktop => '用 ↑↓ 移动，按 A 确认，按 F 标为需修改。Enter 打开该项即可立即修改。';
+  String get guide_rv2_bDesktop => '用 ↑↓ 移动，按 A 通过，按 F 标为需修改。Enter 打开该项即可立即修改。';
 
   @override
-  String get guide_rv3_t => 'AI 建议';
+  String get guide_rv3_t => 'AI 初稿';
 
   @override
-  String get guide_rv3_b => 'AI 贴的标注或从其他工具导入的标注会显示为“AI 初稿”。逐个打开，对的就确认，不对就修改。';
+  String get guide_rv3_b => 'AI 贴的标注或从其他工具导入的标注会显示为“AI 初稿”。逐个打开，对的就通过，不对就修改。';
 
   @override
   String get guide_rv4_t => '导出';
@@ -4044,7 +4044,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String askAi_actApprove(Object count) {
-    return '将 $count 个项目标为已确认';
+    return '将 $count 个项目标为已通过';
   }
 
   @override
@@ -4650,14 +4650,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get sample_triangle => '三角形';
 
   @override
-  String get review_changedSinceApproval => '确认后标注已更改，请重新确认。';
+  String get review_changedSinceApproval => '通过后标注已更改，请重新审核。';
 
   @override
-  String get review_changedShort => '确认后已更改';
+  String get review_changedShort => '通过后已更改';
 
   @override
   String projectTile_approved(int approved) {
-    return '已确认 $approved';
+    return '已通过 $approved';
   }
 
   @override
@@ -4667,7 +4667,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String projectList_statApproved(int percent) {
-    return '已确认 ($percent%)';
+    return '已通过 ($percent%)';
   }
 
   @override
@@ -4735,12 +4735,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String review_approvedOne(String name) {
-    return '已确认：$name';
+    return '已通过：$name';
   }
 
   @override
   String review_approvedMany(int count) {
-    return '已确认 $count 项';
+    return '已通过 $count 项';
   }
 
   @override
@@ -4778,7 +4778,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get projectTile_submittedTip => '已提交审核但尚未确认的标注';
+  String get projectTile_submittedTip => '已提交审核但尚未通过的标注';
 
   @override
   String get common_save => '保存';
@@ -4844,7 +4844,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstSteps_showOnList => '在项目列表中重新显示';
 
   @override
-  String get tip_review => '在这里确认标签，或标记需要修改的标签。第一次审核？先看看使用方法。';
+  String get tip_review => '在这里通过标签，或标记需要修改的标签。第一次审核？先看看使用方法。';
 
   @override
   String get tip_project => '添加数据，再定好要贴的名称（类别），就能开始标注。第一次创建项目？先看看使用方法。';
@@ -4856,7 +4856,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get firstSteps_labelHint => '为每一项选对名称';
 
   @override
-  String get firstSteps_reviewHint => '对的点确认，错的标为需修改';
+  String get firstSteps_reviewHint => '对的点通过，错的标为需修改';
 
   @override
   String get firstSteps_exportHint => '下载训练用文件（COCO、YOLO 等）';
