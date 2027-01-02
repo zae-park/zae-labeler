@@ -652,6 +652,21 @@ void main() {
     expect(find.byType(FloatingActionButton), findsNothing);
   });
 
+  testWidgets('모델 탭의 흐름 보기: AI 초벌 한눈에 그림 → 작업 흐름', (tester) async {
+    await pump(tester, projects: [_p('p1', 'A')], size: const Size(390, 844));
+    await tester.tap(find.byKey(const ValueKey('nav-models')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('hub-guide')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.text('Using AI drafts'), findsOneWidget);
+    expect(find.byKey(const ValueKey('guide-scene-ai-overview')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-next')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byKey(const ValueKey('guide-scene-work-cycle')), findsOneWidget);
+  });
+
   testWidgets('빈 상태: 폴더로 바로 시작하면 고른 데이터와 폴더 이름으로 새 프로젝트 마지막 단계를 연다', (tester) async {
     await pump(
       tester,

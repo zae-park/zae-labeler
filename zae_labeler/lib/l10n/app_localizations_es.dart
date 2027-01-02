@@ -3776,7 +3776,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_box1_b =>
-      'Elige una clase y arrastra de una esquina del objeto a la opuesta. Empezar dentro de otra caja también dibuja una caja nueva.';
+      'Elige una clase y arrastra de una esquina del objeto a la opuesta.';
 
   @override
   String get guide_box2_t => 'Corrige la clase al momento';
@@ -3790,7 +3790,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_box3_b =>
-      'Toca una caja para ver sus asas. Arrastra un asa o un borde para cambiar el tamaño y el interior para moverla. Ahora los chips cambian la clase de esta caja.';
+      'Toca una caja para ver sus asas. Arrastra para cambiar tamaño o posición; toca una etiqueta para cambiar su clase.';
 
   @override
   String get guide_box4_t => 'Elegir cajas superpuestas';
@@ -3919,7 +3919,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_pc1_b =>
-      'Pon nombre al proyecto y elige la tarea (clasificación, cajas, contornos, puntos, pintar zonas, fragmentos…). Solo se aceptan formatos de datos que encajen con el tipo.';
+      'Ponle nombre y elige el tipo de tarea. Solo se aceptan datos que encajen con él.';
 
   @override
   String get guide_pc2_t => 'Añade datos';
@@ -3937,7 +3937,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_pc3_b =>
-      'Añade datos primero y recibirás sugerencias de los nombres de carpetas y archivos. Toca para añadir y arrastra para reordenar. Las nueve primeras tienen los atajos 1–9.';
+      'Toca las sugerencias de los nombres de archivo para añadirlas y arrastra para ordenarlas. Las nueve primeras usan las teclas 1–9.';
 
   @override
   String get guide_pc4_t => 'Empieza a etiquetar';
@@ -3969,7 +3969,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_rv3_b =>
-      'Las etiquetas hechas por IA o importadas de otra herramienta aparecen como «Sugerencia de IA». Abre cada una y confírmala o corrígela.';
+      'Las etiquetas hechas por IA o importadas de otra herramienta aparecen como «Borrador de IA». Abre cada una y confírmala o corrígela.';
 
   @override
   String get guide_rv4_t => 'Exportar';
@@ -3983,7 +3983,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_cb1_b =>
-      'Empieza a colaborar, elige un rol y crea un enlace de invitación. Dura 7 días; quien lo abra tras iniciar sesión se une.';
+      'Elige un rol y crea un enlace de invitación. Sirve durante 7 días.';
 
   @override
   String get guide_cb2_t => 'Roles';
@@ -5486,8 +5486,68 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get guide_cycle_b =>
-      'Etiqueta los elementos vacíos a mano o con un borrador de IA. Si el revisor lo aprueba, está terminado; si vuelve como que necesita corrección, corrígelo y pasa otra vez a revisión. Si cambias una etiqueta después de aprobarse, se revisa de nuevo. En proyectos compartidos, envía tus etiquetas para que el revisor las vea.';
+      'Lo que vuelve para corregir pasa otra vez a revisión. Si cambias algo aprobado, se revisa de nuevo.';
 
   @override
   String get firstSteps_cycle => 'Ver el flujo';
+
+  @override
+  String get flow_kind => 'Nombre y tipo';
+
+  @override
+  String get flow_data => 'Datos';
+
+  @override
+  String get flow_classes => 'Clases';
+
+  @override
+  String get flow_labeling => 'Etiquetado';
+
+  @override
+  String get flow_suggest => 'Ideas de los nombres';
+
+  @override
+  String get flow_invite => 'Enlace de invitación';
+
+  @override
+  String get flow_submit => 'Enviar';
+
+  @override
+  String get flow_readOnly => 'Solo lectura';
+
+  @override
+  String get flow_agent => 'Agente de PC';
+
+  @override
+  String get flow_import => 'Importar predicciones';
+
+  @override
+  String get flow_examples => 'Ejemplos humanos';
+
+  @override
+  String get flow_checkFix => 'Revisar o corregir';
+
+  @override
+  String get guide_pc0_t => 'El proyecto de un vistazo';
+
+  @override
+  String get guide_pc0_b =>
+      'Créalo, etiqueta, revisa y exporta. Si añades los datos primero, los nombres de archivo sugieren clases.';
+
+  @override
+  String get guide_cb0_t => 'Trabajo en equipo de un vistazo';
+
+  @override
+  String get guide_cb0_b =>
+      'El propietario invita con un enlace. Quien revisa aprueba lo que envían los editores o lo devuelve.';
+
+  @override
+  String get guide_ai0_t => 'Borradores de IA de un vistazo';
+
+  @override
+  String get guide_ai0_b =>
+      'Lo ejecutes como lo ejecutes, el resultado llega como borrador de IA. Al revisarlo o corregirlo se vuelve etiqueta. Unas pocas etiquetas humanas como ejemplo ayudan a acertar.';
+
+  @override
+  String get guide_title_ai => 'Cómo usar los borradores de IA';
 }

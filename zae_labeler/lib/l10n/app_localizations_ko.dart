@@ -3579,8 +3579,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_box1_t => '끌어서 그리기';
 
   @override
-  String get guide_box1_b =>
-      '아래(넓은 화면은 오른쪽)에서 클래스를 고르고, 물체의 한 모서리에서 반대 모서리까지 끌어요. 다른 상자 안에서 시작해도 새 상자가 생겨요.';
+  String get guide_box1_b => '클래스를 고르고, 물체의 한 모서리에서 반대 모서리까지 끌어요.';
 
   @override
   String get guide_box2_t => '클래스 바로 고치기';
@@ -3593,7 +3592,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_box3_b =>
-      '상자를 누르면 손잡이가 생겨요. 손잡이나 테두리를 끌면 크기가, 안쪽을 끌면 위치가 바뀌어요. 이때 칩을 누르면 이 상자의 클래스가 바뀌어요.';
+      '상자를 누르면 손잡이가 생겨요. 끌어서 크기와 위치를 바꾸고, 칩을 누르면 클래스가 바뀌어요.';
 
   @override
   String get guide_box4_t => '겹친 상자 고르기';
@@ -3711,8 +3710,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_pc1_t => '이름과 라벨링 종류';
 
   @override
-  String get guide_pc1_b =>
-      '프로젝트 이름을 적고 하려는 작업(분류, 상자, 윤곽선, 점, 영역 칠하기, 구간 등)을 골라요. 고른 종류에 맞는 데이터 형식만 받아요.';
+  String get guide_pc1_b => '이름을 적고 작업 종류를 골라요. 종류에 맞는 데이터만 받아요.';
 
   @override
   String get guide_pc2_t => '데이터 넣기';
@@ -3730,7 +3728,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_pc3_b =>
-      '데이터를 먼저 넣으면 폴더, 파일 이름에서 찾은 후보가 떠요. 눌러서 추가하고 끌어서 순서를 바꿔요. 앞의 9개에는 1~9 단축키가 붙어요.';
+      '파일 이름에서 찾은 후보를 눌러 추가하고, 끌어서 순서를 바꿔요. 앞의 9개는 1~9 키로 골라요.';
 
   @override
   String get guide_pc4_t => '라벨링 시작';
@@ -3760,7 +3758,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_rv3_b =>
-      'AI가 붙였거나 다른 도구에서 가져온 라벨은 \"AI 제안\"으로 보여요. 하나씩 열어 맞으면 확인하고, 아니면 고쳐요.';
+      'AI가 붙였거나 다른 도구에서 가져온 라벨은 \"AI 초벌\"으로 보여요. 하나씩 열어 맞으면 확인하고, 아니면 고쳐요.';
 
   @override
   String get guide_rv4_t => '내보내기';
@@ -3773,8 +3771,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_cb1_t => '초대 링크 보내기';
 
   @override
-  String get guide_cb1_b =>
-      '공동 작업을 시작하고 권한을 골라 초대 링크를 만들어요. 링크는 7일 동안 쓸 수 있고, 받은 사람이 로그인해서 열면 참여해요.';
+  String get guide_cb1_b => '권한을 골라 초대 링크를 만들어요. 링크는 7일 동안 쓸 수 있어요.';
 
   @override
   String get guide_cb2_t => '권한 나누기';
@@ -5215,9 +5212,68 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_cycle_t => '라벨링에서 승인까지';
 
   @override
-  String get guide_cycle_b =>
-      '빈칸은 직접 라벨링하거나 AI 초벌로 채웁니다. 검수에서 승인하면 끝나고, 수정 필요로 돌아오면 고쳐서 다시 검수를 받습니다. 승인한 뒤 라벨을 바꾸면 다시 검수합니다. 공동 작업에서는 라벨을 제출해야 검수자가 봅니다.';
+  String get guide_cycle_b => '수정 필요로 돌아오면 고쳐서 다시 검수를 받아요. 승인한 뒤 바꾸면 다시 검수해요.';
 
   @override
   String get firstSteps_cycle => '흐름 보기';
+
+  @override
+  String get flow_kind => '이름과 종류';
+
+  @override
+  String get flow_data => '데이터';
+
+  @override
+  String get flow_classes => '클래스';
+
+  @override
+  String get flow_labeling => '라벨링';
+
+  @override
+  String get flow_suggest => '이름에서 후보';
+
+  @override
+  String get flow_invite => '초대 링크';
+
+  @override
+  String get flow_submit => '제출';
+
+  @override
+  String get flow_readOnly => '읽기만';
+
+  @override
+  String get flow_agent => 'PC 에이전트';
+
+  @override
+  String get flow_import => '예측 가져오기';
+
+  @override
+  String get flow_examples => '사람 라벨 예시';
+
+  @override
+  String get flow_checkFix => '확인, 고치기';
+
+  @override
+  String get guide_pc0_t => '프로젝트 한눈에';
+
+  @override
+  String get guide_pc0_b =>
+      '만들고, 라벨링하고, 검수해서 내보내요. 데이터를 먼저 넣으면 파일 이름에서 클래스 후보를 찾아 줘요.';
+
+  @override
+  String get guide_cb0_t => '공동 작업 한눈에';
+
+  @override
+  String get guide_cb0_b =>
+      '소유자가 초대 링크로 멤버를 불러요. 편집 멤버가 제출한 라벨을 검수 멤버가 승인하거나 돌려보내요.';
+
+  @override
+  String get guide_ai0_t => 'AI 초벌 한눈에';
+
+  @override
+  String get guide_ai0_b =>
+      '어느 길로 돌리든 결과는 AI 초벌로 들어와요. 사람이 확인하거나 고치면 라벨이 되고, 사람 라벨 몇 개를 예시로 주면 더 잘 맞춰요.';
+
+  @override
+  String get guide_title_ai => 'AI 초벌 사용법';
 }

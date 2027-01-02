@@ -1,6 +1,8 @@
 // lib/src/features/project/presentation/widgets/project_guide.dart
 //
 // 새 프로젝트 만들기 사용법 안내: 이름·종류 → 데이터 → 클래스 → 라벨링 시작.
+import 'package:zae_labeler/src/shared/ui/guide/overview_diagrams.dart' show projectOverviewStep;
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -249,6 +251,8 @@ List<GuideStep> projectGuideSteps(AppLocalizations l) {
     keys: keys,
   );
   return [
+    // 첫 장: 만들기에서 내보내기까지 한눈에
+    projectOverviewStep(l),
     step(ProjectGuideScene.basics, l.guide_pc1_t, l.guide_pc1_b),
     step(ProjectGuideScene.data, l.guide_pc2_t, l.guide_pc2_bTouch, bodyDesktop: l.guide_pc2_bDesktop),
     step(ProjectGuideScene.classes, l.guide_pc3_t, l.guide_pc3_b, keys: const ['Enter', 'Ctrl/⌘+Enter']),

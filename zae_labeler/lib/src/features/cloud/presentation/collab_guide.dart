@@ -1,6 +1,7 @@
 // lib/src/features/cloud/presentation/collab_guide.dart
 //
 // 공동 작업 사용법 안내: 초대 링크 → 권한 → 데이터 나누기 → 엇갈린 라벨 확정.
+import 'package:zae_labeler/src/shared/ui/guide/overview_diagrams.dart' show collabOverviewStep;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
@@ -285,6 +286,8 @@ List<GuideStep> collabGuideSteps(AppLocalizations l) {
     body,
   );
   return [
+    // 첫 장: 누가 무엇을 하는지 한눈에
+    collabOverviewStep(l),
     step(CollabGuideScene.invite, l.guide_cb1_t, l.guide_cb1_b),
     step(CollabGuideScene.roles, l.guide_cb2_t, l.guide_cb2_b),
     step(CollabGuideScene.data, l.guide_cb3_t, l.guide_cb3_b),

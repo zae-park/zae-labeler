@@ -210,6 +210,12 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
+      // 첫 장은 한눈에 보는 흐름 그림
+      expect(find.text('The project at a glance'), findsWidgets);
+      expect(find.byKey(const ValueKey('guide-scene-project-overview')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('guide-next')));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('Name and labeling type'), findsOneWidget);
     });
 

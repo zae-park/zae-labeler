@@ -1,6 +1,8 @@
 // lib/src/features/autolabel/presentation/auto_label_dialog.dart
 //
 // 검수 화면의 "AI 자동 라벨링": 키·모델 설정 → 범위 고르기 → 진행(멈출 수 있음) → 결과.
+import 'package:zae_labeler/src/shared/ui/guide/overview_diagrams.dart' show showAiGuide;
+import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
@@ -400,6 +402,7 @@ class _AutoLabelDialogState extends ConsumerState<AutoLabelDialog> {
           const Icon(LucideIcons.sparkles),
           const SizedBox(width: 8),
           Expanded(child: Text(widget.localModel == null ? context.l10n.ai_autoLabel : '${context.l10n.ai_autoLabel}, ${widget.localModel!.name}')),
+          GuideButton(onPressed: () => showAiGuide(context)),
         ],
       ),
       content: SizedBox(width: 480, child: SingleChildScrollView(child: _runner == null ? _setup(context) : _status(context))),

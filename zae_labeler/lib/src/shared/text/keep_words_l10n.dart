@@ -2508,6 +2508,44 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String firstSteps_cycle = keepWords(_i.firstSteps_cycle);
   @override
+  late final String flow_kind = keepWords(_i.flow_kind);
+  @override
+  late final String flow_data = keepWords(_i.flow_data);
+  @override
+  late final String flow_classes = keepWords(_i.flow_classes);
+  @override
+  late final String flow_labeling = keepWords(_i.flow_labeling);
+  @override
+  late final String flow_suggest = keepWords(_i.flow_suggest);
+  @override
+  late final String flow_invite = keepWords(_i.flow_invite);
+  @override
+  late final String flow_submit = keepWords(_i.flow_submit);
+  @override
+  late final String flow_readOnly = keepWords(_i.flow_readOnly);
+  @override
+  late final String flow_agent = keepWords(_i.flow_agent);
+  @override
+  late final String flow_import = keepWords(_i.flow_import);
+  @override
+  late final String flow_examples = keepWords(_i.flow_examples);
+  @override
+  late final String flow_checkFix = keepWords(_i.flow_checkFix);
+  @override
+  late final String guide_pc0_t = keepWords(_i.guide_pc0_t);
+  @override
+  late final String guide_pc0_b = keepWords(_i.guide_pc0_b);
+  @override
+  late final String guide_cb0_t = keepWords(_i.guide_cb0_t);
+  @override
+  late final String guide_cb0_b = keepWords(_i.guide_cb0_b);
+  @override
+  late final String guide_ai0_t = keepWords(_i.guide_ai0_t);
+  @override
+  late final String guide_ai0_b = keepWords(_i.guide_ai0_b);
+  @override
+  late final String guide_title_ai = keepWords(_i.guide_title_ai);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));

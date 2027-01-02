@@ -3733,7 +3733,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_box1_b =>
-      'क्लास चुनें, फिर वस्तु के एक कोने से उलटे कोने तक खींचें। किसी दूसरे बॉक्स के अंदर से शुरू करने पर भी नया बॉक्स बनता है।';
+      'क्लास चुनें, फिर वस्तु के एक कोने से सामने वाले कोने तक खींचें।';
 
   @override
   String get guide_box2_t => 'क्लास तुरंत ठीक करें';
@@ -3747,7 +3747,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_box3_b =>
-      'हैंडल देखने के लिए बॉक्स पर टैप करें। आकार बदलने के लिए हैंडल या किनारा खींचें, खिसकाने के लिए अंदर से खींचें। अब चिप इस बॉक्स की क्लास बदलते हैं।';
+      'बॉक्स पर टैप करने से हैंडल दिखते हैं। खींचकर आकार या जगह बदलें, चिप पर टैप करके क्लास बदलें।';
 
   @override
   String get guide_box4_t => 'ओवरलैप बॉक्स चुनना';
@@ -3876,7 +3876,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_pc1_b =>
-      'प्रोजेक्ट का नाम रखें और काम चुनें (वर्गीकरण, बॉक्स, रूपरेखा, बिंदु, क्षेत्र रंगना, अंश, …)। केवल उस प्रकार के लायक डेटा फ़ॉर्मैट स्वीकार होते हैं।';
+      'नाम दें और काम का प्रकार चुनें। केवल उस प्रकार के अनुकूल डेटा लिया जाता है।';
 
   @override
   String get guide_pc2_t => 'डेटा जोड़ें';
@@ -3894,7 +3894,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_pc3_b =>
-      'पहले डेटा जोड़ें तो फ़ोल्डर और फ़ाइल नामों से सुझाव मिलते हैं। जोड़ने के लिए टैप करें, क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।';
+      'फ़ाइल नामों से मिले सुझावों पर टैप करके जोड़ें, खींचकर क्रम बदलें। पहले नौ के लिए 1–9 कुंजियां हैं।';
 
   @override
   String get guide_pc4_t => 'लेबलिंग शुरू करें';
@@ -3926,7 +3926,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_rv3_b =>
-      'AI के लगाए या दूसरे टूल से लाए गए लेबल \"AI सुझाव\" दिखते हैं। हर एक खोलें, सही हो तो मंज़ूर करें, नहीं तो ठीक करें।';
+      'AI के लगाए या दूसरे टूल से लाए गए लेबल \"AI ड्राफ़्ट\" दिखते हैं। हर एक खोलें, सही हो तो मंज़ूर करें, नहीं तो ठीक करें।';
 
   @override
   String get guide_rv4_t => 'निर्यात';
@@ -3940,7 +3940,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_cb1_b =>
-      'सहयोग शुरू करें, भूमिका चुनें और आमंत्रण लिंक बनाएँ। यह 7 दिन चलता है; लॉगिन करके इसे खोलने वाला जुड़ जाता है।';
+      'भूमिका चुनें और आमंत्रण लिंक बनाएं। यह 7 दिन तक चलता है।';
 
   @override
   String get guide_cb2_t => 'भूमिकाएँ';
@@ -5439,8 +5439,68 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_cycle_b =>
-      'खाली आइटम को खुद लेबल करें या AI ड्राफ़्ट से भरें। समीक्षा में स्वीकार होते ही काम पूरा होता है; सुधार ज़रूरी होकर लौटे तो ठीक करके फिर समीक्षा करवाएं। स्वीकृति के बाद लेबल बदलने पर फिर समीक्षा होती है। साझा प्रोजेक्ट में लेबल जमा करने पर ही समीक्षक देख पाते हैं।';
+      'सुधार के लिए लौटा आइटम ठीक करने पर फिर समीक्षा में जाता है। स्वीकृत लेबल बदलने पर फिर समीक्षा होती है।';
 
   @override
   String get firstSteps_cycle => 'प्रवाह देखें';
+
+  @override
+  String get flow_kind => 'नाम और प्रकार';
+
+  @override
+  String get flow_data => 'डेटा';
+
+  @override
+  String get flow_classes => 'क्लास';
+
+  @override
+  String get flow_labeling => 'लेबलिंग';
+
+  @override
+  String get flow_suggest => 'नामों से सुझाव';
+
+  @override
+  String get flow_invite => 'आमंत्रण लिंक';
+
+  @override
+  String get flow_submit => 'जमा करें';
+
+  @override
+  String get flow_readOnly => 'केवल पढ़ना';
+
+  @override
+  String get flow_agent => 'PC एजेंट';
+
+  @override
+  String get flow_import => 'अनुमान लाएं';
+
+  @override
+  String get flow_examples => 'मानव उदाहरण';
+
+  @override
+  String get flow_checkFix => 'जांचें या सुधारें';
+
+  @override
+  String get guide_pc0_t => 'प्रोजेक्ट एक नज़र में';
+
+  @override
+  String get guide_pc0_b =>
+      'बनाएं, लेबल करें, समीक्षा करें और एक्सपोर्ट करें। पहले डेटा जोड़ें तो फ़ाइल नामों से क्लास के सुझाव मिलते हैं।';
+
+  @override
+  String get guide_cb0_t => 'साथ काम एक नज़र में';
+
+  @override
+  String get guide_cb0_b =>
+      'मालिक लिंक से सदस्यों को बुलाते हैं। संपादक जो जमा करते हैं, समीक्षक उसे स्वीकार करते हैं या लौटाते हैं।';
+
+  @override
+  String get guide_ai0_t => 'AI ड्राफ़्ट एक नज़र में';
+
+  @override
+  String get guide_ai0_b =>
+      'किसी भी तरीके से चलाएं, नतीजे AI ड्राफ़्ट बनकर आते हैं। कोई व्यक्ति जांचे या सुधारे तो वे लेबल बनते हैं। कुछ मानव लेबल उदाहरण के रूप में देने से AI बेहतर मेल खाता है।';
+
+  @override
+  String get guide_title_ai => 'AI ड्राफ़्ट का उपयोग';
 }

@@ -65,6 +65,10 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(find.byKey(const Key('guide-dialog')), findsOneWidget);
+    expect(find.byKey(const ValueKey('guide-scene-collab-overview')), findsOneWidget);
+    await tester.tap(find.byKey(const Key('guide-next')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Send an invite link'), findsOneWidget);
   });
 
