@@ -1460,5 +1460,17 @@
     "review_discardDraftsConfirm": "要清除 {count} 个无人修改过的 AI 初稿的标签吗？人工修改过的初稿会保留。",
     "review_discard": "丢弃",
     "review_discarded": "已丢弃 {count} 个 AI 初稿。",
-    "submit_aiDraft": "仍是 AI 初稿（尚未查看）"
+    "submit_aiDraft": "仍是 AI 初稿（尚未查看）",
+    "stage_empty": "空白",
+    "stage_aiDraft": "AI 初稿",
+    "stage_labeled": "已标注",
+    "stage_submitted": "已提交",
+    "stage_needsFix": "需修改",
+    "stage_approved": "已通过",
+    "stage_changed": "通过后有改动",
+    "labeling_changedTitle": "这个标注在通过后被改动了",
+    "labeling_changedBody": "保持现状的话，审核者会再次检查。",
+    "review_sortLowConfidence": "置信度从低到高",
+    "review_confidence": "置信度 {percent}%",
+    "review_noScore": "无分数"
 }

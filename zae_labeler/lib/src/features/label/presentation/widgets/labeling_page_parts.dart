@@ -1,6 +1,9 @@
 // lib/src/features/label/presentation/widgets/labeling_page_parts.dart
 //
 // 라벨링 기본 화면의 조각: 첫 사용 팁, 좁은 화면 진행 막대, 작업 머리글, 맞지 않는 데이터 안내, AI 초벌 카드.
+import 'package:zae_labeler/src/core/logic/item_stage.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart';
+
 import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
@@ -226,8 +229,50 @@ class LabelingIncompatibleItem extends StatelessWidget {
   }
 }
 
+/// 승인한 뒤 라벨이 바뀐 항목: 주황 알림. 이대로 두면 검수자가 다시 확인합니다.
+class LabelingChangedBanner extends StatelessWidget {
+  const LabelingChangedBanner({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+    final tones = context.tones;
+    return Container(
+      key: const Key('labeling-changed-banner'),
+      padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+      decoration: BoxDecoration(
+        color: tones.cautionContainer,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+        border: Border.all(color: tones.caution.withValues(alpha: 0.45)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Padding(
+            padding: EdgeInsets.only(top: 1),
+            child: StageDot(stage: ItemStage.approved, changed: true, size: 16, tooltip: false),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(l.labeling_changedTitle, style: theme.textTheme.titleSmall?.copyWith(color: tones.onCautionContainer)),
+                const SizedBox(height: 2),
+                Text(l.labeling_changedBody, style: theme.textTheme.bodySmall?.copyWith(color: tones.onCautionContainer)),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 /// AI 초벌(확인 대기) 표시 색
-Color aiDraftColor(BuildContext context) => Theme.of(context).colorScheme.tertiary;
+Color aiDraftColor(BuildContext context) => context.tones.ai;
 
 /// 현재 항목이 AI 초벌이면 패널 맨 위에: 누가 초벌했는지, 고쳤는지, 확인하고 다음.
 class LabelingAiDraftCard extends ConsumerWidget {
@@ -260,7 +305,7 @@ class LabelingAiDraftCard extends ConsumerWidget {
         children: [
           Row(
             children: [
-              Icon(LucideIcons.bot, size: 18, color: scheme.onTertiaryContainer),
+              Icon(LucideIcons.sparkles, size: 18, color: scheme.onTertiaryContainer),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(

@@ -36,6 +36,7 @@ final labelingViewModelProvider = FutureProvider.autoDispose.family<LabelingView
   final activity = ref.read(activityLogProvider);
   ReviewMark? markOf(String itemId) => ref.read(projectListProvider).value?.where((p) => p.id == project.id).firstOrNull?.review[itemId];
   vm.isAiDraft = (itemId) => markOf(itemId)?.status == ReviewStatus.aiSuggested;
+  vm.reviewOf = () => ref.read(projectListProvider).value?.where((p) => p.id == project.id).firstOrNull?.review ?? ProjectReview.empty;
   vm.onLabelChanged = (c) {
     activity.record(
       project.id,

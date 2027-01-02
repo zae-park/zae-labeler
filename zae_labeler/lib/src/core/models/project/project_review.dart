@@ -6,6 +6,7 @@
 // 프로젝트 문서 크기를 아끼려고 상태별로 묶어 짧게 저장합니다:
 //   { "approved": [id, ...], "needs_fix": { id: "메모", ... }, "ai_suggested": { id: "에이전트", ... }, "ai_edited": [id, ...] }
 // ai_edited: 사람이 고친 AI 초벌(확인 전이든 후든).
+// ai_score: { id: 0~100 } 기기 안 모델이 낸 초벌의 확신(분류는 가장 높은 점수, 상자는 남긴 상자 중 가장 낮은 점수). 검수에서 확신 낮은 순으로 봅니다.
 // ai_history: { id: "에이전트" } AI 초벌이었다가 사람이 확인·수정 필요로 바꾼 항목. AI 초벌 정확도(그대로 확인 / 고친 뒤 확인)에 씁니다.
 // 로그인한 사람이 확인·수정 필요를 남기면 누가 했는지도 `"reviewed_by": { id: uid }`로 남깁니다(없으면 키를 쓰지 않음).
 // approved_fp: { id: 지문 } 확인할 때의 라벨 내용 지문. 지금 라벨의 지문과 다르면 "확인 뒤에 바뀜"(확인이 아님)으로 봅니다.
@@ -25,7 +26,10 @@ class ReviewMark {
   /// AI 제안을 사람이 고쳤는지(확인 전). AI 제안에서만 씁니다.
   final bool edited;
 
-  const ReviewMark(this.status, [this.note = '', this.edited = false]);
+  /// AI 초벌의 확신(0~100). 점수를 내지 않는 AI(Claude 등)나 다른 표시는 null.
+  final int? score;
+
+  const ReviewMark(this.status, [this.note = '', this.edited = false, this.score]);
 
   /// [fingerprint]: 확인할 때의 라벨 지문([labelFingerprint]). 비워 두면 저장할 때 채웁니다.
   const ReviewMark.approved([String fingerprint = '']) : this(ReviewStatus.approved, fingerprint);
@@ -37,13 +41,13 @@ class ReviewMark {
   String get displayNote => status == ReviewStatus.approved ? '' : note;
 
   /// 사람이 고친 AI 제안
-  ReviewMark asEdited() => ReviewMark(status, note, true);
+  ReviewMark asEdited() => ReviewMark(status, note, true, score);
 
   @override
-  bool operator ==(Object other) => other is ReviewMark && other.status == status && other.note == note && other.edited == edited;
+  bool operator ==(Object other) => other is ReviewMark && other.status == status && other.note == note && other.edited == edited && other.score == score;
 
   @override
-  int get hashCode => Object.hash(status, note, edited);
+  int get hashCode => Object.hash(status, note, edited, score);
 }
 
 /// 한 항목의 AI 초벌 기록: 누가 초벌했는지, 사람이 고쳤는지, 아직 확인 전인지.
@@ -165,6 +169,7 @@ class ProjectReview {
     final needsFix = <String, String>{};
     final ai = <String, String>{};
     final edited = <String>[];
+    final scores = <String, int>{};
     for (final e in marks.entries) {
       switch (e.value.status) {
         case ReviewStatus.approved:
@@ -175,6 +180,7 @@ class ProjectReview {
         case ReviewStatus.aiSuggested:
           ai[e.key] = e.value.note;
           if (e.value.edited) edited.add(e.key);
+          if (e.value.score case final s?) scores[e.key] = s;
       }
     }
     for (final e in aiHistory.entries) {
@@ -188,6 +194,7 @@ class ProjectReview {
       if (needsFix.isNotEmpty) 'needs_fix': {for (final k in needsFix.keys.toList()..sort()) k: needsFix[k]},
       if (ai.isNotEmpty) 'ai_suggested': {for (final k in ai.keys.toList()..sort()) k: ai[k]},
       if (edited.isNotEmpty) 'ai_edited': edited,
+      if (scores.isNotEmpty) 'ai_score': {for (final k in scores.keys.toList()..sort()) k: scores[k]},
       if (aiHistory.isNotEmpty) 'ai_history': {for (final k in aiHistory.keys.toList()..sort()) k: aiHistory[k]!.by},
       if (reviewers.isNotEmpty) 'reviewed_by': {for (final k in reviewers.keys.toList()..sort()) k: reviewers[k]},
     };
@@ -216,9 +223,16 @@ class ProjectReview {
       if (editedRaw is List)
         for (final id in editedRaw) '$id',
     };
+    final scoreRaw = json['ai_score'];
     if (ai is Map) {
       for (final e in ai.entries) {
-        marks['${e.key}'] = ReviewMark(ReviewStatus.aiSuggested, e.value is String ? e.value as String : '', edited.contains('${e.key}'));
+        final sc = scoreRaw is Map ? scoreRaw['${e.key}'] : null;
+        marks['${e.key}'] = ReviewMark(
+          ReviewStatus.aiSuggested,
+          e.value is String ? e.value as String : '',
+          edited.contains('${e.key}'),
+          sc is num ? sc.round().clamp(0, 100) : null,
+        );
       }
     }
     final hist = json['ai_history'];

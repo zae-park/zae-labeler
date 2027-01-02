@@ -1,6 +1,9 @@
 // lib/src/features/label/presentation/widgets/item_browser.dart
 import 'dart:typed_data';
 
+import 'package:zae_labeler/src/core/logic/item_stage.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -332,6 +335,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
           index: i,
           name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)}, ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
+          stage: vm.stageAt(i),
           conflict: _conflictAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
@@ -361,6 +365,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
           index: i,
           name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)}, ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
+          stage: vm.stageAt(i),
           conflict: _conflictAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
@@ -374,19 +379,13 @@ class _ItemBrowserState extends State<ItemBrowser> {
   }
 }
 
-Color _statusColor(BuildContext context, LabelStatus s) {
-  final colors = StatusColors.of(context);
-  return switch (s) {
-    LabelStatus.complete => colors.complete,
-    LabelStatus.warning => colors.warning,
-    _ => Theme.of(context).colorScheme.outlineVariant,
-  };
-}
+typedef _Stage = ({ItemStage stage, bool changed});
 
 class _ItemRow extends StatelessWidget {
   final int index;
   final String name;
   final LabelStatus status;
+  final _Stage stage;
   final bool conflict;
   final bool current;
   final DataInfo? thumbnail;
@@ -400,6 +399,7 @@ class _ItemRow extends StatelessWidget {
     required this.index,
     required this.name,
     required this.status,
+    required this.stage,
     this.conflict = false,
     required this.current,
     required this.thumbnail,
@@ -445,11 +445,7 @@ class _ItemRow extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               if (conflict) ...[Icon(LucideIcons.split, key: ValueKey('item-conflict-$index'), size: 16, color: scheme.error), const SizedBox(width: 6)],
-              Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(color: _statusColor(context, status), shape: BoxShape.circle),
-              ),
+              StageDot(stage: stage.stage, changed: stage.changed, warning: status == LabelStatus.warning, size: 14),
             ],
           ),
         ),
@@ -462,6 +458,7 @@ class _ItemTile extends StatelessWidget {
   final int index;
   final String name;
   final LabelStatus status;
+  final _Stage stage;
   final bool conflict;
   final bool current;
   final DataInfo? thumbnail;
@@ -475,6 +472,7 @@ class _ItemTile extends StatelessWidget {
     required this.index,
     required this.name,
     required this.status,
+    required this.stage,
     this.conflict = false,
     required this.current,
     required this.thumbnail,
@@ -497,7 +495,7 @@ class _ItemTile extends StatelessWidget {
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppTheme.radiusXs),
-            side: BorderSide(color: current ? scheme.primary : _statusColor(context, status), width: current ? 3 : 2),
+            side: BorderSide(color: current ? scheme.primary : scheme.outlineVariant, width: current ? 3 : 1),
           ),
           child: InkWell(
             onTap: onTap,
@@ -515,6 +513,17 @@ class _ItemTile extends StatelessWidget {
                       borderRadius: const BorderRadius.only(topRight: Radius.circular(6)),
                     ),
                     child: Text('${index + 1}', style: theme.textTheme.labelSmall),
+                  ),
+                ),
+                Positioned(
+                  left: 4,
+                  top: 4,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: scheme.surface, shape: BoxShape.circle),
+                    child: Padding(
+                      padding: const EdgeInsets.all(1.5),
+                      child: StageDot(stage: stage.stage, changed: stage.changed, warning: status == LabelStatus.warning, size: 14),
+                    ),
                   ),
                 ),
                 if (conflict)

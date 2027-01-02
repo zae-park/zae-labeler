@@ -5154,4 +5154,42 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get submit_aiDraft => 'AI 下書きのまま(まだ見ていない)';
+
+  @override
+  String get stage_empty => '未入力';
+
+  @override
+  String get stage_aiDraft => 'AI下書き';
+
+  @override
+  String get stage_labeled => 'ラベルあり';
+
+  @override
+  String get stage_submitted => '提出済み';
+
+  @override
+  String get stage_needsFix => '要修正';
+
+  @override
+  String get stage_approved => '承認済み';
+
+  @override
+  String get stage_changed => '承認後に変更';
+
+  @override
+  String get labeling_changedTitle => '承認後に変更されたラベルです';
+
+  @override
+  String get labeling_changedBody => 'このままだとレビュー担当者がもう一度確認します。';
+
+  @override
+  String get review_sortLowConfidence => '確信度の低い順';
+
+  @override
+  String review_confidence(int percent) {
+    return '確信度 $percent%';
+  }
+
+  @override
+  String get review_noScore => 'スコアなし';
 }

@@ -83,7 +83,7 @@ class _LabelingStatusStripState extends State<LabelingStatusStrip> {
           final current = i == widget.currentIndex;
           final ai = status != LabelStatus.incomplete && (widget.isAiDraft?.call(i) ?? false);
           final fill = ai
-              ? scheme.tertiary
+              ? context.tones.ai
               : switch (status) {
                   LabelStatus.complete => colors.complete,
                   LabelStatus.warning => colors.warning,

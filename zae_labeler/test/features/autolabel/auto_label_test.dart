@@ -212,6 +212,22 @@ void main() {
       expect(progress.last, 2);
     });
 
+    test('기기 안 모델의 확신 점수는 검수 표시에 남고, 라벨에는 들어가지 않음', () async {
+      final marks = <String, ReviewMark?>{};
+      final runner = AutoLabelRunner(
+        project: _project(LabelingMode.singleClassification),
+        loadFiles: (id) async => [AutoLabelFile.text(name: id, text: id)],
+        ask: (files) async => files.single.name == 'd0' ? {'class': 'dog', 'score': 37} : {'class': 'cat'},
+        labels: labels,
+        markReview: (_, m) async => marks.addAll(m),
+        source: 'CLIP',
+      );
+      await runner.run(['d0', 'd1']);
+      expect(marks['d0'], const ReviewMark(ReviewStatus.aiSuggested, 'CLIP', false, 37));
+      expect(marks['d1']!.score, isNull, reason: '점수를 내지 않는 AI');
+      expect((await labels.loadAll('p')).map((m) => (m as SingleClassificationLabelModel).label), unorderedEquals(['dog', 'cat']));
+    });
+
     test('되돌리기: 이전 라벨과 검수 표시로 돌리되, 그 뒤에 사람이 고치거나 확인한 항목은 그대로', () async {
       await labels.save(
         projectId: 'p',

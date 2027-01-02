@@ -5399,4 +5399,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get submit_aiDraft => 'Borrador de IA sin revisar';
+
+  @override
+  String get stage_empty => 'Vacío';
+
+  @override
+  String get stage_aiDraft => 'Borrador de IA';
+
+  @override
+  String get stage_labeled => 'Etiquetado';
+
+  @override
+  String get stage_submitted => 'Enviado';
+
+  @override
+  String get stage_needsFix => 'Necesita corrección';
+
+  @override
+  String get stage_approved => 'Aprobado';
+
+  @override
+  String get stage_changed => 'Cambiado tras aprobar';
+
+  @override
+  String get labeling_changedTitle =>
+      'Esta etiqueta cambió después de aprobarse';
+
+  @override
+  String get labeling_changedBody =>
+      'Si lo dejas así, un revisor lo volverá a comprobar.';
+
+  @override
+  String get review_sortLowConfidence => 'Menos confianza primero';
+
+  @override
+  String review_confidence(int percent) {
+    return 'Confianza $percent %';
+  }
+
+  @override
+  String get review_noScore => 'Sin puntuación';
 }

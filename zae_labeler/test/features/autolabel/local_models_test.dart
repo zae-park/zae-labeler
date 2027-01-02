@@ -188,9 +188,13 @@ void main() {
 
   test('분류 결과 → 라벨: 단일은 1등, 다중은 1등과 기준 이상, 프로젝트 클래스만', () {
     final scores = [const LocalScore('cat', 0.55), const LocalScore('dog', 0.35), const LocalScore('bird', 0.1), const LocalScore('other', 0.9)];
-    expect(classificationToLabel(_proj(LabelingMode.singleClassification, ['cat', 'dog', 'bird']), scores), {'class': 'cat'});
+    expect(classificationToLabel(_proj(LabelingMode.singleClassification, ['cat', 'dog', 'bird']), scores), {
+      'class': 'cat',
+      'score': 55,
+    }, reason: '1등 점수를 확신으로 남김');
     expect(classificationToLabel(_proj(LabelingMode.multiClassification, ['cat', 'dog', 'bird']), scores), {
       'classes': ['cat', 'dog'],
+      'score': 55,
     });
     expect(() => classificationToLabel(_proj(LabelingMode.singleClassification, ['x']), scores), throwsA(isA<LocalModelNoResult>()));
   });
@@ -207,13 +211,14 @@ void main() {
     expect(boxes[0]['class'], 'Person');
     expect(boxes[0]['w'], closeTo(0.4, 1e-9));
     expect(boxes[1]['w'], closeTo(0.3, 1e-9), reason: '이미지 밖은 잘라 냄');
+    expect(out['score'], 80, reason: '남긴 상자 중 가장 낮은 점수');
     expect(() => boxesToLabel(project, [const LocalBox('dog', 0.9, 0, 0, 1, 1)]), throwsA(isA<LocalModelNoResult>()));
   });
 
   test('묻기 함수: 분류는 클래스 이름을, 이름 찾기는 클래스 이름을, COCO는 이름 없이', () async {
     final engine = FakeLocalModelEngine(scores: [const LocalScore('b', 0.8), const LocalScore('a', 0.2)]);
     final cls = _proj(LabelingMode.singleClassification, ['a', 'b']);
-    expect(await localModelAsk(engine, openModelById('clip-b32')!, cls)([_img]), {'class': 'b'});
+    expect(await localModelAsk(engine, openModelById('clip-b32')!, cls)([_img]), {'class': 'b', 'score': 80});
     expect(engine.lastLabels, ['a', 'b']);
 
     engine.boxes = [const LocalBox('a', 0.5, 0, 0, 0.5, 0.5)];

@@ -19,7 +19,7 @@ class AgentProgressHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final ok = StatusColors.of(context).complete;
+    final ok = AppTones.of(context).success;
     final finished = done == total;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -86,7 +86,7 @@ class AgentStepTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final ok = StatusColors.of(context).complete;
+    final ok = AppTones.of(context).success;
     final color = switch (state) {
       AgentStepState.done => ok,
       AgentStepState.active => scheme.primary,

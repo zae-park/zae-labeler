@@ -2458,6 +2458,28 @@ class KeepWordsLocalizations extends AppLocalizations {
   @override
   late final String submit_aiDraft = keepWords(_i.submit_aiDraft);
   @override
+  late final String stage_empty = keepWords(_i.stage_empty);
+  @override
+  late final String stage_aiDraft = keepWords(_i.stage_aiDraft);
+  @override
+  late final String stage_labeled = keepWords(_i.stage_labeled);
+  @override
+  late final String stage_submitted = keepWords(_i.stage_submitted);
+  @override
+  late final String stage_needsFix = keepWords(_i.stage_needsFix);
+  @override
+  late final String stage_approved = keepWords(_i.stage_approved);
+  @override
+  late final String stage_changed = keepWords(_i.stage_changed);
+  @override
+  late final String labeling_changedTitle = keepWords(_i.labeling_changedTitle);
+  @override
+  late final String labeling_changedBody = keepWords(_i.labeling_changedBody);
+  @override
+  late final String review_sortLowConfidence = keepWords(_i.review_sortLowConfidence);
+  @override
+  late final String review_noScore = keepWords(_i.review_noScore);
+  @override
   String labeling_status_summary(Object complete, Object warning, Object incomplete) => keepWords(_i.labeling_status_summary(complete, warning, incomplete));
   @override
   String projectList_loadFailed(String error) => keepWords(_i.projectList_loadFailed(error));
@@ -2935,6 +2957,8 @@ class KeepWordsLocalizations extends AppLocalizations {
   String review_discardDraftsConfirm(int count) => keepWords(_i.review_discardDraftsConfirm(count));
   @override
   String review_discarded(int count) => keepWords(_i.review_discarded(count));
+  @override
+  String review_confidence(int percent) => keepWords(_i.review_confidence(percent));
 }
 
 class _Delegate extends LocalizationsDelegate<AppLocalizations> {

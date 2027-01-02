@@ -5,9 +5,10 @@
 // 넓은 화면은 그림 아래에 색 점과 클래스 이름을, 좁은 화면은 그림 아래에 색 막대만 보입니다.
 import 'package:material_ui/material_ui.dart';
 
+import 'package:zae_labeler/src/core/logic/item_stage.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart';
 import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
-import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 칸 아래에 보이는 라벨 하나(클래스 이름과 색).
 typedef StripLabel = ({String name, Color color});
@@ -22,8 +23,8 @@ class LabelingFilmStrip extends StatefulWidget {
   final List<StripLabel> Function(int index) labelsAt;
   final LabelStatus Function(int index) statusAt;
 
-  /// AI 초벌(확인 대기) 항목 표시.
-  final bool Function(int index)? isAiDraft;
+  /// 항목의 단계(오른쪽 위 점). 없으면 라벨 상태로만 정합니다.
+  final ({ItemStage stage, bool changed}) Function(int index)? stageAt;
   final ValueChanged<int> onTap;
 
   /// 좁은 화면: 작은 칸, 이름 대신 색 막대.
@@ -38,7 +39,7 @@ class LabelingFilmStrip extends StatefulWidget {
     required this.labelsAt,
     required this.statusAt,
     required this.onTap,
-    this.isAiDraft,
+    this.stageAt,
     this.compact = false,
   });
 
@@ -115,7 +116,7 @@ class _LabelingFilmStripState extends State<LabelingFilmStrip> {
             name: widget.nameAt(i),
             labels: widget.labelsAt(i),
             status: widget.statusAt(i),
-            aiDraft: widget.isAiDraft?.call(i) ?? false,
+            stage: widget.stageAt?.call(i) ?? (stage: itemStageOf(labeled: widget.statusAt(i) != LabelStatus.incomplete), changed: false),
             onTap: () => widget.onTap(i),
           ),
         ),
@@ -132,7 +133,7 @@ class _FilmTile extends StatelessWidget {
   final String name;
   final List<StripLabel> labels;
   final LabelStatus status;
-  final bool aiDraft;
+  final ({ItemStage stage, bool changed}) stage;
   final VoidCallback onTap;
 
   const _FilmTile({
@@ -144,7 +145,7 @@ class _FilmTile extends StatelessWidget {
     required this.name,
     required this.labels,
     required this.status,
-    required this.aiDraft,
+    required this.stage,
     required this.onTap,
   });
 
@@ -152,7 +153,6 @@ class _FilmTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final colors = StatusColors.of(context);
     final size = LabelingFilmStrip.thumbSize(compact);
     final labeled = status != LabelStatus.incomplete && labels.isNotEmpty;
     final thumb = Container(
@@ -197,17 +197,18 @@ class _FilmTile extends StatelessWidget {
               ),
             ),
           ),
-          // 상태(오른쪽 위): 경고, AI 초벌
-          if (status == LabelStatus.warning || (aiDraft && status != LabelStatus.incomplete))
-            Positioned(
-              right: 2,
-              top: 2,
-              child: Icon(
-                status == LabelStatus.warning ? LucideIcons.circleAlert : LucideIcons.sparkles,
-                size: 12,
-                color: status == LabelStatus.warning ? colors.warning : scheme.tertiary,
+          // 단계(오른쪽 위): 빈칸, AI 초벌, 라벨 있음, 수정 필요, 승인, 승인 뒤 바뀜 + 경고
+          Positioned(
+            right: 3,
+            top: 3,
+            child: DecoratedBox(
+              decoration: BoxDecoration(color: scheme.surface, shape: BoxShape.circle),
+              child: Padding(
+                padding: const EdgeInsets.all(1),
+                child: StageDot(stage: stage.stage, changed: stage.changed, warning: status == LabelStatus.warning, size: compact ? 11 : 13),
               ),
             ),
+          ),
         ],
       ),
     );

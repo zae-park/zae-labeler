@@ -14,6 +14,7 @@ import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/infra/infra_providers.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
+import 'package:zae_labeler/src/core/models/label/label_fingerprint.dart';
 import 'package:zae_labeler/src/core/models/project/project_model.dart';
 import 'package:zae_labeler/src/features/project/application/project_providers.dart';
 import 'package:zae_labeler/src/features/label/application/labeling_providers.dart';
@@ -240,6 +241,34 @@ void main() {
     await pumpPage(tester, project);
     expect(find.byKey(const Key('incompatible-item')), findsOneWidget);
     expect(find.text('hello'), findsNothing, reason: '마크다운 내용을 보여 주지 않음');
+  });
+
+  testWidgets('단계 점: 필름 띠에 빈칸, AI 초벌, 승인 뒤 바뀜을 모양으로 보이고, 바뀐 항목에는 알림', (tester) async {
+    SingleClassificationLabelModel lab(String id, String c) => SingleClassificationLabelModel(dataId: id, label: c, labeledAt: DateTime(2026));
+    final review = ProjectReview.empty
+        .set('d0', ReviewMark.approved(labelFingerprint(lab('d0', 'dog'))))
+        .set('d1', const ReviewMark(ReviewStatus.aiSuggested, 'clip', false, 42))
+        .set('d2', ReviewMark.approved(labelFingerprint(lab('d2', 'cat'))));
+    final project = _project().copyWith(review: review);
+    await storage.saveProjectList([project]);
+    for (final (id, c) in [('d0', 'cat'), ('d1', 'cat'), ('d2', 'cat')]) {
+      await storage.saveLabelData('p1', id, '', lab(id, c));
+    }
+    await pumpPage(tester, project);
+    await container.read(projectListProvider.future);
+    await tester.pumpAndSettle();
+
+    Finder dot(int i, String stage) => find.descendant(of: find.byKey(ValueKey('film-$i')), matching: find.byKey(ValueKey('stage-$stage')));
+    expect(dot(0, 'changed'), findsOneWidget, reason: '승인한 라벨(dog)과 지금 라벨(cat)이 다름');
+    expect(dot(1, 'aiDraft'), findsOneWidget);
+    expect(dot(2, 'approved'), findsOneWidget);
+    expect(dot(3, 'empty'), findsOneWidget);
+
+    expect(find.byKey(const Key('labeling-changed-banner')), findsOneWidget, reason: '지금 항목(d0)은 승인 뒤 바뀜');
+    expect(find.text('If you leave it like this, a reviewer will check it again.'), findsOneWidget);
+    vmOf(project).jumpTo(2);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('labeling-changed-banner')), findsNothing);
   });
 
   group('AI 초벌 확인', () {

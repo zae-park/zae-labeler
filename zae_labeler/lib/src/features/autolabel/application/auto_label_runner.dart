@@ -9,6 +9,7 @@ import '../../label/label.dart';
 import '../../../core/codec/label_codec.dart';
 import '../../../core/models/label/label_fingerprint.dart';
 import '../data/claude_labeler.dart';
+import '../domain/open_models.dart' show aiScoreKey;
 import 'auto_label_undo.dart';
 
 typedef LoadFiles = Future<List<AutoLabelFile>> Function(String itemId);
@@ -88,7 +89,8 @@ class AutoLabelRunner {
             beforeMark: project.review[id],
             afterFingerprint: labelFingerprint(model),
           );
-          await markReview(project.id, {id: ReviewMark(ReviewStatus.aiSuggested, source)});
+          final score = out[aiScoreKey];
+          await markReview(project.id, {id: ReviewMark(ReviewStatus.aiSuggested, source, false, score is num ? score.round().clamp(0, 100) : null)});
           saved++;
         } on ClaudeError catch (e) {
           if (e.stopsRun) {
