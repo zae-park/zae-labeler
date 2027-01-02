@@ -251,6 +251,34 @@ describe('검수자·의견 불일치', () => {
   });
 });
 
+describe('검수 표시 보호', () => {
+  const review = { approved: ['d1'], approved_fp: { d1: 'fp1' }, needs_fix: { d2: '고쳐 주세요' }, reviewed_by: { d1: ALICE, d2: ALICE }, ai_suggested: { d3: 'claude' } };
+  const seedReview = async (bobRole) => {
+    await seedShared({ bobRole });
+    await env.withSecurityRulesDisabled(async (ctx) => {
+      await updateDoc(shared(ctx), { project: { id: 'sp1', name: 'P', review } });
+    });
+  };
+
+  test('편집자는 AI 초벌 표시만 바꾸고, 승인과 수정 필요는 못 바꾼다', async () => {
+    await seedReview('editor');
+    const bob = asBob();
+    // 이름 바꾸기 + AI 초벌 지우기(초벌 기록으로 옮김): 승인 관련 키는 그대로
+    await assertSucceeds(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P2', review: { ...review, ai_suggested: {}, ai_history: { d3: 'claude' } } } }));
+    await assertFails(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P', review: { ...review, approved: ['d1', 'd3'] } } }), '스스로 승인 불가');
+    await assertFails(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P', review: { ...review, needs_fix: {} } } }), '수정 필요 지우기 불가');
+    await assertFails(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P', review: { ...review, approved_fp: { d1: 'other' } } } }), '승인 지문 바꾸기 불가');
+    await assertFails(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P', review: { ...review, reviewed_by: { d1: BOB } } } }), '검수한 사람 바꾸기 불가');
+    await assertFails(updateDoc(shared(bob), { project: { id: 'sp1', name: 'P' } }), '검수 기록 통째로 지우기 불가');
+  });
+
+  test('검수자와 소유자는 승인과 수정 필요를 바꾼다', async () => {
+    await seedReview('reviewer');
+    await assertSucceeds(updateDoc(shared(asBob()), { project: { id: 'sp1', name: 'P', review: { ...review, approved: ['d1', 'd2'], needs_fix: {}, reviewed_by: { d1: ALICE, d2: BOB } } } }));
+    await assertSucceeds(updateDoc(shared(asAlice()), { project: { id: 'sp1', name: 'P', review: { approved: ['d1'] } } }));
+  });
+});
+
 describe('검수 제출', () => {
   const sub = (ctx, uid) => doc(ctx.firestore(), `shared_projects/sp1/submissions/${uid}`);
   const body = (items) => ({ items, updated_at: serverTimestamp() });

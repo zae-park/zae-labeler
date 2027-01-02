@@ -106,6 +106,7 @@ class CloudSyncNotifier extends Notifier<CloudSyncState> {
       tracker: tracker,
       handles: listing ? (id) => remote.listed.contains(id) || (reg.contains(id) && tracker.deleted.contains(id)) : reg.contains,
       readOnly: (id) => (remote.metas[id] ?? ref.read(sharedRegistryProvider)[id])?.roleOf(remote.uid)?.canEdit == false,
+      canReview: (id) => (remote.metas[id] ?? ref.read(sharedRegistryProvider)[id])?.roleOf(remote.uid)?.canResolve ?? true,
       authorOf: remote.byOf,
       me: remote.uid,
       // 의견 불일치 기록은 부가 기능이라, 실패해도(권한·네트워크) 라벨 동기화는 계속합니다.
