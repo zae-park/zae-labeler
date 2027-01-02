@@ -7,6 +7,8 @@ import '../../../shared/ui/widgets/country_flag.dart';
 import '../application/locale_provider.dart';
 import '../domain/app_language.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 설정의 언어 줄: 지금 언어(국기·국가 코드·이름)를 보여 주고, 누르면 목록에서 고릅니다.
 class LanguageTile extends ConsumerWidget {
   const LanguageTile({super.key});
@@ -17,7 +19,7 @@ class LanguageTile extends ConsumerWidget {
     final current = appLanguageOf(ref.watch(localeProvider).languageCode);
     return ListTile(
       key: const Key('language-tile'),
-      leading: const Icon(Icons.language_rounded),
+      leading: const Icon(LucideIcons.languages),
       title: Text(l.settings_language),
       trailing: Row(
         mainAxisSize: MainAxisSize.min,
@@ -28,7 +30,7 @@ class LanguageTile extends ConsumerWidget {
           const SizedBox(width: 6),
           _CodeBadge(current.countryCode),
           const SizedBox(width: 2),
-          const Icon(Icons.chevron_right_rounded),
+          const Icon(LucideIcons.chevronRight),
         ],
       ),
       onTap: () => showLanguagePicker(context, ref),
@@ -54,7 +56,7 @@ Future<void> showLanguagePicker(BuildContext context, WidgetRef ref) => showDial
               mainAxisSize: MainAxisSize.min,
               children: [
                 _CodeBadge(lang.countryCode),
-                SizedBox(width: 32, child: lang.code == selected ? Icon(Icons.check_rounded, color: Theme.of(ctx).colorScheme.primary) : null),
+                SizedBox(width: 32, child: lang.code == selected ? Icon(LucideIcons.check, color: Theme.of(ctx).colorScheme.primary) : null),
               ],
             ),
             selected: lang.code == selected,

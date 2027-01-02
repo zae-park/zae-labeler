@@ -12,6 +12,9 @@ import '../../../../core/models/label/label_model.dart';
 import '../../../../core/models/project/project_model.dart';
 import '../../application/export/label_exporter.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 미리보기 결과: 나오는 파일 이름들과, 첫 텍스트 파일의 앞부분
 class ExportPreview {
   final List<String> files;
@@ -96,13 +99,13 @@ class ExportPreviewPanel extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(14)),
+      decoration: BoxDecoration(color: scheme.surfaceContainerLow, borderRadius: BorderRadius.circular(AppTheme.radiusMd)),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Row(
             children: [
-              Icon(Icons.visibility_outlined, size: 16, color: scheme.primary),
+              Icon(LucideIcons.eye, size: 16, color: scheme.primary),
               const SizedBox(width: 6),
               Text(l.export_preview, style: theme.textTheme.labelMedium?.copyWith(color: scheme.primary)),
             ],
@@ -145,7 +148,7 @@ class ExportPreviewPanel extends StatelessWidget {
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
                             color: scheme.surface,
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(AppTheme.radiusSm),
                             border: Border.all(color: scheme.outlineVariant),
                           ),
                           child: SingleChildScrollView(
@@ -167,9 +170,9 @@ class ExportPreviewPanel extends StatelessWidget {
 
   static IconData _iconOf(String name) {
     final ext = name.split('.').last.toLowerCase();
-    if (const {'png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'avif', 'tif', 'tiff'}.contains(ext)) return Icons.image_outlined;
-    if (const {'json', 'jsonl', 'xml'}.contains(ext)) return Icons.data_object_rounded;
-    if (const {'csv', 'tsv'}.contains(ext)) return Icons.table_chart_outlined;
-    return Icons.description_outlined;
+    if (const {'png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp', 'avif', 'tif', 'tiff'}.contains(ext)) return LucideIcons.image;
+    if (const {'json', 'jsonl', 'xml'}.contains(ext)) return LucideIcons.braces;
+    if (const {'csv', 'tsv'}.contains(ext)) return LucideIcons.table;
+    return LucideIcons.fileText;
   }
 }

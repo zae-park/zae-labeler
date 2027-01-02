@@ -18,6 +18,7 @@ import 'package:zae_labeler/src/features/cloud/application/drive_auto_backup.dar
 import 'package:zae_labeler/src/features/cloud/presentation/drive_backup_sheet.dart';
 import 'package:zae_labeler/src/features/cloud/presentation/drive_sync_banner.dart';
 import 'package:zae_labeler/src/features/project/application/project_providers.dart';
+import 'package:zae_labeler/src/features/review/presentation/review_page.dart';
 
 import '../../../support/collab_device.dart';
 import '../../../support/memory_shared_remote.dart';
@@ -176,7 +177,7 @@ void main() {
         await tester.tap(find.byKey(const Key('drive-auto-backup')));
         await settle(tester);
         expect(tester.widget<SwitchListTile>(find.byKey(const Key('drive-auto-backup'))).value, isTrue);
-        expect(find.text('This device 2 · Drive 1 · total 3'), findsOneWidget);
+        expect(find.text('This device 2, Drive 1, total 3'), findsOneWidget);
         expect((await tester.runAsync(() => _current(c)))!.driveBackup, isTrue);
         await tester.pump(const Duration(seconds: 4));
         await tester.pumpWidget(const SizedBox());
@@ -204,6 +205,41 @@ void main() {
         await tester.pumpWidget(const SizedBox());
       });
       expect(await tester.runAsync(() => phone.files.get('d0')), [1]);
+    });
+    testWidgets('검수 화면에도 같은 알림: 다른 기기에서 초벌한 프로젝트의 파일을 받는다', (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      final backend = MemorySharedBackend();
+      final p = _project.copyWith(driveBackup: true);
+      final desktop = Device('me', 'Me', backend, projects: [p]);
+      await tester.runAsync(() async {
+        await desktop.files.put('d0', Uint8List.fromList([1]));
+        await desktop.files.put('d1', Uint8List.fromList([2]));
+        await desktop.session((c) => c.read(driveAutoBackupProvider.notifier).connectAndSync(p));
+      });
+      final phone = Device('me', 'Me', backend, projects: [p]);
+      await phone.session((c) async {
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: c,
+            child: MaterialApp(
+              locale: const Locale('en'),
+              localizationsDelegates: const [AppLocalizations.delegate, GlobalMaterialLocalizations.delegate, GlobalWidgetsLocalizations.delegate],
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const ReviewPage(projectId: 'p1'),
+            ),
+          ),
+        );
+        await settle(tester);
+        expect(find.text("2 files aren't on this device."), findsOneWidget);
+        await tester.tap(find.byKey(const Key('drive-sync-download')));
+        await settle(tester);
+        expect(find.byKey(const Key('drive-sync-banner')), findsNothing, reason: '모두 받으면 알림이 사라짐');
+        await tester.pumpWidget(const SizedBox());
+      });
+      expect(await tester.runAsync(() => phone.files.get('d0')), [1]);
+      expect(await tester.runAsync(() => phone.files.get('d1')), [2]);
     });
   });
 

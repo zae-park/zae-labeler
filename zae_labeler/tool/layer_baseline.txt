@@ -21,6 +21,7 @@ autolabel -> project
 autolabel -> review
 cloud -> auth
 cloud -> datasource
+cloud -> label
 cloud -> project
 cloud -> review
 datasource -> cloud
@@ -39,7 +40,6 @@ project -> autolabel
 project -> cloud
 project -> datasource
 project -> label
-project -> onboarding
 project -> review
 project -> settings
 review -> activity

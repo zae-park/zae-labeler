@@ -6,6 +6,8 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 
 import '../../data/agent_setup.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class AgentSetupResults extends StatelessWidget {
   final List<AgentSetupResult> results;
   const AgentSetupResults({super.key, required this.results});
@@ -30,7 +32,7 @@ class AgentSetupResults extends StatelessWidget {
               key: ValueKey('agent-result-${r.id}'),
               dense: true,
               contentPadding: EdgeInsets.zero,
-              leading: Icon(r.ok ? Icons.check_circle_rounded : Icons.error_outline_rounded, color: r.ok ? theme.colorScheme.primary : theme.colorScheme.error),
+              leading: Icon(r.ok ? LucideIcons.circleCheck : LucideIcons.circleAlert, color: r.ok ? theme.colorScheme.primary : theme.colorScheme.error),
               title: Text(agentSetupAppLabel(r)),
               subtitle: Text(switch (r.status) {
                 AgentSetupStatus.added => l.agent_resultAdded,
@@ -81,9 +83,7 @@ class AgentRemoveResults extends StatelessWidget {
                 dense: true,
                 contentPadding: EdgeInsets.zero,
                 leading: Icon(
-                  r.removedOk
-                      ? Icons.check_circle_rounded
-                      : (r.status == AgentSetupStatus.extension ? Icons.info_outline_rounded : Icons.error_outline_rounded),
+                  r.removedOk ? LucideIcons.circleCheck : (r.status == AgentSetupStatus.extension ? LucideIcons.info : LucideIcons.circleAlert),
                   color: r.removedOk
                       ? theme.colorScheme.primary
                       : (r.status == AgentSetupStatus.extension ? theme.colorScheme.tertiary : theme.colorScheme.error),

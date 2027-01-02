@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/core/di/providers.dart';
 import 'package:zae_labeler/src/infra/infra_providers.dart';
@@ -39,7 +40,10 @@ void main() {
     ProjectEditorNotifier.renameDebounce = Duration.zero;
     addTearDown(() => ProjectEditorNotifier.renameDebounce = const Duration(milliseconds: 400));
 
-    SharedPreferences.setMockInitialValues({'has_seen_onboarding': true, 'user_locale': 'en'});
+    SharedPreferences.setMockInitialValues({
+      'first_steps': ['dismissed', 'tip:project', 'tip:review'],
+      'user_locale': 'en',
+    });
     final prefs = await SharedPreferences.getInstance();
     final storage = InMemoryStorageHelper()
       ..projects = [
@@ -120,7 +124,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
-    await tester.tap(find.descendant(of: find.byType(AlertDialog), matching: find.text('Delete')).last);
+    await tester.tap(find.descendant(of: find.byType(AppDialog), matching: find.text('Delete')).last);
     await tester.pumpAndSettle();
 
     expect(find.text('No projects yet'), findsOneWidget);

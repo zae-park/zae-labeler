@@ -24,6 +24,8 @@ import '../data/data_drive.dart';
 import '../domain/shared_project.dart';
 import '../data/shared_remote.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 Future<void> showCollabSetupSheet(BuildContext context, String projectId) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -199,7 +201,7 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
         const SizedBox(height: 12),
         Text(l.collab_needSignIn, style: theme.textTheme.bodyMedium),
         const SizedBox(height: 16),
-        FilledButton.icon(icon: const Icon(Icons.login_rounded), label: Text(l.collab_signIn), onPressed: () => showSignInDialog(context, ref)),
+        FilledButton.icon(icon: const Icon(LucideIcons.logIn), label: Text(l.collab_signIn), onPressed: () => showSignInDialog(context, ref)),
       ]);
     }
     if (project == null || meta == null) {
@@ -336,11 +338,11 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
           spacing: 6,
           runSpacing: 6,
           children: [
-            if (a.count(DataSource.local) > 0) chip(l.collabSetup_srcLocal(a.count(DataSource.local)), Icons.check_circle_outline, ok),
-            if (a.count(DataSource.url) > 0) chip(l.collabSetup_srcUrl(a.count(DataSource.url)), Icons.link_rounded, ok),
-            if (cloud > 0) chip(l.collabSetup_srcCloud(cloud), Icons.cloud_download_outlined, theme.colorScheme.tertiary),
-            if (folder > 0) chip(l.collabSetup_srcFolder(folder), Icons.folder_off_outlined, theme.colorScheme.error),
-            if (missing > 0) chip(l.collabSetup_srcMissing(missing), Icons.help_outline_rounded, theme.colorScheme.error),
+            if (a.count(DataSource.local) > 0) chip(l.collabSetup_srcLocal(a.count(DataSource.local)), LucideIcons.circleCheck, ok),
+            if (a.count(DataSource.url) > 0) chip(l.collabSetup_srcUrl(a.count(DataSource.url)), LucideIcons.link, ok),
+            if (cloud > 0) chip(l.collabSetup_srcCloud(cloud), LucideIcons.cloudDownload, theme.colorScheme.tertiary),
+            if (folder > 0) chip(l.collabSetup_srcFolder(folder), LucideIcons.folderX, theme.colorScheme.error),
+            if (missing > 0) chip(l.collabSetup_srcMissing(missing), LucideIcons.circleQuestionMark, theme.colorScheme.error),
           ],
         ),
         if (_task != null) ...[
@@ -367,35 +369,35 @@ class _CollabSetupSheetState extends ConsumerState<CollabSetupSheet> {
             if (cloud > 0)
               FilledButton.icon(
                 key: const Key('collab-download'),
-                icon: const Icon(Icons.download_rounded),
+                icon: const Icon(LucideIcons.download),
                 label: Text(l.collabSetup_downloadAll),
                 onPressed: busy ? null : () => _download(project, a),
               ),
             if (uploadable > 0)
               FilledButton.tonalIcon(
                 key: const Key('collab-upload'),
-                icon: const Icon(Icons.upload_rounded),
+                icon: const Icon(LucideIcons.upload),
                 label: Text(l.collabSetup_upload),
                 onPressed: busy ? null : () => _upload(project, a),
               ),
             if (folder > 0 && folders.supported)
               OutlinedButton.icon(
                 key: const Key('collab-link-folder'),
-                icon: const Icon(Icons.folder_open_outlined),
+                icon: const Icon(LucideIcons.folderOpen),
                 label: Text(l.collabSetup_linkFolder),
                 onPressed: busy ? null : () => _linkFolder(project, a),
               ),
             if (unshared > 0)
               FilledButton.tonalIcon(
                 key: const Key('collab-share-members'),
-                icon: const Icon(Icons.person_add_alt_1_outlined),
+                icon: const Icon(LucideIcons.userPlus),
                 label: Text(l.collabSetup_shareMembers(unshared)),
                 onPressed: busy ? null : () => _shareMembers(project),
               ),
             if (missing + folder + cloud > 0)
               OutlinedButton.icon(
                 key: const Key('collab-link-files'),
-                icon: const Icon(Icons.attach_file_rounded),
+                icon: const Icon(LucideIcons.paperclip),
                 label: Text(l.collabSetup_linkFiles),
                 onPressed: busy ? null : () => _linkFiles(project, a),
               ),
@@ -459,7 +461,7 @@ class _Step extends StatelessWidget {
     final Widget marker = busy
         ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
         : done
-        ? Icon(Icons.check_rounded, size: 18, color: cs.onPrimary)
+        ? Icon(LucideIcons.check, size: 18, color: cs.onPrimary)
         : Text('$index', style: theme.textTheme.labelMedium?.copyWith(color: optional ? cs.onSurfaceVariant : cs.onSecondaryContainer));
     return IntrinsicHeight(
       child: Row(

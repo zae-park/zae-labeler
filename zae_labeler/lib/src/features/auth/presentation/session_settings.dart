@@ -10,6 +10,8 @@ import '../../../core/di/providers.dart';
 import '../application/session_hooks.dart';
 import '../application/session_policy.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 String sessionLengthLabel(AppLocalizations l, SessionLength v) => switch (v) {
   SessionLength.browser => l.session_browser,
   SessionLength.days1 => l.session_days1,
@@ -37,7 +39,7 @@ class _SessionSettingsState extends ConsumerState<SessionSettings> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         ListTile(
-          leading: const Icon(Icons.timer_outlined),
+          leading: const Icon(LucideIcons.timer),
           title: Text(l.session_title),
           subtitle: Text(l.session_hint),
           trailing: MenuChip<SessionLength>(
@@ -52,7 +54,7 @@ class _SessionSettingsState extends ConsumerState<SessionSettings> {
         ),
         SwitchListTile(
           key: const ValueKey('clear-on-sign-out'),
-          secondary: const Icon(Icons.cleaning_services_outlined),
+          secondary: const Icon(LucideIcons.eraser),
           title: Text(l.session_clearOnSignOut),
           subtitle: Text(canClear ? l.session_clearHint : l.session_clearNeedsSync),
           value: canClear && prefs.clearOnSignOut,

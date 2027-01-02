@@ -214,12 +214,6 @@ abstract class AppLocalizations {
   /// **'No projects available. Please create a project.'**
   String get projectList_empty;
 
-  /// No description provided for @appbar_onboarding.
-  ///
-  /// In en, this message translates to:
-  /// **'Onboarding Again'**
-  String get appbar_onboarding;
-
   /// No description provided for @appbar_refresh.
   ///
   /// In en, this message translates to:
@@ -331,13 +325,13 @@ abstract class AppLocalizations {
   /// No description provided for @progressBar_complete.
   ///
   /// In en, this message translates to:
-  /// **'complete'**
+  /// **'labeled'**
   String get progressBar_complete;
 
   /// No description provided for @progressBar_incomplete.
   ///
   /// In en, this message translates to:
-  /// **'incomplete'**
+  /// **'empty'**
   String get progressBar_incomplete;
 
   /// No description provided for @progressBar_warning.
@@ -349,7 +343,7 @@ abstract class AppLocalizations {
   /// 라벨링 진행 요약
   ///
   /// In en, this message translates to:
-  /// **'Done: {complete}  |  Warning: {warning}  |  Incomplete: {incomplete}'**
+  /// **'Labeled: {complete}  |  Warning: {warning}  |  Empty: {incomplete}'**
   String labeling_status_summary(
     Object complete,
     Object warning,
@@ -473,31 +467,31 @@ abstract class AppLocalizations {
   /// No description provided for @mode_singleClassification.
   ///
   /// In en, this message translates to:
-  /// **'Classification (pick one)'**
+  /// **'Classify each item (pick one)'**
   String get mode_singleClassification;
 
   /// No description provided for @mode_multiClassification.
   ///
   /// In en, this message translates to:
-  /// **'Classification (multiple)'**
+  /// **'Classify each item (multiple)'**
   String get mode_multiClassification;
 
   /// No description provided for @mode_crossClassification.
   ///
   /// In en, this message translates to:
-  /// **'Cross classification'**
+  /// **'Compare pairs'**
   String get mode_crossClassification;
 
   /// No description provided for @mode_singleClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Segmentation (binary)'**
+  /// **'Paint areas (yes/no)'**
   String get mode_singleClassSegmentation;
 
   /// No description provided for @mode_multiClassSegmentation.
   ///
   /// In en, this message translates to:
-  /// **'Segmentation (several classes)'**
+  /// **'Paint areas (several classes)'**
   String get mode_multiClassSegmentation;
 
   /// No description provided for @projectList_loadFailed.
@@ -599,7 +593,7 @@ abstract class AppLocalizations {
   /// No description provided for @labeling_position.
   ///
   /// In en, this message translates to:
-  /// **'Item {position} · {name}'**
+  /// **'Item {position}, {name}'**
   String labeling_position(String position, String name);
 
   /// No description provided for @segmentation_eraser.
@@ -656,24 +650,6 @@ abstract class AppLocalizations {
   /// **'Go home now'**
   String get notFound_goHome;
 
-  /// No description provided for @onboarding_welcome.
-  ///
-  /// In en, this message translates to:
-  /// **'Welcome to ZAE Labeler!'**
-  String get onboarding_welcome;
-
-  /// No description provided for @onboarding_project.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a project or import one.'**
-  String get onboarding_project;
-
-  /// No description provided for @onboarding_label.
-  ///
-  /// In en, this message translates to:
-  /// **'Add data and start labeling.'**
-  String get onboarding_label;
-
   /// No description provided for @common_close.
   ///
   /// In en, this message translates to:
@@ -695,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @labeling_nextIncomplete.
   ///
   /// In en, this message translates to:
-  /// **'Next incomplete'**
+  /// **'Next unlabeled'**
   String get labeling_nextIncomplete;
 
   /// No description provided for @labeling_allComplete.
@@ -755,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @shortcut_nextIncomplete.
   ///
   /// In en, this message translates to:
-  /// **'Next incomplete item'**
+  /// **'Next item without a label'**
   String get shortcut_nextIncomplete;
 
   /// No description provided for @shortcut_selectClass.
@@ -941,7 +917,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_emptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Create a project to start labeling, or import a project file.'**
+  /// **'A project holds the images or text you want to label and the names you will tag them with. New here? Try the sample first.'**
   String get projectList_emptyBody;
 
   /// No description provided for @projectTile_dataCount.
@@ -962,6 +938,12 @@ abstract class AppLocalizations {
   /// **'More actions'**
   String get projectTile_more;
 
+  /// No description provided for @projectTile_files.
+  ///
+  /// In en, this message translates to:
+  /// **'Export & backup'**
+  String get projectTile_files;
+
   /// No description provided for @projectTile_exportHint.
   ///
   /// In en, this message translates to:
@@ -977,7 +959,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectTile_progress.
   ///
   /// In en, this message translates to:
-  /// **'{complete} / {total} done'**
+  /// **'Labeled {complete} / {total}'**
   String projectTile_progress(int complete, int total);
 
   /// No description provided for @account_signedOut.
@@ -995,7 +977,7 @@ abstract class AppLocalizations {
   /// No description provided for @account_syncInfo.
   ///
   /// In en, this message translates to:
-  /// **'Sign in to sync projects and labels across devices. Data files stay on each device.'**
+  /// **'Sign in to continue your projects and labels on any device.\nData files stay on each device.'**
   String get account_syncInfo;
 
   /// No description provided for @account_signIn.
@@ -1103,13 +1085,13 @@ abstract class AppLocalizations {
   /// No description provided for @configPage_classHint.
   ///
   /// In en, this message translates to:
-  /// **'Type a class and press Enter. Paste a comma-separated list to add several at once.'**
+  /// **'Classes are the names you will tag items with (e.g. cat, dog). Type one and press Enter, or paste a comma-separated list.'**
   String get configPage_classHint;
 
   /// No description provided for @configPage_classOrderHint.
   ///
   /// In en, this message translates to:
-  /// **'Drag to reorder. The first nine get the 1–9 shortcuts.'**
+  /// **'Tap a name to rename it, drag to reorder. The first nine get the 1–9 shortcuts.'**
   String get configPage_classOrderHint;
 
   /// No description provided for @configPage_noClasses.
@@ -1223,7 +1205,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_guestInfo.
   ///
   /// In en, this message translates to:
-  /// **'Without signing in, projects and labels are saved in this browser only.'**
+  /// **'Without signing in, projects and labels are saved only in this browser.'**
   String get splash_guestInfo;
 
   /// No description provided for @splash_conflict.
@@ -1661,7 +1643,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_boundingBox.
   ///
   /// In en, this message translates to:
-  /// **'Bounding box'**
+  /// **'Boxes'**
   String get mode_boundingBox;
 
   /// No description provided for @mode_desc_boundingBox.
@@ -1691,7 +1673,7 @@ abstract class AppLocalizations {
   /// No description provided for @bbox_hint.
   ///
   /// In en, this message translates to:
-  /// **'Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move'**
+  /// **'Drag to draw, Tap to select (tap again for overlapping boxes), Drag handles or edges to resize, inside to move'**
   String get bbox_hint;
 
   /// No description provided for @bbox_noBoxes.
@@ -1769,7 +1751,7 @@ abstract class AppLocalizations {
   /// No description provided for @review_markNeedsFix.
   ///
   /// In en, this message translates to:
-  /// **'Needs fix…'**
+  /// **'Needs fix'**
   String get review_markNeedsFix;
 
   /// No description provided for @review_clear.
@@ -1907,7 +1889,7 @@ abstract class AppLocalizations {
   /// No description provided for @status_complete.
   ///
   /// In en, this message translates to:
-  /// **'Done'**
+  /// **'Labeled'**
   String get status_complete;
 
   /// No description provided for @status_warning.
@@ -1919,7 +1901,7 @@ abstract class AppLocalizations {
   /// No description provided for @status_incomplete.
   ///
   /// In en, this message translates to:
-  /// **'Not done'**
+  /// **'Empty'**
   String get status_incomplete;
 
   /// No description provided for @shortcut_reviewApprove.
@@ -1955,7 +1937,7 @@ abstract class AppLocalizations {
   /// No description provided for @review_aiSuggested.
   ///
   /// In en, this message translates to:
-  /// **'AI suggestion'**
+  /// **'AI draft'**
   String get review_aiSuggested;
 
   /// No description provided for @agent_title.
@@ -2099,7 +2081,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_reviewHint.
   ///
   /// In en, this message translates to:
-  /// **'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.'**
+  /// **'Labels the agent saves are marked “AI draft” on the review screen for you to check.'**
   String get agent_reviewHint;
 
   /// No description provided for @agent_examplePrompt.
@@ -2207,7 +2189,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_approvedKept.
   ///
   /// In en, this message translates to:
-  /// **'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.'**
+  /// **'Imported labels are marked “AI draft” for review. Labels you approved are never replaced.'**
   String get predict_approvedKept;
 
   /// No description provided for @predict_unmatched.
@@ -2243,7 +2225,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_done.
   ///
   /// In en, this message translates to:
-  /// **'Imported {count} labels as AI suggestions'**
+  /// **'Imported {count} labels as AI drafts'**
   String predict_done(int count);
 
   /// No description provided for @predict_failed.
@@ -2297,13 +2279,13 @@ abstract class AppLocalizations {
   /// No description provided for @ai_scopeUnlabeled.
   ///
   /// In en, this message translates to:
-  /// **'Unlabeled items ({count})'**
+  /// **'Empty items ({count})'**
   String ai_scopeUnlabeled(int count);
 
   /// No description provided for @ai_scopeAll.
   ///
   /// In en, this message translates to:
-  /// **'All items not yet approved ({count}) — replaces their labels'**
+  /// **'Everything not approved, including human labels ({count})'**
   String ai_scopeAll(int count);
 
   /// No description provided for @ai_limit.
@@ -2333,7 +2315,7 @@ abstract class AppLocalizations {
   /// No description provided for @ai_progress.
   ///
   /// In en, this message translates to:
-  /// **'{done} of {total} · {saved} saved'**
+  /// **'{done} of {total}, {saved} saved'**
   String ai_progress(int done, int total, int saved);
 
   /// No description provided for @ai_failedCount.
@@ -2351,7 +2333,7 @@ abstract class AppLocalizations {
   /// No description provided for @ai_finished.
   ///
   /// In en, this message translates to:
-  /// **'Saved {count} labels as AI suggestions. Review them on this page.'**
+  /// **'Saved {count} labels as AI drafts. Review them on this page.'**
   String ai_finished(int count);
 
   /// No description provided for @ai_nothing.
@@ -2363,7 +2345,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_polygon.
   ///
   /// In en, this message translates to:
-  /// **'Polygon'**
+  /// **'Polygons'**
   String get mode_polygon;
 
   /// No description provided for @mode_desc_polygon.
@@ -2411,7 +2393,7 @@ abstract class AppLocalizations {
   /// No description provided for @polygon_hint.
   ///
   /// In en, this message translates to:
-  /// **'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it'**
+  /// **'Click to add points, click the first point or press Enter to close, click a shape to select, drag a point to move it'**
   String get polygon_hint;
 
   /// No description provided for @polygon_noPolygons.
@@ -2465,7 +2447,7 @@ abstract class AppLocalizations {
   /// No description provided for @keypoint_hint.
   ///
   /// In en, this message translates to:
-  /// **'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it'**
+  /// **'Pick a point name, then click on the image, the next missing point is picked for you, drag a point to move it'**
   String get keypoint_hint;
 
   /// No description provided for @keypoint_object.
@@ -2585,7 +2567,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_textSpan.
   ///
   /// In en, this message translates to:
-  /// **'Text spans (NER)'**
+  /// **'Text ranges'**
   String get mode_textSpan;
 
   /// No description provided for @mode_desc_textSpan.
@@ -2657,13 +2639,13 @@ abstract class AppLocalizations {
   /// No description provided for @segmentation_inputHintDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu'**
+  /// **'Wheel: zoom, Shift+wheel: brush size, wheel-drag: pan, right-click or wheel-click: quick menu'**
   String get segmentation_inputHintDesktop;
 
   /// No description provided for @segmentation_inputHintTouch.
   ///
   /// In en, this message translates to:
-  /// **'Long-press: quick menu · two fingers: zoom and move'**
+  /// **'Long-press: quick menu, two fingers: zoom and move'**
   String get segmentation_inputHintTouch;
 
   /// No description provided for @key_wheel.
@@ -2861,7 +2843,7 @@ abstract class AppLocalizations {
   /// No description provided for @activity_reviewAiSuggested.
   ///
   /// In en, this message translates to:
-  /// **'Marked {name} as AI suggestion'**
+  /// **'Marked {name} as AI draft'**
   String activity_reviewAiSuggested(String name);
 
   /// No description provided for @activity_reviewCleared.
@@ -2921,7 +2903,7 @@ abstract class AppLocalizations {
   /// No description provided for @activity_lastBy.
   ///
   /// In en, this message translates to:
-  /// **'Last activity {when} · {who}'**
+  /// **'Last activity {when}, {who}'**
   String activity_lastBy(String when, String who);
 
   /// No description provided for @activity_recent.
@@ -2933,13 +2915,13 @@ abstract class AppLocalizations {
   /// No description provided for @canvas_inputHintDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan'**
+  /// **'Right-click / wheel-click: quick menu, Wheel: zoom, Wheel-drag: pan'**
   String get canvas_inputHintDesktop;
 
   /// No description provided for @canvas_inputHintTouch.
   ///
   /// In en, this message translates to:
-  /// **'Long-press: quick menu · Two fingers: zoom / pan'**
+  /// **'Long-press: quick menu, Two fingers: zoom / pan'**
   String get canvas_inputHintTouch;
 
   /// No description provided for @canvas_removeLastPoint.
@@ -2957,13 +2939,13 @@ abstract class AppLocalizations {
   /// No description provided for @classify_swipeHint.
   ///
   /// In en, this message translates to:
-  /// **'Swipe left/right to move between items · Pinch to zoom'**
+  /// **'Swipe left/right to move between items, Pinch to zoom'**
   String get classify_swipeHint;
 
   /// No description provided for @classify_wheelHint.
   ///
   /// In en, this message translates to:
-  /// **'Wheel: zoom · ←/→: previous / next'**
+  /// **'Wheel: zoom, ←/→: previous / next'**
   String get classify_wheelHint;
 
   /// No description provided for @textSpan_tagAs.
@@ -2981,7 +2963,7 @@ abstract class AppLocalizations {
   /// No description provided for @review_keyboardHint.
   ///
   /// In en, this message translates to:
-  /// **'↑↓ / J K: move · Enter: open · A: approve · F: needs fix'**
+  /// **'↑↓ / J K: move, Enter: open, A: approve, F: needs fix'**
   String get review_keyboardHint;
 
   /// No description provided for @review_swipeHint.
@@ -3035,7 +3017,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_heroConnectedDesc.
   ///
   /// In en, this message translates to:
-  /// **'Ask your agent to label — results show up in Review as AI suggestions.'**
+  /// **'Ask your agent to label — results show up in Review as AI drafts.'**
   String get agent_heroConnectedDesc;
 
   /// No description provided for @agent_turnOn.
@@ -3095,7 +3077,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_searchHint.
   ///
   /// In en, this message translates to:
-  /// **'Search names, files, classes, people, notes'**
+  /// **'Name, file, class, worker, note'**
   String get projectList_searchHint;
 
   /// No description provided for @projectList_matchClass.
@@ -3305,7 +3287,7 @@ abstract class AppLocalizations {
   /// No description provided for @collab_linkValid.
   ///
   /// In en, this message translates to:
-  /// **'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.'**
+  /// **'Valid for 7 days, anyone with the link can join, so send it only to the people who need it.'**
   String get collab_linkValid;
 
   /// No description provided for @collab_revokeLinks.
@@ -3779,7 +3761,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucket_kindNas.
   ///
   /// In en, this message translates to:
-  /// **'NAS · other'**
+  /// **'NAS, other'**
   String get bucket_kindNas;
 
   /// No description provided for @bucket_inputLabel.
@@ -3971,7 +3953,7 @@ abstract class AppLocalizations {
   /// No description provided for @bucket_p_unsupported.
   ///
   /// In en, this message translates to:
-  /// **'{count} files can be imported · {skipped} unsupported files skipped'**
+  /// **'{count} files can be imported, {skipped} unsupported files skipped'**
   String bucket_p_unsupported(int count, int skipped);
 
   /// No description provided for @bucket_p_truncated.
@@ -4547,7 +4529,7 @@ abstract class AppLocalizations {
   /// No description provided for @admin_linkOauth.
   ///
   /// In en, this message translates to:
-  /// **'OAuth client · API keys'**
+  /// **'OAuth client, API keys'**
   String get admin_linkOauth;
 
   /// No description provided for @admin_linkUsage.
@@ -4763,7 +4745,7 @@ abstract class AppLocalizations {
   /// No description provided for @mode_timeSeriesSpan.
   ///
   /// In en, this message translates to:
-  /// **'Time-series ranges'**
+  /// **'Time ranges'**
   String get mode_timeSeriesSpan;
 
   /// No description provided for @mode_desc_timeSeriesSpan.
@@ -4841,7 +4823,7 @@ abstract class AppLocalizations {
   /// No description provided for @timeSpan_zoomHintDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad'**
+  /// **'Wheel: zoom, Shift+wheel, sideways scroll or wheel-drag: move, pinch on a trackpad'**
   String get timeSpan_zoomHintDesktop;
 
   /// No description provided for @timeSpan_zoomHintTouch.
@@ -4907,7 +4889,7 @@ abstract class AppLocalizations {
   /// No description provided for @quality_conflictAgreement.
   ///
   /// In en, this message translates to:
-  /// **'{count} disagreements · average agreement {percent}'**
+  /// **'{count} disagreements, average agreement {percent}'**
   String quality_conflictAgreement(int count, String percent);
 
   /// No description provided for @quality_member.
@@ -5003,7 +4985,7 @@ abstract class AppLocalizations {
   /// No description provided for @dispute_openBody.
   ///
   /// In en, this message translates to:
-  /// **'Labeled differently by {names} · awaiting review'**
+  /// **'Labeled differently by {names}, awaiting review'**
   String dispute_openBody(String names);
 
   /// No description provided for @dispute_serverKept.
@@ -5171,13 +5153,13 @@ abstract class AppLocalizations {
   /// No description provided for @dispute_checkOpenBody.
   ///
   /// In en, this message translates to:
-  /// **'Double labeling differs from {names} · awaiting review'**
+  /// **'Double labeling differs from {names}, awaiting review'**
   String dispute_checkOpenBody(String names);
 
   /// No description provided for @quality_doubleCheck.
   ///
   /// In en, this message translates to:
-  /// **'Blind double labeling: {count} · agreement {percent} · κ {kappa}'**
+  /// **'Blind double labeling: {count}, agreement {percent}, κ {kappa}'**
   String quality_doubleCheck(int count, String percent, String kappa);
 
   /// No description provided for @quality_kappaHint.
@@ -5225,7 +5207,7 @@ abstract class AppLocalizations {
   /// No description provided for @quality_assignedHint.
   ///
   /// In en, this message translates to:
-  /// **'Completed / assigned items under item assignment'**
+  /// **'Labeled / assigned items under item assignment'**
   String get quality_assignedHint;
 
   /// No description provided for @agent_setupTitle.
@@ -5249,7 +5231,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_manualTitle.
   ///
   /// In en, this message translates to:
-  /// **'Claude Code · Codex · other apps (terminal)'**
+  /// **'Claude Code, Codex, other apps (terminal)'**
   String get agent_manualTitle;
 
   /// No description provided for @agent_claudeDesktopPart.
@@ -5261,7 +5243,7 @@ abstract class AppLocalizations {
   /// No description provided for @agent_claudeCodePart.
   ///
   /// In en, this message translates to:
-  /// **'Claude Code (terminal · desktop app\'s Code tab)'**
+  /// **'Claude Code (terminal, desktop app\'s Code tab)'**
   String get agent_claudeCodePart;
 
   /// No description provided for @agent_copilotDesc.
@@ -5567,19 +5549,19 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featClassify.
   ///
   /// In en, this message translates to:
-  /// **'Tag images'**
+  /// **'Classify items'**
   String get splash_featClassify;
 
   /// No description provided for @splash_featBox.
   ///
   /// In en, this message translates to:
-  /// **'Draw boxes around objects'**
+  /// **'Draw boxes'**
   String get splash_featBox;
 
   /// No description provided for @splash_featSeg.
   ///
   /// In en, this message translates to:
-  /// **'Paint regions'**
+  /// **'Paint areas'**
   String get splash_featSeg;
 
   /// No description provided for @splash_featAgent.
@@ -5597,25 +5579,25 @@ abstract class AppLocalizations {
   /// No description provided for @splash_subline.
   ///
   /// In en, this message translates to:
-  /// **'Images, time series and JSON — your data stays on your device.'**
+  /// **'Your data never leaves your device.'**
   String get splash_subline;
 
   /// No description provided for @splash_featPolygon.
   ///
   /// In en, this message translates to:
-  /// **'Outline shapes'**
+  /// **'Polygon outlines'**
   String get splash_featPolygon;
 
   /// No description provided for @splash_featKeypoint.
   ///
   /// In en, this message translates to:
-  /// **'Mark points (landmarks)'**
+  /// **'Place keypoints'**
   String get splash_featKeypoint;
 
   /// No description provided for @splash_featTimeseries.
   ///
   /// In en, this message translates to:
-  /// **'Mark ranges on graphs'**
+  /// **'Text & time ranges'**
   String get splash_featTimeseries;
 
   /// No description provided for @splash_featCollab.
@@ -5633,7 +5615,7 @@ abstract class AppLocalizations {
   /// No description provided for @splash_featExport.
   ///
   /// In en, this message translates to:
-  /// **'COCO/YOLO format support'**
+  /// **'Export to COCO & YOLO'**
   String get splash_featExport;
 
   /// No description provided for @common_clear.
@@ -5657,7 +5639,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectList_statDone.
   ///
   /// In en, this message translates to:
-  /// **'done ({percent}%)'**
+  /// **'labeled ({percent}%)'**
   String projectList_statDone(int percent);
 
   /// No description provided for @data_acceptsTitle.
@@ -5729,7 +5711,7 @@ abstract class AppLocalizations {
   /// No description provided for @labeling_aiDraftTitle.
   ///
   /// In en, this message translates to:
-  /// **'Drafted by {agent}'**
+  /// **'Suggested by {agent}'**
   String labeling_aiDraftTitle(String agent);
 
   /// No description provided for @labeling_aiDraftBody.
@@ -5759,13 +5741,13 @@ abstract class AppLocalizations {
   /// No description provided for @review_aiAcceptRate.
   ///
   /// In en, this message translates to:
-  /// **'{percent}% kept as is ({count} confirmed)'**
+  /// **'{percent}% kept as is ({count} approved)'**
   String review_aiAcceptRate(int percent, int count);
 
   /// No description provided for @review_aiNoneConfirmed.
   ///
   /// In en, this message translates to:
-  /// **'None confirmed yet'**
+  /// **'None approved yet'**
   String get review_aiNoneConfirmed;
 
   /// No description provided for @review_aiAsIs.
@@ -5951,7 +5933,7 @@ abstract class AppLocalizations {
   /// No description provided for @driveBackup_status.
   ///
   /// In en, this message translates to:
-  /// **'This device {here} · Drive {drive} · total {total}'**
+  /// **'This device {here}, Drive {drive}, total {total}'**
   String driveBackup_status(int here, int drive, int total);
 
   /// No description provided for @driveBackup_upload.
@@ -6071,7 +6053,7 @@ abstract class AppLocalizations {
   /// No description provided for @predict_confirmedKept.
   ///
   /// In en, this message translates to:
-  /// **'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.'**
+  /// **'Saved as regular labels (no AI draft mark). Labels you approved are not changed.'**
   String get predict_confirmedKept;
 
   /// No description provided for @export_preview.
@@ -6221,7 +6203,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box1_b.
   ///
   /// In en, this message translates to:
-  /// **'Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.'**
+  /// **'Pick a class, then drag from one corner of the object to the opposite one.'**
   String get guide_box1_b;
 
   /// No description provided for @guide_box2_t.
@@ -6233,7 +6215,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box2_b.
   ///
   /// In en, this message translates to:
-  /// **'Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.'**
+  /// **'Drew it with the wrong class? Tap the tag on that box and pick the right one.'**
   String get guide_box2_b;
 
   /// No description provided for @guide_box3_t.
@@ -6245,7 +6227,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box3_b.
   ///
   /// In en, this message translates to:
-  /// **'Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.'**
+  /// **'Tap a box for handles. Drag to resize or move; tap a chip to change its class.'**
   String get guide_box3_b;
 
   /// No description provided for @guide_box4_t.
@@ -6269,7 +6251,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_box5_b.
   ///
   /// In en, this message translates to:
-  /// **'“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.'**
+  /// **'“Next box” zooms into each box in turn — handy for checking AI drafts or someone else’s work.'**
   String get guide_box5_b;
 
   /// No description provided for @guide_zoom_t.
@@ -6305,7 +6287,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_nav_bDesktop.
   ///
   /// In en, this message translates to:
-  /// **'Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.'**
+  /// **'Use ← → to move and N for the next item without a label. Press ? for every shortcut. Everything saves automatically.'**
   String get guide_nav_bDesktop;
 
   /// No description provided for @guide_poly1_t.
@@ -6467,7 +6449,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_pc1_b.
   ///
   /// In en, this message translates to:
-  /// **'Name the project and pick the task (classification, boxes, outlines, points, painting regions, spans, …). Only data formats that fit the type are accepted.'**
+  /// **'Name it and pick the task type. Only data that fits the type is accepted.'**
   String get guide_pc1_b;
 
   /// No description provided for @guide_pc2_t.
@@ -6491,13 +6473,13 @@ abstract class AppLocalizations {
   /// No description provided for @guide_pc3_t.
   ///
   /// In en, this message translates to:
-  /// **'Set the classes'**
+  /// **'Set the classes (names)'**
   String get guide_pc3_t;
 
   /// No description provided for @guide_pc3_b.
   ///
   /// In en, this message translates to:
-  /// **'Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.'**
+  /// **'Tap suggestions from file names to add them, drag to reorder. The first nine get keys 1–9.'**
   String get guide_pc3_b;
 
   /// No description provided for @guide_pc4_t.
@@ -6509,7 +6491,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_pc4_b.
   ///
   /// In en, this message translates to:
-  /// **'Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.'**
+  /// **'Tap “Label” on the project card to begin. Your work saves automatically.'**
   String get guide_pc4_b;
 
   /// No description provided for @guide_rv1_t.
@@ -6521,7 +6503,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_rv1_b.
   ///
   /// In en, this message translates to:
-  /// **'Check done / warning / not done and the class mix, then narrow the list with the status, review and class filters.'**
+  /// **'The summary shows how much is labeled. Use the filters to see only what you need.'**
   String get guide_rv1_b;
 
   /// No description provided for @guide_rv2_t.
@@ -6545,13 +6527,13 @@ abstract class AppLocalizations {
   /// No description provided for @guide_rv3_t.
   ///
   /// In en, this message translates to:
-  /// **'Imported labels and AI drafts'**
+  /// **'AI drafts'**
   String get guide_rv3_t;
 
   /// No description provided for @guide_rv3_b.
   ///
   /// In en, this message translates to:
-  /// **'Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.'**
+  /// **'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to approve or fix it.'**
   String get guide_rv3_b;
 
   /// No description provided for @guide_rv4_t.
@@ -6575,7 +6557,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_cb1_b.
   ///
   /// In en, this message translates to:
-  /// **'Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.'**
+  /// **'Pick a role and create an invite link. It works for 7 days.'**
   String get guide_cb1_b;
 
   /// No description provided for @guide_cb2_t.
@@ -6587,7 +6569,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_cb2_b.
   ///
   /// In en, this message translates to:
-  /// **'Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.'**
+  /// **'Edit: can label. Review: can also settle disagreements. View: read only. Change it any time in the member list.'**
   String get guide_cb2_b;
 
   /// No description provided for @guide_cb3_t.
@@ -6869,7 +6851,7 @@ abstract class AppLocalizations {
   /// No description provided for @myPage_breakdown.
   ///
   /// In en, this message translates to:
-  /// **'Last 30 days: labels {labels} · reviews {reviews} · AI and agent {ai}'**
+  /// **'Last 30 days: labels {labels}, reviews {reviews}, AI and agent {ai}'**
   String myPage_breakdown(int labels, int reviews, int ai);
 
   /// No description provided for @myPage_lastWork.
@@ -6911,7 +6893,7 @@ abstract class AppLocalizations {
   /// No description provided for @myPage_progress.
   ///
   /// In en, this message translates to:
-  /// **'{done}/{total} done'**
+  /// **'Labeled {done}/{total}'**
   String myPage_progress(int done, int total);
 
   /// No description provided for @myPage_personal.
@@ -6941,7 +6923,7 @@ abstract class AppLocalizations {
   /// No description provided for @myPage_deviceCounts.
   ///
   /// In en, this message translates to:
-  /// **'{projects} projects · {items} items'**
+  /// **'{projects} projects, {items} items'**
   String myPage_deviceCounts(int projects, int items);
 
   /// No description provided for @myPage_storage.
@@ -7411,6 +7393,1764 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Agent suggestions ({count} waiting)'**
   String agentProposal_title(Object count);
+
+  /// No description provided for @timeSpan_formatColumn.
+  ///
+  /// In en, this message translates to:
+  /// **'Using the {column} column of {total}'**
+  String timeSpan_formatColumn(String column, int total);
+
+  /// No description provided for @timeSpan_columnNth.
+  ///
+  /// In en, this message translates to:
+  /// **'#{n}'**
+  String timeSpan_columnNth(int n);
+
+  /// No description provided for @timeSpan_formatIndex.
+  ///
+  /// In en, this message translates to:
+  /// **'a time or index column was skipped'**
+  String get timeSpan_formatIndex;
+
+  /// No description provided for @timeSpan_formatSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} empty or non-numeric cells skipped'**
+  String timeSpan_formatSkipped(int count);
+
+  /// No description provided for @timeSpan_formatRagged.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows have a different number of cells'**
+  String timeSpan_formatRagged(int count);
+
+  /// No description provided for @nav_guide.
+  ///
+  /// In en, this message translates to:
+  /// **'Guide'**
+  String get nav_guide;
+
+  /// No description provided for @nav_feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get nav_feedback;
+
+  /// No description provided for @nav_admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Operator'**
+  String get nav_admin;
+
+  /// No description provided for @nav_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Main menu'**
+  String get nav_label;
+
+  /// No description provided for @projectTile_notStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get projectTile_notStarted;
+
+  /// No description provided for @projectTile_members.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} members'**
+  String projectTile_members(int count);
+
+  /// No description provided for @nav_agent.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent'**
+  String get nav_agent;
+
+  /// No description provided for @projectList_newMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'More ways to add a project'**
+  String get projectList_newMenu;
+
+  /// No description provided for @projectList_createNew.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new'**
+  String get projectList_createNew;
+
+  /// No description provided for @nav_todo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get nav_todo;
+
+  /// No description provided for @nav_activity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity'**
+  String get nav_activity;
+
+  /// No description provided for @todo_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get todo_attention;
+
+  /// No description provided for @todo_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up where you left off'**
+  String get todo_continue;
+
+  /// No description provided for @todo_conflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} label conflicts'**
+  String todo_conflicts(int count);
+
+  /// No description provided for @todo_warnings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} items with warnings'**
+  String todo_warnings(int count);
+
+  /// No description provided for @todo_setup.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish setting up collaboration'**
+  String get todo_setup;
+
+  /// No description provided for @todo_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do right now.'**
+  String get todo_empty;
+
+  /// No description provided for @todo_emptyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Start labeling a project and it will show up here so you can pick it up again.'**
+  String get todo_emptyHint;
+
+  /// No description provided for @activityFeed_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent work across all projects'**
+  String get activityFeed_hint;
+
+  /// No description provided for @todo_remaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} left'**
+  String todo_remaining(int count);
+
+  /// No description provided for @todo_resume.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get todo_resume;
+
+  /// No description provided for @todo_recent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent activity'**
+  String get todo_recent;
+
+  /// No description provided for @todo_seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get todo_seeAll;
+
+  /// No description provided for @todo_allClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to check. All clear.'**
+  String get todo_allClear;
+
+  /// No description provided for @todo_noContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Projects you start labeling will appear here.'**
+  String get todo_noContinue;
+
+  /// No description provided for @todo_goProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to projects'**
+  String get todo_goProjects;
+
+  /// No description provided for @nav_models.
+  ///
+  /// In en, this message translates to:
+  /// **'Models'**
+  String get nav_models;
+
+  /// No description provided for @hub_title.
+  ///
+  /// In en, this message translates to:
+  /// **'AI models'**
+  String get hub_title;
+
+  /// No description provided for @hub_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect AI that helps you label, then apply it to a project.'**
+  String get hub_intro;
+
+  /// No description provided for @hub_connected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected AI'**
+  String get hub_connected;
+
+  /// No description provided for @hub_claudeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Claude (Anthropic API)'**
+  String get hub_claudeTitle;
+
+  /// No description provided for @hub_claudeDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks at images and text and suggests labels. Called from this device with your own API key.'**
+  String get hub_claudeDesc;
+
+  /// No description provided for @hub_keySet.
+  ///
+  /// In en, this message translates to:
+  /// **'Add key'**
+  String get hub_keySet;
+
+  /// No description provided for @hub_keyChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change key'**
+  String get hub_keyChange;
+
+  /// No description provided for @hub_agentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent (MCP)'**
+  String get hub_agentTitle;
+
+  /// No description provided for @hub_agentDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Let an agent you already use (Claude Desktop, Cursor and more) look at your data and suggest labels.'**
+  String get hub_agentDesc;
+
+  /// No description provided for @hub_agentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection settings'**
+  String get hub_agentOpen;
+
+  /// No description provided for @hub_importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your model\'s predictions'**
+  String get hub_importTitle;
+
+  /// No description provided for @hub_importDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring in results from a model you ran yourself (COCO, YOLO, JSON and more) and check them on the review screen.'**
+  String get hub_importDesc;
+
+  /// No description provided for @hub_pickProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a project'**
+  String get hub_pickProject;
+
+  /// No description provided for @hub_apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to a project'**
+  String get hub_apply;
+
+  /// No description provided for @hub_importPredictions.
+  ///
+  /// In en, this message translates to:
+  /// **'Import predictions'**
+  String get hub_importPredictions;
+
+  /// No description provided for @hub_unsupportedMode.
+  ///
+  /// In en, this message translates to:
+  /// **'AI auto-labeling isn\'t available for this type yet'**
+  String get hub_unsupportedMode;
+
+  /// No description provided for @hub_noProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project to apply AI here.'**
+  String get hub_noProjects;
+
+  /// No description provided for @hub_statusReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get hub_statusReady;
+
+  /// No description provided for @hub_statusNeedsKey.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a key'**
+  String get hub_statusNeedsKey;
+
+  /// No description provided for @hub_statusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Not connected'**
+  String get hub_statusOff;
+
+  /// No description provided for @hub_statusUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer only'**
+  String get hub_statusUnsupported;
+
+  /// No description provided for @local_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Open models'**
+  String get local_title;
+
+  /// No description provided for @local_intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Apache/MIT models that download to this browser. Your files never leave this device.'**
+  String get local_intro;
+
+  /// No description provided for @local_runsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.'**
+  String get local_runsHere;
+
+  /// No description provided for @local_taskClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classify'**
+  String get local_taskClassify;
+
+  /// No description provided for @local_taskDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes'**
+  String get local_taskDetect;
+
+  /// No description provided for @local_taskCoco.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes, 80 objects'**
+  String get local_taskCoco;
+
+  /// No description provided for @local_descClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classifies images by class name alone, no training.'**
+  String get local_descClassify;
+
+  /// No description provided for @local_descDetect.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds objects by class name and draws boxes.'**
+  String get local_descDetect;
+
+  /// No description provided for @local_descCoco.
+  ///
+  /// In en, this message translates to:
+  /// **'Finds 80 common objects (person, car, dog…). Use English class names.'**
+  String get local_descCoco;
+
+  /// No description provided for @local_sizeApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'About {mb} MB'**
+  String local_sizeApprox(int mb);
+
+  /// No description provided for @local_size.
+  ///
+  /// In en, this message translates to:
+  /// **'{mb} MB'**
+  String local_size(int mb);
+
+  /// No description provided for @local_download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get local_download;
+
+  /// No description provided for @local_remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get local_remove;
+
+  /// No description provided for @local_downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading {pct}%'**
+  String local_downloading(int pct);
+
+  /// No description provided for @local_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloaded'**
+  String get local_ready;
+
+  /// No description provided for @local_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Download failed'**
+  String get local_failed;
+
+  /// No description provided for @local_webOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Available in the web app (Chrome, Edge).'**
+  String get local_webOnly;
+
+  /// No description provided for @local_desktopHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Let AI label there first; the labels sync to this app and your phone, and Drive backup brings the files too.'**
+  String get local_desktopHint;
+
+  /// No description provided for @segmentation_toolSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select'**
+  String get segmentation_toolSmart;
+
+  /// No description provided for @segmentation_smartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Click an object and the AI paints its region. Add more points to refine.'**
+  String get segmentation_smartHint;
+
+  /// No description provided for @segmentation_smartModel.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} (CPU)'**
+  String segmentation_smartModel(String model);
+
+  /// No description provided for @segmentation_smartBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the area…'**
+  String get segmentation_smartBusy;
+
+  /// No description provided for @segmentation_smartFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select failed: {error}'**
+  String segmentation_smartFailed(String error);
+
+  /// No description provided for @local_taskSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get local_taskSegment;
+
+  /// No description provided for @local_descSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'For the AI select tool: click an object to get its region.'**
+  String get local_descSegment;
+
+  /// No description provided for @segmentation_smartAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get segmentation_smartAdd;
+
+  /// No description provided for @segmentation_smartSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'Subtract'**
+  String get segmentation_smartSubtract;
+
+  /// No description provided for @segmentation_smartPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} points'**
+  String segmentation_smartPoints(int count);
+
+  /// No description provided for @segmentation_smartDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get segmentation_smartDone;
+
+  /// No description provided for @segmentation_smartCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get segmentation_smartCancel;
+
+  /// No description provided for @segmentation_smartModelGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'{model} (GPU)'**
+  String segmentation_smartModelGpu(String model);
+
+  /// No description provided for @shortcut_smartSubtract.
+  ///
+  /// In en, this message translates to:
+  /// **'AI select: subtract a part'**
+  String get shortcut_smartSubtract;
+
+  /// No description provided for @key_click.
+  ///
+  /// In en, this message translates to:
+  /// **'click'**
+  String get key_click;
+
+  /// No description provided for @local_gpuTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'GPU acceleration (WebGPU)'**
+  String get local_gpuTitle;
+
+  /// No description provided for @local_gpuDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Faster, but downloads are about 4× larger. Falls back to the CPU if it fails.'**
+  String get local_gpuDesc;
+
+  /// No description provided for @local_gpuUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not supported in this browser; runs on the CPU.'**
+  String get local_gpuUnavailable;
+
+  /// No description provided for @local_gpuPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default on phones.'**
+  String get local_gpuPhone;
+
+  /// No description provided for @local_deviceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This device:'**
+  String get local_deviceTitle;
+
+  /// No description provided for @local_deviceGpu.
+  ///
+  /// In en, this message translates to:
+  /// **'GPU {name}'**
+  String local_deviceGpu(String name);
+
+  /// No description provided for @local_deviceMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'{gb} GB memory'**
+  String local_deviceMemory(String gb);
+
+  /// No description provided for @local_deviceFree.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} free'**
+  String local_deviceFree(String size);
+
+  /// No description provided for @local_fitOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Should run on this device'**
+  String get local_fitOk;
+
+  /// No description provided for @local_fitHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Likely too heavy here'**
+  String get local_fitHard;
+
+  /// No description provided for @local_whyNoSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough storage'**
+  String get local_whyNoSpace;
+
+  /// No description provided for @local_whyLowSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Storage is tight'**
+  String get local_whyLowSpace;
+
+  /// No description provided for @local_whyLowMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Memory may run short'**
+  String get local_whyLowMemory;
+
+  /// No description provided for @local_whyPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'May be heavy for a phone'**
+  String get local_whyPhone;
+
+  /// No description provided for @local_whySlowCpu.
+  ///
+  /// In en, this message translates to:
+  /// **'May be slow without a GPU'**
+  String get local_whySlowCpu;
+
+  /// No description provided for @local_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Test run'**
+  String get local_test;
+
+  /// No description provided for @local_testRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running a test…'**
+  String get local_testRunning;
+
+  /// No description provided for @local_testOk.
+  ///
+  /// In en, this message translates to:
+  /// **'Test passed, {sec}s, {device}'**
+  String local_testOk(String sec, String device);
+
+  /// No description provided for @local_testFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Test failed: {error}'**
+  String local_testFailed(String error);
+
+  /// No description provided for @projectList_statToday.
+  ///
+  /// In en, this message translates to:
+  /// **'labeled today'**
+  String get projectList_statToday;
+
+  /// No description provided for @projectList_statAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'to check'**
+  String get projectList_statAttention;
+
+  /// No description provided for @todo_todayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} labeled today'**
+  String todo_todayDone(int count);
+
+  /// No description provided for @todo_moreActive.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more in progress'**
+  String todo_moreActive(int count);
+
+  /// No description provided for @local_groupClassify.
+  ///
+  /// In en, this message translates to:
+  /// **'Classify items'**
+  String get local_groupClassify;
+
+  /// No description provided for @local_groupBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Boxes'**
+  String get local_groupBox;
+
+  /// No description provided for @local_groupRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'Paint areas & polygons'**
+  String get local_groupRegion;
+
+  /// No description provided for @local_groupFits.
+  ///
+  /// In en, this message translates to:
+  /// **'Fits {count} of your projects'**
+  String local_groupFits(int count);
+
+  /// No description provided for @local_groupNoFit.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching project yet'**
+  String get local_groupNoFit;
+
+  /// No description provided for @local_recommended.
+  ///
+  /// In en, this message translates to:
+  /// **'Try first'**
+  String get local_recommended;
+
+  /// No description provided for @hub_lastUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used: {project}, {count} suggestions, {when}'**
+  String hub_lastUse(String project, int count, String when);
+
+  /// No description provided for @configPage_defaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get configPage_defaultName;
+
+  /// No description provided for @configPage_classExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. {examples}'**
+  String configPage_classExamples(String examples);
+
+  /// No description provided for @configPage_useExamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Use these examples'**
+  String get configPage_useExamples;
+
+  /// No description provided for @configPage_needClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least one class to create the project.'**
+  String get configPage_needClass;
+
+  /// No description provided for @configPage_noDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without data?'**
+  String get configPage_noDataTitle;
+
+  /// No description provided for @configPage_noDataBody.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no files to label yet. You can add them later in project settings.'**
+  String get configPage_noDataBody;
+
+  /// No description provided for @configPage_addDataNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data'**
+  String get configPage_addDataNow;
+
+  /// No description provided for @configPage_skipData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add later'**
+  String get configPage_skipData;
+
+  /// No description provided for @projectTile_addData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data'**
+  String get projectTile_addData;
+
+  /// No description provided for @projectTile_noData.
+  ///
+  /// In en, this message translates to:
+  /// **'No data yet'**
+  String get projectTile_noData;
+
+  /// No description provided for @projectList_trySample.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a sample'**
+  String get projectList_trySample;
+
+  /// No description provided for @projectList_trySampleHint.
+  ///
+  /// In en, this message translates to:
+  /// **'9 shape images, about a minute. You can delete it afterwards.'**
+  String get projectList_trySampleHint;
+
+  /// No description provided for @sample_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample: shapes'**
+  String get sample_name;
+
+  /// No description provided for @sample_circle.
+  ///
+  /// In en, this message translates to:
+  /// **'circle'**
+  String get sample_circle;
+
+  /// No description provided for @sample_square.
+  ///
+  /// In en, this message translates to:
+  /// **'square'**
+  String get sample_square;
+
+  /// No description provided for @sample_triangle.
+  ///
+  /// In en, this message translates to:
+  /// **'triangle'**
+  String get sample_triangle;
+
+  /// No description provided for @review_changedSinceApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'The label changed after it was approved. Please review it again.'**
+  String get review_changedSinceApproval;
+
+  /// No description provided for @review_changedShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed after approval'**
+  String get review_changedShort;
+
+  /// No description provided for @projectTile_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved {approved}'**
+  String projectTile_approved(int approved);
+
+  /// No description provided for @projectTile_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} changed after approval'**
+  String projectTile_changed(int count);
+
+  /// No description provided for @projectList_statApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'approved ({percent}%)'**
+  String projectList_statApproved(int percent);
+
+  /// No description provided for @submit_action.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit_action;
+
+  /// No description provided for @submit_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit for review'**
+  String get submit_title;
+
+  /// No description provided for @submit_hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviewers only see what you submit. If you edit a label after submitting, submit it again.'**
+  String get submit_hint;
+
+  /// No description provided for @submit_selectAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Select all'**
+  String get submit_selectAll;
+
+  /// No description provided for @submit_button.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit {count}'**
+  String submit_button(int count);
+
+  /// No description provided for @submit_none.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new to submit'**
+  String get submit_none;
+
+  /// No description provided for @submit_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted {count}'**
+  String submit_done(int count);
+
+  /// No description provided for @submit_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t submit. Check your connection and try again.'**
+  String get submit_failed;
+
+  /// No description provided for @submit_warning.
+  ///
+  /// In en, this message translates to:
+  /// **'Has problems'**
+  String get submit_warning;
+
+  /// No description provided for @submit_resubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edited after submitting'**
+  String get submit_resubmit;
+
+  /// No description provided for @submit_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get submit_submitted;
+
+  /// No description provided for @submit_withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get submit_withdraw;
+
+  /// No description provided for @submit_current.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit this item'**
+  String get submit_current;
+
+  /// No description provided for @review_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get review_submitted;
+
+  /// No description provided for @review_submittedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted by {name}'**
+  String review_submittedBy(String name);
+
+  /// No description provided for @labeling_export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get labeling_export;
+
+  /// No description provided for @projectTile_continue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get projectTile_continue;
+
+  /// No description provided for @activity_trendSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The trend line appears after two days of records.'**
+  String get activity_trendSoon;
+
+  /// No description provided for @common_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get common_undo;
+
+  /// No description provided for @review_approvedOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved: {name}'**
+  String review_approvedOne(String name);
+
+  /// No description provided for @review_approvedMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved {count} items'**
+  String review_approvedMany(int count);
+
+  /// No description provided for @review_viewList.
+  ///
+  /// In en, this message translates to:
+  /// **'List'**
+  String get review_viewList;
+
+  /// No description provided for @review_viewGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get review_viewGrid;
+
+  /// No description provided for @review_viewByClass.
+  ///
+  /// In en, this message translates to:
+  /// **'By class'**
+  String get review_viewByClass;
+
+  /// No description provided for @review_previewEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick an item to see it large here'**
+  String get review_previewEmpty;
+
+  /// No description provided for @review_openInLabeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in labeling'**
+  String get review_openInLabeling;
+
+  /// No description provided for @review_noPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'No picture for this item. Open it in labeling to see the data.'**
+  String get review_noPreview;
+
+  /// No description provided for @review_position.
+  ///
+  /// In en, this message translates to:
+  /// **'{index} of {total}'**
+  String review_position(int index, int total);
+
+  /// No description provided for @dispute_compare.
+  ///
+  /// In en, this message translates to:
+  /// **'Overlay'**
+  String get dispute_compare;
+
+  /// No description provided for @dispute_compareHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person in a different color. Tap a name to show or hide.'**
+  String get dispute_compareHint;
+
+  /// No description provided for @projectTile_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} submitted'**
+  String projectTile_submitted(int count);
+
+  /// No description provided for @projectTile_submittedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Labels sent for review that no one has approved yet'**
+  String get projectTile_submittedTip;
+
+  /// No description provided for @common_save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get common_save;
+
+  /// No description provided for @review_noteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the fix'**
+  String get review_noteTitle;
+
+  /// No description provided for @review_noteDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete note'**
+  String get review_noteDelete;
+
+  /// No description provided for @review_reasonClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong class'**
+  String get review_reasonClass;
+
+  /// No description provided for @review_reasonBounds.
+  ///
+  /// In en, this message translates to:
+  /// **'Loose edges'**
+  String get review_reasonBounds;
+
+  /// No description provided for @review_reasonMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Missing mark'**
+  String get review_reasonMissing;
+
+  /// No description provided for @review_reasonExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra mark'**
+  String get review_reasonExtra;
+
+  /// No description provided for @review_reasonUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard to tell'**
+  String get review_reasonUnclear;
+
+  /// No description provided for @review_notePeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get review_notePeek;
+
+  /// No description provided for @local_fitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An estimate from what the browser reports about this device (memory, storage). To be sure, use Test.'**
+  String get local_fitNote;
+
+  /// No description provided for @review_addNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Add note'**
+  String get review_addNote;
+
+  /// No description provided for @review_editNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit note'**
+  String get review_editNote;
+
+  /// No description provided for @firstSteps_title.
+  ///
+  /// In en, this message translates to:
+  /// **'Getting started'**
+  String get firstSteps_title;
+
+  /// No description provided for @firstSteps_body.
+  ///
+  /// In en, this message translates to:
+  /// **'Try these four steps once and you will know the whole flow.'**
+  String get firstSteps_body;
+
+  /// No description provided for @firstSteps_create.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a project'**
+  String get firstSteps_create;
+
+  /// No description provided for @firstSteps_label.
+  ///
+  /// In en, this message translates to:
+  /// **'Add labels'**
+  String get firstSteps_label;
+
+  /// No description provided for @firstSteps_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review labels'**
+  String get firstSteps_review;
+
+  /// No description provided for @firstSteps_export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get firstSteps_export;
+
+  /// No description provided for @firstSteps_go.
+  ///
+  /// In en, this message translates to:
+  /// **'Try it'**
+  String get firstSteps_go;
+
+  /// No description provided for @firstSteps_allDone.
+  ///
+  /// In en, this message translates to:
+  /// **'You have tried every step. Start with your own data now.'**
+  String get firstSteps_allDone;
+
+  /// No description provided for @firstSteps_showOnList.
+  ///
+  /// In en, this message translates to:
+  /// **'Show on the project list'**
+  String get firstSteps_showOnList;
+
+  /// No description provided for @tip_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Here you approve labels or flag ones that need fixing. New to reviewing? See how it works first.'**
+  String get tip_review;
+
+  /// No description provided for @tip_project.
+  ///
+  /// In en, this message translates to:
+  /// **'Add data, then the names (classes) to tag it with, and you can start labeling. First project? See how it works first.'**
+  String get tip_project;
+
+  /// No description provided for @firstSteps_createHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Put your data and names together'**
+  String get firstSteps_createHint;
+
+  /// No description provided for @firstSteps_labelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick the right name for each item'**
+  String get firstSteps_labelHint;
+
+  /// No description provided for @firstSteps_reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve right labels, flag wrong ones'**
+  String get firstSteps_reviewHint;
+
+  /// No description provided for @firstSteps_exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Download files for training (COCO, YOLO…)'**
+  String get firstSteps_exportHint;
+
+  /// No description provided for @projectList_orOwnData.
+  ///
+  /// In en, this message translates to:
+  /// **'Or start with your own data'**
+  String get projectList_orOwnData;
+
+  /// No description provided for @data_pickFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose folder'**
+  String get data_pickFolder;
+
+  /// No description provided for @data_pickFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose files'**
+  String get data_pickFiles;
+
+  /// No description provided for @data_moreSources.
+  ///
+  /// In en, this message translates to:
+  /// **'From elsewhere'**
+  String get data_moreSources;
+
+  /// No description provided for @data_dropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop a folder or files here'**
+  String get data_dropTitle;
+
+  /// No description provided for @data_addTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the data to label'**
+  String get data_addTitle;
+
+  /// No description provided for @data_sourceBodyFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'A folder is read in place, nothing is copied. Files you choose are kept in this browser. ZIP works too.'**
+  String get data_sourceBodyFolder;
+
+  /// No description provided for @data_sourceBodyFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files you choose are kept in this browser. ZIP works too.'**
+  String get data_sourceBodyFiles;
+
+  /// No description provided for @data_dropMore.
+  ///
+  /// In en, this message translates to:
+  /// **'To add more, drop them anywhere on this page.'**
+  String get data_dropMore;
+
+  /// No description provided for @data_classesFoundFolders.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} class ideas in the folder names.'**
+  String data_classesFoundFolders(int count);
+
+  /// No description provided for @data_classesFoundFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} class ideas in the file names.'**
+  String data_classesFoundFiles(int count);
+
+  /// No description provided for @data_classesAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} classes from the names are set. You can change them in the next step.'**
+  String data_classesAdded(int count);
+
+  /// No description provided for @data_useAsClasses.
+  ///
+  /// In en, this message translates to:
+  /// **'Use as classes'**
+  String get data_useAsClasses;
+
+  /// No description provided for @quick_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} items and {classes} classes from the folder names. Check them and tap Create. You can change the name and labeling type in step 1.'**
+  String quick_ready(int count, int classes);
+
+  /// No description provided for @quick_readyNoClass.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {count} items. Set the classes (the names you will attach) and tap Create.'**
+  String quick_readyNoClass(int count);
+
+  /// No description provided for @projectList_quickFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from a folder'**
+  String get projectList_quickFolder;
+
+  /// No description provided for @projectList_quickFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Start from files'**
+  String get projectList_quickFiles;
+
+  /// No description provided for @projectList_quickHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The folder name becomes the project name and subfolder names become classes. You can also drop a folder on this page.'**
+  String get projectList_quickHint;
+
+  /// No description provided for @projectList_dropToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop to start a new project'**
+  String get projectList_dropToStart;
+
+  /// No description provided for @class_rename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename class'**
+  String get class_rename;
+
+  /// No description provided for @class_renamedLabels.
+  ///
+  /// In en, this message translates to:
+  /// **'Also renamed it in {count} labels.'**
+  String class_renamedLabels(int count);
+
+  /// No description provided for @class_deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete class \"{name}\"?'**
+  String class_deleteTitle(String name);
+
+  /// No description provided for @class_deleteInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} labels use this class. They stay, but with a name that is no longer in the class list. To keep them, rename the class instead.'**
+  String class_deleteInUse(int count);
+
+  /// No description provided for @data_showFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Show files ({count})'**
+  String data_showFiles(int count);
+
+  /// No description provided for @ai_examplesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn from human labels'**
+  String get ai_examplesTitle;
+
+  /// No description provided for @ai_examplesOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sends {count} labels people made as examples, so the AI follows this project\'s conventions. This makes each request larger; the examples are cached after the first item.'**
+  String ai_examplesOn(int count);
+
+  /// No description provided for @ai_examplesLocal.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses {count} labels people made to learn what each class looks like in this project.'**
+  String ai_examplesLocal(int count);
+
+  /// No description provided for @ai_examplesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No labels made or approved by people yet. After you label a few items, the AI can use them as examples.'**
+  String get ai_examplesNone;
+
+  /// No description provided for @ai_examplesNeedAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Label at least one item of every class to use examples with this model.'**
+  String get ai_examplesNeedAll;
+
+  /// No description provided for @ai_checkButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Try on {count} human labels first'**
+  String ai_checkButton(int count);
+
+  /// No description provided for @ai_checkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs the AI on labels that are not used as examples and compares. Nothing is saved.'**
+  String get ai_checkHint;
+
+  /// No description provided for @ai_checkRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Comparing with human labels'**
+  String get ai_checkRunning;
+
+  /// No description provided for @ai_checkResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched {agreed} of {total} human labels.'**
+  String ai_checkResult(int agreed, int total);
+
+  /// No description provided for @ai_checkFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} could not be checked.'**
+  String ai_checkFailed(int count);
+
+  /// No description provided for @ai_examplesThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Runs the model on {count} items people labeled and sets, for each class, how confident it must be before a box is kept.'**
+  String ai_examplesThreshold(int count);
+
+  /// No description provided for @ai_scopeAiDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo unchecked AI drafts ({count})'**
+  String ai_scopeAiDrafts(int count);
+
+  /// No description provided for @ai_scopeAllHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaces labels people made or fixed.'**
+  String get ai_scopeAllHint;
+
+  /// No description provided for @ai_overwriteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace human labels?'**
+  String get ai_overwriteTitle;
+
+  /// No description provided for @ai_overwriteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} labels that people made or fixed will be replaced with AI answers. You can undo this run afterwards.'**
+  String ai_overwriteBody(int count);
+
+  /// No description provided for @ai_overwriteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace'**
+  String get ai_overwriteConfirm;
+
+  /// No description provided for @ai_undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo this AI run'**
+  String get ai_undo;
+
+  /// No description provided for @ai_undone.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored {count} items to how they were before the AI run.'**
+  String ai_undone(int count);
+
+  /// No description provided for @ai_undoKept.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} were left as they are because someone changed or approved them since.'**
+  String ai_undoKept(int count);
+
+  /// No description provided for @labeling_aiDraftBodyWorker.
+  ///
+  /// In en, this message translates to:
+  /// **'If it is right, leave it; if not, fix it. A reviewer approves it after you submit.'**
+  String get labeling_aiDraftBodyWorker;
+
+  /// No description provided for @labeling_aiNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get labeling_aiNext;
+
+  /// No description provided for @ai_reviewNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Review now'**
+  String get ai_reviewNow;
+
+  /// No description provided for @review_discardDrafts.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard shown AI drafts'**
+  String get review_discardDrafts;
+
+  /// No description provided for @review_discardDraftsConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the labels of {count} AI drafts that no one has changed? People\'s fixes are kept.'**
+  String review_discardDraftsConfirm(int count);
+
+  /// No description provided for @review_discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get review_discard;
+
+  /// No description provided for @review_discarded.
+  ///
+  /// In en, this message translates to:
+  /// **'Discarded {count} AI drafts.'**
+  String review_discarded(int count);
+
+  /// No description provided for @submit_aiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft not checked yet'**
+  String get submit_aiDraft;
+
+  /// No description provided for @stage_empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty'**
+  String get stage_empty;
+
+  /// No description provided for @stage_aiDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'AI draft'**
+  String get stage_aiDraft;
+
+  /// No description provided for @stage_labeled.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeled'**
+  String get stage_labeled;
+
+  /// No description provided for @stage_submitted.
+  ///
+  /// In en, this message translates to:
+  /// **'Submitted'**
+  String get stage_submitted;
+
+  /// No description provided for @stage_needsFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs fix'**
+  String get stage_needsFix;
+
+  /// No description provided for @stage_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get stage_approved;
+
+  /// No description provided for @stage_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed after approval'**
+  String get stage_changed;
+
+  /// No description provided for @labeling_changedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This label changed after it was approved'**
+  String get labeling_changedTitle;
+
+  /// No description provided for @labeling_changedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'If you leave it like this, a reviewer will check it again.'**
+  String get labeling_changedBody;
+
+  /// No description provided for @review_sortLowConfidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Least confident first'**
+  String get review_sortLowConfidence;
+
+  /// No description provided for @review_confidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence {percent}%'**
+  String review_confidence(int percent);
+
+  /// No description provided for @review_noScore.
+  ///
+  /// In en, this message translates to:
+  /// **'No score'**
+  String get review_noScore;
+
+  /// No description provided for @labeling_needsFixTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The reviewer asked for a fix'**
+  String get labeling_needsFixTitle;
+
+  /// No description provided for @labeling_needsFixBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the label and the reviewer will check it again.'**
+  String get labeling_needsFixBody;
+
+  /// No description provided for @labeling_needsFixSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the label and submit it again for review.'**
+  String get labeling_needsFixSubmit;
+
+  /// No description provided for @labeling_fixedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed, waiting for the reviewer'**
+  String get labeling_fixedTitle;
+
+  /// No description provided for @labeling_fixedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It is done once the reviewer approves it.'**
+  String get labeling_fixedBody;
+
+  /// No description provided for @labeling_fixedSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit it again so the reviewer can approve it.'**
+  String get labeling_fixedSubmit;
+
+  /// No description provided for @review_fixedSinceFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed after the request'**
+  String get review_fixedSinceFlag;
+
+  /// No description provided for @export_unreviewedWarn.
+  ///
+  /// In en, this message translates to:
+  /// **'{ai} unchecked AI drafts and {fix} items that need a fix will be included.'**
+  String export_unreviewedWarn(int ai, int fix);
+
+  /// No description provided for @cycle_review.
+  ///
+  /// In en, this message translates to:
+  /// **'Review'**
+  String get cycle_review;
+
+  /// No description provided for @cycle_byHand.
+  ///
+  /// In en, this message translates to:
+  /// **'Label by hand'**
+  String get cycle_byHand;
+
+  /// No description provided for @cycle_fixAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix and resend'**
+  String get cycle_fixAgain;
+
+  /// No description provided for @cycle_changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed after approval: review again'**
+  String get cycle_changed;
+
+  /// No description provided for @guide_cycle_t.
+  ///
+  /// In en, this message translates to:
+  /// **'From labeling to approval'**
+  String get guide_cycle_t;
+
+  /// No description provided for @guide_cycle_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Items sent back as needs fix go to review again once fixed. Changing an approved label sends it back to review.'**
+  String get guide_cycle_b;
+
+  /// No description provided for @firstSteps_cycle.
+  ///
+  /// In en, this message translates to:
+  /// **'See the flow'**
+  String get firstSteps_cycle;
+
+  /// No description provided for @flow_kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and type'**
+  String get flow_kind;
+
+  /// No description provided for @flow_data.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get flow_data;
+
+  /// No description provided for @flow_classes.
+  ///
+  /// In en, this message translates to:
+  /// **'Classes'**
+  String get flow_classes;
+
+  /// No description provided for @flow_labeling.
+  ///
+  /// In en, this message translates to:
+  /// **'Labeling'**
+  String get flow_labeling;
+
+  /// No description provided for @flow_suggest.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas from names'**
+  String get flow_suggest;
+
+  /// No description provided for @flow_invite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite link'**
+  String get flow_invite;
+
+  /// No description provided for @flow_submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get flow_submit;
+
+  /// No description provided for @flow_readOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Read only'**
+  String get flow_readOnly;
+
+  /// No description provided for @flow_agent.
+  ///
+  /// In en, this message translates to:
+  /// **'PC agent'**
+  String get flow_agent;
+
+  /// No description provided for @flow_import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import predictions'**
+  String get flow_import;
+
+  /// No description provided for @flow_examples.
+  ///
+  /// In en, this message translates to:
+  /// **'Human examples'**
+  String get flow_examples;
+
+  /// No description provided for @flow_checkFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Check or fix'**
+  String get flow_checkFix;
+
+  /// No description provided for @guide_pc0_t.
+  ///
+  /// In en, this message translates to:
+  /// **'The project at a glance'**
+  String get guide_pc0_t;
+
+  /// No description provided for @guide_pc0_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Set it up, label, review, export. Add data first and file names suggest your classes.'**
+  String get guide_pc0_b;
+
+  /// No description provided for @guide_cb0_t.
+  ///
+  /// In en, this message translates to:
+  /// **'Working together at a glance'**
+  String get guide_cb0_t;
+
+  /// No description provided for @guide_cb0_b.
+  ///
+  /// In en, this message translates to:
+  /// **'The owner invites members with a link. Reviewers approve what editors submit, or send it back.'**
+  String get guide_cb0_b;
+
+  /// No description provided for @guide_ai0_t.
+  ///
+  /// In en, this message translates to:
+  /// **'AI drafts at a glance'**
+  String get guide_ai0_t;
+
+  /// No description provided for @guide_ai0_b.
+  ///
+  /// In en, this message translates to:
+  /// **'Whichever way you run it, results arrive as AI drafts. A person\'s check or fix turns them into labels. A few human labels as examples help the AI match.'**
+  String get guide_ai0_b;
+
+  /// No description provided for @guide_title_ai.
+  ///
+  /// In en, this message translates to:
+  /// **'Using AI drafts'**
+  String get guide_title_ai;
 }
 
 class _AppLocalizationsDelegate

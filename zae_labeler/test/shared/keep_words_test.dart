@@ -18,6 +18,9 @@ void main() {
       expect(keepWords('COCO JSON'), 'COCO JSON');
       final once = keepWords('라벨 내보내기');
       expect(keepWords(once), once);
+      // 번역된 이름(이미 처리됨)을 넣은 문장도 나머지를 마저 처리
+      final mixed = '${keepWords('항목 분류')} 라벨링이 처음이라면 사용법';
+      expect(keepWords(mixed), keepWords('항목 분류 라벨링이 처음이라면 사용법'));
     });
 
     test('한글과 붙은 영문·숫자·문장부호도 한 단어로', () {

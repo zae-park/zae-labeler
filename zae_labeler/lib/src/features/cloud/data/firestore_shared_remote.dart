@@ -27,6 +27,7 @@ class FirestoreSharedRemote extends SharedProjectsRemote {
   CollectionReference<Map<String, dynamic>> get _invites => firestore.collection('invites');
   CollectionReference<Map<String, dynamic>> _buckets(String pid) => _projects.doc(pid).collection('label_buckets');
   CollectionReference<Map<String, dynamic>> _disputes(String pid) => _projects.doc(pid).collection('disputes');
+  CollectionReference<Map<String, dynamic>> _submissions(String pid) => _projects.doc(pid).collection('submissions');
 
   RemoteProject? _toRemote(String id, Map<String, dynamic> d) {
     final meta = SharedProjectMeta.fromDoc(id, d);
@@ -105,6 +106,28 @@ class FirestoreSharedRemote extends SharedProjectsRemote {
       }
       await batch.commit();
     }
+  }
+
+  @override
+  Future<Map<String, Map<String, String>>> getSubmissions(String projectId) async {
+    final snap = await _submissions(projectId).get();
+    return {
+      for (final d in snap.docs)
+        if (d.data()['items'] case final Map items)
+          d.id: {
+            for (final e in items.entries)
+              if (e.value is String) '${e.key}': e.value as String,
+          },
+    };
+  }
+
+  @override
+  Future<void> putMySubmissions(String projectId, Map<String, String?> changes) async {
+    if (changes.isEmpty) return;
+    await _submissions(projectId).doc(uid).set({
+      'items': {for (final e in changes.entries) e.key: e.value ?? FieldValue.delete()},
+      'updated_at': FieldValue.serverTimestamp(),
+    }, SetOptions(merge: true));
   }
 
   @override

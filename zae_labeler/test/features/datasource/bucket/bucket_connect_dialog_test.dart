@@ -152,7 +152,7 @@ void main() {
   testWidgets('NAS: 연결된 폴더로 가져오기 버튼', (tester) async {
     final open = _harness(tester, MockClient((_) async => http.Response('', 500)), canLinkFolder: true);
     await open();
-    await tester.tap(find.text('NAS · other'));
+    await tester.tap(find.text('NAS, other'));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('bucket-link-folder')));
     await tester.pumpAndSettle();
@@ -204,7 +204,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('fix-signedUrls-show')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('fix-signedUrls-command')), findsOneWidget);
-    await tester.tap(find.text('NAS·기타'));
+    await tester.tap(find.text('NAS, 기타'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.byKey(const ValueKey('bucket-guide')));
     await tester.tap(find.byKey(const ValueKey('bucket-guide')));
@@ -229,7 +229,7 @@ void main() {
     expect(find.text('Open Cloud Storage console'), findsOneWidget);
     expect(find.byKey(const ValueKey('bucket-region-tip')), findsNothing);
 
-    await tester.tap(find.text('NAS · other'));
+    await tester.tap(find.text('NAS, other'));
     await tester.pumpAndSettle();
     expect(find.textContaining('MinIO'), findsOneWidget);
     expect(find.byKey(const ValueKey('bucket-open-console')), findsNothing);

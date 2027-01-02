@@ -1,4 +1,6 @@
 // lib/src/features/label/presentation/pages/sub_pages/base_labeling_page.dart
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,7 +13,8 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 import 'package:zae_labeler/src/core/models/label/data_compatibility.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart' show LabelStatus;
 
-import '../../../../autolabel/autolabel.dart' show AskAiButton;
+import '../../../../autolabel/autolabel.dart' show AskAiButton, AutoLabelButton;
+import '../../../../cloud/cloud.dart' show SubmitButton, canApproveProvider, needsSubmitProvider;
 import '../../../../project/project.dart';
 import '../../../../review/review.dart';
 import '../../../../settings/settings.dart';
@@ -19,7 +22,10 @@ import '../../../../../core/models/project/project_review.dart';
 import '../../../application/view_models/labeling_view_model.dart';
 import '../../dialogs/export_dialog.dart';
 import '../../widgets/item_browser.dart';
+import '../../widgets/animated_segment_bar.dart';
+import '../../widgets/classification_label_selector.dart' show classColorFor;
 import '../../widgets/labeling_status_strip.dart';
+import '../../widgets/labeling_film_strip.dart';
 import '../../widgets/navigation_buttons.dart';
 import '../../widgets/save_state_indicator.dart';
 import '../../widgets/quick_menu.dart' show isTouchPlatform;
@@ -31,6 +37,7 @@ import '../../widgets/labeling_page_parts.dart';
 import '../../widgets/guide/labeling_guide.dart' show showLabelingGuide;
 
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart' show GuideButton;
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 export '../../widgets/labeling_page_parts.dart' show aiDraftColor;
 
@@ -65,6 +72,33 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
 
   /// 항목을 넘길 때 옆으로 밀려 바뀌는 전환을 쓸지(좌우 밀기로 넘기는 분류 화면).
   bool get animatesNavigation => zoomable;
+
+  /// 번호 칸 대신 필름 띠(작은 그림 + 붙은 라벨)를 쓸지. 분류 화면만 켭니다.
+  bool get usesFilmStrip => false;
+
+  /// 필름 띠에서 항목 [index] 아래에 보일 라벨.
+  @protected
+  List<StripLabel> stripLabelsAt(T vm, int index) => const [];
+
+  Widget _filmStrip(T vm, {required bool compact}) => LabelingFilmStrip(
+    count: vm.totalCount,
+    currentIndex: vm.currentIndex,
+    compact: compact,
+    thumbnailAt: (context, i) {
+      final info = vm.thumbnailInfoAt(i);
+      return info == null ? null : ItemThumbnail(key: ValueKey('film-thumb-${info.id}'), info: info, loader: vm.dataManager.thumbnails);
+    },
+    nameAt: vm.itemNameAt,
+    labelsAt: (i) => stripLabelsAt(vm, i),
+    statusAt: vm.statusAt,
+    stageAt: vm.stageAt,
+    onTap: vm.jumpTo,
+  );
+
+  /// 뷰어가 그림을 그릴 때 쓰는 이미지 공급자(다음·이전 그림 미리 풀기에 같은 것을 씁니다).
+  /// 그리기 화면은 원본 크기 그대로([rawImageProvider])를 씁니다.
+  @protected
+  ImageProvider? viewerProviderFor(Object source) => viewerImageProvider(source);
 
   @override
   Widget build(BuildContext context) {
@@ -107,8 +141,12 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         final inner = incompatible
             ? LabelingIncompatibleItem(vm: vm)
             : animatesNavigation
-            ? SlideSwitcher(index: vm.currentIndex, child: buildViewer(context, vm))
-            : ClipRect(child: buildViewer(context, vm));
+            // 그림·그리기 층은 따로 그립니다(저장 표시·패널이 바뀌어도 다시 그리지 않게).
+            ? SlideSwitcher(
+                index: vm.currentIndex,
+                child: RepaintBoundary(child: buildViewer(context, vm)),
+              )
+            : ClipRect(child: RepaintBoundary(child: buildViewer(context, vm)));
         final showHint = !incompatible && zoomable && vm.currentData.fileType == FileType.image;
         final loc = AppLocalizations.of(context)!;
         // 작업 공간은 틀(머리말·패널·하단 막대)보다 한 단계 어둡게 깔아 영역이 갈리게 합니다.
@@ -126,7 +164,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         color: light ? scheme.surfaceContainerLowest : scheme.surfaceContainerLow,
-                        borderRadius: BorderRadius.circular(16),
+                        borderRadius: BorderRadius.circular(AppTheme.radiusLg),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withValues(alpha: light ? 0.06 : 0.3),
@@ -135,10 +173,50 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                           ),
                         ],
                       ),
-                      child: ClipRRect(borderRadius: BorderRadius.circular(16), child: inner),
+                      child: ClipRRect(borderRadius: BorderRadius.circular(AppTheme.radiusLg), child: inner),
                     ),
                   ),
                 ),
+              // 다음·이전 그림을 미리 풀어 두어 넘길 때 비어 보이지 않게
+              // (보이지 않는 도우미는 Positioned로: 겹침 영역의 크기를 바꾸지 않게)
+              Positioned(
+                left: 0,
+                top: 0,
+                child: NeighborImagePrecache(vm: vm, providerFor: viewerProviderFor),
+              ),
+              // 마지막 항목까지 끝내면 한 번 알려 줍니다
+              Positioned(
+                left: 0,
+                top: 0,
+                child: LabelingCompletionWatcher(
+                  vm: vm,
+                  onComplete: (ctx) => ScaffoldMessenger.maybeOf(ctx)
+                    ?..hideCurrentSnackBar()
+                    ..showSnackBar(
+                      SnackBar(
+                        key: const Key('labeling-all-done'),
+                        behavior: SnackBarBehavior.floating,
+                        width: 360,
+                        content: Row(
+                          children: [
+                            const Icon(LucideIcons.partyPopper, color: Colors.amber),
+                            const SizedBox(width: 10),
+                            Expanded(child: Text(AppLocalizations.of(ctx)!.labeling_allComplete)),
+                          ],
+                        ),
+                      ),
+                    ),
+                ),
+              ),
+              // 방금 고른 라벨을 잠깐 보여 줍니다(자동으로 넘겨도 무엇을 골랐는지 보이게).
+              Positioned(
+                left: 0,
+                right: 0,
+                top: compact ? 12 : 26,
+                child: IgnorePointer(
+                  child: Center(child: LabelPickToast(vm: vm)),
+                ),
+              ),
               if (showHint)
                 Positioned(
                   left: 0,
@@ -146,13 +224,16 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                   bottom: compact ? 14 : 24,
                   child: IgnorePointer(
                     child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                        decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(999)),
-                        child: Text(
-                          isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
-                          key: const Key('viewer-input-hint'),
-                          style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white),
+                      // 몇 초 보여 준 뒤 사라집니다(계속 그림을 가리지 않게)
+                      child: _FadingHint(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                          decoration: BoxDecoration(color: Colors.black.withValues(alpha: 0.45), borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
+                          child: Text(
+                            isTouchPlatform(context) ? loc.classify_swipeHint : loc.classify_wheelHint,
+                            key: const Key('viewer-input-hint'),
+                            style: Theme.of(context).textTheme.labelSmall?.copyWith(color: Colors.white),
+                          ),
                         ),
                       ),
                     ),
@@ -186,6 +267,9 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                       children: [
                         Expanded(child: viewer),
                         const Divider(height: 1),
+                        // 좁은 화면: 그림과 클래스 버튼 사이에 필름 띠(앞뒤 항목과 붙은 라벨)
+                        if (usesFilmStrip && vm.totalCount > 1)
+                          ColoredBox(color: light ? scheme.surfaceContainerLow : scheme.surfaceContainerLowest, child: _filmStrip(vm, compact: true)),
                         ConstrainedBox(
                           constraints: BoxConstraints(maxHeight: constraints.maxHeight * 0.4, minWidth: double.infinity),
                           child: Material(
@@ -223,17 +307,23 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                                 key: const Key('item-browser-button'),
                                 visualDensity: VisualDensity.compact,
                                 tooltip: '${AppLocalizations.of(context)!.itemBrowser_open} (J)',
-                                icon: const Icon(Icons.manage_search_rounded),
+                                icon: const Icon(LucideIcons.fileSearch),
                                 onPressed: () => showItemBrowserDialog(context, vm),
                               ),
                               Expanded(
-                                child: LabelingStatusStrip(
-                                  count: vm.totalCount,
-                                  currentIndex: vm.currentIndex,
-                                  statusAt: vm.statusAt,
-                                  isAiDraft: vm.isAiDraftAt,
-                                  onTap: vm.jumpTo,
-                                ),
+                                child: usesFilmStrip
+                                    ? _filmStrip(vm, compact: false)
+                                    : LabelingStatusStrip(
+                                        count: vm.totalCount,
+                                        currentIndex: vm.currentIndex,
+                                        statusAt: vm.statusAt,
+                                        isAiDraft: vm.isAiDraftAt,
+                                        classColorAt: (i) {
+                                          final c = vm.classIndexAt(i);
+                                          return c == null ? null : classColorFor(c);
+                                        },
+                                        onTap: vm.jumpTo,
+                                      ),
                               ),
                             ],
                           ),
@@ -256,9 +346,32 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
       mainAxisSize: MainAxisSize.min,
       children: [
         if (vm.isAiDraft(vm.currentItemId) && vm.statusAt(vm.currentIndex) != LabelStatus.incomplete) ...[
-          LabelingAiDraftCard(vm: vm, onConfirm: () => _confirmAiDraft(context, vm)),
+          Consumer(
+            builder: (context, ref, _) =>
+                LabelingAiDraftCard(vm: vm, canConfirm: ref.watch(canApproveProvider(vm.project.id)), onConfirm: () => _confirmAiDraft(context, vm)),
+          ),
           SizedBox(height: wide ? 14 : 10),
         ],
+        // 검수 결과 알림: 수정 요청(메모, 고쳤는지), 승인한 뒤 바뀜(승인한 내용은 따로 남지 않아 되돌리기는 없음)
+        Consumer(
+          builder: (context, ref, _) {
+            final mark = ref.watch(reviewMarkProvider((vm.project.id, vm.currentItemId)));
+            if (vm.totalCount == 0) return const SizedBox.shrink();
+            final Widget banner;
+            if (mark?.status == ReviewStatus.needsFix) {
+              final fixed = vm.reviewOf().isFixedSinceFlag(vm.currentItemId, vm.savedLabelOf(vm.currentItemId));
+              banner = LabelingNeedsFixBanner(note: mark!.note, fixed: fixed, submit: ref.watch(needsSubmitProvider(vm.project.id)));
+            } else if (vm.stageAt(vm.currentIndex).changed) {
+              banner = const LabelingChangedBanner();
+            } else {
+              return const SizedBox.shrink();
+            }
+            return Padding(
+              padding: EdgeInsets.only(bottom: wide ? 14 : 10),
+              child: banner,
+            );
+          },
+        ),
         if (wide) ...[
           LabelingTaskHeader(vm: vm),
           const SizedBox(height: 18),
@@ -285,6 +398,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
     final loc = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final position = vm.totalCount == 0 ? '0 / 0' : '${vm.currentIndex + 1} / ${vm.totalCount}';
+    final labeledActions = MediaQuery.sizeOf(context).width >= 1100;
     return AppBar(
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -306,15 +420,30 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
             ),
         ],
       ),
+      // 넓은 화면은 자주 쓰는 버튼(검수·AI에게 묻기·내보내기)에 이름을 함께 씁니다.
       actions: [
         SaveStateIndicator(state: vm.saveState, onRetry: vm.retrySave),
         const SizedBox(width: 8),
-        if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId),
+        if (vm.totalCount > 0) SubmitButton(project: vm.project, itemId: vm.currentItemId, label: vm.currentLabel, showLabel: labeledActions),
+        if (vm.totalCount > 0) ReviewMarkButton(projectId: vm.project.id, itemId: vm.currentItemId, label: vm.currentLabel, showLabel: labeledActions),
+        if (vm.totalCount > 0)
+          AutoLabelButton(
+            project: vm.project,
+            onClosed: (now) => _afterAutoLabel(vm, reviewNow: now),
+          ),
+        AskAiButton(project: vm.project, showLabel: labeledActions),
+        if (labeledActions)
+          TextButton.icon(
+            key: const Key('labeling-export'),
+            icon: const Icon(LucideIcons.fileDown, size: 20),
+            label: Text(loc.labeling_export),
+            onPressed: () => showExportDialog(context, vm.project),
+          )
+        else
+          IconButton(icon: const Icon(LucideIcons.fileDown), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
         GuideButton(onPressed: () => showLabelingGuide(context, vm.project.mode.taxonomy.kind)),
-        AskAiButton(project: vm.project),
         if (MediaQuery.sizeOf(context).width >= kLabelingCompactLayout)
-          IconButton(icon: const Icon(Icons.keyboard_outlined), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
-        IconButton(icon: const Icon(Icons.file_download_outlined), tooltip: loc.export_title, onPressed: () => showExportDialog(context, vm.project)),
+          IconButton(icon: const Icon(LucideIcons.keyboard), tooltip: loc.labeling_shortcuts, onPressed: () => _showShortcuts(context)),
         const SizedBox(width: 4),
       ],
     );
@@ -410,38 +539,26 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
                   Expanded(
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(4),
-                      child: SizedBox(
-                        height: 8,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            if (human > 0)
-                              Expanded(
-                                flex: human,
-                                child: ColoredBox(color: colors.complete),
-                              ),
-                            if (ai > 0)
-                              Expanded(
-                                flex: ai,
-                                child: ColoredBox(color: aiDraftColor(context)),
-                              ),
-                            if (vm.warningCount > 0)
-                              Expanded(
-                                flex: vm.warningCount,
-                                child: ColoredBox(color: colors.warning),
-                              ),
-                            if (total - vm.completeCount - vm.warningCount > 0)
-                              Expanded(
-                                flex: total - vm.completeCount - vm.warningCount,
-                                child: ColoredBox(color: colors.incomplete),
-                              ),
-                          ],
-                        ),
+                      // 라벨을 달면 막대가 부드럽게 차오릅니다
+                      child: AnimatedSegmentBar(
+                        key: const Key('labeling-progress-bar'),
+                        segments: [
+                          (count: human, color: colors.complete),
+                          (count: ai, color: aiDraftColor(context)),
+                          (count: vm.warningCount, color: colors.warning),
+                          (count: total - vm.completeCount - vm.warningCount, color: colors.incomplete),
+                        ],
                       ),
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text('$percent%', style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                  // 숫자도 함께 올라갑니다
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: percent.toDouble()),
+                    duration: const Duration(milliseconds: 400),
+                    builder: (context, v, _) =>
+                        Text('${v.round()}%', style: theme.textTheme.labelLarge?.copyWith(fontFeatures: const [FontFeature.tabularFigures()])),
+                  ),
                 ],
               ),
               if (roomy) const SizedBox(height: 6),
@@ -518,7 +635,7 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
         _confirmAiDraft(context, vm);
         return KeyEventResult.handled;
       }
-      toggleReviewMark(ProviderScope.containerOf(context, listen: false), vm.project.id, vm.currentItemId, status);
+      toggleReviewMark(ProviderScope.containerOf(context, listen: false), vm.project.id, vm.currentItemId, status, label: vm.currentLabel);
     } else if (key == LogicalKeyboardKey.slash || key == LogicalKeyboardKey.question || key == LogicalKeyboardKey.f1) {
       _showShortcuts(context);
     } else if (key.keyId >= LogicalKeyboardKey.digit1.keyId && key.keyId <= LogicalKeyboardKey.digit9.keyId) {
@@ -532,11 +649,25 @@ abstract class BaseLabelingPage<T extends LabelingViewModel> extends StatelessWi
   }
 
   /// AI 초벌을 사람이 확인(확정)하고 다음 손볼 항목으로 이동합니다.
+  /// 확인 권한이 없는 작업자는 확인 없이 다음으로만 갑니다(확인은 검수자가 함).
   Future<void> _confirmAiDraft(BuildContext context, T vm) async {
     final id = vm.currentItemId;
     if (id.isEmpty) return;
-    await ProviderScope.containerOf(context, listen: false).read(projectListProvider.notifier).setReviewMark(vm.project.id, id, const ReviewMark.approved());
+    final container = ProviderScope.containerOf(context, listen: false);
+    if (!container.read(canApproveProvider(vm.project.id))) {
+      await _moveToNextIncomplete(context, vm);
+      return;
+    }
+    await container.read(projectListProvider.notifier).setReviewMark(vm.project.id, id, approvalFor(vm.currentLabel));
     if (context.mounted) await _moveToNextIncomplete(context, vm);
+  }
+
+  /// AI 초벌 대화상자를 닫은 뒤: 바뀐 라벨을 다시 읽고, "지금 확인하기"였으면 첫 AI 초벌로 갑니다.
+  Future<void> _afterAutoLabel(T vm, {required bool reviewNow}) async {
+    await vm.reloadLabels();
+    if (!reviewNow) return;
+    final i = vm.firstAiDraftIndex();
+    if (i != null) await vm.jumpTo(i);
   }
 
   Future<void> _moveToNextIncomplete(BuildContext context, T vm) async {
@@ -581,12 +712,19 @@ class _CurrentStatus extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            width: 8,
-            height: 8,
-            decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-          ),
-          if (status != LabelStatus.incomplete) ...[
+          // 라벨 있음은 체크 표시만(좁은 앱바에서 글자가 넘치지 않게), 주의만 글자로
+          if (status == LabelStatus.complete)
+            Tooltip(
+              message: text,
+              child: Icon(LucideIcons.circleCheck, size: 14, color: color),
+            )
+          else
+            Container(
+              width: 8,
+              height: 8,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+            ),
+          if (status == LabelStatus.warning) ...[
             const SizedBox(width: 4),
             Text(
               text,
@@ -597,4 +735,35 @@ class _CurrentStatus extends StatelessWidget {
       ),
     );
   }
+}
+
+/// 화면에 처음 보일 때 몇 초 보였다가 서서히 사라지는 안내.
+class _FadingHint extends StatefulWidget {
+  final Widget child;
+  const _FadingHint({required this.child});
+
+  @override
+  State<_FadingHint> createState() => _FadingHintState();
+}
+
+class _FadingHintState extends State<_FadingHint> {
+  bool _visible = true;
+  Timer? _timer;
+
+  @override
+  void initState() {
+    super.initState();
+    _timer = Timer(const Duration(seconds: 4), () {
+      if (mounted) setState(() => _visible = false);
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AnimatedOpacity(opacity: _visible ? 1 : 0, duration: const Duration(milliseconds: 400), child: widget.child);
 }

@@ -23,6 +23,9 @@ class AuthState {
   String get userName => user?.displayName ?? '';
   String get userEmail => user?.email ?? '';
 
+  /// 로그인 제공자(Google·GitHub)의 프로필 사진 주소. 없으면 빈 문자열.
+  String get userPhotoUrl => user?.photoURL ?? '';
+
   /// 충돌 안내를 지운 상태.
   AuthState withUser(User? user) => AuthState(user: user);
 }

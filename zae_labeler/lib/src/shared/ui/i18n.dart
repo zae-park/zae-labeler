@@ -4,6 +4,17 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../core/models/label/label_types.dart';
 
+/// "방금 / n분 전 / n시간 전 / n일 전 / 날짜(YYYY-MM-DD)"
+String relativeTime(AppLocalizations l, DateTime at, {DateTime? now}) {
+  final d = (now ?? DateTime.now()).difference(at);
+  if (d.inMinutes < 1) return l.activity_justNow;
+  if (d.inHours < 1) return l.activity_minutesAgo(d.inMinutes);
+  if (d.inDays < 1) return l.activity_hoursAgo(d.inHours);
+  if (d.inDays < 7) return l.activity_daysAgo(d.inDays);
+  String two(int n) => n.toString().padLeft(2, '0');
+  return '${at.year.toString().padLeft(4, '0')}-${two(at.month)}-${two(at.day)}';
+}
+
 extension L10nExt on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this)!;
 }

@@ -1,6 +1,9 @@
 // lib/src/features/label/presentation/widgets/item_browser.dart
 import 'dart:typed_data';
 
+import 'package:zae_labeler/src/core/logic/item_stage.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/stage_dot.dart';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,6 +19,8 @@ import '../../../cloud/cloud.dart';
 import '../../../review/review.dart';
 import '../../application/export/image_codec.dart' show imageSizeOf;
 import 'label_thumbnail.dart' show LabelOverlayPainter;
+
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 항목 찾기 필터
 enum ItemFilter { all, mine, incomplete, warning, complete, conflict }
@@ -99,12 +104,12 @@ class _ItemBrowserState extends State<ItemBrowser> {
       final project = ProviderScope.containerOf(context, listen: false).read(projectByIdProvider(vm.project.id));
       _notes = {
         for (final e in (project ?? vm.project).review.marks.entries)
-          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+          if (e.value.displayNote.trim().isNotEmpty) e.key: e.value.displayNote.trim(),
       };
     } catch (_) {
       _notes = {
         for (final e in vm.project.review.marks.entries)
-          if (e.value.note.trim().isNotEmpty) e.key: e.value.note.trim(),
+          if (e.value.displayNote.trim().isNotEmpty) e.key: e.value.displayNote.trim(),
       };
     }
   }
@@ -242,7 +247,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
                     IconButton(
                       key: const Key('item-view-toggle'),
                       tooltip: _grid ? loc.itemBrowser_list : loc.itemBrowser_grid,
-                      icon: Icon(_grid ? Icons.view_list_outlined : Icons.grid_view_outlined),
+                      icon: Icon(_grid ? LucideIcons.list : LucideIcons.layoutGrid),
                       onPressed: () => setState(() {
                         _grid = !_grid;
                         _resetScroll();
@@ -250,7 +255,7 @@ class _ItemBrowserState extends State<ItemBrowser> {
                       }),
                     ),
                   if (widget.onClose != null)
-                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(Icons.close_rounded), onPressed: widget.onClose),
+                    IconButton(tooltip: MaterialLocalizations.of(context).closeButtonTooltip, icon: const Icon(LucideIcons.x), onPressed: widget.onClose),
                 ],
               ),
             ),
@@ -264,9 +269,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
                 textInputAction: TextInputAction.go,
                 decoration: InputDecoration(
                   isDense: true,
-                  prefixIcon: const Icon(Icons.search_rounded),
+                  prefixIcon: const Icon(LucideIcons.search),
                   hintText: loc.itemBrowser_search,
-                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(Icons.clear_rounded), onPressed: _query.clear),
+                  suffixIcon: _query.text.isEmpty ? null : IconButton(icon: const Icon(LucideIcons.x), onPressed: _query.clear),
                 ),
                 onChanged: (_) => _resetScroll(),
                 onSubmitted: (_) {
@@ -328,8 +333,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemRow(
           key: ValueKey('item-row-$i'),
           index: i,
-          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)}, ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
+          stage: vm.stageAt(i),
           conflict: _conflictAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
@@ -357,8 +363,9 @@ class _ItemBrowserState extends State<ItemBrowser> {
         return _ItemTile(
           key: ValueKey('item-tile-$i'),
           index: i,
-          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)} · ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
+          name: _noteMatch(i) == null ? vm.itemNameAt(i) : '${vm.itemNameAt(i)}, ${AppLocalizations.of(context)!.itemBrowser_matchNote(_noteMatch(i)!)}',
           status: vm.statusAt(i),
+          stage: vm.stageAt(i),
           conflict: _conflictAt(i),
           current: i == vm.currentIndex,
           thumbnail: vm.thumbnailInfoAt(i),
@@ -372,19 +379,13 @@ class _ItemBrowserState extends State<ItemBrowser> {
   }
 }
 
-Color _statusColor(BuildContext context, LabelStatus s) {
-  final colors = StatusColors.of(context);
-  return switch (s) {
-    LabelStatus.complete => colors.complete,
-    LabelStatus.warning => colors.warning,
-    _ => Theme.of(context).colorScheme.outlineVariant,
-  };
-}
+typedef _Stage = ({ItemStage stage, bool changed});
 
 class _ItemRow extends StatelessWidget {
   final int index;
   final String name;
   final LabelStatus status;
+  final _Stage stage;
   final bool conflict;
   final bool current;
   final DataInfo? thumbnail;
@@ -398,6 +399,7 @@ class _ItemRow extends StatelessWidget {
     required this.index,
     required this.name,
     required this.status,
+    required this.stage,
     this.conflict = false,
     required this.current,
     required this.thumbnail,
@@ -442,12 +444,8 @@ class _ItemRow extends StatelessWidget {
                 child: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodyMedium),
               ),
               const SizedBox(width: 8),
-              if (conflict) ...[Icon(Icons.call_split_rounded, key: ValueKey('item-conflict-$index'), size: 16, color: scheme.error), const SizedBox(width: 6)],
-              Container(
-                width: 10,
-                height: 10,
-                decoration: BoxDecoration(color: _statusColor(context, status), shape: BoxShape.circle),
-              ),
+              if (conflict) ...[Icon(LucideIcons.split, key: ValueKey('item-conflict-$index'), size: 16, color: scheme.error), const SizedBox(width: 6)],
+              StageDot(stage: stage.stage, changed: stage.changed, warning: status == LabelStatus.warning, size: 14),
             ],
           ),
         ),
@@ -460,6 +458,7 @@ class _ItemTile extends StatelessWidget {
   final int index;
   final String name;
   final LabelStatus status;
+  final _Stage stage;
   final bool conflict;
   final bool current;
   final DataInfo? thumbnail;
@@ -473,6 +472,7 @@ class _ItemTile extends StatelessWidget {
     required this.index,
     required this.name,
     required this.status,
+    required this.stage,
     this.conflict = false,
     required this.current,
     required this.thumbnail,
@@ -494,18 +494,15 @@ class _ItemTile extends StatelessWidget {
         child: Material(
           clipBehavior: Clip.antiAlias,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(8),
-            side: BorderSide(color: current ? scheme.primary : _statusColor(context, status), width: current ? 3 : 2),
+            borderRadius: BorderRadius.circular(AppTheme.radiusXs),
+            side: BorderSide(color: current ? scheme.primary : scheme.outlineVariant, width: current ? 3 : 1),
           ),
           child: InkWell(
             onTap: onTap,
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if (thumbnail != null)
-                  ItemThumbnail(info: thumbnail!, loader: loader, label: label, classes: classes)
-                else
-                  const Icon(Icons.description_outlined),
+                if (thumbnail != null) ItemThumbnail(info: thumbnail!, loader: loader, label: label, classes: classes) else const Icon(LucideIcons.fileText),
                 Positioned(
                   left: 0,
                   bottom: 0,
@@ -518,6 +515,17 @@ class _ItemTile extends StatelessWidget {
                     child: Text('${index + 1}', style: theme.textTheme.labelSmall),
                   ),
                 ),
+                Positioned(
+                  left: 4,
+                  top: 4,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(color: scheme.surface, shape: BoxShape.circle),
+                    child: Padding(
+                      padding: const EdgeInsets.all(1.5),
+                      child: StageDot(stage: stage.stage, changed: stage.changed, warning: status == LabelStatus.warning, size: 14),
+                    ),
+                  ),
+                ),
                 if (conflict)
                   Positioned(
                     right: 4,
@@ -525,7 +533,7 @@ class _ItemTile extends StatelessWidget {
                     child: CircleAvatar(
                       radius: 10,
                       backgroundColor: scheme.errorContainer,
-                      child: Icon(Icons.call_split_rounded, size: 14, color: scheme.onErrorContainer),
+                      child: Icon(LucideIcons.split, size: 14, color: scheme.onErrorContainer),
                     ),
                   ),
               ],
@@ -626,7 +634,7 @@ class _ItemThumbnailState extends State<ItemThumbnail> {
     }
     return ColoredBox(
       color: scheme.surfaceContainerHighest,
-      child: Icon(_failed ? Icons.broken_image_outlined : Icons.image_outlined, size: 20, color: scheme.onSurfaceVariant),
+      child: Icon(_failed ? LucideIcons.imageOff : LucideIcons.image, size: 20, color: scheme.onSurfaceVariant),
     );
   }
 }

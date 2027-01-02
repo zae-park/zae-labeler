@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -102,7 +103,11 @@ class _SegmentationGridState extends State<SegmentationGrid> {
         return SizedBox.fromSize(
           size: size,
           child: MouseRegion(
-            cursor: tool == SegTool.brush ? SystemMouseCursors.precise : SystemMouseCursors.click,
+            cursor: tool == SegTool.brush
+                ? SystemMouseCursors.precise
+                : tool == SegTool.smart && vm.smartBusy
+                ? SystemMouseCursors.progress
+                : SystemMouseCursors.click,
             onHover: (e) {
               if (tool == SegTool.edge) {
                 final (x, y) = cellAt(e.localPosition);
@@ -148,8 +153,11 @@ class _SegmentationGridState extends State<SegmentationGrid> {
                   case SegTool.brush:
                     vm.beginStroke();
                     paintAt(e.localPosition);
-                  case SegTool.fill || SegTool.edge when e.kind == PointerDeviceKind.touch:
+                  case SegTool.fill || SegTool.edge || SegTool.smart when e.kind == PointerDeviceKind.touch:
                     _pendingTap = (x, y);
+                  case SegTool.smart:
+                    final k = HardwareKeyboard.instance;
+                    vm.smartAt(x, y, exclude: k.isShiftPressed || k.isAltPressed ? true : null);
                   case SegTool.fill:
                     vm.fillAt(x, y);
                   case SegTool.edge:
@@ -177,6 +185,7 @@ class _SegmentationGridState extends State<SegmentationGrid> {
                   showLines: n <= 64,
                   brush: _hover == null || tool != SegTool.brush ? null : (_hover!, vm.brushSize * cell.width / 2, vm.isErasing),
                   edge: tool == SegTool.edge ? (vm.edgeAnchors, vm.edgePath, vm.edgePreview) : null,
+                  smartPoints: tool == SegTool.smart ? vm.smartPoints : const [],
                   edgeColor: scheme.primary,
                 ),
               ),
@@ -198,7 +207,14 @@ class _SegmentationGridState extends State<SegmentationGrid> {
       final tap = _pendingTap;
       _pendingTap = null;
       if (tap != null && !cancelled) {
-        vm.tool == SegTool.fill ? vm.fillAt(tap.$1, tap.$2) : vm.edgeClick(tap.$1, tap.$2);
+        switch (vm.tool) {
+          case SegTool.fill:
+            vm.fillAt(tap.$1, tap.$2);
+          case SegTool.smart:
+            vm.smartAt(tap.$1, tap.$2);
+          default:
+            vm.edgeClick(tap.$1, tap.$2);
+        }
         return;
       }
     }
@@ -226,7 +242,11 @@ class _GridPainter extends CustomPainter {
   final (List<(int, int)>, List<(int, int)>, List<(int, int)>)? edge;
   final Color edgeColor;
 
+  /// AI 선택에서 누른 점(포함: 초록 +, 제외: 빨강 −)
+  final List<SmartPoint> smartPoints;
+
   _GridPainter({
+    this.smartPoints = const [],
     required this.labelGrid,
     required this.pendingStroke,
     required this.pendingColor,
@@ -313,6 +333,19 @@ class _GridPainter extends CustomPainter {
       }
     }
 
+    for (final p in smartPoints) {
+      final o = Offset(p.x * size.width, p.y * size.height);
+      final color = p.include ? const Color(0xFF16A34A) : const Color(0xFFDC2626);
+      canvas.drawCircle(o, 8, Paint()..color = Colors.white);
+      canvas.drawCircle(o, 6.5, Paint()..color = color);
+      final mark = Paint()
+        ..color = Colors.white
+        ..strokeWidth = 2
+        ..strokeCap = StrokeCap.round;
+      canvas.drawLine(o.translate(-3.5, 0), o.translate(3.5, 0), mark);
+      if (p.include) canvas.drawLine(o.translate(0, -3.5), o.translate(0, 3.5), mark);
+    }
+
     if (brush case (final center, final radius, final erasing)) {
       final r = radius < 2 ? 2.0 : radius;
       canvas.drawCircle(
@@ -345,7 +378,8 @@ class _GridPainter extends CustomPainter {
       old.brush != brush ||
       old.edge?.$1.length != edge?.$1.length ||
       old.edge?.$2.length != edge?.$2.length ||
-      !identical(old.edge?.$3, edge?.$3);
+      !identical(old.edge?.$3, edge?.$3) ||
+      !listEquals(old.smartPoints, smartPoints);
 }
 
 /// 이미지를 [n]×[n]으로 줄여 칸별 색을 얻습니다. 실패하면 null.

@@ -228,6 +228,16 @@ service cloud.firestore {
         allow write: if roleIn(sharedDoc(pid).data) in ['owner', 'reviewer', 'editor'];
       }
 
+      // 검수에 낸 항목(작업자마다 자기 문서: items = 항목 id → 낼 때의 라벨 지문). 멤버는 읽고, 쓸 수 있는 멤버는 자기 것만 씀.
+      match /submissions/{uid} {
+        allow read: if roleIn(sharedDoc(pid).data) != null;
+        allow create, update: if request.auth != null && request.auth.uid == uid
+          && roleIn(sharedDoc(pid).data) in ['owner', 'reviewer', 'editor']
+          && request.resource.data.keys().hasOnly(['items', 'updated_at'])
+          && request.resource.data.items is map;
+        allow delete: if request.auth != null && request.auth.uid == uid;
+      }
+
       match /disputes/{id} {
         function validDispute() {
           let d = request.resource.data;

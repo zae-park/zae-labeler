@@ -251,6 +251,30 @@ describe('검수자·의견 불일치', () => {
   });
 });
 
+describe('검수 제출', () => {
+  const sub = (ctx, uid) => doc(ctx.firestore(), `shared_projects/sp1/submissions/${uid}`);
+  const body = (items) => ({ items, updated_at: serverTimestamp() });
+
+  test('편집자는 자기 제출 문서만 쓰고, 멤버는 모두 읽는다', async () => {
+    await seedShared();
+    const bob = asBob();
+    await assertSucceeds(setDoc(sub(bob, BOB), body({ d1: 'abc123def456' }), { merge: true }));
+    await assertSucceeds(setDoc(sub(bob, BOB), { items: { d1: deleteField() }, updated_at: serverTimestamp() }, { merge: true }));
+    await assertFails(setDoc(sub(bob, ALICE), body({ d1: 'x' })), '남의 제출 문서');
+    await assertFails(setDoc(sub(bob, BOB), { ...body({}), extra: 1 }), '정해진 필드만');
+    await assertSucceeds(getDocs(collection(asAlice().firestore(), 'shared_projects/sp1/submissions')));
+    await assertSucceeds(getDoc(sub(bob, BOB)));
+  });
+
+  test('보기 권한·멤버가 아닌 사람은 제출할 수 없고, 남은 읽지 못한다', async () => {
+    await seedShared({ bobRole: 'viewer' });
+    await assertFails(setDoc(sub(asBob(), BOB), body({ d1: 'x' })));
+    await assertSucceeds(getDoc(sub(asBob(), BOB)), '보기 권한도 읽기는 가능');
+    await assertFails(setDoc(sub(asCarol(), CAROL), body({ d1: 'x' })));
+    await assertFails(getDocs(collection(asCarol().firestore(), 'shared_projects/sp1/submissions')));
+  });
+});
+
 describe('초대', () => {
   test('소유자만 초대를 만들고, 코드를 아는 사람은 읽을 수 있다(목록은 만든 사람만)', async () => {
     await seedShared();

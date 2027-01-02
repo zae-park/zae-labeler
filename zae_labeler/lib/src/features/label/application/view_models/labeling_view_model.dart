@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import 'package:zae_labeler/src/core/logic/item_stage.dart';
 import 'package:zae_labeler/src/core/models/data/data_info.dart';
 import 'package:zae_labeler/src/core/models/data/unified_data.dart';
 import 'package:zae_labeler/src/core/models/label/label_model.dart';
@@ -29,6 +30,9 @@ enum SaveState { idle, saving, saved, failed }
 /// 라벨 변경 한 건(작업 이력용).
 typedef LabelChange = ({String itemId, String itemName, LabelStatus before, LabelStatus after});
 
+/// 방금 고른 라벨(화면에 잠깐 보여 주는 확인 표시용). [seq]는 같은 라벨을 연달아 골라도 다시 보이게 합니다.
+typedef LabelPick = ({int index, String text, int? classIndex, int seq});
+
 abstract class LabelingViewModel extends ChangeNotifier {
   final Project project;
   final LabelUseCases labelUseCases;
@@ -52,6 +56,15 @@ abstract class LabelingViewModel extends ChangeNotifier {
 
   /// 라벨을 고르면 다음 항목으로 넘어갈지. 모드별 VM이 [advanceIfEnabled]로 사용합니다.
   bool autoAdvance = false;
+
+  /// 자동으로 넘기기 전에 고른 것을 보여 주는 시간(앱에서는 짧게 둡니다. 테스트·기본은 바로).
+  Duration advanceDelay = Duration.zero;
+
+  /// 방금 고른 라벨. 화면이 그림 위에 잠깐 "○○ ✓"를 띄웁니다.
+  final ValueNotifier<LabelPick?> lastPick = ValueNotifier(null);
+  int _pickSeq = 0;
+  Timer? _advanceTimer;
+  Completer<void>? _advanceWait;
 
   LabelingViewModel({
     required this.project,
@@ -99,6 +112,22 @@ abstract class LabelingViewModel extends ChangeNotifier {
     notify();
   }
 
+  /// 밖에서(AI 초벌 등) 저장된 라벨이 바뀐 뒤: 라벨과 상태를 다시 읽고 현재 항목을 다시 그립니다.
+  Future<void> reloadLabels() async {
+    _labels
+      ..clear()
+      ..addAll(await labelUseCases.loadMap(project.id));
+    _statuses.clear();
+    _counts.clear();
+    for (final info in dataManager.dataInfos) {
+      final st = labelUseCases.statusOf(project, _labels[info.id]);
+      _statuses[info.id] = st;
+      _counts[st] = (_counts[st] ?? 0) + 1;
+    }
+    onProgress?.call(completeCount, warningCount, totalCount);
+    await refreshCurrentItem();
+  }
+
   /// 초기화 직후 모드별 추가 작업(예: 교차 쌍 생성).
   @protected
   Future<void> postInitialize() async {}
@@ -110,6 +139,8 @@ abstract class LabelingViewModel extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    _cancelAdvanceWait();
+    lastPick.dispose();
     dataManager.dispose();
     super.dispose();
   }
@@ -266,10 +297,38 @@ abstract class LabelingViewModel extends ChangeNotifier {
   }
 
   /// [autoAdvance]가 켜져 있으면 다음 항목으로 이동합니다.
+  ///
+  /// [picked]를 주면 고른 것을 [lastPick]으로 알리고, [advanceDelay]만큼 보여 준 뒤 넘어갑니다.
+  /// 그 사이 사용자가 다른 항목으로 옮겼다면 넘기지 않습니다.
   @protected
-  Future<void> advanceIfEnabled() async {
-    if (autoAdvance && hasNext) await moveNext();
+  Future<void> advanceIfEnabled({String? picked, int? classIndex}) async {
+    final from = currentIndex;
+    if (picked != null && !_disposed) lastPick.value = (index: from, text: picked, classIndex: classIndex, seq: ++_pickSeq);
+    if (!autoAdvance || !hasNext) return;
+    if (advanceDelay > Duration.zero) {
+      // 화면을 닫으면 취소되는 타이머로 기다립니다(연달아 고르면 앞의 대기는 끝냄)
+      _cancelAdvanceWait();
+      final wait = _advanceWait = Completer<void>();
+      _advanceTimer = Timer(advanceDelay, () {
+        if (!wait.isCompleted) wait.complete();
+      });
+      await wait.future;
+      if (_disposed || currentIndex != from || !identical(_advanceWait, wait)) return;
+      _advanceWait = null;
+    }
+    await moveNext();
   }
+
+  void _cancelAdvanceWait() {
+    _advanceTimer?.cancel();
+    _advanceTimer = null;
+    final w = _advanceWait;
+    _advanceWait = null;
+    if (w != null && !w.isCompleted) w.complete();
+  }
+
+  /// [index]번째 항목에 단 클래스의 순서(번호 줄 색칠용). 분류처럼 클래스 하나로 말할 수 있는 모드만 값이 있습니다.
+  int? classIndexAt(int index) => null;
 
   // ──────────────────────────────────────────────────────────────────────────
   // Progress (데이터 단위 기본 구현. 교차 분류는 쌍 단위로 override)
@@ -283,6 +342,18 @@ abstract class LabelingViewModel extends ChangeNotifier {
   /// AI가 초벌했고 사람이 아직 확인하지 않은 항목인지(검수 표시 기준). 앱에서는 provider가 채웁니다.
   bool Function(String itemId) isAiDraft = _never;
   static bool _never(String _) => false;
+
+  /// 지금 검수 기록(검수 표시, 승인 지문). 앱에서는 provider가 채웁니다.
+  ProjectReview Function() reviewOf = _noReview;
+  static ProjectReview _noReview() => ProjectReview.empty;
+
+  /// [index]번째 항목의 단계와 "승인 뒤 바뀜" 여부(필름 띠, 항목 목록, 라벨링 화면 알림에 씀)
+  ({ItemStage stage, bool changed}) stageAt(int index) {
+    final id = itemIdAt(index);
+    final review = reviewOf();
+    final changed = review.isChangedSinceApproval(id, savedLabelOf(id));
+    return (stage: itemStageOf(labeled: statusAt(index) != LabelStatus.incomplete, mark: review[id], changedSinceApproval: changed), changed: changed);
+  }
 
   /// 라벨이 있고 AI 초벌 확인을 기다리는 항목
   bool isAiDraftAt(int index) => statusAt(index) != LabelStatus.incomplete && isAiDraft(itemIdAt(index));
@@ -302,6 +373,14 @@ abstract class LabelingViewModel extends ChangeNotifier {
     for (var step = 1; step <= n; step++) {
       final i = (currentIndex + step) % n;
       if (statusAt(i) != LabelStatus.complete || isAiDraft(itemIdAt(i))) return i;
+    }
+    return null;
+  }
+
+  /// 처음부터 보아 첫 AI 초벌(확인 대기) 위치. 없으면 null.
+  int? firstAiDraftIndex() {
+    for (var i = 0; i < totalCount; i++) {
+      if (isAiDraftAt(i)) return i;
     }
     return null;
   }
@@ -352,6 +431,12 @@ abstract class LabelingViewModel extends ChangeNotifier {
 
   /// 현재 아이템의 렌더 소스(String URL | Uint8List | Map/List | null).
   Object? currentRenderable() => dataManager.currentRenderable();
+
+  /// 앞뒤 항목 중 이미 읽어 둔 그림의 렌더 소스(미리 풀어 두기용).
+  List<Object> neighborImageSources() => [
+    for (final i in [currentIndex + 1, currentIndex - 1])
+      if (dataManager.imageSourceAt(i) case final Object s) s,
+  ];
 
   /// 현재 아이템의 렌더 소스를 준비 중인지. 준비가 끝났는데도 소스가 없으면 뷰어가 자체 fallback으로 그립니다.
   bool get isRenderPending => _renderPending;

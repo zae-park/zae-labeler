@@ -91,7 +91,7 @@ class SiteLanguage {
 
 /// 한 언어의 문구.
 class SiteCopy {
-  final String title, description, tagline, subline, cta, featuresLabel, languagesLabel, openSource;
+  final String title, description, tagline, subline, cta, featuresLabel, languagesLabel, openSource, loading;
   final List<String> badges, facts, features;
   SiteCopy({
     required this.title,
@@ -102,6 +102,7 @@ class SiteCopy {
     required this.featuresLabel,
     required this.languagesLabel,
     required this.openSource,
+    required this.loading,
     required this.badges,
     required this.facts,
     required this.features,
@@ -148,6 +149,7 @@ Map<String, SiteCopy> loadCopy(Directory root) {
       featuresLabel: s['featuresLabel'] as String,
       languagesLabel: s['languagesLabel'] as String,
       openSource: s['openSource'] as String,
+      loading: s['loading'] as String,
       badges: (s['badges'] as List).cast<String>(),
       facts: (s['facts'] as List).cast<String>(),
       features: [for (final k in featureKeys) a(k)],
@@ -195,7 +197,7 @@ String pageLinks(String code, List<ContentPage> pages) => [
     p.langs.containsKey(code)
         ? '<a href="${p.path(code)}">${esc(p.nav(code))}</a>'
         : '<a href="${p.path('en')}" hreflang="en" lang="en">${esc(p.nav('en'))}</a>',
-].join(' · ');
+].join(' | ');
 
 String _jsonLd(SiteLanguage lang, SiteCopy c) => const JsonEncoder.withIndent('  ').convert({
   '@context': 'https://schema.org',
@@ -209,7 +211,7 @@ String _jsonLd(SiteLanguage lang, SiteCopy c) => const JsonEncoder.withIndent(' 
     'name': 'ZAE Labeler',
     'url': siteUrl,
     'applicationCategory': 'DeveloperApplication',
-    'operatingSystem': 'Web, Windows, Linux',
+    'operatingSystem': 'Web, Windows, macOS, Linux',
     'isAccessibleForFree': true,
     'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
     'inLanguage': [for (final l in siteLanguages) l.hreflang],
@@ -230,19 +232,19 @@ const _css = '''
     .sub { color: #5F5C66; margin: 0 0 18px; }
     .badges, .feats, .langs { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
     .badges li { background: #EEEBFF; color: #3E36B8; border-radius: 999px; padding: 4px 12px; font-size: 14px; font-weight: 600; }
-    .cta { display: inline-block; margin: 8px 0 26px; background: #4F46E5; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 28px; border-radius: 14px; box-shadow: 0 6px 18px rgba(79, 70, 229, .3); }
+    .cta { display: inline-block; margin: 8px 0 26px; background: #6D5DF6; color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 14px 28px; border-radius: 14px; box-shadow: 0 6px 18px rgba(79, 70, 229, .3); }
     .cta:hover { background: #4338CA; }
     .feats li { background: #fff; border: 1px solid #E4E2EA; border-radius: 999px; padding: 5px 12px; font-size: 14px; }
     section.facts { margin: 26px 0; color: #34313A; }
     section.facts p { margin: 0 0 12px; }
     .langs { margin-top: 28px; }
-    .langs a, .langs span { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 14px; color: #4F46E5; text-decoration: none; border: 1px solid #E4E2EA; background: #fff; }
-    .langs span { color: #1C1B1F; font-weight: 700; border-color: #4F46E5; }
+    .langs a, .langs span { display: inline-block; padding: 4px 10px; border-radius: 8px; font-size: 14px; color: #6D5DF6; text-decoration: none; border: 1px solid #E4E2EA; background: #fff; }
+    .langs span { color: #1C1B1F; font-weight: 700; border-color: #6D5DF6; }
     .langs small { color: #79767F; font-size: 11px; font-weight: 600; }
     footer { margin-top: 26px; text-align: center; font-size: 13px; color: #79767F; }
-    footer a { color: #4F46E5; }
+    footer a { color: #6D5DF6; }
     .top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14px; }
-    .top a { color: #4F46E5; text-decoration: none; }
+    .top a { color: #6D5DF6; text-decoration: none; }
     .top .home { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; color: inherit; margin-right: auto; }
     .top .home img { width: 32px; height: 32px; border-radius: 8px; }
     article h1 { font-size: 30px; line-height: 1.25; margin: 28px 0 8px; }
@@ -261,11 +263,11 @@ const _css = '''
     article ol li { margin: 0 0 8px; }
     .cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 8px 0 20px; }
     .cards a { display: block; height: 100%; box-sizing: border-box; background: #fff; border: 1px solid #E4E2EA; border-radius: 14px; padding: 14px 16px; color: inherit; text-decoration: none; }
-    .cards a:hover { border-color: #4F46E5; }
-    .cards strong { display: block; color: #4F46E5; margin-bottom: 4px; }
+    .cards a:hover { border-color: #6D5DF6; }
+    .cards strong { display: block; color: #6D5DF6; margin-bottom: 4px; }
     .cards span { font-size: 14px; color: #5F5C66; }
     .related { font-size: 14px; margin-top: 24px; }
-    .related a { color: #4F46E5; }
+    .related a { color: #6D5DF6; }
     .top a[aria-current] { font-weight: 700; text-decoration: underline; }
     article .center { text-align: center; margin-top: 28px; }
     @media (prefers-color-scheme: dark) {
@@ -305,7 +307,7 @@ String _head({
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="$url">
 $alternates
-  <meta name="theme-color" content="#4F46E5">
+  <meta name="theme-color" content="#6D5DF6">
   <meta property="og:type" content="$ogType">
   <meta property="og:site_name" content="ZAE Labeler">
   <meta property="og:url" content="$url">
@@ -327,7 +329,7 @@ ${gaSnippet(gaTrackingId)}</head>
 ''';
 
 String _footer(SiteCopy c, [String links = '']) =>
-    '<footer>${links.isEmpty ? '' : '$links · '}${esc(c.openSource)} · <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>';
+    '<footer>${links.isEmpty ? '' : '$links | '}${esc(c.openSource)} | <a href="https://github.com/zae-park/zae-labeler">GitHub</a></footer>';
 
 /// 한 언어 소개 페이지 HTML.
 String renderPage(SiteLanguage lang, SiteCopy c, [List<ContentPage> pages = const []]) {
@@ -477,7 +479,7 @@ String _pageBody(ContentPage p, Map<String, dynamic> c, String code, List<Conten
       for (final o in siblings)
         o.langs.containsKey(code) ? '<a href="${o.path(code)}">${esc(o.nav(code))}</a>' : '<a href="${o.path('en')}" hreflang="en">${esc(o.nav('en'))}</a>',
     ];
-    b.writeln('      <p class="related">${links.join(' · ')}</p>');
+    b.writeln('      <p class="related">${links.join(' | ')}</p>');
   }
   return b.toString();
 }
@@ -617,7 +619,7 @@ String renderLlmsFull(SiteCopy en, List<ContentPage> pages, {String? version}) {
       ..writeln(f)
       ..writeln();
   }
-  b.writeln('App: $siteUrl · Source code (MIT): https://github.com/zae-park/zae-labeler${version == null ? '' : ' · Latest version: $version'}');
+  b.writeln('App: $siteUrl | Source code (MIT): https://github.com/zae-park/zae-labeler${version == null ? '' : ' | Latest version: $version'}');
   for (final p in pages) {
     final c = p.copy('en');
     b
@@ -745,7 +747,60 @@ String renderHowTo(List<ContentPage> pages) {
   return '${const JsonEncoder.withIndent(null).convert({'version': 1, 'docs': docs})}\n';
 }
 
+/// 첫 화면(web/index.html)의 로딩 소개를 사용자 언어로 바꾸는 스크립트(표시 사이 자리에 들어감).
+/// 언어는 앱과 같은 순서: 저장된 언어 → 주소의 ?lang= → 브라우저 언어 → 영어(그대로 둠).
+const introStart = '<!-- intro-i18n: dart run tool/gen_site.dart --intro 로 만듭니다 -->';
+const introEnd = '<!-- /intro-i18n -->';
+
+String introI18nScript(Map<String, SiteCopy> copy) {
+  final dict = {
+    for (final l in siteLanguages)
+      if (l.code != 'en')
+        l.code: {'h': l.hreflang, 't': copy[l.code]!.tagline, 's': copy[l.code]!.subline, 'l': copy[l.code]!.loading, 'f': copy[l.code]!.features},
+  };
+  final codes = [for (final l in siteLanguages) l.code];
+  return '$introStart\n${_introJs.replaceAll('__T__', jsonEncode(dict)).replaceAll('__OK__', jsonEncode(codes))}  $introEnd';
+}
+
+const _introJs = r'''  <script>
+    (function () {
+      var T = __T__;
+      var ok = __OK__;
+      function pick() {
+        try { var s = localStorage.getItem('flutter.user_locale'); if (s) { s = s.replace(/"/g, ''); if (ok.indexOf(s) >= 0) return s; } } catch (e) {}
+        var q = /[?&]lang=([a-zA-Z]+)/.exec(location.search); if (q && ok.indexOf(q[1].toLowerCase()) >= 0) return q[1].toLowerCase();
+        var ls = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        var c = String(ls[0]).toLowerCase().split('-')[0]; return ok.indexOf(c) >= 0 ? c : 'en';
+      }
+      var t = T[pick()]; if (!t) return;
+      var root = document.getElementById('intro'); if (!root) return;
+      document.documentElement.lang = t.h;
+      root.querySelector('.tag').textContent = t.t;
+      root.querySelector('.sub').textContent = t.s;
+      root.querySelector('.loading').lastChild.textContent = t.l;
+      var li = root.querySelectorAll('ul[aria-label="Features"] li');
+      for (var i = 0; i < li.length && i < t.f.length; i++) li[i].textContent = t.f[i];
+      var fx = root.querySelector('.facts'); if (fx) fx.hidden = true;
+      var en = root.querySelector('.langs span'), cur = root.querySelector('.langs a[hreflang="' + t.h + '"]');
+      if (en && cur) { en.removeAttribute('aria-current'); en.style.fontWeight = '400'; en.style.borderColor = '#E4E2EA'; cur.setAttribute('aria-current', 'page'); cur.style.fontWeight = '700'; cur.style.borderColor = '#6D5DF6'; }
+    })();
+  </script>
+''';
+
+/// web/index.html의 표시 사이를 [introI18nScript]로 바꿉니다.
+String withIntroScript(String html, Map<String, SiteCopy> copy) {
+  final a = html.indexOf(introStart), b = html.indexOf(introEnd);
+  if (a < 0 || b < a) throw StateError('web/index.html에 intro-i18n 표시가 없습니다');
+  return html.replaceRange(a, b + introEnd.length, introI18nScript(copy));
+}
+
 void main(List<String> args) {
+  if (args.contains('--intro')) {
+    final f = File('web/index.html');
+    f.writeAsStringSync(withIntroScript(f.readAsStringSync(), loadCopy(Directory.current)));
+    stdout.writeln('web/index.html 로딩 소개 번역을 새로 썼습니다');
+    return;
+  }
   gaTrackingId = (Platform.environment['GA_TRACKING_ID'] ?? '').trim();
   final root = Directory.current;
   final out = Directory(args.isNotEmpty ? args.first : 'build/web');

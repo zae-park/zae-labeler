@@ -11,6 +11,9 @@ import '../../application/view_models/segmentation_labeling_view_model.dart';
 import 'quick_menu.dart' show showNearPoint;
 import 'segmentation_grid.dart' show segmentationColorFor;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 Future<void> showSegQuickMenu(BuildContext context, SegmentationLabelingViewModel vm, Offset globalPosition) =>
     showNearPoint<void>(context, globalPosition, _SegQuickMenu(vm: vm));
 
@@ -30,7 +33,7 @@ class _SegQuickMenu extends StatelessWidget {
       key: const Key('seg-quick-menu'),
       elevation: 8,
       color: theme.colorScheme.surfaceContainer,
-      borderRadius: BorderRadius.circular(16),
+      borderRadius: BorderRadius.circular(AppTheme.radiusLg),
       clipBehavior: Clip.antiAlias,
       child: ListenableBuilder(
         listenable: vm,
@@ -40,14 +43,17 @@ class _SegQuickMenu extends StatelessWidget {
             return Expanded(
               child: InkWell(
                 key: ValueKey('quick-tool-${t.name}'),
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(AppTheme.radiusMd),
                 onTap: () {
                   vm.setTool(t);
                   close();
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(vertical: 10),
-                  decoration: BoxDecoration(color: selected ? theme.colorScheme.secondaryContainer : null, borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(
+                    color: selected ? theme.colorScheme.secondaryContainer : null,
+                    borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+                  ),
                   child: Column(
                     children: [
                       Icon(icon, size: 22, color: selected ? theme.colorScheme.onSecondaryContainer : null),
@@ -68,9 +74,10 @@ class _SegQuickMenu extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    toolButton(SegTool.brush, Icons.brush_outlined, l.segmentation_toolBrush),
-                    toolButton(SegTool.fill, Icons.format_color_fill_rounded, l.segmentation_toolFill),
-                    toolButton(SegTool.edge, Icons.gesture_rounded, l.segmentation_toolEdge),
+                    toolButton(SegTool.brush, LucideIcons.brush, l.segmentation_toolBrush),
+                    toolButton(SegTool.fill, LucideIcons.paintBucket, l.segmentation_toolFill),
+                    toolButton(SegTool.edge, LucideIcons.spline, l.segmentation_toolEdge),
+                    if (vm.smartAvailable) toolButton(SegTool.smart, LucideIcons.sparkles, l.segmentation_toolSmart),
                   ],
                 ),
                 const Divider(height: 20),
@@ -93,7 +100,7 @@ class _SegQuickMenu extends StatelessWidget {
                     FilterChip(
                       key: const Key('quick-eraser'),
                       visualDensity: VisualDensity.compact,
-                      avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+                      avatar: const Icon(LucideIcons.wandSparkles, size: 18),
                       label: Text(l.segmentation_eraser),
                       selected: vm.isErasing,
                       onSelected: (v) {
@@ -105,7 +112,7 @@ class _SegQuickMenu extends StatelessWidget {
                 ),
                 if (vm.tool == SegTool.brush) ...[
                   const SizedBox(height: 8),
-                  Text('${l.segmentation_brushSize} · ${vm.brushSize}', style: theme.textTheme.labelMedium),
+                  Text('${l.segmentation_brushSize}, ${vm.brushSize}', style: theme.textTheme.labelMedium),
                   Slider(
                     key: const Key('quick-brush'),
                     value: vm.brushSize.toDouble(),
@@ -117,13 +124,13 @@ class _SegQuickMenu extends StatelessWidget {
                 ],
                 if (vm.tool == SegTool.fill && vm.gridImage != null && vm.fillByColor) ...[
                   const SizedBox(height: 8),
-                  Text('${l.segmentation_tolerance} · ${(vm.tolerance * 100).round()}%', style: theme.textTheme.labelMedium),
+                  Text('${l.segmentation_tolerance}, ${(vm.tolerance * 100).round()}%', style: theme.textTheme.labelMedium),
                   Slider(value: vm.tolerance, min: 0, max: 0.6, onChanged: vm.setTolerance),
                 ],
                 Row(
                   children: [
-                    IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-                    IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+                    IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+                    IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
                     const Spacer(),
                     TextButton(onPressed: close, child: Text(l.common_close)),
                   ],

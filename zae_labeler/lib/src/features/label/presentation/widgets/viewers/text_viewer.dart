@@ -1,5 +1,6 @@
 // lib/src/features/label/presentation/widgets/viewers/text_viewer.dart
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 /// 텍스트 파일 보기(.txt, .md): 읽기 좋은 폭으로 스크롤, 글자를 고를 수 있음.
 class TextDataViewer extends StatelessWidget {
@@ -29,7 +30,7 @@ class TextPage extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: scheme.surfaceContainerLowest,
-              borderRadius: BorderRadius.circular(14),
+              borderRadius: BorderRadius.circular(AppTheme.radiusMd),
               border: Border.all(color: scheme.outlineVariant),
             ),
             child: Padding(

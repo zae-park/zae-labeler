@@ -60,11 +60,11 @@ void main() {
       await tester.pumpWidget(app(c, const DriveBackupSheet(project: project)));
       await tester.tap(find.byKey(const Key('drive-backup-connect')));
       await settle(tester);
-      expect(find.text('This device 3 · Drive 0 · total 3'), findsOneWidget);
+      expect(find.text('This device 3, Drive 0, total 3'), findsOneWidget);
       expect(find.text('me@example.com'), findsOneWidget);
       await tester.tap(find.byKey(const Key('drive-backup-upload')));
       await settle(tester);
-      expect(find.text('This device 3 · Drive 2 · total 3'), findsOneWidget);
+      expect(find.text('This device 3, Drive 2, total 3'), findsOneWidget);
       expect(find.byKey(const Key('drive-backup-synced')), findsOneWidget);
       await tester.pump(const Duration(seconds: 4));
       await tester.pumpWidget(const SizedBox());
@@ -74,7 +74,7 @@ void main() {
       await tester.pumpWidget(app(c, const DriveBackupSheet(project: project)));
       await tester.tap(find.byKey(const Key('drive-backup-connect')));
       await settle(tester);
-      expect(find.text('This device 1 · Drive 2 · total 3'), findsOneWidget);
+      expect(find.text('This device 1, Drive 2, total 3'), findsOneWidget);
       expect(find.byKey(const Key('drive-backup-upload')), findsNothing);
       await tester.tap(find.byKey(const Key('drive-backup-download')));
       await settle(tester);

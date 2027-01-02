@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 import 'classification_label_selector.dart';
 import 'quick_menu.dart' show ChipStrip;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 클래스(또는 키포인트 이름) 고르기.
 /// 넓은 패널: 색 점·이름·단축키가 있는 세로 버튼 목록. 좁은 화면: 작은 색 점 칩 한 줄.
 class ClassPickList extends StatelessWidget {
@@ -28,7 +31,7 @@ class ClassPickList extends StatelessWidget {
     return Container(
       key: const Key('class-pick-caption'),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(color: theme.colorScheme.secondaryContainer, borderRadius: BorderRadius.circular(AppTheme.radiusXs)),
       child: Text(
         text,
         style: theme.textTheme.labelMedium?.copyWith(color: theme.colorScheme.onSecondaryContainer, fontWeight: FontWeight.w700),
@@ -97,7 +100,7 @@ class ColorDot extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-      child: done ? Icon(Icons.check_rounded, size: size * 0.8, color: Colors.white) : null,
+      child: done ? Icon(LucideIcons.check, size: size * 0.8, color: Colors.white) : null,
     ),
   );
 }
@@ -114,7 +117,10 @@ class PanelToolbar extends StatelessWidget {
     final light = Theme.of(context).brightness == Brightness.light;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-      decoration: BoxDecoration(color: light ? scheme.surfaceContainer : scheme.surfaceContainerHighest, borderRadius: BorderRadius.circular(12)),
+      decoration: BoxDecoration(
+        color: light ? scheme.surfaceContainer : scheme.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+      ),
       child: Row(
         children: [
           ...tools,
@@ -184,7 +190,7 @@ class PanelSectionTitle extends StatelessWidget {
             const SizedBox(width: 6),
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 1),
-              decoration: BoxDecoration(color: scheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(999)),
+              decoration: BoxDecoration(color: scheme.surfaceContainerHigh, borderRadius: BorderRadius.circular(AppTheme.radiusPill)),
               child: Text('$count', style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w700)),
             ),
           ],
@@ -211,7 +217,7 @@ class PanelCard extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Container(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
         border: Border.all(color: scheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
@@ -236,12 +242,12 @@ class PanelHint extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 9, 12, 10),
       decoration: BoxDecoration(
         color: theme.brightness == Brightness.light ? scheme.surfaceContainerLow : scheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.lightbulb_outline_rounded, size: 16, color: scheme.onSurfaceVariant),
+          Icon(LucideIcons.lightbulb, size: 16, color: scheme.onSurfaceVariant),
           const SizedBox(width: 8),
           Expanded(
             child: Column(
@@ -307,7 +313,7 @@ class ObjectRow extends StatelessWidget {
                 IconButton(
                   tooltip: deleteTooltip,
                   visualDensity: VisualDensity.compact,
-                  icon: Icon(Icons.close_rounded, size: 18, color: scheme.onSurfaceVariant),
+                  icon: Icon(LucideIcons.x, size: 18, color: scheme.onSurfaceVariant),
                   onPressed: onDelete,
                 ),
             ],

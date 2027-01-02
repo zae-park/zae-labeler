@@ -27,7 +27,7 @@ class WebDataLoader implements DataLoader {
   @override
   Future<UnifiedData> fromDataInfo(DataInfo info) async {
     final bytes = await _contentOf(info);
-    return bytes == null ? emptyUnifiedData(info) : decodeUnifiedData(info, bytes);
+    return bytes == null ? emptyUnifiedData(info) : await decodeUnifiedDataAsync(info, bytes);
   }
 
   Future<Uint8List?> _contentOf(DataInfo info) async {

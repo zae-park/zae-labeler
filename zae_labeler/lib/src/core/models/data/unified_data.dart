@@ -2,6 +2,9 @@ import 'dart:collection';
 
 import 'file_type.dart';
 import 'data_info.dart';
+import 'series_report.dart';
+
+export 'series_report.dart';
 
 class UnifiedData {
   final DataInfo dataInfo;
@@ -14,7 +17,10 @@ class UnifiedData {
   /// 텍스트 파일 내용(.txt, .md)
   final String? textData;
 
-  const UnifiedData._({required this.dataInfo, required this.fileType, this.seriesData, this.objectData, this.imageBase64, this.textData});
+  /// CSV를 시계열로 읽을 때의 형식 보고(열 고르기·건너뛴 칸). 저장하지 않고 읽을 때마다 만듭니다.
+  final SeriesReport? seriesReport;
+
+  const UnifiedData._({required this.dataInfo, required this.fileType, this.seriesData, this.objectData, this.imageBase64, this.textData, this.seriesReport});
 
   /// 타입별 편의 팩토리
   factory UnifiedData.fromSeries({required DataInfo info, required List<double> values}) {
@@ -42,6 +48,7 @@ class UnifiedData {
     Map<String, dynamic>? objectData,
     String? imageBase64,
     String? textData,
+    SeriesReport? seriesReport,
   }) {
     _validatePayload(fileType, seriesData, objectData, imageBase64, textData);
     return UnifiedData._(
@@ -51,6 +58,7 @@ class UnifiedData {
       objectData: objectData == null ? null : UnmodifiableMapView(objectData),
       imageBase64: imageBase64,
       textData: textData,
+      seriesReport: seriesReport,
     );
   }
 
@@ -107,6 +115,7 @@ class UnifiedData {
       },
       imageBase64: nextImage,
       textData: nextText,
+      seriesReport: seriesData == null ? seriesReport : null,
     );
   }
 

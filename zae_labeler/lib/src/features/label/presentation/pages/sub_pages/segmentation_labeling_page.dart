@@ -4,7 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:zae_labeler/l10n/app_localizations.dart';
+
+import '../../../../autolabel/autolabel.dart' show smartSegmenterFor, smartSegmentModelState, smartSegmentModelName, smartSegmentOnGpu, LocalModelStatus;
 
 import '../../../application/view_models/segmentation_labeling_view_model.dart';
 import '../../widgets/seg_quick_menu.dart';
@@ -15,7 +18,14 @@ import '../../widgets/zoom_pan_canvas.dart';
 import '../../widgets/panel_kit.dart';
 import 'base_labeling_page.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingViewModel> {
+  /// 그리기 좌표가 원본 크기 기준이라 그림을 줄이지 않습니다.
+  @override
+  ImageProvider? viewerProviderFor(Object source) => rawImageProvider(source);
+
   const SegmentationLabelingPage({super.key, required super.viewModel});
 
   /// 드래그가 그리기이므로 확대/이동은 끕니다.
@@ -30,7 +40,13 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     if (vm.isRenderPending) return const Center(child: CircularProgressIndicator());
     final image = imageProviderFor(vm.currentRenderable(), vm.currentData);
     void menu(Offset at) => showSegQuickMenu(context, vm, at);
-    final grid = SegmentationGrid(viewModel: vm, image: image, onQuickMenu: menu);
+    // AI 선택: 이 기기에서 SAM을 쓸 수 있으면(웹) 도구를 켭니다.
+    final grid = Consumer(
+      builder: (context, ref, _) {
+        vm.setSmartSegmenter(smartSegmenterFor(ref, image, '${vm.project.id}/${vm.currentIndex}'));
+        return SegmentationGrid(viewModel: vm, image: image, onQuickMenu: menu);
+      },
+    );
     final content = image != null
         ? ImageAlignedOverlay(key: ValueKey('seg-${vm.currentIndex}'), image: image, overlay: grid)
         : Center(
@@ -69,7 +85,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         Align(
           alignment: Alignment.centerLeft,
           child: FilterChip(
-            avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+            avatar: const Icon(LucideIcons.wandSparkles, size: 18),
             label: Text(l.segmentation_eraser),
             selected: vm.isErasing,
             onSelected: vm.setErasing,
@@ -80,17 +96,17 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
 
     final tools = PanelToolbar(
       tools: [
-        IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-        IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+        IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+        IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
       ],
-      trailing: DangerTextButton(icon: Icons.layers_clear_outlined, label: l.segmentation_clear, onPressed: () => _confirmClear(context, vm)),
+      trailing: DangerTextButton(icon: LucideIcons.eraser, label: l.segmentation_clear, onPressed: () => _confirmClear(context, vm)),
     );
 
     Widget slider(String label, String value, Widget slider) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text('$label · $value', style: theme.textTheme.labelMedium),
+        Text('$label, $value', style: theme.textTheme.labelMedium),
         slider,
       ],
     );
@@ -134,6 +150,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
         ButtonSegment(value: SegTool.brush, tooltip: l.segmentation_toolBrush, label: oneLine(l.segmentation_toolBrush)),
         ButtonSegment(value: SegTool.fill, tooltip: l.segmentation_toolFill, label: oneLine(l.segmentation_toolFill)),
         ButtonSegment(value: SegTool.edge, tooltip: l.segmentation_toolEdge, label: oneLine(l.segmentation_toolEdge)),
+        if (vm.smartAvailable) ButtonSegment(value: SegTool.smart, tooltip: l.segmentation_toolSmart, label: oneLine(l.segmentation_toolSmart)),
       ],
       selected: {vm.tool},
       onSelectionChanged: (s) => vm.setTool(s.first),
@@ -167,6 +184,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
             ),
         ],
       ),
+      SegTool.smart => _SmartOptions(vm: vm, hintStyle: hintStyle),
       SegTool.edge => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
@@ -179,7 +197,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
               children: [
                 FilledButton.tonalIcon(
                   key: const Key('seg-edge-close'),
-                  icon: const Icon(Icons.check_rounded, size: 18),
+                  icon: const Icon(LucideIcons.check, size: 18),
                   label: Text(l.segmentation_edgeClose),
                   onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
                 ),
@@ -260,7 +278,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           ],
           FilterChip(
             visualDensity: VisualDensity.compact,
-            avatar: const Icon(Icons.auto_fix_normal_rounded, size: 18),
+            avatar: const Icon(LucideIcons.wandSparkles, size: 18),
             label: Text(l.segmentation_eraser),
             selected: vm.isErasing,
             onSelected: vm.setErasing,
@@ -273,9 +291,10 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       showSelectedIcon: false,
       style: const ButtonStyle(visualDensity: VisualDensity.compact),
       segments: [
-        ButtonSegment(value: SegTool.brush, icon: const Icon(Icons.brush_outlined, size: 20), tooltip: l.segmentation_toolBrush),
-        ButtonSegment(value: SegTool.fill, icon: const Icon(Icons.format_color_fill_rounded, size: 20), tooltip: l.segmentation_toolFill),
-        ButtonSegment(value: SegTool.edge, icon: const Icon(Icons.gesture_rounded, size: 20), tooltip: l.segmentation_toolEdge),
+        ButtonSegment(value: SegTool.brush, icon: const Icon(LucideIcons.brush, size: 20), tooltip: l.segmentation_toolBrush),
+        ButtonSegment(value: SegTool.fill, icon: const Icon(LucideIcons.paintBucket, size: 20), tooltip: l.segmentation_toolFill),
+        ButtonSegment(value: SegTool.edge, icon: const Icon(LucideIcons.spline, size: 20), tooltip: l.segmentation_toolEdge),
+        if (vm.smartAvailable) ButtonSegment(value: SegTool.smart, icon: const Icon(LucideIcons.sparkles, size: 20), tooltip: l.segmentation_toolSmart),
       ],
       selected: {vm.tool},
       onSelectionChanged: (sel) => vm.setTool(sel.first),
@@ -290,12 +309,12 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
           children: [
             compactTools,
             const Spacer(),
-            IconButton(tooltip: l.segmentation_undo, icon: const Icon(Icons.undo_rounded), onPressed: vm.canUndo ? vm.undo : null),
-            IconButton(tooltip: l.segmentation_redo, icon: const Icon(Icons.redo_rounded), onPressed: vm.canRedo ? vm.redo : null),
+            IconButton(tooltip: l.segmentation_undo, icon: const Icon(LucideIcons.undo2), onPressed: vm.canUndo ? vm.undo : null),
+            IconButton(tooltip: l.segmentation_redo, icon: const Icon(LucideIcons.redo2), onPressed: vm.canRedo ? vm.redo : null),
             IconButton.filledTonal(
               key: const Key('seg-settings'),
               tooltip: l.segmentation_settings,
-              icon: const Icon(Icons.tune_rounded),
+              icon: const Icon(LucideIcons.slidersHorizontal),
               onPressed: () => _showSettingsSheet(context, vm),
             ),
           ],
@@ -306,7 +325,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
             children: [
               FilledButton.tonalIcon(
                 key: const Key('seg-edge-close'),
-                icon: const Icon(Icons.check_rounded, size: 18),
+                icon: const Icon(LucideIcons.check, size: 18),
                 label: Text(l.segmentation_edgeClose),
                 onPressed: vm.edgeAnchors.length >= 3 ? vm.closeEdge : null,
               ),
@@ -343,7 +362,7 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     final l = context.l10n;
     final ok = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (context) => AppDialog(
         content: Text(l.segmentation_clearConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l.common_cancel)),
@@ -381,6 +400,20 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       return true;
     }
     if (mod) return false;
+    if (vm.tool == SegTool.smart && vm.smartActive) {
+      if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
+        vm.finishSmart();
+        return true;
+      }
+      if (key == LogicalKeyboardKey.escape) {
+        vm.cancelSmart();
+        return true;
+      }
+      if (key == LogicalKeyboardKey.backspace) {
+        vm.smartUndoPoint();
+        return true;
+      }
+    }
     if (vm.tool == SegTool.edge && vm.isTracing) {
       if (key == LogicalKeyboardKey.enter || key == LogicalKeyboardKey.numpadEnter) {
         vm.closeEdge();
@@ -404,6 +437,10 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
       vm.setTool(SegTool.edge);
       return true;
     }
+    if (key == LogicalKeyboardKey.keyA && vm.smartAvailable) {
+      vm.setTool(SegTool.smart);
+      return true;
+    }
     if (key == LogicalKeyboardKey.keyE) {
       vm.setErasing(!vm.isErasing);
       return true;
@@ -425,6 +462,8 @@ class SegmentationLabelingPage extends BaseLabelingPage<SegmentationLabelingView
     (['Shift+${loc.key_wheel}'], loc.shortcut_brushWheel),
     ([loc.key_rightClick, loc.key_middleClick], loc.shortcut_quickMenu),
     (['B', 'G', 'L'], loc.shortcut_segTools),
+    (['A'], loc.segmentation_toolSmart),
+    (['Shift+${loc.key_click}'], loc.shortcut_smartSubtract),
     (['Enter', 'Esc'], loc.shortcut_edgeClose),
     (['E'], loc.shortcut_eraser),
     (['[', ']'], loc.shortcut_brush),
@@ -440,4 +479,95 @@ class _SettingsBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => page._settingsBody(context, vm);
+}
+
+/// AI 선택 도구 안내: 쓰는 모델, 처음이면 받는 진행, 찾는 중·실패.
+class _SmartOptions extends ConsumerWidget {
+  final SegmentationLabelingViewModel vm;
+  final TextStyle? hintStyle;
+  const _SmartOptions({required this.vm, required this.hintStyle});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l10n;
+    final st = smartSegmentModelState(ref);
+    final downloading = st.status == LocalModelStatus.downloading;
+    final gpu = smartSegmentOnGpu(ref);
+    final model = smartSegmentModelName(ref);
+    return Column(
+      key: const Key('seg-smart-options'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 점을 찍기 시작하면 안내문 대신 완료·취소가 그 자리에 보이게(작은 화면에서 버튼이 밀려나지 않게)
+        if (!vm.smartActive) ...[Text(l.segmentation_smartHint, style: hintStyle), const SizedBox(height: 8)],
+        SegmentedButton<bool>(
+          key: const Key('seg-smart-mode'),
+          showSelectedIcon: false,
+          style: const ButtonStyle(visualDensity: VisualDensity.compact),
+          segments: [
+            ButtonSegment(value: false, icon: const Icon(LucideIcons.circlePlus, size: 18), label: Text(l.segmentation_smartAdd)),
+            ButtonSegment(
+              value: true,
+              icon: const Icon(LucideIcons.circleMinus, size: 18),
+              label: Text(l.segmentation_smartSubtract),
+              tooltip: 'Shift+${l.key_click}',
+            ),
+          ],
+          selected: {vm.smartExclude},
+          onSelectionChanged: (v) => vm.setSmartExclude(v.first),
+        ),
+        if (vm.smartActive) ...[
+          const SizedBox(height: 8),
+          // 단축키는 안내문 대신 버튼 툴팁으로(Enter 완료 · Esc 취소 · Backspace 마지막 점 빼기)
+          Row(
+            children: [
+              Expanded(
+                child: Tooltip(
+                  message: 'Enter',
+                  child: FilledButton.tonalIcon(
+                    key: const Key('seg-smart-done'),
+                    onPressed: vm.smartBusy ? null : vm.finishSmart,
+                    icon: const Icon(LucideIcons.check, size: 18),
+                    label: Text(l.segmentation_smartDone),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Tooltip(
+                  message: 'Esc',
+                  child: OutlinedButton.icon(
+                    key: const Key('seg-smart-cancel'),
+                    onPressed: vm.smartBusy ? null : vm.cancelSmart,
+                    icon: const Icon(LucideIcons.x, size: 18),
+                    label: Text(l.segmentation_smartCancel),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Text(l.segmentation_smartPoints(vm.smartPoints.length), style: hintStyle),
+        ],
+        const SizedBox(height: 8),
+        Text(gpu ? l.segmentation_smartModelGpu(model) : l.segmentation_smartModel(model), style: hintStyle),
+        if (downloading) ...[
+          const SizedBox(height: 8),
+          Text(l.local_downloading(((st.progress ?? 0) * 100).round()), style: hintStyle),
+          const SizedBox(height: 4),
+          LinearProgressIndicator(value: st.progress),
+        ] else if (vm.smartBusy) ...[
+          const SizedBox(height: 8),
+          Text(l.segmentation_smartBusy, style: hintStyle),
+          const SizedBox(height: 4),
+          const LinearProgressIndicator(),
+        ],
+        if (vm.smartError case final e?) ...[
+          const SizedBox(height: 8),
+          Text(l.segmentation_smartFailed(e), style: hintStyle?.copyWith(color: Theme.of(context).colorScheme.error)),
+        ],
+      ],
+    );
+  }
 }

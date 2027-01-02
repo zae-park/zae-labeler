@@ -244,6 +244,8 @@ class AgentToolHandler {
     if (cls != null && (cls is! String || !p.classes.contains(cls))) throw AgentToolError('Unknown class "$cls". Classes: ${p.classes.join(', ')}.');
     final disputes = filter == 'disputed' ? _collab(p, stats) : null;
     if (filter == 'disputed' && disputes == null) throw const AgentToolError('Disputes exist only in shared (team) projects.');
+    final submitted = filter == 'submitted' ? _submissions(p, stats) : null;
+    if (filter == 'submitted' && submitted == null) throw const AgentToolError('Submissions exist only in shared (team) projects.');
     final items = stats.items
         .where(
           (i) => switch (filter) {
@@ -256,8 +258,9 @@ class AgentToolHandler {
             'ai_suggested' => i.mark?.status == ReviewStatus.aiSuggested,
             'corrected' => i.aiDraft?.edited ?? false,
             'disputed' => disputes!.openDisputes.contains(i.id),
+            'submitted' => submitted!.waiting.contains(i.id),
             _ => throw AgentToolError(
-              'Unknown filter "$filter". Use unlabeled, all, labeled_with_problems, not_reviewed, approved, needs_fix, ai_suggested, corrected or disputed.',
+              'Unknown filter "$filter". Use unlabeled, all, labeled_with_problems, not_reviewed, approved, needs_fix, ai_suggested, corrected, disputed or submitted.',
             ),
           },
         )
@@ -353,14 +356,14 @@ class AgentToolHandler {
       onLabelsChanged(p.id);
     }
     if (saved.isEmpty && failed.length == 1) throw AgentToolError(failed.single['error']!);
-    return {'saved': saved.length, if (failed.isNotEmpty) 'failed': failed, 'note': 'Saved labels are marked "AI suggestion" for a person to review.'};
+    return {'saved': saved.length, if (failed.isNotEmpty) 'failed': failed, 'note': 'Saved labels are marked "AI draft" for a person to review.'};
   }
 
   Future<Map<String, dynamic>> _projectStatus(Map<String, dynamic> args) async {
     final p = await _project(args);
     final stats = computeProjectStats(p, await labels.loadAll(p.id));
     final collab = _collab(p, stats);
-    return projectStatusJson(p, stats, collab: collab, activity: await _activityOf(p.id), now: now());
+    return projectStatusJson(p, stats, collab: collab, submissions: _submissionsOf(collab, stats), activity: await _activityOf(p.id), now: now());
   }
 
   Future<Map<String, dynamic>> _quality(Map<String, dynamic> args) async {
@@ -374,6 +377,14 @@ class AgentToolHandler {
     final days = _int(args['days'], 7).clamp(1, 31);
     final stats = computeProjectStats(p, await labels.loadAll(p.id));
     return recentActivityJson(p, await _activityOf(p.id), now: now(), days: days, collab: _collab(p, stats));
+  }
+
+  SubmissionStatus? _submissions(Project p, ProjectStats stats) => _submissionsOf(_collab(p, stats), stats);
+
+  static SubmissionStatus? _submissionsOf(CollabReview? collab, ProjectStats stats) {
+    if (collab == null) return null;
+    final byId = {for (final i in stats.items) i.id: i};
+    return SubmissionStatus.of(collab.submissions, {for (final i in stats.items) i.id: i.label}, (id) => byId[id]?.mark);
   }
 
   CollabReview? _collab(Project p, ProjectStats stats) => collab(p, {for (final i in stats.items) i.id: i.status == LabelStatus.complete});
@@ -411,6 +422,8 @@ class AgentToolHandler {
         ReviewStatus.needsFix => 'needs_fix',
         ReviewStatus.aiSuggested => 'ai_suggested',
       },
+    // 사람이 확인한 뒤 라벨이 바뀌어 다시 검수가 필요함(확인으로 치지 않음)
+    if (i.changedSinceApproval) 'review': 'changed_after_approval',
     if (i.mark case ReviewMark(status: ReviewStatus.needsFix, :final note) when note.isNotEmpty) 'reviewer_note': note,
     if (i.aiDraft case final d?) 'ai_draft': {'by': d.by, 'corrected_by_person': d.edited, 'confirmed': !d.pending && i.mark?.status == ReviewStatus.approved},
   };

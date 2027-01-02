@@ -22,6 +22,9 @@ import {
   weeklyTitle,
   weeklyBody,
   gaSummary,
+  weeklyFirebase,
+  weeklyDev,
+  readStats,
 } from './summary.mjs';
 
 const repo = process.env.GITHUB_REPOSITORY;
@@ -102,29 +105,70 @@ async function readGa() {
     const run = async (data) =>
       (await client.request({ url: `https://analyticsdata.googleapis.com/v1beta/properties/${property}:runReport`, method: 'POST', data })).data;
     const week = { startDate: '7daysAgo', endDate: 'yesterday' };
-    const [totals, prev, pages, sources] = await Promise.all([
-      run({ dateRanges: [week], metrics: [{ name: 'totalUsers' }, { name: 'screenPageViews' }] }),
-      run({ dateRanges: [{ startDate: '14daysAgo', endDate: '8daysAgo' }], metrics: [{ name: 'totalUsers' }] }),
+    // 4주 흐름: 날짜 범위 4개를 한 번에(행마다 dateRange 이름이 붙음)
+    const weeks = [3, 2, 1, 0].map((k) => ({ name: `w${k}`, startDate: `${7 * k + 7}daysAgo`, endDate: k === 0 ? 'yesterday' : `${7 * k + 1}daysAgo` }));
+    const [totals, trend, pages, sources, devices, countries] = await Promise.all([
+      run({
+        dateRanges: [week],
+        metrics: ['totalUsers', 'screenPageViews', 'newUsers', 'sessions', 'userEngagementDuration', 'engagementRate'].map((name) => ({ name })),
+      }),
+      run({ dateRanges: weeks, metrics: [{ name: 'totalUsers' }] }),
       run({ dateRanges: [week], dimensions: [{ name: 'pagePath' }], metrics: [{ name: 'screenPageViews' }], limit: 50 }),
       run({ dateRanges: [week], dimensions: [{ name: 'sessionSource' }], metrics: [{ name: 'sessions' }], limit: 100 }),
+      run({ dateRanges: [week], dimensions: [{ name: 'deviceCategory' }], metrics: [{ name: 'totalUsers' }] }),
+      run({ dateRanges: [week], dimensions: [{ name: 'country' }], metrics: [{ name: 'totalUsers' }], limit: 10 }),
     ]);
     const num = (r, i = 0) => Number(r.rows?.[0]?.metricValues?.[i]?.value ?? 0);
     const rows = (r) => (r.rows ?? []).map((x) => [x.dimensionValues[0].value, Number(x.metricValues[0].value)]);
-    return gaSummary({ users: num(totals), views: num(totals, 1), prevUsers: num(prev), pages: rows(pages), sources: rows(sources) });
+    const byRange = Object.fromEntries((trend.rows ?? []).map((x) => [x.dimensionValues[0].value, Number(x.metricValues[0].value)]));
+    return gaSummary({
+      users: num(totals),
+      views: num(totals, 1),
+      newUsers: num(totals, 2),
+      sessions: num(totals, 3),
+      engagementSec: num(totals, 4),
+      engagementRate: num(totals, 5),
+      trend: weeks.map((w) => byRange[w.name] ?? 0),
+      pages: rows(pages),
+      sources: rows(sources),
+      devices: rows(devices),
+      countries: rows(countries),
+    });
   } catch (e) {
     console.error('GA:', e.message || e);
     return { error: 'GA 읽기 실패(Actions 기록 참고)' };
   }
 }
 
+/** 지난 7일 머지된 PR과 스타·포크 수. 실패해도 나머지 정리는 보냅니다. */
+async function readGithub() {
+  if (!repo || !token) return null;
+  try {
+    const [info, prs] = await Promise.all([
+      gh('GET', `/repos/${repo}`),
+      gh('GET', `/repos/${repo}/pulls?state=closed&sort=updated&direction=desc&per_page=100`),
+    ]);
+    return { repo: { stars: info.stargazers_count, forks: info.forks_count }, prs: prs.map((p) => ({ number: p.number, title: p.title, base: p.base.ref, merged_at: p.merged_at })) };
+  } catch (e) {
+    console.error('GitHub:', e.message || e);
+    return null;
+  }
+}
+
 async function mainWeekly() {
   const now = new Date();
-  const [fb, ga] = await Promise.all([readFirebase(), readGa()]);
-  const w = weeklySummary(fb.feedback, now);
-  console.log(JSON.stringify({ week: w.week, unhandled: w.unhandled, ranking: w.ranking, ga }));
-  if (!hasWeekly(w, ga)) return console.log('정리할 방문·의견이 없어 이슈를 만들지 않습니다.');
-  const title = weeklyTitle(w, now, ga);
-  const body = weeklyBody(w, now, assignee, ga);
+  const [raw, ga, gh0] = await Promise.all([readFirebase(), readGa(), readGithub()]);
+  const w = weeklySummary(raw.feedback, now);
+  const fb = weeklyFirebase(raw, now);
+  const dev = gh0 ? weeklyDev(gh0.prs, now, gh0.repo) : null;
+  // 지난주 이슈에 숨겨 둔 숫자(스타 변화 등)
+  const last = repo && token ? await gh('GET', `/repos/${repo}/issues?labels=${WEEKLY_LABEL}&state=all&per_page=1&sort=created&direction=desc`).catch(() => []) : [];
+  const prev = readStats(last[0]?.body);
+  const extra = { fb, dev, prev };
+  console.log(JSON.stringify({ week: w.week, unhandled: w.unhandled, ranking: w.ranking, ga, fb, dev: dev && { ...dev, toDev: dev.toDev.length }, prev }));
+  if (!hasWeekly(w, ga, extra)) return console.log('정리할 내용이 없어 이슈를 만들지 않습니다.');
+  const title = weeklyTitle(w, now, ga, fb);
+  const body = weeklyBody(w, now, assignee, ga, extra);
   if (dry || !repo) return console.log(`${title}\n\n${body}`);
   const open = await gh('GET', `/repos/${repo}/issues?labels=${WEEKLY_LABEL}&state=open&per_page=5`);
   const made = await gh('POST', `/repos/${repo}/issues`, { title, body, labels: [WEEKLY_LABEL], assignees: assignee ? [assignee] : [] });

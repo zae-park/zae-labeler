@@ -67,9 +67,6 @@ class AppLocalizationsHi extends AppLocalizations {
       'कोई प्रोजेक्ट नहीं है। कृपया एक प्रोजेक्ट बनाएँ।';
 
   @override
-  String get appbar_onboarding => 'परिचय फिर से देखें';
-
-  @override
   String get appbar_refresh => 'रीफ़्रेश';
 
   @override
@@ -125,10 +122,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get configPage_confirm => 'पुष्टि करें';
 
   @override
-  String get progressBar_complete => 'पूर्ण';
+  String get progressBar_complete => 'लेबल वाले';
 
   @override
-  String get progressBar_incomplete => 'अपूर्ण';
+  String get progressBar_incomplete => 'खाली';
 
   @override
   String get progressBar_warning => 'चेतावनी';
@@ -139,7 +136,7 @@ class AppLocalizationsHi extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'पूर्ण: $complete  |  चेतावनी: $warning  |  अपूर्ण: $incomplete';
+    return 'लेबल वाले: $complete  |  चेतावनी: $warning  |  खाली: $incomplete';
   }
 
   @override
@@ -200,19 +197,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get theme_dark => 'डार्क';
 
   @override
-  String get mode_singleClassification => 'वर्गीकरण (एक चुनें)';
+  String get mode_singleClassification => 'हर आइटम का वर्गीकरण (एक चुनें)';
 
   @override
-  String get mode_multiClassification => 'वर्गीकरण (कई)';
+  String get mode_multiClassification => 'हर आइटम का वर्गीकरण (कई)';
 
   @override
-  String get mode_crossClassification => 'क्रॉस वर्गीकरण';
+  String get mode_crossClassification => 'जोड़ियों की तुलना';
 
   @override
-  String get mode_singleClassSegmentation => 'सेगमेंटेशन (बाइनरी)';
+  String get mode_singleClassSegmentation => 'क्षेत्र रंगें (हाँ/नहीं)';
 
   @override
-  String get mode_multiClassSegmentation => 'सेगमेंटेशन (कई क्लास)';
+  String get mode_multiClassSegmentation => 'क्षेत्र रंगें (कई क्लास)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -275,7 +272,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return 'आइटम $position · $name';
+    return 'आइटम $position, $name';
   }
 
   @override
@@ -307,15 +304,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get notFound_goHome => 'अभी होम पर जाएँ';
 
   @override
-  String get onboarding_welcome => 'ZAE Labeler में आपका स्वागत है!';
-
-  @override
-  String get onboarding_project => 'एक प्रोजेक्ट बनाएँ या आयात करें।';
-
-  @override
-  String get onboarding_label => 'डेटा जोड़ें और लेबलिंग शुरू करें।';
-
-  @override
   String get common_close => 'बंद करें';
 
   @override
@@ -325,7 +313,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get labeling_autoAdvance => 'लेबल करने के बाद अगले पर जाएँ';
 
   @override
-  String get labeling_nextIncomplete => 'अगला अपूर्ण';
+  String get labeling_nextIncomplete => 'अगला बिना लेबल';
 
   @override
   String get labeling_allComplete => 'सभी आइटम लेबल हो चुके हैं।';
@@ -355,7 +343,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get shortcut_firstLast => 'पहला / आखिरी आइटम';
 
   @override
-  String get shortcut_nextIncomplete => 'अगला अपूर्ण आइटम';
+  String get shortcut_nextIncomplete => 'बिना लेबल वाला अगला आइटम';
 
   @override
   String get shortcut_selectClass => 'क्लास 1–9 चुनें';
@@ -453,7 +441,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      'लेबलिंग शुरू करने के लिए प्रोजेक्ट बनाएँ या प्रोजेक्ट फ़ाइल आयात करें।';
+      'प्रोजेक्ट में वे चित्र या टेक्स्ट होते हैं जिन्हें आप लेबल करना चाहते हैं, और वे नाम जो आप लगाएँगे। नए हैं? पहले नमूना आज़माएँ।';
 
   @override
   String projectTile_dataCount(int count) {
@@ -469,6 +457,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get projectTile_more => 'और विकल्प';
 
   @override
+  String get projectTile_files => 'एक्सपोर्ट और बैकअप';
+
+  @override
   String get projectTile_exportHint => 'COCO, YOLO और अन्य ट्रेनिंग फ़ॉर्मैट';
 
   @override
@@ -477,7 +468,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total पूर्ण';
+    return 'लेबल $complete / $total';
   }
 
   @override
@@ -489,7 +480,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      'लॉगिन करके प्रोजेक्ट और लेबल सभी डिवाइस पर सिंक करें। डेटा फ़ाइलें हर डिवाइस पर ही रहती हैं।';
+      'लॉगिन करें और अपने प्रोजेक्ट व लेबल किसी भी डिवाइस पर जारी रखें।\nडेटा फ़ाइलें हर डिवाइस पर अलग रहती हैं।';
 
   @override
   String get account_signIn => 'लॉगिन';
@@ -545,11 +536,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get configPage_classHint =>
-      'क्लास लिखें और Enter दबाएँ। एक साथ कई जोड़ने के लिए कॉमा से अलग सूची पेस्ट करें।';
+      'क्लास वे नाम हैं जो आप आइटम पर लगाएँगे (जैसे बिल्ली, कुत्ता)। एक लिखकर Enter दबाएँ, या कॉमा से अलग सूची पेस्ट करें।';
 
   @override
   String get configPage_classOrderHint =>
-      'क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।';
+      'नाम बदलने के लिए उस पर टैप करें, क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।';
 
   @override
   String get configPage_noClasses => 'अभी कोई क्लास नहीं।';
@@ -870,7 +861,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get folder_unknown => 'लिंक किया गया फ़ोल्डर';
 
   @override
-  String get mode_boundingBox => 'बाउंडिंग बॉक्स';
+  String get mode_boundingBox => 'बॉक्स';
 
   @override
   String get mode_desc_boundingBox =>
@@ -888,7 +879,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      'खींचकर बनाएँ · टैप करके चुनें (ओवरलैप हो तो फिर टैप करें) · आकार बदलने के लिए हैंडल या किनारे खींचें, खिसकाने के लिए अंदर से';
+      'खींचकर बनाएँ, टैप करके चुनें (ओवरलैप हो तो फिर टैप करें), आकार बदलने के लिए हैंडल या किनारे खींचें, खिसकाने के लिए अंदर से';
 
   @override
   String get bbox_noBoxes => 'अभी कोई बॉक्स नहीं। बनाने के लिए छवि पर खींचें।';
@@ -928,7 +919,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get review_approve => 'स्वीकृत करें';
 
   @override
-  String get review_markNeedsFix => 'सुधार चाहिए…';
+  String get review_markNeedsFix => 'सुधार चाहिए';
 
   @override
   String get review_clear => 'निशान हटाएँ';
@@ -1026,13 +1017,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get review_clearFilters => 'फ़िल्टर हटाएँ';
 
   @override
-  String get status_complete => 'पूर्ण';
+  String get status_complete => 'लेबल किया';
 
   @override
   String get status_warning => 'चेतावनी';
 
   @override
-  String get status_incomplete => 'अपूर्ण';
+  String get status_incomplete => 'खाली';
 
   @override
   String get shortcut_reviewApprove =>
@@ -1054,7 +1045,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get review_aiSuggested => 'AI सुझाव';
+  String get review_aiSuggested => 'AI ड्राफ़्ट';
 
   @override
   String get agent_title => 'AI एजेंट जोड़ें';
@@ -1140,7 +1131,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      'एजेंट जो लेबल सहेजता है, वे समीक्षा स्क्रीन पर \"AI सुझाव\" के रूप में दिखते हैं ताकि आप जाँच सकें।';
+      'एजेंट जो लेबल सहेजता है, वे समीक्षा स्क्रीन पर \"AI ड्राफ़्ट\" के रूप में दिखते हैं ताकि आप जाँच सकें।';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1207,7 +1198,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      'आयात किए गए लेबल समीक्षा के लिए \"AI सुझाव\" चिह्नित होते हैं। आपके स्वीकृत लेबल कभी नहीं बदले जाते।';
+      'आयात किए गए लेबल समीक्षा के लिए \"AI ड्राफ़्ट\" चिह्नित होते हैं। आपके स्वीकृत लेबल कभी नहीं बदले जाते।';
 
   @override
   String predict_unmatched(int count) {
@@ -1233,7 +1224,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return '$count लेबल AI सुझाव के रूप में आयात हुए';
+    return '$count लेबल AI ड्राफ़्ट के रूप में आयात हुए';
   }
 
   @override
@@ -1266,12 +1257,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return 'बिना लेबल वाले आइटम ($count)';
+    return 'खाली आइटम ($count)';
   }
 
   @override
   String ai_scopeAll(int count) {
-    return 'सभी अस्वीकृत आइटम ($count) — उनके लेबल बदल देगा';
+    return 'इंसानी लेबल समेत सभी बिना मंज़ूर आइटम ($count)';
   }
 
   @override
@@ -1288,7 +1279,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$total में से $done · $saved सहेजे';
+    return '$total में से $done, $saved सहेजे';
   }
 
   @override
@@ -1303,7 +1294,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return '$count लेबल AI सुझाव के रूप में सहेजे गए। इस पेज पर उनकी समीक्षा करें।';
+    return '$count लेबल AI ड्राफ़्ट के रूप में सहेजे गए। इस पेज पर उनकी समीक्षा करें।';
   }
 
   @override
@@ -1346,7 +1337,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'बिंदु जोड़ने के लिए क्लिक करें · बंद करने के लिए पहले बिंदु पर क्लिक करें या Enter · चुनने के लिए आकार पर क्लिक करें · खिसकाने के लिए बिंदु खींचें';
+      'बिंदु जोड़ने के लिए क्लिक करें, बंद करने के लिए पहले बिंदु पर क्लिक करें या Enter, चुनने के लिए आकार पर क्लिक करें, खिसकाने के लिए बिंदु खींचें';
 
   @override
   String get polygon_noPolygons =>
@@ -1377,7 +1368,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get keypoint_hint =>
-      'बिंदु का नाम चुनें, फिर छवि पर क्लिक करें · अगला बाकी बिंदु अपने आप चुना जाता है · खिसकाने के लिए बिंदु खींचें';
+      'बिंदु का नाम चुनें, फिर छवि पर क्लिक करें, अगला बाकी बिंदु अपने आप चुना जाता है, खिसकाने के लिए बिंदु खींचें';
 
   @override
   String keypoint_object(int n) {
@@ -1446,7 +1437,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get fileType_text => 'टेक्स्ट';
 
   @override
-  String get mode_textSpan => 'टेक्स्ट अंश (NER)';
+  String get mode_textSpan => 'टेक्स्ट दायरे';
 
   @override
   String get mode_desc_textSpan =>
@@ -1495,11 +1486,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'व्हील: ज़ूम · Shift+व्हील: ब्रश आकार · व्हील से खींचें: खिसकाएँ · राइट-क्लिक या व्हील-क्लिक: त्वरित मेन्यू';
+      'व्हील: ज़ूम, Shift+व्हील: ब्रश आकार, व्हील से खींचें: खिसकाएँ, राइट-क्लिक या व्हील-क्लिक: त्वरित मेन्यू';
 
   @override
   String get segmentation_inputHintTouch =>
-      'देर तक दबाएँ: त्वरित मेन्यू · दो उँगलियाँ: ज़ूम और खिसकाना';
+      'देर तक दबाएँ: त्वरित मेन्यू, दो उँगलियाँ: ज़ूम और खिसकाना';
 
   @override
   String get key_wheel => 'व्हील';
@@ -1612,7 +1603,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return '$name को AI सुझाव चिह्नित किया';
+    return '$name को AI ड्राफ़्ट चिह्नित किया';
   }
 
   @override
@@ -1660,7 +1651,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return 'पिछली गतिविधि $when · $who';
+    return 'पिछली गतिविधि $when, $who';
   }
 
   @override
@@ -1668,11 +1659,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      'राइट-क्लिक / व्हील-क्लिक: त्वरित मेन्यू · व्हील: ज़ूम · व्हील से खींचें: खिसकाएँ';
+      'राइट-क्लिक / व्हील-क्लिक: त्वरित मेन्यू, व्हील: ज़ूम, व्हील से खींचें: खिसकाएँ';
 
   @override
   String get canvas_inputHintTouch =>
-      'देर तक दबाएँ: त्वरित मेन्यू · दो उँगलियाँ: ज़ूम / खिसकाएँ';
+      'देर तक दबाएँ: त्वरित मेन्यू, दो उँगलियाँ: ज़ूम / खिसकाएँ';
 
   @override
   String get canvas_removeLastPoint => 'आखिरी बिंदु हटाएँ';
@@ -1682,10 +1673,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get classify_swipeHint =>
-      'आइटम बदलने के लिए बाएँ/दाएँ स्वाइप करें · ज़ूम के लिए पिंच करें';
+      'आइटम बदलने के लिए बाएँ/दाएँ स्वाइप करें, ज़ूम के लिए पिंच करें';
 
   @override
-  String get classify_wheelHint => 'व्हील: ज़ूम · ←/→: पिछला / अगला';
+  String get classify_wheelHint => 'व्हील: ज़ूम, ←/→: पिछला / अगला';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1698,7 +1689,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get review_keyboardHint =>
-      '↑↓ / J K: चलें · Enter: खोलें · A: स्वीकृत · F: सुधार चाहिए';
+      '↑↓ / J K: चलें, Enter: खोलें, A: स्वीकृत, F: सुधार चाहिए';
 
   @override
   String get review_swipeHint =>
@@ -1729,7 +1720,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get agent_heroConnectedDesc =>
-      'अपने एजेंट से लेबल करने को कहें — परिणाम समीक्षा में AI सुझाव के रूप में दिखते हैं।';
+      'अपने एजेंट से लेबल करने को कहें — परिणाम समीक्षा में AI ड्राफ़्ट के रूप में दिखते हैं।';
 
   @override
   String get agent_turnOn => 'चालू करें';
@@ -1762,7 +1753,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get agent_noNodeNeeded => 'और कुछ इंस्टॉल करने की ज़रूरत नहीं।';
 
   @override
-  String get projectList_searchHint => 'नाम, फ़ाइल, क्लास, लोग, नोट खोजें';
+  String get projectList_searchHint => 'नाम, फ़ाइल, क्लास, कार्यकर्ता, नोट';
 
   @override
   String projectList_matchClass(String names) {
@@ -1899,7 +1890,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get collab_linkValid =>
-      '7 दिन तक मान्य · लिंक वाला कोई भी जुड़ सकता है, इसलिए इसे सिर्फ़ ज़रूरी लोगों को भेजें।';
+      '7 दिन तक मान्य, लिंक वाला कोई भी जुड़ सकता है, इसलिए इसे सिर्फ़ ज़रूरी लोगों को भेजें।';
 
   @override
   String get collab_revokeLinks => 'सभी आमंत्रण लिंक रद्द करें';
@@ -2245,7 +2236,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · अन्य';
+  String get bucket_kindNas => 'NAS, अन्य';
 
   @override
   String get bucket_inputLabel => 'बकेट पता या फ़ाइल URL';
@@ -2366,7 +2357,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '$count फ़ाइलें आयात हो सकती हैं · $skipped असमर्थित फ़ाइलें छोड़ी गईं';
+    return '$count फ़ाइलें आयात हो सकती हैं, $skipped असमर्थित फ़ाइलें छोड़ी गईं';
   }
 
   @override
@@ -2712,7 +2703,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get admin_linkApis => 'सक्षम API (Google Cloud)';
 
   @override
-  String get admin_linkOauth => 'OAuth क्लाइंट · API कुंजियाँ';
+  String get admin_linkOauth => 'OAuth क्लाइंट, API कुंजियाँ';
 
   @override
   String get admin_linkUsage => 'उपयोग और बिलिंग';
@@ -2829,7 +2820,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get taxo_fixed => 'हर लेबल पर एक क्लास।';
 
   @override
-  String get mode_timeSeriesSpan => 'टाइम सीरीज़ दायरे';
+  String get mode_timeSeriesSpan => 'समय दायरे';
 
   @override
   String get mode_desc_timeSeriesSpan =>
@@ -2884,7 +2875,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'व्हील: ज़ूम · Shift+व्हील, साइड स्क्रॉल या व्हील दबाकर खींचें: खिसकाएँ · ट्रैकपैड पर पिंच करें';
+      'व्हील: ज़ूम, Shift+व्हील, साइड स्क्रॉल या व्हील दबाकर खींचें: खिसकाएँ, ट्रैकपैड पर पिंच करें';
 
   @override
   String get timeSpan_zoomHintTouch => 'दो उंगलियाँ: ज़ूम और खिसकाना';
@@ -2921,7 +2912,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count असहमतियाँ · औसत सहमति $percent';
+    return '$count असहमतियाँ, औसत सहमति $percent';
   }
 
   @override
@@ -2975,7 +2966,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return '$names ने अलग लेबल किया · समीक्षा बाकी';
+    return '$names ने अलग लेबल किया, समीक्षा बाकी';
   }
 
   @override
@@ -3080,12 +3071,12 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return '$names से दोहरी लेबलिंग अलग है · समीक्षा बाकी';
+    return '$names से दोहरी लेबलिंग अलग है, समीक्षा बाकी';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'ब्लाइंड दोहरी लेबलिंग: $count · सहमति $percent · κ $kappa';
+    return 'ब्लाइंड दोहरी लेबलिंग: $count, सहमति $percent, κ $kappa';
   }
 
   @override
@@ -3115,7 +3106,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get quality_assigned => 'सौंपे गए';
 
   @override
-  String get quality_assignedHint => 'आइटम बँटवारे में पूर्ण / सौंपे गए';
+  String get quality_assignedHint => 'आइटम बँटवारे में लेबल किए / सौंपे गए';
 
   @override
   String get agent_setupTitle => 'सभी ऐप एक साथ';
@@ -3129,14 +3120,14 @@ class AppLocalizationsHi extends AppLocalizations {
       'पूरा होने पर एजेंट ऐप बंद करके फिर खोलें। वेब पेज आपके कंप्यूटर के ऐप नहीं देख सकता, इसलिए यह एक कमांड खोज करती है।';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · अन्य ऐप (टर्मिनल)';
+  String get agent_manualTitle => 'Claude Code, Codex, अन्य ऐप (टर्मिनल)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude डेस्कटॉप ऐप';
 
   @override
   String get agent_claudeCodePart =>
-      'Claude Code (टर्मिनल · डेस्कटॉप ऐप का Code टैब)';
+      'Claude Code (टर्मिनल, डेस्कटॉप ऐप का Code टैब)';
 
   @override
   String get agent_copilotDesc =>
@@ -3310,10 +3301,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get agent_stepPermissionAsk => 'ब्राउज़र पूछे तो अनुमति दें दबाएँ';
 
   @override
-  String get splash_featClassify => 'छवियों को टैग करें';
+  String get splash_featClassify => 'आइटम वर्गीकरण';
 
   @override
-  String get splash_featBox => 'वस्तुओं के चारों ओर बॉक्स';
+  String get splash_featBox => 'बॉक्स बनाएँ';
 
   @override
   String get splash_featSeg => 'क्षेत्र रंगें';
@@ -3325,17 +3316,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splash_or => 'या';
 
   @override
-  String get splash_subline =>
-      'छवियाँ, टाइम सीरीज़ और JSON — आपका डेटा आपके डिवाइस पर ही रहता है।';
+  String get splash_subline => 'आपका डेटा कभी आपके डिवाइस से बाहर नहीं जाता।';
 
   @override
-  String get splash_featPolygon => 'आकार की रूपरेखा';
+  String get splash_featPolygon => 'पॉलीगॉन आउटलाइन';
 
   @override
-  String get splash_featKeypoint => 'बिंदु लगाएँ (लैंडमार्क)';
+  String get splash_featKeypoint => 'कीपॉइंट लगाएँ';
 
   @override
-  String get splash_featTimeseries => 'ग्राफ़ पर दायरे चिह्नित करें';
+  String get splash_featTimeseries => 'टेक्स्ट, समय दायरे';
 
   @override
   String get splash_featCollab => 'साथ मिलकर लेबल करें';
@@ -3344,7 +3334,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get splash_featReview => 'समीक्षा और तुलना';
 
   @override
-  String get splash_featExport => 'COCO/YOLO फ़ॉर्मैट समर्थन';
+  String get splash_featExport => 'COCO और YOLO में एक्सपोर्ट';
 
   @override
   String get common_clear => 'साफ़ करें';
@@ -3357,7 +3347,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return 'पूर्ण ($percent%)';
+    return 'लेबल किए ($percent%)';
   }
 
   @override
@@ -3407,7 +3397,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return '$agent का ड्राफ़्ट';
+    return '$agent का सुझाव';
   }
 
   @override
@@ -3425,11 +3415,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% जैसे के तैसे रखे गए ($count पुष्ट)';
+    return '$percent% जैसे के तैसे रखे गए ($count स्वीकृत)';
   }
 
   @override
-  String get review_aiNoneConfirmed => 'अभी कोई पुष्ट नहीं';
+  String get review_aiNoneConfirmed => 'अभी कोई स्वीकृत नहीं';
 
   @override
   String get review_aiAsIs => 'जैसा था वैसा';
@@ -3557,7 +3547,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'यह डिवाइस $here · Drive $drive · कुल $total';
+    return 'यह डिवाइस $here, Drive $drive, कुल $total';
   }
 
   @override
@@ -3651,7 +3641,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'तैयार लेबल के रूप में सहेजे जाते हैं (AI सुझाव निशान नहीं)। आपके स्वीकृत लेबल नहीं बदलते।';
+      'सामान्य लेबल के रूप में सहेजे जाते हैं (AI ड्राफ़्ट निशान नहीं)। आपके स्वीकृत लेबल नहीं बदलते।';
 
   @override
   String get export_preview => 'पूर्वावलोकन';
@@ -3743,21 +3733,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_box1_b =>
-      'क्लास चुनें, फिर वस्तु के एक कोने से उलटे कोने तक खींचें। किसी दूसरे बॉक्स के अंदर से शुरू करने पर भी नया बॉक्स बनता है।';
+      'क्लास चुनें, फिर वस्तु के एक कोने से सामने वाले कोने तक खींचें।';
 
   @override
   String get guide_box2_t => 'क्लास तुरंत ठीक करें';
 
   @override
   String get guide_box2_b =>
-      'अभी बनाए बॉक्स के टैग पर टैप करके सिर्फ़ उसी बॉक्स को बदलें। क्लास चिप हमेशा अगले नए बॉक्स की क्लास तय करते हैं।';
+      'गलत क्लास चुनी? उस बॉक्स के टैग पर टैप करके सही चुनें।';
 
   @override
   String get guide_box3_t => 'टैप करके चुनें, फिर ठीक करें';
 
   @override
   String get guide_box3_b =>
-      'हैंडल देखने के लिए बॉक्स पर टैप करें। आकार बदलने के लिए हैंडल या किनारा खींचें, खिसकाने के लिए अंदर से खींचें। अब चिप इस बॉक्स की क्लास बदलते हैं।';
+      'बॉक्स पर टैप करने से हैंडल दिखते हैं। खींचकर आकार या जगह बदलें, चिप पर टैप करके क्लास बदलें।';
 
   @override
   String get guide_box4_t => 'ओवरलैप बॉक्स चुनना';
@@ -3793,7 +3783,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      'चलने के लिए ← → और अगले अधूरे आइटम के लिए N। सभी शॉर्टकट के लिए ? दबाएँ। सब कुछ अपने आप सहेजा जाता है।';
+      'चलने के लिए ← → और बिना लेबल वाले अगले आइटम के लिए N। सभी शॉर्टकट के लिए ? दबाएँ। सब कुछ अपने आप सहेजा जाता है।';
 
   @override
   String get guide_poly1_t => 'रूपरेखा के लिए बिंदु क्लिक करें';
@@ -3886,7 +3876,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_pc1_b =>
-      'प्रोजेक्ट का नाम रखें और काम चुनें (वर्गीकरण, बॉक्स, रूपरेखा, बिंदु, क्षेत्र रंगना, अंश, …)। केवल उस प्रकार के लायक डेटा फ़ॉर्मैट स्वीकार होते हैं।';
+      'नाम दें और काम का प्रकार चुनें। केवल उस प्रकार के अनुकूल डेटा लिया जाता है।';
 
   @override
   String get guide_pc2_t => 'डेटा जोड़ें';
@@ -3900,25 +3890,25 @@ class AppLocalizationsHi extends AppLocalizations {
       'फ़ाइलें, फ़ोल्डर या ZIP विंडो पर खींचें, या बटन इस्तेमाल करें। आप वेब पतों की सूची भी पेस्ट कर सकते हैं। डेटा इसी डिवाइस पर रहता है।';
 
   @override
-  String get guide_pc3_t => 'क्लास तय करें';
+  String get guide_pc3_t => 'क्लास (नाम) तय करें';
 
   @override
   String get guide_pc3_b =>
-      'पहले डेटा जोड़ें तो फ़ोल्डर और फ़ाइल नामों से सुझाव मिलते हैं। जोड़ने के लिए टैप करें, क्रम बदलने के लिए खींचें। पहले नौ को 1–9 शॉर्टकट मिलते हैं।';
+      'फ़ाइल नामों से मिले सुझावों पर टैप करके जोड़ें, खींचकर क्रम बदलें। पहले नौ के लिए 1–9 कुंजियां हैं।';
 
   @override
   String get guide_pc4_t => 'लेबलिंग शुरू करें';
 
   @override
   String get guide_pc4_b =>
-      'शुरू करने के लिए प्रोजेक्ट कार्ड पर \"लेबलिंग\" टैप करें। दूसरे टूल के लेबल समीक्षा स्क्रीन पर आयात करके ड्राफ़्ट के रूप में इस्तेमाल किए जा सकते हैं।';
+      'शुरू करने के लिए प्रोजेक्ट कार्ड पर \"लेबलिंग\" टैप करें। काम अपने-आप सेव होता है।';
 
   @override
   String get guide_rv1_t => 'एक नज़र में देखें';
 
   @override
   String get guide_rv1_b =>
-      'पूर्ण / चेतावनी / अपूर्ण और क्लास मिश्रण देखें, फिर स्थिति, समीक्षा और क्लास फ़िल्टर से सूची छोटी करें।';
+      'सारांश दिखाता है कितना लेबल हुआ। फ़िल्टर से सिर्फ़ ज़रूरी आइटम देखें।';
 
   @override
   String get guide_rv2_t => 'स्वीकृत या चिह्नित करें';
@@ -3932,11 +3922,11 @@ class AppLocalizationsHi extends AppLocalizations {
       '↑↓ से चलें, स्वीकृत के लिए A और चिह्नित करने के लिए F दबाएँ। Enter आइटम खोलता है ताकि आप तुरंत ठीक कर सकें।';
 
   @override
-  String get guide_rv3_t => 'आयातित लेबल और AI ड्राफ़्ट';
+  String get guide_rv3_t => 'AI ड्राफ़्ट';
 
   @override
   String get guide_rv3_b =>
-      'दूसरे टूल (COCO, YOLO, …) के लेबल या AI ड्राफ़्ट \"AI सुझाव\" चिह्नित होते हैं। लेबलिंग स्क्रीन पर उनकी पुष्टि करें या ठीक करें।';
+      'AI के लगाए या दूसरे टूल से लाए गए लेबल \"AI ड्राफ़्ट\" दिखते हैं। हर एक खोलें, सही हो तो स्वीकृत करें, नहीं तो ठीक करें।';
 
   @override
   String get guide_rv4_t => 'निर्यात';
@@ -3950,14 +3940,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_cb1_b =>
-      'सहयोग शुरू करें, भूमिका चुनें और आमंत्रण लिंक बनाएँ। यह 7 दिन चलता है; लॉगिन करके इसे खोलने वाला जुड़ जाता है।';
+      'भूमिका चुनें और आमंत्रण लिंक बनाएं। यह 7 दिन तक चलता है।';
 
   @override
   String get guide_cb2_t => 'भूमिकाएँ';
 
   @override
   String get guide_cb2_b =>
-      'संपादन लेबल कर सकता है, समीक्षा लेबल कर सकती है और असहमति सुलझा सकती है, देखना केवल पढ़ सकता है। सदस्य सूची में कभी भी भूमिका बदलें।';
+      'संपादन: लेबल कर सकते हैं। समीक्षा: असहमति भी सुलझा सकते हैं। देखना: केवल पढ़ना। सदस्य सूची में कभी भी बदलें।';
 
   @override
   String get guide_cb3_t => 'डेटा साझा करें';
@@ -4134,7 +4124,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return 'पिछले 30 दिन: लेबल $labels · रिव्यू $reviews · AI और एजेंट $ai';
+    return 'पिछले 30 दिन: लेबल $labels, रिव्यू $reviews, AI और एजेंट $ai';
   }
 
   @override
@@ -4162,7 +4152,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total पूरे';
+    return 'लेबल $done/$total';
   }
 
   @override
@@ -4181,7 +4171,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects प्रोजेक्ट · $items आइटम';
+    return '$projects प्रोजेक्ट, $items आइटम';
   }
 
   @override
@@ -4467,4 +4457,1051 @@ class AppLocalizationsHi extends AppLocalizations {
   String agentProposal_title(Object count) {
     return 'एजेंट के सुझाव ($count बाकी)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return '$total कॉलम में से केवल $column कॉलम दिखाया गया है';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '$nवें';
+  }
+
+  @override
+  String get timeSpan_formatIndex => 'समय या क्रमांक जैसा कॉलम छोड़ा गया';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '$count खाली या गैर-संख्या सेल छोड़े गए';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return '$count पंक्तियों में सेल की संख्या अलग है';
+  }
+
+  @override
+  String get nav_guide => 'गाइड';
+
+  @override
+  String get nav_feedback => 'राय';
+
+  @override
+  String get nav_admin => 'संचालक';
+
+  @override
+  String get nav_label => 'मुख्य मेनू';
+
+  @override
+  String get projectTile_notStarted => 'शुरू नहीं';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count सदस्य';
+  }
+
+  @override
+  String get nav_agent => 'PC एजेंट';
+
+  @override
+  String get projectList_newMenu => 'प्रोजेक्ट जोड़ने के और तरीके';
+
+  @override
+  String get projectList_createNew => 'नया बनाएँ';
+
+  @override
+  String get nav_todo => 'करने को';
+
+  @override
+  String get nav_activity => 'गतिविधि';
+
+  @override
+  String get todo_attention => 'ध्यान दें';
+
+  @override
+  String get todo_continue => 'जहाँ छोड़ा था वहीं से';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count लेबल टकराव';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count आइटम पर चेतावनी';
+  }
+
+  @override
+  String get todo_setup => 'सहयोग सेटअप पूरा करें';
+
+  @override
+  String get todo_empty => 'अभी करने को कुछ नहीं है।';
+
+  @override
+  String get todo_emptyHint =>
+      'जिन प्रोजेक्ट पर आपने लेबलिंग शुरू की है, वे यहाँ दिखेंगे ताकि आप आगे जारी रख सकें।';
+
+  @override
+  String get activityFeed_hint => 'सभी प्रोजेक्ट का हाल का काम';
+
+  @override
+  String todo_remaining(int count) {
+    return '$count बाकी';
+  }
+
+  @override
+  String get todo_resume => 'जारी रखें';
+
+  @override
+  String get todo_recent => 'हाल की गतिविधि';
+
+  @override
+  String get todo_seeAll => 'सब देखें';
+
+  @override
+  String get todo_allClear => 'जाँचने को कुछ नहीं है।';
+
+  @override
+  String get todo_noContinue =>
+      'जिन प्रोजेक्ट पर लेबलिंग शुरू करेंगे, वे यहाँ दिखेंगे।';
+
+  @override
+  String get todo_goProjects => 'प्रोजेक्ट पर जाएँ';
+
+  @override
+  String get nav_models => 'मॉडल';
+
+  @override
+  String get hub_title => 'AI मॉडल';
+
+  @override
+  String get hub_intro =>
+      'लेबलिंग में मदद करने वाला AI जोड़ें और उसे प्रोजेक्ट पर लागू करें।';
+
+  @override
+  String get hub_connected => 'जुड़ा हुआ AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'इमेज और टेक्स्ट देखकर लेबल सुझाता है। आपकी API कुंजी से इसी डिवाइस से सीधे चलता है।';
+
+  @override
+  String get hub_keySet => 'कुंजी जोड़ें';
+
+  @override
+  String get hub_keyChange => 'कुंजी बदलें';
+
+  @override
+  String get hub_agentTitle => 'PC एजेंट (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'आप जो एजेंट पहले से इस्तेमाल करते हैं (Claude Desktop, Cursor आदि) वह डेटा देखकर लेबल सुझाए।';
+
+  @override
+  String get hub_agentOpen => 'कनेक्शन सेटिंग';
+
+  @override
+  String get hub_importTitle => 'अपने मॉडल की भविष्यवाणियाँ';
+
+  @override
+  String get hub_importDesc =>
+      'खुद चलाए मॉडल के नतीजे (COCO, YOLO, JSON आदि) लाएँ और समीक्षा स्क्रीन पर जाँचें।';
+
+  @override
+  String get hub_pickProject => 'प्रोजेक्ट चुनें';
+
+  @override
+  String get hub_apply => 'प्रोजेक्ट पर लागू करें';
+
+  @override
+  String get hub_importPredictions => 'भविष्यवाणियाँ लाएँ';
+
+  @override
+  String get hub_unsupportedMode =>
+      'इस प्रकार के लिए अभी AI ऑटो-लेबलिंग उपलब्ध नहीं है';
+
+  @override
+  String get hub_noProjects => 'प्रोजेक्ट बनाएँ, फिर यहाँ AI लागू करें।';
+
+  @override
+  String get hub_statusReady => 'तैयार';
+
+  @override
+  String get hub_statusNeedsKey => 'कुंजी चाहिए';
+
+  @override
+  String get hub_statusOff => 'जुड़ा नहीं';
+
+  @override
+  String get hub_statusUnsupported => 'केवल कंप्यूटर पर';
+
+  @override
+  String get local_title => 'ओपन मॉडल';
+
+  @override
+  String get local_intro =>
+      'Apache/MIT मॉडल जो इसी ब्राउज़र में डाउनलोड होते हैं। आपकी फ़ाइलें डिवाइस से बाहर नहीं जातीं।';
+
+  @override
+  String get local_runsHere =>
+      'यह इसी डिवाइस पर चलता है और आपकी फ़ाइलें कहीं नहीं भेजता। पहली बार मॉडल डाउनलोड होने में समय लगता है।';
+
+  @override
+  String get local_taskClassify => 'वर्गीकरण';
+
+  @override
+  String get local_taskDetect => 'बॉक्स';
+
+  @override
+  String get local_taskCoco => 'बॉक्स, 80 वस्तुएँ';
+
+  @override
+  String get local_descClassify =>
+      'बिना ट्रेनिंग, सिर्फ़ क्लास नामों से इमेज वर्गीकृत करता है।';
+
+  @override
+  String get local_descDetect =>
+      'क्लास नामों से वस्तुएँ ढूँढकर बॉक्स बनाता है।';
+
+  @override
+  String get local_descCoco =>
+      '80 आम वस्तुएँ (person, car, dog…) ढूँढता है। क्लास नाम अंग्रेज़ी में रखें।';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return 'लगभग $mb MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get local_download => 'डाउनलोड';
+
+  @override
+  String get local_remove => 'हटाएँ';
+
+  @override
+  String local_downloading(int pct) {
+    return 'डाउनलोड हो रहा है $pct%';
+  }
+
+  @override
+  String get local_ready => 'डाउनलोड हुआ';
+
+  @override
+  String get local_failed => 'डाउनलोड नहीं हुआ';
+
+  @override
+  String get local_webOnly => 'वेब ऐप (Chrome, Edge) में उपलब्ध।';
+
+  @override
+  String get local_desktopHint =>
+      'वहाँ पहले AI से लेबल करवाएँ; लेबल इस ऐप और फ़ोन में सिंक होंगे, और Drive बैकअप से फ़ाइलें भी आएँगी।';
+
+  @override
+  String get segmentation_toolSmart => 'AI चयन';
+
+  @override
+  String get segmentation_smartHint =>
+      'वस्तु पर टैप करें, AI उसका क्षेत्र रंग देगा। सुधारने के लिए और बिंदु जोड़ें।';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model (CPU)';
+  }
+
+  @override
+  String get segmentation_smartBusy => 'क्षेत्र ढूँढ रहे हैं…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI चयन विफल: $error';
+  }
+
+  @override
+  String get local_taskSegment => 'क्षेत्र';
+
+  @override
+  String get local_descSegment =>
+      'AI चयन टूल के लिए: वस्तु पर टैप करें, क्षेत्र मिल जाएगा।';
+
+  @override
+  String get segmentation_smartAdd => 'जोड़ें';
+
+  @override
+  String get segmentation_smartSubtract => 'घटाएँ';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count बिंदु';
+  }
+
+  @override
+  String get segmentation_smartDone => 'पूरा';
+
+  @override
+  String get segmentation_smartCancel => 'रद्द करें';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model (GPU)';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI चयन: हिस्सा घटाएँ';
+
+  @override
+  String get key_click => 'क्लिक';
+
+  @override
+  String get local_gpuTitle => 'GPU त्वरण (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      'तेज़, पर डाउनलोड लगभग 4 गुना बड़ा। विफल होने पर CPU पर चलता है।';
+
+  @override
+  String get local_gpuUnavailable =>
+      'यह ब्राउज़र समर्थित नहीं; CPU पर चलता है।';
+
+  @override
+  String get local_gpuPhone => 'फ़ोन पर डिफ़ॉल्ट रूप से बंद।';
+
+  @override
+  String get local_deviceTitle => 'यह डिवाइस:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '$gb GB मेमोरी';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '$size खाली';
+  }
+
+  @override
+  String get local_fitOk => 'इस डिवाइस पर चलना चाहिए';
+
+  @override
+  String get local_fitHard => 'यहाँ भारी पड़ सकता है';
+
+  @override
+  String get local_whyNoSpace => 'जगह कम है';
+
+  @override
+  String get local_whyLowSpace => 'जगह कम पड़ सकती है';
+
+  @override
+  String get local_whyLowMemory => 'मेमोरी कम पड़ सकती है';
+
+  @override
+  String get local_whyPhone => 'फ़ोन के लिए भारी हो सकता है';
+
+  @override
+  String get local_whySlowCpu => 'GPU के बिना धीमा हो सकता है';
+
+  @override
+  String get local_test => 'टेस्ट रन';
+
+  @override
+  String get local_testRunning => 'टेस्ट चल रहा है…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'टेस्ट पास, $sec सेकंड, $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'टेस्ट विफल: $error';
+  }
+
+  @override
+  String get projectList_statToday => 'आज लेबल किए';
+
+  @override
+  String get projectList_statAttention => 'जाँचने हैं';
+
+  @override
+  String todo_todayDone(int count) {
+    return 'आज $count लेबल किए';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return '$count और जारी';
+  }
+
+  @override
+  String get local_groupClassify => 'हर आइटम का वर्गीकरण';
+
+  @override
+  String get local_groupBox => 'बॉक्स';
+
+  @override
+  String get local_groupRegion => 'क्षेत्र रंगें, पॉलीगॉन';
+
+  @override
+  String local_groupFits(int count) {
+    return 'आपके $count प्रोजेक्ट में काम आएगा';
+  }
+
+  @override
+  String get local_groupNoFit => 'अभी कोई मेल खाता प्रोजेक्ट नहीं';
+
+  @override
+  String get local_recommended => 'सुझाया गया';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return 'पिछला उपयोग: $project, $count सुझाव, $when';
+  }
+
+  @override
+  String get configPage_defaultName => 'नया प्रोजेक्ट';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return 'जैसे: $examples';
+  }
+
+  @override
+  String get configPage_useExamples => 'ये उदाहरण भरें';
+
+  @override
+  String get configPage_needClass =>
+      'प्रोजेक्ट बनाने के लिए कम से कम एक क्लास जोड़ें।';
+
+  @override
+  String get configPage_noDataTitle => 'बिना डेटा के आगे बढ़ें?';
+
+  @override
+  String get configPage_noDataBody =>
+      'अभी लेबल करने के लिए कोई फ़ाइल नहीं है। आप बाद में प्रोजेक्ट सेटिंग में जोड़ सकते हैं।';
+
+  @override
+  String get configPage_addDataNow => 'डेटा जोड़ें';
+
+  @override
+  String get configPage_skipData => 'बाद में जोड़ें';
+
+  @override
+  String get projectTile_addData => 'डेटा जोड़ें';
+
+  @override
+  String get projectTile_noData => 'अभी डेटा नहीं';
+
+  @override
+  String get projectList_trySample => 'नमूने से आज़माएँ';
+
+  @override
+  String get projectList_trySampleHint =>
+      '9 आकृति चित्र, लगभग एक मिनट। बाद में हटा सकते हैं।';
+
+  @override
+  String get sample_name => 'नमूना: आकृतियाँ';
+
+  @override
+  String get sample_circle => 'वृत्त';
+
+  @override
+  String get sample_square => 'वर्ग';
+
+  @override
+  String get sample_triangle => 'त्रिभुज';
+
+  @override
+  String get review_changedSinceApproval =>
+      'स्वीकृति के बाद लेबल बदल गया। कृपया फिर से समीक्षा करें।';
+
+  @override
+  String get review_changedShort => 'स्वीकृति के बाद बदला';
+
+  @override
+  String projectTile_approved(int approved) {
+    return 'स्वीकृत $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return 'मंज़ूरी के बाद बदले $count';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return 'स्वीकृत ($percent%)';
+  }
+
+  @override
+  String get submit_action => 'जमा करें';
+
+  @override
+  String get submit_title => 'समीक्षा के लिए जमा करें';
+
+  @override
+  String get submit_hint =>
+      'समीक्षक केवल वही देखते हैं जो आप जमा करते हैं। जमा करने के बाद लेबल बदलें तो फिर से जमा करें।';
+
+  @override
+  String get submit_selectAll => 'सभी चुनें';
+
+  @override
+  String submit_button(int count) {
+    return '$count जमा करें';
+  }
+
+  @override
+  String get submit_none => 'जमा करने के लिए कुछ नया नहीं है';
+
+  @override
+  String submit_done(int count) {
+    return '$count जमा किए';
+  }
+
+  @override
+  String get submit_failed =>
+      'जमा नहीं हो सका। कनेक्शन जाँचें और फिर से कोशिश करें।';
+
+  @override
+  String get submit_warning => 'समस्या है';
+
+  @override
+  String get submit_resubmit => 'जमा करने के बाद बदला';
+
+  @override
+  String get submit_submitted => 'जमा किया';
+
+  @override
+  String get submit_withdraw => 'वापस लें';
+
+  @override
+  String get submit_current => 'यह आइटम जमा करें';
+
+  @override
+  String get review_submitted => 'जमा किए गए';
+
+  @override
+  String review_submittedBy(String name) {
+    return '$name ने जमा किया';
+  }
+
+  @override
+  String get labeling_export => 'निर्यात';
+
+  @override
+  String get projectTile_continue => 'जारी रखें';
+
+  @override
+  String get activity_trendSoon =>
+      'दो दिन का रिकॉर्ड होने पर रुझान रेखा दिखेगी।';
+
+  @override
+  String get common_undo => 'पूर्ववत करें';
+
+  @override
+  String review_approvedOne(String name) {
+    return 'स्वीकृत: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return '$count आइटम स्वीकृत';
+  }
+
+  @override
+  String get review_viewList => 'सूची';
+
+  @override
+  String get review_viewGrid => 'ग्रिड';
+
+  @override
+  String get review_viewByClass => 'वर्ग के अनुसार';
+
+  @override
+  String get review_previewEmpty => 'किसी आइटम को चुनें, वह यहाँ बड़ा दिखेगा';
+
+  @override
+  String get review_openInLabeling => 'लेबलिंग में खोलें';
+
+  @override
+  String get review_noPreview =>
+      'इस आइटम में चित्र नहीं है। डेटा देखने के लिए इसे लेबलिंग में खोलें।';
+
+  @override
+  String review_position(int index, int total) {
+    return '$total में से $index';
+  }
+
+  @override
+  String get dispute_compare => 'एक साथ देखें';
+
+  @override
+  String get dispute_compareHint =>
+      'हर व्यक्ति अलग रंग में। दिखाने या छिपाने के लिए नाम पर टैप करें।';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '$count जमा';
+  }
+
+  @override
+  String get projectTile_submittedTip =>
+      'समीक्षा के लिए भेजे गए लेबल जिन्हें अभी किसी ने स्वीकृत नहीं किया';
+
+  @override
+  String get common_save => 'सहेजें';
+
+  @override
+  String get review_noteTitle => 'सुधार नोट';
+
+  @override
+  String get review_noteDelete => 'नोट हटाएँ';
+
+  @override
+  String get review_reasonClass => 'गलत क्लास';
+
+  @override
+  String get review_reasonBounds => 'किनारे सही नहीं';
+
+  @override
+  String get review_reasonMissing => 'निशान छूटा';
+
+  @override
+  String get review_reasonExtra => 'फालतू निशान';
+
+  @override
+  String get review_reasonUnclear => 'तय करना कठिन';
+
+  @override
+  String get review_notePeek => 'नोट';
+
+  @override
+  String get local_fitNote =>
+      'ब्राउज़र से मिली डिवाइस जानकारी (मेमोरी, जगह) पर आधारित अनुमान। पक्का जानने के लिए टेस्ट चलाएँ।';
+
+  @override
+  String get review_addNote => 'नोट जोड़ें';
+
+  @override
+  String get review_editNote => 'नोट बदलें';
+
+  @override
+  String get firstSteps_title => 'शुरुआत करें';
+
+  @override
+  String get firstSteps_body =>
+      'ये चार चरण एक बार आज़माएँ, पूरा तरीका समझ आ जाएगा।';
+
+  @override
+  String get firstSteps_create => 'प्रोजेक्ट बनाएँ';
+
+  @override
+  String get firstSteps_label => 'लेबल लगाएँ';
+
+  @override
+  String get firstSteps_review => 'लेबल जाँचें';
+
+  @override
+  String get firstSteps_export => 'एक्सपोर्ट करें';
+
+  @override
+  String get firstSteps_go => 'आज़माएँ';
+
+  @override
+  String get firstSteps_allDone =>
+      'आपने सभी चरण आज़मा लिए। अब अपने डेटा से शुरू करें।';
+
+  @override
+  String get firstSteps_showOnList => 'प्रोजेक्ट सूची में फिर दिखाएँ';
+
+  @override
+  String get tip_review =>
+      'यहाँ आप लेबल स्वीकृत करते हैं या सुधार के लिए चिह्नित करते हैं। पहली बार? पहले तरीका देख लें।';
+
+  @override
+  String get tip_project =>
+      'डेटा जोड़ें, फिर लगाने वाले नाम (क्लास) तय करें, और लेबलिंग शुरू करें। पहला प्रोजेक्ट? पहले तरीका देख लें।';
+
+  @override
+  String get firstSteps_createHint => 'डेटा और नाम एक साथ रखें';
+
+  @override
+  String get firstSteps_labelHint => 'हर आइटम के लिए सही नाम चुनें';
+
+  @override
+  String get firstSteps_reviewHint =>
+      'सही को स्वीकृत करें, गलत को चिह्नित करें';
+
+  @override
+  String get firstSteps_exportHint =>
+      'ट्रेनिंग के लिए फ़ाइलें लें (COCO, YOLO…)';
+
+  @override
+  String get projectList_orOwnData => 'या अपने डेटा से शुरू करें';
+
+  @override
+  String get data_pickFolder => 'फ़ोल्डर चुनें';
+
+  @override
+  String get data_pickFiles => 'फ़ाइलें चुनें';
+
+  @override
+  String get data_moreSources => 'कहीं और से';
+
+  @override
+  String get data_dropTitle => 'फ़ोल्डर या फ़ाइलें यहाँ खींचकर छोड़ें';
+
+  @override
+  String get data_addTitle => 'लेबल करने वाला डेटा जोड़ें';
+
+  @override
+  String get data_sourceBodyFolder =>
+      'फ़ोल्डर बिना कॉपी किए वहीं से पढ़ा जाता है। चुनी गई फ़ाइलें इसी ब्राउज़र में रहती हैं। ZIP भी चलेगा।';
+
+  @override
+  String get data_sourceBodyFiles =>
+      'चुनी गई फ़ाइलें इसी ब्राउज़र में रहती हैं। ZIP भी चलेगा।';
+
+  @override
+  String get data_dropMore =>
+      'और जोड़ने के लिए इस पेज पर कहीं भी खींचकर छोड़ें।';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return 'फ़ोल्डर नामों में $count क्लास सुझाव मिले।';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return 'फ़ाइल नामों में $count क्लास सुझाव मिले।';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return 'नामों से मिली $count क्लास जोड़ दी गईं। अगले चरण में बदल सकते हैं।';
+  }
+
+  @override
+  String get data_useAsClasses => 'क्लास बनाएँ';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return '$count आइटम और फ़ोल्डर नामों से मिली $classes क्लास जोड़ दी गईं। जाँचें और बनाएँ दबाएँ। नाम और लेबलिंग प्रकार चरण 1 में बदल सकते हैं।';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return '$count आइटम जोड़ दिए गए। लगाने वाली क्लास (नाम) तय करें और बनाएँ दबाएँ।';
+  }
+
+  @override
+  String get projectList_quickFolder => 'फ़ोल्डर से शुरू करें';
+
+  @override
+  String get projectList_quickFiles => 'फ़ाइलों से शुरू करें';
+
+  @override
+  String get projectList_quickHint =>
+      'फ़ोल्डर का नाम प्रोजेक्ट का नाम और सब-फ़ोल्डर के नाम क्लास बन जाते हैं। इस पेज पर फ़ोल्डर खींचकर भी छोड़ सकते हैं।';
+
+  @override
+  String get projectList_dropToStart => 'छोड़ते ही नया प्रोजेक्ट शुरू होगा';
+
+  @override
+  String get class_rename => 'क्लास का नाम बदलें';
+
+  @override
+  String class_renamedLabels(int count) {
+    return '$count लेबल में भी नाम बदल दिया।';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return 'क्लास \"$name\" हटाएँ?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '$count लेबल इस क्लास का उपयोग करते हैं। वे बने रहेंगे, पर उनका नाम क्लास सूची में नहीं होगा। केवल नाम बदलना हो तो हटाने के बजाय नाम बदलें।';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return 'फ़ाइलें दिखाएँ ($count)';
+  }
+
+  @override
+  String get ai_examplesTitle => 'इंसानों के लेबल से सीखें';
+
+  @override
+  String ai_examplesOn(int count) {
+    return 'लोगों के बनाए $count लेबल उदाहरण के रूप में साथ भेजता है, ताकि AI इस प्रोजेक्ट के नियम माने। हर अनुरोध बड़ा होता है, पर दूसरे आइटम से उदाहरण कैश हो जाते हैं और खर्च घटता है।';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return 'लोगों के बनाए $count लेबल से सीखता है कि इस प्रोजेक्ट में हर क्लास कैसी दिखती है।';
+  }
+
+  @override
+  String get ai_examplesNone =>
+      'अभी तक लोगों के बनाए या मंज़ूर किए लेबल नहीं हैं। कुछ आइटम लेबल करने के बाद AI उन्हें उदाहरण के रूप में इस्तेमाल करेगा।';
+
+  @override
+  String get ai_examplesNeedAll =>
+      'इस मॉडल के साथ उदाहरण इस्तेमाल करने के लिए हर क्लास का कम से कम एक आइटम लेबल करें।';
+
+  @override
+  String ai_checkButton(int count) {
+    return 'पहले $count इंसानी लेबल पर आज़माएँ';
+  }
+
+  @override
+  String get ai_checkHint =>
+      'जो लेबल उदाहरण में नहीं हैं उन पर AI चलाकर तुलना करता है। कुछ भी सेव नहीं होता।';
+
+  @override
+  String get ai_checkRunning => 'इंसानी लेबल से तुलना हो रही है';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return '$total इंसानी लेबल में से $agreed मेल खाए।';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count की जाँच नहीं हो सकी।';
+  }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return 'लोगों के लेबल किए $count आइटम पर मॉडल पहले चलाकर, हर क्लास के लिए बॉक्स रखने का न्यूनतम स्कोर तय करता है।';
+  }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return 'बिना जाँचे AI ड्राफ़्ट दोबारा करें ($count)';
+  }
+
+  @override
+  String get ai_scopeAllHint =>
+      'लोगों के बनाए या सुधारे लेबल भी AI के जवाब से बदल जाते हैं।';
+
+  @override
+  String get ai_overwriteTitle => 'इंसानी लेबल बदलें?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return 'लोगों के बनाए या सुधारे $count लेबल AI के जवाब से बदल जाएँगे। बाद में इसे पूर्ववत कर सकते हैं।';
+  }
+
+  @override
+  String get ai_overwriteConfirm => 'बदलें';
+
+  @override
+  String get ai_undo => 'यह AI ड्राफ़्ट पूर्ववत करें';
+
+  @override
+  String ai_undone(int count) {
+    return '$count आइटम AI ड्राफ़्ट से पहले जैसे कर दिए।';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count को वैसा ही छोड़ा क्योंकि बाद में किसी ने उन्हें बदला या मंज़ूर किया।';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      'सही है तो वैसा ही छोड़ें, गलत है तो सुधारें। जमा करने के बाद समीक्षक मंज़ूर करेगा।';
+
+  @override
+  String get labeling_aiNext => 'अगला';
+
+  @override
+  String get ai_reviewNow => 'अभी जाँचें';
+
+  @override
+  String get review_discardDrafts => 'दिख रहे AI ड्राफ़्ट हटाएँ';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return 'जिन $count AI ड्राफ़्ट को किसी ने नहीं बदला, उनके लेबल हटाएँ? लोगों के सुधारे ड्राफ़्ट बने रहेंगे।';
+  }
+
+  @override
+  String get review_discard => 'हटाएँ';
+
+  @override
+  String review_discarded(int count) {
+    return '$count AI ड्राफ़्ट हटा दिए।';
+  }
+
+  @override
+  String get submit_aiDraft => 'AI ड्राफ़्ट जैसा है (अभी नहीं देखा)';
+
+  @override
+  String get stage_empty => 'खाली';
+
+  @override
+  String get stage_aiDraft => 'AI ड्राफ़्ट';
+
+  @override
+  String get stage_labeled => 'लेबल किया';
+
+  @override
+  String get stage_submitted => 'जमा किया';
+
+  @override
+  String get stage_needsFix => 'सुधार ज़रूरी';
+
+  @override
+  String get stage_approved => 'स्वीकृत';
+
+  @override
+  String get stage_changed => 'स्वीकृति के बाद बदला';
+
+  @override
+  String get labeling_changedTitle => 'यह लेबल स्वीकृति के बाद बदला गया है';
+
+  @override
+  String get labeling_changedBody =>
+      'ऐसे ही छोड़ने पर समीक्षक इसे फिर से जांचेंगे।';
+
+  @override
+  String get review_sortLowConfidence => 'कम भरोसे वाले पहले';
+
+  @override
+  String review_confidence(int percent) {
+    return 'भरोसा $percent%';
+  }
+
+  @override
+  String get review_noScore => 'कोई स्कोर नहीं';
+
+  @override
+  String get labeling_needsFixTitle => 'समीक्षक ने सुधार मांगा है';
+
+  @override
+  String get labeling_needsFixBody =>
+      'लेबल ठीक करें, फिर समीक्षक इसे दोबारा जांचेंगे।';
+
+  @override
+  String get labeling_needsFixSubmit =>
+      'लेबल ठीक करके इसे समीक्षा के लिए फिर से जमा करें।';
+
+  @override
+  String get labeling_fixedTitle => 'ठीक किया, समीक्षक का इंतज़ार है';
+
+  @override
+  String get labeling_fixedBody =>
+      'समीक्षक के स्वीकार करते ही यह पूरा हो जाएगा।';
+
+  @override
+  String get labeling_fixedSubmit =>
+      'इसे फिर से जमा करें ताकि समीक्षक स्वीकार कर सकें।';
+
+  @override
+  String get review_fixedSinceFlag => 'अनुरोध के बाद ठीक किया';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return 'बिना जांचे $ai AI ड्राफ़्ट और सुधार ज़रूरी $fix आइटम भी शामिल होंगे।';
+  }
+
+  @override
+  String get cycle_review => 'समीक्षा';
+
+  @override
+  String get cycle_byHand => 'खुद लेबल करें';
+
+  @override
+  String get cycle_fixAgain => 'ठीक करके फिर भेजें';
+
+  @override
+  String get cycle_changed => 'स्वीकृति के बाद बदलने पर फिर समीक्षा';
+
+  @override
+  String get guide_cycle_t => 'लेबलिंग से स्वीकृति तक';
+
+  @override
+  String get guide_cycle_b =>
+      'सुधार के लिए लौटा आइटम ठीक करने पर फिर समीक्षा में जाता है। स्वीकृत लेबल बदलने पर फिर समीक्षा होती है।';
+
+  @override
+  String get firstSteps_cycle => 'प्रवाह देखें';
+
+  @override
+  String get flow_kind => 'नाम और प्रकार';
+
+  @override
+  String get flow_data => 'डेटा';
+
+  @override
+  String get flow_classes => 'क्लास';
+
+  @override
+  String get flow_labeling => 'लेबलिंग';
+
+  @override
+  String get flow_suggest => 'नामों से सुझाव';
+
+  @override
+  String get flow_invite => 'आमंत्रण लिंक';
+
+  @override
+  String get flow_submit => 'जमा करें';
+
+  @override
+  String get flow_readOnly => 'केवल पढ़ना';
+
+  @override
+  String get flow_agent => 'PC एजेंट';
+
+  @override
+  String get flow_import => 'अनुमान लाएं';
+
+  @override
+  String get flow_examples => 'मानव उदाहरण';
+
+  @override
+  String get flow_checkFix => 'जांचें या सुधारें';
+
+  @override
+  String get guide_pc0_t => 'प्रोजेक्ट एक नज़र में';
+
+  @override
+  String get guide_pc0_b =>
+      'बनाएं, लेबल करें, समीक्षा करें और एक्सपोर्ट करें। पहले डेटा जोड़ें तो फ़ाइल नामों से क्लास के सुझाव मिलते हैं।';
+
+  @override
+  String get guide_cb0_t => 'साथ काम एक नज़र में';
+
+  @override
+  String get guide_cb0_b =>
+      'मालिक लिंक से सदस्यों को बुलाते हैं। संपादक जो जमा करते हैं, समीक्षक उसे स्वीकार करते हैं या लौटाते हैं।';
+
+  @override
+  String get guide_ai0_t => 'AI ड्राफ़्ट एक नज़र में';
+
+  @override
+  String get guide_ai0_b =>
+      'किसी भी तरीके से चलाएं, नतीजे AI ड्राफ़्ट बनकर आते हैं। कोई व्यक्ति जांचे या सुधारे तो वे लेबल बनते हैं। कुछ मानव लेबल उदाहरण के रूप में देने से AI बेहतर मेल खाता है।';
+
+  @override
+  String get guide_title_ai => 'AI ड्राफ़्ट का उपयोग';
 }

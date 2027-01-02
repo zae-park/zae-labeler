@@ -32,6 +32,8 @@ import '../shared/ui/widgets/font_warmup.dart';
 import '../shared/ui/theme/app_theme.dart';
 import '../shared/text/keep_words_l10n.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class ZaeLabeler extends StatefulWidget {
   final Locale systemLocale;
   const ZaeLabeler({super.key, required this.systemLocale});
@@ -157,13 +159,13 @@ class _StartFailed extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.error_outline, size: 48, color: theme.colorScheme.error),
+                Icon(LucideIcons.circleAlert, size: 48, color: theme.colorScheme.error),
                 const SizedBox(height: 16),
                 Text(l.app_startFailed, style: theme.textTheme.titleLarge, textAlign: TextAlign.center),
                 const SizedBox(height: 8),
                 SelectableText('$error', style: theme.textTheme.bodySmall, textAlign: TextAlign.center),
                 const SizedBox(height: 24),
-                FilledButton.icon(onPressed: onRetry, icon: const Icon(Icons.refresh_rounded), label: Text(l.common_retry)),
+                FilledButton.icon(onPressed: onRetry, icon: const Icon(LucideIcons.refreshCw), label: Text(l.common_retry)),
               ],
             ),
           ),

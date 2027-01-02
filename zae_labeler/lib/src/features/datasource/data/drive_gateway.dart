@@ -1,8 +1,9 @@
 // lib/src/features/datasource/data/drive_gateway.dart
 //
-// Google Drive 파일 고르기(웹). Google Identity Services로 `drive.file` 권한 토큰을 받고,
-// Google Picker로 사용자가 고른 파일만 엽니다. 다른 플랫폼은 지원하지 않습니다.
-import 'drive_gateway_stub.dart' if (dart.library.js_interop) 'drive_gateway_web.dart' as impl;
+// Google Drive 연결. 웹: Google Identity Services로 `drive.file` 권한 토큰을 받고,
+// Google Picker로 사용자가 고른 파일만 엽니다. 데스크톱 앱: 시스템 브라우저로 로그인(drive_gateway_io.dart, 피커 없음).
+// 휴대폰 앱은 지원하지 않습니다.
+import 'drive_gateway_stub.dart' if (dart.library.io) 'drive_gateway_io.dart' if (dart.library.js_interop) 'drive_gateway_web.dart' as impl;
 
 /// 사용자가 고른 파일만 읽는 권한(민감 권한이 아니어서 Google 앱 심사가 필요 없음)
 const driveFileScope = 'https://www.googleapis.com/auth/drive.file';

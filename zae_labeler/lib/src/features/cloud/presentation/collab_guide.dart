@@ -1,12 +1,15 @@
 // lib/src/features/cloud/presentation/collab_guide.dart
 //
 // 공동 작업 사용법 안내: 초대 링크 → 권한 → 데이터 나누기 → 엇갈린 라벨 확정.
+import 'package:zae_labeler/src/shared/ui/guide/overview_diagrams.dart' show collabOverviewStep;
 import 'package:material_ui/material_ui.dart';
 
 import 'package:zae_labeler/l10n/app_localizations.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_dialog.dart';
 import 'package:zae_labeler/src/shared/ui/guide/guide_painter.dart';
 import 'package:zae_labeler/src/shared/ui/i18n.dart';
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 enum CollabGuideScene { invite, roles, data, dispute }
 
@@ -71,11 +74,11 @@ class CollabGuidePainter extends GuidePainter {
     final btn = Rect.fromLTWH(sheet.left + 14, sheet.top + 70, 232, 24);
     final made = t > 0.36;
     if (!made) {
-      drawButton(c, btn, texts.createLink, icon: Icons.link_rounded, size: 9);
+      drawButton(c, btn, texts.createLink, icon: LucideIcons.link, size: 9);
     } else {
       // 만들어진 링크 + 복사
       drawCard(c, btn, radius: 8, color: scheme.surfaceContainerHigh, outline: false);
-      drawIcon(c, Icons.link_rounded, Offset(btn.left + 12, btn.center.dy), size: 12, color: scheme.primary);
+      drawIcon(c, LucideIcons.link, Offset(btn.left + 12, btn.center.dy), size: 12, color: scheme.primary);
       drawText(c, 'zae-labeler…/join/7f3a…', Offset(btn.left + 24, btn.center.dy - 6), size: 8.5, color: scheme.onSurfaceVariant, maxWidth: 150);
       final copy = Rect.fromLTWH(btn.right - 52, btn.top + 3, 48, 18);
       drawButton(c, copy, t > 0.6 ? '✓' : texts.copy, size: 8.5);
@@ -105,7 +108,7 @@ class CollabGuidePainter extends GuidePainter {
 
   void _roles(Canvas c) {
     final roles = [texts.editor, texts.reviewer, texts.viewer];
-    final icons = [Icons.edit_outlined, Icons.fact_check_outlined, Icons.visibility_outlined];
+    final icons = [LucideIcons.pencil, LucideIcons.clipboardCheck, LucideIcons.eye];
     // 세 번째 멤버 역할이 보기 → 검수로 바뀝니다
     final changed = t > 0.62;
     for (var i = 0; i < 3; i++) {
@@ -116,7 +119,7 @@ class CollabGuidePainter extends GuidePainter {
       drawBar(c, Rect.fromLTWH(r.left + 42, r.center.dy + 3, 46, 4), color: scheme.outlineVariant.withValues(alpha: 0.4));
       final role = i == 2 && changed ? 1 : i;
       final chip = Rect.fromLTWH(r.right - 78, r.center.dy - 10, 66, 20);
-      c.drawRRect(RRect.fromRectAndRadius(chip, const Radius.circular(10)), Paint()..color = scheme.secondaryContainer);
+      c.drawRRect(RRect.fromRectAndRadius(chip, const Radius.circular(AppTheme.radiusSm)), Paint()..color = scheme.secondaryContainer);
       drawIcon(c, icons[role], Offset(chip.left + 12, chip.center.dy), size: 11, color: scheme.onSecondaryContainer);
       drawText(c, '${roles[role]} ▾', Offset(chip.left + 22, chip.center.dy - 6), size: 9, bold: true, color: scheme.onSecondaryContainer);
     }
@@ -194,7 +197,7 @@ class CollabGuidePainter extends GuidePainter {
       }
     }
     final btn = const Rect.fromLTWH(14, 146, 84, 22);
-    drawButton(c, btn, texts.upload, icon: Icons.cloud_upload_outlined, size: 8.5);
+    drawButton(c, btn, texts.upload, icon: LucideIcons.cloudUpload, size: 8.5);
     pointerTap(c, const Offset(140, 175), btn.center, a: 0.0, b: 0.1, press: 0.12);
   }
 
@@ -228,7 +231,7 @@ class CollabGuidePainter extends GuidePainter {
     if (t > 0.25) {
       final badge = Rect.fromCenter(center: img.topCenter.translate(0, -2), width: 70, height: 16);
       final color = pending ? Colors.amber.shade800 : Colors.green.shade700;
-      c.drawRRect(RRect.fromRectAndRadius(badge, const Radius.circular(8)), Paint()..color = color);
+      c.drawRRect(RRect.fromRectAndRadius(badge, const Radius.circular(AppTheme.radiusXs)), Paint()..color = color);
       drawText(c, pending ? texts.disputed : '✓', badge.center, size: 8.5, bold: true, center: true, color: Colors.white);
     }
     // 아래: 검수자의 선택지 두 개
@@ -239,7 +242,7 @@ class CollabGuidePainter extends GuidePainter {
       drawCard(c, opts[i], radius: 8, color: sel ? scheme.primaryContainer : null);
       if (sel) {
         c.drawRRect(
-          RRect.fromRectAndRadius(opts[i], const Radius.circular(8)),
+          RRect.fromRectAndRadius(opts[i], const Radius.circular(AppTheme.radiusXs)),
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 2
@@ -283,6 +286,8 @@ List<GuideStep> collabGuideSteps(AppLocalizations l) {
     body,
   );
   return [
+    // 첫 장: 누가 무엇을 하는지 한눈에
+    collabOverviewStep(l),
     step(CollabGuideScene.invite, l.guide_cb1_t, l.guide_cb1_b),
     step(CollabGuideScene.roles, l.guide_cb2_t, l.guide_cb2_b),
     step(CollabGuideScene.data, l.guide_cb3_t, l.guide_cb3_b),

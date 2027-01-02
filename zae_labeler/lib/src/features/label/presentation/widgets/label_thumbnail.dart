@@ -19,6 +19,9 @@ import '../../application/export/image_codec.dart' show imageSizeOf;
 import '../../application/view_models/thumbnail_loader.dart';
 import 'segmentation_grid.dart' show segmentationColorFor;
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 앱 전체가 함께 쓰는 썸네일 보관소(라벨링 화면 밖: 검수·가져오기·데이터 목록).
 final appThumbnailsProvider = Provider<ThumbnailLoader>((ref) {
   final storage = ref.watch(storageHelperProvider);
@@ -41,10 +44,10 @@ bool isImageData(DataInfo info) {
 }
 
 IconData _typeIcon(DataInfo info) => switch (FileTypeX.fromFilename(info.fileName)) {
-  FileType.series => Icons.show_chart_rounded,
-  FileType.object => Icons.data_object_rounded,
-  FileType.text => Icons.notes_rounded,
-  _ => Icons.insert_drive_file_outlined,
+  FileType.series => LucideIcons.chartLine,
+  FileType.object => LucideIcons.braces,
+  FileType.text => LucideIcons.text,
+  _ => LucideIcons.file,
 };
 
 /// 라벨을 겹친 썸네일. [label]이 없으면 그림만 보여 줍니다.
@@ -67,7 +70,7 @@ class LabelThumbnail extends ConsumerStatefulWidget {
     this.label,
     this.classes = const [],
     this.size = 48,
-    this.borderRadius = const BorderRadius.all(Radius.circular(8)),
+    this.borderRadius = const BorderRadius.all(Radius.circular(AppTheme.radiusXs)),
     this.loader,
     this.cover = false,
   });
@@ -158,7 +161,7 @@ class _LabelThumbnailState extends ConsumerState<LabelThumbnail> {
       final image = isImageData(widget.info);
       child = Center(
         child: Icon(
-          image ? (_failed ? Icons.broken_image_outlined : Icons.image_outlined) : _typeIcon(widget.info),
+          image ? (_failed ? LucideIcons.imageOff : LucideIcons.image) : _typeIcon(widget.info),
           size: widget.size * 0.42,
           color: scheme.onSurfaceVariant,
         ),
@@ -178,9 +181,13 @@ class _LabelThumbnailState extends ConsumerState<LabelThumbnail> {
 class LabelOverlayPainter extends CustomPainter {
   final LabelModel label;
   final List<String> classes;
-  LabelOverlayPainter(this.label, this.classes);
+
+  /// 주면 클래스 색 대신 이 색 하나로 그립니다(여러 사람의 라벨을 겹쳐 비교할 때 사람마다 다른 색).
+  final Color? tint;
+  LabelOverlayPainter(this.label, this.classes, {this.tint});
 
   Color _colorOf(String c) {
+    if (tint case final t?) return t;
     final i = classes.indexOf(c);
     return segmentationColorFor(i < 0 ? (c.hashCode & 0x7fffffff) : i);
   }
@@ -212,7 +219,7 @@ class LabelOverlayPainter extends CustomPainter {
           canvas.drawPath(path, line(c));
         }
       case KeypointLabelModel(:final instances):
-        final c = segmentationColorFor(0);
+        final c = tint ?? segmentationColorFor(0);
         for (final inst in instances) {
           for (final k in inst.points) {
             if (!k.visible) continue;
@@ -234,5 +241,113 @@ class LabelOverlayPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(LabelOverlayPainter old) => old.label != label || old.classes != classes;
+  bool shouldRepaint(LabelOverlayPainter old) => old.label != label || old.classes != classes || old.tint != tint;
+}
+
+/// 검수 미리보기처럼 크게 보여 줄 때: 원본을 읽어(보기용으로 긴 변 [maxDecode]까지) 라벨을 겹칩니다.
+/// 읽는 동안에는 작은 썸네일을 늘려 보여 줍니다. 최근 본 몇 개는 기억해 앞뒤로 오갈 때 다시 읽지 않습니다.
+class LabelPreview extends ConsumerStatefulWidget {
+  final DataInfo info;
+  final LabelModel? label;
+  final List<String> classes;
+  final double size;
+  final int maxDecode;
+
+  /// 주면 [label] 대신 이 라벨들을 각자의 색으로 겹칩니다(의견 불일치 비교).
+  final List<(LabelModel, Color)> overlays;
+  const LabelPreview({super.key, required this.info, this.label, this.classes = const [], required this.size, this.maxDecode = 1600, this.overlays = const []});
+
+  @override
+  ConsumerState<LabelPreview> createState() => _LabelPreviewState();
+}
+
+class _LabelPreviewState extends ConsumerState<LabelPreview> {
+  static final Map<String, (Uint8List, (int, int))> _recent = {};
+  (Uint8List, (int, int))? _img;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant LabelPreview old) {
+    super.didUpdateWidget(old);
+    if (old.info.id != widget.info.id) _load();
+  }
+
+  Future<void> _load() async {
+    final info = widget.info;
+    final hit = _recent.remove(info.id);
+    if (hit != null) _recent[info.id] = hit;
+    _img = hit;
+    if (hit != null || !isImageData(info)) return;
+    try {
+      final b64 = (info.base64Content ?? '').trim();
+      final bytes = b64.isNotEmpty
+          ? displayableImageBytes(base64Decode(b64.contains(',') ? b64.split(',').last : b64))
+          : displayableImageBytes(await ref.read(storageHelperProvider).readDataBytes(info));
+      final px = imageSizeOf(bytes);
+      if (px == null || !mounted || widget.info.id != info.id) return;
+      _recent[info.id] = (bytes, px);
+      while (_recent.length > 4) {
+        _recent.remove(_recent.keys.first);
+      }
+      setState(() => _img = (bytes, px));
+    } catch (_) {
+      // 못 읽으면 썸네일을 그대로 둡니다
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final img = _img;
+    if (img == null) {
+      return LabelThumbnail(
+        info: widget.info,
+        label: widget.overlays.isEmpty ? widget.label : null,
+        classes: widget.classes,
+        size: widget.size,
+        borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+      );
+    }
+    final (bytes, (w, h)) = img;
+    return ClipRRect(
+      key: const Key('label-preview-full'),
+      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
+      child: SizedBox.square(
+        dimension: widget.size,
+        child: ColoredBox(
+          color: Theme.of(context).colorScheme.surfaceContainerHighest,
+          child: FittedBox(
+            child: SizedBox(
+              width: w.toDouble(),
+              height: h.toDouble(),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image(
+                    image: ResizeImage(
+                      MemoryImage(bytes),
+                      width: widget.maxDecode,
+                      height: widget.maxDecode,
+                      policy: ResizeImagePolicy.fit,
+                      allowUpscaling: false,
+                    ),
+                    fit: BoxFit.fill,
+                    gaplessPlayback: true,
+                    filterQuality: FilterQuality.medium,
+                  ),
+                  if (widget.overlays.isEmpty)
+                    if (widget.label case final label?) CustomPaint(painter: LabelOverlayPainter(label, widget.classes)),
+                  for (final (label, color) in widget.overlays) CustomPaint(painter: LabelOverlayPainter(label, widget.classes, tint: color)),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

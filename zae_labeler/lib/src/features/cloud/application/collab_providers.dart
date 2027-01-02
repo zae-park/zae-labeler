@@ -86,6 +86,14 @@ final currentUidProvider = Provider<String?>((ref) {
   }
 });
 
+/// 이 프로젝트에서 검수 확인을 할 수 있는지: 혼자 쓰는 프로젝트는 언제나, 공동 작업은 소유자·검수자만.
+/// (편집자가 자기 라벨을 스스로 확인하지 않게)
+final canApproveProvider = Provider.family<bool, String>((ref, projectId) {
+  final meta = ref.watch(sharedMetaProvider(projectId));
+  if (meta == null) return true;
+  return meta.roleOf(ref.watch(currentUidProvider))?.canResolve ?? false;
+});
+
 /// 열 때 받은 초대 코드(웹 주소의 `?join=`). 처리하면 비웁니다.
 class PendingInvite extends Notifier<String?> {
   @override

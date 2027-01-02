@@ -7,6 +7,8 @@ import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
 
 import '../../domain/project_stats.dart';
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class ReviewOverview extends StatelessWidget {
   final ProjectStats stats;
   final StatusFilter status;
@@ -75,9 +77,9 @@ class ReviewOverview extends StatelessWidget {
         const SizedBox(height: 8),
         _StackedBar(
           parts: [
-            (stats.approved, Colors.green.shade600),
+            (stats.approved, context.tones.success),
             (stats.needsFix, theme.colorScheme.error),
-            (stats.aiSuggested, theme.colorScheme.tertiary),
+            (stats.aiSuggested, context.tones.ai),
             (stats.unreviewed, colors.incomplete),
           ],
         ),
@@ -87,7 +89,7 @@ class ReviewOverview extends StatelessWidget {
             _StatChip(
               label: l.review_approved,
               value: stats.approved,
-              color: Colors.green.shade600,
+              color: context.tones.success,
               selected: review == ReviewFilter.approved,
               onTap: () => onReview(ReviewFilter.approved),
             ),
@@ -102,7 +104,7 @@ class ReviewOverview extends StatelessWidget {
               _StatChip(
                 label: l.review_aiSuggested,
                 value: stats.aiSuggested,
-                color: theme.colorScheme.tertiary,
+                color: context.tones.ai,
                 selected: review == ReviewFilter.aiSuggested,
                 onTap: () => onReview(ReviewFilter.aiSuggested),
               ),
@@ -120,7 +122,7 @@ class ReviewOverview extends StatelessWidget {
           Row(
             key: const Key('review-ai-accuracy'),
             children: [
-              Icon(Icons.smart_toy_outlined, size: 18, color: theme.colorScheme.tertiary),
+              Icon(LucideIcons.sparkles, size: 18, color: context.tones.ai),
               const SizedBox(width: 6),
               Expanded(child: Text(l.review_aiAccuracy, style: theme.textTheme.titleSmall)),
               Text(
@@ -132,16 +134,14 @@ class ReviewOverview extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 8),
-          _StackedBar(
-            parts: [(stats.aiAsIs, Colors.green.shade600), (stats.aiEdited, Colors.orange.shade600), (stats.aiSuggested, theme.colorScheme.tertiary)],
-          ),
+          _StackedBar(parts: [(stats.aiAsIs, context.tones.success), (stats.aiEdited, context.tones.caution), (stats.aiSuggested, context.tones.ai)]),
           const SizedBox(height: 8),
           _ChipRow(
             children: [
               _StatChip(
                 label: l.review_aiAsIs,
                 value: stats.aiAsIs,
-                color: Colors.green.shade600,
+                color: context.tones.success,
                 selected: false,
                 onTap: () => onReview(ReviewFilter.approved),
               ),
@@ -149,14 +149,14 @@ class ReviewOverview extends StatelessWidget {
                 key: const Key('review-ai-edited-chip'),
                 label: l.review_aiEdited,
                 value: stats.aiEditedAll,
-                color: Colors.orange.shade600,
+                color: context.tones.caution,
                 selected: review == ReviewFilter.aiEdited,
                 onTap: () => onReview(ReviewFilter.aiEdited),
               ),
               _StatChip(
                 label: l.review_aiPending,
                 value: stats.aiSuggested,
-                color: theme.colorScheme.tertiary,
+                color: context.tones.ai,
                 selected: review == ReviewFilter.aiSuggested,
                 onTap: () => onReview(ReviewFilter.aiSuggested),
               ),
@@ -239,11 +239,11 @@ class _StatChip extends StatelessWidget {
     return Material(
       color: selected ? scheme.primaryContainer : (theme.brightness == Brightness.light ? scheme.surfaceContainerLowest : scheme.surfaceContainer),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         side: BorderSide(color: selected ? scheme.primary.withValues(alpha: 0.4) : scheme.outlineVariant),
       ),
       child: InkWell(
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(AppTheme.radiusSm),
         onTap: onTap,
         child: ConstrainedBox(
           constraints: const BoxConstraints(minWidth: 72),

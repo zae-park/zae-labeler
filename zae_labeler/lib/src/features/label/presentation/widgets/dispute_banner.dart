@@ -12,6 +12,9 @@ import 'package:zae_labeler/src/shared/ui/i18n.dart';
 import '../../../cloud/cloud.dart';
 import '../../application/view_models/labeling_view_model.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class DisputeBanner extends ConsumerWidget {
   final LabelingViewModel vm;
   const DisputeBanner({super.key, required this.vm});
@@ -74,13 +77,13 @@ class _Banner extends ConsumerWidget {
         : [
             if (d.chosen != null) d.chosen == LabelDispute.custom ? l.dispute_choseCustom : l.dispute_chose(disputeMemberName(l, names, me, d.chosen!)),
             if (d.note.isNotEmpty) l.dispute_note(d.note),
-          ].join(' · ');
+          ].join(', ');
 
     return Material(
       key: Key(open ? 'dispute-banner' : 'dispute-resolved-banner'),
       color: bg,
       elevation: 2,
-      borderRadius: BorderRadius.circular(12),
+      borderRadius: BorderRadius.circular(AppTheme.radiusMd),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(14, 10, 8, 6),
         child: Column(
@@ -89,7 +92,7 @@ class _Banner extends ConsumerWidget {
           children: [
             Row(
               children: [
-                Icon(open ? Icons.call_split_rounded : Icons.gavel_rounded, size: 20, color: fg),
+                Icon(open ? LucideIcons.split : LucideIcons.gavel, size: 20, color: fg),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Text(

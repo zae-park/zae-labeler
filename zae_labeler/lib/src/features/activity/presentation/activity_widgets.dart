@@ -15,15 +15,7 @@ import '../../label/label.dart';
 import '../../project/project.dart';
 import '../domain/activity_event.dart';
 
-/// "방금 / n분 전 / n시간 전 / n일 전 / 날짜"
-String relativeTime(AppLocalizations l, DateTime at, {DateTime? now}) {
-  final d = (now ?? DateTime.now()).difference(at);
-  if (d.inMinutes < 1) return l.activity_justNow;
-  if (d.inHours < 1) return l.activity_minutesAgo(d.inMinutes);
-  if (d.inDays < 1) return l.activity_hoursAgo(d.inHours);
-  if (d.inDays < 7) return l.activity_daysAgo(d.inDays);
-  return dayKey(at);
-}
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 String actorLabel(AppLocalizations l, ActivityActor a) {
   if (a.isLocal) return l.activity_me;
@@ -46,14 +38,14 @@ String eventText(AppLocalizations l, ActivityEvent e) {
 }
 
 IconData eventIcon(ActivityType t) => switch (t) {
-  ActivityType.labeled => Icons.edit_outlined,
-  ActivityType.cleared => Icons.backspace_outlined,
-  ActivityType.reviewApproved => Icons.check_circle_outline,
-  ActivityType.reviewNeedsFix => Icons.flag_outlined,
-  ActivityType.reviewAiSuggested => Icons.auto_awesome_outlined,
-  ActivityType.reviewCleared => Icons.remove_done_outlined,
-  ActivityType.predictionsImported => Icons.upload_file_outlined,
-  ActivityType.agentLabeled => Icons.smart_toy_outlined,
+  ActivityType.labeled => LucideIcons.pencil,
+  ActivityType.cleared => LucideIcons.delete,
+  ActivityType.reviewApproved => LucideIcons.circleCheck,
+  ActivityType.reviewNeedsFix => LucideIcons.flag,
+  ActivityType.reviewAiSuggested => LucideIcons.sparkles,
+  ActivityType.reviewCleared => LucideIcons.listX,
+  ActivityType.predictionsImported => LucideIcons.fileUp,
+  ActivityType.agentLabeled => LucideIcons.bot,
 };
 
 /// 이력의 항목을 라벨링 화면에서 엽니다(그 항목이 아직 있으면).
@@ -100,10 +92,15 @@ class ProgressTrendChart extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = StatusColors.of(context);
     final shown = points.length > maxDays ? points.sublist(points.length - maxDays) : points;
-    if (shown.isEmpty) {
+    // 하루치만 있으면 선이 아니라 덩어리 하나라 뜻이 없습니다: 이틀 이상 쌓이면 그립니다.
+    if (shown.length < 2) {
       return Padding(
+        key: const Key('progress-trend-empty'),
         padding: const EdgeInsets.symmetric(vertical: 12),
-        child: Text(l.activity_noProgress, style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+        child: Text(
+          shown.isEmpty ? l.activity_noProgress : l.activity_trendSoon,
+          style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+        ),
       );
     }
     final last = shown.last;
@@ -195,14 +192,20 @@ class ActivityTile extends StatelessWidget {
   final ActivityEvent event;
   final VoidCallback? onTap;
 
-  const ActivityTile({super.key, required this.event, this.onTap});
+  /// 여러 프로젝트를 모아 볼 때(활동 탭) 앞에 붙일 프로젝트 이름
+  final String? projectName;
+
+  /// 시각 대신 "3시간 전"처럼(날짜 묶음 없이 보여 줄 때)
+  final bool relative;
+
+  const ActivityTile({super.key, required this.event, this.onTap, this.projectName, this.relative = false});
 
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
     final theme = Theme.of(context);
-    final time = '${event.at.hour.toString().padLeft(2, '0')}:${event.at.minute.toString().padLeft(2, '0')}';
-    final detail = (event.detail ?? '').isEmpty ? '' : ' · ${event.detail}';
+    final time = relative ? relativeTime(l, event.at) : '${event.at.hour.toString().padLeft(2, '0')}:${event.at.minute.toString().padLeft(2, '0')}';
+    final detail = (event.detail ?? '').isEmpty ? '' : ', ${event.detail}';
     return ListTile(
       dense: true,
       onTap: onTap,
@@ -212,8 +215,8 @@ class ActivityTile extends StatelessWidget {
         child: Icon(eventIcon(event.type), size: 18, color: theme.colorScheme.onSecondaryContainer),
       ),
       title: Text(eventText(l, event), maxLines: 1, overflow: TextOverflow.ellipsis),
-      subtitle: Text('${actorLabel(l, event.actor)} · $time$detail', maxLines: 1, overflow: TextOverflow.ellipsis),
-      trailing: onTap == null ? null : const Icon(Icons.chevron_right_rounded, size: 18),
+      subtitle: Text('${projectName == null ? '' : '$projectName, '}${actorLabel(l, event.actor)}, $time$detail', maxLines: 1, overflow: TextOverflow.ellipsis),
+      trailing: onTap == null ? null : const Icon(LucideIcons.chevronRight, size: 18),
     );
   }
 }

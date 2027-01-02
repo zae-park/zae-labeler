@@ -11,6 +11,10 @@ import '../../application/labeling_providers.dart';
 import '../widgets/dispute_banner.dart';
 import '../widgets/folder_permission_gate.dart';
 
+import 'package:zae_labeler/src/shared/ui/widgets/empty_state.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart' show DialogTone;
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// 라벨링 진입 페이지.
 /// VM 생성·초기화·dispose는 [labelingViewModelProvider]가 담당하고,
 /// 이 페이지는 상태(로딩/에러/데이터)에 따라 모드별 페이지를 보여주기만 합니다.
@@ -85,18 +89,15 @@ class _LabelingBodyState extends ConsumerState<_LabelingBody> {
         debugPrint('❌ Labeling init error: $error\n$stack');
         return Scaffold(
           appBar: AppBar(title: Text(project.name)),
-          body: Center(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(Icons.error_outline, size: 40, color: Theme.of(context).colorScheme.error),
-                const SizedBox(height: 12),
-                Text(context.l10n.labeling_initFailed, style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 8),
-                Text('$error', textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-                const SizedBox(height: 16),
-                FilledButton.icon(onPressed: () => ref.invalidate(provider), icon: const Icon(Icons.refresh_rounded), label: Text(context.l10n.common_retry)),
-              ],
+          body: EmptyState(
+            icon: LucideIcons.circleAlert,
+            tone: DialogTone.danger,
+            title: context.l10n.labeling_initFailed,
+            message: '$error',
+            action: FilledButton.icon(
+              onPressed: () => ref.invalidate(provider),
+              icon: const Icon(LucideIcons.refreshCw),
+              label: Text(context.l10n.common_retry),
             ),
           ),
         );

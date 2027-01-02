@@ -81,7 +81,7 @@ void main() {
     expect(_value(t, 'admin-stat-shared'), contains('5'));
     expect(_value(t, 'admin-stat-shared'), contains('2 active in 7 days'));
     expect(_value(t, 'admin-stat-invites'), contains('3'));
-    expect(find.textContaining('Off · 2 operators'), findsOneWidget);
+    expect(find.textContaining('Off, 2 operators'), findsOneWidget);
     expect(find.text('Kim'), findsOneWidget);
     expect(find.byKey(const Key('admin-stats-error')), findsNothing);
 

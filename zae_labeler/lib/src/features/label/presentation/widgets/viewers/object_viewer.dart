@@ -5,6 +5,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'text_viewer.dart' show TextPage;
 
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 /// JSON 데이터 보기: 키·값을 들여쓴 나무 모양으로 보여 주고, 안쪽 객체·배열은 접었다 펼 수 있습니다.
 class ObjectViewer extends StatelessWidget {
   final Map<String, dynamic> jsonData;
@@ -21,7 +23,7 @@ class ObjectViewer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (jsonData.isEmpty) return const Center(child: Icon(Icons.data_object_rounded));
+    if (jsonData.isEmpty) return const Center(child: Icon(LucideIcons.braces));
     return TextPage(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -72,7 +74,7 @@ class _JsonNodeState extends State<_JsonNode> {
                   AnimatedRotation(
                     turns: _open ? 0.25 : 0,
                     duration: const Duration(milliseconds: 150),
-                    child: Icon(Icons.chevron_right_rounded, size: 18, color: scheme.onSurfaceVariant),
+                    child: Icon(LucideIcons.chevronRight, size: 18, color: scheme.onSurfaceVariant),
                   ),
                   keyText,
                   const SizedBox(width: 8),

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
+import 'package:zae_labeler/src/core/di/first_steps_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:zae_labeler/src/shared/ui/common_widgets.dart';
@@ -21,6 +22,10 @@ import '../../../project/project.dart';
 import '../../application/export/label_exporter.dart';
 import '../../../../core/models/label/label_model.dart';
 import 'export_preview.dart';
+
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
 
 /// 라벨 내보내기: 형식(여러 개)과 옵션을 고르면 파일을 만들어 내려받게 합니다.
 /// 고른 형식·옵션은 기억해 두었다가 다음에 그대로 보여 줍니다.
@@ -80,6 +85,9 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
   late bool _labeledOnly;
   bool _approvedOnly = false;
 
+  int get _unreviewedAi => _project.review.marks.values.where((m) => m.status == ReviewStatus.aiSuggested && !m.edited).length;
+  int get _needsFix => _project.review.count(ReviewStatus.needsFix);
+
   /// 공동 작업에서 검수 대기 중인 항목은 기본으로 뺍니다.
   bool _excludeDisputed = true;
   bool _busy = false;
@@ -131,7 +139,10 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
       final saved = await widget.saver(artifact.bytes, artifact.fileName, mimeType: artifact.mimeType);
       if (!mounted) return;
       Navigator.pop(context);
-      if (saved != null) GlobalAlertManager.show(context, l.export_done(artifact.fileName), type: AlertType.success);
+      if (saved != null) {
+        ref.read(firstStepsProvider.notifier).mark(FirstStep.export);
+        GlobalAlertManager.show(context, l.export_done(artifact.fileName), type: AlertType.success);
+      }
     } catch (e) {
       if (!mounted) return;
       setState(() => _busy = false);
@@ -173,7 +184,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
           dense: true,
           visualDensity: VisualDensity.compact,
           controlAffinity: ListTileControlAffinity.leading,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
           selected: f == _focused,
           selectedTileColor: theme.colorScheme.secondaryContainer.withValues(alpha: 0.5),
           value: _selected.contains(f),
@@ -203,6 +214,27 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
         value: _approvedOnly,
         onChanged: _busy ? null : (v) => setState(() => _approvedOnly = v),
       ),
+    // 승인된 것만이 아니면 검수 전 항목(확인하지 않은 AI 초벌, 수정 필요)도 나간다는 것을 알려 줍니다
+    if (!_approvedOnly && (_unreviewedAi > 0 || _needsFix > 0))
+      Container(
+        key: const Key('export-unreviewed-warn'),
+        margin: const EdgeInsets.only(bottom: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        decoration: BoxDecoration(color: context.tones.cautionContainer, borderRadius: BorderRadius.circular(AppTheme.radiusSm)),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Icon(LucideIcons.triangleAlert, size: 16, color: context.tones.onCautionContainer),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l.export_unreviewedWarn(_unreviewedAi, _needsFix),
+                style: theme.textTheme.bodySmall?.copyWith(color: context.tones.onCautionContainer),
+              ),
+            ),
+          ],
+        ),
+      ),
     if (ref.watch(openDisputesProvider(widget.project.id)).isNotEmpty)
       SwitchListTile(
         key: const ValueKey('opt-exclude-disputed'),
@@ -223,8 +255,8 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
       onChanged: _busy ? null : (v) => setState(() => _includeData = v),
     ),
     const SizedBox(height: 8),
-    _note(theme, _producesZip ? Icons.folder_zip_outlined : Icons.insert_drive_file_outlined, _producesZip ? l.export_resultZip : l.export_resultSingle, muted),
-    if (kIsWeb) ...[const SizedBox(height: 4), _note(theme, Icons.lock_outline, l.export_browserNote, muted)],
+    _note(theme, _producesZip ? LucideIcons.folderArchive : LucideIcons.file, _producesZip ? l.export_resultZip : l.export_resultSingle, muted),
+    if (kIsWeb) ...[const SizedBox(height: 4), _note(theme, LucideIcons.lock, l.export_browserNote, muted)],
   ];
 
   Widget _note(ThemeData theme, IconData icon, String text, TextStyle? muted) => Row(
@@ -305,7 +337,9 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
       );
     }
 
-    return AlertDialog(
+    return AppDialog(
+      iconData: LucideIcons.download,
+      tone: DialogTone.primary,
       title: Text(l.export_title),
       insetPadding: EdgeInsets.symmetric(horizontal: wide ? 40 : 16, vertical: 24),
       content: content,
@@ -313,7 +347,7 @@ class _ExportDialogState extends ConsumerState<ExportDialog> {
         TextButton(onPressed: _busy ? null : () => Navigator.pop(context), child: Text(l.common_cancel)),
         FilledButton.icon(
           onPressed: _busy || _selected.isEmpty ? null : _export,
-          icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.download_rounded),
+          icon: _busy ? const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(LucideIcons.download),
           label: Text(_busy ? l.export_running : (_selected.isEmpty ? l.export_noFormat : l.export_run)),
         ),
       ],

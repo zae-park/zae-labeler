@@ -15,6 +15,10 @@ import '../widgets/mode_icon.dart';
 import 'data_section.dart';
 import '../../application/project_editor_provider.dart';
 
+import 'package:zae_labeler/src/shared/ui/theme/app_theme.dart';
+import 'package:zae_labeler/src/shared/ui/widgets/app_dialog.dart';
+import 'package:zae_labeler/src/shared/ui/icons/lucide_icons.dart';
+
 class ConfigBasicsSection extends StatefulWidget {
   final ProjectEditorState state;
   final ProjectEditorNotifier editor;
@@ -39,7 +43,9 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
       final l = context.l10n;
       final ok = await showDialog<bool>(
         context: context,
-        builder: (c) => AlertDialog(
+        builder: (c) => AppDialog(
+          iconData: LucideIcons.arrowLeftRight,
+          tone: DialogTone.caution,
           title: Text(l.configPage_modeChangeTitle),
           content: Text(l.configPage_modeChangeBody(count)),
           actions: [
@@ -68,7 +74,13 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
         TextFormField(
           key: const ValueKey('project-name'),
           initialValue: state.project.name,
-          decoration: InputDecoration(labelText: l.project_name, errorText: state.error, errorMaxLines: 3),
+          decoration: InputDecoration(
+            labelText: l.project_name,
+            hintText: l.configPage_defaultName,
+            floatingLabelBehavior: FloatingLabelBehavior.always,
+            errorText: state.error,
+            errorMaxLines: 3,
+          ),
           onChanged: editor.setName,
         ),
         const SizedBox(height: 24),
@@ -137,7 +149,7 @@ class _BasicsSectionState extends State<ConfigBasicsSection> {
             child: TextButton.icon(
               key: const Key('mode-toggle'),
               onPressed: () => setState(() => _showAllModes = !_showAllModes),
-              icon: Icon(_showAllModes ? Icons.expand_less_rounded : Icons.swap_horiz_rounded),
+              icon: Icon(_showAllModes ? LucideIcons.chevronUp : LucideIcons.arrowLeftRight),
               label: Text(_showAllModes ? l.configPage_hideModes : l.configPage_changeMode),
             ),
           ),
@@ -233,11 +245,11 @@ class _ModeCard extends StatelessWidget {
       child: Material(
         color: selected ? scheme.primaryContainer : scheme.surfaceContainerLow,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           side: BorderSide(color: selected ? scheme.primary : scheme.outlineVariant, width: selected ? 2 : 1),
         ),
         child: InkWell(
-          borderRadius: BorderRadius.circular(12),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMd),
           onTap: onTap,
           child: Padding(
             padding: const EdgeInsets.all(14),
@@ -283,7 +295,7 @@ class _ModeCard extends StatelessWidget {
                     ],
                   ),
                 ),
-                if (selected) Icon(Icons.check_circle_rounded, color: scheme.primary),
+                if (selected) Icon(LucideIcons.circleCheck, color: scheme.primary),
               ],
             ),
           ),

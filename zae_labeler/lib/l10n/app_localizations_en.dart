@@ -67,9 +67,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No projects available. Please create a project.';
 
   @override
-  String get appbar_onboarding => 'Onboarding Again';
-
-  @override
   String get appbar_refresh => 'Refresh';
 
   @override
@@ -125,10 +122,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configPage_confirm => 'Confirm';
 
   @override
-  String get progressBar_complete => 'complete';
+  String get progressBar_complete => 'labeled';
 
   @override
-  String get progressBar_incomplete => 'incomplete';
+  String get progressBar_incomplete => 'empty';
 
   @override
   String get progressBar_warning => 'warning';
@@ -139,7 +136,7 @@ class AppLocalizationsEn extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'Done: $complete  |  Warning: $warning  |  Incomplete: $incomplete';
+    return 'Labeled: $complete  |  Warning: $warning  |  Empty: $incomplete';
   }
 
   @override
@@ -200,19 +197,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get theme_dark => 'Dark';
 
   @override
-  String get mode_singleClassification => 'Classification (pick one)';
+  String get mode_singleClassification => 'Classify each item (pick one)';
 
   @override
-  String get mode_multiClassification => 'Classification (multiple)';
+  String get mode_multiClassification => 'Classify each item (multiple)';
 
   @override
-  String get mode_crossClassification => 'Cross classification';
+  String get mode_crossClassification => 'Compare pairs';
 
   @override
-  String get mode_singleClassSegmentation => 'Segmentation (binary)';
+  String get mode_singleClassSegmentation => 'Paint areas (yes/no)';
 
   @override
-  String get mode_multiClassSegmentation => 'Segmentation (several classes)';
+  String get mode_multiClassSegmentation => 'Paint areas (several classes)';
 
   @override
   String projectList_loadFailed(String error) {
@@ -275,7 +272,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String labeling_position(String position, String name) {
-    return 'Item $position · $name';
+    return 'Item $position, $name';
   }
 
   @override
@@ -307,15 +304,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notFound_goHome => 'Go home now';
 
   @override
-  String get onboarding_welcome => 'Welcome to ZAE Labeler!';
-
-  @override
-  String get onboarding_project => 'Create a project or import one.';
-
-  @override
-  String get onboarding_label => 'Add data and start labeling.';
-
-  @override
   String get common_close => 'Close';
 
   @override
@@ -325,7 +313,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get labeling_autoAdvance => 'Go to next after labeling';
 
   @override
-  String get labeling_nextIncomplete => 'Next incomplete';
+  String get labeling_nextIncomplete => 'Next unlabeled';
 
   @override
   String get labeling_allComplete => 'Every item is labeled.';
@@ -355,7 +343,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shortcut_firstLast => 'First / last item';
 
   @override
-  String get shortcut_nextIncomplete => 'Next incomplete item';
+  String get shortcut_nextIncomplete => 'Next item without a label';
 
   @override
   String get shortcut_selectClass => 'Select class 1–9';
@@ -453,7 +441,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get projectList_emptyBody =>
-      'Create a project to start labeling, or import a project file.';
+      'A project holds the images or text you want to label and the names you will tag them with. New here? Try the sample first.';
 
   @override
   String projectTile_dataCount(int count) {
@@ -469,6 +457,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectTile_more => 'More actions';
 
   @override
+  String get projectTile_files => 'Export & backup';
+
+  @override
   String get projectTile_exportHint => 'COCO, YOLO and other training formats';
 
   @override
@@ -477,7 +468,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectTile_progress(int complete, int total) {
-    return '$complete / $total done';
+    return 'Labeled $complete / $total';
   }
 
   @override
@@ -488,7 +479,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get account_syncInfo =>
-      'Sign in to sync projects and labels across devices. Data files stay on each device.';
+      'Sign in to continue your projects and labels on any device.\nData files stay on each device.';
 
   @override
   String get account_signIn => 'Sign in';
@@ -544,11 +535,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get configPage_classHint =>
-      'Type a class and press Enter. Paste a comma-separated list to add several at once.';
+      'Classes are the names you will tag items with (e.g. cat, dog). Type one and press Enter, or paste a comma-separated list.';
 
   @override
   String get configPage_classOrderHint =>
-      'Drag to reorder. The first nine get the 1–9 shortcuts.';
+      'Tap a name to rename it, drag to reorder. The first nine get the 1–9 shortcuts.';
 
   @override
   String get configPage_noClasses => 'No classes yet.';
@@ -616,7 +607,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get splash_guestInfo =>
-      'Without signing in, projects and labels are saved in this browser only.';
+      'Without signing in, projects and labels are saved only in this browser.';
 
   @override
   String splash_conflict(String email) {
@@ -869,7 +860,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get folder_unknown => 'Linked folder';
 
   @override
-  String get mode_boundingBox => 'Bounding box';
+  String get mode_boundingBox => 'Boxes';
 
   @override
   String get mode_desc_boundingBox =>
@@ -887,7 +878,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bbox_hint =>
-      'Drag to draw · Tap to select (tap again for overlapping boxes) · Drag handles or edges to resize, inside to move';
+      'Drag to draw, Tap to select (tap again for overlapping boxes), Drag handles or edges to resize, inside to move';
 
   @override
   String get bbox_noBoxes => 'No boxes yet. Drag on the image to draw one.';
@@ -927,7 +918,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get review_approve => 'Approve';
 
   @override
-  String get review_markNeedsFix => 'Needs fix…';
+  String get review_markNeedsFix => 'Needs fix';
 
   @override
   String get review_clear => 'Clear mark';
@@ -1025,13 +1016,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get review_clearFilters => 'Clear filters';
 
   @override
-  String get status_complete => 'Done';
+  String get status_complete => 'Labeled';
 
   @override
   String get status_warning => 'Warning';
 
   @override
-  String get status_incomplete => 'Not done';
+  String get status_incomplete => 'Empty';
 
   @override
   String get shortcut_reviewApprove => 'Mark approved (press again to clear)';
@@ -1051,7 +1042,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get review_aiSuggested => 'AI suggestion';
+  String get review_aiSuggested => 'AI draft';
 
   @override
   String get agent_title => 'Connect an AI agent';
@@ -1137,7 +1128,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      'Labels the agent saves are marked “AI suggestion” on the review screen for you to check.';
+      'Labels the agent saves are marked “AI draft” on the review screen for you to check.';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1204,7 +1195,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      'Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.';
+      'Imported labels are marked “AI draft” for review. Labels you approved are never replaced.';
 
   @override
   String predict_unmatched(int count) {
@@ -1229,7 +1220,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return 'Imported $count labels as AI suggestions';
+    return 'Imported $count labels as AI drafts';
   }
 
   @override
@@ -1263,12 +1254,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return 'Unlabeled items ($count)';
+    return 'Empty items ($count)';
   }
 
   @override
   String ai_scopeAll(int count) {
-    return 'All items not yet approved ($count) — replaces their labels';
+    return 'Everything not approved, including human labels ($count)';
   }
 
   @override
@@ -1285,7 +1276,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ai_progress(int done, int total, int saved) {
-    return '$done of $total · $saved saved';
+    return '$done of $total, $saved saved';
   }
 
   @override
@@ -1300,14 +1291,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return 'Saved $count labels as AI suggestions. Review them on this page.';
+    return 'Saved $count labels as AI drafts. Review them on this page.';
   }
 
   @override
   String get ai_nothing => 'There is nothing to label.';
 
   @override
-  String get mode_polygon => 'Polygon';
+  String get mode_polygon => 'Polygons';
 
   @override
   String get mode_desc_polygon =>
@@ -1343,7 +1334,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get polygon_hint =>
-      'Click to add points · click the first point or press Enter to close · click a shape to select · drag a point to move it';
+      'Click to add points, click the first point or press Enter to close, click a shape to select, drag a point to move it';
 
   @override
   String get polygon_noPolygons =>
@@ -1374,7 +1365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keypoint_hint =>
-      'Pick a point name, then click on the image · the next missing point is picked for you · drag a point to move it';
+      'Pick a point name, then click on the image, the next missing point is picked for you, drag a point to move it';
 
   @override
   String keypoint_object(int n) {
@@ -1443,7 +1434,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileType_text => 'Text';
 
   @override
-  String get mode_textSpan => 'Text spans (NER)';
+  String get mode_textSpan => 'Text ranges';
 
   @override
   String get mode_desc_textSpan =>
@@ -1492,11 +1483,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get segmentation_inputHintDesktop =>
-      'Wheel: zoom · Shift+wheel: brush size · wheel-drag: pan · right-click or wheel-click: quick menu';
+      'Wheel: zoom, Shift+wheel: brush size, wheel-drag: pan, right-click or wheel-click: quick menu';
 
   @override
   String get segmentation_inputHintTouch =>
-      'Long-press: quick menu · two fingers: zoom and move';
+      'Long-press: quick menu, two fingers: zoom and move';
 
   @override
   String get key_wheel => 'Wheel';
@@ -1609,7 +1600,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return 'Marked $name as AI suggestion';
+    return 'Marked $name as AI draft';
   }
 
   @override
@@ -1657,7 +1648,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String activity_lastBy(String when, String who) {
-    return 'Last activity $when · $who';
+    return 'Last activity $when, $who';
   }
 
   @override
@@ -1665,11 +1656,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get canvas_inputHintDesktop =>
-      'Right-click / wheel-click: quick menu · Wheel: zoom · Wheel-drag: pan';
+      'Right-click / wheel-click: quick menu, Wheel: zoom, Wheel-drag: pan';
 
   @override
   String get canvas_inputHintTouch =>
-      'Long-press: quick menu · Two fingers: zoom / pan';
+      'Long-press: quick menu, Two fingers: zoom / pan';
 
   @override
   String get canvas_removeLastPoint => 'Remove last point';
@@ -1679,10 +1670,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get classify_swipeHint =>
-      'Swipe left/right to move between items · Pinch to zoom';
+      'Swipe left/right to move between items, Pinch to zoom';
 
   @override
-  String get classify_wheelHint => 'Wheel: zoom · ←/→: previous / next';
+  String get classify_wheelHint => 'Wheel: zoom, ←/→: previous / next';
 
   @override
   String textSpan_tagAs(String name) {
@@ -1695,7 +1686,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get review_keyboardHint =>
-      '↑↓ / J K: move · Enter: open · A: approve · F: needs fix';
+      '↑↓ / J K: move, Enter: open, A: approve, F: needs fix';
 
   @override
   String get review_swipeHint =>
@@ -1726,7 +1717,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agent_heroConnectedDesc =>
-      'Ask your agent to label — results show up in Review as AI suggestions.';
+      'Ask your agent to label — results show up in Review as AI drafts.';
 
   @override
   String get agent_turnOn => 'Turn on';
@@ -1759,8 +1750,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_noNodeNeeded => 'No other install needed.';
 
   @override
-  String get projectList_searchHint =>
-      'Search names, files, classes, people, notes';
+  String get projectList_searchHint => 'Name, file, class, worker, note';
 
   @override
   String projectList_matchClass(String names) {
@@ -1898,7 +1888,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get collab_linkValid =>
-      'Valid for 7 days · anyone with the link can join, so send it only to the people who need it.';
+      'Valid for 7 days, anyone with the link can join, so send it only to the people who need it.';
 
   @override
   String get collab_revokeLinks => 'Revoke all invite links';
@@ -2243,7 +2233,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bucket_kindGcs => 'Google Cloud';
 
   @override
-  String get bucket_kindNas => 'NAS · other';
+  String get bucket_kindNas => 'NAS, other';
 
   @override
   String get bucket_inputLabel => 'Bucket address or file URLs';
@@ -2364,7 +2354,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String bucket_p_unsupported(int count, int skipped) {
-    return '$count files can be imported · $skipped unsupported files skipped';
+    return '$count files can be imported, $skipped unsupported files skipped';
   }
 
   @override
@@ -2711,7 +2701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get admin_linkApis => 'Enabled APIs (Google Cloud)';
 
   @override
-  String get admin_linkOauth => 'OAuth client · API keys';
+  String get admin_linkOauth => 'OAuth client, API keys';
 
   @override
   String get admin_linkUsage => 'Usage and billing';
@@ -2827,7 +2817,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taxo_fixed => 'One class per label.';
 
   @override
-  String get mode_timeSeriesSpan => 'Time-series ranges';
+  String get mode_timeSeriesSpan => 'Time ranges';
 
   @override
   String get mode_desc_timeSeriesSpan =>
@@ -2882,7 +2872,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeSpan_zoomHintDesktop =>
-      'Wheel: zoom · Shift+wheel, sideways scroll or wheel-drag: move · pinch on a trackpad';
+      'Wheel: zoom, Shift+wheel, sideways scroll or wheel-drag: move, pinch on a trackpad';
 
   @override
   String get timeSpan_zoomHintTouch => 'Two fingers: zoom and move';
@@ -2919,7 +2909,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String quality_conflictAgreement(int count, String percent) {
-    return '$count disagreements · average agreement $percent';
+    return '$count disagreements, average agreement $percent';
   }
 
   @override
@@ -2973,7 +2963,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dispute_openBody(String names) {
-    return 'Labeled differently by $names · awaiting review';
+    return 'Labeled differently by $names, awaiting review';
   }
 
   @override
@@ -3079,12 +3069,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String dispute_checkOpenBody(String names) {
-    return 'Double labeling differs from $names · awaiting review';
+    return 'Double labeling differs from $names, awaiting review';
   }
 
   @override
   String quality_doubleCheck(int count, String percent, String kappa) {
-    return 'Blind double labeling: $count · agreement $percent · κ $kappa';
+    return 'Blind double labeling: $count, agreement $percent, κ $kappa';
   }
 
   @override
@@ -3115,7 +3105,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get quality_assignedHint =>
-      'Completed / assigned items under item assignment';
+      'Labeled / assigned items under item assignment';
 
   @override
   String get agent_setupTitle => 'All apps at once';
@@ -3129,14 +3119,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'When it finishes, quit and reopen the agent app. A browser page can\'t look at the apps on your computer, so this one command does the scan.';
 
   @override
-  String get agent_manualTitle => 'Claude Code · Codex · other apps (terminal)';
+  String get agent_manualTitle => 'Claude Code, Codex, other apps (terminal)';
 
   @override
   String get agent_claudeDesktopPart => 'Claude desktop app';
 
   @override
   String get agent_claudeCodePart =>
-      'Claude Code (terminal · desktop app\'s Code tab)';
+      'Claude Code (terminal, desktop app\'s Code tab)';
 
   @override
   String get agent_copilotDesc =>
@@ -3310,13 +3300,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agent_stepPermissionAsk => 'Press Allow when the browser asks';
 
   @override
-  String get splash_featClassify => 'Tag images';
+  String get splash_featClassify => 'Classify items';
 
   @override
-  String get splash_featBox => 'Draw boxes around objects';
+  String get splash_featBox => 'Draw boxes';
 
   @override
-  String get splash_featSeg => 'Paint regions';
+  String get splash_featSeg => 'Paint areas';
 
   @override
   String get splash_featAgent => 'AI auto-labeling';
@@ -3325,17 +3315,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splash_or => 'or';
 
   @override
-  String get splash_subline =>
-      'Images, time series and JSON — your data stays on your device.';
+  String get splash_subline => 'Your data never leaves your device.';
 
   @override
-  String get splash_featPolygon => 'Outline shapes';
+  String get splash_featPolygon => 'Polygon outlines';
 
   @override
-  String get splash_featKeypoint => 'Mark points (landmarks)';
+  String get splash_featKeypoint => 'Place keypoints';
 
   @override
-  String get splash_featTimeseries => 'Mark ranges on graphs';
+  String get splash_featTimeseries => 'Text & time ranges';
 
   @override
   String get splash_featCollab => 'Label together';
@@ -3344,7 +3333,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get splash_featReview => 'Review & compare';
 
   @override
-  String get splash_featExport => 'COCO/YOLO format support';
+  String get splash_featExport => 'Export to COCO & YOLO';
 
   @override
   String get common_clear => 'Clear';
@@ -3357,7 +3346,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String projectList_statDone(int percent) {
-    return 'done ($percent%)';
+    return 'labeled ($percent%)';
   }
 
   @override
@@ -3407,7 +3396,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String labeling_aiDraftTitle(String agent) {
-    return 'Drafted by $agent';
+    return 'Suggested by $agent';
   }
 
   @override
@@ -3425,11 +3414,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% kept as is ($count confirmed)';
+    return '$percent% kept as is ($count approved)';
   }
 
   @override
-  String get review_aiNoneConfirmed => 'None confirmed yet';
+  String get review_aiNoneConfirmed => 'None approved yet';
 
   @override
   String get review_aiAsIs => 'Kept as is';
@@ -3557,7 +3546,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String driveBackup_status(int here, int drive, int total) {
-    return 'This device $here · Drive $drive · total $total';
+    return 'This device $here, Drive $drive, total $total';
   }
 
   @override
@@ -3652,7 +3641,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'Saved as finished labels (no AI-suggestion mark). Labels you approved are not changed.';
+      'Saved as regular labels (no AI draft mark). Labels you approved are not changed.';
 
   @override
   String get export_preview => 'Preview';
@@ -3744,21 +3733,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_box1_b =>
-      'Pick a class, then drag from one corner of the object to the opposite one. Starting inside another box still draws a new box.';
+      'Pick a class, then drag from one corner of the object to the opposite one.';
 
   @override
   String get guide_box2_t => 'Fix the class right away';
 
   @override
   String get guide_box2_b =>
-      'Tap the tag on the box you just drew to change only that box. The class chips always set the class for the next new box.';
+      'Drew it with the wrong class? Tap the tag on that box and pick the right one.';
 
   @override
   String get guide_box3_t => 'Tap to select, then adjust';
 
   @override
   String get guide_box3_b =>
-      'Tap a box to show its handles. Drag a handle or an edge to resize, drag inside to move. Chips now change this box’s class.';
+      'Tap a box for handles. Drag to resize or move; tap a chip to change its class.';
 
   @override
   String get guide_box4_t => 'Picking overlapping boxes';
@@ -3772,7 +3761,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '“Next box” zooms into each box in turn — handy for reviewing AI drafts or someone else’s work.';
+      '“Next box” zooms into each box in turn — handy for checking AI drafts or someone else’s work.';
 
   @override
   String get guide_zoom_t => 'Zoom in for precision';
@@ -3794,7 +3783,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_nav_bDesktop =>
-      'Use ← → to move and N for the next unfinished item. Press ? for every shortcut. Everything saves automatically.';
+      'Use ← → to move and N for the next item without a label. Press ? for every shortcut. Everything saves automatically.';
 
   @override
   String get guide_poly1_t => 'Click points to outline';
@@ -3887,7 +3876,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_pc1_b =>
-      'Name the project and pick the task (classification, boxes, outlines, points, painting regions, spans, …). Only data formats that fit the type are accepted.';
+      'Name it and pick the task type. Only data that fits the type is accepted.';
 
   @override
   String get guide_pc2_t => 'Add data';
@@ -3901,25 +3890,25 @@ class AppLocalizationsEn extends AppLocalizations {
       'Drag files, folders or ZIPs onto the window, or use the buttons. You can paste a list of web addresses too. Data stays on this device.';
 
   @override
-  String get guide_pc3_t => 'Set the classes';
+  String get guide_pc3_t => 'Set the classes (names)';
 
   @override
   String get guide_pc3_b =>
-      'Add data first and you get suggestions from folder and file names. Tap to add, drag to reorder. The first nine get the 1–9 shortcuts.';
+      'Tap suggestions from file names to add them, drag to reorder. The first nine get keys 1–9.';
 
   @override
   String get guide_pc4_t => 'Start labeling';
 
   @override
   String get guide_pc4_b =>
-      'Tap “Label” on the project card to begin. Labels from another tool can be imported on the review screen and used as a draft.';
+      'Tap “Label” on the project card to begin. Your work saves automatically.';
 
   @override
   String get guide_rv1_t => 'See it at a glance';
 
   @override
   String get guide_rv1_b =>
-      'Check done / warning / not done and the class mix, then narrow the list with the status, review and class filters.';
+      'The summary shows how much is labeled. Use the filters to see only what you need.';
 
   @override
   String get guide_rv2_t => 'Approve or flag';
@@ -3933,11 +3922,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.';
 
   @override
-  String get guide_rv3_t => 'Imported labels and AI drafts';
+  String get guide_rv3_t => 'AI drafts';
 
   @override
   String get guide_rv3_b =>
-      'Labels from other tools (COCO, YOLO, …) or AI drafts are marked “AI suggested”. Confirm or fix them on the labeling screen.';
+      'Labels made by AI or brought in from another tool show as “AI draft”. Open each one to approve or fix it.';
 
   @override
   String get guide_rv4_t => 'Export';
@@ -3951,14 +3940,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guide_cb1_b =>
-      'Start working together, pick a role and create an invite link. It lasts 7 days; whoever opens it after signing in joins.';
+      'Pick a role and create an invite link. It works for 7 days.';
 
   @override
   String get guide_cb2_t => 'Roles';
 
   @override
   String get guide_cb2_b =>
-      'Edit can label, Review can label and settle disagreements, View can only read. Change roles any time in the member list.';
+      'Edit: can label. Review: can also settle disagreements. View: read only. Change it any time in the member list.';
 
   @override
   String get guide_cb3_t => 'Share the data';
@@ -4134,7 +4123,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myPage_breakdown(int labels, int reviews, int ai) {
-    return 'Last 30 days: labels $labels · reviews $reviews · AI and agent $ai';
+    return 'Last 30 days: labels $labels, reviews $reviews, AI and agent $ai';
   }
 
   @override
@@ -4162,7 +4151,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myPage_progress(int done, int total) {
-    return '$done/$total done';
+    return 'Labeled $done/$total';
   }
 
   @override
@@ -4181,7 +4170,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String myPage_deviceCounts(int projects, int items) {
-    return '$projects projects · $items items';
+    return '$projects projects, $items items';
   }
 
   @override
@@ -4465,4 +4454,1046 @@ class AppLocalizationsEn extends AppLocalizations {
   String agentProposal_title(Object count) {
     return 'Agent suggestions ($count waiting)';
   }
+
+  @override
+  String timeSpan_formatColumn(String column, int total) {
+    return 'Using the $column column of $total';
+  }
+
+  @override
+  String timeSpan_columnNth(int n) {
+    return '#$n';
+  }
+
+  @override
+  String get timeSpan_formatIndex => 'a time or index column was skipped';
+
+  @override
+  String timeSpan_formatSkipped(int count) {
+    return '$count empty or non-numeric cells skipped';
+  }
+
+  @override
+  String timeSpan_formatRagged(int count) {
+    return '$count rows have a different number of cells';
+  }
+
+  @override
+  String get nav_guide => 'Guide';
+
+  @override
+  String get nav_feedback => 'Feedback';
+
+  @override
+  String get nav_admin => 'Operator';
+
+  @override
+  String get nav_label => 'Main menu';
+
+  @override
+  String get projectTile_notStarted => 'Not started';
+
+  @override
+  String projectTile_members(int count) {
+    return '$count members';
+  }
+
+  @override
+  String get nav_agent => 'PC agent';
+
+  @override
+  String get projectList_newMenu => 'More ways to add a project';
+
+  @override
+  String get projectList_createNew => 'Create new';
+
+  @override
+  String get nav_todo => 'To do';
+
+  @override
+  String get nav_activity => 'Activity';
+
+  @override
+  String get todo_attention => 'Needs attention';
+
+  @override
+  String get todo_continue => 'Pick up where you left off';
+
+  @override
+  String todo_conflicts(int count) {
+    return '$count label conflicts';
+  }
+
+  @override
+  String todo_warnings(int count) {
+    return '$count items with warnings';
+  }
+
+  @override
+  String get todo_setup => 'Finish setting up collaboration';
+
+  @override
+  String get todo_empty => 'Nothing to do right now.';
+
+  @override
+  String get todo_emptyHint =>
+      'Start labeling a project and it will show up here so you can pick it up again.';
+
+  @override
+  String get activityFeed_hint => 'Recent work across all projects';
+
+  @override
+  String todo_remaining(int count) {
+    return '$count left';
+  }
+
+  @override
+  String get todo_resume => 'Continue';
+
+  @override
+  String get todo_recent => 'Recent activity';
+
+  @override
+  String get todo_seeAll => 'See all';
+
+  @override
+  String get todo_allClear => 'Nothing to check. All clear.';
+
+  @override
+  String get todo_noContinue => 'Projects you start labeling will appear here.';
+
+  @override
+  String get todo_goProjects => 'Go to projects';
+
+  @override
+  String get nav_models => 'Models';
+
+  @override
+  String get hub_title => 'AI models';
+
+  @override
+  String get hub_intro =>
+      'Connect AI that helps you label, then apply it to a project.';
+
+  @override
+  String get hub_connected => 'Connected AI';
+
+  @override
+  String get hub_claudeTitle => 'Claude (Anthropic API)';
+
+  @override
+  String get hub_claudeDesc =>
+      'Looks at images and text and suggests labels. Called from this device with your own API key.';
+
+  @override
+  String get hub_keySet => 'Add key';
+
+  @override
+  String get hub_keyChange => 'Change key';
+
+  @override
+  String get hub_agentTitle => 'PC agent (MCP)';
+
+  @override
+  String get hub_agentDesc =>
+      'Let an agent you already use (Claude Desktop, Cursor and more) look at your data and suggest labels.';
+
+  @override
+  String get hub_agentOpen => 'Connection settings';
+
+  @override
+  String get hub_importTitle => 'Your model\'s predictions';
+
+  @override
+  String get hub_importDesc =>
+      'Bring in results from a model you ran yourself (COCO, YOLO, JSON and more) and check them on the review screen.';
+
+  @override
+  String get hub_pickProject => 'Choose a project';
+
+  @override
+  String get hub_apply => 'Apply to a project';
+
+  @override
+  String get hub_importPredictions => 'Import predictions';
+
+  @override
+  String get hub_unsupportedMode =>
+      'AI auto-labeling isn\'t available for this type yet';
+
+  @override
+  String get hub_noProjects => 'Create a project to apply AI here.';
+
+  @override
+  String get hub_statusReady => 'Ready';
+
+  @override
+  String get hub_statusNeedsKey => 'Needs a key';
+
+  @override
+  String get hub_statusOff => 'Not connected';
+
+  @override
+  String get hub_statusUnsupported => 'Computer only';
+
+  @override
+  String get local_title => 'Open models';
+
+  @override
+  String get local_intro =>
+      'Apache/MIT models that download to this browser. Your files never leave this device.';
+
+  @override
+  String get local_runsHere =>
+      'Runs on this device; your files are not sent anywhere. The first run takes a while to download the model.';
+
+  @override
+  String get local_taskClassify => 'Classify';
+
+  @override
+  String get local_taskDetect => 'Boxes';
+
+  @override
+  String get local_taskCoco => 'Boxes, 80 objects';
+
+  @override
+  String get local_descClassify =>
+      'Classifies images by class name alone, no training.';
+
+  @override
+  String get local_descDetect => 'Finds objects by class name and draws boxes.';
+
+  @override
+  String get local_descCoco =>
+      'Finds 80 common objects (person, car, dog…). Use English class names.';
+
+  @override
+  String local_sizeApprox(int mb) {
+    return 'About $mb MB';
+  }
+
+  @override
+  String local_size(int mb) {
+    return '$mb MB';
+  }
+
+  @override
+  String get local_download => 'Download';
+
+  @override
+  String get local_remove => 'Delete';
+
+  @override
+  String local_downloading(int pct) {
+    return 'Downloading $pct%';
+  }
+
+  @override
+  String get local_ready => 'Downloaded';
+
+  @override
+  String get local_failed => 'Download failed';
+
+  @override
+  String get local_webOnly => 'Available in the web app (Chrome, Edge).';
+
+  @override
+  String get local_desktopHint =>
+      'Let AI label there first; the labels sync to this app and your phone, and Drive backup brings the files too.';
+
+  @override
+  String get segmentation_toolSmart => 'AI select';
+
+  @override
+  String get segmentation_smartHint =>
+      'Click an object and the AI paints its region. Add more points to refine.';
+
+  @override
+  String segmentation_smartModel(String model) {
+    return '$model (CPU)';
+  }
+
+  @override
+  String get segmentation_smartBusy => 'Finding the area…';
+
+  @override
+  String segmentation_smartFailed(String error) {
+    return 'AI select failed: $error';
+  }
+
+  @override
+  String get local_taskSegment => 'Region';
+
+  @override
+  String get local_descSegment =>
+      'For the AI select tool: click an object to get its region.';
+
+  @override
+  String get segmentation_smartAdd => 'Add';
+
+  @override
+  String get segmentation_smartSubtract => 'Subtract';
+
+  @override
+  String segmentation_smartPoints(int count) {
+    return '$count points';
+  }
+
+  @override
+  String get segmentation_smartDone => 'Done';
+
+  @override
+  String get segmentation_smartCancel => 'Cancel';
+
+  @override
+  String segmentation_smartModelGpu(String model) {
+    return '$model (GPU)';
+  }
+
+  @override
+  String get shortcut_smartSubtract => 'AI select: subtract a part';
+
+  @override
+  String get key_click => 'click';
+
+  @override
+  String get local_gpuTitle => 'GPU acceleration (WebGPU)';
+
+  @override
+  String get local_gpuDesc =>
+      'Faster, but downloads are about 4× larger. Falls back to the CPU if it fails.';
+
+  @override
+  String get local_gpuUnavailable =>
+      'Not supported in this browser; runs on the CPU.';
+
+  @override
+  String get local_gpuPhone => 'Off by default on phones.';
+
+  @override
+  String get local_deviceTitle => 'This device:';
+
+  @override
+  String local_deviceGpu(String name) {
+    return 'GPU $name';
+  }
+
+  @override
+  String local_deviceMemory(String gb) {
+    return '$gb GB memory';
+  }
+
+  @override
+  String local_deviceFree(String size) {
+    return '$size free';
+  }
+
+  @override
+  String get local_fitOk => 'Should run on this device';
+
+  @override
+  String get local_fitHard => 'Likely too heavy here';
+
+  @override
+  String get local_whyNoSpace => 'Not enough storage';
+
+  @override
+  String get local_whyLowSpace => 'Storage is tight';
+
+  @override
+  String get local_whyLowMemory => 'Memory may run short';
+
+  @override
+  String get local_whyPhone => 'May be heavy for a phone';
+
+  @override
+  String get local_whySlowCpu => 'May be slow without a GPU';
+
+  @override
+  String get local_test => 'Test run';
+
+  @override
+  String get local_testRunning => 'Running a test…';
+
+  @override
+  String local_testOk(String sec, String device) {
+    return 'Test passed, ${sec}s, $device';
+  }
+
+  @override
+  String local_testFailed(String error) {
+    return 'Test failed: $error';
+  }
+
+  @override
+  String get projectList_statToday => 'labeled today';
+
+  @override
+  String get projectList_statAttention => 'to check';
+
+  @override
+  String todo_todayDone(int count) {
+    return '$count labeled today';
+  }
+
+  @override
+  String todo_moreActive(int count) {
+    return '$count more in progress';
+  }
+
+  @override
+  String get local_groupClassify => 'Classify items';
+
+  @override
+  String get local_groupBox => 'Boxes';
+
+  @override
+  String get local_groupRegion => 'Paint areas & polygons';
+
+  @override
+  String local_groupFits(int count) {
+    return 'Fits $count of your projects';
+  }
+
+  @override
+  String get local_groupNoFit => 'No matching project yet';
+
+  @override
+  String get local_recommended => 'Try first';
+
+  @override
+  String hub_lastUse(String project, int count, String when) {
+    return 'Last used: $project, $count suggestions, $when';
+  }
+
+  @override
+  String get configPage_defaultName => 'New project';
+
+  @override
+  String configPage_classExamples(String examples) {
+    return 'e.g. $examples';
+  }
+
+  @override
+  String get configPage_useExamples => 'Use these examples';
+
+  @override
+  String get configPage_needClass =>
+      'Add at least one class to create the project.';
+
+  @override
+  String get configPage_noDataTitle => 'Continue without data?';
+
+  @override
+  String get configPage_noDataBody =>
+      'There are no files to label yet. You can add them later in project settings.';
+
+  @override
+  String get configPage_addDataNow => 'Add data';
+
+  @override
+  String get configPage_skipData => 'Add later';
+
+  @override
+  String get projectTile_addData => 'Add data';
+
+  @override
+  String get projectTile_noData => 'No data yet';
+
+  @override
+  String get projectList_trySample => 'Try a sample';
+
+  @override
+  String get projectList_trySampleHint =>
+      '9 shape images, about a minute. You can delete it afterwards.';
+
+  @override
+  String get sample_name => 'Sample: shapes';
+
+  @override
+  String get sample_circle => 'circle';
+
+  @override
+  String get sample_square => 'square';
+
+  @override
+  String get sample_triangle => 'triangle';
+
+  @override
+  String get review_changedSinceApproval =>
+      'The label changed after it was approved. Please review it again.';
+
+  @override
+  String get review_changedShort => 'Changed after approval';
+
+  @override
+  String projectTile_approved(int approved) {
+    return 'Approved $approved';
+  }
+
+  @override
+  String projectTile_changed(int count) {
+    return '$count changed after approval';
+  }
+
+  @override
+  String projectList_statApproved(int percent) {
+    return 'approved ($percent%)';
+  }
+
+  @override
+  String get submit_action => 'Submit';
+
+  @override
+  String get submit_title => 'Submit for review';
+
+  @override
+  String get submit_hint =>
+      'Reviewers only see what you submit. If you edit a label after submitting, submit it again.';
+
+  @override
+  String get submit_selectAll => 'Select all';
+
+  @override
+  String submit_button(int count) {
+    return 'Submit $count';
+  }
+
+  @override
+  String get submit_none => 'Nothing new to submit';
+
+  @override
+  String submit_done(int count) {
+    return 'Submitted $count';
+  }
+
+  @override
+  String get submit_failed =>
+      'Couldn\'t submit. Check your connection and try again.';
+
+  @override
+  String get submit_warning => 'Has problems';
+
+  @override
+  String get submit_resubmit => 'Edited after submitting';
+
+  @override
+  String get submit_submitted => 'Submitted';
+
+  @override
+  String get submit_withdraw => 'Withdraw';
+
+  @override
+  String get submit_current => 'Submit this item';
+
+  @override
+  String get review_submitted => 'Submitted';
+
+  @override
+  String review_submittedBy(String name) {
+    return 'Submitted by $name';
+  }
+
+  @override
+  String get labeling_export => 'Export';
+
+  @override
+  String get projectTile_continue => 'Continue';
+
+  @override
+  String get activity_trendSoon =>
+      'The trend line appears after two days of records.';
+
+  @override
+  String get common_undo => 'Undo';
+
+  @override
+  String review_approvedOne(String name) {
+    return 'Approved: $name';
+  }
+
+  @override
+  String review_approvedMany(int count) {
+    return 'Approved $count items';
+  }
+
+  @override
+  String get review_viewList => 'List';
+
+  @override
+  String get review_viewGrid => 'Grid';
+
+  @override
+  String get review_viewByClass => 'By class';
+
+  @override
+  String get review_previewEmpty => 'Pick an item to see it large here';
+
+  @override
+  String get review_openInLabeling => 'Open in labeling';
+
+  @override
+  String get review_noPreview =>
+      'No picture for this item. Open it in labeling to see the data.';
+
+  @override
+  String review_position(int index, int total) {
+    return '$index of $total';
+  }
+
+  @override
+  String get dispute_compare => 'Overlay';
+
+  @override
+  String get dispute_compareHint =>
+      'Each person in a different color. Tap a name to show or hide.';
+
+  @override
+  String projectTile_submitted(int count) {
+    return '$count submitted';
+  }
+
+  @override
+  String get projectTile_submittedTip =>
+      'Labels sent for review that no one has approved yet';
+
+  @override
+  String get common_save => 'Save';
+
+  @override
+  String get review_noteTitle => 'Note for the fix';
+
+  @override
+  String get review_noteDelete => 'Delete note';
+
+  @override
+  String get review_reasonClass => 'Wrong class';
+
+  @override
+  String get review_reasonBounds => 'Loose edges';
+
+  @override
+  String get review_reasonMissing => 'Missing mark';
+
+  @override
+  String get review_reasonExtra => 'Extra mark';
+
+  @override
+  String get review_reasonUnclear => 'Hard to tell';
+
+  @override
+  String get review_notePeek => 'Note';
+
+  @override
+  String get local_fitNote =>
+      'An estimate from what the browser reports about this device (memory, storage). To be sure, use Test.';
+
+  @override
+  String get review_addNote => 'Add note';
+
+  @override
+  String get review_editNote => 'Edit note';
+
+  @override
+  String get firstSteps_title => 'Getting started';
+
+  @override
+  String get firstSteps_body =>
+      'Try these four steps once and you will know the whole flow.';
+
+  @override
+  String get firstSteps_create => 'Create a project';
+
+  @override
+  String get firstSteps_label => 'Add labels';
+
+  @override
+  String get firstSteps_review => 'Review labels';
+
+  @override
+  String get firstSteps_export => 'Export';
+
+  @override
+  String get firstSteps_go => 'Try it';
+
+  @override
+  String get firstSteps_allDone =>
+      'You have tried every step. Start with your own data now.';
+
+  @override
+  String get firstSteps_showOnList => 'Show on the project list';
+
+  @override
+  String get tip_review =>
+      'Here you approve labels or flag ones that need fixing. New to reviewing? See how it works first.';
+
+  @override
+  String get tip_project =>
+      'Add data, then the names (classes) to tag it with, and you can start labeling. First project? See how it works first.';
+
+  @override
+  String get firstSteps_createHint => 'Put your data and names together';
+
+  @override
+  String get firstSteps_labelHint => 'Pick the right name for each item';
+
+  @override
+  String get firstSteps_reviewHint => 'Approve right labels, flag wrong ones';
+
+  @override
+  String get firstSteps_exportHint =>
+      'Download files for training (COCO, YOLO…)';
+
+  @override
+  String get projectList_orOwnData => 'Or start with your own data';
+
+  @override
+  String get data_pickFolder => 'Choose folder';
+
+  @override
+  String get data_pickFiles => 'Choose files';
+
+  @override
+  String get data_moreSources => 'From elsewhere';
+
+  @override
+  String get data_dropTitle => 'Drop a folder or files here';
+
+  @override
+  String get data_addTitle => 'Add the data to label';
+
+  @override
+  String get data_sourceBodyFolder =>
+      'A folder is read in place, nothing is copied. Files you choose are kept in this browser. ZIP works too.';
+
+  @override
+  String get data_sourceBodyFiles =>
+      'Files you choose are kept in this browser. ZIP works too.';
+
+  @override
+  String get data_dropMore => 'To add more, drop them anywhere on this page.';
+
+  @override
+  String data_classesFoundFolders(int count) {
+    return 'Found $count class ideas in the folder names.';
+  }
+
+  @override
+  String data_classesFoundFiles(int count) {
+    return 'Found $count class ideas in the file names.';
+  }
+
+  @override
+  String data_classesAdded(int count) {
+    return '$count classes from the names are set. You can change them in the next step.';
+  }
+
+  @override
+  String get data_useAsClasses => 'Use as classes';
+
+  @override
+  String quick_ready(int count, int classes) {
+    return 'Added $count items and $classes classes from the folder names. Check them and tap Create. You can change the name and labeling type in step 1.';
+  }
+
+  @override
+  String quick_readyNoClass(int count) {
+    return 'Added $count items. Set the classes (the names you will attach) and tap Create.';
+  }
+
+  @override
+  String get projectList_quickFolder => 'Start from a folder';
+
+  @override
+  String get projectList_quickFiles => 'Start from files';
+
+  @override
+  String get projectList_quickHint =>
+      'The folder name becomes the project name and subfolder names become classes. You can also drop a folder on this page.';
+
+  @override
+  String get projectList_dropToStart => 'Drop to start a new project';
+
+  @override
+  String get class_rename => 'Rename class';
+
+  @override
+  String class_renamedLabels(int count) {
+    return 'Also renamed it in $count labels.';
+  }
+
+  @override
+  String class_deleteTitle(String name) {
+    return 'Delete class \"$name\"?';
+  }
+
+  @override
+  String class_deleteInUse(int count) {
+    return '$count labels use this class. They stay, but with a name that is no longer in the class list. To keep them, rename the class instead.';
+  }
+
+  @override
+  String data_showFiles(int count) {
+    return 'Show files ($count)';
+  }
+
+  @override
+  String get ai_examplesTitle => 'Learn from human labels';
+
+  @override
+  String ai_examplesOn(int count) {
+    return 'Sends $count labels people made as examples, so the AI follows this project\'s conventions. This makes each request larger; the examples are cached after the first item.';
+  }
+
+  @override
+  String ai_examplesLocal(int count) {
+    return 'Uses $count labels people made to learn what each class looks like in this project.';
+  }
+
+  @override
+  String get ai_examplesNone =>
+      'No labels made or approved by people yet. After you label a few items, the AI can use them as examples.';
+
+  @override
+  String get ai_examplesNeedAll =>
+      'Label at least one item of every class to use examples with this model.';
+
+  @override
+  String ai_checkButton(int count) {
+    return 'Try on $count human labels first';
+  }
+
+  @override
+  String get ai_checkHint =>
+      'Runs the AI on labels that are not used as examples and compares. Nothing is saved.';
+
+  @override
+  String get ai_checkRunning => 'Comparing with human labels';
+
+  @override
+  String ai_checkResult(int agreed, int total) {
+    return 'Matched $agreed of $total human labels.';
+  }
+
+  @override
+  String ai_checkFailed(int count) {
+    return '$count could not be checked.';
+  }
+
+  @override
+  String ai_examplesThreshold(int count) {
+    return 'Runs the model on $count items people labeled and sets, for each class, how confident it must be before a box is kept.';
+  }
+
+  @override
+  String ai_scopeAiDrafts(int count) {
+    return 'Redo unchecked AI drafts ($count)';
+  }
+
+  @override
+  String get ai_scopeAllHint => 'Replaces labels people made or fixed.';
+
+  @override
+  String get ai_overwriteTitle => 'Replace human labels?';
+
+  @override
+  String ai_overwriteBody(int count) {
+    return '$count labels that people made or fixed will be replaced with AI answers. You can undo this run afterwards.';
+  }
+
+  @override
+  String get ai_overwriteConfirm => 'Replace';
+
+  @override
+  String get ai_undo => 'Undo this AI run';
+
+  @override
+  String ai_undone(int count) {
+    return 'Restored $count items to how they were before the AI run.';
+  }
+
+  @override
+  String ai_undoKept(int count) {
+    return '$count were left as they are because someone changed or approved them since.';
+  }
+
+  @override
+  String get labeling_aiDraftBodyWorker =>
+      'If it is right, leave it; if not, fix it. A reviewer approves it after you submit.';
+
+  @override
+  String get labeling_aiNext => 'Next';
+
+  @override
+  String get ai_reviewNow => 'Review now';
+
+  @override
+  String get review_discardDrafts => 'Discard shown AI drafts';
+
+  @override
+  String review_discardDraftsConfirm(int count) {
+    return 'Clear the labels of $count AI drafts that no one has changed? People\'s fixes are kept.';
+  }
+
+  @override
+  String get review_discard => 'Discard';
+
+  @override
+  String review_discarded(int count) {
+    return 'Discarded $count AI drafts.';
+  }
+
+  @override
+  String get submit_aiDraft => 'AI draft not checked yet';
+
+  @override
+  String get stage_empty => 'Empty';
+
+  @override
+  String get stage_aiDraft => 'AI draft';
+
+  @override
+  String get stage_labeled => 'Labeled';
+
+  @override
+  String get stage_submitted => 'Submitted';
+
+  @override
+  String get stage_needsFix => 'Needs fix';
+
+  @override
+  String get stage_approved => 'Approved';
+
+  @override
+  String get stage_changed => 'Changed after approval';
+
+  @override
+  String get labeling_changedTitle =>
+      'This label changed after it was approved';
+
+  @override
+  String get labeling_changedBody =>
+      'If you leave it like this, a reviewer will check it again.';
+
+  @override
+  String get review_sortLowConfidence => 'Least confident first';
+
+  @override
+  String review_confidence(int percent) {
+    return 'Confidence $percent%';
+  }
+
+  @override
+  String get review_noScore => 'No score';
+
+  @override
+  String get labeling_needsFixTitle => 'The reviewer asked for a fix';
+
+  @override
+  String get labeling_needsFixBody =>
+      'Fix the label and the reviewer will check it again.';
+
+  @override
+  String get labeling_needsFixSubmit =>
+      'Fix the label and submit it again for review.';
+
+  @override
+  String get labeling_fixedTitle => 'Fixed, waiting for the reviewer';
+
+  @override
+  String get labeling_fixedBody => 'It is done once the reviewer approves it.';
+
+  @override
+  String get labeling_fixedSubmit =>
+      'Submit it again so the reviewer can approve it.';
+
+  @override
+  String get review_fixedSinceFlag => 'Fixed after the request';
+
+  @override
+  String export_unreviewedWarn(int ai, int fix) {
+    return '$ai unchecked AI drafts and $fix items that need a fix will be included.';
+  }
+
+  @override
+  String get cycle_review => 'Review';
+
+  @override
+  String get cycle_byHand => 'Label by hand';
+
+  @override
+  String get cycle_fixAgain => 'Fix and resend';
+
+  @override
+  String get cycle_changed => 'Changed after approval: review again';
+
+  @override
+  String get guide_cycle_t => 'From labeling to approval';
+
+  @override
+  String get guide_cycle_b =>
+      'Items sent back as needs fix go to review again once fixed. Changing an approved label sends it back to review.';
+
+  @override
+  String get firstSteps_cycle => 'See the flow';
+
+  @override
+  String get flow_kind => 'Name and type';
+
+  @override
+  String get flow_data => 'Data';
+
+  @override
+  String get flow_classes => 'Classes';
+
+  @override
+  String get flow_labeling => 'Labeling';
+
+  @override
+  String get flow_suggest => 'Ideas from names';
+
+  @override
+  String get flow_invite => 'Invite link';
+
+  @override
+  String get flow_submit => 'Submit';
+
+  @override
+  String get flow_readOnly => 'Read only';
+
+  @override
+  String get flow_agent => 'PC agent';
+
+  @override
+  String get flow_import => 'Import predictions';
+
+  @override
+  String get flow_examples => 'Human examples';
+
+  @override
+  String get flow_checkFix => 'Check or fix';
+
+  @override
+  String get guide_pc0_t => 'The project at a glance';
+
+  @override
+  String get guide_pc0_b =>
+      'Set it up, label, review, export. Add data first and file names suggest your classes.';
+
+  @override
+  String get guide_cb0_t => 'Working together at a glance';
+
+  @override
+  String get guide_cb0_b =>
+      'The owner invites members with a link. Reviewers approve what editors submit, or send it back.';
+
+  @override
+  String get guide_ai0_t => 'AI drafts at a glance';
+
+  @override
+  String get guide_ai0_b =>
+      'Whichever way you run it, results arrive as AI drafts. A person\'s check or fix turns them into labels. A few human labels as examples help the AI match.';
+
+  @override
+  String get guide_title_ai => 'Using AI drafts';
 }
