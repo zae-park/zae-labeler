@@ -20,6 +20,8 @@
 - **Teams and review**, 13 export formats, and 6 languages.
 - **v2.1: approval is what counts.** One stage for every item (empty, AI draft, labeled, submitted, needs fix, approved), submit and approve in shared projects, AI drafts that learn from your labels, and a picture of the whole flow in every guide.
 
+<p align="center"><img src="zae_labeler/web/site-img/work-cycle-en.png" alt="From labeling to approval: empty, AI draft, labeled, review, approved. Needs fix goes back to labeled." width="640"></p>
+
 Full notes: [v2.1.0 release notes](docs/release-notes/v2.1.0.md) ([v2.0.0](docs/release-notes/v2.0.0.md))
 
 ## Why ZAE Labeler
@@ -104,6 +106,8 @@ Issues and pull requests are welcome.
 [**ZAE Labeler 열기 →**](https://zae-labeler.web.app/?lang=ko) · [소개](https://zae-labeler.web.app/ko/) · [기능](https://zae-labeler.web.app/ko/features/) · [내보내기 형식](https://zae-labeler.web.app/ko/formats/) · [자주 묻는 질문](https://zae-labeler.web.app/ko/faq/) · [도구 비교](https://zae-labeler.web.app/ko/compare/)
 
 **v2에서 달라진 점:** 라벨링 종류가 5종에서 10종이 되었습니다(박스·폴리곤·키포인트·텍스트 구간·시계열 구간 추가, 세그멘테이션은 픽셀 브러시로). 화면도 단계형 프로젝트 만들기, 항목 찾기·필터, 다크 모드·휴대폰 화면으로 새로 짰습니다. AI는 제안만 하고, 사용자가 [실행]을 눌러야 저장합니다. 자세한 내용은 [출시 노트](docs/release-notes/v2.0.0.md)를 보세요.
+
+<p align="center"><img src="zae_labeler/web/site-img/work-cycle-ko.png" alt="라벨링에서 승인까지: 빈칸, AI 초벌, 라벨 있음, 검수, 승인됨. 수정 필요는 다시 라벨 있음으로." width="640"></p>
 
 **v2.1에서 달라진 점:** 라벨링은 검수자가 승인해야 끝난다는 기준으로 흐름을 다시 짰습니다. 모든 항목을 빈칸, AI 초벌, 라벨 있음, 제출됨, 수정 필요, 승인됨 중 하나로 보여 주고, 공동 작업에서는 제출하고 승인합니다. AI 초벌은 사람 라벨을 예시로 참고하고, 모든 사용법 첫 장에 전체 흐름 그림이 있습니다. 자세한 내용은 [v2.1.0 출시 노트](docs/release-notes/v2.1.0.md)를 보세요.
 

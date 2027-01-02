@@ -1,0 +1,287 @@
+{
+  "slug": "features/review-approval",
+  "langs": {
+    "en": {
+      "nav": "Review and approval",
+      "title": "Data labeling review and approval workflow — ZAE Labeler",
+      "description": "Label or draft with AI, submit, review and approve. ZAE Labeler tracks each item's stage, remembers what was approved and sends changed labels back to review.",
+      "h1": "Labeling is done when a reviewer approves it",
+      "lead": "In ZAE Labeler every item moves through the same stages, from empty to approved. You always see what is left, what is waiting for review and what is ready to export.",
+      "figure": {
+        "image": "work-cycle",
+        "alt": "From labeling to approval: empty, AI draft, labeled, review and approved. Items that need a fix go back to labeled."
+      },
+      "steps": {
+        "h2": "How an item gets approved",
+        "list": [
+          "Label the item by hand, or let AI draft it first. AI drafts stay marked until a person checks them.",
+          "In a shared project, the worker picks the items that are ready and submits them.",
+          "The reviewer approves each item, or marks it as needing a fix with an optional note.",
+          "The worker sees the note on the labeling screen, fixes the label and submits again. The reviewer sees that it was fixed since the request.",
+          "Export only approved items, or export everything and see how many items are still unchecked."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Six stages, one color each",
+          "paragraphs": [
+            "Empty, AI draft, labeled, submitted, needs fix and approved. The same dot and color appear in the film strip on the labeling screen, the item list, the review list and the progress bar on each project card. Green is used only for approved."
+          ]
+        },
+        {
+          "h2": "Approval remembers the label",
+          "paragraphs": [
+            "When you approve an item, ZAE Labeler keeps a fingerprint of its label. If anyone changes the label later, the item is marked as changed after approval and goes back to review, so an export of approved items never contains a label nobody checked."
+          ]
+        },
+        {
+          "h2": "AI drafts wait for a person",
+          "paragraphs": [
+            "Drafts from Claude, open models in the browser, a PC agent or imported predictions never count as approved. You can review the least confident drafts first, and an AI run never overwrites an item a reviewer sent back."
+          ]
+        },
+        {
+          "h2": "Alone or as a team",
+          "paragraphs": [
+            "Working alone, you review your own labels the same way. In a team, roles decide who can approve: workers label and submit, reviewers approve or send items back."
+          ]
+        }
+      ]
+    },
+    "ko": {
+      "nav": "검수와 승인",
+      "title": "데이터 라벨링 검수와 승인 흐름 — ZAE Labeler",
+      "description": "직접 라벨링하거나 AI 초벌을 만들고, 제출하고, 검수하고, 승인합니다. ZAE Labeler는 항목마다 단계를 보여 주고, 승인한 라벨을 기억하고, 바뀐 라벨은 다시 검수로 보냅니다.",
+      "h1": "라벨링은 검수자가 승인해야 끝납니다",
+      "lead": "ZAE Labeler에서는 모든 항목이 빈칸에서 승인됨까지 같은 단계를 거칩니다. 무엇이 남았는지, 무엇이 검수를 기다리는지, 무엇을 내보낼 수 있는지 늘 보입니다.",
+      "figure": {
+        "image": "work-cycle",
+        "alt": "라벨링에서 승인까지: 빈칸, AI 초벌, 라벨 있음, 검수, 승인됨. 수정 필요로 돌아온 항목은 다시 라벨 있음으로 갑니다."
+      },
+      "steps": {
+        "h2": "항목이 승인되기까지",
+        "list": [
+          "직접 라벨링하거나 AI에게 초벌을 맡깁니다. AI 초벌은 사람이 확인할 때까지 따로 표시됩니다.",
+          "공동 작업에서는 작업자가 다 된 항목을 골라 제출합니다.",
+          "검수자는 항목마다 승인하거나, 수정 필요로 표시합니다. 메모는 선택입니다.",
+          "작업자는 라벨링 화면에서 메모를 보고 고쳐서 다시 제출합니다. 검수자에게는 요청 뒤 고쳤다는 표시가 보입니다.",
+          "승인한 항목만 내보내거나, 전부 내보내면서 아직 확인하지 않은 항목이 몇 개인지 봅니다."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "여섯 단계, 단계마다 한 색",
+          "paragraphs": [
+            "빈칸, AI 초벌, 라벨 있음, 제출됨, 수정 필요, 승인됨. 라벨링 화면의 필름 띠, 항목 목록, 검수 목록, 프로젝트 카드의 진행 막대가 모두 같은 점과 색을 씁니다. 초록은 승인됨에만 씁니다."
+          ]
+        },
+        {
+          "h2": "승인은 라벨을 기억합니다",
+          "paragraphs": [
+            "항목을 승인하면 ZAE Labeler가 그 라벨의 지문을 남깁니다. 누군가 나중에 라벨을 바꾸면 \"승인 뒤 바뀜\"으로 표시되어 다시 검수를 받으므로, 승인한 항목만 내보낼 때 아무도 확인하지 않은 라벨이 섞이지 않습니다."
+          ]
+        },
+        {
+          "h2": "AI 초벌은 사람을 기다립니다",
+          "paragraphs": [
+            "Claude, 브라우저에서 도는 오픈 모델, PC 에이전트, 가져온 예측으로 만든 초벌은 승인으로 치지 않습니다. 확신이 낮은 초벌부터 검수할 수 있고, 검수자가 돌려보낸 항목은 AI가 덮어쓰지 않습니다."
+          ]
+        },
+        {
+          "h2": "혼자서도, 팀으로도",
+          "paragraphs": [
+            "혼자 작업할 때도 같은 방식으로 내 라벨을 검수합니다. 팀에서는 역할이 승인 권한을 정합니다. 작업자는 라벨링하고 제출하며, 검수자는 승인하거나 돌려보냅니다."
+          ]
+        }
+      ]
+    },
+    "ja": {
+      "nav": "レビューと承認",
+      "title": "データラベリングのレビューと承認の流れ — ZAE Labeler",
+      "description": "手でラベル付けするかAIに下書きさせ、提出し、レビューして承認します。ZAE Labelerは項目ごとの段階を表示し、承認したラベルを記憶し、変わったラベルはレビューに戻します。",
+      "h1": "ラベル付けはレビュアーが承認して完了します",
+      "lead": "ZAE Labelerでは、すべての項目が未入力から承認済みまで同じ段階を進みます。残りの作業、レビュー待ち、書き出せるものがいつでも分かります。",
+      "figure": {
+        "image": "work-cycle",
+        "alt": "ラベル付けから承認まで：未入力、AI下書き、ラベルあり、レビュー、承認済み。要修正で戻った項目はラベルありに戻ります。"
+      },
+      "steps": {
+        "h2": "項目が承認されるまで",
+        "list": [
+          "手でラベル付けするか、AIに下書きを任せます。AI下書きは人が確認するまで区別して表示されます。",
+          "共同作業では、作業者ができた項目を選んで提出します。",
+          "レビュアーは項目ごとに承認するか、要修正にします。メモは任意です。",
+          "作業者はラベル付け画面でメモを見て直し、もう一度提出します。レビュアーには依頼後に直されたことが表示されます。",
+          "承認済みの項目だけを書き出すか、すべて書き出して未確認の項目数を確かめます。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "6つの段階、段階ごとに1色",
+          "paragraphs": [
+            "未入力、AI下書き、ラベルあり、提出済み、要修正、承認済み。ラベル付け画面のフィルムストリップ、項目リスト、レビューリスト、プロジェクトカードの進捗バーがすべて同じ点と色を使います。緑は承認済みだけに使います。"
+          ]
+        },
+        {
+          "h2": "承認はラベルを記憶します",
+          "paragraphs": [
+            "項目を承認すると、ZAE Labelerはそのラベルの指紋を残します。後でラベルが変わると「承認後に変更」と表示されてレビューに戻るので、承認済みだけを書き出すときに誰も確認していないラベルが混ざりません。"
+          ]
+        },
+        {
+          "h2": "AI下書きは人を待ちます",
+          "paragraphs": [
+            "Claude、ブラウザで動くオープンモデル、PCエージェント、読み込んだ予測による下書きは承認扱いになりません。確信度の低い下書きから確認でき、レビュアーが戻した項目をAIが上書きすることはありません。"
+          ]
+        },
+        {
+          "h2": "ひとりでも、チームでも",
+          "paragraphs": [
+            "ひとりで作業するときも同じ方法で自分のラベルをレビューします。チームでは役割が承認の権限を決めます。作業者はラベル付けして提出し、レビュアーは承認するか差し戻します。"
+          ]
+        }
+      ]
+    },
+    "zh": {
+      "nav": "审核与通过",
+      "title": "数据标注审核与通过流程 — ZAE Labeler",
+      "description": "手动标注或让 AI 生成初稿，然后提交、审核、通过。ZAE Labeler 显示每个条目的阶段，记住已通过的标注，并把改动过的标注送回审核。",
+      "h1": "审核员通过后，标注才算完成",
+      "lead": "在 ZAE Labeler 中，每个条目都经历从空白到已通过的相同阶段。还剩什么、什么在等待审核、什么可以导出，一目了然。",
+      "figure": {
+        "image": "work-cycle",
+        "alt": "从标注到通过：空白、AI 初稿、已标注、审核、已通过。需修改的条目会退回到已标注。"
+      },
+      "steps": {
+        "h2": "条目如何获得通过",
+        "list": [
+          "手动标注，或先让 AI 生成初稿。AI 初稿在人工确认之前会单独标记。",
+          "在协作项目中，标注员挑选完成的条目并提交。",
+          "审核员逐条通过，或标记为需修改，备注可选。",
+          "标注员在标注界面看到备注，修改后再次提交。审核员会看到该条目在退回后已修改。",
+          "只导出已通过的条目，或全部导出并查看还有多少条目未确认。"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "六个阶段，每个阶段一种颜色",
+          "paragraphs": [
+            "空白、AI 初稿、已标注、已提交、需修改、已通过。标注界面的胶片条、条目列表、审核列表和项目卡片的进度条都使用相同的圆点和颜色。绿色只用于已通过。"
+          ]
+        },
+        {
+          "h2": "通过会记住标注",
+          "paragraphs": [
+            "通过一个条目时，ZAE Labeler 会保存该标注的指纹。之后如果有人修改标注，条目会显示为通过后已更改并回到审核，因此只导出已通过条目时，不会混入没人检查过的标注。"
+          ]
+        },
+        {
+          "h2": "AI 初稿等待人工确认",
+          "paragraphs": [
+            "来自 Claude、浏览器中运行的开放模型、PC 智能体或导入预测的初稿都不算通过。你可以先审核置信度最低的初稿，AI 运行也不会覆盖审核员退回的条目。"
+          ]
+        },
+        {
+          "h2": "一个人或团队都适用",
+          "paragraphs": [
+            "一个人工作时，也用同样的方式审核自己的标注。在团队中，角色决定谁能通过：标注员标注并提交，审核员通过或退回。"
+          ]
+        }
+      ]
+    },
+    "es": {
+      "nav": "Revisión y aprobación",
+      "title": "Revisión y aprobación de etiquetas de datos — ZAE Labeler",
+      "description": "Etiqueta o usa un borrador de IA, envía, revisa y aprueba. ZAE Labeler muestra la etapa de cada elemento y devuelve a revisión lo que cambia.",
+      "h1": "El etiquetado termina cuando un revisor lo aprueba",
+      "lead": "En ZAE Labeler todos los elementos pasan por las mismas etapas, de vacío a aprobado. Siempre ves qué falta, qué espera revisión y qué puedes exportar.",
+      "figure": {
+        "image": "work-cycle",
+        "alt": "Del etiquetado a la aprobación: vacío, borrador de IA, etiquetado, revisión y aprobado. Lo que necesita corrección vuelve a etiquetado."
+      },
+      "steps": {
+        "h2": "Cómo se aprueba un elemento",
+        "list": [
+          "Etiqueta el elemento a mano o deja que la IA haga un borrador. Los borradores de IA quedan marcados hasta que una persona los revisa.",
+          "En un proyecto compartido, quien etiqueta elige los elementos listos y los envía.",
+          "El revisor aprueba cada elemento o lo marca como que necesita corrección, con una nota opcional.",
+          "Quien etiqueta ve la nota en la pantalla de etiquetado, corrige la etiqueta y la vuelve a enviar. El revisor ve que se corrigió después de la petición.",
+          "Exporta solo los elementos aprobados, o exporta todo y mira cuántos siguen sin revisar."
+        ]
+      },
+      "sections": [
+        {
+          "h2": "Seis etapas, un color para cada una",
+          "paragraphs": [
+            "Vacío, borrador de IA, etiquetado, enviado, necesita corrección y aprobado. El mismo punto y color aparecen en la tira de imágenes de la pantalla de etiquetado, la lista de elementos, la lista de revisión y la barra de progreso de cada proyecto. El verde solo se usa para aprobado."
+          ]
+        },
+        {
+          "h2": "La aprobación recuerda la etiqueta",
+          "paragraphs": [
+            "Al aprobar un elemento, ZAE Labeler guarda una huella de su etiqueta. Si alguien la cambia después, el elemento aparece como «Cambió tras aprobar» y vuelve a revisión, así que una exportación de elementos aprobados nunca incluye una etiqueta que nadie revisó."
+          ]
+        },
+        {
+          "h2": "Los borradores de IA esperan a una persona",
+          "paragraphs": [
+            "Los borradores de Claude, de modelos abiertos en el navegador, de un agente en el PC o de predicciones importadas nunca cuentan como aprobados. Puedes revisar primero los menos seguros, y la IA nunca sobrescribe un elemento que el revisor devolvió."
+          ]
+        },
+        {
+          "h2": "Solo o en equipo",
+          "paragraphs": [
+            "Si trabajas solo, revisas tus propias etiquetas de la misma forma. En equipo, los roles deciden quién aprueba: quien etiqueta envía y el revisor aprueba o devuelve."
+          ]
+        }
+      ]
+    },
+    "hi": {
+      "nav": "समीक्षा और स्वीकृति",
+      "title": "डेटा लेबलिंग समीक्षा और स्वीकृति प्रक्रिया — ZAE Labeler",
+      "description": "खुद लेबल करें या AI ड्राफ़्ट लें, फिर भेजें, समीक्षा करें और स्वीकृत करें। ZAE Labeler हर आइटम का चरण दिखाता है और बदले लेबल फिर समीक्षा में भेजता है।",
+      "h1": "लेबलिंग तब पूरी होती है जब समीक्षक उसे स्वीकृत करता है",
+      "lead": "ZAE Labeler में हर आइटम खाली से स्वीकृत तक एक जैसे चरणों से गुज़रता है। आप हमेशा देखते हैं कि क्या बाकी है, क्या समीक्षा का इंतज़ार कर रहा है और क्या निर्यात के लिए तैयार है।",
+      "figure": {
+        "image": "work-cycle",
+        "alt": "लेबलिंग से स्वीकृति तक: खाली, AI ड्राफ़्ट, लेबल किया, समीक्षा और स्वीकृत। सुधार वाले आइटम फिर लेबल किया में लौटते हैं।"
+      },
+      "steps": {
+        "h2": "आइटम स्वीकृत कैसे होता है",
+        "list": [
+          "आइटम को खुद लेबल करें या पहले AI से ड्राफ़्ट बनवाएँ। AI ड्राफ़्ट तब तक अलग दिखते हैं जब तक कोई व्यक्ति उन्हें जाँच न ले।",
+          "साझा प्रोजेक्ट में लेबल करने वाला तैयार आइटम चुनकर भेजता है।",
+          "समीक्षक हर आइटम को स्वीकृत करता है या नोट के साथ «सुधार ज़रूरी» चिह्नित करता है। नोट वैकल्पिक है।",
+          "लेबल करने वाला लेबलिंग स्क्रीन पर नोट देखता है, लेबल ठीक करता है और फिर भेजता है। समीक्षक देखता है कि अनुरोध के बाद इसे ठीक किया गया।",
+          "सिर्फ़ स्वीकृत आइटम निर्यात करें, या सब निर्यात करें और देखें कि कितने आइटम अभी नहीं जाँचे गए।"
+        ]
+      },
+      "sections": [
+        {
+          "h2": "छह चरण, हर चरण का एक रंग",
+          "paragraphs": [
+            "खाली, AI ड्राफ़्ट, लेबल किया, जमा किया, सुधार ज़रूरी और स्वीकृत। लेबलिंग स्क्रीन की फ़िल्म पट्टी, आइटम सूची, समीक्षा सूची और प्रोजेक्ट कार्ड की प्रगति पट्टी सब एक जैसे बिंदु और रंग दिखाते हैं। हरा रंग सिर्फ़ स्वीकृत के लिए है।"
+          ]
+        },
+        {
+          "h2": "स्वीकृति लेबल याद रखती है",
+          "paragraphs": [
+            "आइटम स्वीकृत करते ही ZAE Labeler उसके लेबल की छाप रख लेता है। बाद में कोई लेबल बदले तो आइटम «स्वीकृति के बाद बदला» दिखता है और फिर समीक्षा में जाता है, इसलिए स्वीकृत आइटम के निर्यात में कभी बिना जाँचा लेबल नहीं आता।"
+          ]
+        },
+        {
+          "h2": "AI ड्राफ़्ट व्यक्ति का इंतज़ार करते हैं",
+          "paragraphs": [
+            "Claude, ब्राउज़र में चलने वाले ओपन मॉडल, PC एजेंट या आयात किए गए अनुमानों से बने ड्राफ़्ट कभी स्वीकृत नहीं गिने जाते। आप सबसे कम भरोसे वाले ड्राफ़्ट पहले जाँच सकते हैं, और समीक्षक के लौटाए आइटम को AI कभी नहीं बदलता।"
+          ]
+        },
+        {
+          "h2": "अकेले या टीम में",
+          "paragraphs": [
+            "अकेले काम करते समय भी आप अपने लेबल इसी तरह जाँचते हैं। टीम में भूमिकाएँ तय करती हैं कि कौन स्वीकृत कर सकता है: लेबल करने वाले लेबल करके भेजते हैं, समीक्षक स्वीकृत करते हैं या लौटाते हैं।"
+          ]
+        }
+      ]
+    }
+  }
+}
