@@ -55,6 +55,7 @@ class CloudSyncEngine {
     DateTime Function()? clock,
     this.handles,
     this.readOnly,
+    this.canReview,
     this.authorOf,
     this.me,
     this.onConflicts,
@@ -72,6 +73,9 @@ class CloudSyncEngine {
 
   /// 받기만 하고 올리지 않는 프로젝트(보기 권한).
   final bool Function(String projectId)? readOnly;
+
+  /// 승인, 수정 필요를 바꿀 수 있는지(공동 작업의 소유자와 검수자). false면 그 표시는 원격 것을 그대로 둡니다. null이면 언제나.
+  final bool Function(String projectId)? canReview;
 
   /// 원격 라벨을 마지막으로 고친 사람(공동 작업). 알면 충돌을 찾습니다.
   final String? Function(String projectId, String dataId)? authorOf;
@@ -237,6 +241,15 @@ class CloudSyncEngine {
         project = localProject.copyWith(review: pulled.review.overlay(localProject.review, reviewIds));
       }
       if (_canon(projectJson(project)) != _canon(projectJson(localProject))) {
+        await local.saveProject(project);
+        report.projectsDown++;
+      }
+    }
+    // 검수 권한이 없으면 승인, 수정 필요는 원격 그대로(보안 규칙도 막음). AI 초벌 표시만 이 기기 것을 올립니다.
+    if (rp != null && canWrite && !(canReview?.call(pid) ?? true)) {
+      final kept = project.copyWith(review: project.review.keepReviewerMarks(Project.fromJson(rp.json).review));
+      if (_canon(projectJson(kept)) != _canon(projectJson(project))) {
+        project = kept;
         await local.saveProject(project);
         report.projectsDown++;
       }

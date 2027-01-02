@@ -180,6 +180,28 @@ class ProjectReview {
     return next.isEmpty && history.isEmpty ? empty : ProjectReview(Map.unmodifiable(next), Map.unmodifiable(who), Map.unmodifiable(history));
   }
 
+  /// 승인, 수정 필요, 검수한 사람은 [remote]의 것을 쓰고, AI 초벌 표시와 초벌 기록만 이 기록에서 가져옵니다.
+  /// 검수 권한이 없는 작업자가 공동 작업 프로젝트를 올릴 때 씁니다(보안 규칙이 그 키를 바꾸지 못하게 함).
+  /// [remote]에 승인이나 수정 필요가 있는 항목에는 AI 초벌 표시를 얹지 않습니다.
+  ProjectReview keepReviewerMarks(ProjectReview remote) {
+    final next = <String, ReviewMark>{
+      for (final e in remote.marks.entries)
+        if (e.value.status != ReviewStatus.aiSuggested) e.key: e.value,
+    };
+    for (final e in marks.entries) {
+      if (e.value.status == ReviewStatus.aiSuggested && !next.containsKey(e.key)) next[e.key] = e.value;
+    }
+    final who = <String, String>{
+      for (final e in remote.reviewers.entries)
+        if (next[e.key] case final m? when m.status != ReviewStatus.aiSuggested) e.key: e.value,
+    };
+    final history = <String, AiDraft>{
+      for (final e in aiHistory.entries)
+        if (next[e.key]?.status != ReviewStatus.aiSuggested) e.key: e.value,
+    };
+    return next.isEmpty && history.isEmpty ? empty : ProjectReview(Map.unmodifiable(next), Map.unmodifiable(who), Map.unmodifiable(history));
+  }
+
   Map<String, dynamic> toJson() {
     final approved = <String>[];
     final fingerprints = <String, String>{};

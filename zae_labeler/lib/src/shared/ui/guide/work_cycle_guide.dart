@@ -59,7 +59,7 @@ FlowDiagram workCycleDiagram(WorkCycleTexts texts, FlowColors c) {
       FlowEdge('labeled', 'review', color: c.line),
       FlowEdge('review', 'approved', color: tn.success),
       // 검수 이름 아래에서 시작(글자를 가로지르지 않게)
-      FlowEdge('review', 'needsFix', color: s.error, fromShift: const Offset(0, 16)),
+      FlowEdge('review', 'needsFix', color: s.error, fromShift: const Offset(0, 30)),
       // 라벨 있음의 이름 아래로 들어가게
       FlowEdge(
         'needsFix',

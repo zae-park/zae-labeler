@@ -35,7 +35,7 @@
         },
         {
           "q": "Can I import existing labels or model predictions?",
-          "a": "Yes. ZAE Labeler imports labels and predictions from JSON, JSONL, CSV, COCO, YOLO, Pascal VOC and Label Studio files, or a ZIP of them. Imported labels are marked as AI suggestions so you can confirm or fix them."
+          "a": "Yes. ZAE Labeler imports labels and predictions from JSON, JSONL, CSV, COCO, YOLO, Pascal VOC and Label Studio files, or a ZIP of them. Imported labels are marked as AI drafts so you can confirm or fix them."
         },
         {
           "q": "Where can my data come from?",
@@ -108,7 +108,7 @@
         },
         {
           "q": "기존 라벨이나 모델 예측을 불러올 수 있나요?",
-          "a": "네. ZAE Labeler는 JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio 파일이나 이들을 묶은 ZIP에서 라벨과 예측을 불러옵니다. 불러온 라벨은 'AI 제안'으로 표시되어 확인하거나 고칠 수 있습니다."
+          "a": "네. ZAE Labeler는 JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio 파일이나 이들을 묶은 ZIP에서 라벨과 예측을 불러옵니다. 불러온 라벨은 'AI 초벌'로 표시되어 확인하거나 고칠 수 있습니다."
         },
         {
           "q": "데이터는 어디서 가져오나요?",
@@ -181,7 +181,7 @@
         },
         {
           "q": "既存のラベルやモデルの予測を読み込めますか？",
-          "a": "はい。ZAE LabelerはJSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studioのファイル、またはそれらをまとめたZIPからラベルと予測を読み込みます。読み込んだラベルは「AI提案」として表示され、確認、修正できます。"
+          "a": "はい。ZAE LabelerはJSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studioのファイル、またはそれらをまとめたZIPからラベルと予測を読み込みます。読み込んだラベルは「AI下書き」として表示され、確認、修正できます。"
         },
         {
           "q": "データはどこから取り込めますか？",
@@ -254,7 +254,7 @@
         },
         {
           "q": "可以导入已有标注或模型预测吗？",
-          "a": "可以。ZAE Labeler 可从 JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 文件或它们的 ZIP 中导入标注和预测。导入的标注会标记为“AI 建议”，方便你确认或修改。"
+          "a": "可以。ZAE Labeler 可从 JSON、JSONL、CSV、COCO、YOLO、Pascal VOC、Label Studio 文件或它们的 ZIP 中导入标注和预测。导入的标注会标记为“AI 初稿”，方便你确认或修改。"
         },
         {
           "q": "数据可以从哪里导入？",
@@ -327,7 +327,7 @@
         },
         {
           "q": "¿Puedo importar etiquetas existentes o predicciones de un modelo?",
-          "a": "Sí. ZAE Labeler importa etiquetas y predicciones desde archivos JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos. Las etiquetas importadas aparecen como «Sugerencia de IA» para que las revises o corrijas."
+          "a": "Sí. ZAE Labeler importa etiquetas y predicciones desde archivos JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio o un ZIP con ellos. Las etiquetas importadas aparecen como «Borrador de IA» para que las revises o corrijas."
         },
         {
           "q": "¿De dónde puedo cargar datos?",
@@ -400,7 +400,7 @@
         },
         {
           "q": "क्या पहले के लेबल या मॉडल के अनुमान आयात कर सकते हैं?",
-          "a": "हाँ। ZAE Labeler JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio फ़ाइलों या उनके ZIP से लेबल और अनुमान आयात करता है। आयात किए गए लेबल «AI सुझाव» के रूप में दिखते हैं ताकि आप उन्हें जाँच या सुधार सकें।"
+          "a": "हाँ। ZAE Labeler JSON, JSONL, CSV, COCO, YOLO, Pascal VOC, Label Studio फ़ाइलों या उनके ZIP से लेबल और अनुमान आयात करता है। आयात किए गए लेबल «AI ड्राफ़्ट» के रूप में दिखते हैं ताकि आप उन्हें जाँच या सुधार सकें।"
         },
         {
           "q": "डेटा कहाँ से ला सकते हैं?",

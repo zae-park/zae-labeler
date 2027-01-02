@@ -27,7 +27,7 @@
         {
           "h2": "Start from model predictions",
           "paragraphs": [
-            "If you already have a detector, import its predictions from COCO, YOLO, Pascal VOC, Label Studio, CSV or JSON files. ZAE Labeler marks them as AI suggestions, so you only fix what the model got wrong. You can also ask Claude to draft boxes with your own API key."
+            "If you already have a detector, import its predictions from COCO, YOLO, Pascal VOC, Label Studio, CSV or JSON files. ZAE Labeler marks them as AI drafts, so you only fix what the model got wrong. You can also ask Claude to draft boxes with your own API key."
           ]
         },
         {
@@ -64,7 +64,7 @@
         {
           "h2": "모델 예측에서 시작하기",
           "paragraphs": [
-            "이미 검출 모델이 있다면 COCO, YOLO, Pascal VOC, Label Studio, CSV, JSON 파일로 예측을 불러오세요. ZAE Labeler가 'AI 제안'으로 표시하므로 모델이 틀린 것만 고치면 됩니다. 내 API 키로 Claude에게 박스 초벌을 맡길 수도 있습니다."
+            "이미 검출 모델이 있다면 COCO, YOLO, Pascal VOC, Label Studio, CSV, JSON 파일로 예측을 불러오세요. ZAE Labeler가 'AI 초벌'로 표시하므로 모델이 틀린 것만 고치면 됩니다. 내 API 키로 Claude에게 박스 초벌을 맡길 수도 있습니다."
           ]
         },
         {
@@ -101,7 +101,7 @@
         {
           "h2": "モデルの予測から始める",
           "paragraphs": [
-            "すでに検出モデルがあるなら、COCO、YOLO、Pascal VOC、Label Studio、CSV、JSONファイルで予測を読み込みましょう。ZAE Labelerが「AI提案」として表示するので、モデルが間違えたところだけ直せば済みます。自分のAPIキーでClaudeにボックスの下書きを任せることもできます。"
+            "すでに検出モデルがあるなら、COCO、YOLO、Pascal VOC、Label Studio、CSV、JSONファイルで予測を読み込みましょう。ZAE Labelerが「AI下書き」として表示するので、モデルが間違えたところだけ直せば済みます。自分のAPIキーでClaudeにボックスの下書きを任せることもできます。"
           ]
         },
         {
@@ -138,7 +138,7 @@
         {
           "h2": "从模型预测开始",
           "paragraphs": [
-            "如果已有检测模型，可以从 COCO、YOLO、Pascal VOC、Label Studio、CSV 或 JSON 文件导入它的预测。ZAE Labeler 会将其标记为“AI 建议”，你只需修正模型出错的地方。也可以用自己的 API 密钥让 Claude 生成边界框初稿。"
+            "如果已有检测模型，可以从 COCO、YOLO、Pascal VOC、Label Studio、CSV 或 JSON 文件导入它的预测。ZAE Labeler 会将其标记为“AI 初稿”，你只需修正模型出错的地方。也可以用自己的 API 密钥让 Claude 生成边界框初稿。"
           ]
         },
         {
@@ -175,7 +175,7 @@
         {
           "h2": "Empieza con las predicciones de un modelo",
           "paragraphs": [
-            "Si ya tienes un modelo de detección, importa sus predicciones desde COCO, YOLO, Pascal VOC, Label Studio, CSV o JSON. ZAE Labeler las marca como «Sugerencia de IA», así que solo corriges lo que el modelo falló. También puedes pedir a Claude un borrador de cuadros con tu propia clave de API."
+            "Si ya tienes un modelo de detección, importa sus predicciones desde COCO, YOLO, Pascal VOC, Label Studio, CSV o JSON. ZAE Labeler las marca como «Borrador de IA», así que solo corriges lo que el modelo falló. También puedes pedir a Claude un borrador de cuadros con tu propia clave de API."
           ]
         },
         {
@@ -212,7 +212,7 @@
         {
           "h2": "मॉडल के अनुमानों से शुरू करें",
           "paragraphs": [
-            "अगर आपके पास पहले से डिटेक्शन मॉडल है, तो उसके अनुमान COCO, YOLO, Pascal VOC, Label Studio, CSV या JSON फ़ाइलों से आयात करें। ZAE Labeler उन्हें «AI सुझाव» के रूप में चिह्नित करता है, इसलिए आपको सिर्फ़ मॉडल की गलतियाँ सुधारनी होती हैं। आप अपनी API कुंजी से Claude से बॉक्स का ड्राफ़्ट भी बनवा सकते हैं।"
+            "अगर आपके पास पहले से डिटेक्शन मॉडल है, तो उसके अनुमान COCO, YOLO, Pascal VOC, Label Studio, CSV या JSON फ़ाइलों से आयात करें। ZAE Labeler उन्हें «AI ड्राफ़्ट» के रूप में चिह्नित करता है, इसलिए आपको सिर्फ़ मॉडल की गलतियाँ सुधारनी होती हैं। आप अपनी API कुंजी से Claude से बॉक्स का ड्राफ़्ट भी बनवा सकते हैं।"
           ]
         },
         {
