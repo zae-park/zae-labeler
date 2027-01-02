@@ -122,7 +122,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get progressBar_complete => '라벨 있음';
 
   @override
-  String get progressBar_incomplete => '라벨 없음';
+  String get progressBar_incomplete => '빈칸';
 
   @override
   String get progressBar_warning => '경고';
@@ -133,7 +133,7 @@ class AppLocalizationsKo extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return '라벨 있음: $complete  |  주의: $warning  |  라벨 없음: $incomplete';
+    return '라벨 있음: $complete  |  주의: $warning  |  빈칸: $incomplete';
   }
 
   @override
@@ -882,10 +882,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get review_noteHint => '무엇을 고쳐야 하나요? (선택)';
 
   @override
-  String get review_approved => '확인됨';
+  String get review_approved => '승인됨';
 
   @override
-  String get review_approve => '확인';
+  String get review_approve => '승인';
 
   @override
   String get review_markNeedsFix => '수정 필요';
@@ -939,15 +939,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get review_noMatch => '조건에 맞는 항목이 없습니다.';
 
   @override
-  String get review_approveShown => '보이는 항목 확인';
+  String get review_approveShown => '보이는 항목 승인';
 
   @override
   String review_approveShownConfirm(Object count) {
-    return '이 목록에서 라벨이 있는 $count개 항목을 확인으로 표시할까요?';
+    return '이 목록에서 라벨이 있는 $count개 항목을 승인할까요?';
   }
 
   @override
-  String get review_nothingToApprove => '이 목록에 확인할(라벨 있고 검수 안 한) 항목이 없습니다.';
+  String get review_nothingToApprove => '이 목록에 승인할(라벨 있고 검수 안 한) 항목이 없습니다.';
 
   @override
   String get review_noLabel => '라벨 없음';
@@ -973,10 +973,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get status_warning => '경고';
 
   @override
-  String get status_incomplete => '라벨 없음';
+  String get status_incomplete => '빈칸';
 
   @override
-  String get shortcut_reviewApprove => '확인 표시(다시 누르면 해제)';
+  String get shortcut_reviewApprove => '승인 표시(다시 누르면 해제)';
 
   @override
   String get shortcut_reviewNeedsFix => '수정 필요 표시(다시 누르면 해제)';
@@ -985,15 +985,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get review_class => '클래스';
 
   @override
-  String get export_approvedOnly => '확인한 항목만';
+  String get export_approvedOnly => '승인한 항목만';
 
   @override
   String export_approvedOnlyHint(int count) {
-    return '검수에서 확인한 $count개 항목';
+    return '검수에서 승인한 $count개 항목';
   }
 
   @override
-  String get review_aiSuggested => 'AI 제안';
+  String get review_aiSuggested => 'AI 초벌';
 
   @override
   String get agent_title => 'AI 에이전트 연결';
@@ -1076,7 +1076,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      '에이전트가 저장한 라벨은 검수 화면에 \"AI 제안\"으로 표시되어 직접 확인할 수 있습니다.';
+      '에이전트가 저장한 라벨은 검수 화면에 \"AI 초벌\"로 표시되어 직접 검수할 수 있습니다.';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1142,7 +1142,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      '가져온 라벨은 \"AI 제안\"으로 표시되어 검수할 수 있습니다. 확인한 라벨은 바꾸지 않습니다.';
+      '가져온 라벨은 \"AI 초벌\"으로 표시되어 검수할 수 있습니다. 승인한 라벨은 바꾸지 않습니다.';
 
   @override
   String predict_unmatched(int count) {
@@ -1167,7 +1167,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return '$count개를 AI 제안으로 가져왔습니다';
+    return '$count개를 AI 초벌로 가져왔습니다';
   }
 
   @override
@@ -1199,7 +1199,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return '라벨 없는 항목 ($count개)';
+    return '빈칸 ($count개)';
   }
 
   @override
@@ -1236,7 +1236,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return '$count개를 AI 제안으로 저장했습니다. 이 화면에서 검수하세요.';
+    return '$count개를 AI 초벌로 저장했습니다. 이 화면에서 검수하세요.';
   }
 
   @override
@@ -1521,7 +1521,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String activity_reviewApproved(String name) {
-    return '$name 확인';
+    return '$name 승인';
   }
 
   @override
@@ -1531,7 +1531,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return '$name AI 제안 표시';
+    return '$name AI 초벌 표시';
   }
 
   @override
@@ -1614,10 +1614,10 @@ class AppLocalizationsKo extends AppLocalizations {
       '단어를 고른 뒤 클래스를 누르세요(선택 메뉴에도 있습니다). 표시된 구간을 누르면 골라집니다.';
 
   @override
-  String get review_keyboardHint => '↑↓ / J K: 이동, Enter: 열기, A: 확인, F: 수정 필요';
+  String get review_keyboardHint => '↑↓ / J K: 이동, Enter: 열기, A: 승인, F: 수정 필요';
 
   @override
-  String get review_swipeHint => '오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요';
+  String get review_swipeHint => '오른쪽으로 밀면 승인, 왼쪽으로 밀면 수정 필요';
 
   @override
   String get configPage_changeMode => '다른 모드로 바꾸기';
@@ -1643,7 +1643,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get agent_heroConnectedDesc =>
-      '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 제안으로 표시됩니다.';
+      '이제 에이전트에게 라벨링을 부탁하세요. 결과는 검수 화면에 AI 초벌로 표시됩니다.';
 
   @override
   String get agent_turnOn => '연결 켜기';
@@ -2806,10 +2806,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get quality_labels => '라벨';
 
   @override
-  String get quality_approval => '확인 비율';
+  String get quality_approval => '승인 비율';
 
   @override
-  String get quality_approvalHint => '이 멤버의 라벨 중 검수받은 것에서 확인된 비율';
+  String get quality_approvalHint => '이 멤버의 라벨 중 검수받은 것에서 승인된 비율';
 
   @override
   String get quality_needsFix => '수정 필요';
@@ -3266,7 +3266,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get segmentation_toolsTitle => '도구';
 
   @override
-  String get status_aiDraft => 'AI 제안';
+  String get status_aiDraft => 'AI 초벌';
 
   @override
   String labeling_aiDraftTitle(String agent) {
@@ -3283,24 +3283,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get labeling_aiConfirmNext => '확인하고 다음';
 
   @override
-  String get review_aiAccuracy => 'AI 제안 정확도';
+  String get review_aiAccuracy => 'AI 초벌 정확도';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$count개 확인 중 $percent% 그대로';
+    return '$count개 승인 중 $percent% 그대로';
   }
 
   @override
-  String get review_aiNoneConfirmed => '아직 확인한 AI 제안 없음';
+  String get review_aiNoneConfirmed => '아직 승인한 AI 초벌 없음';
 
   @override
-  String get review_aiAsIs => '그대로 확인';
+  String get review_aiAsIs => '그대로 승인';
 
   @override
   String get review_aiEdited => '사람이 고침';
 
   @override
-  String get review_aiPending => '확인 대기';
+  String get review_aiPending => '승인 대기';
 
   @override
   String get agent_disconnectTitle => '연결 해제';
@@ -3496,7 +3496,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      '\"AI 제안\" 표시 없이 일반 라벨로 저장합니다. 확인한 라벨은 바꾸지 않습니다.';
+      '\"AI 초벌\" 표시 없이 일반 라벨로 저장합니다. 승인한 라벨은 바꾸지 않습니다.';
 
   @override
   String get export_preview => '미리보기';
@@ -3606,7 +3606,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '\"다음 상자\" 버튼을 누르면 상자를 하나씩 확대해서 보여 줘요. AI 제안이나 남이 그린 상자를 살펴볼 때 편해요.';
+      '\"다음 상자\" 버튼을 누르면 상자를 하나씩 확대해서 보여 줘요. AI 초벌이나 남이 그린 상자를 살펴볼 때 편해요.';
 
   @override
   String get guide_zoom_t => '확대해서 정확하게';
@@ -3743,22 +3743,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get guide_rv1_b => '요약에서 얼마나 라벨링됐는지 봐요. 필터로 볼 항목만 추려요.';
 
   @override
-  String get guide_rv2_t => '확인 / 수정 필요 표시';
+  String get guide_rv2_t => '승인 / 수정 필요 표시';
 
   @override
   String get guide_rv2_bTouch =>
-      '항목을 오른쪽으로 밀면 확인, 왼쪽으로 밀면 수정 필요예요. 수정 필요에는 메모를 남길 수 있어요.';
+      '항목을 오른쪽으로 밀면 승인, 왼쪽으로 밀면 수정 필요예요. 수정 필요에는 메모를 남길 수 있어요.';
 
   @override
   String get guide_rv2_bDesktop =>
-      '↑↓로 고르고 A는 확인, F는 수정 필요예요. Enter로 그 항목을 열어 바로 고쳐요.';
+      '↑↓로 고르고 A는 승인, F는 수정 필요예요. Enter로 그 항목을 열어 바로 고쳐요.';
 
   @override
-  String get guide_rv3_t => 'AI 제안';
+  String get guide_rv3_t => 'AI 초벌';
 
   @override
   String get guide_rv3_b =>
-      'AI가 붙였거나 다른 도구에서 가져온 라벨은 \"AI 초벌\"으로 보여요. 하나씩 열어 맞으면 확인하고, 아니면 고쳐요.';
+      'AI가 붙였거나 다른 도구에서 가져온 라벨은 \"AI 초벌\"로 보여요. 하나씩 열어 맞으면 승인하고, 아니면 고쳐요.';
 
   @override
   String get guide_rv4_t => '내보내기';
@@ -4105,7 +4105,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String askAi_actApprove(Object count) {
-    return '$count개 항목을 확인으로 표시';
+    return '$count개 항목 승인';
   }
 
   @override
@@ -4720,14 +4720,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sample_triangle => '세모';
 
   @override
-  String get review_changedSinceApproval => '확인한 뒤 라벨이 바뀌었어요. 다시 확인해 주세요.';
+  String get review_changedSinceApproval => '승인한 뒤 라벨이 바뀌었어요. 다시 검수해 주세요.';
 
   @override
-  String get review_changedShort => '확인 뒤 바뀜';
+  String get review_changedShort => '승인 뒤 바뀜';
 
   @override
   String projectTile_approved(int approved) {
-    return '확인 $approved';
+    return '승인 $approved';
   }
 
   @override
@@ -4737,7 +4737,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String projectList_statApproved(int percent) {
-    return '확인 ($percent%)';
+    return '승인 ($percent%)';
   }
 
   @override
@@ -4805,12 +4805,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String review_approvedOne(String name) {
-    return '확인했어요: $name';
+    return '승인했어요: $name';
   }
 
   @override
   String review_approvedMany(int count) {
-    return '$count개를 확인했어요';
+    return '$count개를 승인했어요';
   }
 
   @override
@@ -4848,7 +4848,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get projectTile_submittedTip => '작업자가 검수에 냈지만 아직 확인하지 않은 라벨';
+  String get projectTile_submittedTip => '작업자가 검수에 냈지만 아직 승인하지 않은 라벨';
 
   @override
   String get common_save => '저장';
@@ -4915,7 +4915,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstSteps_showOnList => '프로젝트 목록에 다시 보이기';
 
   @override
-  String get tip_review => '여기서 라벨을 확인하거나 수정 필요로 표시해요. 검수가 처음이라면 사용법을 먼저 보세요.';
+  String get tip_review => '여기서 라벨을 승인하거나 수정 필요로 표시해요. 검수가 처음이라면 사용법을 먼저 보세요.';
 
   @override
   String get tip_project =>
@@ -4928,7 +4928,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get firstSteps_labelHint => '항목마다 맞는 이름표를 골라요';
 
   @override
-  String get firstSteps_reviewHint => '맞으면 확인, 틀리면 수정 필요로 표시해요';
+  String get firstSteps_reviewHint => '맞으면 승인, 틀리면 수정 필요로 표시해요';
 
   @override
   String get firstSteps_exportHint => '학습에 쓸 파일(COCO, YOLO 등)로 받아요';

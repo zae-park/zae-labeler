@@ -334,7 +334,7 @@ void main() {
       final vm = vmOf(project);
 
       expect(vm.aiDraftCount, 2);
-      expect(find.text('AI suggestion 2'), findsOneWidget);
+      expect(find.text('AI draft 2'), findsOneWidget);
       expect(find.byKey(const Key('ai-draft-card')), findsNothing, reason: 'd0는 사람이 한 라벨');
 
       await tester.sendKeyEvent(LogicalKeyboardKey.keyN);

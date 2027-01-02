@@ -430,7 +430,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('filter-review')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('AI suggestion').last);
+      await tester.tap(find.text('AI draft').last);
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('review-discard-drafts')));
       await tester.pumpAndSettle();
@@ -465,7 +465,7 @@ void main() {
 
       await tester.tap(find.byKey(const Key('filter-review')));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('AI suggestion').last);
+      await tester.tap(find.text('AI draft').last);
       await tester.pumpAndSettle();
       expect(find.text('Confidence 31%'), findsOneWidget);
       expect(find.text('No score'), findsOneWidget);

@@ -125,7 +125,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get progressBar_complete => 'लेबल वाले';
 
   @override
-  String get progressBar_incomplete => 'बिना लेबल';
+  String get progressBar_incomplete => 'खाली';
 
   @override
   String get progressBar_warning => 'चेतावनी';
@@ -136,7 +136,7 @@ class AppLocalizationsHi extends AppLocalizations {
     Object warning,
     Object incomplete,
   ) {
-    return 'लेबल वाले: $complete  |  चेतावनी: $warning  |  बिना लेबल: $incomplete';
+    return 'लेबल वाले: $complete  |  चेतावनी: $warning  |  खाली: $incomplete';
   }
 
   @override
@@ -1023,7 +1023,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get status_warning => 'चेतावनी';
 
   @override
-  String get status_incomplete => 'बिना लेबल';
+  String get status_incomplete => 'खाली';
 
   @override
   String get shortcut_reviewApprove =>
@@ -1045,7 +1045,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get review_aiSuggested => 'AI सुझाव';
+  String get review_aiSuggested => 'AI ड्राफ़्ट';
 
   @override
   String get agent_title => 'AI एजेंट जोड़ें';
@@ -1131,7 +1131,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get agent_reviewHint =>
-      'एजेंट जो लेबल सहेजता है, वे समीक्षा स्क्रीन पर \"AI सुझाव\" के रूप में दिखते हैं ताकि आप जाँच सकें।';
+      'एजेंट जो लेबल सहेजता है, वे समीक्षा स्क्रीन पर \"AI ड्राफ़्ट\" के रूप में दिखते हैं ताकि आप जाँच सकें।';
 
   @override
   String agent_examplePrompt(String project) {
@@ -1198,7 +1198,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get predict_approvedKept =>
-      'आयात किए गए लेबल समीक्षा के लिए \"AI सुझाव\" चिह्नित होते हैं। आपके स्वीकृत लेबल कभी नहीं बदले जाते।';
+      'आयात किए गए लेबल समीक्षा के लिए \"AI ड्राफ़्ट\" चिह्नित होते हैं। आपके स्वीकृत लेबल कभी नहीं बदले जाते।';
 
   @override
   String predict_unmatched(int count) {
@@ -1224,7 +1224,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String predict_done(int count) {
-    return '$count लेबल AI सुझाव के रूप में आयात हुए';
+    return '$count लेबल AI ड्राफ़्ट के रूप में आयात हुए';
   }
 
   @override
@@ -1257,7 +1257,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ai_scopeUnlabeled(int count) {
-    return 'बिना लेबल वाले आइटम ($count)';
+    return 'खाली आइटम ($count)';
   }
 
   @override
@@ -1294,7 +1294,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String ai_finished(int count) {
-    return '$count लेबल AI सुझाव के रूप में सहेजे गए। इस पेज पर उनकी समीक्षा करें।';
+    return '$count लेबल AI ड्राफ़्ट के रूप में सहेजे गए। इस पेज पर उनकी समीक्षा करें।';
   }
 
   @override
@@ -1603,7 +1603,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String activity_reviewAiSuggested(String name) {
-    return '$name को AI सुझाव चिह्नित किया';
+    return '$name को AI ड्राफ़्ट चिह्नित किया';
   }
 
   @override
@@ -1720,7 +1720,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get agent_heroConnectedDesc =>
-      'अपने एजेंट से लेबल करने को कहें — परिणाम समीक्षा में AI सुझाव के रूप में दिखते हैं।';
+      'अपने एजेंट से लेबल करने को कहें — परिणाम समीक्षा में AI ड्राफ़्ट के रूप में दिखते हैं।';
 
   @override
   String get agent_turnOn => 'चालू करें';
@@ -3393,7 +3393,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get segmentation_toolsTitle => 'टूल';
 
   @override
-  String get status_aiDraft => 'AI सुझाव';
+  String get status_aiDraft => 'AI ड्राफ़्ट';
 
   @override
   String labeling_aiDraftTitle(String agent) {
@@ -3411,15 +3411,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get labeling_aiConfirmNext => 'पुष्टि करें और आगे';
 
   @override
-  String get review_aiAccuracy => 'AI सुझावों की सटीकता';
+  String get review_aiAccuracy => 'AI ड्राफ़्ट की सटीकता';
 
   @override
   String review_aiAcceptRate(int percent, int count) {
-    return '$percent% जैसे के तैसे रखे गए ($count पुष्ट)';
+    return '$percent% जैसे के तैसे रखे गए ($count स्वीकृत)';
   }
 
   @override
-  String get review_aiNoneConfirmed => 'अभी कोई पुष्ट नहीं';
+  String get review_aiNoneConfirmed => 'अभी कोई स्वीकृत नहीं';
 
   @override
   String get review_aiAsIs => 'जैसा था वैसा';
@@ -3641,7 +3641,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get predict_confirmedKept =>
-      'सामान्य लेबल के रूप में सहेजे जाते हैं (AI सुझाव निशान नहीं)। आपके स्वीकृत लेबल नहीं बदलते।';
+      'सामान्य लेबल के रूप में सहेजे जाते हैं (AI ड्राफ़्ट निशान नहीं)। आपके स्वीकृत लेबल नहीं बदलते।';
 
   @override
   String get export_preview => 'पूर्वावलोकन';
@@ -3761,7 +3761,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guide_box5_b =>
-      '\"अगला बॉक्स\" हर बॉक्स पर बारी-बारी से ज़ूम करता है — AI सुझाव या किसी और का काम जाँचने में उपयोगी।';
+      '\"अगला बॉक्स\" हर बॉक्स पर बारी-बारी से ज़ूम करता है — AI ड्राफ़्ट या किसी और का काम जाँचने में उपयोगी।';
 
   @override
   String get guide_zoom_t => 'सटीकता के लिए ज़ूम करें';
@@ -3922,11 +3922,11 @@ class AppLocalizationsHi extends AppLocalizations {
       '↑↓ से चलें, स्वीकृत के लिए A और चिह्नित करने के लिए F दबाएँ। Enter आइटम खोलता है ताकि आप तुरंत ठीक कर सकें।';
 
   @override
-  String get guide_rv3_t => 'AI सुझाव';
+  String get guide_rv3_t => 'AI ड्राफ़्ट';
 
   @override
   String get guide_rv3_b =>
-      'AI के लगाए या दूसरे टूल से लाए गए लेबल \"AI ड्राफ़्ट\" दिखते हैं। हर एक खोलें, सही हो तो मंज़ूर करें, नहीं तो ठीक करें।';
+      'AI के लगाए या दूसरे टूल से लाए गए लेबल \"AI ड्राफ़्ट\" दिखते हैं। हर एक खोलें, सही हो तो स्वीकृत करें, नहीं तो ठीक करें।';
 
   @override
   String get guide_rv4_t => 'निर्यात';
@@ -4926,10 +4926,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get review_changedSinceApproval =>
-      'मंज़ूरी के बाद लेबल बदल गया। कृपया फिर से जाँचें।';
+      'स्वीकृति के बाद लेबल बदल गया। कृपया फिर से समीक्षा करें।';
 
   @override
-  String get review_changedShort => 'मंज़ूरी के बाद बदला';
+  String get review_changedShort => 'स्वीकृति के बाद बदला';
 
   @override
   String projectTile_approved(int approved) {
@@ -5130,7 +5130,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tip_review =>
-      'यहाँ आप लेबल मंज़ूर करते हैं या सुधार के लिए चिह्नित करते हैं। पहली बार? पहले तरीका देख लें।';
+      'यहाँ आप लेबल स्वीकृत करते हैं या सुधार के लिए चिह्नित करते हैं। पहली बार? पहले तरीका देख लें।';
 
   @override
   String get tip_project =>
@@ -5143,7 +5143,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get firstSteps_labelHint => 'हर आइटम के लिए सही नाम चुनें';
 
   @override
-  String get firstSteps_reviewHint => 'सही को मंज़ूर करें, गलत को चिह्नित करें';
+  String get firstSteps_reviewHint =>
+      'सही को स्वीकृत करें, गलत को चिह्नित करें';
 
   @override
   String get firstSteps_exportHint =>

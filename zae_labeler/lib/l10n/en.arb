@@ -37,9 +37,9 @@
     "configPage_dataList": "Data List",
     "configPage_confirm": "Confirm",
     "progressBar_complete": "labeled",
-    "progressBar_incomplete": "not labeled",
+    "progressBar_incomplete": "empty",
     "progressBar_warning": "warning",
-    "labeling_status_summary": "Labeled: {complete}  |  Warning: {warning}  |  Not labeled: {incomplete}",
+    "labeling_status_summary": "Labeled: {complete}  |  Warning: {warning}  |  Empty: {incomplete}",
     "@labeling_status_summary": {
         "description": "라벨링 진행 요약",
         "placeholders": {
@@ -470,7 +470,7 @@
     "review_clearFilters": "Clear filters",
     "status_complete": "Labeled",
     "status_warning": "Warning",
-    "status_incomplete": "Not labeled",
+    "status_incomplete": "Empty",
     "shortcut_reviewApprove": "Mark approved (press again to clear)",
     "shortcut_reviewNeedsFix": "Mark needs fix (press again to clear)",
     "review_class": "Class",
@@ -483,7 +483,7 @@
             }
         }
     },
-    "review_aiSuggested": "AI suggestion",
+    "review_aiSuggested": "AI draft",
     "agent_title": "Connect an AI agent",
     "agent_intro": "Let an AI agent you already use (Claude, Cursor, VS Code and others) look at your data and suggest labels. The agent connects to this tab through a small helper on this computer — no server in between. Images the agent looks at are sent to that agent's AI service.",
     "agent_toggle": "Connect this tab",
@@ -521,7 +521,7 @@
     "agent_otherAppsDesc": "Add this to the app's MCP server settings:",
     "agent_nodeHint": "Cursor, VS Code and terminal setups need Node.js 18 or later (Claude doesn't).",
     "agent_useTitle": "2. Ask your agent",
-    "agent_reviewHint": "Labels the agent saves are marked “AI suggestion” on the review screen for you to check.",
+    "agent_reviewHint": "Labels the agent saves are marked “AI draft” on the review screen for you to check.",
     "agent_examplePrompt": "Use zae-labeler to label the unlabeled items in my project “{project}”.",
     "@agent_examplePrompt": {
         "placeholders": {
@@ -567,7 +567,7 @@
         }
     },
     "predict_overwrite": "Replace existing labels",
-    "predict_approvedKept": "Imported labels are marked “AI suggestion” for review. Labels you approved are never replaced.",
+    "predict_approvedKept": "Imported labels are marked “AI draft” for review. Labels you approved are never replaced.",
     "predict_unmatched": "Names not found in this project: {count}",
     "@predict_unmatched": {
         "placeholders": {
@@ -594,7 +594,7 @@
             }
         }
     },
-    "predict_done": "Imported {count} labels as AI suggestions",
+    "predict_done": "Imported {count} labels as AI drafts",
     "@predict_done": {
         "placeholders": {
             "count": {
@@ -617,7 +617,7 @@
     "ai_model": "Model",
     "ai_modelHint": "Opus is the most accurate; Haiku is the cheapest.",
     "ai_forgetKey": "Forget key",
-    "ai_scopeUnlabeled": "Unlabeled items ({count})",
+    "ai_scopeUnlabeled": "Empty items ({count})",
     "@ai_scopeUnlabeled": {
         "placeholders": {
             "count": {
@@ -667,7 +667,7 @@
             }
         }
     },
-    "ai_finished": "Saved {count} labels as AI suggestions. Review them on this page.",
+    "ai_finished": "Saved {count} labels as AI drafts. Review them on this page.",
     "@ai_finished": {
         "placeholders": {
             "count": {
@@ -842,7 +842,7 @@
             }
         }
     },
-    "activity_reviewAiSuggested": "Marked {name} as AI suggestion",
+    "activity_reviewAiSuggested": "Marked {name} as AI draft",
     "@activity_reviewAiSuggested": {
         "placeholders": {
             "name": {
@@ -951,7 +951,7 @@
     "agent_heroOffDesc": "Turn it on to connect this tab to the agent app on this computer.",
     "agent_heroWaiting": "Waiting for your agent app",
     "agent_heroWaitingDesc": "It connects automatically while the agent app is running. If it was already open, quit and reopen it.",
-    "agent_heroConnectedDesc": "Ask your agent to label — results show up in Review as AI suggestions.",
+    "agent_heroConnectedDesc": "Ask your agent to label — results show up in Review as AI drafts.",
     "agent_turnOn": "Turn on",
     "agent_turnOff": "Turn off",
     "agent_pickApp": "1. Pick your agent app",
@@ -1989,7 +1989,7 @@
     },
     "keypoint_pointsTitle": "Points",
     "segmentation_toolsTitle": "Tools",
-    "status_aiDraft": "AI suggestion",
+    "status_aiDraft": "AI draft",
     "labeling_aiDraftTitle": "Suggested by {agent}",
     "@labeling_aiDraftTitle": {
         "placeholders": {
@@ -2001,8 +2001,8 @@
     "labeling_aiDraftBody": "Check it. If it's right, confirm; if not, fix it and then confirm.",
     "labeling_aiDraftEdited": "Edited",
     "labeling_aiConfirmNext": "Confirm & next",
-    "review_aiAccuracy": "AI suggestion accuracy",
-    "review_aiAcceptRate": "{percent}% kept as is ({count} confirmed)",
+    "review_aiAccuracy": "AI draft accuracy",
+    "review_aiAcceptRate": "{percent}% kept as is ({count} approved)",
     "@review_aiAcceptRate": {
         "placeholders": {
             "percent": {
@@ -2013,7 +2013,7 @@
             }
         }
     },
-    "review_aiNoneConfirmed": "None confirmed yet",
+    "review_aiNoneConfirmed": "None approved yet",
     "review_aiAsIs": "Kept as is",
     "review_aiEdited": "Edited by a person",
     "review_aiPending": "Waiting",
@@ -2147,7 +2147,7 @@
             }
         }
     },
-    "predict_confirmedKept": "Saved as regular labels (no AI-suggestion mark). Labels you approved are not changed.",
+    "predict_confirmedKept": "Saved as regular labels (no AI draft mark). Labels you approved are not changed.",
     "export_preview": "Preview",
     "export_previewEmpty": "No labels yet — this is what an empty export looks like.",
     "export_previewFailed": "Couldn't build a preview.",
@@ -2204,7 +2204,7 @@
     "guide_box4_t": "Picking overlapping boxes",
     "guide_box4_b": "Tapping where boxes overlap selects the smallest one first. Tap the same spot again to cycle through them.",
     "guide_box5_t": "Check them one by one",
-    "guide_box5_b": "“Next box” zooms into each box in turn — handy for checking AI suggestions or someone else’s work.",
+    "guide_box5_b": "“Next box” zooms into each box in turn — handy for checking AI drafts or someone else’s work.",
     "guide_zoom_t": "Zoom in for precision",
     "guide_zoom_bTouch": "Pinch with two fingers to zoom and pan. While you draw or resize, a magnifier shows what is under your finger. Long-press for the quick menu.",
     "guide_zoom_bDesktop": "Scroll to zoom and drag with the wheel pressed to pan (pinch on a trackpad). Right-click for the quick menu.",
@@ -2257,8 +2257,8 @@
     "guide_rv2_t": "Approve or flag",
     "guide_rv2_bTouch": "Swipe an item right to approve, left to flag it for fixing. You can leave a note on a flag.",
     "guide_rv2_bDesktop": "Move with ↑↓, press A to approve and F to flag. Enter opens the item so you can fix it right away.",
-    "guide_rv3_t": "AI suggestions",
-    "guide_rv3_b": "Labels made by AI or brought in from another tool show as “AI draft”. Open each one to confirm or fix it.",
+    "guide_rv3_t": "AI drafts",
+    "guide_rv3_b": "Labels made by AI or brought in from another tool show as “AI draft”. Open each one to approve or fix it.",
     "guide_rv4_t": "Export",
     "guide_rv4_b": "Pick a format to preview and download it. Pick several and they come bundled in one ZIP.",
     "guide_cb1_t": "Send an invite link",

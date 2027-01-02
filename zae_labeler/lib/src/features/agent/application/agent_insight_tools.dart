@@ -70,7 +70,7 @@ Map<String, dynamic> projectStatusJson(
     steps.add('${submissions.waiting.length} labels were submitted by members and are waiting for a reviewer (list_items filter "submitted").');
   }
   if (stats.warning > 0) steps.add('${stats.warning} labels have problems such as a class that is no longer in the list (filter "labeled_with_problems").');
-  if (stats.aiSuggested > 0) steps.add('${stats.aiSuggested} AI suggestions are waiting for a person to approve (filter "ai_suggested").');
+  if (stats.aiSuggested > 0) steps.add('${stats.aiSuggested} AI drafts are waiting for a person to approve (filter "ai_suggested").');
   if (stats.incomplete > 0) {
     steps.add(
       '${stats.incomplete} items are still unlabeled (filter "unlabeled")'

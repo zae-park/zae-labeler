@@ -437,7 +437,7 @@ void main() {
     // 예시를 끄면 사람 라벨(d0, 고친 초벌 d2)도 대상 후보가 됨
     await tester.tap(find.byKey(const ValueKey('auto-label-examples-switch')));
     await tester.pumpAndSettle();
-    expect(find.text('Unlabeled items (5)'), findsOneWidget);
+    expect(find.text('Empty items (5)'), findsOneWidget);
     expect(find.text('Redo unchecked AI drafts (1)'), findsOneWidget, reason: '사람이 고친 초벌은 빠짐');
     expect(find.text('Everything not approved, including human labels (8)'), findsOneWidget);
 
